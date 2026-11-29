@@ -7,7 +7,7 @@ sidebar:
 
 ## Description
 
-Writes how your workspace is used into a project table. Use it to track adoption over time, to report usage by department or team, to build your own dashboards, or to flag a drop in activity in a scheduled workflow. The figures come from the same usage data as [Usage Reports](/administration/access/usage-reports/), and every dataset covers all areas.
+Writes how your workspace is used into a project table. Use it to track adoption over time, to report usage by department or team, to build your own dashboards, or to flag a drop in activity in a scheduled workflow. The figures come from the same usage data as [Usage Reports](/administration/access/usage-reports/), and every dataset covers all areas. **Activity** includes AI use, under the `AI` area. **Members** and **Trends** leave it out of their members, events and minutes, as **All areas** does in Usage Reports, once your workspace is upgraded to this release.
 
 **Activity** and **Members** hold member identity (user ID, user name, email, first and last name and security groups). The target table is an ordinary project table, so anyone with access to the project can read it: treat it as you would any member list. Each run that writes the table is recorded in the Security Log.
 
@@ -53,11 +53,11 @@ Dates and days land as timestamps at midnight UTC.
 | `day` | The day. |
 | The member columns | As above. |
 | `member` | The member's first and last name, or their user name when neither is set. |
-| `area` | `PlaidCloud app`, `Dashboards`, `Apps` or `Notebooks`. |
-| `action` | `Opened app`, `Opened screen`, `Opened step`, `Saved step`, `Used palette action`, `Viewed dashboard`, `Used chart`, `Opened notebook` or `Saved notebook`. |
-| `item_type` | `App area`, `Screen`, `Step`, `Palette action`, `Dashboard`, `Chart`, `App` or `Notebook`. |
+| `area` | `PlaidCloud app`, `Dashboards`, `Apps`, `Notebooks` or `AI`. |
+| `action` | `Opened app`, `Opened screen`, `Opened step`, `Saved step`, `Used palette action`, `Viewed dashboard`, `Used chart`, `Opened notebook` or `Saved notebook`; for AI, `Asked Weave`, `Asked Weave on mobile or PlaidXL`, `Used an AI assist`, `Used an MCP tool`, `Ran an AI step`, `Weave job ran`, `Service account used an MCP tool` or `AI step ran on a schedule`. |
+| `item_type` | `App area`, `Screen`, `Step`, `Palette action`, `Dashboard`, `Chart`, `App` or `Notebook`; for AI, `Weave agent`, `Chat`, `Assist`, `MCP tool`, `Step` or `Weave job`. |
 | `item_id` | The item's ID. For a notebook, its path. |
-| `item_name` | The item's name: a screen or app area in words, such as `Members List`; the step type; the dashboard, chart or app name; or the notebook's path. When a name can't be found, the item's ID. |
+| `item_name` | The item's name: a screen or app area in words, such as `Members List`; the step type; the dashboard, chart or app name; the notebook's path; or, for an AI step, its project, workflow and step, such as `Finance › Month-End Close › Summarize Variances`. When a name can't be found, the item's ID. |
 | `events` | How many times the member did it that day. |
 | `source` | The area's key, as the [Usage Reports](/administration/access/usage-reports/) exports name it. |
 | `event` | The action's key, as the exports name it. |
