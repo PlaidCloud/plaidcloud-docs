@@ -47,6 +47,8 @@ Fixez un membre par dimension pour borner la tranche au-delà de ce que la vue o
 
 TM1 n'offre aucun suivi des modifications intégré : il n'existe donc pas d'appel du type « donne-moi uniquement ce qui a changé depuis la dernière fois ». Le principe consiste plutôt à **découper par période (ou par version)** à chaque exécution : fixez `Period` dans le point de vue sur une variable de workflow `{period}` plutôt que sur un nom de membre littéral, afin que chaque exécution substitue sa propre période cible et récupère les données d'une seule période au lieu de tout le cube. Combinez cela avec un workflow planifié et une variable qui avance à chaque exécution pour construire un historique incrémental période par période.
 
+Une exécution qui ne renvoie aucune donnée (par exemple, une période pour laquelle rien n'a encore été comptabilisé) vide la table cible et conserve ses colonnes et leurs types, de sorte qu'une étape située en aval qui additionne `Value` continue de fonctionner. Cela reste vrai même après avoir modifié la requête pour lire d'autres dimensions : les nouvelles colonnes arrivent avec la première exécution qui renvoie des données. L'exception est la première exécution dans une nouvelle table cible : faute d'information, `Value` est enregistrée en texte, puis devient numérique à la première exécution qui renvoie des nombres.
+
 ## Aperçu
 
 Avant l'enregistrement, **Aperçu** exécute la tranche actuelle sur TM1 et affiche les premières lignes ainsi que le nombre de cellules, plafonnés à une petite limite de lignes indépendante de la Limite de lignes configurée dans l'étape.
@@ -62,6 +64,10 @@ Ce comportement est correct : mettre les cellules de type chaîne à null ferait
 **Aperçu** affiche le même détail avant l'enregistrement, et le sélecteur de membres du point de vue indique le type TM1 de chaque élément (Numeric, String ou Consolidated) pour qu'un élément de type chaîne soit visible avant de le fixer. Fixer un élément de type chaîne dans le point de vue n'est pas bloqué, car c'est une façon légitime de lire une mesure textuelle, mais cela enregistre toute la colonne `Value` en texte, puisque la mesure se trouve dans le POV et non sur un axe ; dans ce cas, l'avertissement indique les nombres sans nommer d'élément, car tous les membres des axes sont également non numériques et aucun ne distingue la tranche.
 
 Pour conserver `Value` en numérique, excluez l'élément de type chaîne de la tranche, ou interrogez séparément les mesures de type chaîne et les mesures numériques.
+
+## Valeurs NaN (pas un nombre) et infinies
+
+Si TM1 renvoie une cellule numérique sous la forme d'un NaN (pas un nombre) ou d'une valeur infinie, la cellule est enregistrée à null et `Value` reste numérique, quel que soit l'entrepôt de données.
 
 ## Limites des capacités
 
