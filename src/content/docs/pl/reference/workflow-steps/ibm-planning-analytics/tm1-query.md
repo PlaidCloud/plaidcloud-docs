@@ -47,6 +47,8 @@ Ustal po jednym elemencie dla wymiaru, aby zawęzić wycinek ponad to, co widok 
 
 TM1 nie ma wbudowanego śledzenia zmian, więc nie ma wywołania „daj mi tylko to, co zmieniło się od ostatniego razu”. Zamiast tego należy przy każdym uruchomieniu **wycinać dane według okresu (lub wersji)**: ustaw `Period` w punkcie widzenia na zmienną przepływu pracy `{period}` zamiast na literalną nazwę elementu, aby każde uruchomienie podstawiało własny okres docelowy i pobierało dane jednego okresu zamiast całej kostki. Połącz to z przepływem pracy uruchamianym według harmonogramu i zmienną, która przy każdym uruchomieniu przesuwa się do przodu, aby budować historię przyrostowo, okres po okresie.
 
+Uruchomienie, które nie zwraca danych — na przykład okres, dla którego nic jeszcze nie zaksięgowano — opróżnia tabelę docelową i zachowuje jej kolumny wraz z typami, dzięki czemu kolejny krok, który sumuje `Value`, nadal działa. Dotyczy to również sytuacji, gdy zmienisz zapytanie tak, aby odczytywało inne wymiary: nowe kolumny pojawiają się przy pierwszym uruchomieniu, które zwraca dane. Wyjątkiem jest pierwsze uruchomienie do nowej tabeli docelowej: bez punktu odniesienia `Value` trafia jako tekst i staje się liczbowa przy pierwszym uruchomieniu, które zwraca liczby.
+
 ## Podgląd
 
 Przed zapisem **Podgląd** uruchamia bieżący wycinek w TM1 i pokazuje pierwsze wiersze oraz liczbę komórek, ograniczone do niewielkiego limitu wierszy, niezależnego od Limitu wierszy skonfigurowanego w samym kroku.
@@ -62,6 +64,10 @@ To poprawne działanie: ustawienie komórek tekstowych na null oznaczałoby utra
 **Podgląd** pokazuje te same szczegóły przed zapisem, a selektor elementów punktu widzenia oznacza typ TM1 każdego elementu (Numeric, String lub Consolidated), dzięki czemu element typu String jest widoczny, zanim go ustalisz. Ustalenie elementu typu String w punkcie widzenia nie jest blokowane — to prawidłowy sposób odczytu miary tekstowej — ale powoduje, że cała kolumna `Value` trafia jako tekst, ponieważ miara znajduje się w POV, a nie na osi; w takim przypadku ostrzeżenie podaje liczby bez wskazywania elementu, ponieważ każdy element na osiach jest w równym stopniu nienumeryczny i żaden nie wyróżnia wycinka.
 
 Aby `Value` pozostała liczbowa, wyklucz element typu String z wycinka lub odpytaj miary tekstowe i liczbowe osobno.
+
+## Wartości NaN (nie-liczba) i nieskończone
+
+Jeśli TM1 zwróci komórkę liczbową jako NaN (nie-liczba) lub wartość nieskończoną, komórka trafia jako null, a `Value` pozostaje liczbowa — w każdej hurtowni danych.
 
 ## Ograniczenia możliwości
 

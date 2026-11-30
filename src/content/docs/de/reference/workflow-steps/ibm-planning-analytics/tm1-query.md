@@ -47,6 +47,8 @@ Legen Sie pro Dimension ein Element fest, um den Ausschnitt über das hinaus ein
 
 TM1 hat keine integrierte Änderungsverfolgung, es gibt also keinen Aufruf nach dem Muster „liefere nur, was sich seit dem letzten Mal geändert hat“. Stattdessen **schneiden Sie bei jeder Ausführung nach Periode (oder Version) aus**: Legen Sie `Period` im Betrachtungspunkt auf eine Workflow-Variable `{period}` statt auf einen festen Elementnamen fest, sodass jede Ausführung ihre eigene Zielperiode einsetzt und die Daten einer einzelnen Periode statt des gesamten Cubes abruft. Kombinieren Sie dies mit einem geplanten Workflow und einer Variable, die sich bei jeder Ausführung weiterbewegt, um eine inkrementelle Historie Periode für Periode aufzubauen.
 
+Eine Ausführung, die keine Daten zurückgibt – etwa weil für eine Periode noch nichts gebucht wurde –, leert die Zieltabelle und behält ihre Spalten samt Typen bei, sodass ein nachgelagerter Schritt, der `Value` summiert, weiter funktioniert. Das gilt auch, nachdem Sie die Abfrage so geändert haben, dass sie andere Dimensionen liest: Die neuen Spalten kommen mit der ersten Ausführung, die Daten zurückgibt. Die Ausnahme ist die erste Ausführung in eine neue Zieltabelle: Ohne Anhaltspunkt landet `Value` als Text und wird mit der ersten Ausführung, die Zahlen zurückgibt, numerisch.
+
 ## Vorschau
 
 Vor dem Speichern führt die **Vorschau** den aktuellen Ausschnitt gegen TM1 aus und zeigt die ersten Zeilen sowie die Zellenanzahl, begrenzt auf ein kleines Zeilenlimit, das unabhängig vom im Schritt konfigurierten Zeilenlimit gilt.
@@ -62,6 +64,10 @@ Das ist korrektes Verhalten: Die String-Zellen auf null zu setzen, würde Daten 
 Die **Vorschau** zeigt dieselben Details vor dem Speichern, und die Elementauswahl für den Betrachtungspunkt kennzeichnet den TM1-Typ jedes Elements (Numeric, String oder Consolidated), sodass ein String-Element sichtbar ist, bevor Sie es festlegen. Ein String-Element im Betrachtungspunkt festzulegen, wird nicht blockiert – es ist eine legitime Möglichkeit, einen Textmesswert zu lesen –, legt aber die gesamte Spalte `Value` als Text ab, da der Messwert im Betrachtungspunkt statt auf einer Achse liegt; in diesem Fall meldet die Warnung die Anzahlen ohne Nennung eines Elements, weil jedes Element auf den Achsen gleichermaßen nicht numerisch ist und keines den Ausschnitt unterscheidet.
 
 Um `Value` numerisch zu halten, schließen Sie das String-Element aus dem Ausschnitt aus oder fragen Sie die String-Messwerte und die numerischen Messwerte getrennt ab.
+
+## Not-a-Number- und unendliche Werte
+
+Gibt TM1 eine numerische Zelle als Not-a-Number oder unendlich zurück, landet die Zelle als null und `Value` bleibt numerisch, in jedem Warehouse.
 
 ## Funktionsgrenzen
 

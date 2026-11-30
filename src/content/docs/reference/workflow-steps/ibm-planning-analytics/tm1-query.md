@@ -46,6 +46,8 @@ Pin one member per dimension to bound the slice beyond what the view or MDX alre
 
 TM1 has no built-in change tracking, so there's no "give me only what changed since last time" call to make. The pattern instead is to **slice by period (or version)** on every run: pin `Period` in the point of view to a `{period}` workflow variable rather than a literal member name, so each run substitutes the run's own target period and pulls one period's worth of data instead of the whole cube. Combine this with a scheduled workflow and a variable that advances each run to build an incremental history one period at a time.
 
+A run that returns no data — a period with nothing posted yet, say — empties the target table and keeps its columns and their types, so a step downstream that sums `Value` keeps working. That holds even after you change the query to read other dimensions: the new columns arrive with the first run that returns data. The exception is the first run into a new target table: with nothing to go on, `Value` lands as text, and becomes numeric on the first run that returns numbers.
+
 ## Preview
 
 Before saving, **Preview** runs the current slice against TM1 and shows the first rows and a cell count, capped to a small row limit independent of whatever Row Limit the step itself is configured with.
@@ -61,6 +63,10 @@ This is correct handling: setting the string cells to null would lose data, fail
 **Preview** shows the same detail before you save, and the point-of-view member picker marks each element's TM1 type (Numeric, String, or Consolidated) so a String element is visible before you pin it. Pinning a String element in the point of view is not blocked — it is a legitimate way to read a text measure — but doing so lands the whole `Value` column as text, since the measure sits in the POV rather than on an axis; in that case the warning reports the counts without naming an element, because every member on the axes is equally non-numeric and none of them discriminates the slice.
 
 To keep `Value` numeric, exclude the String element from the slice, or query the String and numeric measures separately.
+
+## Not-a-Number and Infinite Values
+
+If TM1 returns a numeric cell as not-a-number or infinite, the cell lands as null and `Value` stays numeric, on every warehouse.
 
 ## Capability Limits
 

@@ -47,6 +47,8 @@ Fije un miembro por dimensión para acotar el segmento más allá de lo que la v
 
 TM1 no tiene seguimiento de cambios integrado, por lo que no existe una llamada del tipo “dame solo lo que cambió desde la última vez”. En su lugar, el patrón consiste en **segmentar por período (o versión)** en cada ejecución: fije `Period` en el punto de vista a una variable de flujo de trabajo `{period}` en lugar de a un nombre de miembro literal, de modo que cada ejecución sustituya el período de destino propio y obtenga los datos de un solo período en lugar de todo el cubo. Combínelo con un flujo de trabajo programado y una variable que avance en cada ejecución para construir un historial incremental período a período.
 
+Una ejecución que no devuelve datos (por ejemplo, un período en el que aún no se ha registrado nada) vacía la tabla de destino y conserva sus columnas y sus tipos, de modo que un paso posterior que sume `Value` sigue funcionando. Esto se mantiene incluso después de cambiar la consulta para leer otras dimensiones: las columnas nuevas llegan con la primera ejecución que devuelve datos. La excepción es la primera ejecución en una tabla de destino nueva: sin nada en lo que basarse, `Value` se guarda como texto y pasa a ser numérica en la primera ejecución que devuelve números.
+
 ## Vista previa
 
 Antes de guardar, **Vista previa** ejecuta el segmento actual en TM1 y muestra las primeras filas y un recuento de celdas, limitado a un número reducido de filas, independientemente del Límite de filas configurado en el propio paso.
@@ -62,6 +64,10 @@ Este es el tratamiento correcto: convertir las celdas de cadena en nulos haría 
 **Vista previa** muestra el mismo detalle antes de guardar, y el selector de miembros del punto de vista indica el tipo de TM1 de cada elemento (Numeric, String o Consolidated) para que un elemento de tipo cadena sea visible antes de fijarlo. No se impide fijar un elemento de tipo cadena en el punto de vista, ya que es una forma legítima de leer una medida de texto, pero al hacerlo toda la columna `Value` se guarda como texto, porque la medida está en el POV y no en un eje; en ese caso la advertencia informa de los recuentos sin nombrar ningún elemento, porque todos los miembros de los ejes son igualmente no numéricos y ninguno distingue el segmento.
 
 Para mantener `Value` numérica, excluya el elemento de tipo cadena del segmento o consulte por separado las medidas de tipo cadena y las numéricas.
+
+## Valores NaN (no es un número) e infinitos
+
+Si TM1 devuelve una celda numérica como NaN (no es un número) o como infinito, la celda se guarda como nulo y `Value` sigue siendo numérica, en cualquier almacén de datos.
 
 ## Límites de capacidad
 
