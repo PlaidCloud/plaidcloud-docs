@@ -47,6 +47,8 @@ Fixe um membro por dimensão para limitar o corte para além do que a vista ou o
 
 O TM1 não tem controlo de alterações integrado, pelo que não existe uma chamada do tipo "devolve apenas o que mudou desde a última vez". O padrão é, em vez disso, **cortar por período (ou versão)** em cada execução: fixe `Period` no ponto de vista a uma variável de fluxo de trabalho `{period}` em vez de um nome de membro literal, de modo que cada execução substitua o período de destino da própria execução e obtenha os dados de um período em vez de todo o cubo. Combine isto com um fluxo de trabalho agendado e uma variável que avança a cada execução para construir um histórico incremental, um período de cada vez.
 
+Uma execução que não devolve dados (por exemplo, um período em que ainda nada foi lançado) esvazia a tabela de destino e mantém as suas colunas e os respetivos tipos, pelo que um passo posterior que some `Value` continua a funcionar. Isto mantém-se mesmo depois de alterar a consulta para ler outras dimensões: as novas colunas chegam com a primeira execução que devolve dados. A exceção é a primeira execução para uma nova tabela de destino: sem nada em que se basear, `Value` é colocado como texto e passa a numérico na primeira execução que devolve números.
+
 ## Pré-visualização
 
 Antes de guardar, a **Pré-visualização** executa o corte atual no TM1 e mostra as primeiras linhas e uma contagem de células, limitada a um pequeno número de linhas, independente do Limite de linhas com que o próprio passo está configurado.
@@ -62,6 +64,10 @@ Este é o tratamento correto: definir as células de texto como nulas faria perd
 A **Pré-visualização** mostra o mesmo detalhe antes de guardar, e o seletor de membros do ponto de vista assinala o tipo TM1 de cada elemento (Numeric, String ou Consolidated), para que um elemento String seja visível antes de o fixar. Fixar um elemento String no ponto de vista não é bloqueado — é uma forma legítima de ler uma medida de texto —, mas fazê-lo coloca toda a coluna `Value` como texto, uma vez que a medida está no POV e não num eixo; nesse caso, o aviso indica as contagens sem nomear um elemento, porque todos os membros nos eixos são igualmente não numéricos e nenhum deles distingue o corte.
 
 Para manter `Value` numérico, exclua o elemento String do corte ou consulte separadamente as medidas de texto e as numéricas.
+
+## Valores NaN (não é um número) e infinitos
+
+Se o TM1 devolver uma célula numérica como NaN (não é um número) ou infinito, a célula é colocada como nula e `Value` mantém-se numérico, em qualquer data warehouse.
 
 ## Limitações de capacidade
 
