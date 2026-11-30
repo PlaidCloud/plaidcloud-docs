@@ -8,7 +8,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## Descrição
 
-Grava como o seu espaço de trabalho é usado em uma tabela do projeto. Use-a para acompanhar a adoção ao longo do tempo, relatar o uso por departamento ou equipe, criar seus próprios painéis ou sinalizar uma queda de atividade em um fluxo de trabalho agendado. Os números vêm dos mesmos dados de uso de [Relatórios de uso](/pt-br/administration/access/usage-reports/), e todo dataset abrange todas as áreas. **Atividade** inclui o uso de IA, sob a área `AI`. **Membros** e **Tendências** o deixam de fora de seus membros, eventos e minutos, como **Todas as áreas** faz nos Relatórios de uso.
+Grava como o seu espaço de trabalho é usado em uma tabela do projeto. Use-a para acompanhar a adoção ao longo do tempo, relatar o uso por departamento ou equipe, criar seus próprios painéis ou sinalizar uma queda de atividade em um fluxo de trabalho agendado. Os números vêm dos mesmos dados de uso de [Relatórios de uso](/pt-br/administration/access/usage-reports/), e todo dataset abrange todas as áreas, exceto IA. **Atividade** também inclui o uso de IA, sob a área `AI`. **Membros** e **Tendências** o deixam de fora de seus membros, eventos e minutos, como **Todas as áreas** faz nos Relatórios de uso.
 
 **Atividade** e **Membros** contêm a identidade do membro (ID de usuário, nome de usuário, e-mail, nome, sobrenome e grupos de segurança). A tabela de destino é uma tabela de projeto comum, e qualquer pessoa com acesso ao projeto pode lê-la: trate-a como trataria qualquer lista de membros. Cada execução que grava a tabela é registrada no Log de segurança.
 

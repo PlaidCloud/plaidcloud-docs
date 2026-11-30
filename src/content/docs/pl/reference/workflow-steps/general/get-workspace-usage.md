@@ -8,7 +8,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## Opis
 
-Zapisuje do tabeli projektu informacje o tym, jak jest używany Twój obszar roboczy. Użyj go, aby śledzić adopcję w czasie, raportować użycie według działu lub zespołu, tworzyć własne pulpity albo wykrywać spadek aktywności w zaplanowanym przepływie pracy. Wartości pochodzą z tych samych danych o użyciu co [Raporty użycia](/pl/administration/access/usage-reports/), a każdy zbiór danych obejmuje wszystkie obszary. **Aktywność** obejmuje użycie AI, w obszarze `AI`. **Członkowie** i **Trendy** pomijają je w swoich członkach, zdarzeniach i minutach, tak jak robi to **Wszystkie obszary** w Raportach użycia.
+Zapisuje do tabeli projektu informacje o tym, jak jest używany Twój obszar roboczy. Użyj go, aby śledzić adopcję w czasie, raportować użycie według działu lub zespołu, tworzyć własne pulpity albo wykrywać spadek aktywności w zaplanowanym przepływie pracy. Wartości pochodzą z tych samych danych o użyciu co [Raporty użycia](/pl/administration/access/usage-reports/), a każdy zbiór danych obejmuje wszystkie obszary poza AI. **Aktywność** obejmuje także użycie AI, w obszarze `AI`. **Członkowie** i **Trendy** pomijają je w swoich członkach, zdarzeniach i minutach, tak jak robi to **Wszystkie obszary** w Raportach użycia.
 
 Zbiory **Aktywność** i **Członkowie** zawierają tożsamość członka (identyfikator użytkownika, nazwę użytkownika, adres e-mail, imię, nazwisko i grupy zabezpieczeń). Tabela docelowa jest zwykłą tabelą projektu, więc może ją odczytać każdy, kto ma dostęp do projektu: traktuj ją tak samo jak każdą listę członków. Każde uruchomienie, które zapisuje tabelę, jest rejestrowane w Dziennik zabezpieczeń.
 
