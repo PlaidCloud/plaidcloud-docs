@@ -195,7 +195,7 @@ To test a numeric threshold, use a numerical comparison instead of **== (Equals)
 
 ## When a Condition Can't Be Evaluated
 
-A condition can fail to give an answer: the warehouse refuses its query, it has no comparison type, or the variable it checks doesn't exist. The step then fails with *This step's conditions could not be evaluated:* followed by the reason. It's handled like any other step error, so the step's retries and its **Action to perform on Error** apply. With **Continue** the workflow carries on, and with **Go To** it moves to the step you chose. A retry checks the conditions again, because the step never ran. See [Managing Step Errors](/guides/workflows/managing-step-errors/).
+A condition can fail to give an answer: the warehouse refuses its query, no comparison is selected for it, or the variable it checks doesn't exist. The step then fails with *This step's conditions could not be evaluated:* followed by the reason. It's handled like any other step error, so the step's retries and its **Action to perform on Error** apply. With **Continue** the workflow carries on, and with **Go To** it moves to the step you chose. A retry checks the conditions again, because the step never ran. See [Managing Step Errors](/guides/workflows/managing-step-errors/).
 
 ## Document Path Conditions
 
