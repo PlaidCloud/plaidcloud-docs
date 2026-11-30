@@ -196,7 +196,7 @@ Para testar um limite numérico, use uma comparação numérica em vez de **== (
 
 ## Quando uma condição não pode ser avaliada
 
-Uma condição pode não chegar a uma resposta: o warehouse recusa a consulta dela, ela não tem tipo de comparação ou a variável que ela verifica não existe. A etapa então falha com *Não foi possível avaliar as condições desta etapa:* seguido do motivo. Isso é tratado como qualquer outro erro de etapa, portanto as novas tentativas da etapa e a sua **Ação a executar em caso de erro** se aplicam. Com **Continuar**, o fluxo de trabalho segue em frente e, com **Ir para**, ele passa para a etapa que você escolheu. Uma nova tentativa verifica as condições de novo, porque a etapa nunca foi executada. Consulte [Gerenciar erros de etapas](/pt-br/guides/workflows/managing-step-errors/).
+Uma condição pode não chegar a uma resposta: o warehouse recusa a consulta dela, nenhuma comparação está selecionada para ela ou a variável que ela verifica não existe. A etapa então falha com *Não foi possível avaliar as condições desta etapa:* seguido do motivo. Isso é tratado como qualquer outro erro de etapa, portanto as novas tentativas da etapa e a sua **Ação a executar em caso de erro** se aplicam. Com **Continuar**, o fluxo de trabalho segue em frente e, com **Ir para**, ele passa para a etapa que você escolheu. Uma nova tentativa verifica as condições de novo, porque a etapa nunca foi executada. Consulte [Gerenciar erros de etapas](/pt-br/guides/workflows/managing-step-errors/).
 
 ## Condições de caminho de documento
 

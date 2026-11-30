@@ -196,7 +196,7 @@ Para testar um limiar numérico, utilize uma comparação numérica em vez de **
 
 ## Quando não é possível avaliar uma condição
 
-Uma condição pode não conseguir dar uma resposta: o warehouse recusa a sua consulta, a condição não tem tipo de comparação ou a variável que verifica não existe. O passo falha então com *This step's conditions could not be evaluated:* seguido do motivo. É tratado como qualquer outro erro de passo, pelo que se aplicam as novas tentativas do passo e a sua **Ação a executar em caso de erro**. Com **Continuar**, o fluxo de trabalho prossegue e, com **Ir para**, avança para o passo que escolheu. Uma nova tentativa verifica novamente as condições, porque o passo nunca chegou a ser executado. Consulte [Gerir erros de passos](/pt-pt/guides/workflows/managing-step-errors/).
+Uma condição pode não conseguir dar uma resposta: o warehouse recusa a sua consulta, não está selecionada nenhuma comparação para a condição ou a variável que verifica não existe. O passo falha então com *This step's conditions could not be evaluated:* seguido do motivo. É tratado como qualquer outro erro de passo, pelo que se aplicam as novas tentativas do passo e a sua **Ação a executar em caso de erro**. Com **Continuar**, o fluxo de trabalho prossegue e, com **Ir para**, avança para o passo que escolheu. Uma nova tentativa verifica novamente as condições, porque o passo nunca chegou a ser executado. Consulte [Gerir erros de passos](/pt-pt/guides/workflows/managing-step-errors/).
 
 ## Condições de caminho de documento
 

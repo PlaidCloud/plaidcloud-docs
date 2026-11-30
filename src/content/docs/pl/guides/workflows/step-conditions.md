@@ -196,7 +196,7 @@ Aby sprawdzić próg liczbowy, użyj porównania liczbowego zamiast **== (równa
 
 ## Gdy warunku nie można obliczyć
 
-Warunek może nie dać odpowiedzi: hurtownia danych odrzuca jego zapytanie, warunek nie ma typu porównania lub sprawdzana przez niego zmienna nie istnieje. Krok kończy się wtedy niepowodzeniem z komunikatem *This step's conditions could not be evaluated:*, po którym następuje przyczyna. Jest to obsługiwane jak każdy inny błąd kroku, więc obowiązują ponowienia kroku i jego ustawienie **Akcja do wykonania w razie błędu**. Przy **Kontynuuj** przepływ pracy działa dalej, a przy **Przejdź do** przechodzi do wybranego kroku. Ponowienie ponownie sprawdza warunki, ponieważ krok nigdy nie został uruchomiony. Zobacz [Zarządzanie błędami kroków](/pl/guides/workflows/managing-step-errors/).
+Warunek może nie dać odpowiedzi: hurtownia danych odrzuca jego zapytanie, dla warunku nie wybrano porównania lub sprawdzana przez niego zmienna nie istnieje. Krok kończy się wtedy niepowodzeniem z komunikatem *This step's conditions could not be evaluated:*, po którym następuje przyczyna. Jest to obsługiwane jak każdy inny błąd kroku, więc obowiązują ponowienia kroku i jego ustawienie **Akcja do wykonania w razie błędu**. Przy **Kontynuuj** przepływ pracy działa dalej, a przy **Przejdź do** przechodzi do wybranego kroku. Ponowienie ponownie sprawdza warunki, ponieważ krok nigdy nie został uruchomiony. Zobacz [Zarządzanie błędami kroków](/pl/guides/workflows/managing-step-errors/).
 
 ## Warunki ścieżki dokumentu
 

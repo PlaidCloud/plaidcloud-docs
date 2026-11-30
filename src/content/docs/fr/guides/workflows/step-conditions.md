@@ -189,7 +189,7 @@ Pour tester un seuil numérique, utilisez une comparaison numérique plutôt que
 
 ## Lorsqu'une condition ne peut pas être évaluée
 
-Une condition peut ne pas parvenir à donner de réponse : l'entrepôt refuse sa requête, elle n'a pas de type de comparaison, ou la variable qu'elle vérifie n'existe pas. L'étape échoue alors avec *This step's conditions could not be evaluated:* suivi de la raison. Cet échec est traité comme toute autre erreur d'étape : les nouvelles tentatives de l'étape et son paramètre **Action à effectuer en cas d'erreur** s'appliquent. Avec **Continuer**, le workflow poursuit son exécution, et avec **Aller à**, il passe à l'étape que vous avez choisie. Une nouvelle tentative vérifie de nouveau les conditions, car l'étape ne s'est jamais exécutée. Consultez [Gérer les erreurs d'étape](/fr/guides/workflows/managing-step-errors/).
+Une condition peut ne pas parvenir à donner de réponse : l'entrepôt refuse sa requête, aucune comparaison n'est sélectionnée pour elle, ou la variable qu'elle vérifie n'existe pas. L'étape échoue alors avec *This step's conditions could not be evaluated:* suivi de la raison. Cet échec est traité comme toute autre erreur d'étape : les nouvelles tentatives de l'étape et son paramètre **Action à effectuer en cas d'erreur** s'appliquent. Avec **Continuer**, le workflow poursuit son exécution, et avec **Aller à**, il passe à l'étape que vous avez choisie. Une nouvelle tentative vérifie de nouveau les conditions, car l'étape ne s'est jamais exécutée. Consultez [Gérer les erreurs d'étape](/fr/guides/workflows/managing-step-errors/).
 
 ## Conditions de chemin de document
 

@@ -196,7 +196,7 @@ Um einen numerischen Schwellenwert zu prüfen, verwenden Sie statt **== (Gleich)
 
 ## Wenn eine Bedingung nicht ausgewertet werden kann
 
-Eine Bedingung kann ohne Antwort bleiben: Das Warehouse lehnt ihre Abfrage ab, sie hat keinen Vergleichstyp, oder die Variable, die sie prüft, existiert nicht. Der Schritt schlägt dann mit *This step's conditions could not be evaluated:* fehl, gefolgt vom Grund. Das wird wie jeder andere Schrittfehler behandelt, sodass die Wiederholungsversuche des Schritts und seine **Aktion bei einem Fehler** gelten. Mit **Fortfahren** läuft der Workflow weiter, und mit **Gehe zu** wechselt er zu dem von Ihnen gewählten Schritt. Ein Wiederholungsversuch prüft die Bedingungen erneut, weil der Schritt nie ausgeführt wurde. Siehe [Schrittfehler verwalten](/de/guides/workflows/managing-step-errors/).
+Eine Bedingung kann ohne Antwort bleiben: Das Warehouse lehnt ihre Abfrage ab, für sie ist kein Vergleich ausgewählt, oder die Variable, die sie prüft, existiert nicht. Der Schritt schlägt dann mit *This step's conditions could not be evaluated:* fehl, gefolgt vom Grund. Das wird wie jeder andere Schrittfehler behandelt, sodass die Wiederholungsversuche des Schritts und seine **Aktion bei einem Fehler** gelten. Mit **Fortfahren** läuft der Workflow weiter, und mit **Gehe zu** wechselt er zu dem von Ihnen gewählten Schritt. Ein Wiederholungsversuch prüft die Bedingungen erneut, weil der Schritt nie ausgeführt wurde. Siehe [Schrittfehler verwalten](/de/guides/workflows/managing-step-errors/).
 
 ## Dokumentpfad-Bedingungen
 

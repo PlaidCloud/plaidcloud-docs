@@ -195,7 +195,7 @@ Para comprobar un umbral numérico, use una comparación numérica en lugar de *
 
 ## Cuando una condición no se puede evaluar
 
-Una condición puede no dar una respuesta: el almacén rechaza su consulta, no tiene tipo de comparación o la variable que comprueba no existe. El paso falla entonces con *This step's conditions could not be evaluated:* seguido del motivo. Se trata como cualquier otro error del paso, por lo que se aplican los reintentos del paso y su **Acción que se realizará en caso de error**. Con **Continuar** el flujo de trabajo sigue adelante, y con **Ir a** pasa al paso que usted eligió. Un reintento vuelve a comprobar las condiciones, porque el paso nunca se ejecutó. Consulte [Administrar errores de pasos](/es/guides/workflows/managing-step-errors/).
+Una condición puede no dar una respuesta: el almacén rechaza su consulta, no tiene ninguna comparación seleccionada o la variable que comprueba no existe. El paso falla entonces con *This step's conditions could not be evaluated:* seguido del motivo. Se trata como cualquier otro error del paso, por lo que se aplican los reintentos del paso y su **Acción que se realizará en caso de error**. Con **Continuar** el flujo de trabajo sigue adelante, y con **Ir a** pasa al paso que usted eligió. Un reintento vuelve a comprobar las condiciones, porque el paso nunca se ejecutó. Consulte [Administrar errores de pasos](/es/guides/workflows/managing-step-errors/).
 
 ## Condiciones de ruta de documento
 
