@@ -14,6 +14,8 @@ Zapisuje plik z konta dokumentów PlaidCloud w zdalnym systemie plików przez ag
 
 Agent odbiera plik z PlaidCloud i zapisuje go w skonfigurowanej lokalizacji docelowej.
 
+Gdy pod ścieżką do eksportu nie ma pliku ani folderu, krok nie wysyła niczego do agenta i kończy się ostrzeżeniem, które wskazuje tę ścieżkę.
+
 
 ## Przykłady
 

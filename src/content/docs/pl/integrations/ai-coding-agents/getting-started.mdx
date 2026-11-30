@@ -38,13 +38,13 @@ Katalog obejmuje większość codziennych potrzeb agenta:
 - **Dzienniki przepływów pracy i śledzenie uruchomień** — `workflow_logs`, `workflow_run_status`, `workflow_job_track`. `workflow_describe` z `include=['run_insight']` pokazuje, na co poszedł czas uruchomienia i które kroki działały wolniej lub szybciej niż wynika z ich własnej historii; zobacz [Run Insight](/pl/guides/workflows/run-a-workflow/#dla-asystentów-ai-i-interfejsu-rest-api).
 - **Data Foundation** — `project_describe(include=['foundation'])` odczytuje, na jakim etapie jest projekt, a z `explain=` wyjaśnia wartość z jego sprawozdań, a `project_upsert` odpowiada na jego pytania: zobacz [Data Foundation dla agentów](../data-foundation/).
 
-Każde narzędzie zwraca jednolitą kopertę `{ok, data, next_cursor?, total?}`; błędy używają `{ok: false, error: {code, retryable, message, hint?}}`. Mutacje akceptują `dry_run=True` w celu weryfikacji planu bez zapisu.
+Każde narzędzie zwraca jednolitą kopertę `{ok, data, next_cursor?, total?}`; błędy używają `{ok: false, error: {code, retryable, message, hint?}}`. Mutacje akceptują `dry_run=True` w celu weryfikacji planu bez zapisu. Przebieg próbny `table_upsert`, `workflow_upsert`, `step_upsert`, `project_upsert`, `dimension_upsert`, `editor_upsert`, `udf_upsert`, `view_upsert`, `connection_upsert` lub `reconciliation_upsert` odrzuca to, co odrzuciłoby rzeczywiste wywołanie: aktualizację czegoś, co nie istnieje, lub nieaktualny `if_match`. Przebieg próbny nadal niczego nie zapisuje.
 
 ### Utrzymywanie małych wyników
 
 Wyniki narzędzi są największym pojedynczym konsumentem kontekstu agenta, dlatego narzędzia find i describe domyślnie zwracają niewielki wycinek i pozwalają go poszerzyć:
 
-- **Wiersze.** Find zwraca 25 dopasowań na stronę (`step_find` zwraca 50). Strona obcięta przez limit ustawia `next_cursor`, a narzędzia find dodatkowo wskazują obciętą listę w `truncated` — każde z nich oznacza „jest więcej”, a nie „to wszystko”. `total` zawsze podaje pełną liczbę. Zwiększ `limit` lub przeglądaj strony za pomocą kursora.
+- **Wiersze.** Find zwraca 25 dopasowań na stronę (`step_find` zwraca 50). Strona obcięta przez limit ustawia `next_cursor` i wskazuje obciętą listę w `truncated` — każde z nich oznacza, że jest więcej do pobrania, a nie że to już wszystko. `total` zawsze podaje pełną liczbę. Zwiększ `limit` lub przeglądaj strony za pomocą kursora. Strona zawiera najwyżej 100 wierszy: wyższy `limit` zwraca 100 wierszy z `next_cursor`, a `limit` mniejszy niż 1 jest odrzucany. Narzędzia find ERP zachowują własne rozmiary stron. `workflow_logs` zwraca dziennik przepływu pracy w ten sam sposób, po 25 wpisów na stronę.
 - **Kolumny.** Przekaż `fields=['id', 'name', 'update_time']`, aby otrzymać tylko te kolumny. Nazwa pola, która nie występuje w żadnym rekordzie, jest błędem z listą dostępnych pól, a nie cichym pominięciem — dzięki temu literówka kończy się wyraźnym błędem, a nie po cichu zwraca mniej, niż poproszono. Narzędzia oferujące wyselekcjonowane zestawy przyjmują też `field_set='minimal' | 'default' | 'full'`; wywołaj `mcp_introspect`, aby zobaczyć, jakie parametry akceptuje dane narzędzie.
 - **Liczniki.** `count_only=True` określa rozmiar zbioru wyników bez jego pobierania.
 
@@ -54,7 +54,9 @@ Parametr `spec` przyjmowany przez narzędzie, na przykład dla `project_upsert` 
 
 ### Grupowanie żądań
 
-`mcp_batch` łączy kilka wywołań narzędzi w jedno żądanie. Przyjmuje najwyżej 100 wywołań, uruchamia ograniczoną ich liczbę naraz i nie może być zagnieżdżony w innym `mcp_batch` ani w recepturze — zamiast tego wypisz wywołania w jednej płaskiej partii, co nie kosztuje więcej. Partia przekraczająca limit jest odrzucana z komunikatem wskazującym limit, zamiast być po cichu przycinana; limit ogranicza pracę, którą może zainicjować pojedyncze żądanie, a nie łączną ilość pracy, więc większe zadanie podziel na kilka partii.
+`mcp_batch` łączy kilka wywołań narzędzi w jedno żądanie. Przyjmuje najwyżej 100 wywołań, uruchamia ograniczoną ich liczbę naraz, gdy każde wywołanie dotyczy narzędzia do odczytu, i nie może być zagnieżdżony w innym `mcp_batch` ani w recepturze — zamiast tego wypisz wywołania w jednej płaskiej partii, co nie kosztuje więcej. Partia przekraczająca limit jest odrzucana z komunikatem wskazującym limit, zamiast być po cichu przycinana; limit ogranicza pracę, którą może zainicjować pojedyncze żądanie, a nie łączną ilość pracy, więc większe zadanie podziel na kilka partii.
+
+Partia z wywołaniem dowolnego innego narzędzia uruchamia wywołania pojedynczo, po kolei, a z `stop_on_error` zatrzymuje się przy pierwszym niepowodzeniu. Pole `parallel` w wyniku informuje, w jaki sposób partia została uruchomiona.
 
 Receptura `paginate_through_listing` zatrzymuje się po 200 stronach, niezależnie od tego, jak wysoką wartość `max_pages` przekażesz, i zgłasza `partial: true`, gdy zatrzyma się wcześniej. Dzięki temu i limitowi `max_items` pojedyncze wywołanie paginacji zawsze się kończy.
 

@@ -38,13 +38,13 @@ O catálogo abrange a maior parte da superfície quotidiana de que um agente pre
 - **Registos de fluxos de trabalho e acompanhamento de execuções** — `workflow_logs`, `workflow_run_status`, `workflow_job_track`. `workflow_describe` com `include=['run_insight']` mostra onde foi gasto o tempo de uma execução e que passos foram mais lentos ou mais rápidos do que o seu próprio histórico; consulte [Run Insight](/pt-pt/guides/workflows/run-a-workflow/#para-assistentes-de-ia-e-a-api-rest).
 - **Data Foundation** — `project_describe(include=['foundation'])` lê a situação de um projeto e, com `explain=`, explica um valor das suas demonstrações financeiras, e `project_upsert` responde às suas perguntas: consulte [Data Foundation para agentes](../data-foundation/).
 
-Cada ferramenta devolve um envelope uniforme `{ok, data, next_cursor?, total?}`; as falhas utilizam `{ok: false, error: {code, retryable, message, hint?}}`. As mutações aceitam `dry_run=True` para validação sem escrita.
+Cada ferramenta devolve um envelope uniforme `{ok, data, next_cursor?, total?}`; as falhas utilizam `{ok: false, error: {code, retryable, message, hint?}}`. As mutações aceitam `dry_run=True` para validação sem escrita. Uma execução de teste de `table_upsert`, `workflow_upsert`, `step_upsert`, `project_upsert`, `dimension_upsert`, `editor_upsert`, `udf_upsert`, `view_upsert`, `connection_upsert` ou `reconciliation_upsert` recusa o que a chamada real recusaria: uma atualização de algo que não existe ou um `if_match` desatualizado. Uma execução de teste continua a não escrever nada.
 
 ### Manter os resultados pequenos
 
 Os resultados das ferramentas são o maior consumidor individual do contexto de um agente, pelo que as ferramentas find e describe devolvem por predefinição uma fatia modesta e permitem alargá-la:
 
-- **Linhas.** Um find devolve 25 correspondências por página (`step_find` devolve 50). Uma página limitada define `next_cursor` e as ferramentas find indicam adicionalmente a lista truncada em `truncated` — qualquer um dos dois significa "há mais", não "são todas". `total` indica sempre a contagem completa. Aumente `limit` ou pagine com o cursor.
+- **Linhas.** Um find devolve 25 correspondências por página (`step_find` devolve 50). Uma página limitada define `next_cursor` e indica a lista truncada em `truncated` — qualquer um dos dois significa que há mais para obter, não que já tem todas. `total` indica sempre a contagem completa. Aumente `limit` ou pagine com o cursor. Uma página contém no máximo 100 linhas: um `limit` superior devolve 100 com um `next_cursor`, e um `limit` inferior a 1 é recusado. As ferramentas find de ERP mantêm os seus próprios tamanhos de página. `workflow_logs` devolve o registo de um fluxo de trabalho da mesma forma, 25 entradas por página.
 - **Colunas.** Passe `fields=['id', 'name', 'update_time']` para obter apenas essas colunas. Um nome de campo que não aparece em nenhum registo é um erro que lista os campos disponíveis, e não uma omissão silenciosa — assim, um erro de escrita falha de forma visível em vez de devolver discretamente menos do que pediu. As ferramentas que oferecem conjuntos selecionados também aceitam `field_set='minimal' | 'default' | 'full'`; chame `mcp_introspect` para ver os parâmetros que uma determinada ferramenta aceita.
 - **Contagens.** `count_only=True` dimensiona um conjunto de resultados sem o obter.
 
@@ -54,7 +54,9 @@ O `spec` que uma ferramenta recebe, como o de `project_upsert` ou `workflow_upse
 
 ### Agrupar pedidos
 
-`mcp_batch` agrupa várias chamadas de ferramentas num único pedido. Aceita no máximo 100 chamadas, executa um número limitado delas de cada vez e não pode ser aninhado dentro de outro `mcp_batch` nem de uma receita — liste as chamadas num único lote plano, o que não custa mais a enviar. Um lote acima do limite é recusado com uma mensagem que o indica, em vez de ser discretamente reduzido; o limite restringe o trabalho que um único pedido pode iniciar, não o total que pode fazer, pelo que deve dividir uma tarefa maior por vários lotes.
+`mcp_batch` agrupa várias chamadas de ferramentas num único pedido. Aceita no máximo 100 chamadas, executa um número limitado delas de cada vez quando todas as chamadas são a ferramentas de leitura e não pode ser aninhado dentro de outro `mcp_batch` nem de uma receita — liste as chamadas num único lote plano, o que não custa mais a enviar. Um lote acima do limite é recusado com uma mensagem que o indica, em vez de ser discretamente reduzido; o limite restringe o trabalho que um único pedido pode iniciar, não o total que pode fazer, pelo que deve dividir uma tarefa maior por vários lotes.
+
+Um lote com uma chamada a qualquer outra ferramenta executa as suas chamadas uma de cada vez, por ordem, e com `stop_on_error` para na primeira falha. O campo `parallel` do resultado indica de que forma o lote foi executado.
 
 A receita `paginate_through_listing` pára após 200 páginas, por mais alto que seja o `max_pages` que lhe passe, e comunica `partial: true` quando pára antes do fim. Entre isso e o seu limite `max_items`, uma única chamada de paginação termina sempre.
 

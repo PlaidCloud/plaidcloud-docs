@@ -178,6 +178,26 @@ W polu **Variable or Table Field** wpisz nazwę pola z wyboru tabeli. Wybierz ty
 
 Na karcie **Wybór danych tabeli** wybierz tabelę i uzupełnij sekcję mapowania danych, podając co najmniej pole użyte w porównaniu warunku.
 
+## Jak porównywane są wartości tabeli
+
+**Sprawdź liczbę wierszy tabeli** i **Sprawdź wartość zapytania** porównują wartość odczytaną z tabeli z wprowadzoną wartością.
+
+- **Liczba wierszy obejmuje każdy wiersz**, który zachowuje filtr warunku, w tym wiersze, których pierwsza kolumna jest pusta.
+- **Porównania tekstowe porównują tekst.** Przy **== (równa się)**, **!= (nie równa się)**, **Zawiera**, **Nie zawiera**, **Zaczyna się od** i **Kończy się na** liczba z tabeli jest porównywana jako jej tekst. Dlatego **== (równa się)** `5` pasuje do liczby całkowitej 5, a **Zawiera** `20` pasuje do 2026. Data jest odczytywana jako `2026-11-30`. Data i godzina bez strefy czasowej jest odczytywana jako `2026-11-30T09:30:00+00:00`.
+- **Porównania liczbowe porównują liczby.** **> (liczbowo większe niż)**, **< (liczbowo mniejsze niż)**, **>= (liczbowo większe lub równe)** i **<= (liczbowo mniejsze lub równe)** porównują dwie liczby jako liczby. Dwie daty są porównywane według pierwszych dziesięciu znaków, więc data i godzina jest porównywana według daty. Wszystko inne jest porównywane jako tekst.
+
+Niektóre liczby nie są odczytywane tak, jak można by je wpisać:
+
+- **Liczba zmiennoprzecinkowa zachowuje separator dziesiętny.** Kolumna typu float zawierająca 5 jest odczytywana jako `5.0`, więc **== (równa się)** `5` do niej nie pasuje, a **== (równa się)** `5.0` pasuje.
+- **Zero dziesiętne jest odczytywane jako `0` niezależnie od skali.** **== (równa się)** `0.00` do niego nie pasuje, a **== (równa się)** `0` pasuje. Liczba dziesiętna różna od zera zachowuje skalę, więc 1.50 jest odczytywane jako `1.50`.
+- **Liczba całkowita zbyt duża dla 64 bitów jest odczytywana jako jej cyfry,** tak samo jak każda inna liczba całkowita.
+
+Aby sprawdzić próg liczbowy, użyj porównania liczbowego zamiast **== (równa się)**.
+
+## Gdy warunku nie można obliczyć
+
+Warunek może nie dać odpowiedzi: hurtownia danych odrzuca jego zapytanie, warunek nie ma typu porównania lub sprawdzana przez niego zmienna nie istnieje. Krok kończy się wtedy niepowodzeniem z komunikatem *This step's conditions could not be evaluated:*, po którym następuje przyczyna. Jest to obsługiwane jak każdy inny błąd kroku, więc obowiązują ponowienia kroku i jego ustawienie **Akcja do wykonania w razie błędu**. Przy **Kontynuuj** przepływ pracy działa dalej, a przy **Przejdź do** przechodzi do wybranego kroku. Ponowienie ponownie sprawdza warunki, ponieważ krok nigdy nie został uruchomiony. Zobacz [Zarządzanie błędami kroków](/pl/guides/workflows/managing-step-errors/).
+
 ## Warunki ścieżki dokumentu
 
 Jeśli warunek sprawdza, czy plik istnieje, wymaga to wybrania konta dokumentów i podania ścieżki dokumentu do sprawdzenia na karcie **Ścieżka dokumentu**. Folder pod tą ścieżką jest traktowany jako brakujący, ponieważ sprawdzany jest plik.

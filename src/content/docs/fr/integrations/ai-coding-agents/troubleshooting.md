@@ -74,13 +74,13 @@ Solution : indiquez explicitement le tenant dans votre invite (« dans le tenan
 
 La surface REST de PlaidCloud est limitée en nombre de requêtes par minute, par le même intergiciel que celui qui précède l'interface. Les appels MCP partagent cette limite. Si un agent envoie une longue rafale d'appels `find` (par exemple pour énumérer tous les projets, workflows et étapes), vous risquez d'atteindre la limite. Utilisez la pagination (`cursor`, `limit`) et `count_only=True` pour estimer la taille, plutôt que de récupérer l'ensemble des résultats.
 
-Notez qu'un find renvoie 25 lignes par page par défaut (`step_find` en renvoie 50) : énumérer un grand ensemble coûte donc plus d'appels qu'auparavant. Augmentez `limit` pour un balayage volontaire plutôt que de paginer à la valeur par défaut. À l'inverse, si vous atteignez régulièrement la limite, `count_only=True` et une projection `fields=[...]` plus ciblée signifient généralement que vous n'aviez pas besoin du balayage.
+Notez qu'un find renvoie 25 lignes par page par défaut (`step_find` en renvoie 50) : énumérer un grand ensemble coûte donc plus d'appels qu'auparavant. Augmentez `limit`, jusqu'à 100 lignes par page, pour un balayage volontaire plutôt que de paginer à la valeur par défaut. À l'inverse, si vous atteignez régulièrement la limite, `count_only=True` et une projection `fields=[...]` plus ciblée signifient généralement que vous n'aviez pas besoin du balayage.
 
 ## Une liste semble courte, ou un agent dit « c'est tout »
 
 Symptôme : un find a renvoyé moins de lignes que prévu, ou l'agent a conclu qu'un projet comptait 25 tables alors qu'il en compte 300.
 
-Solution : examinez l'enveloppe. Une page tronquée renseigne `next_cursor`, et un outil find nomme aussi la liste tronquée dans `truncated` : l'un comme l'autre signifie qu'il reste des résultats à récupérer. `total` indique le nombre complet dans tous les cas ; comparez-le aux lignes obtenues. Demandez à l'agent de paginer avec le curseur, ou de relancer avec une valeur de `limit` plus élevée.
+Solution : examinez l'enveloppe. Une page tronquée renseigne `next_cursor`, et la réponse nomme aussi la liste tronquée dans `truncated` : l'un comme l'autre signifie qu'il reste des résultats à récupérer. `total` indique le nombre complet dans tous les cas ; comparez-le aux lignes obtenues. Demandez à l'agent de paginer avec le curseur, ou de relancer avec une valeur de `limit` plus élevée.
 
 ## Un résultat ressemble à `{"_fmt": "cols", ...}`
 

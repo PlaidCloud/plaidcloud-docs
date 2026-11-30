@@ -177,6 +177,26 @@ En **Variable or Table Field** escriba el nombre del campo de la selección de t
 
 En la pestaña **Selección de datos de la tabla**, seleccione la tabla y complete la sección de asignación de datos con al menos el campo al que hace referencia la comparación de la condición.
 
+## Cómo se comparan los valores de la tabla
+
+**Comprobar recuento de filas de la tabla** y **Comprobar valor de consulta** comparan un valor leído de la tabla con el valor que usted introduce.
+
+- **Un recuento de filas cuenta todas las filas** que conserva el filtro de la condición, incluidas las filas cuya primera columna está vacía.
+- **Las comparaciones de texto comparan texto.** Con **== (igual a)**, **!= (distinto de)**, **Contiene**, **No contiene**, **Comienza por** y **Termina en**, un número de la tabla se compara como su texto. Así, **== (igual a)** `5` coincide con un número entero 5, y **Contiene** `20` coincide con 2026. Una fecha se lee como `2026-11-30`. Una fecha y hora sin zona horaria se lee como `2026-11-30T09:30:00+00:00`.
+- **Las comparaciones numéricas comparan números.** **> (mayor que numérico)**, **< (menor que numérico)**, **>= (mayor o igual que numérico)** y **<= (menor o igual que numérico)** comparan dos números como números. Dos fechas se comparan por sus diez primeros caracteres, por lo que una fecha y hora se compara por su fecha. Todo lo demás se compara como texto.
+
+Algunos números no se leen como usted podría escribirlos:
+
+- **Un número de coma flotante conserva su separador decimal.** Una columna de tipo float que contiene 5 se lee como `5.0`, por lo que **== (igual a)** `5` no coincide con ella, y **== (igual a)** `5.0` sí.
+- **Un cero decimal se lee como `0`, sea cual sea su escala.** **== (igual a)** `0.00` no coincide con él, y **== (igual a)** `0` sí. Un decimal distinto de cero conserva su escala, por lo que 1.50 se lee como `1.50`.
+- **Un número entero demasiado grande para 64 bits se lee como sus dígitos,** igual que cualquier otro número entero.
+
+Para comprobar un umbral numérico, use una comparación numérica en lugar de **== (igual a)**.
+
+## Cuando una condición no se puede evaluar
+
+Una condición puede no dar una respuesta: el almacén rechaza su consulta, no tiene tipo de comparación o la variable que comprueba no existe. El paso falla entonces con *This step's conditions could not be evaluated:* seguido del motivo. Se trata como cualquier otro error del paso, por lo que se aplican los reintentos del paso y su **Acción que se realizará en caso de error**. Con **Continuar** el flujo de trabajo sigue adelante, y con **Ir a** pasa al paso que usted eligió. Un reintento vuelve a comprobar las condiciones, porque el paso nunca se ejecutó. Consulte [Administrar errores de pasos](/es/guides/workflows/managing-step-errors/).
+
 ## Condiciones de ruta de documento
 
 Si la condición comprueba si existe un archivo, es necesario elegir la cuenta de documentos y especificar la ruta del documento que se va a comprobar en la pestaña **Ruta del documento**. Una carpeta en esa ruta se considera inexistente, porque la comprobación es de un archivo.

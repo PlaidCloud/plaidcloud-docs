@@ -178,6 +178,26 @@ Tragen Sie unter **Variable or Table Field** den Feldnamen aus der Tabellenauswa
 
 Wählen Sie auf der Registerkarte **Tabellendatenauswahl** die Tabelle aus und füllen Sie den Abschnitt für die Datenzuordnung aus, mindestens mit dem Feld, auf das sich der Bedingungsvergleich bezieht.
 
+## Wie Tabellenwerte verglichen werden
+
+**Zeilenanzahl der Tabelle prüfen** und **Abfragewert prüfen** vergleichen einen aus der Tabelle gelesenen Wert mit dem Wert, den Sie eingeben.
+
+- **Eine Zeilenanzahl zählt jede Zeile**, die der Filter der Bedingung behält, einschließlich Zeilen, deren erste Spalte leer ist.
+- **Die Textvergleiche vergleichen Text.** Bei **== (Gleich)**, **!= (Ungleich)**, **Enthält**, **Enthält nicht**, **Beginnt mit** und **Endet mit** wird eine Zahl aus der Tabelle als ihr Text verglichen. So passt **== (Gleich)** `5` auf eine ganze Zahl 5 und **Enthält** `20` auf 2026. Ein Datum wird als `2026-11-30` gelesen. Ein Datum mit Uhrzeit ohne Zeitzone wird als `2026-11-30T09:30:00+00:00` gelesen.
+- **Die numerischen Vergleiche vergleichen Zahlen.** **> (Numerisch größer als)**, **< (Numerisch kleiner als)**, **>= (Numerisch größer oder gleich)** und **<= (Numerisch kleiner oder gleich)** vergleichen zwei Zahlen als Zahlen. Zwei Datumswerte werden anhand ihrer ersten zehn Zeichen verglichen, sodass ein Datum mit Uhrzeit nach seinem Datum verglichen wird. Alles andere wird als Text verglichen.
+
+Manche Zahlen werden nicht so gelesen, wie Sie sie vielleicht eingeben würden:
+
+- **Eine Gleitkommazahl behält ihren Dezimalpunkt.** Eine Float-Spalte mit dem Wert 5 wird als `5.0` gelesen, daher passt **== (Gleich)** `5` nicht darauf, **== (Gleich)** `5.0` dagegen schon.
+- **Eine dezimale Null wird unabhängig von ihrer Skalierung als `0` gelesen.** **== (Gleich)** `0.00` passt nicht darauf, **== (Gleich)** `0` dagegen schon. Eine Dezimalzahl ungleich null behält ihre Skalierung, sodass 1,50 als `1.50` gelesen wird.
+- **Eine ganze Zahl, die für 64 Bit zu groß ist, wird als ihre Ziffern gelesen,** genau wie jede andere ganze Zahl.
+
+Um einen numerischen Schwellenwert zu prüfen, verwenden Sie statt **== (Gleich)** einen numerischen Vergleich.
+
+## Wenn eine Bedingung nicht ausgewertet werden kann
+
+Eine Bedingung kann ohne Antwort bleiben: Das Warehouse lehnt ihre Abfrage ab, sie hat keinen Vergleichstyp, oder die Variable, die sie prüft, existiert nicht. Der Schritt schlägt dann mit *This step's conditions could not be evaluated:* fehl, gefolgt vom Grund. Das wird wie jeder andere Schrittfehler behandelt, sodass die Wiederholungsversuche des Schritts und seine **Aktion bei einem Fehler** gelten. Mit **Fortfahren** läuft der Workflow weiter, und mit **Gehe zu** wechselt er zu dem von Ihnen gewählten Schritt. Ein Wiederholungsversuch prüft die Bedingungen erneut, weil der Schritt nie ausgeführt wurde. Siehe [Schrittfehler verwalten](/de/guides/workflows/managing-step-errors/).
+
 ## Dokumentpfad-Bedingungen
 
 Wenn die Bedingung prüft, ob eine Datei vorhanden ist, müssen Sie das Dokumentenkonto auswählen und auf der Registerkarte **Dokumentpfad** den zu prüfenden Dokumentpfad angeben. Ein Ordner unter diesem Pfad gilt als fehlend, weil die Prüfung einer Datei gilt.
