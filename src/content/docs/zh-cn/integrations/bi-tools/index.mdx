@@ -128,6 +128,20 @@ BI 数据源客户端以其所有者（即创建它的人）的身份读取：
 | 密码 | 客户端密钥，或令牌 | 客户端密钥，或令牌 |
 | 项目 | 地址的一部分 | `project_id` 连接属性 |
 
+## 每个凭据的限制
+
+每个凭据有两项限制，使一个工具无法占用整个数据源。凭据指一个 BI 数据源客户端，或某位成员的所有[个人访问令牌](#使用个人访问令牌登录)合在一起，因此新增令牌不会增加限额。
+
+- **同时读取数：** 8。第 9 个读取会被拒绝，直到其他读取之一结束。[分页的 OData 读取](/zh-cn/integrations/bi-tools/odata/#分页提供的表)的每一页在读取期间都算作一次读取。
+- **每日行数：** 1,000,000,000，从 00:00 UTC 起计。凭据读取到该行数后，其下一次读取会被拒绝，直到 00:00 UTC。已在运行的读取绝不会被中断，因此凭据可能超出限额，超出量为这些读取随后返回的行数。该限制也不会拒绝首页已获准的分页 OData 读取的下一页，或该页的一次重试；此后再次请求的页面会像新读取一样被拒绝。
+
+这些是默认值，除非 PlaidCloud 支持团队已为您的工作区设置了其他值，否则适用。被拒绝的读取会收到以下消息之一。OData 以状态 429 和 `Retry-After` 标头发送该消息，Flight SQL 则以 UNAVAILABLE 发送。
+
+| 消息 | 操作 |
+| --- | --- |
+| This BI feed client is already running 8 reads, the most it may run at once. Try again in 30 seconds.<br />Your personal access tokens are already running 8 reads, the most they may run at once. Try again in 30 seconds. | 请在该凭据的某次读取结束后重试。 |
+| This BI feed client has read its limit of 1,000,000,000 rows for today. It can read again from 00:00 UTC.<br />Your personal access tokens have read their limit of 1,000,000,000 rows for today. They can read again from 00:00 UTC. | 请在 00:00 UTC 之后重试。 |
+
 ## 工具无法登录或看不到表时
 
 如果工具完全无法访问数据源，请请求 PlaidCloud 支持团队检查工作区是否已开启外部数据库访问，并允许该工具所连接的地址。连接成功后，以下消息会说明问题所在：
