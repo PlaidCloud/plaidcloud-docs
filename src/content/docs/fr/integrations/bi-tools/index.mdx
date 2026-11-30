@@ -128,6 +128,20 @@ Copiez les adresses depuis la carte **Clients de flux BI** du projet plutôt que
 | Mot de passe | Le secret du client, ou le jeton | Le secret du client, ou le jeton |
 | Projet | Partie de l'adresse | La propriété de connexion `project_id` |
 
+## Limites de chaque identifiant
+
+Chaque identifiant a deux limites, afin qu'un seul outil ne puisse pas accaparer tout le flux. Un identifiant est un client de flux BI, ou l'ensemble des [jetons d'accès personnels](#se-connecter-avec-un-jeton-daccès-personnel) d'un même membre : un nouveau jeton ne leur ajoute donc rien.
+
+- **Lectures simultanées :** 8. Une neuvième est refusée tant que l'une des autres n'est pas terminée. Chaque page d'une [lecture OData paginée](/fr/integrations/bi-tools/odata/#tables-servies-par-pages) compte comme une lecture pendant qu'elle est lue.
+- **Lignes par jour :** 1 000 000 000, à partir de 00:00 UTC. Lorsqu'un identifiant a lu ce nombre de lignes, sa lecture suivante est refusée jusqu'à 00:00 UTC. Une lecture déjà en cours n'est jamais interrompue : un identifiant peut donc dépasser la limite de ce que ces lectures renvoient encore. La limite ne refuse pas non plus la page suivante d'une lecture OData paginée dont elle a laissé passer la première page, ni un seul nouvel essai de cette page ; une page demandée de nouveau après cela est refusée, comme une nouvelle lecture.
+
+Ce sont les valeurs par défaut, et elles s'appliquent sauf si l'assistance PlaidCloud en a défini d'autres pour votre espace de travail. Une lecture refusée reçoit l'un de ces messages. OData l'envoie avec le statut 429 et un en-tête `Retry-After`, et Flight SQL avec le code UNAVAILABLE.
+
+| Message | Que faire |
+| --- | --- |
+| This BI feed client is already running 8 reads, the most it may run at once. Try again in 30 seconds.<br />Your personal access tokens are already running 8 reads, the most they may run at once. Try again in 30 seconds. | Réessayez lorsqu'une des lectures de l'identifiant est terminée. |
+| This BI feed client has read its limit of 1,000,000,000 rows for today. It can read again from 00:00 UTC.<br />Your personal access tokens have read their limit of 1,000,000,000 rows for today. They can read again from 00:00 UTC. | Réessayez après 00:00 UTC. |
+
 ## Quand un outil ne peut pas se connecter ou ne voit aucune table
 
 Si l'outil n'atteint pas du tout le flux, demandez à l'assistance PlaidCloud de vérifier que l'accès externe à la base de données est activé pour l'espace de travail et qu'il autorise l'adresse depuis laquelle l'outil se connecte. Une fois la connexion établie, ces messages indiquent ce qui ne va pas :
