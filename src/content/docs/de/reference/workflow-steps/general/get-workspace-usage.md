@@ -8,7 +8,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## Beschreibung
 
-Schreibt, wie Ihr Workspace genutzt wird, in eine Projekttabelle. Verwenden Sie den Schritt, um die Akzeptanz im Zeitverlauf zu verfolgen, die Nutzung nach Abteilung oder Team auszuwerten, eigene Dashboards zu erstellen oder in einem geplanten Workflow einen Aktivitätsrückgang zu melden. Die Zahlen stammen aus denselben Nutzungsdaten wie die [Nutzungsberichte](/de/administration/access/usage-reports/), und jedes Dataset deckt alle Bereiche ab.
+Schreibt, wie Ihr Workspace genutzt wird, in eine Projekttabelle. Verwenden Sie den Schritt, um die Akzeptanz im Zeitverlauf zu verfolgen, die Nutzung nach Abteilung oder Team auszuwerten, eigene Dashboards zu erstellen oder in einem geplanten Workflow einen Aktivitätsrückgang zu melden. Die Zahlen stammen aus denselben Nutzungsdaten wie die [Nutzungsberichte](/de/administration/access/usage-reports/), und jedes Dataset deckt alle Bereiche ab. **Aktivität** enthält die KI-Nutzung, unter dem Bereich `AI`. **Mitglieder** und **Trends** lassen sie in ihren Mitgliedern, Ereignissen und Minuten aus, so wie es **Alle Bereiche** in den Nutzungsberichten tut, sobald Ihr Workspace auf diese Version aktualisiert ist.
 
 **Aktivität** und **Mitglieder** enthalten Mitgliederidentitäten (Benutzer-ID, Benutzername, E-Mail, Vor- und Nachname sowie Sicherheitsgruppen). Die Zieltabelle ist eine gewöhnliche Projekttabelle, sodass jeder mit Zugriff auf das Projekt sie lesen kann: Behandeln Sie sie wie jede Mitgliederliste. Jede Ausführung, die die Tabelle schreibt, wird im Sicherheitsprotokoll festgehalten.
 
@@ -55,11 +55,11 @@ Daten und Tage landen als Zeitstempel um Mitternacht UTC.
 | `day` | Der Tag. |
 | Die Mitgliederspalten | Wie oben. |
 | `member` | Vor- und Nachname des Mitglieds oder sein Benutzername, wenn keines von beiden gesetzt ist. |
-| `area` | `PlaidCloud app`, `Dashboards`, `Apps` oder `Notebooks`. |
-| `action` | `Opened app`, `Opened screen`, `Opened step`, `Saved step`, `Used palette action`, `Viewed dashboard`, `Used chart`, `Opened notebook` oder `Saved notebook`. |
-| `item_type` | `App area`, `Screen`, `Step`, `Palette action`, `Dashboard`, `Chart`, `App` oder `Notebook`. |
+| `area` | `PlaidCloud app`, `Dashboards`, `Apps`, `Notebooks` oder `AI`. |
+| `action` | `Opened app`, `Opened screen`, `Opened step`, `Saved step`, `Used palette action`, `Viewed dashboard`, `Used chart`, `Opened notebook` oder `Saved notebook`; bei KI `Asked Weave`, `Asked Weave on mobile or PlaidXL`, `Used an AI assist`, `Used an MCP tool`, `Ran an AI step`, `Weave job ran`, `Service account used an MCP tool` oder `AI step ran on a schedule`. |
+| `item_type` | `App area`, `Screen`, `Step`, `Palette action`, `Dashboard`, `Chart`, `App` oder `Notebook`; bei KI `Weave agent`, `Chat`, `Assist`, `MCP tool`, `Step` oder `Weave job`. |
 | `item_id` | Die ID des Elements. Bei einem Notebook sein Pfad. |
-| `item_name` | Der Name des Elements: ein Bildschirm oder App-Bereich in Worten, etwa `Members List`; der Schritttyp; der Name des Dashboards, des Diagramms oder der App; oder der Pfad des Notebooks. Wenn sich kein Name finden lässt, die ID des Elements. |
+| `item_name` | Der Name des Elements: ein Bildschirm oder App-Bereich in Worten, etwa `Members List`; der Schritttyp; der Name des Dashboards, des Diagramms oder der App; der Pfad des Notebooks; oder bei einem KI-Schritt sein Projekt, Workflow und Schritt, etwa `Finance › Month-End Close › Summarize Variances`. Wenn sich kein Name finden lässt, die ID des Elements. |
 | `events` | Wie oft das Mitglied es an diesem Tag getan hat. |
 | `source` | Der Schlüssel des Bereichs, wie ihn die Exporte der [Nutzungsberichte](/de/administration/access/usage-reports/) nennen. |
 | `event` | Der Schlüssel der Aktion, wie ihn die Exporte nennen. |

@@ -8,7 +8,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## Opis
 
-Zapisuje do tabeli projektu informacje o tym, jak jest używany Twój obszar roboczy. Użyj go, aby śledzić adopcję w czasie, raportować użycie według działu lub zespołu, tworzyć własne pulpity albo wykrywać spadek aktywności w zaplanowanym przepływie pracy. Wartości pochodzą z tych samych danych o użyciu co [Raporty użycia](/pl/administration/access/usage-reports/), a każdy zbiór danych obejmuje wszystkie obszary.
+Zapisuje do tabeli projektu informacje o tym, jak jest używany Twój obszar roboczy. Użyj go, aby śledzić adopcję w czasie, raportować użycie według działu lub zespołu, tworzyć własne pulpity albo wykrywać spadek aktywności w zaplanowanym przepływie pracy. Wartości pochodzą z tych samych danych o użyciu co [Raporty użycia](/pl/administration/access/usage-reports/), a każdy zbiór danych obejmuje wszystkie obszary. **Aktywność** obejmuje użycie AI, w obszarze `AI`. **Członkowie** i **Trendy** pomijają je w swoich członkach, zdarzeniach i minutach, tak jak robi to **Wszystkie obszary** w Raportach użycia, gdy obszar roboczy zostanie uaktualniony do tego wydania.
 
 Zbiory **Aktywność** i **Członkowie** zawierają tożsamość członka (identyfikator użytkownika, nazwę użytkownika, adres e-mail, imię, nazwisko i grupy zabezpieczeń). Tabela docelowa jest zwykłą tabelą projektu, więc może ją odczytać każdy, kto ma dostęp do projektu: traktuj ją tak samo jak każdą listę członków. Każde uruchomienie, które zapisuje tabelę, jest rejestrowane w Dziennik zabezpieczeń.
 
@@ -54,11 +54,11 @@ Kolumna `groups` zawiera grupy najwyższego poziomu, do których członek należ
 | `day` | Dzień. |
 | Kolumny członków | Jak wyżej. |
 | `member` | Imię i nazwisko członka lub jego nazwa użytkownika, gdy żadne z nich nie jest ustawione. |
-| `area` | `PlaidCloud app`, `Dashboards`, `Apps` lub `Notebooks`. |
-| `action` | `Opened app`, `Opened screen`, `Opened step`, `Saved step`, `Used palette action`, `Viewed dashboard`, `Used chart`, `Opened notebook` lub `Saved notebook`. |
-| `item_type` | `App area`, `Screen`, `Step`, `Palette action`, `Dashboard`, `Chart`, `App` lub `Notebook`. |
+| `area` | `PlaidCloud app`, `Dashboards`, `Apps`, `Notebooks` lub `AI`. |
+| `action` | `Opened app`, `Opened screen`, `Opened step`, `Saved step`, `Used palette action`, `Viewed dashboard`, `Used chart`, `Opened notebook` lub `Saved notebook`; dla AI `Asked Weave`, `Asked Weave on mobile or PlaidXL`, `Used an AI assist`, `Used an MCP tool`, `Ran an AI step`, `Weave job ran`, `Service account used an MCP tool` lub `AI step ran on a schedule`. |
+| `item_type` | `App area`, `Screen`, `Step`, `Palette action`, `Dashboard`, `Chart`, `App` lub `Notebook`; dla AI `Weave agent`, `Chat`, `Assist`, `MCP tool`, `Step` lub `Weave job`. |
 | `item_id` | Identyfikator elementu. W przypadku notebooka jego ścieżka. |
-| `item_name` | Nazwa elementu: ekran lub obszar aplikacji słownie, na przykład `Members List`; typ kroku; nazwa pulpitu, wykresu lub aplikacji albo ścieżka notebooka. Gdy nazwy nie można znaleźć, identyfikator elementu. |
+| `item_name` | Nazwa elementu: ekran lub obszar aplikacji słownie, na przykład `Members List`; typ kroku; nazwa pulpitu, wykresu lub aplikacji; ścieżka notebooka; albo, dla kroku AI, jego projekt, przepływ pracy i krok, na przykład `Finance › Month-End Close › Summarize Variances`. Gdy nazwy nie można znaleźć, identyfikator elementu. |
 | `events` | Ile razy członek wykonał to danego dnia. |
 | `source` | Klucz obszaru, tak jak nazywają go eksporty [Raportów użycia](/pl/administration/access/usage-reports/). |
 | `event` | Klucz działania, tak jak nazywają go eksporty. |

@@ -8,7 +8,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## 설명
 
-워크스페이스 사용 현황을 프로젝트 테이블에 기록합니다. 시간에 따른 도입 추세를 추적하거나, 부서 또는 팀별 사용 현황을 보고하거나, 자체 대시보드를 구축하거나, 예약된 워크플로에서 활동 감소를 감지하는 데 사용하십시오. 수치는 [사용 현황 보고서](/ko/administration/access/usage-reports/)와 동일한 사용량 데이터를 기반으로 하며, 모든 데이터 세트는 모든 영역을 포함합니다.
+워크스페이스 사용 현황을 프로젝트 테이블에 기록합니다. 시간에 따른 도입 추세를 추적하거나, 부서 또는 팀별 사용 현황을 보고하거나, 자체 대시보드를 구축하거나, 예약된 워크플로에서 활동 감소를 감지하는 데 사용하십시오. 수치는 [사용 현황 보고서](/ko/administration/access/usage-reports/)와 동일한 사용량 데이터를 기반으로 하며, 모든 데이터 세트는 모든 영역을 포함합니다. **활동**에는 `AI` 영역으로 AI 사용이 포함됩니다. **멤버**와 **추세**는 워크스페이스가 이 릴리스로 업그레이드된 이후에는, 사용 현황 보고서에서 **모든 영역**이 그렇듯, 멤버, 이벤트, 시간(분)에서 AI를 제외합니다.
 
 **활동**과 **멤버**에는 멤버 식별 정보(사용자 ID, 사용자 이름, 이메일, 이름과 성, 보안 그룹)가 들어 있습니다. 대상 테이블은 일반 프로젝트 테이블이므로 프로젝트에 액세스할 수 있는 사람은 누구나 읽을 수 있습니다. 멤버 목록과 동일하게 취급하십시오. 테이블에 쓰는 실행은 매번 보안 로그에 기록됩니다.
 
@@ -54,11 +54,11 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 | `day` | 일입니다. |
 | 멤버 열 | 위와 같습니다. |
 | `member` | 멤버의 이름과 성이며, 둘 다 설정되어 있지 않으면 사용자 이름입니다. |
-| `area` | `PlaidCloud app`, `Dashboards`, `Apps` 또는 `Notebooks`입니다. |
-| `action` | `Opened app`, `Opened screen`, `Opened step`, `Saved step`, `Used palette action`, `Viewed dashboard`, `Used chart`, `Opened notebook` 또는 `Saved notebook`입니다. |
-| `item_type` | `App area`, `Screen`, `Step`, `Palette action`, `Dashboard`, `Chart`, `App` 또는 `Notebook`입니다. |
+| `area` | `PlaidCloud app`, `Dashboards`, `Apps`, `Notebooks` 또는 `AI`입니다. |
+| `action` | `Opened app`, `Opened screen`, `Opened step`, `Saved step`, `Used palette action`, `Viewed dashboard`, `Used chart`, `Opened notebook` 또는 `Saved notebook`이며, AI의 경우 `Asked Weave`, `Asked Weave on mobile or PlaidXL`, `Used an AI assist`, `Used an MCP tool`, `Ran an AI step`, `Weave job ran`, `Service account used an MCP tool` 또는 `AI step ran on a schedule`입니다. |
+| `item_type` | `App area`, `Screen`, `Step`, `Palette action`, `Dashboard`, `Chart`, `App` 또는 `Notebook`이며, AI의 경우 `Weave agent`, `Chat`, `Assist`, `MCP tool`, `Step` 또는 `Weave job`입니다. |
 | `item_id` | 항목의 ID입니다. 노트북의 경우 해당 경로입니다. |
-| `item_name` | 항목의 이름입니다. 화면 또는 앱 영역은 `Members List`와 같이 풀어쓴 이름, 단계는 단계 유형, 대시보드·차트·앱은 해당 이름, 노트북은 해당 경로입니다. 이름을 찾을 수 없으면 항목의 ID입니다. |
+| `item_name` | 항목의 이름입니다. 화면 또는 앱 영역은 `Members List`와 같이 풀어쓴 이름, 단계는 단계 유형, 대시보드·차트·앱은 해당 이름, 노트북은 해당 경로, AI 단계는 `Finance › Month-End Close › Summarize Variances`와 같이 프로젝트, 워크플로, 단계입니다. 이름을 찾을 수 없으면 항목의 ID입니다. |
 | `events` | 멤버가 그날 해당 작업을 수행한 횟수입니다. |
 | `source` | 영역의 키이며 [사용 현황 보고서](/ko/administration/access/usage-reports/) 내보내기에서 사용하는 이름과 같습니다. |
 | `event` | 작업의 키이며 내보내기에서 사용하는 이름과 같습니다. |
