@@ -7,7 +7,7 @@ sidebar:
 
 ## Description
 
-Writes how your workspace is used into a project table. Use it to track adoption over time, to report usage by department or team, to build your own dashboards, or to flag a drop in activity in a scheduled workflow. The figures come from the same usage data as [Usage Reports](/administration/access/usage-reports/), and every dataset covers all areas. **Activity** includes AI use, under the `AI` area. **Members** and **Trends** leave it out of their members, events and minutes, as **All areas** does in Usage Reports, once your workspace is upgraded to this release.
+Writes how your workspace is used into a project table. Use it to track adoption over time, to report usage by department or team, to build your own dashboards, or to flag a drop in activity in a scheduled workflow. The figures come from the same usage data as [Usage Reports](/administration/access/usage-reports/), and every dataset covers all areas. **Activity** includes AI use, under the `AI` area. **Members** and **Trends** leave it out of their members, events and minutes, as **All areas** does in Usage Reports.
 
 **Activity** and **Members** hold member identity (user ID, user name, email, first and last name and security groups). The target table is an ordinary project table, so anyone with access to the project can read it: treat it as you would any member list. Each run that writes the table is recorded in the Security Log.
 
