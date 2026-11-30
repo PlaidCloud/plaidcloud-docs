@@ -128,6 +128,20 @@ Copie las direcciones de la tarjeta **Clientes de feed de BI** del proyecto en l
 | Contraseña | El secreto de cliente, o el token | El secreto de cliente, o el token |
 | Proyecto | Parte de la dirección | La propiedad de conexión `project_id` |
 
+## Límites de cada credencial
+
+Cada credencial tiene dos límites, para que una sola herramienta no pueda acaparar todo el feed. Una credencial es un cliente de feed de BI, o todos los [tokens de acceso personal](#iniciar-sesión-con-un-token-de-acceso-personal) de un mismo miembro en conjunto, de modo que un token nuevo no les suma nada.
+
+- **Lecturas simultáneas:** 8. Una novena se rechaza hasta que termine una de las otras. Cada página de una [lectura de OData por páginas](/es/integrations/bi-tools/odata/#tablas-servidas-por-páginas) cuenta como una lectura mientras se está leyendo.
+- **Filas al día:** 1.000.000.000, a partir de las 00:00 UTC. Cuando una credencial ha leído esa cantidad, su siguiente lectura se rechaza hasta las 00:00 UTC. Una lectura que ya está en curso nunca se interrumpe, de modo que una credencial puede superar el límite en lo que esas lecturas sigan devolviendo. Tampoco rechaza el límite la página siguiente de una lectura de OData por páginas cuya primera página dejó pasar, ni un reintento de esa página; una página solicitada de nuevo después de eso se rechaza, igual que una lectura nueva.
+
+Estos son los valores predeterminados, y se aplican a menos que el soporte de PlaidCloud haya establecido otros para su espacio de trabajo. Una lectura rechazada recibe uno de estos mensajes. OData lo envía con el estado 429 y un encabezado `Retry-After`, y Flight SQL como UNAVAILABLE.
+
+| Mensaje | Qué hacer |
+| --- | --- |
+| This BI feed client is already running 8 reads, the most it may run at once. Try again in 30 seconds.<br />Your personal access tokens are already running 8 reads, the most they may run at once. Try again in 30 seconds. | Vuelva a intentarlo cuando haya terminado una de las lecturas de la credencial. |
+| This BI feed client has read its limit of 1,000,000,000 rows for today. It can read again from 00:00 UTC.<br />Your personal access tokens have read their limit of 1,000,000,000 rows for today. They can read again from 00:00 UTC. | Vuelva a intentarlo después de las 00:00 UTC. |
+
 ## Cuando una herramienta no puede iniciar sesión o no ve tablas
 
 Si la herramienta no puede llegar al feed en absoluto, pida al soporte de PlaidCloud que compruebe que el espacio de trabajo tiene activado el acceso a bases de datos externas y permite la dirección desde la que se conecta la herramienta. Una vez que se conecta, estos mensajes indican qué falla:
