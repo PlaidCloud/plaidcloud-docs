@@ -25,9 +25,9 @@ Specify any number of email recipients. Acceptable delimiters include semicolon 
 
 ### One Email for Each Row
 
-In **More Email Options**, set **Send** (`request_source`) to **One email per row of a table** (`table`) and choose a **Driver Table** (`driver_table`) to send one email for each row of a table instead of a single email. **Most Rows to Email** (`row_limit`) caps the rows used and defaults to 10,000. The driver must be a table, not a view.
+In **More Email Options**, set **Send** (`request_source`) to **One email per row of a table** (`table`) and choose a **Driver Table** (`driver_table`) to send one email for each row of a table instead of a single email. **Most Rows to Email** (`row_limit`) caps the rows used and is 10,000 when left blank. A driver table with more rows than that sends the first ones and finishes with a warning that only those were emailed. The driver must be a table, not a view.
 
-Use `{{row.column}}` in the addresses, subject, message and attachment path to fill in each row's value. A column the driver table doesn't have fails the step. A row with no To address sends nothing for that row and the step finishes with a warning that names it.
+Use `{{row.column}}` in the addresses, subject, message and attachment path to fill in each row's value. Every row's email is filled in before any is sent, so a column the driver table doesn't have fails the step with no email sent. A row with no To address sends nothing for that row and the step finishes with a warning that names it.
 
 An attachment path filled from a row (`{{row.column}}`) must be a single existing file, never a folder, so a row whose path came out wrong can't send someone else's files. A row whose value for that path is empty, whose path climbs out of its folder with `..`, or whose file is missing is sent without the attachment, with a warning that names the row. Per-row sending needs a plain body and is not available with a Jinja template body.
 

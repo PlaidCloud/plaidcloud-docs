@@ -13,6 +13,8 @@ Writes a file from a PlaidCloud document account to a remote file system through
 
 The Agent receives the file from PlaidCloud and writes it to the configured local destination.
 
+When there is no file or folder at the path to export, the step sends nothing to the Agent and finishes with a warning that names the path.
+
 
 ## Examples
 

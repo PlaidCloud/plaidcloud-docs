@@ -37,13 +37,13 @@ The catalog covers most of the day-to-day surface an agent needs:
 - **Workflow logs and run tracking** — `workflow_logs`, `workflow_run_status`, `workflow_job_track`. `workflow_describe` with `include=['run_insight']` shows where a run's time went and which steps ran slower or faster than their own history; see [Run Insight](/guides/workflows/run-a-workflow/#for-ai-assistants-and-the-rest-api).
 - **Data Foundation** — `project_describe(include=['foundation'])` reads where a project stands and, with `explain=`, explains a figure of its statements, and `project_upsert` answers its questions: see [Data Foundation for Agents](../data-foundation/).
 
-Every tool returns a uniform envelope `{ok, data, next_cursor?, total?}`; failures use `{ok: false, error: {code, retryable, message, hint?}}`. Mutations accept `dry_run=True` for plan-without-write validation.
+Every tool returns a uniform envelope `{ok, data, next_cursor?, total?}`; failures use `{ok: false, error: {code, retryable, message, hint?}}`. Mutations accept `dry_run=True` for plan-without-write validation. A dry run of `table_upsert`, `workflow_upsert`, `step_upsert`, `project_upsert`, `dimension_upsert`, `editor_upsert`, `udf_upsert`, `view_upsert`, `connection_upsert` or `reconciliation_upsert` refuses what the real call would refuse: an update of something that doesn't exist, or an out-of-date `if_match`. A dry run still writes nothing.
 
 ### Keeping Results Small
 
 Tool results are the largest single consumer of an agent's context, so the find and describe tools default to a modest slice and let you widen it:
 
-- **Rows.** A find returns 25 matches per page (`step_find` returns 50). A capped page sets `next_cursor`, and the find tools additionally name the clipped list in `truncated` — either one means "there is more", not "that is all of them". `total` always reports the full count. Raise `limit` or page with the cursor.
+- **Rows.** A find returns 25 matches per page (`step_find` returns 50). A capped page sets `next_cursor`, and names the clipped list in `truncated` — either one means there is more to fetch, not that you have all of them. `total` always reports the full count. Raise `limit` or page with the cursor. A page holds at most 100 rows: a higher `limit` returns 100 with a `next_cursor`, and a `limit` below 1 is refused. The ERP find tools keep their own page sizes. `workflow_logs` returns a workflow's log the same way, 25 entries per page.
 - **Columns.** Pass `fields=['id', 'name', 'update_time']` to get only those columns back. A field name that appears on no record is an error listing the available fields, not a silent omission — so a typo fails loudly instead of quietly returning less than you asked for. Tools that offer curated sets also take `field_set='minimal' | 'default' | 'full'`; call `mcp_introspect` to see which parameters a given tool accepts.
 - **Counts.** `count_only=True` sizes a result set without fetching it.
 
@@ -53,7 +53,9 @@ The `spec` a tool takes, such as the one for `project_upsert` or `workflow_upser
 
 ### Batching Requests
 
-`mcp_batch` bundles several tool calls into one request. It takes at most 100 calls, runs a bounded number of them at a time, and cannot be nested inside another `mcp_batch` or a recipe — list the calls in one flat batch instead, which costs no more to send. A batch over the limit is refused with a message naming it rather than being quietly trimmed; the limit bounds the work a single request may start, not the total you may do, so split a larger job across several batches.
+`mcp_batch` bundles several tool calls into one request. It takes at most 100 calls, runs a bounded number of them at a time when every call is to a read tool, and cannot be nested inside another `mcp_batch` or a recipe — list the calls in one flat batch instead, which costs no more to send. A batch over the limit is refused with a message naming it rather than being quietly trimmed; the limit bounds the work a single request may start, not the total you may do, so split a larger job across several batches.
+
+A batch with a call to any other tool runs its calls one at a time, in order, and with `stop_on_error` it stops at the first failure. The result's `parallel` says which way the batch ran.
 
 The `paginate_through_listing` recipe stops after 200 pages however high a `max_pages` you pass it, and reports `partial: true` when it stops early. Between that and its `max_items` limit, a single paginate call always terminates.
 
