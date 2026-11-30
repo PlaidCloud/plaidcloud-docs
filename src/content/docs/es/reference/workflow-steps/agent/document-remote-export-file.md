@@ -14,6 +14,8 @@ Escribe un archivo de una cuenta de documentos de PlaidCloud en un sistema de ar
 
 El agente recibe el archivo de PlaidCloud y lo escribe en el destino local configurado.
 
+Cuando no hay ningún archivo ni carpeta en la ruta que se va a exportar, el paso no envía nada al agente y termina con una advertencia que nombra la ruta.
+
 
 ## Ejemplos
 

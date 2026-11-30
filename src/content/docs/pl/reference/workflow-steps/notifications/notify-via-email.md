@@ -26,9 +26,9 @@ Podaj dowolną liczbę odbiorców wiadomości. Dopuszczalne separatory to średn
 
 ### Jeden e-mail na każdy wiersz
 
-W sekcji **Więcej opcji e-mail** ustaw **Wyślij** (`request_source`) na **Jeden e-mail na wiersz tabeli** (`table`) i wybierz **Tabelę sterującą** (`driver_table`), aby wysłać jeden e-mail dla każdego wiersza tabeli zamiast jednej wiadomości. **Maksymalna liczba wierszy do wysłania** (`row_limit`) ogranicza liczbę użytych wierszy i domyślnie wynosi 10 000. Tabela sterująca musi być tabelą, a nie widokiem.
+W sekcji **Więcej opcji e-mail** ustaw **Wyślij** (`request_source`) na **Jeden e-mail na wiersz tabeli** (`table`) i wybierz **Tabelę sterującą** (`driver_table`), aby wysłać jeden e-mail dla każdego wiersza tabeli zamiast jednej wiadomości. **Maksymalna liczba wierszy do wysłania** (`row_limit`) ogranicza liczbę użytych wierszy i wynosi 10 000, gdy pole pozostanie puste. Gdy tabela sterująca ma więcej wierszy, wysyłane są e-maile dla pierwszych z nich, a krok kończy się ostrzeżeniem, że wysłano tylko te. Tabela sterująca musi być tabelą, a nie widokiem.
 
-Użyj `{{row.column}}` w adresach, temacie, komunikacie i ścieżce załącznika, aby wstawić wartość z każdego wiersza. Kolumna, której tabela sterująca nie ma, powoduje niepowodzenie kroku. Wiersz bez adresu Do nie wysyła nic dla tego wiersza, a krok kończy się ostrzeżeniem wskazującym ten wiersz.
+Użyj `{{row.column}}` w adresach, temacie, komunikacie i ścieżce załącznika, aby wstawić wartość z każdego wiersza. E-mail każdego wiersza jest wypełniany przed wysłaniem któregokolwiek, więc kolumna, której tabela sterująca nie ma, powoduje niepowodzenie kroku bez wysłania żadnego e-maila. Wiersz bez adresu Do nie wysyła nic dla tego wiersza, a krok kończy się ostrzeżeniem wskazującym ten wiersz.
 
 Ścieżka załącznika wypełniana z wiersza (`{{row.column}}`) musi wskazywać pojedynczy istniejący plik, nigdy folder, aby wiersz z błędnie wyliczoną ścieżką nie wysłał cudzych plików. Wiersz, w którym wartość tej ścieżki jest pusta, ścieżka wychodzi z folderu przez `..` albo plik nie istnieje, jest wysyłany bez załącznika, z ostrzeżeniem wskazującym ten wiersz. Wysyłka dla każdego wiersza wymaga zwykłej treści i nie jest dostępna z treścią opartą na szablonie Jinja.
 

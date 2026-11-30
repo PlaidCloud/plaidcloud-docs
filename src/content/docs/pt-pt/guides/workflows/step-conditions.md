@@ -178,6 +178,26 @@ Em **Variable or Table Field**, preencha o nome do campo a partir da seleção d
 
 No separador **Seleção de dados da tabela**, selecione a tabela e preencha a secção de mapeamento de dados com, pelo menos, o campo referenciado para a comparação da condição.
 
+## Como são comparados os valores das tabelas
+
+**Verificar contagem de linhas da tabela** e **Verificar valor da consulta** comparam um valor lido da tabela com o valor que introduz.
+
+- **Uma contagem de linhas conta todas as linhas** que o filtro da condição mantém, incluindo as linhas cuja primeira coluna está vazia.
+- **As comparações de texto comparam texto.** Com **== (Igual a)**, **!= (Diferente de)**, **Contém**, **Não contém**, **Começa com** e **Termina com**, um número da tabela é comparado como o seu texto. Assim, **== (Igual a)** `5` corresponde a um número inteiro 5, e **Contém** `20` corresponde a 2026. Uma data lê-se como `2026-11-30`. Uma data e hora sem fuso horário lê-se como `2026-11-30T09:30:00+00:00`.
+- **As comparações numéricas comparam números.** **> (Numérico maior que)**, **< (Numérico menor que)**, **>= (Numérico maior ou igual a)** e **<= (Numérico menor ou igual a)** comparam dois números como números. Duas datas são comparadas pelos seus primeiros dez carateres, pelo que uma data e hora é comparada pela sua data. Tudo o resto é comparado como texto.
+
+Alguns números não se leem da forma como os escreveria:
+
+- **Um número de vírgula flutuante mantém o seu ponto decimal.** Uma coluna de vírgula flutuante que contém 5 lê-se como `5.0`, pelo que **== (Igual a)** `5` não lhe corresponde e **== (Igual a)** `5.0` corresponde.
+- **Um zero decimal lê-se como `0`, seja qual for a sua escala.** **== (Igual a)** `0.00` não lhe corresponde e **== (Igual a)** `0` corresponde. Um decimal diferente de zero mantém a sua escala, pelo que 1,50 se lê como `1.50`.
+- **Um número inteiro demasiado grande para 64 bits lê-se como os seus dígitos,** tal como qualquer outro número inteiro.
+
+Para testar um limiar numérico, utilize uma comparação numérica em vez de **== (Igual a)**.
+
+## Quando não é possível avaliar uma condição
+
+Uma condição pode não conseguir dar uma resposta: o warehouse recusa a sua consulta, não está selecionada nenhuma comparação para a condição ou a variável que verifica não existe. O passo falha então com *This step's conditions could not be evaluated:* seguido do motivo. É tratado como qualquer outro erro de passo, pelo que se aplicam as novas tentativas do passo e a sua **Ação a executar em caso de erro**. Com **Continuar**, o fluxo de trabalho prossegue e, com **Ir para**, avança para o passo que escolheu. Uma nova tentativa verifica novamente as condições, porque o passo nunca chegou a ser executado. Consulte [Gerir erros de passos](/pt-pt/guides/workflows/managing-step-errors/).
+
 ## Condições de caminho de documento
 
 Se a condição verifica se um ficheiro existe, é necessário escolher a conta de documentos e especificar o caminho do documento a verificar no separador **Caminho do documento**. Uma pasta nesse caminho conta como inexistente, porque a verificação é de um ficheiro.

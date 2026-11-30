@@ -38,13 +38,13 @@ https://<your-workspace>.plaid.cloud/mcp
 - **工作流日志和运行跟踪** — `workflow_logs`、`workflow_run_status`、`workflow_job_track`。带 `include=['run_insight']` 的 `workflow_describe` 会显示一次运行的时间花在了哪里，以及哪些步骤比其自身历史记录运行得更慢或更快；请参阅[运行洞察](/zh-cn/guides/workflows/run-a-workflow/#面向-ai-助手和-rest-api)。
 - **Data Foundation** — `project_describe(include=['foundation'])` 读取项目的当前状态，并在使用 `explain=` 时解释其报表中的某个数字，`project_upsert` 回答项目的问题：请参阅[面向代理的 Data Foundation](../data-foundation/)。
 
-每个工具都返回统一的信封 `{ok, data, next_cursor?, total?}`；失败时使用 `{ok: false, error: {code, retryable, message, hint?}}`。变更操作接受 `dry_run=True`，用于只规划而不写入的验证。
+每个工具都返回统一的信封 `{ok, data, next_cursor?, total?}`；失败时使用 `{ok: false, error: {code, retryable, message, hint?}}`。变更操作接受 `dry_run=True`，用于只规划而不写入的验证。对 `table_upsert`、`workflow_upsert`、`step_upsert`、`project_upsert`、`dimension_upsert`、`editor_upsert`、`udf_upsert`、`view_upsert`、`connection_upsert` 或 `reconciliation_upsert` 进行试运行时，会拒绝实际调用会拒绝的内容：更新不存在的对象，或 `if_match` 已过期。试运行仍然不会写入任何内容。
 
 ### 保持结果精简
 
 工具结果是代理上下文中最大的单项消耗，因此 find 和 describe 工具默认只返回一小部分，并允许您扩大范围：
 
-- **行。** find 每页返回 25 个匹配项（`step_find` 返回 50 个）。被截断的页面会设置 `next_cursor`，并且 find 工具还会在 `truncated` 中指明被截断的列表；任何一个都表示“还有更多”，而不是“全部就这些”。`total` 始终报告完整数量。请提高 `limit` 或使用游标翻页。
+- **行**。find 每页返回 25 个匹配项（`step_find` 返回 50 个）。被截断的页面会设置 `next_cursor`，并在 `truncated` 中指明被截断的列表；任何一个都表示还有更多数据可获取，而不是您已拿到全部数据。`total` 始终报告完整数量。请提高 `limit` 或使用游标翻页。每页最多包含 100 行：更高的 `limit` 会返回 100 行并附带 `next_cursor`，小于 1 的 `limit` 会被拒绝。ERP find 工具保留各自的每页大小。`workflow_logs` 以同样的方式返回工作流的日志，每页 25 个条目。
 - **列。** 传入 `fields=['id', 'name', 'update_time']` 即可只返回这些列。任何记录中都不存在的字段名会导致错误并列出可用字段，而不是被悄悄省略，因此拼写错误会明确失败，而不是悄悄返回比您要求更少的内容。提供精选集合的工具还接受 `field_set='minimal' | 'default' | 'full'`；调用 `mcp_introspect` 可查看某个工具接受哪些参数。
 - **计数。** `count_only=True` 可在不获取结果的情况下估算结果集的大小。
 
@@ -54,7 +54,9 @@ https://<your-workspace>.plaid.cloud/mcp
 
 ### 批量请求
 
-`mcp_batch` 将多个工具调用打包成一个请求。它最多接受 100 个调用，同一时间运行有限数量的调用，并且不能嵌套在另一个 `mcp_batch` 或配方内；请改为将调用列在一个扁平的批次中，这样发送成本不会更高。超过上限的批次会被拒绝并返回指明该上限的消息，而不是被悄悄截断；该上限限制的是单个请求可启动的工作量，而不是您可完成的总量，因此请将较大的作业拆分为多个批次。
+`mcp_batch` 将多个工具调用打包成一个请求。它最多接受 100 个调用，当每个调用都针对读取工具时，同一时间运行有限数量的调用，并且不能嵌套在另一个 `mcp_batch` 或配方内；请改为将调用列在一个扁平的批次中，这样发送成本不会更高。超过上限的批次会被拒绝并返回指明该上限的消息，而不是被悄悄截断；该上限限制的是单个请求可启动的工作量，而不是您可完成的总量，因此请将较大的作业拆分为多个批次。
+
+包含对任何其他工具调用的批次会按顺序逐个运行其调用；使用 `stop_on_error` 时，会在第一次失败处停止。结果中的 `parallel` 会说明批次以哪种方式运行。
 
 无论为 `paginate_through_listing` 配方传入多大的 `max_pages`，它在 200 页后都会停止，提前停止时会报告 `partial: true`。结合其 `max_items` 限制，单次 paginate 调用总会终止。
 

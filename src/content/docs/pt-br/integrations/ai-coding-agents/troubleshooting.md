@@ -74,13 +74,13 @@ Solução: inclua o tenant explicitamente no seu prompt ("no tenant **dev**, lis
 
 A superfície REST do PlaidCloud tem limite de requisições por minuto, aplicado pelo mesmo middleware que atende a interface. As chamadas MCP compartilham esse limite. Se um agente disparar uma longa sequência de chamadas `find` (por exemplo, tentando enumerar todos os projetos, fluxos de trabalho e etapas), você pode atingir o limite. Use paginação (`cursor`, `limit`) e `count_only=True` para verificações de tamanho, em vez de buscar o conjunto completo de resultados.
 
-Observe que um find retorna 25 linhas por página por padrão (`step_find` retorna 50), portanto enumerar um conjunto grande custa mais chamadas do que antes: aumente `limit` em uma varredura deliberada, em vez de paginar com o valor padrão. Por outro lado, se você continua atingindo o limite, `count_only=True` e uma projeção `fields=[...]` mais restrita geralmente indicam que a varredura não era necessária.
+Observe que um find retorna 25 linhas por página por padrão (`step_find` retorna 50), portanto enumerar um conjunto grande custa mais chamadas do que antes: aumente `limit`, até 100 linhas por página, em uma varredura deliberada, em vez de paginar com o valor padrão. Por outro lado, se você continua atingindo o limite, `count_only=True` e uma projeção `fields=[...]` mais restrita geralmente indicam que a varredura não era necessária.
 
 ## Uma lista parece curta, ou um agente diz "isso é tudo"
 
 Sintoma: um find retornou menos linhas do que você esperava, ou o agente concluiu que um projeto tem 25 tabelas quando ele tem 300.
 
-Solução: verifique o envelope. Uma página limitada define `next_cursor`, e uma ferramenta find também nomeia a lista cortada em `truncated`; qualquer um dos dois significa que há mais a buscar. `total` informa a contagem completa em qualquer caso, portanto compare-o com as linhas que você recebeu. Peça ao agente que pagine com o cursor ou que execute novamente com um `limit` maior.
+Solução: verifique o envelope. Uma página limitada define `next_cursor`, e a resposta também nomeia a lista cortada em `truncated`; qualquer um dos dois significa que há mais a buscar. `total` informa a contagem completa em qualquer caso, portanto compare-o com as linhas que você recebeu. Peça ao agente que pagine com o cursor ou que execute novamente com um `limit` maior.
 
 ## Um resultado se parece com `{"_fmt": "cols", ...}`
 

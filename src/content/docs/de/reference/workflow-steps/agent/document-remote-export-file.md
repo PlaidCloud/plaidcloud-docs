@@ -14,6 +14,8 @@ Schreibt eine Datei aus einem PlaidCloud-Dokumentenkonto über einen PlaidLink-A
 
 Der Agent empfängt die Datei von PlaidCloud und schreibt sie an das konfigurierte lokale Ziel.
 
+Wenn unter dem zu exportierenden Pfad keine Datei und kein Ordner vorhanden ist, sendet der Schritt nichts an den Agent und wird mit einer Warnung abgeschlossen, die den Pfad nennt.
+
 
 ## Beispiele
 

@@ -171,6 +171,26 @@ Dans **Variable or Table Field**, saisissez le nom du champ issu de la sélectio
 
 Dans l'onglet **Sélection des données de la table**, sélectionnez la table et complétez la section de mappage des données avec au moins le champ référencé pour la comparaison de la condition.
 
+## Comment les valeurs de table sont comparées
+
+**Vérifier le nombre de lignes de la table** et **Vérifier la valeur de la requête** comparent une valeur lue dans la table avec la valeur que vous saisissez.
+
+- **Un nombre de lignes compte chaque ligne** conservée par le filtre de la condition, y compris les lignes dont la première colonne est vide.
+- **Les comparaisons de texte comparent du texte.** Avec **== (égal à)**, **!= (différent de)**, **Contient**, **Ne contient pas**, **Commence par** et **Se termine par**, un nombre issu de la table est comparé sous sa forme textuelle. Ainsi, **== (égal à)** `5` correspond au nombre entier 5, et **Contient** `20` correspond à 2026. Une date se lit `2026-11-30`. Une date et heure sans fuseau horaire se lit `2026-11-30T09:30:00+00:00`.
+- **Les comparaisons numériques comparent des nombres.** **> (numériquement supérieur à)**, **< (numériquement inférieur à)**, **>= (numériquement supérieur ou égal à)** et **<= (numériquement inférieur ou égal à)** comparent deux nombres en tant que nombres. Deux dates sont comparées sur leurs dix premiers caractères : une date et heure est donc comparée sur sa date. Toute autre valeur est comparée comme du texte.
+
+Certains nombres ne se lisent pas comme vous pourriez les saisir :
+
+- **Un nombre à virgule flottante conserve son point décimal.** Une colonne de type float contenant 5 se lit `5.0` : **== (égal à)** `5` ne lui correspond donc pas, alors que **== (égal à)** `5.0` lui correspond.
+- **Un zéro décimal se lit `0`, quelle que soit son échelle.** **== (égal à)** `0.00` ne lui correspond pas, alors que **== (égal à)** `0` lui correspond. Un décimal non nul conserve son échelle : 1.50 se lit donc `1.50`.
+- **Un nombre entier trop grand pour 64 bits se lit comme la suite de ses chiffres,** comme tout autre nombre entier.
+
+Pour tester un seuil numérique, utilisez une comparaison numérique plutôt que **== (égal à)**.
+
+## Lorsqu'une condition ne peut pas être évaluée
+
+Une condition peut ne pas parvenir à donner de réponse : l'entrepôt refuse sa requête, aucune comparaison n'est sélectionnée pour elle, ou la variable qu'elle vérifie n'existe pas. L'étape échoue alors avec *This step's conditions could not be evaluated:* suivi de la raison. Cet échec est traité comme toute autre erreur d'étape : les nouvelles tentatives de l'étape et son paramètre **Action à effectuer en cas d'erreur** s'appliquent. Avec **Continuer**, le workflow poursuit son exécution, et avec **Aller à**, il passe à l'étape que vous avez choisie. Une nouvelle tentative vérifie de nouveau les conditions, car l'étape ne s'est jamais exécutée. Consultez [Gérer les erreurs d'étape](/fr/guides/workflows/managing-step-errors/).
+
 ## Conditions de chemin de document
 
 Si la condition vérifie si un fichier existe, vous devez choisir le compte de documents et indiquer le chemin du document à vérifier dans l'onglet **Chemin du document**. Un dossier à ce chemin est considéré comme manquant, car la vérification porte sur un fichier.

@@ -8,7 +8,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## 説明
 
-ワークスペースの利用状況をプロジェクトのテーブルに書き込みます。導入状況の経時的な追跡、部門やチームごとの利用状況のレポート、独自ダッシュボードの作成、スケジュールされたワークフローでの利用低下の検知に使用できます。数値は[利用状況レポート](/ja/administration/access/usage-reports/)と同じ利用状況データに基づいており、どのデータセットもすべての領域を対象とします。
+ワークスペースの利用状況をプロジェクトのテーブルに書き込みます。導入状況の経時的な追跡、部門やチームごとの利用状況のレポート、独自ダッシュボードの作成、スケジュールされたワークフローでの利用低下の検知に使用できます。数値は[利用状況レポート](/ja/administration/access/usage-reports/)と同じ利用状況データに基づいており、どのデータセットも AI 以外のすべての領域を対象とします。**アクティビティ**には、`AI` 領域として AI の利用も含まれます。**メンバー**と**トレンド**は、利用状況レポートの**すべての領域**と同様に、メンバー、イベント、分数から AI の利用を除外します。
 
 **アクティビティ**と**メンバー**にはメンバーの識別情報（ユーザー ID、ユーザー名、メールアドレス、姓名、セキュリティグループ）が含まれます。ターゲットテーブルは通常のプロジェクトテーブルなので、プロジェクトにアクセスできるユーザーなら誰でも読み取れます。メンバー一覧と同様に扱ってください。テーブルに書き込む各実行はセキュリティログに記録されます。
 
@@ -54,11 +54,11 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 | `day` | 日。 |
 | メンバー列 | 上記のとおり。 |
 | `member` | メンバーの姓名。どちらも設定されていない場合はユーザー名。 |
-| `area` | `PlaidCloud app`、`Dashboards`、`Apps`、`Notebooks` のいずれか。 |
-| `action` | `Opened app`、`Opened screen`、`Opened step`、`Saved step`、`Used palette action`、`Viewed dashboard`、`Used chart`、`Opened notebook`、`Saved notebook` のいずれか。 |
-| `item_type` | `App area`、`Screen`、`Step`、`Palette action`、`Dashboard`、`Chart`、`App`、`Notebook` のいずれか。 |
+| `area` | `PlaidCloud app`、`Dashboards`、`Apps`、`Notebooks`、`AI` のいずれか。 |
+| `action` | `Opened app`、`Opened screen`、`Opened step`、`Saved step`、`Used palette action`、`Viewed dashboard`、`Used chart`、`Opened notebook`、`Saved notebook` のいずれか。AI の場合は、`Asked Weave`、`Asked Weave on mobile or PlaidXL`、`Used an AI assist`、`Used an MCP tool`、`Ran an AI step`、`Weave job ran`、`Service account used an MCP tool`、`AI step ran on a schedule` のいずれか。 |
+| `item_type` | `App area`、`Screen`、`Step`、`Palette action`、`Dashboard`、`Chart`、`App`、`Notebook` のいずれか。AI の場合は、`Weave agent`、`Chat`、`Assist`、`MCP tool`、`Step`、`Weave job` のいずれか。 |
 | `item_id` | 項目の ID。ノートブックの場合はそのパス。 |
-| `item_name` | 項目の名前。画面またはアプリ領域は `Members List` のような言葉、ステップはステップタイプ、ダッシュボード、グラフ、アプリはその名前、ノートブックはそのパス。名前が見つからない場合は項目の ID。 |
+| `item_name` | 項目の名前。画面またはアプリ領域は `Members List` のような言葉、ステップはステップタイプ、ダッシュボード、グラフ、アプリはその名前、ノートブックはそのパス。AI ステップの場合は、`Finance › Month-End Close › Summarize Variances` のように、そのプロジェクト、ワークフロー、ステップ。名前が見つからない場合は項目の ID。 |
 | `events` | その日にメンバーがそれを行った回数。 |
 | `source` | 領域のキー。[利用状況レポート](/ja/administration/access/usage-reports/)のエクスポートでの名前と同じ。 |
 | `event` | アクションのキー。エクスポートでの名前と同じ。 |

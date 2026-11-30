@@ -26,9 +26,9 @@ Especifique qualquer número de destinatários de e-mail. Os delimitadores aceit
 
 ### Um e-mail para cada linha
 
-Em **Mais opções de e-mail**, defina **Enviar** (`request_source`) como **Um e-mail por linha de uma tabela** (`table`) e escolha uma **Tabela de direcionadores** (`driver_table`) para enviar um e-mail para cada linha de uma tabela, em vez de um único e-mail. **Máximo de linhas a enviar** (`row_limit`) limita as linhas usadas e tem padrão de 10.000. O direcionador deve ser uma tabela, não uma visão.
+Em **Mais opções de e-mail**, defina **Enviar** (`request_source`) como **Um e-mail por linha de uma tabela** (`table`) e escolha uma **Tabela de direcionadores** (`driver_table`) para enviar um e-mail para cada linha de uma tabela, em vez de um único e-mail. **Máximo de linhas a enviar** (`row_limit`) limita as linhas usadas e é 10.000 quando deixado em branco. Uma tabela de direcionadores com mais linhas do que isso envia as primeiras e termina com um aviso de que apenas essas foram enviadas por e-mail. O direcionador deve ser uma tabela, não uma visão.
 
-Use `{{row.column}}` nos endereços, no assunto, na mensagem e no caminho do anexo para preencher o valor de cada linha. Uma coluna que a tabela de direcionadores não tenha faz a etapa falhar. Uma linha sem endereço de destinatário não envia nada para essa linha, e a etapa termina com um aviso que a identifica.
+Use `{{row.column}}` nos endereços, no assunto, na mensagem e no caminho do anexo para preencher o valor de cada linha. O e-mail de cada linha é preenchido antes de qualquer envio, então uma coluna que a tabela de direcionadores não tenha faz a etapa falhar sem que nenhum e-mail seja enviado. Uma linha sem endereço de destinatário não envia nada para essa linha, e a etapa termina com um aviso que a identifica.
 
 Um caminho de anexo preenchido a partir de uma linha (`{{row.column}}`) deve ser um único arquivo existente, nunca uma pasta, para que uma linha cujo caminho saiu errado não envie arquivos de outra pessoa. Uma linha cujo valor para esse caminho esteja vazio, cujo caminho saia da pasta com `..` ou cujo arquivo não exista é enviada sem o anexo, com um aviso que identifica a linha. O envio por linha exige um corpo simples e não está disponível com um corpo de modelo Jinja.
 

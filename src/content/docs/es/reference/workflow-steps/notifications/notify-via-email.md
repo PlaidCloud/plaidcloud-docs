@@ -26,9 +26,9 @@ Especifique cualquier cantidad de destinatarios de correo electrónico. Los deli
 
 ### Un correo por cada fila
 
-En **Más opciones de correo**, defina **Enviar** (`request_source`) como **Un correo por fila de una tabla** (`table`) y elija una **Tabla de inductores** (`driver_table`) para enviar un correo por cada fila de una tabla en lugar de un único correo. **Máximo de filas por correo** (`row_limit`) limita las filas usadas y tiene un valor predeterminado de 10,000. La tabla de inductores debe ser una tabla, no una vista.
+En **Más opciones de correo**, defina **Enviar** (`request_source`) como **Un correo por fila de una tabla** (`table`) y elija una **Tabla de inductores** (`driver_table`) para enviar un correo por cada fila de una tabla en lugar de un único correo. **Máximo de filas por correo** (`row_limit`) limita las filas usadas y es 10,000 cuando se deja en blanco. Una tabla de inductores con más filas envía las primeras y termina con una advertencia de que solo se enviaron por correo esas filas. La tabla de inductores debe ser una tabla, no una vista.
 
-Use `{{row.column}}` en las direcciones, el asunto, el mensaje y la ruta del archivo adjunto para rellenar el valor de cada fila. Si la tabla de inductores no tiene una columna indicada, el paso falla. Una fila sin dirección en Para no envía nada para esa fila y el paso termina con una advertencia que la nombra.
+Use `{{row.column}}` en las direcciones, el asunto, el mensaje y la ruta del archivo adjunto para rellenar el valor de cada fila. El correo de cada fila se rellena antes de enviar ninguno, de modo que una columna que la tabla de inductores no tiene hace fallar el paso sin que se envíe ningún correo. Una fila sin dirección en Para no envía nada para esa fila y el paso termina con una advertencia que la nombra.
 
 Una ruta de archivo adjunto rellenada desde una fila (`{{row.column}}`) debe ser un único archivo existente, nunca una carpeta, de modo que una fila cuya ruta haya salido mal no pueda enviar los archivos de otra persona. Una fila cuyo valor para esa ruta esté vacío, cuya ruta salga de su carpeta con `..` o cuyo archivo no exista se envía sin el archivo adjunto, con una advertencia que nombra la fila. El envío por fila requiere un cuerpo de texto sin formato y no está disponible con un cuerpo de plantilla Jinja.
 

@@ -14,6 +14,8 @@ Escreve um ficheiro de uma conta de documentos do PlaidCloud num sistema de fich
 
 O agente recebe o ficheiro do PlaidCloud e escreve-o no destino local configurado.
 
+Quando não existe nenhum ficheiro ou pasta no caminho a exportar, o passo não envia nada ao agente e termina com um aviso que indica o caminho.
+
 
 ## Exemplos
 
