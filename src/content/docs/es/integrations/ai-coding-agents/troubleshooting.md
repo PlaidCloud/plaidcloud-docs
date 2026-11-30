@@ -74,13 +74,13 @@ Solución: indique el tenant de forma explícita en su instrucción (“en el te
 
 La superficie REST de PlaidCloud tiene un límite de solicitudes por minuto aplicado por el mismo middleware que da servicio a la interfaz de usuario. Las llamadas MCP comparten ese límite. Si un agente lanza una ráfaga larga de llamadas `find` (por ejemplo, al intentar enumerar todos los proyectos, flujos de trabajo y pasos), es posible que alcance el límite. Utilice la paginación (`cursor`, `limit`) y `count_only=True` para comprobar tamaños en lugar de obtener el conjunto de resultados completo.
 
-Tenga en cuenta que una búsqueda devuelve 25 filas por página de forma predeterminada (`step_find` devuelve 50), por lo que enumerar un conjunto grande requiere más llamadas que antes: aumente `limit` en un barrido deliberado en lugar de paginar con el valor predeterminado. Por el contrario, si sigue alcanzando el límite, `count_only=True` y una proyección `fields=[...]` más ajustada suelen indicar que no necesitaba el barrido.
+Tenga en cuenta que una búsqueda devuelve 25 filas por página de forma predeterminada (`step_find` devuelve 50), por lo que enumerar un conjunto grande requiere más llamadas que antes: aumente `limit`, hasta 100 filas por página, en un barrido deliberado en lugar de paginar con el valor predeterminado. Por el contrario, si sigue alcanzando el límite, `count_only=True` y una proyección `fields=[...]` más ajustada suelen indicar que no necesitaba el barrido.
 
 ## Una lista parece corta o un agente dice “eso es todo”
 
 Síntoma: una búsqueda devolvió menos filas de las esperadas, o el agente concluyó que un proyecto tiene 25 tablas cuando tiene 300.
 
-Solución: revise el sobre de la respuesta. Una página limitada establece `next_cursor`, y una herramienta de búsqueda también nombra la lista recortada en `truncated`; cualquiera de los dos indica que hay más por obtener. `total` informa del recuento completo en cualquier caso, así que compárelo con las filas recibidas. Pida al agente que pagine con el cursor o que vuelva a ejecutar la búsqueda con un `limit` mayor.
+Solución: revise el sobre de la respuesta. Una página limitada establece `next_cursor`, y la respuesta también nombra la lista recortada en `truncated`; cualquiera de los dos indica que hay más por obtener. `total` informa del recuento completo en cualquier caso, así que compárelo con las filas recibidas. Pida al agente que pagine con el cursor o que vuelva a ejecutar la búsqueda con un `limit` mayor.
 
 ## Un resultado tiene el aspecto `{"_fmt": "cols", ...}`
 

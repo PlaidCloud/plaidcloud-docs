@@ -74,13 +74,13 @@ Lösung: Nennen Sie den Tenant ausdrücklich in Ihrem Prompt („im **dev**-Tena
 
 Die REST-Schnittstelle von PlaidCloud ist pro Minute ratenbegrenzt, über dieselbe Middleware, die auch der Benutzeroberfläche vorgeschaltet ist. MCP-Aufrufe teilen sich dieses Limit. Wenn ein Agent eine lange Folge von `find`-Aufrufen absetzt (z. B. um jedes Projekt, jeden Workflow und jeden Schritt aufzulisten), können Sie das Limit erreichen. Verwenden Sie Paginierung (`cursor`, `limit`) und `count_only=True` für Größenprüfungen, statt die vollständige Ergebnismenge abzurufen.
 
-Beachten Sie, dass ein Find standardmäßig 25 Zeilen pro Seite liefert (`step_find` liefert 50). Das Auflisten einer großen Menge kostet daher mehr Aufrufe als früher – erhöhen Sie bei einer gezielten Vollabfrage `limit`, statt mit dem Standardwert zu blättern. Wenn Sie umgekehrt immer wieder an das Limit stoßen, bedeuten `count_only=True` und eine engere `fields=[...]`-Projektion meist, dass Sie die Vollabfrage gar nicht gebraucht hätten.
+Beachten Sie, dass ein Find standardmäßig 25 Zeilen pro Seite liefert (`step_find` liefert 50). Das Auflisten einer großen Menge kostet daher mehr Aufrufe als früher – erhöhen Sie bei einer gezielten Vollabfrage `limit` auf bis zu 100 Zeilen pro Seite, statt mit dem Standardwert zu blättern. Wenn Sie umgekehrt immer wieder an das Limit stoßen, bedeuten `count_only=True` und eine engere `fields=[...]`-Projektion meist, dass Sie die Vollabfrage gar nicht gebraucht hätten.
 
 ## Eine Liste wirkt zu kurz, oder ein Agent sagt „Das sind alle“
 
 Symptom: Ein Find lieferte weniger Zeilen als erwartet, oder der Agent kam zu dem Schluss, ein Projekt habe 25 Tabellen, obwohl es 300 hat.
 
-Lösung: Prüfen Sie den Envelope. Eine gekappte Seite setzt `next_cursor`, und ein Find-Tool nennt die gekürzte Liste außerdem in `truncated` – beides bedeutet, dass noch mehr abzurufen ist. `total` meldet unabhängig davon die vollständige Anzahl; vergleichen Sie sie mit den erhaltenen Zeilen. Bitten Sie den Agent, mit dem Cursor zu blättern oder die Abfrage mit höherem `limit` zu wiederholen.
+Lösung: Prüfen Sie den Envelope. Eine gekappte Seite setzt `next_cursor`, und die Antwort nennt die gekürzte Liste außerdem in `truncated` – beides bedeutet, dass noch mehr abzurufen ist. `total` meldet unabhängig davon die vollständige Anzahl; vergleichen Sie sie mit den erhaltenen Zeilen. Bitten Sie den Agent, mit dem Cursor zu blättern oder die Abfrage mit höherem `limit` zu wiederholen.
 
 ## Ein Ergebnis sieht aus wie `{"_fmt": "cols", ...}`
 

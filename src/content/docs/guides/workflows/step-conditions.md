@@ -177,6 +177,26 @@ In the **Variable or Table Field** fill in the field name from the table selecti
 
 In the **Table Data Selection** tab, select the table and complete the data mapping section with at least the field referenced for the condition comparison.
 
+## How Table Values Are Compared
+
+**Check Table Row Count** and **Check Query Value** compare a value read from the table with the value you enter.
+
+- **A row count counts every row** that the condition's filter keeps, including rows whose first column is empty.
+- **The text comparisons compare text.** With **== (Equals)**, **!= (Does Not Equal)**, **Contains**, **Does Not Contain**, **Starts With** and **Ends With**, a number from the table is compared as its text. So **== (Equals)** `5` matches a whole number 5, and **Contains** `20` matches 2026. A date reads as `2026-11-30`. A date and time with no time zone reads as `2026-11-30T09:30:00+00:00`.
+- **The numerical comparisons compare numbers.** **> (Numerical Greater Than)**, **< (Numerical Less Than)**, **>= (Numerical Greater Than or Equal)** and **<= (Numerical Less Than or Equal)** compare two numbers as numbers. Two dates compare by their first ten characters, so a date and time compares by its date. Anything else compares as text.
+
+Some numbers don't read the way you might type them:
+
+- **A floating-point number keeps its decimal point.** A float column holding 5 reads as `5.0`, so **== (Equals)** `5` doesn't match it, and **== (Equals)** `5.0` does.
+- **A decimal zero reads as `0`, whatever its scale.** **== (Equals)** `0.00` doesn't match it, and **== (Equals)** `0` does. A decimal that isn't zero keeps its scale, so 1.50 reads as `1.50`.
+- **A whole number too large for 64 bits reads as its digits,** the same as any other whole number.
+
+To test a numeric threshold, use a numerical comparison instead of **== (Equals)**.
+
+## When a Condition Can't Be Evaluated
+
+A condition can fail to give an answer: the warehouse refuses its query, no comparison is selected for it, or the variable it checks doesn't exist. The step then fails with *This step's conditions could not be evaluated:* followed by the reason. It's handled like any other step error, so the step's retries and its **Action to perform on Error** apply. With **Continue** the workflow carries on, and with **Go To** it moves to the step you chose. A retry checks the conditions again, because the step never ran. See [Managing Step Errors](/guides/workflows/managing-step-errors/).
+
 ## Document Path Conditions
 
 If the condition is checking whether a file exists, this requires picking the Document account and specifying the document path to check in the **Document Path** tab. A folder at that path counts as missing, because the check is for a file.

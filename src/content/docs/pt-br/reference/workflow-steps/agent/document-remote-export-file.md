@@ -14,6 +14,8 @@ Grava um arquivo de uma conta de documentos do PlaidCloud em um sistema de arqui
 
 O agente recebe o arquivo do PlaidCloud e o grava no destino local configurado.
 
+Quando não há nenhum arquivo ou pasta no caminho a exportar, a etapa não envia nada ao agente e termina com um aviso que informa o caminho.
+
 
 ## Exemplos
 

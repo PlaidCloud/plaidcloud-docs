@@ -8,7 +8,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## 说明
 
-将工作区的使用情况写入项目表。可用于跟踪采用情况的长期变化、按部门或团队报告使用情况、构建自己的仪表板，或在计划工作流中标记活跃度下降。这些数据与[使用情况报告](/zh-cn/administration/access/usage-reports/)使用相同的使用情况数据，且每个数据集都涵盖所有领域。
+将工作区的使用情况写入项目表。可用于跟踪采用情况的长期变化、按部门或团队报告使用情况、构建自己的仪表板，或在计划工作流中标记活跃度下降。这些数据与[使用情况报告](/zh-cn/administration/access/usage-reports/)使用相同的使用情况数据，且每个数据集都涵盖 AI 以外的所有领域。**活动**也包含 AI 使用情况，位于 `AI` 领域之下。**成员**和**趋势**会像使用情况报告中的**所有领域**那样，在其成员、事件和分钟数中不含 AI 使用情况。
 
 **活动**和**成员**包含成员身份信息（用户 ID、用户名、电子邮件、名字和姓氏以及安全组）。目标表是普通的项目表，因此任何有权访问该项目的人都可以读取它：应像对待成员列表一样对待它。每次写入该表的运行都会记录在安全日志中。
 
@@ -54,11 +54,11 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 | `day` | 日期。 |
 | 成员列 | 同上。 |
 | `member` | 成员的名字和姓氏；两者均未设置时为其用户名。 |
-| `area` | `PlaidCloud app`、`Dashboards`、`Apps` 或 `Notebooks`。 |
-| `action` | `Opened app`、`Opened screen`、`Opened step`、`Saved step`、`Used palette action`、`Viewed dashboard`、`Used chart`、`Opened notebook` 或 `Saved notebook`。 |
-| `item_type` | `App area`、`Screen`、`Step`、`Palette action`、`Dashboard`、`Chart`、`App` 或 `Notebook`。 |
+| `area` | `PlaidCloud app`、`Dashboards`、`Apps`、`Notebooks` 或 `AI`。 |
+| `action` | `Opened app`、`Opened screen`、`Opened step`、`Saved step`、`Used palette action`、`Viewed dashboard`、`Used chart`、`Opened notebook` 或 `Saved notebook`；对于 AI，为 `Asked Weave`、`Asked Weave on mobile or PlaidXL`、`Used an AI assist`、`Used an MCP tool`、`Ran an AI step`、`Weave job ran`、`Service account used an MCP tool` 或 `AI step ran on a schedule`。 |
+| `item_type` | `App area`、`Screen`、`Step`、`Palette action`、`Dashboard`、`Chart`、`App` 或 `Notebook`；对于 AI，为 `Weave agent`、`Chat`、`Assist`、`MCP tool`、`Step` 或 `Weave job`。 |
 | `item_id` | 项目的 ID。笔记本则为其路径。 |
-| `item_name` | 项目的名称：屏幕或应用区域的文字名称，例如 `Members List`；步骤类型；仪表板、图表或应用的名称；或笔记本的路径。找不到名称时为项目的 ID。 |
+| `item_name` | 项目的名称：屏幕或应用区域的文字名称，例如 `Members List`；步骤类型；仪表板、图表或应用的名称；笔记本的路径；或对于 AI 步骤，为其项目、工作流和步骤，例如 `Finance › Month-End Close › Summarize Variances`。找不到名称时为项目的 ID。 |
 | `events` | 成员当天执行该操作的次数。 |
 | `source` | 领域的键，与[使用情况报告](/zh-cn/administration/access/usage-reports/)导出中的名称相同。 |
 | `event` | 操作的键，与导出中的名称相同。 |

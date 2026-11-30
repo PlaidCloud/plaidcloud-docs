@@ -14,6 +14,8 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 代理从 PlaidCloud 接收文件，并将其写入配置的本地目标。
 
+当要导出的路径中没有文件或文件夹时，步骤不会向代理发送任何内容，并以一条指明该路径的警告完成。
+
 
 ## 示例
 

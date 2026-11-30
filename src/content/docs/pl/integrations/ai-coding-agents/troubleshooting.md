@@ -74,13 +74,13 @@ Rozwiązanie: podaj dzierżawę wprost w poleceniu („w dzierżawie **dev** wy�
 
 Powierzchnia REST PlaidCloud ma limit liczby żądań na minutę, stosowany przez to samo oprogramowanie pośredniczące, które obsługuje interfejs użytkownika. Wywołania MCP współdzielą ten limit. Jeśli agent wyśle długą serię wywołań `find` (np. próbując wyliczyć wszystkie projekty, przepływy pracy i kroki), możesz osiągnąć limit. Do sprawdzania rozmiaru używaj stronicowania (`cursor`, `limit`) i `count_only=True` zamiast pobierania pełnego zbioru wyników.
 
-Zwróć uwagę, że wywołanie find domyślnie zwraca 25 wierszy na stronę (`step_find` zwraca 50), więc wyliczenie dużego zbioru kosztuje więcej wywołań niż dawniej. Przy celowym pełnym przeglądzie zwiększ `limit`, zamiast stronicować z wartością domyślną. Z kolei jeśli stale osiągasz limit, `count_only=True` i węższa projekcja `fields=[...]` zwykle oznaczają, że pełny przegląd nie był potrzebny.
+Zwróć uwagę, że wywołanie find domyślnie zwraca 25 wierszy na stronę (`step_find` zwraca 50), więc wyliczenie dużego zbioru kosztuje więcej wywołań niż dawniej. Przy celowym pełnym przeglądzie zwiększ `limit`, maksymalnie do 100 wierszy na stronę, zamiast stronicować z wartością domyślną. Z kolei jeśli stale osiągasz limit, `count_only=True` i węższa projekcja `fields=[...]` zwykle oznaczają, że pełny przegląd nie był potrzebny.
 
 ## Lista wygląda na krótką albo agent mówi „to wszystkie"
 
 Objaw: wywołanie find zwróciło mniej wierszy, niż oczekiwano, albo agent uznał, że projekt ma 25 tabel, a ma ich 300.
 
-Rozwiązanie: sprawdź kopertę odpowiedzi. Ograniczona strona ustawia `next_cursor`, a narzędzie find wskazuje też obciętą listę w `truncated`. Każde z nich oznacza, że jest więcej do pobrania. `total` podaje pełną liczbę niezależnie od tego, więc porównaj ją z liczbą otrzymanych wierszy. Poproś agenta, aby stronicował za pomocą kursora albo uruchomił zapytanie ponownie z większym `limit`.
+Rozwiązanie: sprawdź kopertę odpowiedzi. Ograniczona strona ustawia `next_cursor`, a odpowiedź wskazuje też obciętą listę w `truncated`. Każde z nich oznacza, że jest więcej do pobrania. `total` podaje pełną liczbę niezależnie od tego, więc porównaj ją z liczbą otrzymanych wierszy. Poproś agenta, aby stronicował za pomocą kursora albo uruchomił zapytanie ponownie z większym `limit`.
 
 ## Wynik wygląda jak `{"_fmt": "cols", ...}`
 

@@ -14,6 +14,8 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 L'agent reçoit le fichier de PlaidCloud et l'écrit dans la destination locale configurée.
 
+Lorsqu'aucun fichier ni dossier n'existe au chemin à exporter, l'étape n'envoie rien à l'agent et se termine avec un avertissement qui nomme le chemin.
+
 
 ## Exemples
 

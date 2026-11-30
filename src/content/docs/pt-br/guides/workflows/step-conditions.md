@@ -178,6 +178,26 @@ Em **Variable or Table Field**, preencha o nome do campo da seleção de tabela.
 
 Na guia **Seleção de dados da tabela**, selecione a tabela e preencha a seção de mapeamento de dados com pelo menos o campo referenciado na comparação da condição.
 
+## Como os valores da tabela são comparados
+
+**Verificar contagem de linhas da tabela** e **Verificar valor da consulta** comparam um valor lido da tabela com o valor que você insere.
+
+- **Uma contagem de linhas conta todas as linhas** que o filtro da condição mantém, inclusive as linhas cuja primeira coluna está vazia.
+- **As comparações de texto comparam texto.** Com **== (igual a)**, **!= (diferente de)**, **Contém**, **Não contém**, **Começa com** e **Termina com**, um número da tabela é comparado como texto. Assim, **== (igual a)** `5` corresponde ao número inteiro 5, e **Contém** `20` corresponde a 2026. Uma data é lida como `2026-11-30`. Uma data e hora sem fuso horário é lida como `2026-11-30T09:30:00+00:00`.
+- **As comparações numéricas comparam números.** **> (numérico maior que)**, **< (numérico menor que)**, **>= (numérico maior ou igual a)** e **<= (numérico menor ou igual a)** comparam dois números como números. Duas datas são comparadas pelos seus dez primeiros caracteres, então uma data e hora é comparada pela sua data. Todo o resto é comparado como texto.
+
+Alguns números não são lidos da forma como você os digitaria:
+
+- **Um número de ponto flutuante mantém o separador decimal.** Uma coluna float que contém 5 é lida como `5.0`, então **== (igual a)** `5` não corresponde a ela, e **== (igual a)** `5.0` corresponde.
+- **Um zero decimal é lido como `0`, seja qual for a sua escala.** **== (igual a)** `0.00` não corresponde a ele, e **== (igual a)** `0` corresponde. Um decimal diferente de zero mantém a sua escala, então 1,50 é lido como `1.50`.
+- **Um número inteiro grande demais para 64 bits é lido como seus dígitos,** da mesma forma que qualquer outro número inteiro.
+
+Para testar um limite numérico, use uma comparação numérica em vez de **== (igual a)**.
+
+## Quando uma condição não pode ser avaliada
+
+Uma condição pode não chegar a uma resposta: o warehouse recusa a consulta dela, nenhuma comparação está selecionada para ela ou a variável que ela verifica não existe. A etapa então falha com *Não foi possível avaliar as condições desta etapa:* seguido do motivo. Isso é tratado como qualquer outro erro de etapa, portanto as novas tentativas da etapa e a sua **Ação a executar em caso de erro** se aplicam. Com **Continuar**, o fluxo de trabalho segue em frente e, com **Ir para**, ele passa para a etapa que você escolheu. Uma nova tentativa verifica as condições de novo, porque a etapa nunca foi executada. Consulte [Gerenciar erros de etapas](/pt-br/guides/workflows/managing-step-errors/).
+
 ## Condições de caminho de documento
 
 Se a condição verifica se um arquivo existe, é preciso escolher a **Conta de documentos** e especificar o caminho do documento a verificar na guia **Caminho do documento**. Uma pasta nesse caminho conta como ausente, porque a verificação é de um arquivo.
