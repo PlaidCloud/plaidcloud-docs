@@ -38,6 +38,8 @@ Depois de selecionar etapas para copiar e colocá-las na área de transferência
 
 A opção de anexar simplesmente adiciona as etapas ao final do fluxo de trabalho selecionado. A opção de inserir coloca as etapas copiadas após a linha selecionada. Observe que, se várias etapas foram copiadas para a área de transferência a partir de várias áreas de um fluxo de trabalho, elas serão coladas em ordem, mas sem nenhuma informação da hierarquia aninhada que tinham quando foram copiadas. A colagem será apenas uma lista simples de etapas a inserir. Isso pode ser inesperado, mas é mais seguro do que criar no fluxo de trabalho de destino toda a estrutura de diretórios que existia no fluxo de trabalho de origem.
 
+Se uma colagem com **Anexar** ou **Inserir** não puder ser concluída, as etapas que já tinham sido adicionadas são removidas novamente, para que colar de novo não adicione nenhuma delas duas vezes.
+
 
 ## Colar como etapa vinculada
 

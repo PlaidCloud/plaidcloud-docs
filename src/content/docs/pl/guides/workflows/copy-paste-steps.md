@@ -38,6 +38,8 @@ Po zaznaczeniu kroków do skopiowania i umieszczeniu ich w schowku możesz wklei
 
 Opcja dołączania po prostu dodaje kroki na końcu wybranego przepływu pracy. Opcja wstawiania umieszcza skopiowane kroki po zaznaczonym wierszu. Pamiętaj, że jeśli do schowka skopiowano kilka kroków z różnych miejsc przepływu pracy, zostaną one wklejone w kolejności, ale bez informacji o zagnieżdżeniu hierarchii, jaką miały w momencie kopiowania. Wklejenie da płaską listę kroków do wstawienia. Może to być nieoczekiwane, ale jest bezpieczniejsze niż tworzenie w docelowym przepływie pracy całej struktury katalogów istniejącej w źródłowym przepływie pracy.
 
+Jeśli wklejenia za pomocą **Dołącz** lub **Wstaw** nie da się dokończyć, dodane już kroki są usuwane, aby ponowne wklejenie nie dodało żadnego z nich dwukrotnie.
+
 
 ## Wklejanie jako krok powiązany
 

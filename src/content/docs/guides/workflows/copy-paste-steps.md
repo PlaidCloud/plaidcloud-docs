@@ -37,6 +37,8 @@ After selecting steps to copy and placing them on the clipboard, you can paste t
 
 The append option will simply append the steps to the end of the selected workflow. The insert option will insert the copied steps after the selected row. Note that if multiple steps have been copied to the clipboard from multiple areas in a workflow, that pasting them will paste them in order but will not have any nested hierarchy information from when they were copied. The pasting will be a flat list of steps to insert only. This might be unexpected but is safer than creating all of the directory structure in the target workflow that existed in the source workflow.
 
+If a paste with **Append** or **Insert** can't finish, the steps it had already added are removed again, so pasting again doesn't add any of them twice.
+
 
 ## Paste as a Linked Step
 

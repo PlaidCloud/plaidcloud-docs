@@ -38,6 +38,8 @@ Después de seleccionar los pasos que desea copiar y colocarlos en el portapapel
 
 La opción de anexar simplemente agrega los pasos al final del flujo de trabajo seleccionado. La opción de insertar coloca los pasos copiados después de la fila seleccionada. Tenga en cuenta que, si se copiaron al portapapeles varios pasos de distintas áreas de un flujo de trabajo, se pegarán en orden pero sin la información de jerarquía anidada que tenían al copiarse. El resultado será una lista plana de pasos que solo se insertan. Esto puede ser inesperado, pero es más seguro que crear en el flujo de trabajo de destino toda la estructura de directorios que existía en el flujo de trabajo de origen.
 
+Si un pegado con **Anexar** o **Insertar** no puede terminar, los pasos que ya había agregado se eliminan de nuevo, de modo que al pegar otra vez no se agrega ninguno por duplicado.
+
 
 ## Pegar como paso vinculado
 
