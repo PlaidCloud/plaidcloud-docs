@@ -9,7 +9,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 ## Schritte kopieren
 
 
-Oft ist es sinnvoll, Schritte zu kopieren, statt jedes Mal von vorn zu beginnen. In PlaidCloud können Sie Schritte innerhalb eines Workflows, zwischen Workflows und sogar in andere Projekte kopieren. Sie können mehrere Schritte gleichzeitig zum Kopieren auswählen. Wählen Sie die Workflow-Schritte in der Hierarchie aus und klicken Sie oben in der Tabelle auf die Schaltfläche **Ausgewählte kopieren**.
+Oft ist es sinnvoll, Schritte zu kopieren, statt jedes Mal von vorn zu beginnen. In PlaidCloud können Sie Schritte innerhalb eines Workflows, zwischen Workflows und sogar in andere Projekte kopieren. Sie können mehrere Schritte gleichzeitig zum Kopieren auswählen. Wählen Sie die Workflow-Schritte in der Hierarchie aus und klicken Sie in der Symbolleiste oben in der Tabelle auf **Ausgewählte kopieren**.
 
 
 
@@ -23,22 +23,22 @@ Eine einzige Zwischenablage dient allen Stellen, an denen Sie einen Schritt kopi
 
 Beim Kopieren eines Schritts entsteht innerhalb des Projekts ein duplizierter Schritt – ein neuer Schritt mit eigener Konfiguration, unabhängig vom Original.
 
-Ein Schritt kann in der Struktur eines Workflows höchstens einmal vorkommen. **Anfügen** und **Einfügen** fügen immer ein frisches Duplikat ein, sodass dabei dieses Problem nie auftritt. Anders verhält es sich beim Einfügen eines *Verweises* auf einen bereits platzierten Schritt – siehe **Als verknüpften Schritt einfügen** weiter unten: Es ist derselbe Schritt. Das Einfügen in einen Workflow, der ihn bereits enthält, einschließlich des Workflows, aus dem Sie ihn kopiert haben, wird daher mit einer Meldung abgelehnt, die den Schritt nennt. Verknüpfen Sie ihn stattdessen in einen *anderen* Workflow.
+Ein Schritt kann in der Struktur eines Workflows höchstens einmal vorkommen. **Anfügen** und **Nach der zuletzt ausgewählten Zeile einfügen** fügen immer ein frisches Duplikat ein, sodass dabei dieses Problem nie auftritt. Anders verhält es sich beim Einfügen eines *Verweises* auf einen bereits platzierten Schritt – siehe **Als verknüpften Schritt einfügen** weiter unten: Es ist derselbe Schritt. Das Einfügen in einen Workflow, der ihn bereits enthält, einschließlich des Workflows, aus dem Sie ihn kopiert haben, wird daher mit einer Meldung abgelehnt, die den Schritt nennt. Verknüpfen Sie ihn stattdessen in einen *anderen* Workflow.
 
 
 
 ## Schritte einfügen
 
 
-Nachdem Sie Schritte zum Kopieren ausgewählt und in die Zwischenablage gelegt haben, können Sie diese in denselben Workflow oder in einen anderen Workflow einfügen, auch in einem anderen Projekt. Beim Einfügen der Schritte in den Workflow stehen zwei Optionen zur Verfügung:
+Nachdem Sie Schritte zum Kopieren ausgewählt und in die Zwischenablage gelegt haben, können Sie diese in denselben Workflow oder in einen anderen Workflow einfügen, auch in einem anderen Projekt. Zwei Einträge im Menü **Einfügen** fügen Kopien der Schritte in den Workflow ein:
 
 
-* Am Ende des Workflows anfügen
-* Nach der zuletzt ausgewählten Zeile einfügen
+* **Anfügen** fügt sie am Ende des Workflows hinzu
+* **Nach der zuletzt ausgewählten Zeile einfügen** fügt sie nach der zuletzt ausgewählten Zeile hinzu
 
 Die Option „Anfügen“ hängt die Schritte einfach an das Ende des ausgewählten Workflows an. Die Option „Einfügen“ fügt die kopierten Schritte nach der ausgewählten Zeile ein. Beachten Sie: Wenn mehrere Schritte aus verschiedenen Bereichen eines Workflows in die Zwischenablage kopiert wurden, werden sie zwar der Reihe nach eingefügt, enthalten aber keine verschachtelten Hierarchieinformationen aus dem Zeitpunkt des Kopierens. Das Einfügen erzeugt ausschließlich eine flache Liste von Schritten. Das mag unerwartet sein, ist aber sicherer, als die gesamte Verzeichnisstruktur des Quell-Workflows im Ziel-Workflow nachzubilden.
 
-Kann ein Einfügevorgang mit **Anfügen** oder **Einfügen** nicht abgeschlossen werden, werden die bereits hinzugefügten Schritte wieder entfernt, sodass ein erneutes Einfügen keinen davon doppelt hinzufügt.
+Kann ein Einfügevorgang mit **Anfügen** oder **Nach der zuletzt ausgewählten Zeile einfügen** nicht abgeschlossen werden, werden die bereits hinzugefügten Schritte wieder entfernt, sodass ein erneutes Einfügen keinen davon doppelt hinzufügt.
 
 
 ## Als verknüpften Schritt einfügen
@@ -47,7 +47,7 @@ Kann ein Einfügevorgang mit **Anfügen** oder **Einfügen** nicht abgeschlossen
 **Einfügen → Verknüpfte Schritte hinzufügen (Erweitert)** platziert *denselben* Schritt im Ziel-Workflow, nicht eine Kopie davon. Beide Platzierungen sind ein und derselbe Schritt: Wenn Sie ihn in einem der Workflows bearbeiten, ändern sich beide, denn es gibt nur einen Schritt, der geändert wird.
 
 
-Ein verknüpfter Schritt kann nur in das Projekt eingefügt werden, aus dem er kopiert wurde. Eine Verknüpfung ist eine zweite Platzierung eines Schritts, der einem Projekt gehört, und hat deshalb außerhalb dieses Projekts keine Bedeutung. Wenn Sie in ein anderes Projekt einfügen, lehnt PlaidCloud dies ab und weist Sie darauf hin, stattdessen **Anfügen** oder **Einfügen** zu verwenden. Diese kopieren die Schritte als eigenständige Schritte in das Zielprojekt.
+Ein verknüpfter Schritt kann nur in das Projekt eingefügt werden, aus dem er kopiert wurde. Eine Verknüpfung ist eine zweite Platzierung eines Schritts, der einem Projekt gehört, und hat deshalb außerhalb dieses Projekts keine Bedeutung. Wenn Sie in ein anderes Projekt einfügen, lehnt PlaidCloud dies ab und weist Sie darauf hin, stattdessen **Anfügen** oder **Nach der zuletzt ausgewählten Zeile einfügen** zu verwenden. Diese kopieren die Schritte als eigenständige Schritte in das Zielprojekt.
 
 Ein verknüpfter Schritt kann auch nicht in einen Workflow eingefügt werden, der ihn bereits enthält – das wäre derselbe Schritt zweimal in der Struktur eines Workflows, was PlaidCloud ablehnt. Dies tritt am ehesten auf, wenn ein Verknüpfungsvorgang fehlgeschlagen zu sein scheint und Sie ihn erneut versuchen: Der erste Versuch ist tatsächlich durchgegangen, und der erneute Versuch wird abgelehnt, statt den Workflow zu beschädigen. Die Fehlermeldung nennt den Schritt, sodass Sie bestätigen können, dass er bereits vorhanden ist.
 

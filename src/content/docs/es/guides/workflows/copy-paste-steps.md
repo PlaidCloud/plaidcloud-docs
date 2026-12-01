@@ -9,7 +9,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 ## Copiar pasos
 
 
-A menudo resulta útil copiar pasos en lugar de empezar desde cero cada vez. PlaidCloud permite copiar pasos dentro de un mismo flujo de trabajo y también entre flujos de trabajo, incluso en otros proyectos. Puede seleccionar varios pasos para copiarlos a la vez. Seleccione los pasos del flujo de trabajo dentro de la jerarquía y haga clic en el botón **Copiar pasos seleccionados** en la parte superior de la tabla.
+A menudo resulta útil copiar pasos en lugar de empezar desde cero cada vez. PlaidCloud permite copiar pasos dentro de un mismo flujo de trabajo y también entre flujos de trabajo, incluso en otros proyectos. Puede seleccionar varios pasos para copiarlos a la vez. Seleccione los pasos del flujo de trabajo dentro de la jerarquía y haga clic en **Copiar seleccionados** en la barra de herramientas de la parte superior de la tabla.
 
 
 
@@ -23,22 +23,22 @@ Un solo portapapeles sirve para todos los lugares desde los que se copia un paso
 
 Al copiar un paso se crea un paso duplicado dentro del proyecto: un paso nuevo, con su propia configuración, independiente del original.
 
-Un paso puede aparecer como máximo una vez en la estructura de un flujo de trabajo determinado. **Anexar** e **Insertar** siempre pegan un duplicado nuevo, por lo que nunca se topan con esta restricción. Pegar una *referencia* a un paso que ya colocó (consulte **Pegar como paso vinculado** más abajo) es distinto: se trata del mismo paso, así que pegarlo en un flujo de trabajo que ya lo contiene, incluido aquel desde el que lo copió, se rechaza con un mensaje que indica el nombre del paso. En su lugar, vincúlelo a un flujo de trabajo *distinto*.
+Un paso puede aparecer como máximo una vez en la estructura de un flujo de trabajo determinado. **Anexar** e **Insertar después de la última fila seleccionada** siempre pegan un duplicado nuevo, por lo que nunca se topan con esta restricción. Pegar una *referencia* a un paso que ya colocó (consulte **Pegar como paso vinculado** más abajo) es distinto: se trata del mismo paso, así que pegarlo en un flujo de trabajo que ya lo contiene, incluido aquel desde el que lo copió, se rechaza con un mensaje que indica el nombre del paso. En su lugar, vincúlelo a un flujo de trabajo *distinto*.
 
 
 
 ## Pegar pasos
 
 
-Después de seleccionar los pasos que desea copiar y colocarlos en el portapapeles, puede pegarlos en el mismo flujo de trabajo o en otro, incluso en otro proyecto. Al pegar los pasos en el flujo de trabajo hay dos opciones:
+Después de seleccionar los pasos que desea copiar y colocarlos en el portapapeles, puede pegarlos en el mismo flujo de trabajo o en otro, incluso en otro proyecto. Dos elementos del menú **Pegar** pegan copias de los pasos en el flujo de trabajo:
 
 
-* Anexar al final del flujo de trabajo
-* Insertar después de la última fila seleccionada
+* **Anexar** los agrega al final del flujo de trabajo
+* **Insertar después de la última fila seleccionada** los agrega después de la última fila que seleccionó
 
 La opción de anexar simplemente agrega los pasos al final del flujo de trabajo seleccionado. La opción de insertar coloca los pasos copiados después de la fila seleccionada. Tenga en cuenta que, si se copiaron al portapapeles varios pasos de distintas áreas de un flujo de trabajo, se pegarán en orden pero sin la información de jerarquía anidada que tenían al copiarse. El resultado será una lista plana de pasos que solo se insertan. Esto puede ser inesperado, pero es más seguro que crear en el flujo de trabajo de destino toda la estructura de directorios que existía en el flujo de trabajo de origen.
 
-Si un pegado con **Anexar** o **Insertar** no puede terminar, los pasos que ya había agregado se eliminan de nuevo, de modo que al pegar otra vez no se agrega ninguno por duplicado.
+Si un pegado con **Anexar** o **Insertar después de la última fila seleccionada** no puede terminar, los pasos que ya había agregado se eliminan de nuevo, de modo que al pegar otra vez no se agrega ninguno por duplicado.
 
 
 ## Pegar como paso vinculado
@@ -47,7 +47,7 @@ Si un pegado con **Anexar** o **Insertar** no puede terminar, los pasos que ya h
 **Pegar → Agregar pasos vinculados (avanzado)** coloca el *mismo* paso en el flujo de trabajo de destino en lugar de una copia. Ambas ubicaciones son un único paso: si lo edita en cualquiera de los flujos de trabajo, cambian ambos, porque solo hay un paso que modificar.
 
 
-Un paso vinculado solo se puede pegar en el proyecto desde el que se copió. Vincular es una segunda ubicación de un paso que pertenece a un proyecto, por lo que no tiene sentido fuera de ese proyecto: si lo pega en un proyecto distinto, PlaidCloud lo rechaza y le indica que use **Anexar** o **Insertar**, que copian los pasos en el proyecto de destino como pasos propios.
+Un paso vinculado solo se puede pegar en el proyecto desde el que se copió. Vincular es una segunda ubicación de un paso que pertenece a un proyecto, por lo que no tiene sentido fuera de ese proyecto: si lo pega en un proyecto distinto, PlaidCloud lo rechaza y le indica que use **Anexar** o **Insertar después de la última fila seleccionada**, que copian los pasos en el proyecto de destino como pasos propios.
 
 Tampoco se puede colocar un paso vinculado en un flujo de trabajo que ya lo contiene, ya que sería el mismo paso dos veces en la estructura de un flujo de trabajo, y PlaidCloud lo rechaza. Es más probable que esto ocurra si una operación de vinculación parece fallar y la intenta de nuevo: el primer intento sí se realizó, y el reintento se rechaza en lugar de dañar el flujo de trabajo. El error indica el nombre del paso para que pueda confirmar que ya está allí.
 

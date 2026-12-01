@@ -9,7 +9,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 ## Copiar etapas
 
 
-Muitas vezes é útil copiar etapas em vez de começar do zero a cada vez. O PlaidCloud permite copiar etapas dentro de um fluxo de trabalho, entre fluxos de trabalho e até para outros projetos. Você pode selecionar várias etapas para copiar de uma só vez. Selecione as etapas do fluxo de trabalho na hierarquia e clique no botão **Copiar etapas selecionadas** na parte superior da tabela.
+Muitas vezes é útil copiar etapas em vez de começar do zero a cada vez. O PlaidCloud permite copiar etapas dentro de um fluxo de trabalho, entre fluxos de trabalho e até para outros projetos. Você pode selecionar várias etapas para copiar de uma só vez. Selecione as etapas do fluxo de trabalho na hierarquia e clique em **Copiar selecionados** na barra de ferramentas na parte superior da tabela.
 
 
 
@@ -23,22 +23,22 @@ Uma única área de transferência atende a todos os lugares em que você copia 
 
 Copiar uma etapa cria uma etapa duplicada dentro do projeto — uma nova etapa, com configuração própria, independente da original.
 
-Uma etapa pode aparecer no máximo uma vez na estrutura de qualquer fluxo de trabalho. **Anexar** e **Inserir** sempre colam uma duplicata nova, então nunca esbarram nessa regra. Colar uma *referência* a uma etapa que você já posicionou — veja **Colar como etapa vinculada** abaixo — é diferente: é a mesma etapa, então colá-la em um fluxo de trabalho que já a contém, inclusive aquele de onde você a copiou, é recusado com uma mensagem que cita a etapa. Vincule-a a um fluxo de trabalho *diferente*.
+Uma etapa pode aparecer no máximo uma vez na estrutura de qualquer fluxo de trabalho. **Anexar** e **Inserir após a última linha selecionada** sempre colam uma duplicata nova, então nunca esbarram nessa regra. Colar uma *referência* a uma etapa que você já posicionou — veja **Colar como etapa vinculada** abaixo — é diferente: é a mesma etapa, então colá-la em um fluxo de trabalho que já a contém, inclusive aquele de onde você a copiou, é recusado com uma mensagem que cita a etapa. Vincule-a a um fluxo de trabalho *diferente*.
 
 
 
 ## Colar etapas
 
 
-Depois de selecionar etapas para copiar e colocá-las na área de transferência, você pode colá-las no mesmo fluxo de trabalho ou em outro, até mesmo em outro projeto. Há duas opções ao colar as etapas no fluxo de trabalho:
+Depois de selecionar etapas para copiar e colocá-las na área de transferência, você pode colá-las no mesmo fluxo de trabalho ou em outro, até mesmo em outro projeto. Dois itens do menu **Colar** colam cópias das etapas no fluxo de trabalho:
 
 
-* Anexar ao final do fluxo de trabalho
-* Inserir após a última linha selecionada
+* **Anexar** adiciona as etapas ao final do fluxo de trabalho
+* **Inserir após a última linha selecionada** adiciona as etapas após a última linha que você selecionou
 
 A opção de anexar simplesmente adiciona as etapas ao final do fluxo de trabalho selecionado. A opção de inserir coloca as etapas copiadas após a linha selecionada. Observe que, se várias etapas foram copiadas para a área de transferência a partir de várias áreas de um fluxo de trabalho, elas serão coladas em ordem, mas sem nenhuma informação da hierarquia aninhada que tinham quando foram copiadas. A colagem será apenas uma lista simples de etapas a inserir. Isso pode ser inesperado, mas é mais seguro do que criar no fluxo de trabalho de destino toda a estrutura de diretórios que existia no fluxo de trabalho de origem.
 
-Se uma colagem com **Anexar** ou **Inserir** não puder ser concluída, as etapas que já tinham sido adicionadas são removidas novamente, para que colar de novo não adicione nenhuma delas duas vezes.
+Se uma colagem com **Anexar** ou **Inserir após a última linha selecionada** não puder ser concluída, as etapas que já tinham sido adicionadas são removidas novamente, para que colar de novo não adicione nenhuma delas duas vezes.
 
 
 ## Colar como etapa vinculada
@@ -47,7 +47,7 @@ Se uma colagem com **Anexar** ou **Inserir** não puder ser concluída, as etapa
 **Colar → Adicionar etapas vinculadas (avançado)** coloca a *mesma* etapa no fluxo de trabalho de destino, em vez de uma cópia dela. As duas posições são uma única etapa: edite-a em qualquer um dos fluxos de trabalho e ambos mudam, porque há apenas uma etapa a alterar.
 
 
-Uma etapa vinculada só pode ser colada no projeto de onde foi copiada. Vincular é uma segunda posição de uma etapa que pertence a um projeto, então não faz sentido fora desse projeto — se você colar em um projeto diferente, o PlaidCloud recusa e orienta você a usar **Anexar** ou **Inserir**, que copiam as etapas para o projeto de destino como etapas próprias.
+Uma etapa vinculada só pode ser colada no projeto de onde foi copiada. Vincular é uma segunda posição de uma etapa que pertence a um projeto, então não faz sentido fora desse projeto — se você colar em um projeto diferente, o PlaidCloud recusa e orienta você a usar **Anexar** ou **Inserir após a última linha selecionada**, que copiam as etapas para o projeto de destino como etapas próprias.
 
 Uma etapa vinculada também não pode ser colocada em um fluxo de trabalho que já a contém — isso seria a mesma etapa duas vezes na estrutura de um fluxo de trabalho, o que o PlaidCloud recusa. Isso é mais provável de acontecer se uma operação de vinculação parecer ter falhado e você tentar de novo: a primeira tentativa na verdade foi concluída, e a nova tentativa é recusada em vez de corromper o fluxo de trabalho. O erro cita a etapa para que você confirme que ela já está lá.
 
