@@ -40,6 +40,12 @@ Twoja rola decyduje także o tym, czy możesz zmienić krok. Jeśli możesz otwo
 
 Okno kroku oznacza niezapisane zmiany znakiem **•** w tytule. Zamknięcie okna klawiszem **Esc**, przyciskiem **X**, **Anuluj** lub przyciskiem jego karty wyświetla pytanie **Odrzucić niezapisane zmiany?**, aby edycja nie została utracona przypadkiem. Wybierz **Odrzuć**, aby zamknąć bez zapisywania, albo wróć, aby kontynuować edycję.
 
+## Zapis, który nie dostaje odpowiedzi
+
+Gdy okno kroku wczytuje krok albo jego formularz wyszukuje coś, na przykład kolumny tabeli, jego przyciski inne niż **Anuluj** są wyłączone, a pasek tytułu pokazuje, że okno jest zajęte. Wracają po zakończeniu ostatniego wyszukiwania.
+
+Zapis, utworzenie lub usunięcie, które nie dostaje odpowiedzi, kończy się po 30 sekundach. Gdy trzeba je wysłać ponownie, bo w tym momencie odnawiano Twoje logowanie, oczekiwanie może sięgnąć około minuty. Do tego czasu okna nie można zamknąć. Żądanie, które przekroczyło limit czasu, mogło mimo to zostać wykonane, więc okno mówi o tym, zamiast zgłaszać niepowodzenie: **Upłynął limit czasu aktualizacji** prosi o ponowne otwarcie kroku, aby zobaczyć, co zawiera, a **Upłynął limit czasu tworzenia** lub **Upłynął limit czasu usuwania** prosi o odświeżenie przepływu pracy przed ponowną próbą. Po **Upłynął limit czasu tworzenia** kliknięcie **Utwórz** ponownie najpierw pyta. Odśwież przepływ pracy, aby sprawdzić, czy krok nie został już utworzony, a następnie wybierz **Utwórz ponownie**, aby go utworzyć.
+
 ## Krok zmienił się od czasu jego otwarcia
 
 **Zapisz** w formularzu kroku nigdy nie nadpisuje zmiany zapisanej po otwarciu formularza, niezależnie od tego, czy wprowadził ją Weave, czy ktoś inny. Nic nie zostaje zapisane: formularz pozostaje otwarty z Twoimi zmianami, a ostrzeżenie zatytułowane **Aktualizacja nie powiodła się** informuje: *Ten krok zmienił się od czasu jego otwarcia. Załaduj go ponownie, aby zobaczyć najnowszą wersję; niezapisane zmiany zostaną utracone.* Wybierz **Odśwież**, aby pokazać krok w obecnym stanie, a następnie wprowadź zmiany ponownie. Dodanie lub usunięcie jednej z etykiet kroku nie jest uznawane za zmianę. Jeśli podczas zapisu kroku trafiają na niego kolejne zapisy, komunikat **Aktualizacja nie powiodła się** informuje: *Ten krok zmieniał się podczas zapisywania. Spróbuj ponownie.* i nic nie zostaje zapisane; zapisz ponownie, gdy ustaną.

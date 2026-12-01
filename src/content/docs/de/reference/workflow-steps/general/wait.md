@@ -27,6 +27,8 @@ Legen Sie als Nächstes im Dropdown-Menü die Zeiteinheit fest. Die folgenden Ei
 * Minuten
 * Stunden
 
+Die Dauer und **Millisekunden** zusammen warten höchstens 24 Stunden. Eine längere Wartezeit wartet 24 Stunden, und der Schritt wird mit einer entsprechenden Warnung abgeschlossen. Das Ausführungsprotokoll nennt, wie viele Sekunden der Schritt wartet.
+
 ## Auf eine Uhrzeit oder eine Datei warten
 
 Der Abschnitt **Weitere Wartebedingungen** hat diese Felder. Der Schritt wartet nach der Dauer in dieser Reihenfolge auf sie:

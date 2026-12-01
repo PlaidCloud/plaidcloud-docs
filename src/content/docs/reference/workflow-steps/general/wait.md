@@ -26,6 +26,8 @@ Next, specify the unit of time from the dropdown menu. The following units are a
 * Minutes
 * Hours
 
+The duration and **Milliseconds** together wait at most 24 hours. A longer wait waits 24 hours, and the step finishes with a warning saying so. The run log says how many seconds the step waits.
+
 ## Wait for a Time or a File
 
 The **Other Waits** section has these fields. The step waits for them in this order, after the duration:

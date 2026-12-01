@@ -27,6 +27,8 @@ A continuación, especifique la unidad de tiempo en el menú desplegable. Están
 * Minutos
 * Horas
 
+La duración y **Milisegundos** juntos esperan como máximo 24 horas. Una espera más larga espera 24 horas, y el paso termina con una advertencia que lo indica. El registro de ejecución indica cuántos segundos espera el paso.
+
 ## Esperar una hora o un archivo
 
 La sección **Otras esperas** tiene estos campos. El paso los espera en este orden, después de la duración:

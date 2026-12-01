@@ -39,6 +39,12 @@ Your role also decides whether you can change a step. If you can open a workflow
 
 A step window marks unsaved changes with a **•** in its title. Closing the window with **Esc**, the **X**, **Cancel**, or its tab button asks **Discard unsaved changes?** so an edit isn't lost by accident. Choose **Discard** to close without saving, or go back to keep editing.
 
+## A Save That Gets No Answer
+
+While a step window is loading the step, or its form is looking up something such as a table's columns, its buttons other than **Cancel** are disabled and its title bar shows that it is busy. They come back once the last lookup finishes.
+
+A save, create or delete that gets no answer stops after 30 seconds. When it has to be sent again because your sign-in was being renewed at that moment, the wait can reach about a minute. Until it stops, the window can't be closed. A request that timed out may still have gone through, so the window says so instead of reporting a failure: **Update timed out** asks you to reopen the step to see what it holds, and **Create timed out** or **Delete timed out** asks you to refresh the workflow before trying again. After **Create timed out**, clicking **Create** again asks first. Refresh the workflow to check that the step wasn't already made, then choose **Create Again** to make it.
+
 ## A Step Changed Since You Opened It
 
 **Save** in a step form never writes over a change saved after you opened the form, whether Weave made it or someone else did. Nothing is saved: the form stays open with your edits, and a warning titled **Update failed** says *This step changed since you opened it. Reload to see the latest version; your unsaved edits will be lost.* Choose **Reload** to show the step as it is now, then make your edits again. Adding or removing one of the step's labels doesn't count as a change. If other saves keep landing on the step while yours is written, an **Update failed** message says *This step kept changing while it was being saved. Try again.* and nothing is saved; save again once they stop.

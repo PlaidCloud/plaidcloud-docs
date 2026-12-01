@@ -40,6 +40,12 @@ O seu perfil também decide se pode alterar um passo. Se conseguir abrir um flux
 
 Uma janela de passo marca as alterações não guardadas com um **•** no seu título. Fechar a janela com **Esc**, o **X**, **Cancelar** ou o botão do seu separador pergunta **Descartar as alterações não guardadas?** para que uma edição não se perca por acidente. Escolha **Descartar** para fechar sem guardar, ou volte atrás para continuar a editar.
 
+## Um guardar que não obtém resposta
+
+Enquanto uma janela de passo está a carregar o passo, ou o seu formulário está a procurar algo como as colunas de uma tabela, os respetivos botões, exceto **Cancelar**, ficam desativados e a barra de título indica que está ocupada. Voltam assim que a última pesquisa termina.
+
+Um guardar, criar ou eliminar que não obtém resposta pára ao fim de 30 segundos. Quando tem de ser enviado novamente porque o seu início de sessão estava a ser renovado nesse momento, a espera pode chegar a cerca de um minuto. Até parar, a janela não pode ser fechada. Um pedido que excedeu o tempo limite pode ter sido concluído, pelo que a janela di-lo em vez de reportar uma falha: **A atualização excedeu o tempo limite** pede-lhe que volte a abrir o passo para ver o que contém, e **A criação excedeu o tempo limite** ou **A eliminação excedeu o tempo limite** pede-lhe que atualize o fluxo de trabalho antes de tentar novamente. Depois de **A criação excedeu o tempo limite**, clicar novamente em **Criar** pergunta primeiro. Atualize o fluxo de trabalho para verificar que o passo ainda não foi criado e escolha então **Criar novamente** para o criar.
+
 ## Um passo foi alterado desde que o abriu
 
 **Guardar** num formulário de passo nunca sobrescreve uma alteração guardada depois de abrir o formulário, quer tenha sido feita pelo Weave quer por outra pessoa. Nada é guardado: o formulário continua aberto com as suas alterações, e um aviso com o título **Falha ao atualizar** indica *Este passo foi alterado desde que o abriu. Recarregue para ver a versão mais recente; as suas alterações não guardadas serão perdidas.* Escolha **Recarregar** para mostrar o passo tal como está agora e volte a fazer as suas alterações. Adicionar ou remover uma das etiquetas do passo não conta como alteração. Se outros guardares continuarem a chegar ao passo enquanto o seu é escrito, uma mensagem **Falha ao atualizar** indica *Este passo continuou a mudar enquanto era guardado. Tente novamente.* e nada é guardado; guarde novamente quando pararem.

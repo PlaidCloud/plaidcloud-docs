@@ -27,6 +27,8 @@ Sélectionnez ensuite l'unité de temps dans la liste déroulante. Les unités s
 * Minutes
 * Heures
 
+La durée et **Millisecondes** ensemble attendent au plus 24 heures. Une attente plus longue attend 24 heures, et l'étape se termine avec un avertissement qui l'indique. Le journal d'exécution indique le nombre de secondes d'attente de l'étape.
+
 ## Attendre une heure ou un fichier
 
 La section **Autres attentes** comporte les champs suivants. L'étape les attend dans cet ordre, après la durée :

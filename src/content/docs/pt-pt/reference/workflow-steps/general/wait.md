@@ -27,6 +27,8 @@ Em seguida, especifique a unidade de tempo no menu pendente. Estão disponíveis
 * Minutos
 * Horas
 
+A duração e os **Milissegundos** juntos aguardam no máximo 24 horas. Uma espera mais longa aguarda 24 horas, e o passo termina com um aviso que o indica. O registo de execução indica quantos segundos o passo aguarda.
+
 ## Aguardar por uma hora ou um ficheiro
 
 A secção **Outras esperas** tem estes campos. O passo aguarda por eles por esta ordem, depois da duração:
