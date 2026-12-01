@@ -40,6 +40,12 @@ Su rol también decide si puede cambiar un paso. Si puede abrir un flujo de trab
 
 Una ventana de paso marca los cambios sin guardar con un **•** en su título. Al cerrar la ventana con **Esc**, la **X**, **Cancelar** o el botón de su pestaña, se pregunta **¿Descartar los cambios sin guardar?** para que una edición no se pierda por accidente. Elija **Descartar** para cerrar sin guardar, o vuelva atrás para seguir editando.
 
+## Un guardado que no recibe respuesta
+
+Mientras una ventana de paso carga el paso, o su formulario busca algo como las columnas de una tabla, sus botones distintos de **Cancelar** están deshabilitados y su barra de título indica que está ocupada. Vuelven a estar disponibles cuando termina la última búsqueda.
+
+Un guardado, una creación o una eliminación que no recibe respuesta se detiene a los 30 segundos. Cuando hay que enviarlo de nuevo porque su inicio de sesión se estaba renovando en ese momento, la espera puede llegar a aproximadamente un minuto. Hasta que se detiene, la ventana no se puede cerrar. Una solicitud que agotó el tiempo de espera puede haberse completado de todos modos, por lo que la ventana lo indica en lugar de informar de un fallo: **Se agotó el tiempo de actualización** le pide que vuelva a abrir el paso para ver lo que contiene, y **Se agotó el tiempo de creación** o **Se agotó el tiempo de eliminación** le pide que actualice el flujo de trabajo antes de intentarlo de nuevo. Después de **Se agotó el tiempo de creación**, al hacer clic de nuevo en **Crear** se le pregunta primero. Actualice el flujo de trabajo para comprobar que el paso no se creó ya y, después, elija **Crear de nuevo** para crearlo.
+
 ## Un paso cambió desde que lo abrió
 
 **Guardar** en un formulario de paso nunca sobrescribe un cambio guardado después de que usted abriera el formulario, ya lo haya hecho Weave u otra persona. No se guarda nada: el formulario sigue abierto con sus cambios, y una advertencia titulada **Error al actualizar** dice *Este paso cambió desde que lo abrió. Recargue para ver la última versión; sus cambios sin guardar se perderán.* Elija **Recargar** para mostrar el paso tal como está ahora y vuelva a hacer sus cambios. Agregar o quitar una de las etiquetas del paso no cuenta como un cambio. Si otros guardados siguen llegando al paso mientras se escribe el suyo, un mensaje **Error al actualizar** dice *Este paso siguió cambiando mientras se guardaba. Inténtelo de nuevo.* y no se guarda nada; vuelva a guardar cuando se detengan.

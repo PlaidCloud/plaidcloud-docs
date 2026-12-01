@@ -40,6 +40,12 @@ Sua função também decide se você pode alterar uma etapa. Se você consegue a
 
 Uma janela de etapa marca as alterações não salvas com um **•** no título. Fechar a janela com **Esc**, o **X**, **Cancelar** ou o botão da guia pergunta **Descartar alterações não salvas?** para que uma edição não seja perdida por acidente. Escolha **Descartar** para fechar sem salvar, ou volte para continuar editando.
 
+## Um salvamento que não recebe resposta
+
+Enquanto uma janela de etapa carrega a etapa, ou o formulário dela consulta algo, como as colunas de uma tabela, os botões dela, exceto **Cancelar**, ficam desativados e a barra de título mostra que ela está ocupada. Eles voltam quando a última consulta termina.
+
+Um salvamento, uma criação ou uma exclusão que não recebe resposta é interrompido após 30 segundos. Quando ele precisa ser enviado de novo porque o seu login estava sendo renovado naquele momento, a espera pode chegar a cerca de um minuto. Até ser interrompida, a janela não pode ser fechada. Uma solicitação que excedeu o tempo limite ainda pode ter sido concluída; por isso, a janela diz isso em vez de informar uma falha: **A atualização excedeu o tempo limite** pede que você reabra a etapa para ver o que ela contém, e **A criação excedeu o tempo limite** ou **A exclusão excedeu o tempo limite** pede que você atualize o fluxo de trabalho antes de tentar novamente. Depois de **A criação excedeu o tempo limite**, clicar em **Criar** de novo pergunta antes. Atualize o fluxo de trabalho para conferir que a etapa ainda não foi criada e escolha **Criar novamente** para criá-la.
+
 ## Uma etapa mudou desde que você a abriu
 
 **Salvar** em um formulário de etapa nunca sobrescreve uma alteração salva depois que você abriu o formulário, seja ela feita pelo Weave ou por outra pessoa. Nada é salvo: o formulário continua aberto com as suas edições, e um aviso intitulado **Falha na atualização** diz *Esta etapa mudou desde que você a abriu. Recarregue para ver a versão mais recente; as suas edições não salvas serão perdidas.* Escolha **Recarregar** para mostrar a etapa como ela está agora e, em seguida, refaça as suas edições. Adicionar ou remover um dos rótulos da etapa não conta como alteração. Se outros salvamentos continuarem chegando à etapa enquanto o seu é gravado, uma mensagem **Falha na atualização** diz *Esta etapa continuou mudando enquanto era salva. Tente novamente.* e nada é salvo; salve de novo quando eles pararem.

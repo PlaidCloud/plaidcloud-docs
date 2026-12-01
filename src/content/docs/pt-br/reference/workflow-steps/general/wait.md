@@ -27,6 +27,8 @@ Em seguida, especifique a unidade de tempo no menu suspenso. As seguintes unidad
 * Minutos
 * Horas
 
+A duração e os **Milissegundos** juntos aguardam no máximo 24 horas. Uma espera mais longa aguarda 24 horas, e a etapa termina com um aviso informando isso. O log de execução informa quantos segundos a etapa aguarda.
+
 ## Aguardar um horário ou um arquivo
 
 A seção **Outras esperas** tem estes campos. A etapa os aguarda nesta ordem, depois da duração:

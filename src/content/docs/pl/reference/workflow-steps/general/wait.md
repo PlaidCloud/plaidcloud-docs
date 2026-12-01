@@ -27,6 +27,8 @@ Następnie wybierz jednostkę czasu z listy rozwijanej. Dostępne są następuj�
 * Minuty
 * Godziny
 
+Czas trwania i **Milisekundy** razem czekają najwyżej 24 godziny. Dłuższe oczekiwanie trwa 24 godziny, a krok kończy się ostrzeżeniem, które o tym informuje. Dziennik uruchomienia podaje, ile sekund krok czeka.
+
 ## Oczekiwanie na czas lub plik
 
 Sekcja **Inne oczekiwania** zawiera te pola. Krok czeka na nie w tej kolejności, po upływie czasu trwania:

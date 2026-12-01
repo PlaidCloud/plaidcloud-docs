@@ -27,6 +27,8 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 * 分钟
 * 小时
 
+持续时间与**毫秒**合计最多等待 24 小时。更长的等待只会等待 24 小时，且步骤会以一条警告完成，说明这一点。运行日志会写明步骤等待的秒数。
+
 ## 等待某个时间或文件
 
 **其他等待**部分包含以下字段。步骤在持续时间之后按此顺序等待它们：
