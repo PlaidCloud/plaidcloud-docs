@@ -38,6 +38,8 @@ Nachdem Sie Schritte zum Kopieren ausgewählt und in die Zwischenablage gelegt h
 
 Die Option „Anfügen“ hängt die Schritte einfach an das Ende des ausgewählten Workflows an. Die Option „Einfügen“ fügt die kopierten Schritte nach der ausgewählten Zeile ein. Beachten Sie: Wenn mehrere Schritte aus verschiedenen Bereichen eines Workflows in die Zwischenablage kopiert wurden, werden sie zwar der Reihe nach eingefügt, enthalten aber keine verschachtelten Hierarchieinformationen aus dem Zeitpunkt des Kopierens. Das Einfügen erzeugt ausschließlich eine flache Liste von Schritten. Das mag unerwartet sein, ist aber sicherer, als die gesamte Verzeichnisstruktur des Quell-Workflows im Ziel-Workflow nachzubilden.
 
+Kann ein Einfügevorgang mit **Anfügen** oder **Einfügen** nicht abgeschlossen werden, werden die bereits hinzugefügten Schritte wieder entfernt, sodass ein erneutes Einfügen keinen davon doppelt hinzufügt.
+
 
 ## Als verknüpften Schritt einfügen
 

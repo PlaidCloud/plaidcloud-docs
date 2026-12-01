@@ -38,6 +38,8 @@ Depois de selecionar os passos a copiar e de os colocar na área de transferênc
 
 A opção de acrescentar limita-se a acrescentar os passos no fim do fluxo de trabalho selecionado. A opção de inserir insere os passos copiados a seguir à linha selecionada. Tenha em atenção que, se tiverem sido copiados para a área de transferência vários passos de várias zonas de um fluxo de trabalho, serão colados por ordem, mas sem a informação de hierarquia aninhada que tinham quando foram copiados. A colagem resulta apenas numa lista simples de passos a inserir. Isto pode ser inesperado, mas é mais seguro do que criar no fluxo de trabalho de destino toda a estrutura de diretórios que existia no fluxo de trabalho de origem.
 
+Se uma colagem com **Acrescentar** ou **Inserir** não puder ser concluída, os passos que já tinha adicionado são removidos novamente, pelo que colar de novo não adiciona nenhum deles duas vezes.
+
 
 ## Colar como passo ligado
 

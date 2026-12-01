@@ -38,6 +38,8 @@ Après avoir sélectionné les étapes à copier et les avoir placées dans le p
 
 L'option d'ajout à la fin place simplement les étapes à la fin du workflow sélectionné. L'option d'insertion place les étapes copiées après la ligne sélectionnée. Notez que si plusieurs étapes ont été copiées dans le presse-papiers depuis plusieurs zones d'un workflow, elles seront collées dans l'ordre, mais sans l'information de hiérarchie imbriquée qu'elles avaient lors de la copie. Le collage produit une liste plate d'étapes à insérer uniquement. Cela peut être inattendu, mais c'est plus sûr que de recréer dans le workflow cible toute la structure de répertoires qui existait dans le workflow source.
 
+Si un collage avec **Ajouter à la fin** ou **Insérer** ne peut pas se terminer, les étapes déjà ajoutées sont supprimées, de sorte qu'un nouveau collage n'en ajoute aucune deux fois.
+
 
 ## Coller en tant qu'étape liée
 
