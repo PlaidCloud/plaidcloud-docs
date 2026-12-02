@@ -54,7 +54,7 @@ Kod UDF działa z poświadczeniem ograniczonym do jej projektu. Dzięki niemu ko
 - zmieniać połączenia ani wysyłać zadania do agenta PlaidLink;
 - zarządzać członkami obszaru roboczego.
 
-Prośba o poświadczenia połączenia jest odrzucana z komunikatem „UDF nie może odczytać poświadczeń połączenia. Należy użyć połączenia z kroku przepływu pracy, który je przyjmuje, lub z agenta.”
+Odczyt ustawień połączenia, w tym poświadczeń, jest odrzucany z komunikatem „UDF nie może odczytać poświadczeń połączenia. Należy użyć połączenia z kroku przepływu pracy, który je przyjmuje, lub z agenta.”
 
 Kod otwiera tylko konta dokumentów, których używa jego projekt, czyli domyślne konto projektu i każde konto wskazane przez któryś z jego kroków lub przepływów pracy, oraz te, które może otworzyć osoba rozpoczynająca uruchomienie.
 

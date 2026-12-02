@@ -54,7 +54,7 @@ Der Code einer UDF läuft mit einer Anmeldeinformation, die auf ihr Projekt besc
 - eine Verbindung ändern oder einen Job an einen PlaidLink-Agent senden;
 - Workspace-Mitglieder verwalten.
 
-Die Anforderung der Zugangsdaten einer Verbindung wird mit „Eine UDF kann die Anmeldedaten einer Verbindung nicht lesen. Verwenden Sie die Verbindung in einem Workflow-Schritt, der eine Verbindung übernimmt, oder über einen Agenten.“ abgelehnt.
+Das Lesen der Einstellungen einer Verbindung, einschließlich ihrer Zugangsdaten, wird mit „Eine UDF kann die Anmeldedaten einer Verbindung nicht lesen. Verwenden Sie die Verbindung in einem Workflow-Schritt, der eine Verbindung übernimmt, oder über einen Agenten.“ abgelehnt.
 
 Der Code öffnet nur die Dokumentenkonten, die sein Projekt verwendet, also das Standardkonto des Projekts und jedes Konto, das einer seiner Schritte oder Workflows nennt, sowie die, die die Person öffnen kann, die die Ausführung gestartet hat.
 

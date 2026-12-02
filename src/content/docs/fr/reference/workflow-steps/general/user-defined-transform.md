@@ -54,7 +54,7 @@ Le code d'une UDF s'exécute avec un identifiant limité à son projet. Avec lui
 - modifier une connexion, ni envoyer une tâche à un agent PlaidLink ;
 - gérer les membres de l'espace de travail.
 
-Demander les identifiants d'une connexion est refusé avec « Une UDF ne peut pas lire les identifiants d’une connexion. Utilisez la connexion depuis une étape de workflow qui en accepte une, ou depuis un agent. »
+Lire les paramètres d'une connexion, y compris ses identifiants, est refusé avec « Une UDF ne peut pas lire les identifiants d’une connexion. Utilisez la connexion depuis une étape de workflow qui en accepte une, ou depuis un agent. »
 
 Le code n'ouvre que les comptes de documents que son projet utilise, c'est-à-dire le compte par défaut du projet et tout compte que nomme l'une de ses étapes ou l'un de ses workflows, et ceux que la personne qui a lancé l'exécution peut ouvrir.
 

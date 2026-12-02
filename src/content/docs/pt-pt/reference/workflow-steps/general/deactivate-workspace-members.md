@@ -25,7 +25,7 @@ O passo desativa membros apenas para alguém que tenha permissão para gerir mem
 
 ## Administradores da área de trabalho na lista
 
-[Só um administrador da área de trabalho pode desativar um administrador da área de trabalho](/pt-pt/administration/access/member-management/#alterar-um-administrador-da-área-de-trabalho). Quando o passo é executado sem direitos de administrador da área de trabalho e a sua lista inclui administradores, deixa esses administradores ativos, desativa todos os outros e termina depois com um erro, com uma mensagem que indica quantos membros desativou e nomeia cada administrador que deixou ativo. Os membros que desativou permanecem desativados. Para desativar um administrador, peça a um administrador da área de trabalho que o faça no Identity.
+[Só um administrador da área de trabalho pode desativar um administrador da área de trabalho](/pt-pt/administration/access/member-management/#alterar-um-administrador-da-área-de-trabalho). O passo é executado como a conta de serviço do projeto, que nunca é administradora da área de trabalho; por isso, quando a sua lista inclui administradores, deixa esses administradores ativos, seja quem for que iniciou a execução, desativa todos os outros e termina depois com um erro, com uma mensagem que indica quantos membros desativou e nomeia cada administrador que deixou ativo. Os membros que desativou permanecem desativados. Para desativar um administrador, peça a um administrador da área de trabalho que o faça no Identity.
 
 ## Configuração
 

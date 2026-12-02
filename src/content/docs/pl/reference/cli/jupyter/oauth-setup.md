@@ -37,7 +37,7 @@ W katalogu `.plaid` utwórz plik o nazwie `plaid.conf` i wklej do niego skopiowa
 
 ## Sprawdzanie certyfikatów
 
-Od wersji 1.29.0 pakiet `plaidcloud-rpc` domyślnie sprawdza certyfikat TLS Twojego obszaru roboczego, niezależnie od tego, czy połączenie jest skonfigurowane przez argumenty, przez `plaid.conf`, czy przez zmienną środowiskową `__PLAID_VERIFY_SSL__`. Połączenie, które nie może go sprawdzać, na przykład połączenie przez serwer proxy sieci, którego certyfikatowi Twój komputer nie ufa, wymaga `verify_ssl: false` w `plaid.conf`, `__PLAID_VERIFY_SSL__` ustawionego na `False` albo `verify_ssl=False` przekazanego jako argument. Połączenie PlaidXL (`PlaidXLConnect`) sprawdza certyfikat względem zaufanych certyfikatów systemu operacyjnego, więc serwer proxy sieci, któremu Twój komputer już ufa, nadal działa.
+Od wersji 1.29.0 pakiet `plaidcloud-rpc` domyślnie sprawdza certyfikat TLS Twojego obszaru roboczego, niezależnie od tego, czy połączenie jest skonfigurowane przez argumenty, przez `plaid.conf`, czy przez zmienną środowiskową `__PLAID_VERIFY_SSL__`. Połączenie, które nie może go sprawdzać, na przykład połączenie przez serwer proxy sieci, którego certyfikatowi Twój komputer nie ufa, wymaga `verify_ssl: false` w `plaid.conf`, `__PLAID_VERIFY_SSL__` ustawionego na `False` tam, gdzie zmienne środowiskowe PlaidCloud konfigurują połączenie, albo `verify_ssl=False` przekazanego jako argument. Połączenie PlaidXL (`PlaidXLConnect`) sprawdza certyfikat względem zaufanych certyfikatów systemu operacyjnego, więc serwer proxy sieci, któremu Twój komputer już ufa, nadal działa.
 
 
 ## Wymiana klucza tajnego zarejestrowanego systemu

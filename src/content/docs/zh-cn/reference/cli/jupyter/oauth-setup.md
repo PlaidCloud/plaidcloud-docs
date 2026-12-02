@@ -36,7 +36,7 @@ OAuth 令牌在 PlaidCloud 应用中生成。要查看分配给您的当前 OAut
 
 ## 证书检查
 
-从 1.29.0 版本起，`plaidcloud-rpc` 默认会检查您工作区的 TLS 证书，无论连接是通过参数、`plaid.conf` 还是 `__PLAID_VERIFY_SSL__` 环境变量配置的。不得检查该证书的连接（例如通过其证书不受您的机器信任的网络代理建立的连接），需要在 `plaid.conf` 中设置 `verify_ssl: false`，将 `__PLAID_VERIFY_SSL__` 设为 `False`，或将 `verify_ssl=False` 作为参数传入。PlaidXL 连接（`PlaidXLConnect`）会对照操作系统信任的证书检查该证书，因此您的计算机已经信任的网络代理仍可正常使用。
+从 1.29.0 版本起，`plaidcloud-rpc` 默认会检查您工作区的 TLS 证书，无论连接是通过参数、`plaid.conf` 还是 `__PLAID_VERIFY_SSL__` 环境变量配置的。不得检查该证书的连接（例如通过其证书不受您的机器信任的网络代理建立的连接），需要在 `plaid.conf` 中设置 `verify_ssl: false`，在由 PlaidCloud 的环境变量配置连接时将 `__PLAID_VERIFY_SSL__` 设为 `False`，或将 `verify_ssl=False` 作为参数传入。PlaidXL 连接（`PlaidXLConnect`）会对照操作系统信任的证书检查该证书，因此您的计算机已经信任的网络代理仍可正常使用。
 
 
 ## 替换已注册系统的密钥

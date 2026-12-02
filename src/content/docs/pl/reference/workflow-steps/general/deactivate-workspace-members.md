@@ -25,7 +25,7 @@ Krok dezaktywuje członków tylko dla osoby, która ma uprawnienie do zarządzan
 
 ## Administratorzy obszaru roboczego na liście
 
-[Administratora obszaru roboczego może dezaktywować tylko administrator obszaru roboczego](/pl/administration/access/member-management/#zmiana-administratora-obszaru-roboczego). Gdy krok jest uruchamiany bez uprawnień administratora obszaru roboczego, a jego lista zawiera administratorów, pozostawia ich aktywnych, dezaktywuje wszystkich pozostałych, a następnie kończy się błędem z komunikatem podającym, ilu członków zdezaktywował, i wymieniającym każdego pozostawionego jako aktywnego administratora. Członkowie, których zdezaktywował, pozostają zdezaktywowani. Aby zdezaktywować administratora, poproś administratora obszaru roboczego, aby zrobił to w Identity.
+[Administratora obszaru roboczego może dezaktywować tylko administrator obszaru roboczego](/pl/administration/access/member-management/#zmiana-administratora-obszaru-roboczego). Krok działa jako konto usługi swojego projektu, które nigdy nie jest administratorem obszaru roboczego, więc gdy jego lista zawiera administratorów, pozostawia ich aktywnych, bez względu na to, kto uruchomił wykonanie, dezaktywuje wszystkich pozostałych, a następnie kończy się błędem z komunikatem podającym, ilu członków zdezaktywował, i wymieniającym każdego pozostawionego jako aktywnego administratora. Członkowie, których zdezaktywował, pozostają zdezaktywowani. Aby zdezaktywować administratora, poproś administratora obszaru roboczego, aby zrobił to w Identity.
 
 ## Konfiguracja
 

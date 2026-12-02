@@ -36,7 +36,7 @@ OAuth 토큰은 PlaidCloud 앱에서 생성합니다. 사용자에게 할당된 
 
 ## 인증서 검사
 
-버전 1.29.0부터 `plaidcloud-rpc`는 연결이 인수, `plaid.conf` 또는 `__PLAID_VERIFY_SSL__` 환경 변수 중 무엇으로 구성되든 기본적으로 워크스페이스의 TLS 인증서를 검사합니다. 사용자 컴퓨터가 인증서를 신뢰하지 않는 네트워크 프록시를 통한 연결처럼 인증서를 검사하면 안 되는 연결에는 `plaid.conf`에 `verify_ssl: false`, `__PLAID_VERIFY_SSL__`을 `False`로 설정, 또는 인수로 `verify_ssl=False` 전달이 필요합니다. PlaidXL 연결(`PlaidXLConnect`)은 운영 체제가 신뢰하는 인증서를 기준으로 인증서를 검사하므로, 컴퓨터가 이미 신뢰하는 네트워크 프록시는 계속 작동합니다.
+버전 1.29.0부터 `plaidcloud-rpc`는 연결이 인수, `plaid.conf` 또는 `__PLAID_VERIFY_SSL__` 환경 변수 중 무엇으로 구성되든 기본적으로 워크스페이스의 TLS 인증서를 검사합니다. 사용자 컴퓨터가 인증서를 신뢰하지 않는 네트워크 프록시를 통한 연결처럼 인증서를 검사하면 안 되는 연결에는 `plaid.conf`에 `verify_ssl: false`, PlaidCloud의 환경 변수로 연결을 구성하는 경우 `__PLAID_VERIFY_SSL__`을 `False`로 설정, 또는 인수로 `verify_ssl=False` 전달이 필요합니다. PlaidXL 연결(`PlaidXLConnect`)은 운영 체제가 신뢰하는 인증서를 기준으로 인증서를 검사하므로, 컴퓨터가 이미 신뢰하는 네트워크 프록시는 계속 작동합니다.
 
 ## 등록된 시스템의 시크릿 교체
 

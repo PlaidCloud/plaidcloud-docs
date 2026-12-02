@@ -36,7 +36,7 @@ Dans le répertoire `.plaid`, créez un fichier nommé `plaid.conf` et collez-y 
 
 ## Contrôles du certificat
 
-À partir de la version 1.29.0, `plaidcloud-rpc` vérifie par défaut le certificat TLS de votre espace de travail, que la connexion soit configurée par des arguments, par `plaid.conf` ou par la variable d'environnement `__PLAID_VERIFY_SSL__`. Une connexion qui ne doit pas le vérifier, comme une connexion passant par un proxy réseau dont le certificat n'est pas approuvé par votre machine, nécessite `verify_ssl: false` dans `plaid.conf`, `__PLAID_VERIFY_SSL__` défini sur `False`, ou `verify_ssl=False` passé en argument. Une connexion PlaidXL (`PlaidXLConnect`) vérifie le certificat par rapport aux certificats approuvés par votre système d'exploitation, de sorte qu'un proxy réseau que votre ordinateur approuve déjà continue de fonctionner.
+À partir de la version 1.29.0, `plaidcloud-rpc` vérifie par défaut le certificat TLS de votre espace de travail, que la connexion soit configurée par des arguments, par `plaid.conf` ou par la variable d'environnement `__PLAID_VERIFY_SSL__`. Une connexion qui ne doit pas le vérifier, comme une connexion passant par un proxy réseau dont le certificat n'est pas approuvé par votre machine, nécessite `verify_ssl: false` dans `plaid.conf`, `__PLAID_VERIFY_SSL__` défini sur `False` là où les variables d'environnement de PlaidCloud configurent la connexion, ou `verify_ssl=False` passé en argument. Une connexion PlaidXL (`PlaidXLConnect`) vérifie le certificat par rapport aux certificats approuvés par votre système d'exploitation, de sorte qu'un proxy réseau que votre ordinateur approuve déjà continue de fonctionner.
 
 ## Remplacer le secret d'un système enregistré
 

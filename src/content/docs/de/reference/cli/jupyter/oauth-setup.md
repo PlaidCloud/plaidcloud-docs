@@ -36,7 +36,7 @@ Erstellen Sie im Verzeichnis `.plaid` eine Datei namens `plaid.conf` und fügen 
 
 ## Zertifikatsprüfungen
 
-Ab Version 1.29.0 prüft `plaidcloud-rpc` standardmäßig das TLS-Zertifikat Ihres Workspace, unabhängig davon, ob die Verbindung über Argumente, über `plaid.conf` oder über die Umgebungsvariable `__PLAID_VERIFY_SSL__` konfiguriert wird. Eine Verbindung, die es nicht prüfen darf, etwa eine über einen Netzwerk-Proxy, dessen Zertifikat Ihr Rechner nicht als vertrauenswürdig einstuft, benötigt `verify_ssl: false` in `plaid.conf`, `__PLAID_VERIFY_SSL__` mit dem Wert `False` oder `verify_ssl=False` als übergebenes Argument. Eine PlaidXL-Verbindung (`PlaidXLConnect`) prüft das Zertifikat anhand der vertrauenswürdigen Zertifikate Ihres Betriebssystems, sodass ein Netzwerk-Proxy, dem Ihr Computer bereits vertraut, weiterhin funktioniert.
+Ab Version 1.29.0 prüft `plaidcloud-rpc` standardmäßig das TLS-Zertifikat Ihres Workspace, unabhängig davon, ob die Verbindung über Argumente, über `plaid.conf` oder über die Umgebungsvariable `__PLAID_VERIFY_SSL__` konfiguriert wird. Eine Verbindung, die es nicht prüfen darf, etwa eine über einen Netzwerk-Proxy, dessen Zertifikat Ihr Rechner nicht als vertrauenswürdig einstuft, benötigt `verify_ssl: false` in `plaid.conf`, `__PLAID_VERIFY_SSL__` mit dem Wert `False`, wo die Umgebungsvariablen von PlaidCloud die Verbindung konfigurieren, oder `verify_ssl=False` als übergebenes Argument. Eine PlaidXL-Verbindung (`PlaidXLConnect`) prüft das Zertifikat anhand der vertrauenswürdigen Zertifikate Ihres Betriebssystems, sodass ein Netzwerk-Proxy, dem Ihr Computer bereits vertraut, weiterhin funktioniert.
 
 ## Das Secret eines registrierten Systems ersetzen
 

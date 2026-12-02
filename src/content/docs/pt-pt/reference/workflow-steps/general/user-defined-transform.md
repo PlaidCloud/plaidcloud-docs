@@ -54,7 +54,7 @@ O código de uma UDF é executado com uma credencial limitada ao seu projeto. Co
 - alterar uma ligação ou enviar uma tarefa para um agente PlaidLink;
 - gerir membros da área de trabalho.
 
-Pedir as credenciais de uma ligação é recusado com “Uma UDF não pode ler as credenciais de uma ligação. Utilize a ligação a partir de um passo de workflow que aceite uma, ou de um agente.”
+Ler as definições de uma ligação, incluindo as credenciais, é recusado com “Uma UDF não pode ler as credenciais de uma ligação. Utilize a ligação a partir de um passo de workflow que aceite uma, ou de um agente.”
 
 O código abre apenas as contas de documentos que o seu projeto utiliza, ou seja, a conta predefinida do projeto e qualquer conta que um dos seus passos ou fluxos de trabalho indique, e que a pessoa que iniciou a execução possa abrir.
 
