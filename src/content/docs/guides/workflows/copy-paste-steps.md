@@ -8,7 +8,7 @@ sidebar:
 ## Copy Steps
 
 
-It is often useful to copy steps instead of starting from scratch each time. PlaidCloud allows copying steps within workflows as well as between workflows, and even in other projects. You can select multiple steps to copy at once. Select the workflow steps within the hierarchy and click the **Copy Selected Steps** button at the top of the table.
+It is often useful to copy steps instead of starting from scratch each time. PlaidCloud allows copying steps within workflows as well as between workflows, and even in other projects. You can select multiple steps to copy at once. Select the workflow steps within the hierarchy and click **Copy Selected** in the toolbar at the top of the table.
 
 
 
@@ -22,20 +22,22 @@ One clipboard serves every place you copy a step — the steps table, the older 
 
 Copying a step makes a duplicate step within the project — a new step with its own configuration, independent of the original.
 
-A step can appear at most once in any given workflow's structure. **Append** and **Insert** always paste in a fresh duplicate, so they never run into this. Pasting a *reference* to a step you already placed — see **Paste as a Linked Step** below — is different: it's the same step, so pasting it into a workflow that already contains it, including the workflow you copied it from, is refused with a message naming the step. Link it into a *different* workflow instead.
+A step can appear at most once in any given workflow's structure. **Append** and **Insert after last Selected Row** always paste in a fresh duplicate, so they never run into this. Pasting a *reference* to a step you already placed — see **Paste as a Linked Step** below — is different: it's the same step, so pasting it into a workflow that already contains it, including the workflow you copied it from, is refused with a message naming the step. Link it into a *different* workflow instead.
 
 
 
 ## Paste Steps
 
 
-After selecting steps to copy and placing them on the clipboard, you can paste those steps into the same workflow or another workflow, even in another project. There are two options when pasting the steps into the workflow:
+After selecting steps to copy and placing them on the clipboard, you can paste those steps into the same workflow or another workflow, even in another project. Two items on the **Paste** menu paste copies of the steps into the workflow:
 
 
-* Append to the end of the workflow
-* Insert after last selected row
+* **Append** adds them to the end of the workflow
+* **Insert after last Selected Row** adds them after the last row you selected
 
 The append option will simply append the steps to the end of the selected workflow. The insert option will insert the copied steps after the selected row. Note that if multiple steps have been copied to the clipboard from multiple areas in a workflow, that pasting them will paste them in order but will not have any nested hierarchy information from when they were copied. The pasting will be a flat list of steps to insert only. This might be unexpected but is safer than creating all of the directory structure in the target workflow that existed in the source workflow.
+
+If a paste with **Append** or **Insert after last Selected Row** can't finish, the steps it had already added are removed again, so pasting again doesn't add any of them twice.
 
 
 ## Paste as a Linked Step
@@ -44,7 +46,7 @@ The append option will simply append the steps to the end of the selected workfl
 **Paste → Add Linked Steps (Advanced)** places the *same* step in the target workflow rather than a copy of it. Both placements are the one step: edit it in either workflow and both change, because there is only one step to change.
 
 
-A linked step can only be pasted into the project it was copied from. Linking is a second placement of a step that a project owns, so it has no meaning outside that project — paste into a different project and PlaidCloud declines and tells you to use **Append** or **Insert** instead, which copies the steps into the target project as steps of their own.
+A linked step can only be pasted into the project it was copied from. Linking is a second placement of a step that a project owns, so it has no meaning outside that project — paste into a different project and PlaidCloud declines and tells you to use **Append** or **Insert after last Selected Row** instead, which copies the steps into the target project as steps of their own.
 
 A linked step also can't be placed into a workflow that already contains it — that would be the same step twice in one workflow's structure, which PlaidCloud refuses. This is most likely to come up if a link operation seems to fail and you try it again: the first attempt actually went through, and the retry is refused rather than corrupting the workflow. The error names the step so you can confirm it's already there.
 
