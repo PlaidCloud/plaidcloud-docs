@@ -124,10 +124,8 @@ Para mover uma tabela para o nível superior do projeto, arraste-a para o espaç
 **Para limpar uma tabela:**
 
 
-1. Selecione as tabelas na hierarquia ‘
-2. Clique no botão de limpar na barra de ferramentas superior.
-
-*Observação: você pode limpar uma única tabela ou várias tabelas*
+1. Clique com o botão direito na tabela
+2. Escolha **Limpar tabela**
 
 
 
@@ -138,15 +136,16 @@ Para mover uma tabela para o nível superior do projeto, arraste-a para o espaç
 
 
 1. Selecione as tabelas na hierarquia
-2. Clique no botão de excluir na barra de ferramentas superior
+2. Abra **Ações** e escolha **Excluir tabela(s) selecionada(s)**
 3. A operação de exclusão verifica se a tabela está em uso por etapas de fluxo de trabalho ou Visões. Se estiver, você será solicitado a remover essas associações antes que a exclusão possa ocorrer.
+4. As tabelas que não estão em uso aparecem em **Confirmar exclusão da tabela**, cada uma pelo nome com as pastas em que está arquivada, como *Sales (em /Finance, /Archive)*. Uma tabela arquivada em várias pastas é listada e excluída uma só vez. Clique em **Excluir tabelas** para excluí-las.
 
 *Observação: você também pode forçar a exclusão da(s) tabela(s). A exclusão forçada deixa referências quebradas, portanto deve ser usada com moderação.*
 
 
 ### Última leitura
 
-A janela de exclusão mostra quando a tabela foi lida pela última vez, por exemplo **Last read 3 days ago by** uma pessoa ou etapa, para que você distinga uma tabela que ninguém usa de uma que ainda está em uso. O PlaidCloud obtém isso do histórico de consultas do seu próprio warehouse e deixa de fora as leituras feitas pela própria manutenção dele.
+A janela de exclusão que é aberta para uma tabela que está em uso mostra quando a tabela foi lida pela última vez, por exemplo **Last read 3 days ago by** uma pessoa ou etapa, para que você distinga uma tabela que ninguém usa de uma que ainda está em uso. O PlaidCloud obtém isso do histórico de consultas do seu próprio warehouse e deixa de fora as leituras feitas pela própria manutenção dele.
 
 | Warehouse | O que é necessário |
 | --- | --- |

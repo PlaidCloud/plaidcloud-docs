@@ -124,10 +124,9 @@ Pour déplacer une table au niveau supérieur du projet, faites-la glisser sur l
 **Pour effacer une table :**
 
 
-1. Sélectionnez les tables dans la hiérarchie ‘
-2. Cliquez sur le bouton d’effacement de la barre d’outils supérieure.
+1. Cliquez avec le bouton droit sur la table
+2. Choisissez **Vider la table**
 
-*Remarque : vous pouvez effacer une seule table ou plusieurs tables*
 
 
 
@@ -138,15 +137,16 @@ Pour déplacer une table au niveau supérieur du projet, faites-la glisser sur l
 
 
 1. Sélectionnez les tables dans la hiérarchie
-2. Cliquez sur le bouton de suppression de la barre d’outils supérieure
+2. Ouvrez **Actions** et choisissez **Supprimer les tables sélectionnées**
 3. L’opération de suppression vérifie si la table est utilisée par des étapes de workflow ou des vues. Si c’est le cas, vous êtes invité à supprimer ces associations avant que la suppression puisse avoir lieu.
+4. Les tables qui ne sont pas utilisées sont listées dans **Confirmer la suppression de la table**, chacune avec son nom et les dossiers dans lesquels elle est classée, par exemple *Sales (dans /Finance, /Archive)*. Une table classée dans plusieurs dossiers n’est listée et supprimée qu’une seule fois. Cliquez sur **Supprimer les tables** pour les supprimer.
 
 *Remarque : vous pouvez aussi forcer la suppression de la ou des tables. La suppression forcée laisse des références rompues ; elle doit donc être utilisée avec parcimonie.*
 
 
 ### Dernière lecture
 
-La fenêtre de suppression indique quand la table a été lue pour la dernière fois, par exemple **Last read 3 days ago by** une personne ou une étape, afin que vous puissiez distinguer une table que personne n’utilise d’une table encore utilisée. PlaidCloud tire cette information de l’historique des requêtes propre à votre entrepôt et exclut les lectures effectuées par ses propres tâches de maintenance.
+La fenêtre de suppression qui s’ouvre pour une table utilisée indique quand la table a été lue pour la dernière fois, par exemple **Last read 3 days ago by** une personne ou une étape, afin que vous puissiez distinguer une table que personne n’utilise d’une table encore utilisée. PlaidCloud tire cette information de l’historique des requêtes propre à votre entrepôt et exclut les lectures effectuées par ses propres tâches de maintenance.
 
 | Entrepôt | Prérequis |
 | --- | --- |

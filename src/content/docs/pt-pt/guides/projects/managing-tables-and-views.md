@@ -124,10 +124,8 @@ Para mover uma tabela para o nível superior do projeto, arraste-a para o espaç
 **Para limpar uma tabela:**
 
 
-1. Selecione as tabelas na hierarquia ‘
-2. Clique no botão de limpar na barra de ferramentas superior.
-
-*Nota: pode limpar uma única tabela ou várias tabelas*
+1. Clique com o botão direito do rato na tabela
+2. Escolha **Limpar tabela**
 
 
 
@@ -138,15 +136,16 @@ Para mover uma tabela para o nível superior do projeto, arraste-a para o espaç
 
 
 1. Selecione as tabelas na hierarquia
-2. Clique no botão de eliminar na barra de ferramentas superior
+2. Abra **Ações** e escolha **Eliminar tabela(s) selecionada(s)**
 3. A operação de eliminação verifica se a tabela está a ser utilizada por passos de fluxos de trabalho ou Vistas. Se estiver, é-lhe pedido que remova essas associações antes de a eliminação poder ocorrer.
+4. As tabelas que não estão a ser utilizadas aparecem em **Confirmar eliminação da tabela**, cada uma pelo nome com as pastas em que está arquivada, como *Sales (em /Finance, /Archive)*. Uma tabela arquivada em várias pastas é listada e eliminada uma só vez. Clique em **Eliminar tabelas** para as eliminar.
 
 *Nota: também pode forçar a eliminação da(s) tabela(s). A eliminação forçada da(s) tabela(s) deixa as referências quebradas, pelo que deve ser utilizada com moderação.*
 
 
 ### Última leitura
 
-A janela de eliminação mostra quando a tabela foi lida pela última vez, por exemplo **Last read 3 days ago by** uma pessoa ou um passo, para que possa distinguir uma tabela que ninguém utiliza de uma que ainda está em utilização. O PlaidCloud obtém esta informação do histórico de consultas do próprio armazém de dados e exclui as leituras feitas pelas suas próprias tarefas de manutenção.
+A janela de eliminação que abre para uma tabela que está em utilização mostra quando a tabela foi lida pela última vez, por exemplo **Last read 3 days ago by** uma pessoa ou um passo, para que possa distinguir uma tabela que ninguém utiliza de uma que ainda está em utilização. O PlaidCloud obtém esta informação do histórico de consultas do próprio armazém de dados e exclui as leituras feitas pelas suas próprias tarefas de manutenção.
 
 | Armazém de dados | O que é necessário |
 | --- | --- |

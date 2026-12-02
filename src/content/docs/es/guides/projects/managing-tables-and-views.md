@@ -124,10 +124,8 @@ Para mover una tabla al nivel superior del proyecto, arrástrela al espacio vac�
 **Para borrar una tabla:**
 
 
-1. Seleccione las tablas en la jerarquía ‘
-2. Haga clic en el botón de borrar de la barra de herramientas superior.
-
-*Nota: puede borrar una sola tabla o varias*
+1. Haga clic con el botón derecho en la tabla
+2. Elija **Borrar tabla**
 
 
 
@@ -138,15 +136,16 @@ Para mover una tabla al nivel superior del proyecto, arrástrela al espacio vac�
 
 
 1. Seleccione las tablas en la jerarquía
-2. Haga clic en el botón de eliminar de la barra de herramientas superior
+2. Abra **Acciones** y elija **Eliminar tabla(s) seleccionada(s)**
 3. La operación de eliminación comprobará si la tabla está en uso en pasos de flujos de trabajo o en vistas. Si es así, se le pedirá que quite esas asociaciones antes de poder eliminarla.
+4. Las tablas que no están en uso se enumeran en **Confirmar eliminación de tabla**, cada una con su nombre y las carpetas en las que está archivada, como *Sales (en /Finance, /Archive)*. Una tabla archivada en varias carpetas se enumera y se elimina una sola vez. Haga clic en **Eliminar tablas** para eliminarlas.
 
 *Nota: también puede forzar la eliminación de las tablas. La eliminación forzada deja referencias rotas, por lo que debe usarse con moderación.*
 
 
 ### Última lectura
 
-La ventana de eliminación muestra cuándo se leyó la tabla por última vez, por ejemplo **Last read 3 days ago by** una persona o un paso, para que pueda distinguir una tabla que nadie usa de una que sigue en uso. PlaidCloud obtiene este dato del historial de consultas de su propio almacén y excluye las lecturas hechas por sus propias tareas de mantenimiento.
+La ventana de eliminación que se abre para una tabla que está en uso muestra cuándo se leyó la tabla por última vez, por ejemplo **Last read 3 days ago by** una persona o un paso, para que pueda distinguir una tabla que nadie usa de una que sigue en uso. PlaidCloud obtiene este dato del historial de consultas de su propio almacén y excluye las lecturas hechas por sus propias tareas de mantenimiento.
 
 | Almacén | Qué se necesita |
 | --- | --- |

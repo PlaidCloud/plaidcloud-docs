@@ -124,10 +124,8 @@ Um eine Tabelle auf die oberste Ebene des Projekts zu verschieben, ziehen Sie si
 **So leeren Sie eine Tabelle:**
 
 
-1. Wählen Sie die Tabellen in der Hierarchie aus ‘
-2. Klicken Sie in der oberen Symbolleiste auf die Schaltfläche „Leeren“.
-
-*Hinweis: Sie können eine einzelne Tabelle oder mehrere Tabellen leeren*
+1. Klicken Sie mit der rechten Maustaste auf die Tabelle
+2. Wählen Sie **Tabelle leeren**
 
 
 
@@ -138,15 +136,16 @@ Um eine Tabelle auf die oberste Ebene des Projekts zu verschieben, ziehen Sie si
 
 
 1. Wählen Sie die Tabellen in der Hierarchie aus
-2. Klicken Sie in der oberen Symbolleiste auf die Schaltfläche „Löschen“
+2. Öffnen Sie **Aktionen** und wählen Sie **Ausgewählte Tabelle(n) löschen**
 3. Beim Löschen wird geprüft, ob die Tabelle von Workflow-Schritten oder Ansichten verwendet wird. Ist das der Fall, werden Sie aufgefordert, diese Zuordnungen zu entfernen, bevor das Löschen erfolgen kann.
+4. Tabellen, die nicht verwendet werden, sind unter **Löschen der Tabelle bestätigen** aufgelistet, jeweils mit ihrem Namen und den Ordnern, in denen sie abgelegt sind, etwa *Sales (in /Finance, /Archive)*. Eine Tabelle, die in mehreren Ordnern abgelegt ist, wird einmal aufgelistet und einmal gelöscht. Klicken Sie auf **Tabellen löschen**, um sie zu löschen.
 
 *Hinweis: Sie können die Tabellen auch erzwungen löschen. Beim erzwungenen Löschen bleiben Verweise defekt zurück, daher sollten Sie diese Option sparsam einsetzen.*
 
 
 ### Zuletzt gelesen
 
-Das Löschfenster zeigt, wann die Tabelle zuletzt gelesen wurde, zum Beispiel **Last read 3 days ago by** eine Person oder ein Schritt, sodass Sie eine Tabelle, die niemand verwendet, von einer unterscheiden können, die noch in Gebrauch ist. PlaidCloud entnimmt dies dem eigenen Abfrageverlauf Ihres Warehouse und lässt Lesezugriffe seiner eigenen Wartungsvorgänge außen vor.
+Das Löschfenster, das für eine verwendete Tabelle geöffnet wird, zeigt, wann die Tabelle zuletzt gelesen wurde, zum Beispiel **Last read 3 days ago by** eine Person oder ein Schritt, sodass Sie eine Tabelle, die niemand verwendet, von einer unterscheiden können, die noch in Gebrauch ist. PlaidCloud entnimmt dies dem eigenen Abfrageverlauf Ihres Warehouse und lässt Lesezugriffe seiner eigenen Wartungsvorgänge außen vor.
 
 | Warehouse | Was erforderlich ist |
 | --- | --- |

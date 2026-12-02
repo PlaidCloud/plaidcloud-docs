@@ -124,10 +124,8 @@ Aby przenieść tabelę na najwyższy poziom projektu, przeciągnij ją na puste
 **Aby wyczyścić tabelę:**
 
 
-1. Zaznacz tabele w hierarchii ‘
-2. Kliknij przycisk czyszczenia na górnym pasku narzędzi.
-
-*Uwaga: można wyczyścić pojedynczą tabelę lub wiele tabel*
+1. Kliknij tabelę prawym przyciskiem myszy
+2. Wybierz **Wyczyść tabelę**
 
 
 
@@ -138,15 +136,16 @@ Aby przenieść tabelę na najwyższy poziom projektu, przeciągnij ją na puste
 
 
 1. Zaznacz tabele w hierarchii
-2. Kliknij przycisk usuwania na górnym pasku narzędzi
+2. Otwórz **Akcje** i wybierz **Usuń wybrane tabele**
 3. Operacja usuwania sprawdzi, czy tabela jest używana przez kroki przepływu pracy lub widoki. Jeśli tak, pojawi się prośba o usunięcie tych powiązań, zanim usunięcie będzie możliwe.
+4. Nieużywane tabele są wymienione w oknie **Potwierdź usunięcie tabeli**, każda z nazwy wraz z folderami, w których się znajduje, na przykład *Sales (lokalizacja: /Finance, /Archive)*. Tabela znajdująca się w kilku folderach jest wymieniona i usuwana jeden raz. Kliknij **Usuń tabele**, aby je usunąć.
 
 *Uwaga: tabele można też usunąć w trybie wymuszonym. Wymuszone usunięcie tabel pozostawia uszkodzone odwołania, dlatego należy z niego korzystać oszczędnie.*
 
 
 ### Ostatni odczyt
 
-Okno usuwania pokazuje, kiedy tabela była ostatnio odczytywana, na przykład **Last read 3 days ago by** osoba lub krok, dzięki czemu można odróżnić tabelę, której nikt nie używa, od takiej, która nadal jest w użyciu. PlaidCloud pobiera te informacje z historii zapytań Twojej hurtowni danych i pomija odczyty wykonywane przez własne działania porządkowe.
+Okno usuwania, które otwiera się dla tabeli będącej w użyciu, pokazuje, kiedy tabela była ostatnio odczytywana, na przykład **Last read 3 days ago by** osoba lub krok, dzięki czemu można odróżnić tabelę, której nikt nie używa, od takiej, która nadal jest w użyciu. PlaidCloud pobiera te informacje z historii zapytań Twojej hurtowni danych i pomija odczyty wykonywane przez własne działania porządkowe.
 
 | Hurtownia danych | Co jest potrzebne |
 | --- | --- |
