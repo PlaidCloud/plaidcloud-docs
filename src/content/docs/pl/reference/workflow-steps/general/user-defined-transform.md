@@ -20,7 +20,7 @@ Funkcje zdefiniowane przez użytkownika (UDF) można tworzyć na dwa sposoby:
  - Napisać i utrzymywać logikę bezpośrednio w PlaidCloud
  - Połączyć się z repozytorium Git i wskazać plik
 
-Oprócz standardowego Pythona wszystkie funkcje API PlaidCloud są od razu dostępne, aby natywnie współpracować z PlaidCloud.  Zaawansowane pakiety analityczne, takie jak SciPy, PySpark, Pandas i wiele innych, są gotowe do zaimportowania.
+Oprócz standardowego Pythona API PlaidCloud jest od razu dostępne, aby natywnie współpracować z PlaidCloud, w granicach opisanych w [Do czego ma dostęp kod UDF](#do-czego-ma-dostęp-kod-udf).  Zaawansowane pakiety analityczne, takie jak SciPy, PySpark, Pandas i wiele innych, są gotowe do zaimportowania.
 
 ### Pisanie i utrzymywanie UDF przechowywanej w PlaidCloud
 Aby utworzyć nową funkcję zdefiniowaną przez użytkownika (UDF), otwórz przepływ pracy, który wymaga niestandardowej transformacji, wybierz kartę **Zdefiniowane przez użytkownika** i kliknij przycisk **Add User Defined Function**. Podaj identyfikator UDF. Po utworzeniu wybierz ikonę edycji logiki funkcji (skrajnie po lewej), aby otworzyć okno „Edit User Defined Function”.
@@ -44,6 +44,19 @@ Choć można bezpośrednio uzyskiwać dostęp do tabel w UDF bez definiowania ic
 Zarówno zmienne na poziomie projektu, jak i przepływu pracy są dostępne w UDF za pomocą standardowych metod API, jednak często przydatne są dodatkowe zmienne specyficzne dla kroku.  Można je zdefiniować w sekcji **Inne zmienne** konfiguracji.
 
 Wartości zmiennych można ustawiać ręcznie lub definiować dynamicznie, łącząc zmienne projektu i przepływu pracy.
+
+## Do czego ma dostęp kod UDF
+
+Kod UDF działa z poświadczeniem ograniczonym do jej projektu. Dzięki niemu kod może pracować z danymi swojego projektu i korzystać z połączeń, ale nie może:
+
+- odczytywać haseł, tokenów ani kluczy połączenia;
+- odczytywać klucza tajnego zarejestrowanego systemu ani rejestrować systemu;
+- zmieniać połączenia ani wysyłać zadania do agenta PlaidLink;
+- zarządzać członkami obszaru roboczego.
+
+Odczyt ustawień połączenia, w tym poświadczeń, jest odrzucany z komunikatem „UDF nie może odczytać poświadczeń połączenia. Należy użyć połączenia z kroku przepływu pracy, który je przyjmuje, lub z agenta.”
+
+Kod otwiera tylko konta dokumentów, których używa jego projekt, czyli domyślne konto projektu i każde konto wskazane przez któryś z jego kroków lub przepływów pracy, oraz te, które może otworzyć osoba rozpoczynająca uruchomienie.
 
 ## Przykłady UDF w Pythonie
 

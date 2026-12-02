@@ -20,7 +20,7 @@ While you edit, the browser keeps a local draft for the step. If you close or re
 * **Endpoint Source** — `Manual`, `From the connection's API definition`, `Postman collection (file/URL)`, `OpenAPI / Swagger (URL/file)`, or `HAR archive (file)`. Use **Load Catalog** to list the endpoints of an imported source; picking one fills in its method, URL, headers, query parameters, and body, asking first if you have edited the request. The three file sources also offer **Paste…**, letting you supply the collection or spec directly instead of picking a file.
 * **Connection** *(optional)* — a REST connection for auth and base URL; omit to call a full URL directly. The edit shortcut beside the picker opens the selected connection editor for viewing or editing.
 * **Method** — `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `OPTIONS`.
-* **Endpoint** — path (with a connection) or full URL.
+* **Endpoint** — path (with a connection) or full URL. A full URL that isn't the connection's own host must reach a public address; see [Addresses a Connection Can't Reach](/guides/connections/create-connection/#addresses-a-connection-cant-reach).
 * **Headers** / **Query Parameters** — name/value rows with an on/off toggle.
 * **Body** — request payload (JSON, form, or raw).
 * **Send Test Request** / **Copy as curl** / **Import from curl** — fire the request and inspect the response inline; copy an equivalent curl command (secrets masked); or paste a curl command to fill the method, URL, headers, and body.

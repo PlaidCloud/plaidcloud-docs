@@ -19,9 +19,13 @@ Associez-la à [Get Workspace Members](/fr/reference/workflow-steps/general/get-
   ne contient que les personnes visées avant de planifier cette étape.
 </Aside>
 
+## Pour qui l'étape s'exécute
+
+L'étape ne désactive des membres que pour une personne qui détient l'autorisation de gérer les membres. Il s'agit de la personne qui a lancé l'exécution. Pour une exécution qu'aucune personne n'a lancée, comme une exécution planifiée, il s'agit de la personne qui a enregistré l'étape en dernier. Lorsqu'elle ne détient pas cette autorisation, l'étape s'arrête avant de désactiver quiconque, avec une erreur indiquant de qui l'autorisation fait défaut.
+
 ## Administrateurs de l'espace de travail dans la liste
 
-[Seul un administrateur de l'espace de travail peut désactiver un administrateur de l'espace de travail](/fr/administration/access/member-management/#modifier-un-administrateur-de-lespace-de-travail). Lorsque l'étape s'exécute sans droits d'administrateur de l'espace de travail et que sa liste contient des administrateurs, elle laisse ces administrateurs actifs, désactive tous les autres, puis se termine en erreur avec un message indiquant combien de membres elle a désactivés et nommant chaque administrateur laissé actif. Les membres qu'elle a désactivés le restent. Pour désactiver un administrateur, demandez à un administrateur de l'espace de travail de le faire dans Identity.
+[Seul un administrateur de l'espace de travail peut désactiver un administrateur de l'espace de travail](/fr/administration/access/member-management/#modifier-un-administrateur-de-lespace-de-travail). L'étape s'exécute sous le compte de service de son projet, qui n'est jamais administrateur de l'espace de travail ; lorsque sa liste contient des administrateurs, elle laisse donc ces administrateurs actifs, quelle que soit la personne qui a lancé l'exécution, désactive tous les autres, puis se termine en erreur avec un message indiquant combien de membres elle a désactivés et nommant chaque administrateur laissé actif. Les membres qu'elle a désactivés le restent. Pour désactiver un administrateur, demandez à un administrateur de l'espace de travail de le faire dans Identity.
 
 ## Configuration
 

@@ -21,7 +21,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 * **端点来源**——`Manual`、`From the connection's API definition`、`Postman collection (file/URL)`、`OpenAPI / Swagger (URL/file)` 或 `HAR archive (file)`。使用**加载目录**列出已导入来源的端点；选择其中一个会填入其方法、URL、标头、查询参数和正文，如果您已编辑过请求，则会先询问。三种文件来源还提供**粘贴…**，可让您直接提供集合或规范，而不必选择文件。
 * **连接** *（可选）*——用于身份验证和基础 URL 的 REST 连接；省略则直接调用完整 URL。选择器旁的编辑快捷方式会打开所选连接的编辑器以供查看或编辑。
 * **方法**——`GET`、`POST`、`PUT`、`PATCH`、`DELETE`、`HEAD`、`OPTIONS`。
-* **端点**——路径（有连接时）或完整 URL。
+* **端点**——路径（有连接时）或完整 URL。不属于该连接自身主机的完整 URL 必须到达公共地址；请参阅[连接无法访问的地址](/zh-cn/guides/connections/create-connection/#连接无法访问的地址)。
 * **标头** / **查询参数**——带开关的名称/值行。
 * **正文**——请求负载（JSON、表单或原始内容）。
 * **发送测试请求** / **复制为 curl** / **从 curl 导入**——发出请求并在页面内查看响应；复制等效的 curl 命令（机密已隐藏）；或粘贴 curl 命令来填充方法、URL、标头和正文。

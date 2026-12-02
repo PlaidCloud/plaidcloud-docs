@@ -16,7 +16,7 @@ La opción Ruta de inicio de las cuentas de documentos es útil por los siguient
 * Para controlar el acceso a subdirectorios de equipos y grupos específicos
 * Para conceder acceso a un solo bucket
 
-Por ejemplo, establecer una ruta de inicio de *teams/team_1/* para la cuenta de documentos `Team 1` *y teams/team_2* para la cuenta de documentos `Team 2` proporciona puntos de partida distintos en una cuenta compartida. Cuando un miembro abre la cuenta de documentos Team 1, comienza la navegación de archivos dentro de *team/team_1*. No podrá subir por el árbol ni ver nada por encima de *teams/team_1*.
+Por ejemplo, establecer una ruta de inicio de *teams/team_1/* para la cuenta de documentos `Team 1` *y teams/team_2* para la cuenta de documentos `Team 2` proporciona puntos de partida distintos en una cuenta compartida. Cuando un miembro abre la cuenta de documentos Team 1, comienza la navegación de archivos dentro de *team/team_1*. No podrá subir por el árbol ni ver nada por encima de *teams/team_1*. Se rechaza una ruta que contenga un segmento `..`, tanto en Documento como dondequiera que un paso o la API nombre un archivo.
 
 
 

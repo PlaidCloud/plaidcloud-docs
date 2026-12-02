@@ -15,6 +15,8 @@ Tokeny OAuth są generowane w aplikacji PlaidCloud. Aby wyświetlić listę bie�
 
 Tam możesz wyświetlić istniejące tokeny lub utworzyć nowy. Użyj klienta, którego **Typ** to **Klient API**: klient **BI / zewnętrzny kanał danych** działa tylko z kanałem danych BI.
 
+Zarejestrowany system działa jako Ty. Ma Twoje uprawnienia i nie więcej, a otwiera te konta dokumentów i korzysta z tych połączeń, z których możesz korzystać Ty.
+
 ## Pobieranie pliku konfiguracyjnego OAuth PlaidCloud
 Wybierz „Register a New System".
 
@@ -30,6 +32,12 @@ Skopiuj ten tekst do pliku plaid.conf na swoim systemie.  Umieść go w katalogu
 Utwórz katalog o jeden poziom wyżej niż katalog notebooka lub miejsce, w którym planujesz korzystać z wiersza poleceń.  Nadaj katalogowi nazwę `.plaid`.
 
 W katalogu `.plaid` utwórz plik o nazwie `plaid.conf` i wklej do niego skopiowaną wcześniej zawartość.  Zapisz plik, a to umożliwi Ci połączenie za pomocą narzędzi PlaidCloud Utilities i metod rpc.
+
+
+
+## Sprawdzanie certyfikatów
+
+Od wersji 1.29.0 pakiet `plaidcloud-rpc` domyślnie sprawdza certyfikat TLS Twojego obszaru roboczego, niezależnie od tego, czy połączenie jest skonfigurowane przez argumenty, przez `plaid.conf`, czy przez zmienną środowiskową `__PLAID_VERIFY_SSL__`. Połączenie, które nie może go sprawdzać, na przykład połączenie przez serwer proxy sieci, którego certyfikatowi Twój komputer nie ufa, wymaga `verify_ssl: false` w `plaid.conf`, `__PLAID_VERIFY_SSL__` ustawionego na `False` tam, gdzie zmienne środowiskowe PlaidCloud konfigurują połączenie, albo `verify_ssl=False` przekazanego jako argument. Połączenie PlaidXL (`PlaidXLConnect`) sprawdza certyfikat względem zaufanych certyfikatów systemu operacyjnego, więc serwer proxy sieci, któremu Twój komputer już ufa, nadal działa.
 
 
 ## Wymiana klucza tajnego zarejestrowanego systemu

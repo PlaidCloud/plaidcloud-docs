@@ -19,9 +19,13 @@ Combine-o com [Get Workspace Members](/pt-pt/reference/workflow-steps/general/ge
   de origem contém apenas quem pretende antes de agendar este passo.
 </Aside>
 
+## Para quem o passo é executado
+
+O passo desativa membros apenas para alguém que tenha permissão para gerir membros. Essa pessoa é quem iniciou a execução. Numa execução que nenhuma pessoa iniciou, como uma execução agendada, é quem guardou o passo pela última vez. Quando essa pessoa não tem a permissão, o passo pára antes de desativar alguém, com um erro que indica de quem é a permissão em falta.
+
 ## Administradores da área de trabalho na lista
 
-[Só um administrador da área de trabalho pode desativar um administrador da área de trabalho](/pt-pt/administration/access/member-management/#alterar-um-administrador-da-área-de-trabalho). Quando o passo é executado sem direitos de administrador da área de trabalho e a sua lista inclui administradores, deixa esses administradores ativos, desativa todos os outros e termina depois com um erro, com uma mensagem que indica quantos membros desativou e nomeia cada administrador que deixou ativo. Os membros que desativou permanecem desativados. Para desativar um administrador, peça a um administrador da área de trabalho que o faça no Identity.
+[Só um administrador da área de trabalho pode desativar um administrador da área de trabalho](/pt-pt/administration/access/member-management/#alterar-um-administrador-da-área-de-trabalho). O passo é executado como a conta de serviço do projeto, que nunca é administradora da área de trabalho; por isso, quando a sua lista inclui administradores, deixa esses administradores ativos, seja quem for que iniciou a execução, desativa todos os outros e termina depois com um erro, com uma mensagem que indica quantos membros desativou e nomeia cada administrador que deixou ativo. Os membros que desativou permanecem desativados. Para desativar um administrador, peça a um administrador da área de trabalho que o faça no Identity.
 
 ## Configuração
 

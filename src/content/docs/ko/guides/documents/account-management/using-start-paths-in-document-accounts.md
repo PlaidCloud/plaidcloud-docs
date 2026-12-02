@@ -16,7 +16,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 * 특정 팀과 그룹에 대해 하위 디렉터리에 대한 액세스를 제어할 때
 * 버킷 하나에만 액세스 권한을 부여할 때
 
-예를 들어 `Team 1` 문서 계정의 시작 경로를 *teams/team_1/*으로, `Team 2` 문서 계정의 시작 경로를 *teams/team_2*로 설정하면 공유 계정에서 서로 다른 시작 지점이 제공됩니다. 멤버가 Team 1 문서 계정을 열면 *team/team_1* 안에서 파일 탐색을 시작합니다. 트리의 위쪽으로 이동하여 *teams/team_1* 위에 있는 항목을 볼 수 없습니다.
+예를 들어 `Team 1` 문서 계정의 시작 경로를 *teams/team_1/*으로, `Team 2` 문서 계정의 시작 경로를 *teams/team_2*로 설정하면 공유 계정에서 서로 다른 시작 지점이 제공됩니다. 멤버가 Team 1 문서 계정을 열면 *team/team_1* 안에서 파일 탐색을 시작합니다. 트리의 위쪽으로 이동하여 *teams/team_1* 위에 있는 항목을 볼 수 없습니다. `..` 세그먼트가 포함된 경로는 문서에서든 단계나 API가 파일을 지정하는 어느 곳에서든 거부됩니다.
 
 
 

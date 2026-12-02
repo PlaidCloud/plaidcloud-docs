@@ -109,7 +109,7 @@ Importer dans un projet existant ajoute du contenu au projet au lieu de le rempl
 
 **Vous devez pouvoir modifier le projet cible.** Une importation dans un projet sur lequel vous n'avez aucun rôle est refusée, tout comme une importation dans un projet verrouillé pour empêcher les modifications — vérifié avant toute lecture ou écriture, de sorte qu'une importation refusée laisse le projet intact.
 
-**Le projet conserve ses propres paramètres.** Son nom, son identifiant, son environnement de connexion aux données, ses valeurs de stockage par défaut, son compte de documents, son type d'accès, ses listes d'accès et ses autorisations d'accès aux lignes restent tels quels. Seul le contenu que vous avez sélectionné est importé.
+**Le projet conserve ses propres paramètres.** Son nom, son identifiant, son environnement de connexion aux données, ses valeurs de stockage par défaut, son compte de documents, son type d'accès, ses listes d'accès, ses partages de données et ses autorisations d'accès aux lignes restent tels quels. Seul le contenu que vous avez sélectionné est importé.
 
 Une étape définie sur **Par défaut du projet** reprend ce paramètre tel quel, et non un compte — une fois restaurée, elle utilise la valeur par défaut du projet, et non celle qu'il avait au moment de l'archivage.
 
