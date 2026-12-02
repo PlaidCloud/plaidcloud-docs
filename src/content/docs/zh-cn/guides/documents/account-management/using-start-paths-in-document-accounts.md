@@ -16,7 +16,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 * 为特定团队和组控制对子目录的访问
 * 仅授予对一个存储桶的访问权限
 
-例如，为 `Team 1` 文档账户设置起始路径 *teams/team_1/*，为 `Team 2` 文档账户设置 *teams/team_2*，即可在共享账户上提供不同的起点。成员打开 Team 1 文档账户时，将从 *team/team_1* 内部开始文件导航。他们无法向上移动到目录树的更高层级，也看不到 *teams/team_1* 之上的任何内容。
+例如，为 `Team 1` 文档账户设置起始路径 *teams/team_1/*，为 `Team 2` 文档账户设置 *teams/team_2*，即可在共享账户上提供不同的起点。成员打开 Team 1 文档账户时，将从 *team/team_1* 内部开始文件导航。他们无法向上移动到目录树的更高层级，也看不到 *teams/team_1* 之上的任何内容。包含 `..` 段的路径会被拒绝，无论是在文档中，还是在步骤或 API 指定文件的任何位置。
 
 
 

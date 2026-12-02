@@ -29,8 +29,8 @@ Les workflows que vous pouvez voir dépendent de deux éléments :
 - **Accès au projet** : l'administrateur de votre espace de travail vous donne accès à des projets précis. Si vous vous attendez à voir un projet sans y parvenir, demandez à un propriétaire du projet de vous y ajouter.
 - **Rôle d'affichage** : au sein d'un projet, l'un de ces trois rôles vous est attribué :
   - **Architecte** : peut tout voir et tout modifier
-  - **Gestionnaire** : peut voir et exécuter les workflows, mais pas les modifier
-  - **Explorateur** : visibilité limitée ; certains workflows peuvent être masqués
+  - **Gestionnaire** : voit ce que le projet montre aux Gestionnaires, et peut en modifier la plupart
+  - **Explorateur** : voit ce que le projet montre aux Explorateurs, et peut exécuter les workflows mais pas les modifier ; consultez [Définir différents rôles de consultation](/fr/guides/projects/managing-projects/#définir-différents-rôles-de-consultation)
 
 Si vous vous attendez à voir certains workflows sans y parvenir, votre rôle les filtre peut-être. Un Architecte du projet peut confirmer ce que vous devriez voir.
 

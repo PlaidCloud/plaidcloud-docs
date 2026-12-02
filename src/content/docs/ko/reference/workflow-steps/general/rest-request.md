@@ -21,7 +21,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 * **엔드포인트 소스** — `Manual`, `From the connection's API definition`, `Postman collection (file/URL)`, `OpenAPI / Swagger (URL/file)`, `HAR archive (file)` 중 하나입니다. **카탈로그 로드**를 사용하여 가져온 소스의 엔드포인트를 나열합니다. 엔드포인트를 선택하면 해당 메서드, URL, 헤더, 쿼리 매개변수, 본문이 채워지며, 요청을 이미 편집한 경우에는 먼저 확인을 요청합니다. 파일 소스 세 가지에는 **붙여넣기…** 도 있어서, 파일을 선택하는 대신 컬렉션이나 사양을 직접 입력할 수 있습니다.
 * **연결** *(선택)* — 인증과 기본 URL을 위한 REST 연결입니다. 전체 URL을 직접 호출하려면 생략합니다. 선택기 옆의 편집 바로 가기는 선택한 연결 편집기를 열어 보거나 편집할 수 있게 합니다.
 * **메서드** — `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `OPTIONS`.
-* **엔드포인트** — 경로(연결을 사용하는 경우) 또는 전체 URL입니다.
+* **엔드포인트** — 경로(연결을 사용하는 경우) 또는 전체 URL입니다. 연결 자체의 호스트가 아닌 전체 URL은 공개 주소에 도달해야 합니다. [연결이 접근할 수 없는 주소](/ko/guides/connections/create-connection/#연결이-접근할-수-없는-주소)를 참조하십시오.
 * **헤더** / **쿼리 매개변수** — 켜기/끄기 토글이 있는 이름/값 행입니다.
 * **본문** — 요청 페이로드(JSON, 양식 또는 원시 데이터)입니다.
 * **테스트 요청 보내기** / **curl로 복사** / **curl에서 가져오기** — 요청을 보내고 응답을 그 자리에서 확인하거나, 동등한 curl 명령을 복사하거나(비밀 값은 가려짐), curl 명령을 붙여넣어 메서드, URL, 헤더, 본문을 채웁니다.

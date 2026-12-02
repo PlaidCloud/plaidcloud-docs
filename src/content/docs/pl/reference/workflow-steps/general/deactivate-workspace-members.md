@@ -19,6 +19,10 @@ Połącz go z krokiem [Get Workspace Members](/pl/reference/workflow-steps/gener
   zaplanowaniem tego kroku sprawdź, czy tabela źródłowa zawiera tylko te osoby, które zamierzasz dezaktywować.
 </Aside>
 
+## Dla kogo działa krok
+
+Krok dezaktywuje członków tylko dla osoby, która ma uprawnienie do zarządzania członkami. Jest to osoba, która rozpoczęła uruchomienie. W przypadku uruchomienia, którego nie rozpoczęła żadna osoba, na przykład zaplanowanego, jest to osoba, która ostatnio zapisała krok. Gdy nie ma ona tego uprawnienia, krok zatrzymuje się, zanim zdezaktywuje kogokolwiek, z błędem informującym, czyjego uprawnienia brakuje.
+
 ## Administratorzy obszaru roboczego na liście
 
 [Administratora obszaru roboczego może dezaktywować tylko administrator obszaru roboczego](/pl/administration/access/member-management/#zmiana-administratora-obszaru-roboczego). Gdy krok jest uruchamiany bez uprawnień administratora obszaru roboczego, a jego lista zawiera administratorów, pozostawia ich aktywnych, dezaktywuje wszystkich pozostałych, a następnie kończy się błędem z komunikatem podającym, ilu członków zdezaktywował, i wymieniającym każdego pozostawionego jako aktywnego administratora. Członkowie, których zdezaktywował, pozostają zdezaktywowani. Aby zdezaktywować administratora, poproś administratora obszaru roboczego, aby zrobił to w Identity.

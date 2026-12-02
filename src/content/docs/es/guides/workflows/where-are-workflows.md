@@ -29,8 +29,8 @@ Los flujos de trabajo que puede ver dependen de dos cosas:
 - **Acceso al proyecto**: el administrador de su espacio de trabajo le concede acceso a proyectos concretos. Si espera ver un proyecto y no lo ve, pida a un propietario del proyecto que le añada.
 - **Rol de visualización**: dentro de un proyecto se le asigna uno de tres roles:
   - **Arquitecto**: puede ver y editar todo
-  - **Gerente**: puede ver y ejecutar flujos de trabajo, pero no modificarlos
-  - **Explorador**: visibilidad limitada; algunos flujos de trabajo pueden estar ocultos
+  - **Gerente**: ve lo que el proyecto muestra a los Gerentes, y puede cambiar la mayor parte
+  - **Explorador**: ve lo que el proyecto muestra a los Exploradores, y puede ejecutar flujos de trabajo pero no cambiarlos; consulte [Configuración de distintos roles de visualización](/es/guides/projects/managing-projects/#configuración-de-distintos-roles-de-visualización)
 
 Si espera ver flujos de trabajo concretos y no los ve, puede que su rol los esté filtrando. Un Arquitecto del proyecto puede confirmar lo que debería ver.
 

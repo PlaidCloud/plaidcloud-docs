@@ -13,7 +13,9 @@ PlaidCloud dispose d'une API REST utilisable par toute application capable d'env
 
 Les jetons OAuth sont générés depuis l'application PlaidCloud. Pour afficher la liste des jetons OAuth qui vous sont attribués et en générer de nouveaux, accédez à `Analyze > Tools > Registered Systems`.
 
-Vous pouvez alors consulter les jetons existants ou en créer un nouveau. Utilisez un client dont le **Type** est **Client API** : un client **BI / flux de données externe** fonctionne uniquement avec le flux BI.
+Vous pouvez alors consulter les jetons existants ou en créer un nouveau. Utilisez un client dont le **Type** est **Client API** : un client **BI / flux de données externe** fonctionne uniquement avec le flux BI.
+
+Un système enregistré agit en votre nom. Il détient vos permissions, et pas davantage, et il ouvre les comptes de documents et utilise les connexions que vous pouvez ouvrir et utiliser.
 
 ## Télécharger le fichier de configuration OAuth de PlaidCloud
 Sélectionnez « Register a New System ».
@@ -31,6 +33,10 @@ Créez un répertoire un niveau au-dessus du répertoire de votre notebook, ou d
 
 Dans le répertoire `.plaid`, créez un fichier nommé `plaid.conf` et collez-y le contenu copié précédemment.  Enregistrez le fichier : vous pourrez alors vous connecter à l'aide des utilitaires PlaidCloud et des méthodes RPC.
 
+
+## Contrôles du certificat
+
+À partir de la version 1.29.0, `plaidcloud-rpc` vérifie par défaut le certificat TLS de votre espace de travail, que la connexion soit configurée par des arguments, par `plaid.conf` ou par la variable d'environnement `__PLAID_VERIFY_SSL__`. Une connexion qui ne doit pas le vérifier, comme une connexion passant par un proxy réseau dont le certificat n'est pas approuvé par votre machine, nécessite `verify_ssl: false` dans `plaid.conf`, `__PLAID_VERIFY_SSL__` défini sur `False`, ou `verify_ssl=False` passé en argument. Une connexion PlaidXL (`PlaidXLConnect`) vérifie le certificat par rapport aux certificats approuvés par votre système d'exploitation, de sorte qu'un proxy réseau que votre ordinateur approuve déjà continue de fonctionner.
 
 ## Remplacer le secret d'un système enregistré
 

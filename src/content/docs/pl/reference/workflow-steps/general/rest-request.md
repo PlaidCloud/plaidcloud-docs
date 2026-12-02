@@ -21,7 +21,7 @@ Podczas edycji przeglądarka przechowuje lokalny szkic kroku. Jeśli zamkniesz l
 * **Źródło punktów końcowych** — `Manual`, `From the connection's API definition`, `Postman collection (file/URL)`, `OpenAPI / Swagger (URL/file)` lub `HAR archive (file)`. Użyj **Załaduj katalog**, aby wyświetlić punkty końcowe zaimportowanego źródła; wybranie jednego wypełnia jego metodę, adres URL, nagłówki, parametry zapytania i treść, z pytaniem, jeśli żądanie było edytowane. Trzy źródła plikowe oferują też **Wklej…**, co pozwala podać kolekcję lub specyfikację bezpośrednio zamiast wybierać plik.
 * **Połączenie** *(opcjonalne)* — połączenie REST do uwierzytelniania i adresu bazowego; pomiń, aby wywołać pełny adres URL bezpośrednio. Skrót edycji obok selektora otwiera edytor wybranego połączenia do podglądu lub edycji.
 * **Metoda** — `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `OPTIONS`.
-* **Punkt końcowy** — ścieżka (z połączeniem) lub pełny adres URL.
+* **Punkt końcowy** — ścieżka (z połączeniem) lub pełny adres URL. Pełny adres URL, który nie jest hostem samego połączenia, musi trafiać na adres publiczny; zobacz [Adresy, do których połączenie nie może się odwoływać](/pl/guides/connections/create-connection/#adresy-do-których-połączenie-nie-może-się-odwoływać).
 * **Nagłówki** / **Parametry zapytania** — wiersze nazwa/wartość z przełącznikiem włącz/wyłącz.
 * **Treść żądania** — ładunek żądania (JSON, formularz lub surowy).
 * **Wyślij żądanie testowe** / **Kopiuj jako curl** / **Importuj z curl** — wyślij żądanie i sprawdź odpowiedź w miejscu; skopiuj równoważne polecenie curl (sekrety zamaskowane); albo wklej polecenie curl, aby wypełnić metodę, adres URL, nagłówki i treść.

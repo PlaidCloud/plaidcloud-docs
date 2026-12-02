@@ -20,7 +20,7 @@ Existem duas formas de criar funções definidas pelo utilizador (UDF):
  - Escrever e manter a lógica diretamente no PlaidCloud
  - Ligar a um repositório Git e indicar um ficheiro
 
-Além de Python padrão, todas as funções da API do PlaidCloud estão prontamente disponíveis para interagir nativamente com o PlaidCloud.  Pacotes de análise avançada como SciPy, PySpark, Pandas e muitos outros estão prontos a importar.
+Além de Python padrão, a API do PlaidCloud está prontamente disponível para interagir nativamente com o PlaidCloud, dentro dos limites descritos em [O que o código de uma UDF consegue alcançar](#o-que-o-código-de-uma-udf-consegue-alcançar).  Pacotes de análise avançada como SciPy, PySpark, Pandas e muitos outros estão prontos a importar.
 
 ### Escrever e manter uma UDF armazenada no PlaidCloud
 Para criar uma nova função definida pelo utilizador (UDF), abra o fluxo de trabalho que precisa da transformação personalizada, selecione o separador **Definido pelo utilizador** e clique no botão **Add User Defined Function**. Especifique um ID para a UDF. Depois de criada, selecione o ícone Edit function logic (o primeiro à esquerda) para abrir a janela “Edit User Defined Function”.
@@ -44,6 +44,19 @@ Embora seja possível aceder diretamente a tabelas numa UDF sem as definir na co
 As variáveis ao nível do projeto e do fluxo de trabalho estão disponíveis na UDF através dos métodos padrão da API; no entanto, existem frequentemente variáveis adicionais, específicas do passo, que são úteis.  Estas podem ser definidas na secção **Outras variáveis** da configuração.
 
 Os valores das variáveis podem ser definidos manualmente ou de forma dinâmica, através de combinações de variáveis do projeto e do fluxo de trabalho.
+
+## O que o código de uma UDF consegue alcançar
+
+O código de uma UDF é executado com uma credencial limitada ao seu projeto. Com ela, o código pode trabalhar com os dados do seu projeto e utilizar ligações, mas não pode:
+
+- ler as palavras-passe, os tokens ou as chaves de uma ligação;
+- ler o segredo de um sistema registado ou registar um sistema;
+- alterar uma ligação ou enviar uma tarefa para um agente PlaidLink;
+- gerir membros da área de trabalho.
+
+Pedir as credenciais de uma ligação é recusado com “Uma UDF não pode ler as credenciais de uma ligação. Utilize a ligação a partir de um passo de workflow que aceite uma, ou de um agente.”
+
+O código abre apenas as contas de documentos que o seu projeto utiliza, ou seja, a conta predefinida do projeto e qualquer conta que um dos seus passos ou fluxos de trabalho indique, e que a pessoa que iniciou a execução possa abrir.
 
 ## Exemplos de UDF em Python
 

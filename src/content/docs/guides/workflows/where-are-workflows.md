@@ -28,8 +28,8 @@ The workflows you can see depend on two things:
 - **Project access** — your workspace administrator grants you access to specific projects. If you expect to see a project but don't, ask a project owner to add you.
 - **Viewing role** — within a project you're assigned one of three roles:
   - **Architect** — can see and edit everything
-  - **Manager** — can see and run workflows but not modify them
-  - **Explorer** — limited visibility; some workflows may be hidden
+  - **Manager** — sees what the project shows Managers, and can change most of it
+  - **Explorer** — sees what the project shows Explorers, and can run workflows but not change them; see [Setting Different Viewing Roles](/guides/projects/managing-projects/#setting-different-viewing-roles)
 
 If you expect to see specific workflows and don't, your role may be filtering them out. A project Architect can confirm what you should see.
 

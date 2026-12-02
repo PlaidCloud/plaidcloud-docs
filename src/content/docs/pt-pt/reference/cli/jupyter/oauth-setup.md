@@ -15,6 +15,8 @@ Os tokens OAuth são gerados a partir da aplicação PlaidCloud. Para ver a list
 
 Aí, pode ver os tokens existentes ou optar por criar um novo. Utilize um cliente cujo **Tipo** seja **Cliente de API**: um cliente **BI / feed de dados externo** só funciona com o feed de BI.
 
+Um sistema registado atua em seu nome. Tem as suas permissões e não mais do que estas, e abre as contas de documentos e utiliza as ligações que pode abrir e utilizar.
+
 ## Transferir o ficheiro de configuração OAuth do PlaidCloud
 Selecione "Register a New System".
 
@@ -31,6 +33,10 @@ Crie um diretório um nível acima do diretório do seu bloco de notas ou do loc
 
 Dentro do diretório `.plaid`, crie um ficheiro chamado `plaid.conf` e cole nele o conteúdo copiado acima.  Guarde o ficheiro e passará a poder ligar-se com os utilitários do PlaidCloud e os métodos rpc.
 
+
+## Verificações de certificado
+
+A partir da versão 1.29.0, o `plaidcloud-rpc` verifica por predefinição o certificado TLS da sua área de trabalho, quer a ligação seja configurada por argumentos, por `plaid.conf` ou pela variável de ambiente `__PLAID_VERIFY_SSL__`. Uma ligação que não deva verificá-lo, como uma através de um proxy de rede cujo certificado a sua máquina não considera de confiança, precisa de `verify_ssl: false` em `plaid.conf`, de `__PLAID_VERIFY_SSL__` definido como `False`, ou de `verify_ssl=False` passado como argumento. Uma ligação PlaidXL (`PlaidXLConnect`) verifica o certificado com os certificados de confiança do seu sistema operativo, pelo que um proxy de rede em que o seu computador já confia continua a funcionar.
 
 ## Substituir o segredo de um sistema registado
 

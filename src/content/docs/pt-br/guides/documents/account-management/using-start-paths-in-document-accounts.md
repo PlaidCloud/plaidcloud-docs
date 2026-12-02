@@ -16,7 +16,7 @@ A opção Caminho inicial nas contas de documentos é útil pelos seguintes moti
 * Para controlar o acesso a subdiretórios para equipes e grupos específicos
 * Para conceder acesso a apenas um bucket
 
-Por exemplo, definir um caminho inicial *teams/team_1/* para a conta de documentos `Team 1` e *teams/team_2* para a conta de documentos `Team 2` fornece pontos de partida diferentes em uma conta compartilhada. Quando um membro abre a conta de documentos Team 1, ele começa a navegar pelos arquivos dentro de *team/team_1*. Ele não poderá subir na árvore e ver nada acima de *teams/team_1*.
+Por exemplo, definir um caminho inicial *teams/team_1/* para a conta de documentos `Team 1` e *teams/team_2* para a conta de documentos `Team 2` fornece pontos de partida diferentes em uma conta compartilhada. Quando um membro abre a conta de documentos Team 1, ele começa a navegar pelos arquivos dentro de *team/team_1*. Ele não poderá subir na árvore e ver nada acima de *teams/team_1*. Um caminho que contém um segmento `..` é recusado, em Documentos e em qualquer lugar em que uma etapa ou a API nomeie um arquivo.
 
 
 

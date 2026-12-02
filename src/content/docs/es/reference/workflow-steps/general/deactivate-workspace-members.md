@@ -19,6 +19,10 @@ Combínelo con el paso [Get Workspace Members](/es/reference/workflow-steps/gene
   Compruebe que la tabla de origen contenga solo a quienes desea antes de programar este paso.
 </Aside>
 
+## Para quién se ejecuta el paso
+
+El paso desactiva miembros solo para alguien que tenga permiso para administrar miembros. Esa persona es quien inició la ejecución. En una ejecución que no inició ninguna persona, como una ejecución programada, es quien guardó el paso por última vez. Cuando esa persona no tiene el permiso, el paso se detiene antes de desactivar a nadie, con un error que indica a quién le falta el permiso.
+
 ## Administradores del espacio de trabajo en la lista
 
 [Solo un administrador del espacio de trabajo puede desactivar a otro administrador del espacio de trabajo](/es/administration/access/member-management/#cambio-de-un-administrador-del-espacio-de-trabajo). Cuando el paso se ejecuta sin derechos de administrador del espacio de trabajo y su lista incluye administradores, deja activos a esos administradores, desactiva a todos los demás y finaliza con un error cuyo mensaje indica cuántos miembros desactivó y nombra a cada administrador que dejó activo. Los miembros que desactivó permanecen desactivados. Para desactivar a un administrador, pida a un administrador del espacio de trabajo que lo haga en Identity.

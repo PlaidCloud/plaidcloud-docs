@@ -21,7 +21,7 @@ Enquanto edita, o navegador mantém um rascunho local do passo. Se fechar ou rec
 * **Origem dos pontos finais** — `Manual`, `From the connection's API definition`, `Postman collection (file/URL)`, `OpenAPI / Swagger (URL/file)` ou `HAR archive (file)`. Utilize **Carregar catálogo** para listar os endpoints de uma origem importada; ao escolher um, preenche o respetivo método, URL, cabeçalhos, parâmetros de consulta e corpo, perguntando primeiro se editou o pedido. As três origens de ficheiro oferecem também **Colar…**, que permite fornecer diretamente a coleção ou a especificação em vez de escolher um ficheiro.
 * **Ligação** *(opcional)* — uma ligação REST para autenticação e URL de base; omita-a para chamar diretamente um URL completo. O atalho de edição junto ao seletor abre o editor da ligação selecionada para consulta ou edição.
 * **Método** — `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `OPTIONS`.
-* **Endpoint** — caminho (com uma ligação) ou URL completo.
+* **Endpoint** — caminho (com uma ligação) ou URL completo. Um URL completo que não seja o próprio host da ligação tem de chegar a um endereço público; consulte [Endereços que uma ligação não consegue alcançar](/pt-pt/guides/connections/create-connection/#endereços-que-uma-ligação-não-consegue-alcançar).
 * **Cabeçalhos** / **Parâmetros de consulta** — linhas de nome/valor com um interruptor de ativação.
 * **Corpo** — conteúdo do pedido (JSON, formulário ou texto simples).
 * **Enviar pedido de teste** / **Copiar como curl** / **Importar de curl** — dispara o pedido e inspeciona a resposta no local; copia um comando curl equivalente (com os segredos ocultados); ou cola um comando curl para preencher o método, o URL, os cabeçalhos e o corpo.

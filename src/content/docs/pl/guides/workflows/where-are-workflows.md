@@ -29,8 +29,8 @@ Przepływy pracy, które widzisz, zależą od dwóch rzeczy:
 - **Dostęp do projektu** — administrator obszaru roboczego przyznaje Ci dostęp do określonych projektów. Jeśli oczekujesz, że zobaczysz projekt, ale go nie widzisz, poproś właściciela projektu o dodanie Cię.
 - **Rola wyświetlania** — w projekcie masz przypisaną jedną z trzech ról:
   - **Architekt** — może widzieć i edytować wszystko
-  - **Menedżer** — może widzieć i uruchamiać przepływy pracy, ale nie może ich modyfikować
-  - **Eksplorator** — ograniczona widoczność; niektóre przepływy pracy mogą być ukryte
+  - **Menedżer** — widzi to, co projekt pokazuje Menedżerom, i może zmieniać większość z tego
+  - **Eksplorator** — widzi to, co projekt pokazuje Eksploratorom, i może uruchamiać przepływy pracy, ale nie może ich zmieniać; zobacz [Ustawianie różnych ról przeglądających](/pl/guides/projects/managing-projects/#ustawianie-różnych-ról-przeglądających)
 
 Jeśli oczekujesz, że zobaczysz konkretne przepływy pracy, a ich nie widzisz, Twoja rola może je odfiltrowywać. Architekt projektu może potwierdzić, co powinieneś widzieć.
 

@@ -18,6 +18,10 @@ Pair it with [Get Workspace Members](/reference/workflow-steps/general/get-works
   contains only who you intend before scheduling this step.
 </Aside>
 
+## Who the Step Runs For
+
+The step deactivates members only for someone who holds permission to manage members. That is the person who started the run. For a run no person started, such as a scheduled run, it is the person who last saved the step. When they don't hold it, the step stops before it deactivates anyone, with an error saying whose permission is missing.
+
 ## Workspace Admins in the List
 
 [Only a workspace admin can deactivate a workspace admin](/administration/access/member-management/#changing-a-workspace-admin). When the step runs without workspace-admin rights and its list includes admins, it leaves those admins active, deactivates everyone else, and then ends in error with a message that gives how many members it deactivated and names each admin it left active. The members it deactivated stay deactivated. To deactivate an admin, have a workspace admin do it in Identity.

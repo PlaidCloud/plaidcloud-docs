@@ -20,7 +20,7 @@ Il existe deux façons de créer des fonctions définies par l'utilisateur (UDF)
  - Écrire et maintenir la logique directement dans PlaidCloud
  - Se connecter à un dépôt Git et pointer vers un fichier
 
-En plus du Python standard, toutes les fonctions de l'API PlaidCloud sont directement disponibles pour interagir nativement avec PlaidCloud. Des paquets d'analyse avancée tels que SciPy, PySpark, Pandas et bien d'autres sont prêts à être importés.
+En plus du Python standard, l'API PlaidCloud est directement disponible pour interagir nativement avec PlaidCloud, dans les limites décrites dans [Ce que le code d'une UDF peut atteindre](#ce-que-le-code-dune-udf-peut-atteindre). Des paquets d'analyse avancée tels que SciPy, PySpark, Pandas et bien d'autres sont prêts à être importés.
 
 ### Écrire et maintenir une UDF stockée dans PlaidCloud
 Pour créer une nouvelle fonction définie par l'utilisateur (UDF), ouvrez le workflow qui a besoin de la transformation personnalisée, sélectionnez l'onglet **Défini par l'utilisateur**, puis cliquez sur le bouton **Add User Defined Function**. Indiquez un identifiant pour l'UDF. Une fois la fonction créée, sélectionnez l'icône de modification de la logique de la fonction (tout à gauche) pour ouvrir la fenêtre « Edit User Defined Function ».
@@ -44,6 +44,19 @@ Bien qu'il soit possible d'accéder directement aux tables dans une UDF sans les
 Les variables de niveau projet et de niveau workflow sont disponibles dans l'UDF au moyen des méthodes d'API standard ; cependant, il est souvent utile de disposer de variables supplémentaires propres à l'étape. Elles peuvent être définies dans la section **Autres variables** de la configuration.
 
 Les valeurs des variables peuvent être définies manuellement ou de façon dynamique en combinant des variables de projet et de workflow.
+
+## Ce que le code d'une UDF peut atteindre
+
+Le code d'une UDF s'exécute avec un identifiant limité à son projet. Avec lui, le code peut travailler avec les données de son projet et utiliser des connexions, mais il ne peut pas :
+
+- lire les mots de passe, jetons ou clés d'une connexion ;
+- lire le secret d'un système enregistré, ni enregistrer un système ;
+- modifier une connexion, ni envoyer une tâche à un agent PlaidLink ;
+- gérer les membres de l'espace de travail.
+
+Demander les identifiants d'une connexion est refusé avec « Une UDF ne peut pas lire les identifiants d’une connexion. Utilisez la connexion depuis une étape de workflow qui en accepte une, ou depuis un agent. »
+
+Le code n'ouvre que les comptes de documents que son projet utilise, c'est-à-dire le compte par défaut du projet et tout compte que nomme l'une de ses étapes ou l'un de ses workflows, et ceux que la personne qui a lancé l'exécution peut ouvrir.
 
 ## Exemples d'UDF Python
 
