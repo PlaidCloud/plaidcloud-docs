@@ -35,7 +35,7 @@ Inside the `.plaid` directory, create a file called `plaid.conf` and paste the c
 
 ## Certificate Checks
 
-From version 1.29.0, `plaidcloud-rpc` checks your workspace's TLS certificate by default, whether the connection is configured by arguments, by `plaid.conf` or by the `__PLAID_VERIFY_SSL__` environment variable. A connection that must not check it, such as one through a network proxy whose certificate your machine doesn't trust, needs `verify_ssl: false` in `plaid.conf`, `__PLAID_VERIFY_SSL__` set to `False`, or `verify_ssl=False` passed as an argument. A PlaidXL connection (`PlaidXLConnect`) checks the certificate against your operating system's trusted certificates, so a network proxy your computer already trusts keeps working.
+From version 1.29.0, `plaidcloud-rpc` checks your workspace's TLS certificate by default, whether the connection is configured by arguments, by `plaid.conf` or by the `__PLAID_VERIFY_SSL__` environment variable. A connection that must not check it, such as one through a network proxy whose certificate your machine doesn't trust, needs `verify_ssl: false` in `plaid.conf`, `__PLAID_VERIFY_SSL__` set to `False` where PlaidCloud's environment variables configure the connection, or `verify_ssl=False` passed as an argument. A PlaidXL connection (`PlaidXLConnect`) checks the certificate against your operating system's trusted certificates, so a network proxy your computer already trusts keeps working.
 
 ## Replacing a Registered System's Secret
 

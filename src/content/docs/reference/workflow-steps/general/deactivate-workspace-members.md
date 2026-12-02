@@ -24,7 +24,7 @@ The step deactivates members only for someone who holds permission to manage mem
 
 ## Workspace Admins in the List
 
-[Only a workspace admin can deactivate a workspace admin](/administration/access/member-management/#changing-a-workspace-admin). When the step runs without workspace-admin rights and its list includes admins, it leaves those admins active, deactivates everyone else, and then ends in error with a message that gives how many members it deactivated and names each admin it left active. The members it deactivated stay deactivated. To deactivate an admin, have a workspace admin do it in Identity.
+[Only a workspace admin can deactivate a workspace admin](/administration/access/member-management/#changing-a-workspace-admin). The step runs as its project's service account, which is never a workspace admin, so when its list includes admins it leaves those admins active, whoever started the run, deactivates everyone else, and then ends in error with a message that gives how many members it deactivated and names each admin it left active. The members it deactivated stay deactivated. To deactivate an admin, have a workspace admin do it in Identity.
 
 ## Configuration
 

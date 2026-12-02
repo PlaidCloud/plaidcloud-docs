@@ -53,7 +53,7 @@ A UDF's code runs with a credential limited to its project. With it, the code ca
 - change a connection, or send a job to a PlaidLink agent;
 - manage workspace members.
 
-Asking for a connection's credentials is refused with "A UDF cannot read a connection's credentials. Use the connection from a workflow step that takes one, or from an agent."
+Reading a connection's settings, its credentials included, is refused with "A UDF cannot read a connection's credentials. Use the connection from a workflow step that takes one, or from an agent."
 
 The code opens only the document accounts its project uses, meaning the project's default account and any account one of its steps or workflows names, and those the person who started the run can open.
 
