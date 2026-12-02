@@ -48,6 +48,27 @@ Os resultados das ferramentas são o maior consumidor individual do contexto de 
 - **Colunas.** Passe `fields=['id', 'name', 'update_time']` para receber somente essas colunas. Um nome de campo que não aparece em nenhum registro é um erro que lista os campos disponíveis, não uma omissão silenciosa — assim um erro de digitação falha de forma evidente em vez de retornar silenciosamente menos do que você pediu. As ferramentas que oferecem conjuntos curados também aceitam `field_set='minimal' | 'default' | 'full'`; chame `mcp_introspect` para ver quais parâmetros uma determinada ferramenta aceita.
 - **Contagens.** `count_only=True` dimensiona um conjunto de resultados sem buscá-lo.
 
+### Resultados de consulta grandes
+
+Um cliente de IA aceita apenas uma quantidade limitada em uma resposta, então as ferramentas que retornam linhas de dados enviam um resultado grande uma página por vez, em vez de descartar o que não cabe:
+
+- **`query_run`** nos modos `sql` e `config` retorna até `max_rows` linhas por página, 1.000 por padrão. Quando há mais linhas, o resultado nomeia `rows` em `truncated` e define `next_cursor`: chame `query_run` de novo com os mesmos argumentos mais `cursor=next_cursor` para obter a próxima página. Um cursor funciona apenas com os argumentos que o retornaram. Uma consulta lê no máximo 10.000 linhas, então `truncated` sem `next_cursor` significa que ela parou aí: restrinja a consulta ou exporte o resultado completo com `query_export_file`. Cada página continua a anterior de forma confiável apenas quando a consulta tem um `ORDER BY` em uma chave exclusiva, ou em todas as colunas que seleciona; sem isso, uma página pode repetir ou pular linhas.
+- **`query_data_read`** retorna seus grupos de `aggregate` e suas linhas de `column_values` uma página por vez da mesma forma, com `next_cursor` passado de volta como `cursor`.
+- **Uma página grande demais para uma resposta é cortada.** O resultado mantém as primeiras linhas, nomeia a lista em `truncated`, define `next_cursor` para o restante e diz aproximadamente quantas chamadas o restante exige. As chamadas dentro de `mcp_batch` compartilham uma resposta, então a página de cada chamada é menor; uma chamada cuja primeira linha não cabe na sua parte não retorna linhas e diz para chamar a ferramenta fora do lote.
+- **`query_data_read(action='table')` é uma prévia, sem cursor.** Ela retorna até `limit` linhas, no máximo 500, e `truncated` é verdadeiro quando a tabela tem mais. Leia o restante com `query_run` ou exporte-o.
+- **Os números não perdem dígitos.** Um valor decimal volta como um número JSON quando um número o representa exatamente e, caso contrário, como texto, como `"28650564.3715950179"`.
+
+### Exportar o resultado de uma consulta para um arquivo
+
+`query_export_file` salva o resultado completo de uma consulta SQL somente leitura como um único arquivo e retorna um link para baixá-lo:
+
+- **Formato.** `fmt` é `xlsx` (Excel, o padrão) ou `csv`. Ambos têm uma linha de cabeçalho, e o arquivo CSV é UTF-8 que o Excel abre como UTF-8. Uma planilha do Excel comporta 1.048.576 linhas, cabeçalho incluído, então um resultado maior é recusado: exporte-o como CSV.
+- **Linhas.** O arquivo contém apenas as linhas que você pode ler. Seu [acesso a linhas](/pt-br/administration/access/managing-security-groups-and-assignments/#gerenciar-o-acesso-a-linhas) se aplica, e o resultado diz *Linhas limitadas pelo seu acesso.* quando ele restringiu a consulta.
+- **Onde ele fica.** O arquivo é salvo no seu próprio **Personal Temp Drive**, uma conta de documentos que só você pode abrir, e é excluído depois de cerca de um dia. O nome dele é o `file_name` que você passa, ou `export`, seguido da data e da hora e de um pequeno sufixo aleatório, de modo que uma exportação nunca substitui outro arquivo.
+- **O link.** O `download_url` do resultado funciona por 24 horas, e `show_user` é um link pronto para entregar à pessoa que pediu.
+- **Quem pode usar.** Ele exige apenas a permissão de que `query_run` precisa, então uma conexão somente leitura pode usá-lo, como um usuário somente leitura do [Microsoft 365 Copilot](/pt-br/integrations/microsoft-365-copilot/). Ele não grava nada além do arquivo no seu Personal Temp Drive.
+- Quando nenhum Personal Temp Drive está disponível para você, a exportação é recusada, e a mensagem diz para usar `query_run` para um resultado menor.
+
 ### Campos desconhecidos são recusados
 
 O `spec` que uma ferramenta recebe, como o de `project_upsert` ou `workflow_upsert`, aceita somente os campos que ela lista. Um campo que ela não reconhece é recusado com um erro que cita o campo, em vez de ser ignorado e deixar você descobrir depois que ele não fez nada. Corrija o nome e envie a solicitação novamente. `workflow_upsert` recebe a descrição de um fluxo de trabalho como `memo` e aceita `description` como outro nome para ela.
