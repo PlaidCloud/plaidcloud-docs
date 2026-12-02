@@ -123,10 +123,8 @@ To move a table to the top level of the project, drag it onto the empty space be
 **To clear a table:**
 
 
-1. Select the tables in the hierarchy ‘
-2. Click the clear button on the top toolbar.
-
-*Note: You can clear a single table or multiple tables*
+1. Right-click the table
+2. Choose **Clear Table**
 
 
 
@@ -137,15 +135,16 @@ To move a table to the top level of the project, drag it onto the empty space be
 
 
 1. Select the tables in the hierarchy
-2. Click the delete button on the top toolbar
+2. Open **Actions** and choose **Delete Selected Table(s)**
 3. The deleted operation will check to see if the table is in use by workflow steps or Views. If so, you will be asked to remove those associations before deletion can occur.
+4. Tables that aren't in use are listed in **Confirm Table Delete**, each by name with the folders it is filed in, such as *Sales (in /Finance, /Archive)*. A table filed in several folders is listed and deleted once. Click **Delete Tables** to delete them.
 
 *Note: You can also force delete the table(s). Force deletion of the table(s) will leave references broken, so this should be used sparingly.*
 
 
 ### Last Read
 
-The delete window shows when the table was last read, for example **Last read 3 days ago by** a person or step, so you can tell a table nobody uses from one that is still in use. PlaidCloud takes this from your warehouse's own query history and leaves out reads made by its own housekeeping.
+The delete window that opens for a table that is in use shows when the table was last read, for example **Last read 3 days ago by** a person or step, so you can tell a table nobody uses from one that is still in use. PlaidCloud takes this from your warehouse's own query history and leaves out reads made by its own housekeeping.
 
 | Warehouse | What is needed |
 | --- | --- |
