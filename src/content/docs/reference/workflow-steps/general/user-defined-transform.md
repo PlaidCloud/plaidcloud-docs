@@ -46,12 +46,14 @@ Variable values can be manually set or dynamically defined using combinations of
 
 ## What a UDF's Code Can Reach
 
-A UDF's code runs with a credential limited to its project. With it, the code can work with its project's data and use connections, but it can't:
+A UDF's code runs with a credential limited to its project. With it, the code can work with its project's data and use a public connection, but it can't:
 
 - read a connection's passwords, tokens or keys;
 - read a registered system's secret, or register a system;
 - change a connection, or send a job to a PlaidLink agent;
 - manage workspace members.
+
+Besides a public connection, the code can use only the Git connection its own step reads code from, and only while the person who last saved the step may use it (see [Who a Step Uses a Connection As](/guides/connections/create-connection/#who-a-step-uses-a-connection-as)); any other connection is refused with "You do not have access to connection …."
 
 Reading a connection's settings, its credentials included, is refused with "A UDF cannot read a connection's credentials. Use the connection from a workflow step that takes one, or from an agent."
 

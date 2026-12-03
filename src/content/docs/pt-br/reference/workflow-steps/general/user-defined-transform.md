@@ -47,12 +47,14 @@ Os valores das variáveis podem ser definidos manualmente ou de forma dinâmica,
 
 ## O que o código de uma UDF pode alcançar
 
-O código de uma UDF é executado com uma credencial limitada ao seu projeto. Com ela, o código pode trabalhar com os dados do projeto e usar conexões, mas não pode:
+O código de uma UDF é executado com uma credencial limitada ao seu projeto. Com ela, o código pode trabalhar com os dados do projeto e usar uma conexão pública, mas não pode:
 
 - ler as senhas, os tokens ou as chaves de uma conexão;
 - ler o segredo de um sistema registrado nem registrar um sistema;
 - alterar uma conexão nem enviar um job a um agente PlaidLink;
 - gerenciar membros do espaço de trabalho.
+
+Além de uma conexão pública, o código só pode usar a conexão Git da qual a própria etapa dele lê o código, e somente enquanto a pessoa que salvou a etapa por último puder usá-la (consulte [Em nome de quem uma etapa usa uma conexão](/pt-br/guides/connections/create-connection/#em-nome-de-quem-uma-etapa-usa-uma-conexão)); qualquer outra conexão é recusada com "Você não tem acesso à conexão …."
 
 Ler as configurações de uma conexão, incluindo as credenciais, é recusado com "Uma UDF não pode ler as credenciais de uma conexão. Use a conexão a partir de uma etapa de workflow que aceite uma, ou de um agente."
 
