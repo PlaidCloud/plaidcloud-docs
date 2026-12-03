@@ -47,12 +47,14 @@ Wartości zmiennych można ustawiać ręcznie lub definiować dynamicznie, łąc
 
 ## Do czego ma dostęp kod UDF
 
-Kod UDF działa z poświadczeniem ograniczonym do jej projektu. Dzięki niemu kod może pracować z danymi swojego projektu i korzystać z połączeń, ale nie może:
+Kod UDF działa z poświadczeniem ograniczonym do jej projektu. Dzięki niemu kod może pracować z danymi swojego projektu i korzystać z połączenia publicznego, ale nie może:
 
 - odczytywać haseł, tokenów ani kluczy połączenia;
 - odczytywać klucza tajnego zarejestrowanego systemu ani rejestrować systemu;
 - zmieniać połączenia ani wysyłać zadania do agenta PlaidLink;
 - zarządzać członkami obszaru roboczego.
+
+Oprócz połączenia publicznego kod może używać tylko połączenia Git, z którego odczytuje kod jego własny krok, i to tylko dopóki może z niego korzystać osoba, która ostatnio zapisała krok (zobacz [Jako kto krok używa połączenia](/pl/guides/connections/create-connection/#jako-kto-krok-używa-połączenia)); każde inne połączenie jest odrzucane z komunikatem „Nie masz dostępu do połączenia ….”
 
 Odczyt ustawień połączenia, w tym poświadczeń, jest odrzucany z komunikatem „UDF nie może odczytać poświadczeń połączenia. Należy użyć połączenia z kroku przepływu pracy, który je przyjmuje, lub z agenta.”
 
