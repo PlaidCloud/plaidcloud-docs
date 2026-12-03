@@ -97,11 +97,15 @@ Gdy wiersze źródłowe alokacji są ograniczone (na przykład do zestawu kont r
 </Aside>
 
 <Aside type="note" title="Alokacje wymiarowe">
-W przypadku alokacji sterowanej **hierarchią wymiaru** — na przykład podziału centrum kosztów według struktury raportowej — agent wyjaśnia teraz zmianę: na poziomie sumy całkowitej przypisuje ją puli wejściowej, a po przefiltrowaniu do konkretnego celu oddziela **ruch puli** od przesunięcia **udziału** tego celu. Jedyne, czego nie potrafi jeszcze odtworzyć, to przyczyna zależna od **historii hierarchii na dany moment w czasie**, co jest planowane w późniejszym wydaniu.
+W przypadku alokacji sterowanej hierarchią wymiaru — na przykład podziału centrum kosztów według struktury raportowej — agent wyjaśnia teraz zmianę: na poziomie sumy całkowitej przypisuje ją puli wejściowej, a po przefiltrowaniu do konkretnego celu oddziela to, co weszło do puli — jej wielkość, mieszankę grup źródłowych i wiersze, których krok nie zaalokował — od **przypisania**: jaka część kwoty każdej grupy źródłowej dociera do tego celu. Grupa źródłowa to wiersze, które mają wspólne wartości kopiowane przez krok z jego wejścia do każdego wiersza wynikowego. Gdy grup źródłowych kroku nie da się odczytać, oddziela natomiast **ruch puli** od przesunięcia **udziału** tego celu. Jedyne, czego nie potrafi jeszcze odtworzyć, to przyczyna zależna od **historii hierarchii na dany moment w czasie**, co jest planowane w późniejszym wydaniu.
 </Aside>
 
 <Aside type="caution" title="Alokacje kaskadowe wymagają wycinka">
-Gdy jedna alokacja zasila inną — kaskada — pytanie „dlaczego" dla całego projektu pomieszałoby niewłaściwe wiersze, więc agent prosi o zawężenie pytania do wycinka (konkretnego regionu, produktu lub centrum kosztów), a następnie je wyjaśnia.
+Gdy jedna alokacja zasila inną — kaskada — a późniejszy krok filtruje wiersze, które pobiera ze swojego wejścia, pytanie „dlaczego" dla całego projektu pomieszałoby niewłaściwe wiersze, więc agent prosi o zawężenie pytania do wycinka (konkretnego regionu, produktu lub centrum kosztów), a następnie je wyjaśnia. Późniejszy krok, który pobiera każdy wiersz swojego wejścia, jest wyjaśniany w całości.
+</Aside>
+
+<Aside type="note" title="Tabele budowane przez krok SQL">
+Tabela budowana przez krok SQL, który wymienia swoje tabele tylko w swoim SQL, jest śledzona przez tabele, które ten SQL odczytuje, i pojawia się za nimi, gdy pytasz, co dana tabela zasila.
 </Aside>
 
 <Aside type="note" title="Wyniki budowane przez więcej niż jeden krok">
@@ -113,9 +117,9 @@ Dotyczy to **każdego innego zapisującego**. Krok, który nie jest alokacją �
 </Aside>
 
 <Aside type="note" title="Scenariusze „co jeśli” dla zmiany wartości używają dzisiejszych udziałów">
-Odpowiedzi na pytania „co się stanie, jeśli ta pula wzrośnie o …" rozkładają zmianę na rozgałęzienie według **bieżącego udziału każdego celu w puli**, więc wartości dla poszczególnych tabel **sumują się**, zamiast być obwiednią najgorszego przypadku. Odzwierciedlają udziały modelu takie, jakie są dziś — dobrze zakreślone oszacowanie, gdzie trafi zmiana, a nie dokładna prognoza. Skieruj je na tabelę **klucza alokacji lub podstawy**, a nie na pulę wejściową, a zostanie obsłużone jako scenariusz „co jeśli" dla *klucza alokacji* (poniżej), ponieważ zmiana klucza przetasowuje stały podział, a nie dodaje wartości.
+Odpowiedzi na pytania „co się stanie, jeśli ta pula wzrośnie o …" rozkładają zmianę na rozgałęzienie według **bieżącego udziału każdego celu w puli**, więc wartości dla poszczególnych tabel **sumują się**, zamiast być obwiednią najgorszego przypadku. Odzwierciedlają udziały modelu takie, jakie są dziś — dobrze zakreślone oszacowanie, gdzie trafi zmiana, a nie dokładna prognoza. Zmiana jest śledzona we własnej kolumnie przez każdy krok, a poniżej kroku, który pomija część filtra nadanego zmianie, wartość jest własnym udziałem zmiany w tym miejscu. Wynik, do którego zmiana dociera tylko przez krok odczytujący ją jako klucz alokacji, nie otrzymuje wartości: odpowiedź wymienia go wraz z krokiem, ponieważ klucz alokacji nie przesuwa żadnych pieniędzy do puli ani z niej. Skieruj je na tabelę **klucza alokacji lub podstawy**, a nie na pulę wejściową, a zostanie obsłużone jako scenariusz „co jeśli" dla *klucza alokacji* (poniżej), ponieważ zmiana klucza przetasowuje stały podział, a nie dodaje wartości.
 
-**W tym przypadku nazwij okres wprost.** W przeciwieństwie do pytania „dlaczego to się zmieniło" lub scenariusza dla klucza alokacji, scenariusz „co jeśli" w przód *nie* ustala kolumny okresu za Ciebie. Pozostaw ją niewskazaną, a oszacowanie obejmie **wszystkie okresy**, a nie okno, które miałeś na myśli.
+**W tym przypadku nazwij okres wprost.** W przeciwieństwie do pytania „dlaczego to się zmieniło" lub scenariusza dla klucza alokacji, scenariusz „co jeśli" w przód *nie* ustala kolumny okresu za Ciebie. Filtr okresu musi wskazywać swoją kolumnę okresu oraz jeden okres albo okres przed i okres po; filtr, który tego nie robi, jest odrzucany z informacją, czego brakuje. Bez żadnego filtra okresu oszacowanie obejmuje **wszystkie okresy**, a nie okno, o które Ci chodziło.
 </Aside>
 
 <Aside type="caution" title="Wynik, którego scenariusz „co jeśli” nie mógł zmierzyć, nie zawiera wartości">
@@ -134,8 +138,8 @@ Zapytaj, co spowodowałaby zmiana **klucza alokacji** — „co jeśli klucz alo
 W pytaniu „dlaczego to się zmieniło" lub scenariuszu dla klucza alokacji zwykle nie podajesz kolumny z okresem — agent ustala ją na podstawie tabeli. Jeśli nazwiesz ją wprost, zostanie najpierw sprawdzona w tabeli: jeśli takiej kolumny nie ma, od razu się o tym dowiesz, razem z kolumnami, które *są*, abyś mógł poprawić to jednym krokiem, a nie dostać analizy, która niczego nie mogła zsumować. Jeśli tabela ma dwie równie prawdopodobne kolumny okresu (na przykład rok i numer okresu), agent prosi o wybranie jednej, zamiast zgadywać. Wyjątkiem są scenariusze „co jeśli” w przód — tam nazwij okres samodzielnie, jak opisano wyżej.
 </Aside>
 
-<Aside type="note" title="Kombinacje wymiarów, gdy są włączone">
-Pytanie o to, co spowodowało zmianę, wyszukuje pojedynczy wymiar, który najlepiej ją wyjaśnia, w każdym obszarze roboczym. Jeśli w Twoim obszarze roboczym włączono też wyszukiwanie **kombinacji**, testuje ono również kombinacje wymiarów — na przykład ruch ograniczony do jednego regionu *i* jednej linii produktów — a nie tylko jeden wymiar naraz. Kombinacje muszą przekroczyć wyższy próg niż pojedynczy wymiar, zanim zostaną zgłoszone, a gdy nic samo nie wyjaśnia ruchu, odpowiedź nadal mówi o tym, zamiast coś wybierać. Wyszukiwanie kombinacji jest domyślnie wyłączone; zapytaj administratora PlaidCloud, czy jest włączone w Twoim obszarze roboczym.
+<Aside type="note" title="Kombinacje wymiarów">
+Pytanie o to, co spowodowało zmianę, wyszukuje pojedynczy wymiar, który najlepiej ją wyjaśnia, a także testuje **kombinacje** wymiarów — na przykład ruch ograniczony do jednego regionu *i* jednej linii produktów — a nie tylko jeden wymiar naraz, w każdym obszarze roboczym. Kombinacje muszą przekroczyć wyższy próg niż pojedynczy wymiar, zanim zostaną zgłoszone, a gdy nic samo nie wyjaśnia ruchu, odpowiedź nadal mówi o tym, zamiast coś wybierać.
 </Aside>
 
 <Aside type="note" title="Czy ta zmiana jest nietypowa?">
@@ -157,7 +161,7 @@ Dotyczyło to wyłącznie rozbicia. Zmiana główna, jej sumy i sposób przypisa
 <Aside type="caution" title="Gdy zmieniły się wiersze nieprzypisane">
 Gdy nie wskazujesz pola, agent wybiera to, które najlepiej wyjaśnia zmianę — i czasem odpowiedzią są wiersze, które **nie mają** żadnej wartości tego pola. To rzeczywiste ustalenie, a nie usterka, więc jest raportowane, a nie ukrywane: koszt, który po cichu przestał być oznaczany, warto znać.
 
-Ale „wiersze nieprzypisane wzrosły" znaczy coś zupełnie innego dla pola prawie zawsze wypełnionego niż dla pola prawie zawsze pustego. Odpowiedź mówi teraz, które to jest, w tym samym zdaniu — *„the winning cut is `cost_centre`'s unassigned rows: `cost_centre` carries a value on 12% of the rows in the periods compared"*. Pole wypełnione w 12% wierszy jest ledwo używane; wypełnione w 95% ma rzeczywistą lukę wartą zbadania. Pola bardzo rzadko i bardzo kompletnie wypełnione są podawane jako *fewer than 1%* i *more than 99%*, a nie jako 0% lub 100%, żadne z których nie mogłoby tu być prawdą.
+Ale „wiersze nieprzypisane wzrosły" znaczy coś zupełnie innego dla pola prawie zawsze wypełnionego niż dla pola prawie zawsze pustego. Odpowiedź mówi teraz, które to jest, w tym samym zdaniu — *„the winning cut is `cost_centre`'s unassigned rows: `cost_centre` carries a value on 12% of the rows in the periods compared"*. Pole wypełnione w 12% wierszy jest ledwo używane; wypełnione w 95% ma rzeczywistą lukę wartą zbadania. Pola bardzo rzadko i bardzo kompletnie wypełnione są podawane jako *fewer than 1%* i *more than 99%*, a nie jako 0% lub 100%, żadne z których nie mogłoby tu być prawdą. Gdy zwycięskim wycinkiem jest kombinacja wymiarów, odpowiedź podaje tę samą wartość dla każdego wymiaru w niej, którego wiersze nieprzypisane są częścią wycinka.
 </Aside>
 
 <Aside type="note" title="Gdy wyszukiwanie w ogóle nie może się wykonać">

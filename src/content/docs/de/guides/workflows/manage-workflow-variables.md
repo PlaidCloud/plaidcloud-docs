@@ -24,3 +24,14 @@ Schritteinstellungen und Ausdrücke können diese integrierten Variablen verwend
 | `{date_iso}` | Derselbe Zeitpunkt nach ISO 8601, zum Beispiel `2026-11-12T22:49:56+00:00`. |
 
 Verwenden Sie `{date_iso}`, wenn ein Ausdruck einen Teil des Datums auslesen muss. Die ersten 7 Zeichen ergeben den Monat (`2026-11`), die ersten 10 den Tag (`2026-11-12`). `{date_iso}` funktioniert überall dort, wo `{date}` funktioniert, auch in E-Mail-Vorlagen für Benachrichtigungen sowie in den Schritten Prognose, Parity und Solver.
+
+## Variablen in Einstellungen
+
+Schreiben Sie den Namen einer Variablen in geschweiften Klammern, etwa `{region}`, in die Einstellungen eines Schritts, und der Schritt verwendet beim Ausführen den Wert der Variablen.
+
+- Eine Variable kann ein gewöhnliches Format verwenden, etwa `{entity:0>4}`, um eine Zahl auf vier Stellen aufzufüllen.
+- Eine Konvertierung, ein Attribut- oder Indexzugriff, ein verschachteltes Feld oder eine Breite oder Genauigkeit über 999 wird abgelehnt.
+- `{{` und `}}` schreiben eine literale geschweifte Klammer, sodass `{{region}}` den Text `{region}` schreibt.
+- Ein einzelnes `{}` wird weggelassen.
+
+Dieselben Regeln füllen den Namen, den jede Tabelle erhält, wenn Sie eine Tabelle über die API aufteilen, und den Endpunkt eines Import-Postman-Schritts.

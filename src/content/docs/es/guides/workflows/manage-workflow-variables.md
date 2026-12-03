@@ -24,3 +24,14 @@ La configuración y las expresiones de los pasos pueden usar estas variables int
 | `{date_iso}` | El mismo instante en ISO 8601, como `2026-11-12T22:49:56+00:00`. |
 
 Use `{date_iso}` cuando una expresión necesite leer una parte de la fecha. Si toma sus primeros 7 caracteres obtiene el mes (`2026-11`), y con los primeros 10 obtiene el día (`2026-11-12`). `{date_iso}` funciona en todos los lugares donde funciona `{date}`, incluidas las plantillas de correo electrónico de notificación y los pasos Forecast, Parity y Solver.
+
+## Variables en la configuración
+
+Escriba el nombre de una variable entre llaves, como `{region}`, en la configuración de un paso, y el paso usa el valor de la variable cuando se ejecuta.
+
+- Una variable puede usar un formato ordinario, como `{entity:0>4}` para rellenar un número hasta cuatro dígitos.
+- Se rechaza una conversión, una búsqueda de atributo o de índice, un campo anidado, o un ancho o una precisión superiores a 999.
+- `{{` y `}}` escriben una llave literal, de modo que `{{region}}` escribe `{region}` como texto.
+- Un `{}` solo se omite.
+
+Las mismas reglas rellenan el nombre que recibe cada tabla cuando divide una tabla mediante la API, y el punto de conexión de un paso Import Postman.

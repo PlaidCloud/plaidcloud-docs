@@ -24,3 +24,14 @@ As configurações e expressões das etapas podem usar estas variáveis internas
 | `{date_iso}` | O mesmo instante no formato ISO 8601, como `2026-11-12T22:49:56+00:00`. |
 
 Use `{date_iso}` quando uma expressão precisar ler uma parte da data. Os 7 primeiros caracteres dão o mês (`2026-11`) e os 10 primeiros dão o dia (`2026-11-12`). `{date_iso}` funciona em todos os lugares em que `{date}` funciona, incluindo modelos de e-mail de notificação e as etapas Forecast, Parity e Solver.
+
+## Variáveis nas configurações
+
+Escreva o nome de uma variável entre chaves, como `{region}`, nas configurações de uma etapa, e a etapa usa o valor da variável quando é executada.
+
+- Uma variável pode usar um formato comum, como `{entity:0>4}` para completar um número com zeros até quatro dígitos.
+- Uma conversão, uma consulta de atributo ou índice, um campo aninhado ou uma largura ou precisão acima de 999 é recusada.
+- `{{` e `}}` escrevem uma chave literal, então `{{region}}` escreve `{region}` como texto.
+- Um `{}` sozinho é omitido.
+
+As mesmas regras preenchem o nome que cada tabela recebe quando você divide uma tabela pela API e o endpoint de uma etapa Import Postman.

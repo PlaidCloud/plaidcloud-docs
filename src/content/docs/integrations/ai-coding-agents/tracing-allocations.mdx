@@ -96,11 +96,15 @@ When an allocation's source rows are restricted (for example to a set of P&L acc
 </Aside>
 
 <Aside type="note" title="Dimension allocations">
-For an allocation driven by a **dimension hierarchy** — for example, splitting a cost centre across a reporting structure — the agent now explains the change: at the whole-total level it attributes it to the input pool, and when you filter to a specific target it separates the **pool moving** from that target's **share** shifting. The one thing it can't yet reconstruct is a cause that depends on **point-in-time hierarchy history**, which is a later release.
+For an allocation driven by a dimension hierarchy — for example, splitting a cost center across a reporting structure — the agent now explains the change: at the whole-total level it attributes it to the input pool, and when you filter to a specific target it separates what entered the pool — its size, its mix of source groups and the rows the step left unallocated — from the **assignment**: how much of each source group's amount reaches that target. A source group is the rows that share the values the step copies from its input to each result row. Where the step's source groups can't be read, it separates the **pool moving** from that target's **share** shifting instead. The one thing it can't yet reconstruct is a cause that depends on **point-in-time hierarchy history**, which is a later release.
 </Aside>
 
 <Aside type="caution" title="Cascaded allocations need a slice">
-When one allocation feeds another — a cascade — a project-wide "why" would mix the wrong rows, so the agent asks you to scope the question to a slice (a specific region, product, or cost centre) and then explains it.
+When one allocation feeds another — a cascade — and the later step filters the rows it takes from its input, a project-wide "why" would mix the wrong rows, so the agent asks you to scope the question to a slice (a specific region, product, or cost center) and then explains it. A later step that takes every row of its input is explained as a whole.
+</Aside>
+
+<Aside type="note" title="Tables built by a SQL step">
+A table built by a SQL step that names its tables only in its SQL is traced through the tables that SQL reads, and appears downstream of them when you ask what a table feeds.
 </Aside>
 
 <Aside type="note" title="Results built by more than one step">
@@ -112,9 +116,9 @@ This applies **whatever the other writer is**. A step that isn't an allocation �
 </Aside>
 
 <Aside type="note" title="Value-change what-ifs use today's shares">
-"What happens if this pool goes up by …" answers split the change across a fan-out by each target's **current share of the pool**, so the per-table figures **add up** rather than each being a worst-case envelope. They reflect the model's shares as they stand today — a well-scoped estimate of where a change lands, not a precise forecast. Point one at a **driver or basis** table rather than the input pool and it's handled as a *driver* what-if instead (below), since changing a driver reshuffles a fixed split rather than adding value.
+"What happens if this pool goes up by …" answers split the change across a fan-out by each target's **current share of the pool**, so the per-table figures **add up** rather than each being a worst-case envelope. They reflect the model's shares as they stand today — a well-scoped estimate of where a change lands, not a precise forecast. The change is followed in its own column through every step, and below a step that drops part of the filter you gave the change, the figure is the change's own share there. A result the change reaches only through a step that reads it as a driver gets no figure: the answer names it and the step, since a driver moves no money into or out of a pool. Point one at a **driver or basis** table rather than the input pool and it's handled as a *driver* what-if instead (below), since changing a driver reshuffles a fixed split rather than adding value.
 
-**Name the period explicitly for this one.** Unlike a "why did this change" question or a driver what-if, a forward what-if does *not* work the period column out for you. Leave it unstated and the estimate covers **all periods** rather than the window you had in mind.
+**Name the period explicitly for this one.** Unlike a "why did this change" question or a driver what-if, a forward what-if does *not* work the period column out for you. A period filter must name its period column and either one period or a before and an after period; one that doesn't is refused, saying what is missing. With no period filter at all, the estimate covers **all periods** rather than the window you had in mind.
 </Aside>
 
 <Aside type="caution" title="A result the what-if could not measure carries no figure">
@@ -133,8 +137,8 @@ Ask what a change to a **driver** would do — "what if the Assembly cost centre
 For a "why did this change" question or a driver what-if, you don't normally name the column that holds the period — the agent works it out from the table. Name one explicitly and it is checked against the table first: if that column isn't there, you're told so straight away, along with the columns that *are*, so you can correct it in one step rather than getting an analysis that couldn't total anything. If the table has two equally likely period columns (a year and a period number, say), the agent asks you to pick one instead of guessing. Forward what-ifs are the exception — name the period yourself there, as noted above.
 </Aside>
 
-<Aside type="note" title="Combinations of dimensions, where enabled">
-Asking what drove a change searches for the single dimension that best explains it, on every workspace. Where your workspace also has the **combination** search switched on, it tests combinations of dimensions as well — a move confined to one region *and* one product line, say — rather than only one dimension at a time. Combinations have to clear a higher bar than a single dimension before they are reported, and where nothing explains the move on its own the answer still says so rather than picking something. The combination search is off by default; ask your PlaidCloud administrator whether it is enabled for your workspace.
+<Aside type="note" title="Combinations of dimensions">
+Asking what drove a change searches for the single dimension that best explains it, and tests **combinations** of dimensions as well — a move confined to one region *and* one product line, say — rather than only one dimension at a time, on every workspace. Combinations have to clear a higher bar than a single dimension before they are reported, and where nothing explains the move on its own the answer still says so rather than picking something.
 </Aside>
 
 <Aside type="note" title="Is this change unusual?">
@@ -156,7 +160,7 @@ Only the breakdown was ever affected. The headline change, its totals and how it
 <Aside type="caution" title="When the unassigned rows are what moved">
 Where you don't name a field, the agent picks the one that best explains the change — and sometimes the answer is the rows that have **no** value for that field at all. That is a real finding, not a fault, so it is reported rather than hidden: a cost that has quietly stopped being tagged is worth knowing about.
 
-But "the unassigned rows grew" means something quite different on a field that is nearly always filled in than on one that is nearly always blank. The answer now says which, in the same sentence — *"the winning cut is `cost_centre`'s unassigned rows: `cost_centre` carries a value on 12% of the rows in the periods compared"*. A field filled in on 12% of rows is barely in use; one filled in on 95% has a genuine gap worth chasing. Very sparse and very complete fields read as *fewer than 1%* and *more than 99%* rather than as 0% or 100%, neither of which could be true here.
+But "the unassigned rows grew" means something quite different on a field that is nearly always filled in than on one that is nearly always blank. The answer now says which, in the same sentence — *"the winning cut is `cost_centre`'s unassigned rows: `cost_centre` carries a value on 12% of the rows in the periods compared"*. A field filled in on 12% of rows is barely in use; one filled in on 95% has a genuine gap worth chasing. Very sparse and very complete fields read as *fewer than 1%* and *more than 99%* rather than as 0% or 100%, neither of which could be true here. When the winning cut is a combination of dimensions, the answer gives the same figure for each dimension in it whose unassigned rows are part of the cut.
 </Aside>
 
 <Aside type="note" title="When the search can't run at all">

@@ -23,3 +23,14 @@ Step settings and expressions can use these built-in variables without defining 
 | `{date_iso}` | The same moment in ISO 8601, such as `2026-11-12T22:49:56+00:00`. |
 
 Use `{date_iso}` when an expression needs to read part of the date. Taking its first 7 characters gives the month (`2026-11`) and its first 10 gives the day (`2026-11-12`). `{date_iso}` works everywhere `{date}` does, including notification email templates, and Forecast, Parity and Solver steps.
+
+## Variables in Settings
+
+Write a variable's name in braces, such as `{region}`, in a step's settings, and the step uses the variable's value when it runs.
+
+- A variable can take an ordinary format, such as `{entity:0>4}` to pad a number to four digits.
+- A conversion, an attribute or index lookup, a nested field, or a width or precision over 999 is refused.
+- `{{` and `}}` write a literal brace, so `{{region}}` writes `{region}` as text.
+- A bare `{}` is left out.
+
+The same rules fill the name each table gets when you split a table through the API, and the endpoint of an Import Postman step.

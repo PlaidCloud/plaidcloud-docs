@@ -24,3 +24,14 @@ Les paramètres et expressions des étapes peuvent utiliser ces variables intég
 | `{date_iso}` | Le même instant au format ISO 8601, par exemple `2026-11-12T22:49:56+00:00`. |
 
 Utilisez `{date_iso}` lorsqu'une expression doit lire une partie de la date. Ses 7 premiers caractères donnent le mois (`2026-11`) et ses 10 premiers le jour (`2026-11-12`). `{date_iso}` fonctionne partout où `{date}` fonctionne, y compris dans les modèles d'e-mail de notification et dans les étapes Prévision, Parity et Solveur.
+
+## Variables dans les paramètres
+
+Écrivez le nom d'une variable entre accolades, par exemple `{region}`, dans les paramètres d'une étape, et l'étape utilise la valeur de la variable lorsqu'elle s'exécute.
+
+- Une variable peut utiliser un format ordinaire, par exemple `{entity:0>4}` pour compléter un nombre à quatre chiffres.
+- Une conversion, une recherche d'attribut ou d'index, un champ imbriqué, ou une largeur ou une précision supérieure à 999 est refusée.
+- `{{` et `}}` écrivent une accolade littérale ; `{{region}}` écrit donc `{region}` en tant que texte.
+- Un `{}` seul est omis.
+
+Les mêmes règles renseignent le nom que reçoit chaque table lorsque vous scindez une table via l'API, et le point de terminaison d'une étape Import Postman.
