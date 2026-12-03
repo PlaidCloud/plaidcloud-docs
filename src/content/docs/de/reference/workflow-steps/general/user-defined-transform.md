@@ -47,12 +47,14 @@ Variablenwerte können manuell festgelegt oder dynamisch durch Kombinationen aus
 
 ## Worauf der Code einer UDF zugreifen kann
 
-Der Code einer UDF läuft mit einer Anmeldeinformation, die auf ihr Projekt beschränkt ist. Damit kann der Code mit den Daten seines Projekts arbeiten und Verbindungen verwenden, aber er kann nicht:
+Der Code einer UDF läuft mit einer Anmeldeinformation, die auf ihr Projekt beschränkt ist. Damit kann der Code mit den Daten seines Projekts arbeiten und eine öffentliche Verbindung verwenden, aber er kann nicht:
 
 - die Passwörter, Token oder Schlüssel einer Verbindung lesen;
 - das Secret eines registrierten Systems lesen oder ein System registrieren;
 - eine Verbindung ändern oder einen Job an einen PlaidLink-Agent senden;
 - Workspace-Mitglieder verwalten.
+
+Neben einer öffentlichen Verbindung kann der Code nur die Git-Verbindung verwenden, aus der sein eigener Schritt den Code liest, und nur solange die Person, die den Schritt zuletzt gespeichert hat, sie verwenden darf (siehe [Als wer ein Schritt eine Verbindung verwendet](/de/guides/connections/create-connection/#als-wer-ein-schritt-eine-verbindung-verwendet)); jede andere Verbindung wird mit „Sie haben keinen Zugriff auf die Verbindung ….“ abgelehnt.
 
 Das Lesen der Einstellungen einer Verbindung, einschließlich ihrer Zugangsdaten, wird mit „Eine UDF kann die Anmeldedaten einer Verbindung nicht lesen. Verwenden Sie die Verbindung in einem Workflow-Schritt, der eine Verbindung übernimmt, oder über einen Agenten.“ abgelehnt.
 

@@ -47,12 +47,14 @@ Les valeurs des variables peuvent être définies manuellement ou de façon dyna
 
 ## Ce que le code d'une UDF peut atteindre
 
-Le code d'une UDF s'exécute avec un identifiant limité à son projet. Avec lui, le code peut travailler avec les données de son projet et utiliser des connexions, mais il ne peut pas :
+Le code d'une UDF s'exécute avec un identifiant limité à son projet. Avec lui, le code peut travailler avec les données de son projet et utiliser une connexion publique, mais il ne peut pas :
 
 - lire les mots de passe, jetons ou clés d'une connexion ;
 - lire le secret d'un système enregistré, ni enregistrer un système ;
 - modifier une connexion, ni envoyer une tâche à un agent PlaidLink ;
 - gérer les membres de l'espace de travail.
+
+Outre une connexion publique, le code ne peut utiliser que la connexion Git dont sa propre étape lit le code, et seulement tant que la dernière personne qui a enregistré l'étape a le droit de l'utiliser (consultez [Au nom de qui une étape utilise une connexion](/fr/guides/connections/create-connection/#au-nom-de-qui-une-étape-utilise-une-connexion)) ; toute autre connexion est refusée avec le message « Vous n’avez pas accès à la connexion …. »
 
 Lire les paramètres d'une connexion, y compris ses identifiants, est refusé avec « Une UDF ne peut pas lire les identifiants d’une connexion. Utilisez la connexion depuis une étape de workflow qui en accepte une, ou depuis un agent. »
 
