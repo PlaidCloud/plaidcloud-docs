@@ -24,3 +24,14 @@ Ustawienia kroków i wyrażenia mogą korzystać z tych zmiennych wbudowanych be
 | `{date_iso}` | Ta sama chwila w formacie ISO 8601, na przykład `2026-11-12T22:49:56+00:00`. |
 
 Użyj `{date_iso}`, gdy wyrażenie musi odczytać część daty. Pierwsze 7 znaków daje miesiąc (`2026-11`), a pierwsze 10 daje dzień (`2026-11-12`). `{date_iso}` działa wszędzie tam, gdzie `{date}`, w tym w szablonach wiadomości e-mail z powiadomieniami oraz w krokach Forecast, Parity i Solver.
+
+## Zmienne w ustawieniach
+
+Zapisz nazwę zmiennej w nawiasach klamrowych, na przykład `{region}`, w większości tekstowych ustawień kroków, takich jak nazwy, ścieżki i SQL, a krok użyje wartości zmiennej podczas uruchomienia. [Krok Żądanie REST](/pl/guides/workflows/rest-request-step/#podstawianie-zmiennych) jest inny: używa własnej składni `{{name}}`.
+
+- Zmienna może używać zwykłego formatu, takiego jak `{entity:0>4}`, aby uzupełnić liczbę zerami do czterech cyfr.
+- Konwersja, wyszukiwanie atrybutu lub indeksu, pole zagnieżdżone oraz szerokość lub precyzja powyżej 999 są odrzucane.
+- `{{` i `}}` zapisują dosłowny nawias klamrowy, więc `{{region}}` zapisuje `{region}` jako tekst.
+- Samo `{}` jest pomijane.
+
+Te same reguły wypełniają nazwę, jaką każda tabela otrzymuje przy podziale tabeli przez API.
