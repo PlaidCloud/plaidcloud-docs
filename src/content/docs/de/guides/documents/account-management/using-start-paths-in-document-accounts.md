@@ -16,7 +16,7 @@ Die Option „Startpfad“ in Dokumentenkonten ist aus folgenden Gründen nützl
 * Zur Steuerung des Zugriffs auf Unterverzeichnisse für bestimmte Teams und Gruppen
 * Zur Gewährung des Zugriffs auf nur einen Bucket
 
-Wenn Sie zum Beispiel den Startpfad *teams/team_1/* für das Dokumentenkonto `Team 1` *und teams/team_2* für das Dokumentenkonto `Team 2` festlegen, erhalten Sie verschiedene Startpunkte auf einem gemeinsamen Konto. Wenn ein Mitglied das Dokumentenkonto Team 1 öffnet, beginnt die Dateinavigation innerhalb von *team/team_1*. Es kann im Baum nicht nach oben gehen und nichts oberhalb von *teams/team_1* sehen.
+Wenn Sie zum Beispiel den Startpfad *teams/team_1/* für das Dokumentenkonto `Team 1` *und teams/team_2* für das Dokumentenkonto `Team 2` festlegen, erhalten Sie verschiedene Startpunkte auf einem gemeinsamen Konto. Wenn ein Mitglied das Dokumentenkonto Team 1 öffnet, beginnt die Dateinavigation innerhalb von *team/team_1*. Es kann im Baum nicht nach oben gehen und nichts oberhalb von *teams/team_1* sehen. Ein Pfad, der ein Segment `..` enthält, wird abgelehnt, in Dokumenten ebenso wie überall dort, wo ein Schritt oder die API eine Datei benennt.
 
 
 

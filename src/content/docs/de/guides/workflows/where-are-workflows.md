@@ -29,8 +29,8 @@ Welche Workflows Sie sehen, hängt von zwei Dingen ab:
 - **Projektzugriff** – Ihr Workspace-Administrator gewährt Ihnen Zugriff auf bestimmte Projekte. Wenn Sie ein Projekt erwarten, es aber nicht sehen, bitten Sie einen Projektinhaber, Sie hinzuzufügen.
 - **Anzeigerolle** – innerhalb eines Projekts ist Ihnen eine von drei Rollen zugewiesen:
   - **Architect** – kann alles sehen und bearbeiten
-  - **Manager** – kann Workflows sehen und ausführen, aber nicht ändern
-  - **Explorer** – eingeschränkte Sichtbarkeit; manche Workflows können ausgeblendet sein
+  - **Manager** – sieht, was das Projekt Managern zeigt, und kann das Meiste davon ändern
+  - **Explorer** – sieht, was das Projekt Explorern zeigt, und kann Workflows ausführen, aber nicht ändern; siehe [Verschiedene Ansichtsrollen festlegen](/de/guides/projects/managing-projects/#verschiedene-ansichtsrollen-festlegen)
 
 Wenn Sie bestimmte Workflows erwarten und sie nicht sehen, filtert Ihre Rolle sie möglicherweise heraus. Ein Architect des Projekts kann bestätigen, was Sie sehen sollten.
 

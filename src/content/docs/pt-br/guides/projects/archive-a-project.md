@@ -109,7 +109,7 @@ Importar para um projeto que já existe adiciona a ele em vez de substituí-lo. 
 
 **Você precisa poder alterar o projeto de destino.** Uma importação para um projeto no qual você não tem nenhum papel é recusada, assim como uma importação para um projeto bloqueado contra alterações — verificado antes de qualquer coisa ser lida ou gravada, de modo que uma importação recusada deixa o projeto intocado.
 
-**O projeto mantém as próprias configurações.** Seu nome, identificador, ambiente de conexão de dados, padrões de armazenamento, conta de documentos, tipo de acesso, listas de acesso e concessões de acesso a linhas permanecem como estão. Apenas o conteúdo que você selecionou é trazido.
+**O projeto mantém as próprias configurações.** Seu nome, identificador, ambiente de conexão de dados, padrões de armazenamento, conta de documentos, tipo de acesso, listas de acesso, compartilhamentos de dados e concessões de acesso a linhas permanecem como estão. Apenas o conteúdo que você selecionou é trazido.
 
 Uma etapa definida como **Padrão do projeto** leva essa configuração, e não uma conta — depois de restaurada, ela passa a usar o padrão que o projeto tiver, e não o que tinha quando foi arquivada.
 

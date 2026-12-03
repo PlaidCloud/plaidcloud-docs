@@ -15,6 +15,8 @@ OAuth 令牌在 PlaidCloud 应用中生成。要查看分配给您的当前 OAut
 
 进入后，可以查看现有令牌，也可以选择创建新令牌。请使用**类型**为 **API 客户端**的客户端：**BI / 外部数据源**客户端只适用于 BI 数据源。
 
+已注册系统以您的身份行事。它拥有您的权限，不会更多，并且可以打开您能打开的文档账户、使用您能使用的连接。
+
 ## 下载 OAuth PlaidCloud 配置文件
 选择“Register a New System”。
 
@@ -30,6 +32,11 @@ OAuth 令牌在 PlaidCloud 应用中生成。要查看分配给您的当前 OAut
 在笔记本目录的上一级目录，或计划使用命令行交互的位置的上一级目录中，创建一个名为 `.plaid` 的目录。
 
 在 `.plaid` 目录中创建一个名为 `plaid.conf` 的文件，并将上面复制的内容粘贴到该文件中。保存文件后，即可使用 PlaidCloud 实用工具和 rpc 方法进行连接。
+
+
+## 证书检查
+
+从 1.29.0 版本起，`plaidcloud-rpc` 默认会检查您工作区的 TLS 证书，无论连接是通过参数、`plaid.conf` 还是 `__PLAID_VERIFY_SSL__` 环境变量配置的。不得检查该证书的连接（例如通过其证书不受您的机器信任的网络代理建立的连接），需要在 `plaid.conf` 中设置 `verify_ssl: false`，在由 PlaidCloud 的环境变量配置连接时将 `__PLAID_VERIFY_SSL__` 设为 `False`，或将 `verify_ssl=False` 作为参数传入。PlaidXL 连接（`PlaidXLConnect`）会对照操作系统信任的证书检查该证书，因此您的计算机已经信任的网络代理仍可正常使用。
 
 
 ## 替换已注册系统的密钥

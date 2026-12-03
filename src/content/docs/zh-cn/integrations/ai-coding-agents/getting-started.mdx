@@ -48,6 +48,27 @@ https://<your-workspace>.plaid.cloud/mcp
 - **列。** 传入 `fields=['id', 'name', 'update_time']` 即可只返回这些列。任何记录中都不存在的字段名会导致错误并列出可用字段，而不是被悄悄省略，因此拼写错误会明确失败，而不是悄悄返回比您要求更少的内容。提供精选集合的工具还接受 `field_set='minimal' | 'default' | 'full'`；调用 `mcp_introspect` 可查看某个工具接受哪些参数。
 - **计数。** `count_only=True` 可在不获取结果的情况下估算结果集的大小。
 
+### 大型查询结果
+
+AI 客户端在一次回复中只能接收有限的内容，因此返回数据行的工具会分页发送大型结果，而不是丢弃放不下的部分：
+
+- **`query_run`** 在 `sql` 和 `config` 模式下每页最多返回 `max_rows` 行，默认 1,000 行。后面还有更多行时，结果会在 `truncated` 中列出 `rows` 并设置 `next_cursor`：使用相同参数并加上 `cursor=next_cursor` 再次调用 `query_run`，即可获取下一页。游标只能与返回它的那组参数配合使用。一次查询最多读取 10,000 行，因此 `truncated` 但没有 `next_cursor` 表示查询已在此处停止：请缩小查询范围，或使用 `query_export_file` 导出完整结果。只有当查询对唯一键或对其选择的每一列使用了 `ORDER BY` 时，各页才能可靠地前后衔接；否则，某一页可能出现重复行或遗漏行。
+- **`query_data_read`** 以同样的方式分页返回其 `aggregate` 分组和 `column_values` 行，并将 `next_cursor` 作为 `cursor` 传回。
+- **对一次回复来说过大的页会被截短。** 结果保留开头的行，在 `truncated` 中列出该列表。带游标的工具会将 `next_cursor` 设置为其余部分，并说明获取其余部分大约还需调用几次（总数未知时则说明至少几次）。被截短的表预览没有 `next_cursor`：它会提示用 `query_run` 读取其余部分，或在可以使用的情况下用 `query_export_file` 导出。`mcp_batch` 内的调用共用一次回复，因此每个调用的页更小；如果某个调用的第一行放不进它所分得的份额，则不返回任何行，并提示在批处理之外调用该工具。
+- **`query_data_read(action='table')` 是预览，没有游标。** 它最多返回 `limit` 行，上限为 500，表中还有更多行时 `truncated` 为 true。请使用 `query_run` 读取其余部分，或将其导出。
+- **数字不丢失任何位数。** 十进制值在 JSON 数字能够精确表示时以 JSON 数字返回，否则以文本返回，例如 `"28650564.3715950179"`。
+
+### 将查询结果导出到文件
+
+`query_export_file` 将只读 SQL 查询的完整结果保存为一个文件，并返回下载链接：
+
+- **格式。** `fmt` 为 `xlsx`（Excel，默认）或 `csv`。两者都有标题行，CSV 文件为 UTF-8 编码，Excel 会按 UTF-8 打开。一个 Excel 工作表最多容纳 1,048,576 行（含标题行），因此更大的结果会被拒绝：请改为导出 CSV。
+- **行。** 文件仅包含您有权读取的行。您的[行访问](/zh-cn/administration/access/managing-security-groups-and-assignments/#管理行访问)权限会生效，当其缩小了查询范围时，结果会显示*Rows limited by your access.*
+- **保存位置。** 文件保存在您自己的 **Personal Temp Drive** 中，这是只有您能打开的文档账户，约一天后删除。文件名为您传入的 `file_name`，或 `export`，后接日期时间和一个简短的随机后缀，因此导出不会替换其他文件。
+- **链接。** 结果中的 `download_url` 24 小时内有效，`show_user` 是可直接提供给提出请求者的现成链接。
+- **谁可以使用。** 它需要与 `query_run` 相同的读取权限，因此只读的 [Microsoft 365 Copilot](/zh-cn/integrations/microsoft-365-copilot/) 用户或 Weave 聊天可以使用；在 **代理访问** 为 **只读（推荐）** 或 **读取和写入** 的连接上，LLM 步骤则不能。除您的 Personal Temp Drive 中的文件外，它不会写入任何内容。
+- 当您没有可用的 Personal Temp Drive 时，导出会被拒绝，提示信息会建议对较小的结果使用 `query_run`。
+
 ### 未知字段会被拒绝
 
 工具所接受的 `spec`（例如 `project_upsert` 或 `workflow_upsert` 的那一个）只接受其列出的字段。无法识别的字段会被拒绝，并返回指明该字段的错误，而不是被忽略，以免您日后才发现它没有任何作用。更正名称后重新发送请求即可。`workflow_upsert` 将工作流的说明作为 `memo` 接收，并接受 `description` 作为它的另一个名称。

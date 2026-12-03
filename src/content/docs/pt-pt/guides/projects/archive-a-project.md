@@ -130,7 +130,7 @@ Importar para um projeto que já existe acrescenta-lhe conteúdo em vez de o sub
 **Tem de poder alterar o projeto de destino.** Uma importação para um projeto em que não tem nenhuma função é recusada, tal como uma importação para um projeto bloqueado para impedir alterações — verificado antes de qualquer leitura ou escrita, pelo que uma importação recusada deixa o projeto intacto.
 
 
-**O projeto mantém as suas próprias definições.** O nome, o identificador, o ambiente de ligação de dados, as predefinições de armazenamento, a conta de documentos, o tipo de acesso, as listas de acesso e as concessões de acesso a linhas permanecem como estão. Apenas o conteúdo que selecionou é trazido.
+**O projeto mantém as suas próprias definições.** O nome, o identificador, o ambiente de ligação de dados, as predefinições de armazenamento, a conta de documentos, o tipo de acesso, as listas de acesso, as partilhas de dados e as concessões de acesso a linhas permanecem como estão. Apenas o conteúdo que selecionou é trazido.
 
 Um passo definido como **Project Default** transporta essa definição, e não uma conta — depois de restaurado, passa a corresponder à predefinição que o projeto tiver, e não à que tinha quando foi arquivado.
 

@@ -19,7 +19,7 @@ There are two ways to create User Defined Functions (UDF):
  - Write and maintain the logic directly in PlaidCloud
  - Connect to a Git repository and point to a file
 
-In addition to using standard python, all PlaidCloud API functions are readily available to natively interact with PlaidCloud.  Advanced analytics packages such as SciPy, PySpark, Pandas, and many more are ready for import.
+In addition to using standard python, the PlaidCloud API is readily available to natively interact with PlaidCloud, within the limits in [What a UDF's Code Can Reach](#what-a-udfs-code-can-reach).  Advanced analytics packages such as SciPy, PySpark, Pandas, and many more are ready for import.
 
 ### Write and Maintain PlaidCloud Stored UDF
 To create a new User Defined Function (UDF), open the workflow which needs the custom transform, select the **User Defined** tab, and click the **Add User Defined Function** button. Specify an ID for the UDF. Once created, select the Edit function logic icon (far left) to open the “Edit User Defined Function” window.
@@ -43,6 +43,19 @@ While it possible to directly access tables in a UDF without defining them in th
 Both Project and Workflow level variables are available with in the UDF using standard API methods, however, often there are additional, step specific, variables that are useful.  These can be defined in the **Other Variables** section of the configuration.
 
 Variable values can be manually set or dynamically defined using combinations of Project and Workflow variables.
+
+## What a UDF's Code Can Reach
+
+A UDF's code runs with a credential limited to its project. With it, the code can work with its project's data and use connections, but it can't:
+
+- read a connection's passwords, tokens or keys;
+- read a registered system's secret, or register a system;
+- change a connection, or send a job to a PlaidLink agent;
+- manage workspace members.
+
+Reading a connection's settings, its credentials included, is refused with "A UDF cannot read a connection's credentials. Use the connection from a workflow step that takes one, or from an agent."
+
+The code opens only the document accounts its project uses, meaning the project's default account and any account one of its steps or workflows names, and those the person who started the run can open.
 
 ## Python UDF Examples
 

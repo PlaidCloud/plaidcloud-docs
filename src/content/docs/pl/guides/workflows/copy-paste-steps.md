@@ -9,7 +9,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 ## Kopiuj kroki
 
 
-Często warto skopiować kroki zamiast za każdym razem zaczynać od zera. PlaidCloud umożliwia kopiowanie kroków w obrębie przepływu pracy, między przepływami pracy, a nawet do innych projektów. Można zaznaczyć i skopiować kilka kroków naraz. Zaznacz kroki przepływu pracy w hierarchii i kliknij przycisk **Kopiuj zaznaczone** u góry tabeli.
+Często warto skopiować kroki zamiast za każdym razem zaczynać od zera. PlaidCloud umożliwia kopiowanie kroków w obrębie przepływu pracy, między przepływami pracy, a nawet do innych projektów. Można zaznaczyć i skopiować kilka kroków naraz. Zaznacz kroki przepływu pracy w hierarchii i kliknij **Kopiuj zaznaczone** na pasku narzędzi u góry tabeli.
 
 
 
@@ -23,20 +23,22 @@ Jeden schowek obsługuje każde miejsce, w którym kopiujesz krok — tabelę kr
 
 Skopiowanie kroku tworzy w projekcie duplikat kroku — nowy krok z własną konfiguracją, niezależny od oryginału.
 
-Krok może wystąpić w strukturze danego przepływu pracy co najwyżej raz. Opcje **Dołącz** i **Wstaw** zawsze wklejają nowy duplikat, więc nigdy nie napotykają tego ograniczenia. Wklejenie *odwołania* do kroku, który już umieszczono — zobacz **Wklejanie jako krok powiązany** poniżej — jest czymś innym: to ten sam krok, więc wklejenie go do przepływu pracy, który już go zawiera, w tym do przepływu pracy, z którego go skopiowano, zostaje odrzucone komunikatem wskazującym ten krok. Powiąż go zamiast tego z *innym* przepływem pracy.
+Krok może wystąpić w strukturze danego przepływu pracy co najwyżej raz. Opcje **Dołącz** i **Wstaw po ostatnim zaznaczonym wierszu** zawsze wklejają nowy duplikat, więc nigdy nie napotykają tego ograniczenia. Wklejenie *odwołania* do kroku, który już umieszczono — zobacz **Wklejanie jako krok powiązany** poniżej — jest czymś innym: to ten sam krok, więc wklejenie go do przepływu pracy, który już go zawiera, w tym do przepływu pracy, z którego go skopiowano, zostaje odrzucone komunikatem wskazującym ten krok. Powiąż go zamiast tego z *innym* przepływem pracy.
 
 
 
 ## Wklej kroki
 
 
-Po zaznaczeniu kroków do skopiowania i umieszczeniu ich w schowku możesz wkleić je do tego samego przepływu pracy lub do innego, nawet w innym projekcie. Podczas wklejania kroków do przepływu pracy dostępne są dwie opcje:
+Po zaznaczeniu kroków do skopiowania i umieszczeniu ich w schowku możesz wkleić je do tego samego przepływu pracy lub do innego, nawet w innym projekcie. Dwie pozycje menu **Wklej** wklejają kopie kroków do przepływu pracy:
 
 
-* Dołącz na końcu przepływu pracy
-* Wstaw po ostatnim zaznaczonym wierszu
+* **Dołącz** dodaje je na końcu przepływu pracy
+* **Wstaw po ostatnim zaznaczonym wierszu** dodaje je po ostatnim zaznaczonym wierszu
 
 Opcja dołączania po prostu dodaje kroki na końcu wybranego przepływu pracy. Opcja wstawiania umieszcza skopiowane kroki po zaznaczonym wierszu. Pamiętaj, że jeśli do schowka skopiowano kilka kroków z różnych miejsc przepływu pracy, zostaną one wklejone w kolejności, ale bez informacji o zagnieżdżeniu hierarchii, jaką miały w momencie kopiowania. Wklejenie da płaską listę kroków do wstawienia. Może to być nieoczekiwane, ale jest bezpieczniejsze niż tworzenie w docelowym przepływie pracy całej struktury katalogów istniejącej w źródłowym przepływie pracy.
+
+Jeśli wklejenia za pomocą **Dołącz** lub **Wstaw po ostatnim zaznaczonym wierszu** nie da się dokończyć, dodane już kroki są usuwane, aby ponowne wklejenie nie dodało żadnego z nich dwukrotnie.
 
 
 ## Wklejanie jako krok powiązany
@@ -45,7 +47,7 @@ Opcja dołączania po prostu dodaje kroki na końcu wybranego przepływu pracy. 
 **Wklej → Dodaj kroki powiązane (zaawansowane)** umieszcza w docelowym przepływie pracy *ten sam* krok, a nie jego kopię. Oba miejsca to jeden krok: edytuj go w którymkolwiek z przepływów pracy, a zmieni się w obu, ponieważ istnieje tylko jeden krok do zmiany.
 
 
-Krok powiązany można wkleić tylko do projektu, z którego został skopiowany. Powiązanie to drugie umiejscowienie kroku należącego do projektu, więc poza tym projektem nie ma sensu — jeśli wkleisz go do innego projektu, PlaidCloud odmówi i poinformuje, że należy użyć opcji **Dołącz** lub **Wstaw**, które kopiują kroki do projektu docelowego jako jego własne kroki.
+Krok powiązany można wkleić tylko do projektu, z którego został skopiowany. Powiązanie to drugie umiejscowienie kroku należącego do projektu, więc poza tym projektem nie ma sensu — jeśli wkleisz go do innego projektu, PlaidCloud odmówi i poinformuje, że należy użyć opcji **Dołącz** lub **Wstaw po ostatnim zaznaczonym wierszu**, które kopiują kroki do projektu docelowego jako jego własne kroki.
 
 Kroku powiązanego nie można też umieścić w przepływie pracy, który już go zawiera — byłby to ten sam krok dwukrotnie w strukturze jednego przepływu pracy, czego PlaidCloud nie dopuszcza. Najczęściej zdarza się to, gdy operacja powiązania wydaje się nie powieść i próbujesz ją powtórzyć: pierwsza próba faktycznie się udała, a ponowna zostaje odrzucona, aby nie uszkodzić przepływu pracy. Błąd wskazuje krok, dzięki czemu możesz potwierdzić, że już tam jest.
 

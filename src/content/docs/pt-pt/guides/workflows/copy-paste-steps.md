@@ -9,7 +9,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 ## Copiar passos
 
 
-Muitas vezes é útil copiar passos em vez de começar do zero de cada vez. O PlaidCloud permite copiar passos dentro de um fluxo de trabalho, entre fluxos de trabalho e até para outros projetos. Pode selecionar vários passos para copiar em simultâneo. Selecione os passos do fluxo de trabalho na hierarquia e clique no botão **Copiar passos selecionados** no topo da tabela.
+Muitas vezes é útil copiar passos em vez de começar do zero de cada vez. O PlaidCloud permite copiar passos dentro de um fluxo de trabalho, entre fluxos de trabalho e até para outros projetos. Pode selecionar vários passos para copiar em simultâneo. Selecione os passos do fluxo de trabalho na hierarquia e clique em **Copiar selecionados** na barra de ferramentas no topo da tabela.
 
 
 
@@ -23,20 +23,22 @@ Uma única área de transferência serve todos os locais onde se copia um passo 
 
 Copiar um passo cria um passo duplicado no projeto — um novo passo com a sua própria configuração, independente do original.
 
-Um passo pode aparecer no máximo uma vez na estrutura de um determinado fluxo de trabalho. **Acrescentar** e **Inserir** colam sempre um duplicado novo, pelo que nunca se deparam com esta situação. Colar uma *referência* para um passo que já colocou — veja **Colar como passo ligado** abaixo — é diferente: trata-se do mesmo passo, pelo que colá-lo num fluxo de trabalho que já o contém, incluindo o fluxo de trabalho de onde o copiou, é recusado com uma mensagem que indica o nome do passo. Ligue-o antes a um fluxo de trabalho *diferente*.
+Um passo pode aparecer no máximo uma vez na estrutura de um determinado fluxo de trabalho. **Acrescentar** e **Inserir após a última linha selecionada** colam sempre um duplicado novo, pelo que nunca se deparam com esta situação. Colar uma *referência* para um passo que já colocou — veja **Colar como passo ligado** abaixo — é diferente: trata-se do mesmo passo, pelo que colá-lo num fluxo de trabalho que já o contém, incluindo o fluxo de trabalho de onde o copiou, é recusado com uma mensagem que indica o nome do passo. Ligue-o antes a um fluxo de trabalho *diferente*.
 
 
 
 ## Colar passos
 
 
-Depois de selecionar os passos a copiar e de os colocar na área de transferência, pode colá-los no mesmo fluxo de trabalho ou noutro, mesmo que noutro projeto. Existem duas opções ao colar os passos no fluxo de trabalho:
+Depois de selecionar os passos a copiar e de os colocar na área de transferência, pode colá-los no mesmo fluxo de trabalho ou noutro, mesmo que noutro projeto. Dois itens do menu **Colar** colam cópias dos passos no fluxo de trabalho:
 
 
-* Acrescentar no fim do fluxo de trabalho
-* Inserir a seguir à última linha selecionada
+* **Acrescentar** adiciona-os no fim do fluxo de trabalho
+* **Inserir após a última linha selecionada** adiciona-os a seguir à última linha que selecionou
 
 A opção de acrescentar limita-se a acrescentar os passos no fim do fluxo de trabalho selecionado. A opção de inserir insere os passos copiados a seguir à linha selecionada. Tenha em atenção que, se tiverem sido copiados para a área de transferência vários passos de várias zonas de um fluxo de trabalho, serão colados por ordem, mas sem a informação de hierarquia aninhada que tinham quando foram copiados. A colagem resulta apenas numa lista simples de passos a inserir. Isto pode ser inesperado, mas é mais seguro do que criar no fluxo de trabalho de destino toda a estrutura de diretórios que existia no fluxo de trabalho de origem.
+
+Se uma colagem com **Acrescentar** ou **Inserir após a última linha selecionada** não puder ser concluída, os passos que já tinha adicionado são removidos novamente, pelo que colar de novo não adiciona nenhum deles duas vezes.
 
 
 ## Colar como passo ligado
@@ -45,7 +47,7 @@ A opção de acrescentar limita-se a acrescentar os passos no fim do fluxo de tr
 **Colar → Adicionar passos ligados (avançado)** coloca o *mesmo* passo no fluxo de trabalho de destino, em vez de uma cópia do mesmo. Ambas as colocações são o mesmo passo: se o editar num dos fluxos de trabalho, ambos mudam, porque existe apenas um passo para alterar.
 
 
-Um passo ligado só pode ser colado no projeto de onde foi copiado. A ligação é uma segunda colocação de um passo que pertence a um projeto, pelo que não faz sentido fora desse projeto — se colar noutro projeto, o PlaidCloud recusa e indica que deve utilizar **Acrescentar** ou **Inserir**, que copiam os passos para o projeto de destino como passos independentes.
+Um passo ligado só pode ser colado no projeto de onde foi copiado. A ligação é uma segunda colocação de um passo que pertence a um projeto, pelo que não faz sentido fora desse projeto — se colar noutro projeto, o PlaidCloud recusa e indica que deve utilizar **Acrescentar** ou **Inserir após a última linha selecionada**, que copiam os passos para o projeto de destino como passos independentes.
 
 Um passo ligado também não pode ser colocado num fluxo de trabalho que já o contém — seria o mesmo passo duas vezes na estrutura de um fluxo de trabalho, o que o PlaidCloud recusa. É mais provável que isto aconteça se uma operação de ligação parecer ter falhado e tentar novamente: a primeira tentativa foi, na verdade, concluída com êxito, e a repetição é recusada em vez de corromper o fluxo de trabalho. O erro indica o nome do passo, para que possa confirmar que já lá está.
 

@@ -47,6 +47,27 @@ Tool results are the largest single consumer of an agent's context, so the find 
 - **Columns.** Pass `fields=['id', 'name', 'update_time']` to get only those columns back. A field name that appears on no record is an error listing the available fields, not a silent omission — so a typo fails loudly instead of quietly returning less than you asked for. Tools that offer curated sets also take `field_set='minimal' | 'default' | 'full'`; call `mcp_introspect` to see which parameters a given tool accepts.
 - **Counts.** `count_only=True` sizes a result set without fetching it.
 
+### Large Query Results
+
+An AI client accepts only so much in one reply, so the tools that return rows of data send a large result a page at a time instead of dropping what doesn't fit:
+
+- **`query_run`** in `sql` and `config` modes returns up to `max_rows` rows a page, 1,000 by default. When more rows follow, the result names `rows` in `truncated` and sets `next_cursor`: call `query_run` again with the same arguments plus `cursor=next_cursor` for the next page. A cursor works only with the arguments that returned it. One query reads at most 10,000 rows, so `truncated` without `next_cursor` means it stopped there: narrow the query, or export the whole result with `query_export_file`. Each page follows on from the one before reliably only when the query has an `ORDER BY` on a unique key, or on every column it selects; without one, a page can repeat or skip rows.
+- **`query_data_read`** returns its `aggregate` groups and its `column_values` rows a page at a time the same way, with `next_cursor` passed back as `cursor`.
+- **A page too large for one reply is cut short.** The result keeps the leading rows and names the list in `truncated`. A tool with a cursor sets `next_cursor` to the rest and says about how many more calls the rest takes, or at least how many when the total isn't known. A cut table preview has no `next_cursor`: it says to read the rest with `query_run`, or, where you may use it, to export it with `query_export_file`. Calls inside `mcp_batch` share one reply, so each call's page is smaller; a call whose first row doesn't fit in its share returns no rows and says to call the tool outside the batch.
+- **`query_data_read(action='table')` is a preview, with no cursor.** It returns up to `limit` rows, at most 500, and `truncated` is true when the table has more. Read the rest with `query_run`, or export it.
+- **Numbers lose no digits.** A decimal value comes back as a JSON number when one holds it exactly, and otherwise as text, such as `"28650564.3715950179"`.
+
+### Export a Query Result to a File
+
+`query_export_file` saves the whole result of a read-only SQL query as one file and returns a link to download it:
+
+- **Format.** `fmt` is `xlsx` (Excel, the default) or `csv`. Both have a header row, and the CSV file is UTF-8 that Excel opens as UTF-8. An Excel worksheet holds 1,048,576 rows, header included, so a larger result is refused: export it as CSV instead.
+- **Rows.** The file holds only the rows you may read. Your [row access](/administration/access/managing-security-groups-and-assignments/#managing-row-access) applies, and the result says *Rows limited by your access.* when it narrowed the query.
+- **Where it goes.** The file is saved in your own **Personal Temp Drive**, a document account only you can open, and is deleted after about a day. Its name is the `file_name` you pass, or `export`, followed by the date and time and a short random suffix, so an export never replaces another file.
+- **The link.** The result's `download_url` works for 24 hours, and `show_user` is a ready-made link to give the person who asked.
+- **Who can use it.** It needs the same read permission as `query_run`, so a read-only [Microsoft 365 Copilot](/integrations/microsoft-365-copilot/) user or Weave chat can use it; an LLM step on a connection whose **Agent Access** is **Read-only (recommended)** or **Read & write** can't. It writes nothing but the file in your Personal Temp Drive.
+- When no Personal Temp Drive is available for you, the export is refused, and the message says to use `query_run` for a smaller result.
+
 ### Unknown Fields Are Refused
 
 The `spec` a tool takes, such as the one for `project_upsert` or `workflow_upsert`, accepts only the fields it lists. A field it doesn't recognise is refused with an error that names the field, instead of being ignored and leaving you to find out later that it did nothing. Correct the name and send the request again. `workflow_upsert` takes a workflow's description as `memo`, and accepts `description` as another name for it.

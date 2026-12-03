@@ -14,6 +14,8 @@ OAuth tokens are generated from the PlaidCloud app. To view the list of current 
 
 Once there you can view any existing tokens or choose to create a new one. Use a client whose **Type** is **API client**: a **BI / external data feed** client works only with the BI feed.
 
+A registered system acts as you. It holds your permissions and no more, and it opens the document accounts and uses the connections you can.
+
 ## Download OAuth PlaidCloud Config File
 Select “Register a New System”.
 
@@ -30,6 +32,10 @@ Create a directory one level up from your notebook directory or from where you p
 
 Inside the `.plaid` directory, create a file called `plaid.conf` and paste the contents you copied above into the file.  Save the file and this will no allow you to connect using the PlaidCloud utilities and rpc methods.
 
+
+## Certificate Checks
+
+From version 1.29.0, `plaidcloud-rpc` checks your workspace's TLS certificate by default, whether the connection is configured by arguments, by `plaid.conf` or by the `__PLAID_VERIFY_SSL__` environment variable. A connection that must not check it, such as one through a network proxy whose certificate your machine doesn't trust, needs `verify_ssl: false` in `plaid.conf`, `__PLAID_VERIFY_SSL__` set to `False` where PlaidCloud's environment variables configure the connection, or `verify_ssl=False` passed as an argument. A PlaidXL connection (`PlaidXLConnect`) checks the certificate against your operating system's trusted certificates, so a network proxy your computer already trusts keeps working.
 
 ## Replacing a Registered System's Secret
 

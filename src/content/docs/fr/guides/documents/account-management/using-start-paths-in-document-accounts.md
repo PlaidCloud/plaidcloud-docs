@@ -16,7 +16,7 @@ L'option Chemin de départ des comptes Document est utile pour les raisons suiva
 * Contrôler l'accès aux sous-répertoires pour des équipes et des groupes précis
 * N'accorder l'accès qu'à un seul bucket
 
-Par exemple, définir le chemin de départ *teams/team_1/* pour le compte Document `Team 1` *et teams/team_2* pour le compte Document `Team 2` offre des points de départ différents sur un compte partagé. Lorsqu'un membre ouvre le compte Document Team 1, il commence sa navigation dans *team/team_1*. Il ne peut pas remonter dans l'arborescence pour voir ce qui se trouve au-dessus de *teams/team_1*.
+Par exemple, définir le chemin de départ *teams/team_1/* pour le compte Document `Team 1` *et teams/team_2* pour le compte Document `Team 2` offre des points de départ différents sur un compte partagé. Lorsqu'un membre ouvre le compte Document Team 1, il commence sa navigation dans *team/team_1*. Il ne peut pas remonter dans l'arborescence pour voir ce qui se trouve au-dessus de *teams/team_1*. Un chemin qui contient un segment `..` est refusé, dans Document comme partout où une étape ou l'API nomme un fichier.
 
 
 

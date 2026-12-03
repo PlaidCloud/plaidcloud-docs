@@ -29,8 +29,8 @@ Os fluxos de trabalho que você pode ver dependem de duas coisas:
 - **Acesso ao projeto** — o administrador do seu espaço de trabalho concede acesso a projetos específicos. Se você espera ver um projeto e não o vê, peça a um proprietário do projeto que adicione você.
 - **Função de visualização** — dentro de um projeto, você recebe uma de três funções:
   - **Arquiteto** — pode ver e editar tudo
-  - **Gerente** — pode ver e executar fluxos de trabalho, mas não modificá-los
-  - **Explorador** — visibilidade limitada; alguns fluxos de trabalho podem estar ocultos
+  - **Gerente** — vê o que o projeto mostra aos Gerentes e pode alterar a maior parte dele
+  - **Explorador** — vê o que o projeto mostra aos Exploradores e pode executar fluxos de trabalho, mas não alterá-los; consulte [Definir diferentes funções de visualização](/pt-br/guides/projects/managing-projects/#definir-diferentes-funções-de-visualização)
 
 Se você espera ver fluxos de trabalho específicos e não os vê, sua função pode estar filtrando-os. Um Arquiteto do projeto pode confirmar o que você deveria ver.
 

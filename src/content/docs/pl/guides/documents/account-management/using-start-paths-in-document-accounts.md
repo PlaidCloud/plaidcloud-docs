@@ -16,7 +16,7 @@ Opcja Ścieżka początkowa w kontach dokumentów jest przydatna z następujący
 * Kontrolowanie dostępu określonych zespołów i grup do podkatalogów
 * Nadawanie dostępu tylko do jednego zasobnika
 
-Na przykład ustawienie ścieżki początkowej *teams/team_1/* dla konta dokumentów `Team 1` *oraz teams/team_2* dla konta dokumentów `Team 2` zapewnia różne punkty początkowe na wspólnym koncie. Gdy członek otworzy konto dokumentów Team 1, nawigacja po plikach rozpocznie się w katalogu *team/team_1*. Nie będzie można przejść wyżej w drzewie i zobaczyć niczego powyżej *teams/team_1*.
+Na przykład ustawienie ścieżki początkowej *teams/team_1/* dla konta dokumentów `Team 1` *oraz teams/team_2* dla konta dokumentów `Team 2` zapewnia różne punkty początkowe na wspólnym koncie. Gdy członek otworzy konto dokumentów Team 1, nawigacja po plikach rozpocznie się w katalogu *team/team_1*. Nie będzie można przejść wyżej w drzewie i zobaczyć niczego powyżej *teams/team_1*. Ścieżka zawierająca segment `..` jest odrzucana, w aplikacji Dokument i wszędzie tam, gdzie krok lub API wskazuje plik.
 
 
 
