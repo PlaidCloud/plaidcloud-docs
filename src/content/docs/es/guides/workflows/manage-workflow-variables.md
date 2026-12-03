@@ -27,11 +27,11 @@ Use `{date_iso}` cuando una expresión necesite leer una parte de la fecha. Si t
 
 ## Variables en la configuración
 
-Escriba el nombre de una variable entre llaves, como `{region}`, en la configuración de un paso, y el paso usa el valor de la variable cuando se ejecuta.
+Escriba el nombre de una variable entre llaves, como `{region}`, en la configuración de texto de la mayoría de los pasos, como nombres, rutas y SQL, y el paso usa el valor de la variable cuando se ejecuta. El [paso Solicitud REST](/es/guides/workflows/rest-request-step/#sustitución-de-variables) es distinto: usa su propia sintaxis `{{name}}`.
 
 - Una variable puede usar un formato ordinario, como `{entity:0>4}` para rellenar un número hasta cuatro dígitos.
 - Se rechaza una conversión, una búsqueda de atributo o de índice, un campo anidado, o un ancho o una precisión superiores a 999.
 - `{{` y `}}` escriben una llave literal, de modo que `{{region}}` escribe `{region}` como texto.
 - Un `{}` solo se omite.
 
-Las mismas reglas rellenan el nombre que recibe cada tabla cuando divide una tabla mediante la API, y el punto de conexión de un paso Import Postman.
+Las mismas reglas rellenan el nombre que recibe cada tabla cuando divide una tabla mediante la API.

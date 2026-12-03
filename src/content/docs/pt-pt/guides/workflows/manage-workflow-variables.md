@@ -27,11 +27,11 @@ Use `{date_iso}` quando uma expressão precisar de ler parte da data. Os primeir
 
 ## Variáveis nas definições
 
-Escreva o nome de uma variável entre chavetas, como `{region}`, nas definições de um passo, e o passo utiliza o valor da variável quando é executado.
+Escreva o nome de uma variável entre chavetas, como `{region}`, na maioria das definições de texto dos passos, como nomes, caminhos e SQL, e o passo utiliza o valor da variável quando é executado. O [passo Pedido REST](/pt-pt/guides/workflows/rest-request-step/#substituição-de-variáveis) é diferente: utiliza a sua própria sintaxe `{{name}}`.
 
 - Uma variável pode utilizar um formato comum, como `{entity:0>4}` para preencher um número com zeros até quatro dígitos.
 - Uma conversão, uma consulta de atributo ou de índice, um campo aninhado, ou uma largura ou precisão acima de 999 é recusada.
 - `{{` e `}}` escrevem uma chaveta literal, pelo que `{{region}}` escreve `{region}` como texto.
 - Um `{}` isolado é omitido.
 
-As mesmas regras preenchem o nome que cada tabela recebe quando divide uma tabela através da API e o endpoint de um passo Import Postman.
+As mesmas regras preenchem o nome que cada tabela recebe quando divide uma tabela através da API.

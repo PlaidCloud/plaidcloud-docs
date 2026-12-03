@@ -27,11 +27,11 @@ Use `{date_iso}` quando uma expressão precisar ler uma parte da data. Os 7 prim
 
 ## Variáveis nas configurações
 
-Escreva o nome de uma variável entre chaves, como `{region}`, nas configurações de uma etapa, e a etapa usa o valor da variável quando é executada.
+Escreva o nome de uma variável entre chaves, como `{region}`, na maioria das configurações de texto das etapas, como nomes, caminhos e SQL, e a etapa usa o valor da variável quando é executada. A [etapa Solicitação REST](/pt-br/guides/workflows/rest-request-step/#substituição-de-variáveis) é diferente: ela usa a sua própria sintaxe `{{name}}`.
 
 - Uma variável pode usar um formato comum, como `{entity:0>4}` para completar um número com zeros até quatro dígitos.
 - Uma conversão, uma consulta de atributo ou índice, um campo aninhado ou uma largura ou precisão acima de 999 é recusada.
 - `{{` e `}}` escrevem uma chave literal, então `{{region}}` escreve `{region}` como texto.
 - Um `{}` sozinho é omitido.
 
-As mesmas regras preenchem o nome que cada tabela recebe quando você divide uma tabela pela API e o endpoint de uma etapa Import Postman.
+As mesmas regras preenchem o nome que cada tabela recebe quando você divide uma tabela pela API.

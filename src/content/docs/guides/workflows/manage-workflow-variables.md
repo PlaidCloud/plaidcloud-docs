@@ -26,11 +26,11 @@ Use `{date_iso}` when an expression needs to read part of the date. Taking its f
 
 ## Variables in Settings
 
-Write a variable's name in braces, such as `{region}`, in a step's settings, and the step uses the variable's value when it runs.
+Write a variable's name in braces, such as `{region}`, in most steps' text settings, such as names, paths and SQL, and the step uses the variable's value when it runs. The [REST Request step](/guides/workflows/rest-request-step/#variable-substitution) is different: it uses its own `{{name}}` syntax.
 
 - A variable can take an ordinary format, such as `{entity:0>4}` to pad a number to four digits.
 - A conversion, an attribute or index lookup, a nested field, or a width or precision over 999 is refused.
 - `{{` and `}}` write a literal brace, so `{{region}}` writes `{region}` as text.
 - A bare `{}` is left out.
 
-The same rules fill the name each table gets when you split a table through the API, and the endpoint of an Import Postman step.
+The same rules fill the name each table gets when you split a table through the API.

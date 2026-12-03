@@ -27,11 +27,11 @@ Utilisez `{date_iso}` lorsqu'une expression doit lire une partie de la date. Ses
 
 ## Variables dans les paramètres
 
-Écrivez le nom d'une variable entre accolades, par exemple `{region}`, dans les paramètres d'une étape, et l'étape utilise la valeur de la variable lorsqu'elle s'exécute.
+Écrivez le nom d'une variable entre accolades, par exemple `{region}`, dans les paramètres textuels de la plupart des étapes, comme les noms, les chemins et le SQL, et l'étape utilise la valeur de la variable lorsqu'elle s'exécute. L'[étape Requête REST](/fr/guides/workflows/rest-request-step/#substitution-de-variables) est différente : elle utilise sa propre syntaxe `{{name}}`.
 
 - Une variable peut utiliser un format ordinaire, par exemple `{entity:0>4}` pour compléter un nombre à quatre chiffres.
 - Une conversion, une recherche d'attribut ou d'index, un champ imbriqué, ou une largeur ou une précision supérieure à 999 est refusée.
 - `{{` et `}}` écrivent une accolade littérale ; `{{region}}` écrit donc `{region}` en tant que texte.
 - Un `{}` seul est omis.
 
-Les mêmes règles renseignent le nom que reçoit chaque table lorsque vous scindez une table via l'API, et le point de terminaison d'une étape Import Postman.
+Les mêmes règles renseignent le nom que reçoit chaque table lorsque vous scindez une table via l'API.
