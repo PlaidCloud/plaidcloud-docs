@@ -97,11 +97,15 @@ Quando as linhas de origem de uma alocação estão restringidas (por exemplo, a
 </Aside>
 
 <Aside type="note" title="Alocações por dimensão">
-Para uma alocação orientada por uma **hierarquia da dimensão** (por exemplo, repartir um centro de custo por uma estrutura de relato), o agente explica agora a alteração: ao nível do total global, atribui-a ao conjunto de entrada e, quando filtra para um destino específico, separa o **movimento do conjunto** da alteração da **quota** desse destino. A única coisa que ainda não consegue reconstruir é uma causa que dependa do **histórico da hierarquia num dado momento**, o que fica para uma versão posterior.
+Para uma alocação orientada por uma hierarquia da dimensão (por exemplo, repartir um centro de custo por uma estrutura de relato), o agente explica agora a alteração: ao nível do total global, atribui-a ao conjunto de entrada e, quando filtra para um destino específico, separa o que entrou no conjunto (a sua dimensão, a combinação de grupos de origem e as linhas que o passo deixou por alocar) da **atribuição**: quanto do montante de cada grupo de origem chega a esse destino. Um grupo de origem são as linhas que partilham os valores que o passo copia da sua entrada para cada linha de resultado. Quando não consegue ler a alteração desta forma, por exemplo porque os grupos de origem do passo não podem ser lidos, separa, em vez disso, o **movimento do conjunto** da alteração da **quota** desse destino. A única coisa que ainda não consegue reconstruir é uma causa que dependa do **histórico da hierarquia num dado momento**, o que fica para uma versão posterior.
 </Aside>
 
 <Aside type="caution" title="As alocações em cascata precisam de uma fatia">
-Quando uma alocação alimenta outra (uma cascata), um «porquê» ao nível do projeto misturaria as linhas erradas, pelo que o agente pede-lhe que restrinja a pergunta a uma fatia (uma região, um produto ou um centro de custo específico) e só então a explica.
+Quando uma alocação alimenta outra (uma cascata) e o passo posterior filtra as linhas que recebe da sua entrada, um «porquê» ao nível do projeto misturaria as linhas erradas, pelo que o agente pede-lhe que restrinja a pergunta a uma fatia (uma região, um produto ou um centro de custo específico) e só então a explica. Um passo posterior que recebe todas as linhas da sua entrada é explicado como um todo.
+</Aside>
+
+<Aside type="note" title="Tabelas construídas por um passo SQL">
+Uma tabela construída por um passo SQL que indica as suas tabelas apenas no próprio SQL é rastreada através das tabelas que esse SQL lê e surge a jusante delas quando pergunta o que uma tabela alimenta.
 </Aside>
 
 <Aside type="note" title="Resultados construídos por mais de um passo">
@@ -113,9 +117,9 @@ Isto aplica-se **seja qual for o outro escritor**. Um passo que não é uma aloc
 </Aside>
 
 <Aside type="note" title="Os cenários hipotéticos de alteração de valor usam as quotas de hoje">
-As respostas a «o que acontece se este conjunto subir …» repartem a alteração por uma ramificação de acordo com a **quota atual de cada destino no conjunto**, pelo que os valores por tabela **somam**, em vez de cada um ser um envelope de pior cenário. Refletem as quotas do modelo tal como estão hoje: uma estimativa bem delimitada de onde recai uma alteração, não uma previsão precisa. Se apontar uma pergunta destas para uma tabela de **indutor ou base** em vez do conjunto de entrada, é tratada como um cenário hipotético de *indutor* (abaixo), uma vez que alterar um indutor reorganiza uma repartição fixa em vez de acrescentar valor.
+As respostas a «o que acontece se este conjunto subir …» repartem a alteração por uma ramificação de acordo com a **quota atual de cada destino no conjunto**, pelo que os valores por tabela **somam**, em vez de cada um ser um envelope de pior cenário. Refletem as quotas do modelo tal como estão hoje: uma estimativa bem delimitada de onde recai uma alteração, não uma previsão precisa. A alteração é seguida na sua própria coluna por todos os passos e, abaixo de um passo que descarta parte do filtro dado à alteração, o valor é a quota da própria alteração nesse ponto, onde a entrada desse passo ainda inclui as colunas do filtro. Um resultado que a alteração só alcança através de um passo que a lê como indutor não apresenta valor: a resposta nomeia-o e nomeia o passo, uma vez que um indutor não move dinheiro para dentro nem para fora de um conjunto. Se apontar uma pergunta destas para uma tabela de **indutor ou base** em vez do conjunto de entrada, é tratada como um cenário hipotético de *indutor* (abaixo), uma vez que alterar um indutor reorganiza uma repartição fixa em vez de acrescentar valor.
 
-**Indique explicitamente o período neste caso.** Ao contrário de uma pergunta «porque mudou isto» ou de um cenário hipotético de indutor, um cenário hipotético prospetivo *não* descobre sozinho a coluna do período. Se a omitir, a estimativa abrange **todos os períodos** e não a janela que tinha em mente.
+**Indique explicitamente o período neste caso.** Ao contrário de uma pergunta «porque mudou isto» ou de um cenário hipotético de indutor, um cenário hipotético prospetivo *não* descobre sozinho a coluna do período. Um filtro de período tem de indicar a sua coluna do período e um único período ou um período anterior e um posterior; um que não o faça é recusado, com a indicação do que falta. Sem qualquer filtro de período, a estimativa abrange **todos os períodos** e não a janela que tinha em mente.
 </Aside>
 
 <Aside type="caution" title="Um resultado que o cenário hipotético não conseguiu medir não apresenta valor">
@@ -134,8 +138,8 @@ Pergunte o que faria uma alteração a um **indutor** («e se o indutor de efeti
 Numa pergunta «porque mudou isto» ou num cenário hipotético de indutor, normalmente não indica a coluna que contém o período: o agente descobre-a a partir da tabela. Se indicar uma explicitamente, é verificada primeiro na tabela: se essa coluna não existir, é imediatamente informado, juntamente com as colunas que *existem*, para a poder corrigir num só passo em vez de receber uma análise que não conseguiu totalizar nada. Se a tabela tiver duas colunas de período igualmente prováveis (um ano e um número de período, por exemplo), o agente pede-lhe que escolha uma em vez de adivinhar. Os cenários hipotéticos prospetivos são a exceção: nesses, indique o período por si, conforme referido acima.
 </Aside>
 
-<Aside type="note" title="Combinações de dimensões, quando ativadas">
-Perguntar o que originou uma alteração procura a dimensão individual que melhor a explica, em todas as áreas de trabalho. Quando a sua área de trabalho tem também ativada a pesquisa por **combinações**, testa igualmente combinações de dimensões (um movimento confinado a uma região *e* a uma linha de produto, por exemplo) e não apenas uma dimensão de cada vez. As combinações têm de superar um critério mais exigente do que uma dimensão isolada antes de serem comunicadas, e quando nada explica o movimento por si só, a resposta di-lo em vez de escolher qualquer coisa. A pesquisa por combinações está desativada por predefinição; pergunte ao administrador do PlaidCloud se está ativada para a sua área de trabalho.
+<Aside type="note" title="Combinações de dimensões">
+Perguntar o que originou uma alteração procura a dimensão individual que melhor a explica e testa também **combinações** de dimensões (um movimento confinado a uma região *e* a uma linha de produto, por exemplo) e não apenas uma dimensão de cada vez, em todas as áreas de trabalho. As combinações têm de superar um critério mais exigente do que uma dimensão isolada antes de serem comunicadas, e quando nada explica o movimento por si só, a resposta di-lo em vez de escolher qualquer coisa.
 </Aside>
 
 <Aside type="note" title="Esta alteração é invulgar?">
@@ -157,7 +161,7 @@ Apenas a decomposição foi alguma vez afetada. A alteração principal, os seus
 <Aside type="caution" title="Quando são as linhas não atribuídas que se moveram">
 Quando não indica um campo, o agente escolhe o que melhor explica a alteração e, por vezes, a resposta são as linhas que **não têm** qualquer valor nesse campo. É uma constatação real, e não uma falha, pelo que é comunicada em vez de ocultada: um custo que deixou discretamente de ser etiquetado merece ser conhecido.
 
-Mas «as linhas não atribuídas cresceram» significa algo muito diferente num campo quase sempre preenchido e num campo quase sempre em branco. A resposta indica agora qual é o caso, na mesma frase: *«o corte vencedor são as linhas não atribuídas de `cost_centre`: `cost_centre` tem um valor em 12 % das linhas nos períodos comparados»*. Um campo preenchido em 12 % das linhas mal está em uso; um preenchido em 95 % tem uma lacuna genuína que vale a pena investigar. Campos muito esparsos e muito completos são apresentados como *menos de 1 %* e *mais de 99 %* e não como 0 % ou 100 %, nenhum dos quais poderia ser verdadeiro neste caso.
+Mas «as linhas não atribuídas cresceram» significa algo muito diferente num campo quase sempre preenchido e num campo quase sempre em branco. A resposta indica agora qual é o caso, na mesma frase: *«o corte vencedor são as linhas não atribuídas de `cost_centre`: `cost_centre` tem um valor em 12 % das linhas nos períodos comparados»*. Um campo preenchido em 12 % das linhas mal está em uso; um preenchido em 95 % tem uma lacuna genuína que vale a pena investigar. Campos muito esparsos e muito completos são apresentados como *menos de 1 %* e *mais de 99 %* e não como 0 % ou 100 %, nenhum dos quais poderia ser verdadeiro neste caso. Quando a fatia vencedora é uma combinação de dimensões, a resposta dá o mesmo valor para cada dimensão dela cujas linhas não atribuídas fazem parte da fatia.
 </Aside>
 
 <Aside type="note" title="Quando a pesquisa não pode ser executada de todo">
