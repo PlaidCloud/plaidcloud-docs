@@ -12,19 +12,21 @@ import { Aside, Steps } from '@astrojs/starlight/components';
 
 PlaidCloud 只读取数据。切勿通过电子邮件发送密码。
 
-## 发送访问请求
-
-在**主页**的 **Data Foundation** 下打开项目的**系统**页面，在**添加系统**下的**系统**中选择您的系统，然后单击**还没有访问权限？**。该系统会进入等待访问权限状态，并显示一份涵盖项目各个系统的请求。单击**复制请求**可将其粘贴到您自己的邮件中，单击**通过电子邮件发送请求**则会在您的邮件程序中打开，邮件主题为“PlaidCloud 访问权限”。
+**PlaidCloud 用户要做的一步**是创建 PlaidLink 代理，参见[创建代理](/zh-cn/reference/cli/plaidlink/agents/#创建代理)。其凭据见[获取代理凭据](/zh-cn/reference/cli/plaidlink/agents/#获取代理凭据)。他们会通过您的密码管理器把代理配置文件所需的值发给您，您再将代理安装到可以访问该系统的计算机上。
 
 ## SAP 管理员需要设置的内容
 
 <Steps>
 
-1. **安装 PlaidCloud ABAP 包**（`Z_PLAIDCL_B5_READ_TABLE` 的函数组）到您用于报告的客户端中，并安装可通过 RFC 访问该系统的 PlaidLink 代理。
+1. **安装 PlaidCloud ABAP 包**：来自 [plaidcloud-sap-abap](https://github.com/PlaidCloud/plaidcloud-sap-abap)，版本为 [v1.0.0](https://github.com/PlaidCloud/plaidcloud-sap-abap/releases/tag/v1.0.0)，使用 abapGit 安装到您用于报告的系统上的包 `ZPLAIDCL` 中。必须已安装 abapGit。如果系统无法访问互联网，请使用 **New Offline** 和发布版 ZIP。如果可以通过 HTTPS 访问 GitHub，请使用 **New Online** 和仓库 URL；如果克隆时因 TLS 握手失败，请先在 `STRUST` 中导入仓库的证书。然后运行 **Pull** 并激活对象。无需导入传输请求。完整步骤见 [INSTALL.md](https://github.com/PlaidCloud/plaidcloud-sap-abap/blob/v1.0.0/docs/INSTALL.md)。
 
-2. **创建通信用户**，例如 `PLAIDCLOUD_RFC`，其角色包含以下授权：
+2. **检查安装。** 在 `SE37` 中执行 `Z_PLAIDCL_B1_CAPABILITIES`。`EV_PACKAGE_VERSION` 必须为 `1.0.0`，`EV_OP_RFC_READ_TABLE` 必须为 `X`，并且 `ET_DDIC_READABLE` 的每一行都必须以 `|X` 结尾。SQ01 目录和 SALV 无界面的结果对 Data Foundation 无关紧要。
 
-   - `S_RFC`：执行 `Z_PLAIDCL_B5_READ_TABLE` 的函数组。
+3. **安装 PlaidLink 代理**，使其可通过 RFC 访问该系统，并使用 PlaidCloud 用户发给您的代理值。参见[安装 PlaidLink](/zh-cn/reference/cli/plaidlink/install/)。
+
+4. **创建通信用户**，例如 `PLAIDCLOUD_RFC`，其角色包含以下授权：
+
+   - `S_RFC`：`ACTVT` = `16`（执行）、`RFC_TYPE` = `FUGR` 且 `RFC_NAME` = `Z_PLAIDCL` 和 `SYST`，用于调用该包的函数模块。
    - 对下列表的 `S_TABU_NAM`（显示，`ACTVT` 03）。
 
    | 表 | 内容 |
@@ -52,9 +54,11 @@ PlaidCloud 只读取数据。切勿通过电子邮件发送密码。
    | `ANLA`、`ANLZ`、`ANLB`、`ANKA`、`T095` | 固定资产登记簿（可选） |
    | 经营范围的行项目表（`CE1` 后接其名称） | 按估值的 CO-PA（可选） |
 
+   该包使用用户自己的授权读取，不会写入任何内容，因此该角色决定了 PlaidCloud 可以读取什么。
+
    未清项和付款从 `ACDOCA` 的客户和供应商行中读取，资产变动则从其在资产科目上的过账中读取。
 
-3. **回答会计问题**（见下文）。
+5. **回答会计问题**（见下文）。
 
 </Steps>
 
@@ -74,9 +78,12 @@ PlaidCloud 只读取数据。切勿通过电子邮件发送密码。
 
 ## 需要回传的内容
 
+请用左列的值回复 PlaidCloud 用户。右列说明他们在哪里输入每个值，因此您无需打开 PlaidCloud。
+
 | 管理员发送 | 在 PlaidCloud 中输入为 |
 |---|---|
-| 系统 ID 和应用服务器（或消息服务器和登录组） | **主机**和**系统编号**，或者在使用**使用负载均衡多系统连接**时，填写 **MS 主机**、**MS 服务器**、**系统 ID** 和**分组** |
+| `Z_PLAIDCL_B1_CAPABILITIES` 已返回包版本 `1.0.0`，`EV_OP_RFC_READ_TABLE` 等于 `X`，且 `ET_DDIC_READABLE` 的每一行都以 `\|X` 结尾 | 无需输入 |
+| 应用服务器和系统编号，或消息服务器、其服务和登录组 | **主机**和**系统编号**，或者在使用**使用负载均衡多系统连接**时，填写 **MS 主机**、**MS 服务器**、**系统 ID** 和**分组** |
 | 客户端 | **客户端** |
 | 通信用户的名称 | **用户** |
 | 通信用户的密码，通过您的密码管理器提供 | **密码**，由您的团队自行输入 |

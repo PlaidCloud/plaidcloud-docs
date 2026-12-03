@@ -12,19 +12,21 @@ import { Aside, Steps } from '@astrojs/starlight/components';
 
 PlaidCloud tylko odczytuje dane. Nikt nie wysyła hasła e-mailem.
 
-## Wyślij prośbę o dostęp
-
-Na stronie projektu **Systemy**, w sekcji **Data Foundation** w obszarze **Strona główna**, wybierz swój system w polu **System** w sekcji **Dodaj system** i kliknij **Brak jeszcze dostępu?**. System czeka na dostęp, a wyświetlana jest jedna prośba obejmująca systemy projektu. Kliknij **Kopiuj żądanie**, aby wkleić ją do własnej wiadomości, lub **Wyślij żądanie e-mailem**, aby otworzyć ją w programie pocztowym z tematem „Dostęp do PlaidCloud”.
+**Jedynym krokiem, który wykonuje użytkownik PlaidCloud**, jest utworzenie agenta PlaidLink, jak w [Tworzenie agenta](/pl/reference/cli/plaidlink/agents/#tworzenie-agenta). Jego poświadczenia opisuje [Uzyskiwanie poświadczeń agenta](/pl/reference/cli/plaidlink/agents/#uzyskiwanie-poświadczeń-agenta). Przesyła Ci wartości, których potrzebuje plik konfiguracyjny agenta, za pośrednictwem Twojego menedżera haseł, a Ty instalujesz agenta na komputerze, który ma dostęp do systemu.
 
 ## Co konfiguruje administrator SAP
 
 <Steps>
 
-1. **Zainstaluj pakiet ABAP PlaidCloud** (grupa funkcji `Z_PLAIDCL_B5_READ_TABLE`) w kliencie, z którego raportujesz, i zainstaluj agenta PlaidLink, który ma dostęp do systemu przez RFC.
+1. **Zainstaluj pakiet ABAP PlaidCloud** z [plaidcloud-sap-abap](https://github.com/PlaidCloud/plaidcloud-sap-abap), wydanie [v1.0.0](https://github.com/PlaidCloud/plaidcloud-sap-abap/releases/tag/v1.0.0), za pomocą abapGit, do pakietu `ZPLAIDCL` w systemie, z którego raportujesz. abapGit musi być już zainstalowany. Gdy system nie ma dostępu do internetu, użyj **New Offline** z plikiem ZIP wydania. Gdy może połączyć się z GitHub przez HTTPS, użyj **New Online** z adresem URL repozytorium i, jeśli klonowanie kończy się niepowodzeniem na uzgadnianiu TLS, najpierw zaimportuj certyfikat repozytorium w `STRUST`. Następnie uruchom **Pull** i aktywuj obiekty. Nie ma żadnego transportu do zaimportowania. Pełne kroki znajdują się w [INSTALL.md](https://github.com/PlaidCloud/plaidcloud-sap-abap/blob/v1.0.0/docs/INSTALL.md).
 
-2. **Utwórz użytkownika komunikacyjnego**, na przykład `PLAIDCLOUD_RFC`, z rolą zawierającą te autoryzacje:
+2. **Sprawdź instalację.** W `SE37` wykonaj `Z_PLAIDCL_B1_CAPABILITIES`. `EV_PACKAGE_VERSION` musi mieć wartość `1.0.0`, `EV_OP_RFC_READ_TABLE` musi mieć wartość `X`, a każdy wiersz `ET_DDIC_READABLE` musi kończyć się na `|X`. Wyniki katalogu SQ01 i SALV w trybie bezgłowym nie mają znaczenia dla Data Foundation.
 
-   - `S_RFC`: wykonywanie grupy funkcji `Z_PLAIDCL_B5_READ_TABLE`.
+3. **Zainstaluj agenta PlaidLink**, który ma dostęp do systemu przez RFC, z wartościami agenta, które prześle Ci użytkownik PlaidCloud. Zobacz [Instalacja PlaidLink](/pl/reference/cli/plaidlink/install/).
+
+4. **Utwórz użytkownika komunikacyjnego**, na przykład `PLAIDCLOUD_RFC`, z rolą zawierającą te autoryzacje:
+
+   - `S_RFC`: `ACTVT` = `16` (wykonanie), `RFC_TYPE` = `FUGR` i `RFC_NAME` = `Z_PLAIDCL` i `SYST`, aby wywoływać moduły funkcji pakietu.
    - `S_TABU_NAM` (wyświetlanie, `ACTVT` 03) dla poniższych tabel.
 
    | Tabele | Co zawierają |
@@ -52,9 +54,11 @@ Na stronie projektu **Systemy**, w sekcji **Data Foundation** w obszarze **Stron
    | `ANLA`, `ANLZ`, `ANLB`, `ANKA`, `T095` | Rejestr środków trwałych (opcjonalne) |
    | Tabela pozycji jednostkowych obszaru wynikowego (`CE1`, a po nim jego nazwa) | CO-PA według wyceny (opcjonalne) |
 
+   Pakiet odczytuje z uprawnieniami samego użytkownika i niczego nie zapisuje, więc to ta rola ogranicza, co PlaidCloud może odczytać.
+
    Pozycje otwarte i płatności są odczytywane z pozycji klientów i dostawców w `ACDOCA`, a ruchy środków trwałych z jej księgowań na kontach środków trwałych.
 
-3. **Odpowiedz na pytania księgowe** (zobacz poniżej).
+5. **Odpowiedz na pytania księgowe** (zobacz poniżej).
 
 </Steps>
 
@@ -74,9 +78,12 @@ Na stronie projektu **Systemy**, w sekcji **Data Foundation** w obszarze **Stron
 
 ## Co odesłać
 
+Odpowiedz użytkownikowi PlaidCloud, podając wartości z lewej kolumny. Prawa kolumna wskazuje, gdzie wprowadza on każdą z nich, więc nie musisz otwierać PlaidCloud.
+
 | Administrator przesyła | Wprowadzane w PlaidCloud jako |
 |---|---|
-| Identyfikator systemu i serwer aplikacji (lub serwer komunikatów i grupa logowania) | **Host** i **Numer systemu** albo, przy opcji **Użyj połączenia wielosystemowego z równoważeniem obciążenia**, **Host MS**, **Serwer MS**, **ID systemu** i **Grupa** |
+| Że `Z_PLAIDCL_B1_CAPABILITIES` zwrócił wersję pakietu `1.0.0` z `EV_OP_RFC_READ_TABLE` równym `X` i każdym wierszem `ET_DDIC_READABLE` kończącym się na `\|X` | Nic do wprowadzenia |
+| Serwer aplikacji i numer systemu albo serwer komunikatów, jego usługa i grupa logowania | **Host** i **Numer systemu** albo, przy opcji **Użyj połączenia wielosystemowego z równoważeniem obciążenia**, **Host MS**, **Serwer MS**, **ID systemu** i **Grupa** |
 | Klient (client) | **Klient** |
 | Nazwa użytkownika komunikacyjnego | **Użytkownik** |
 | Hasło użytkownika komunikacyjnego, przez menedżera haseł | **Hasło**, które Twój zespół wprowadza samodzielnie |

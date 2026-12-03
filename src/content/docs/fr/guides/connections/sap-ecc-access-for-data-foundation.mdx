@@ -12,19 +12,21 @@ import { Aside, Steps } from '@astrojs/starlight/components';
 
 PlaidCloud ne fait que lire les données. Personne n'envoie de mot de passe par e-mail.
 
-## Envoyer la demande d'accès
-
-Dans la page **Systèmes** du projet, sous **Data Foundation** dans **Accueil**, choisissez votre système dans **Système** sous **Ajouter un système**, puis cliquez sur **Vous n’avez pas encore accès ?**. Le système attend l'accès, et une demande unique couvrant les systèmes du projet s'affiche. Cliquez sur **Copier la demande** pour la coller dans votre propre message, ou sur **Envoyer la demande par e-mail** pour l'ouvrir dans votre messagerie avec l'objet « Accès à PlaidCloud. »
+**La seule étape d'un utilisateur PlaidCloud** est de créer l'agent PlaidLink, comme dans [Créer un agent](/fr/reference/cli/plaidlink/agents/#créer-un-agent). Ses identifiants se trouvent dans [Obtenir les identifiants d'un agent](/fr/reference/cli/plaidlink/agents/#obtenir-les-identifiants-dun-agent). Il vous envoie les valeurs dont a besoin son fichier de configuration via votre gestionnaire de mots de passe, et vous installez l'agent sur un ordinateur qui peut atteindre le système.
 
 ## Ce que l'administrateur SAP configure
 
 <Steps>
 
-1. **Installez le package ABAP PlaidCloud** (groupe de fonctions de `Z_PLAIDCL_B5_READ_TABLE`) dans le mandant à partir duquel vous produisez des rapports, et installez un agent PlaidLink qui peut atteindre le système via RFC.
+1. **Installez le package ABAP PlaidCloud** depuis [plaidcloud-sap-abap](https://github.com/PlaidCloud/plaidcloud-sap-abap), version [v1.0.0](https://github.com/PlaidCloud/plaidcloud-sap-abap/releases/tag/v1.0.0), avec abapGit, dans le package `ZPLAIDCL` du système à partir duquel vous produisez des rapports. abapGit doit déjà être installé. Si le système n'a pas accès à Internet, utilisez **New Offline** avec le ZIP de la version. S'il peut atteindre GitHub en HTTPS, utilisez **New Online** avec l'URL du dépôt, et importez d'abord le certificat du dépôt dans `STRUST` si le clonage échoue lors de la négociation TLS. Exécutez ensuite **Pull** et activez les objets. Il n'y a aucun transport à importer. Les étapes complètes figurent dans [INSTALL.md](https://github.com/PlaidCloud/plaidcloud-sap-abap/blob/v1.0.0/docs/INSTALL.md).
 
-2. **Créez un utilisateur de communication**, par exemple `PLAIDCLOUD_RFC`, avec un rôle contenant ces autorisations :
+2. **Vérifiez l'installation.** Dans `SE37`, exécutez `Z_PLAIDCL_B1_CAPABILITIES`. `EV_PACKAGE_VERSION` doit valoir `1.0.0`, `EV_OP_RFC_READ_TABLE` doit valoir `X`, et chaque ligne de `ET_DDIC_READABLE` doit se terminer par `|X`. Les résultats du catalogue SQ01 et de SALV sans interface n'ont pas d'importance pour Data Foundation.
 
-   - `S_RFC` : exécuter le groupe de fonctions de `Z_PLAIDCL_B5_READ_TABLE`.
+3. **Installez un agent PlaidLink** qui peut atteindre le système via RFC, avec les valeurs d'agent que l'utilisateur PlaidCloud vous envoie. Consultez [Installer PlaidLink](/fr/reference/cli/plaidlink/install/).
+
+4. **Créez un utilisateur de communication**, par exemple `PLAIDCLOUD_RFC`, avec un rôle contenant ces autorisations :
+
+   - `S_RFC` : `ACTVT` = `16` (Exécution), `RFC_TYPE` = `FUGR` et `RFC_NAME` = `Z_PLAIDCL` et `SYST`, pour appeler les modules de fonctions du package.
    - `S_TABU_NAM` (affichage, `ACTVT` 03) pour les tables ci-dessous.
 
    | Tables | Ce qu'elles contiennent |
@@ -41,7 +43,7 @@ Dans la page **Systèmes** du projet, sous **Data Foundation** dans **Accueil**,
    | `TCURR`, `TCURF`, `TCURX` | Taux de change et décimales des devises |
    | `BKPF`, `BSEG` | Pièces comptables et leurs postes |
    | `FAGLFLEXT`, ou `GLT0` sur le grand livre classique | Totaux du grand livre |
-   | `CSKB`, `CSKU`, `COEP` | Éléments de coûts et postes de contrôle de gestion : imputations et allocations |
+   | `CSKB`, `CSKU`, `COEP`, `COBK` | Éléments de coûts et postes de contrôle de gestion : imputations et allocations |
    | `COSP`, `COSS`, `COSR` | Plan des centres de coûts et chiffres clés statistiques (facultatif) |
    | `VBRK`, `VBRP`, `KONV` | Documents de facturation et leurs conditions de prix (facultatif) |
    | `T001K`, `MBEW`, `MBEWH` | Zones de valorisation, valeurs de stock des articles et prix standard (facultatif) |
@@ -54,9 +56,11 @@ Dans la page **Systèmes** du projet, sous **Data Foundation** dans **Accueil**,
    | `ANLA`, `ANLZ`, `ANLB`, `ANKA`, `T095`, `ANLC`, `ANEP`, `ANEA`, `ANLP` | Le registre des immobilisations et ses mouvements (facultatif) |
    | La table des postes individuels du domaine de résultat (`CE1` suivi de son nom) | CO-PA par valorisation (facultatif) |
 
+   Le package lit avec les autorisations propres à l'utilisateur et n'écrit rien : ce rôle est donc ce qui limite ce que PlaidCloud peut lire.
+
    Les postes ouverts et les paiements sont lus à partir des postes clients et fournisseurs de `BSEG`, avec leurs en-têtes `BKPF`.
 
-3. **Répondez aux questions comptables** (voir ci-dessous).
+5. **Répondez aux questions comptables** (voir ci-dessous).
 
 </Steps>
 
@@ -77,9 +81,12 @@ Dans la page **Systèmes** du projet, sous **Data Foundation** dans **Accueil**,
 
 ## Ce qu'il faut renvoyer
 
+Répondez à l'utilisateur PlaidCloud avec les valeurs de la colonne de gauche. La colonne de droite indique où il saisit chacune d'elles, vous n'avez donc pas besoin d'ouvrir PlaidCloud.
+
 | L'administrateur envoie | Saisi dans PlaidCloud comme |
 |---|---|
-| L'ID du système et le serveur d'application (ou le serveur de messages et le groupe de connexion) | **Hôte** et **Numéro du système**, ou, avec **Utiliser une connexion multisystème avec équilibrage de charge**, **Hôte MS**, **Serveur MS**, **ID du système** et **Groupe** |
+| Que `Z_PLAIDCL_B1_CAPABILITIES` a renvoyé la version de package `1.0.0` avec `EV_OP_RFC_READ_TABLE` égal à `X` et chaque ligne de `ET_DDIC_READABLE` se terminant par `\|X` | Rien à saisir |
+| Le serveur d'application et le numéro du système, ou le serveur de messages, son service et le groupe de connexion | **Hôte** et **Numéro du système**, ou, avec **Utiliser une connexion multisystème avec équilibrage de charge**, **Hôte MS**, **Serveur MS**, **ID du système** et **Groupe** |
 | Le mandant | **Client** |
 | Le nom de l'utilisateur de communication | **Utilisateur** |
 | Le mot de passe de l'utilisateur de communication, via votre gestionnaire de mots de passe | **Mot de passe**, que votre équipe saisit elle-même |
@@ -104,7 +111,7 @@ SAP est lu via un agent PlaidLink ; **Tester la connexion** ne le lit donc pas
 | Centres de profit | `CEPC`, `CEPCT`, `SETHEADER`, `SETNODE` |
 | Clients | `KNA1`, `KNVV`, `KNVH` |
 | Produits | `MARA`, `MAKT`, `T006A` |
-| Grand livre | `BKPF`, `BSEG`, `COEP` |
+| Grand livre | `BKPF`, `BSEG`, `COEP`, `COBK` |
 | Balance de vérification | `FAGLFLEXT` ou `GLT0` |
 | Lignes de vente | `VBRK`, `VBRP`, `KONV` |
 | Budget | `COSP`, `COSS` |
