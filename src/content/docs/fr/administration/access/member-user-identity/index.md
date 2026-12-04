@@ -14,6 +14,5 @@ La sécurité est une priorité pour PlaidCloud. La partie Security de l'onglet 
 
 L'authentification est le point de départ de la sécurité. PlaidCloud propose plusieurs options d'authentification pour répondre à la plupart des cas d'usage :
 
-* Mot de passe uniquement
-* Authentification à deux facteurs
+* Mot de passe avec authentification à deux facteurs
 * Authentification unique (SSO)

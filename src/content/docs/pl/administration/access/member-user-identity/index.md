@@ -14,6 +14,5 @@ Bezpieczeństwo jest dla PlaidCloud priorytetem. Sekcja Security na karcie Ident
 
 Uwierzytelnianie to miejsce, w którym zaczyna się bezpieczeństwo. PlaidCloud oferuje wiele opcji uwierzytelniania, które obsługują większość scenariuszy użycia:
 
-* Tylko hasło
-* Uwierzytelnianie dwuskładnikowe
+* Hasło z uwierzytelnianiem dwuskładnikowym
 * Logowanie jednokrotne (Single Sign-On)
