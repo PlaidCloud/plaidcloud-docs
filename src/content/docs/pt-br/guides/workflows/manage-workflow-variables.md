@@ -35,3 +35,5 @@ Escreva o nome de uma variável entre chaves, como `{region}`, na maioria das co
 - Um `{}` sozinho é omitido.
 
 As mesmas regras preenchem o nome que cada tabela recebe quando você divide uma tabela pela API.
+
+Quando uma etapa que usa uma conexão lê uma variável em suas configurações, quem escolheu o valor da variável também precisa poder usar essa conexão. Consulte [Em nome de quem uma etapa usa uma conexão](/pt-br/guides/connections/create-connection/#em-nome-de-quem-uma-etapa-usa-uma-conexão).

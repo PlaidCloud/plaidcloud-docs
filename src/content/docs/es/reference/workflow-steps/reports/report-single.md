@@ -30,6 +30,19 @@ Cada nombre de origen y de constante debe ser:
 - **No una palabra reservada por la plantilla**: `True`, `False`, `None`, `true`, `false`, `none`, `not` y `self` se interpretan como algo distinto de sus datos: *Source name 'self' is a word the template reserves, so it can't be read as a name.*
 
 
+## Lo que una plantilla no puede ejecutar
+
+Una plantilla no puede ejecutar código, escribir un archivo ni leer una entidad externa. Cuando una plantilla contiene alguno de estos elementos, el paso genera el informe sin ellos y finaliza con una advertencia que nombra la plantilla y lo que se omitió: *Report template … rendered without …: a template cannot run code, write a file or read an external entity.*
+
+- Los elementos `plugInFlowable`, `plugInGraphic` y `evalString`.
+- `logConfig`, y los elementos `log`, `debug`, `info`, `warning`, `error` y `critical` que escriben en su registro.
+- Un elemento, como una imagen o una fuente, cuyo archivo se nombra dentro de un paquete de Python, como `[package]/path`.
+- Un `labelTextFormat` que nombra un objeto de Python en lugar de indicar un formato: las etiquetas de los ejes del gráfico usan el formato predeterminado.
+- Una entidad externa, que se lee como vacía. Las entidades que declara la propia plantilla se siguen expandiendo.
+
+Quítelos de la plantilla para eliminar la advertencia.
+
+
 ## Ejemplos
 
 Aún no hay ejemplos...

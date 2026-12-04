@@ -52,6 +52,7 @@ Der Code einer UDF läuft mit einer Anmeldeinformation, die auf ihr Projekt besc
 - die Passwörter, Token oder Schlüssel einer Verbindung lesen;
 - das Secret eines registrierten Systems lesen oder ein System registrieren;
 - eine Verbindung ändern oder einen Job an einen PlaidLink-Agent senden;
+- ein Projekt erstellen oder importieren oder einen Ordner mit Projekten erstellen, verschieben, kopieren oder löschen;
 - Workspace-Mitglieder verwalten.
 
 Neben einer öffentlichen Verbindung kann der Code nur die Git-Verbindung verwenden, aus der sein eigener Schritt den Code liest, und nur solange die Person, die den Schritt zuletzt gespeichert hat, sie verwenden darf (siehe [Als wer ein Schritt eine Verbindung verwendet](/de/guides/connections/create-connection/#als-wer-ein-schritt-eine-verbindung-verwendet)); jede andere Verbindung wird mit „Sie haben keinen Zugriff auf die Verbindung ….“ abgelehnt.

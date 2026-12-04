@@ -27,6 +27,11 @@ Każda nazwa źródła i kolumny partii musi być podana, unikatowa i możliwa d
 Zapis z wybraną tabelą źródłową partii, ale pustym mapowaniem partii, wypełnia mapowanie na podstawie tej tabeli, tak jak zrobiłoby to Populate.
 
 
+## Czego szablon nie może uruchomić
+
+Szablon nie może uruchamiać kodu, zapisywać plików ani odczytywać zewnętrznych encji: krok pomija te części i kończy się ostrzeżeniem, tak jak w [Report Single](/pl/reference/workflow-steps/reports/report-single/#czego-szablon-nie-może-uruchomić).
+
+
 ## Pusta tabela partii
 
 Gdy tabela źródłowa partii nie ma wierszy, krok kończy się powodzeniem z ostrzeżeniem wskazującym tabelę partii, a żadne raporty nie są tworzone.

@@ -30,6 +30,19 @@ RML テンプレートがレイアウト（ページサイズ、フォント、�
 - **テンプレートの予約語ではない** — `True`、`False`、`None`、`true`、`false`、`none`、`not`、`self` は、データとは別の意味に解釈されます。*Source name 'self' is a word the template reserves, so it can't be read as a name.*
 
 
+## テンプレートが実行できないこと
+
+テンプレートは、コードの実行、ファイルの書き込み、外部エンティティの読み取りができません。テンプレートにこれらのいずれかが含まれている場合、ステップはそれらを除いてレポートを描画し、テンプレートの名前と除外した内容を示す警告とともに終了します。*Report template … rendered without …: a template cannot run code, write a file or read an external entity.*
+
+- `plugInFlowable`、`plugInGraphic`、`evalString` 要素。
+- `logConfig`、およびそのログに書き込む `log`、`debug`、`info`、`warning`、`error`、`critical` 要素。
+- 画像やフォントなど、ファイルが Python パッケージ内の名前（`[package]/path`）で指定されている要素。
+- 書式を指定せず Python オブジェクトを指定している `labelTextFormat`：グラフの軸ラベルにはデフォルトの書式が使用されます。
+- 外部エンティティ。空として読み取られます。テンプレート自身が宣言したエンティティは、これまでどおり展開されます。
+
+警告を解消するには、これらをテンプレートから削除してください。
+
+
 ## 例
 
 例はまだありません...

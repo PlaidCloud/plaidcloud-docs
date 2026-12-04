@@ -52,6 +52,7 @@ Le code d'une UDF s'exécute avec un identifiant limité à son projet. Avec lui
 - lire les mots de passe, jetons ou clés d'une connexion ;
 - lire le secret d'un système enregistré, ni enregistrer un système ;
 - modifier une connexion, ni envoyer une tâche à un agent PlaidLink ;
+- créer ou importer un projet, ni créer, déplacer, copier ou supprimer un dossier de projets ;
 - gérer les membres de l'espace de travail.
 
 Outre une connexion publique, le code ne peut utiliser que la connexion Git dont sa propre étape lit le code, et seulement tant que la dernière personne qui a enregistré l'étape a le droit de l'utiliser (consultez [Au nom de qui une étape utilise une connexion](/fr/guides/connections/create-connection/#au-nom-de-qui-une-étape-utilise-une-connexion)) ; toute autre connexion est refusée avec le message « Vous n’avez pas accès à la connexion …. »

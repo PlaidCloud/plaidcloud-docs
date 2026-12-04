@@ -27,6 +27,11 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 如果已选择批处理源表但批处理映射为空，保存时会根据该表填充映射，效果与“填充”相同。
 
 
+## 模板无法运行的内容
+
+模板无法运行代码、写入文件或读取外部实体：步骤会略去这些部分并以警告结束，与 [Report Single](/zh-cn/reference/workflow-steps/reports/report-single/#模板无法运行的内容)相同。
+
+
 ## 空批处理表
 
 当批处理源表没有任何行时，步骤会成功完成，并给出指明该批处理表的警告，不会生成任何报表。

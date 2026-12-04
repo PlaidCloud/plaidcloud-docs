@@ -35,3 +35,5 @@ Utilisez `{date_iso}` lorsqu'une expression doit lire une partie de la date. Ses
 - Un `{}` seul est omis.
 
 Les mêmes règles renseignent le nom que reçoit chaque table lorsque vous scindez une table via l'API.
+
+Lorsqu'une étape qui utilise une connexion lit une variable dans ses paramètres, la personne qui a choisi la valeur de la variable doit elle aussi avoir le droit d'utiliser cette connexion. Voir [Au nom de qui une étape utilise une connexion](/fr/guides/connections/create-connection/#au-nom-de-qui-une-étape-utilise-une-connexion).

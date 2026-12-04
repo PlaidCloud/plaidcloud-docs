@@ -30,6 +30,19 @@ Jeder Quell- und Konstantenname muss:
 - **Kein von der Vorlage reserviertes Wort sein** – `True`, `False`, `None`, `true`, `false`, `none`, `not` und `self` werden als etwas anderes als Ihre Daten gelesen: *Source name 'self' is a word the template reserves, so it can't be read as a name.*
 
 
+## Was eine Vorlage nicht ausführen kann
+
+Eine Vorlage kann weder Code ausführen noch eine Datei schreiben noch eine externe Entität lesen. Enthält eine Vorlage etwas davon, rendert der Schritt den Bericht ohne diese Teile und endet mit einer Warnung, die die Vorlage und das Weggelassene nennt: *Report template … rendered without …: a template cannot run code, write a file or read an external entity.*
+
+- `plugInFlowable`-, `plugInGraphic`- und `evalString`-Elemente.
+- `logConfig` sowie die Elemente `log`, `debug`, `info`, `warning`, `error` und `critical`, die in dessen Protokoll schreiben.
+- Ein Element, etwa ein Bild oder eine Schriftart, dessen Datei innerhalb eines Python-Pakets benannt ist, als `[package]/path`.
+- Ein `labelTextFormat`, das ein Python-Objekt nennt, statt ein Format anzugeben: Die Achsenbeschriftungen des Diagramms verwenden das Standardformat.
+- Eine externe Entität, die als leer gelesen wird. Entitäten, die die Vorlage selbst deklariert, werden weiterhin aufgelöst.
+
+Entfernen Sie sie aus der Vorlage, um die Warnung zu beseitigen.
+
+
 ## Beispiele
 
 Noch keine Beispiele ...

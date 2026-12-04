@@ -27,6 +27,11 @@ Cada nombre de origen y de columna del lote debe estar indicado, ser propio y se
 Si guarda con una tabla de origen del lote elegida pero con la asignación del lote vacía, la asignación se rellena a partir de esa tabla, igual que lo haría Populate.
 
 
+## Lo que una plantilla no puede ejecutar
+
+Una plantilla no puede ejecutar código, escribir un archivo ni leer una entidad externa: el paso omite esas partes y finaliza con una advertencia, como en [Report Single](/es/reference/workflow-steps/reports/report-single/#lo-que-una-plantilla-no-puede-ejecutar).
+
+
 ## Tabla de lote vacía
 
 Cuando la tabla de origen del lote no tiene filas, el paso finaliza correctamente con una advertencia que nombra la tabla del lote, y no se produce ningún informe.

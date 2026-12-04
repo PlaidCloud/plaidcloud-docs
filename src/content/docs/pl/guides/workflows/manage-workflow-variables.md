@@ -35,3 +35,5 @@ Zapisz nazwę zmiennej w nawiasach klamrowych, na przykład `{region}`, w więks
 - Samo `{}` jest pomijane.
 
 Te same reguły wypełniają nazwę, jaką każda tabela otrzymuje przy podziale tabeli przez API.
+
+Gdy krok używający połączenia odczytuje zmienną w swoich ustawieniach, osoba, która wybrała wartość zmiennej, również musi móc korzystać z tego połączenia. Zobacz [Jako kto krok używa połączenia](/pl/guides/connections/create-connection/#jako-kto-krok-używa-połączenia).

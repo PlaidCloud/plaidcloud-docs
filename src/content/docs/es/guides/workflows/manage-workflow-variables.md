@@ -35,3 +35,5 @@ Escriba el nombre de una variable entre llaves, como `{region}`, en la configura
 - Un `{}` solo se omite.
 
 Las mismas reglas rellenan el nombre que recibe cada tabla cuando divide una tabla mediante la API.
+
+Cuando un paso que usa una conexión lee una variable en su configuración, quien eligió el valor de la variable también debe poder usar esa conexión. Consulte [Con qué identidad usa un paso una conexión](/es/guides/connections/create-connection/#con-qué-identidad-usa-un-paso-una-conexión).
