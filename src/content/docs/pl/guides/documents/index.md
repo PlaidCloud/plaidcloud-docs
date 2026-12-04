@@ -60,6 +60,6 @@ Otwórz menu **⋯** wiersza, kliknij wiersz prawym przyciskiem myszy lub użyj 
 - **Poświadczenia**: pola tylko do zapisu dla wybranej usługi. Informacja **Poświadczenia zapisane** oznacza, że poświadczenia są ustawione; zapisane wartości nigdy nie są wyświetlane. Pozostaw pole puste, aby zachować zapisaną wartość. Konta SFTP mają też opcję **Testuj połączenie**.
 - **SSH**: ustawienia klucza, tylko dla kont SFTP.
 
-Nagłówek zawiera opcje **Przeglądaj**, **Gdzie używane** oraz menu **Akcje** z pozycjami **Klonuj**, **Historia wersji**, **Włącz** lub **Wyłącz** i **Usuń**. Jeśli opuścisz stronę z niezapisanymi zmianami, PlaidCloud zapyta, czy je odrzucić.
+Nagłówek zawiera opcje **Przeglądaj**, **Gdzie używane** oraz menu **Akcje** z pozycjami **Klonuj**, **Historia wersji**, **Historia dostępu**, **Włącz** lub **Wyłącz** i **Usuń**. Jeśli opuścisz stronę z niezapisanymi zmianami, PlaidCloud zapyta, czy je odrzucić.
 
 Stare linki i zakładki do ekranów dokumentów nadal otwierają odpowiednią stronę.

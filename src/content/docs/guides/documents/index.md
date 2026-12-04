@@ -59,6 +59,6 @@ Open a row's **⋯** menu, right-click the row or use the toolbar **Actions** me
 - **Credentials**: write-only fields for the service you chose. A **Credentials saved** note shows the credentials are set, and saved values are never shown. Leave a field blank to keep what is saved. SFTP accounts also have **Test connection**.
 - **SSH**: the key settings for SFTP accounts only.
 
-The header has **Browse**, **Where used** and an **Actions** menu with **Clone**, **Version history**, **Enable** or **Disable** and **Delete**. If you leave a page with unsaved changes, PlaidCloud asks whether to discard them.
+The header has **Browse**, **Where used** and an **Actions** menu with **Clone**, **Version history**, **Access history**, **Enable** or **Disable** and **Delete**. If you leave a page with unsaved changes, PlaidCloud asks whether to discard them.
 
 Old links and bookmarks to document screens still open the matching page.

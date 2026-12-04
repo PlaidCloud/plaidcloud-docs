@@ -14,7 +14,7 @@ Una **definición de métrica** es un número del negocio cuyo cálculo se ha ac
 Sin una definición, cuando se pregunta a un asistente de IA *“¿cuáles fueron los ingresos netos en EMEA el trimestre pasado?”*, el asistente decide por sí mismo qué tabla, columna y filtros usar, y dos personas que hacen la misma pregunta pueden obtener dos números distintos. Una definición de métrica quita esa decisión al asistente. Un Arquitecto del proyecto escribe la definición una sola vez y, desde el momento en que se guarda, el asistente calcula la cifra exactamente como está escrita.
 
 <Aside>
-Las definiciones de métricas se administran mediante un asistente de IA conectado por [MCP](../getting-started/), o mediante la API REST; todavía no hay una pantalla para ellas en PlaidCloud. Las métricas están disponibles para el [asistente de IA](/es/guides/ai-assistant/weave-tab/#chat-de-weave-ai) integrado de PlaidCloud y para cualquier asistente conectado mediante MCP. El asistente integrado puede buscar y calcular métricas, pero no puede crearlas, editarlas ni retirarlas.
+Las definiciones de métricas se administran mediante un asistente de IA conectado por [MCP](../getting-started/), o mediante la API REST; todavía no hay una pantalla para definirlas o editarlas en PlaidCloud. Las métricas están disponibles para el [asistente de IA](/es/guides/ai-assistant/weave-tab/#chat-de-weave-ai) integrado de PlaidCloud y para cualquier asistente conectado mediante MCP. El asistente integrado puede buscar y calcular métricas, pero no puede crearlas, editarlas ni retirarlas.
 </Aside>
 
 **Arquitectos**: comiencen en [Definir una métrica](#definir-una-métrica). **Analistas**: comiencen en [Preguntar sobre una métrica](#preguntar-sobre-una-métrica).
@@ -236,7 +236,13 @@ El `prior` de una definición contiene una medida y unos filtros que una compara
 
 ## Retirar una métrica
 
-Retirar una métrica la saca de servicio de forma definitiva: quienes leen el proyecto ya no la ven, los Arquitectos la ven marcada como retirada con su historial, y ya no se puede editar ni ejecutar. Un Arquitecto retira una pidiéndoselo al asistente, o con `POST /rest/v1/analyze/metric/retire`. Una métrica a partir de la cual se construye una métrica derivada no se puede retirar hasta que se retire esa métrica derivada, o se guarde una versión de ella que ya no use esta entrada. Para reemplazar una métrica retirada, defina una nueva.
+Retirar una métrica la saca de servicio: quienes leen el proyecto ya no la ven, los Arquitectos la ven marcada como retirada con su historial, y ya no se puede editar ni ejecutar. Restaurar una de sus versiones la vuelve a poner en servicio (consulte [Historial, restauración y duplicación](#historial-restauración-y-duplicación)). Un Arquitecto retira una pidiéndoselo al asistente, o con `POST /rest/v1/analyze/metric/retire`. Una métrica a partir de la cual se construye una métrica derivada no se puede retirar hasta que se retire esa métrica derivada, o se guarde una versión de ella que ya no use esta entrada. Para reemplazar una métrica retirada, defina una nueva.
+
+## Historial, restauración y duplicación
+
+Un Arquitecto del proyecto tiene **Historial** en la ventana que muestra las cifras de una métrica. Enumera las versiones guardadas de la definición con quién guardó cada una y los campos que cambió, compara dos versiones y restaura una. Una restauración se guarda como una versión nueva con las mismas comprobaciones que cualquier guardado, por lo que se rechaza cuando la versión ya no las pasa, por ejemplo cuando falta una tabla que lee. Queda activa al instante, y restaurar una versión de una métrica retirada vuelve a poner la métrica en servicio. Consulte [Historial de versiones](/es/guides/projects/managing-projects/#historial-de-versiones) para saber qué muestra una versión y qué hace una restauración.
+
+Para duplicar una métrica, pase `clone_from` con su id a `metric_upsert` o a `POST /rest/v1/analyze/metric/definition`. La copia se llama *Nombre (copy)*, o *Nombre (copy 2)* y así sucesivamente, tiene la misma definición, nota y sinónimos, y queda activa al instante. Solo los Arquitectos del proyecto ven las versiones de una métrica, restauran una o duplican una métrica.
 
 ## Mediante MCP y la API REST
 
@@ -248,7 +254,9 @@ Retirar una métrica la saca de servicio de forma definitiva: quienes leen el pr
 | Definir o editar | `metric_upsert` | `POST` / `PUT /rest/v1/analyze/metric/definition` |
 | Retirar | `metric_review` con `action: retire` | `POST /rest/v1/analyze/metric/retire` |
 | Ejecutar | `metric_run` con `group_by`, `filters` y los opcionales `period` (`{year, quarter or period, to_date, trailing}`), `compare`, `share`, `top`, `cumulative` y `max_rows`; un resultado recortado en `max_rows` incluye `rows_cut: true` | `POST /rest/v1/analyze/metric/run` con los mismos campos excepto `max_rows` |
-| Versiones anteriores (solo Arquitectos) | | `GET /rest/v1/analyze/metric/flashback-versions` |
+| Versiones anteriores, comparar dos, métricas eliminadas (solo Arquitectos) | `metric_versions` con `list`, `diff` o `list_deleted` | `GET /rest/v1/analyze/metric/flashback-versions`, `flashback-diff` o `flashback-deleted` |
+| Restaurar, retener o liberar una versión (solo Arquitectos) | `metric_versions` con `restore`, `hold` o `release` | `PUT /rest/v1/analyze/metric/flashback-restore`, `flashback-hold` o `flashback-release` |
+| Duplicar (solo Arquitectos) | `metric_upsert` con `clone_from` | `POST /rest/v1/analyze/metric/definition` con `clone_from` |
 
 `metric_upsert` toma un `spec` de `{name, memo, synonyms, definition}` y acepta `dry_run` para comprobar una definición sin guardarla. La `definition` de una métrica base es `{source, joins, measure, filters, grain, dimensions, scenario, time}`, con `dimensions` como `{<breakdown column>: <dimension id>}`, `measure` como `{agg, column}` o `{agg: "weighted_avg", column, weight}`, `scenario` como `{column, actual, budget}` y `time` como `{column, fiscal_year_start, fiscal_year_label}` o `{year_column, period_column, periods_per_year}`. La `definition` de una métrica derivada es `{kind, op, inputs, factor}`; sus columnas de desglose calculadas se devuelven como `grain` junto a la definición.
 

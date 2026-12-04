@@ -13,7 +13,7 @@ A **metric definition** is a business number whose calculation has been agreed a
 Without one, an AI assistant asked *"what was net revenue in EMEA last quarter?"* decides for itself which table, column and filters to use, and two people asking the same question can get two different numbers. A metric definition takes that decision away from the assistant. A project Architect writes the definition once, and from the moment it is saved the assistant calculates the figure exactly as written.
 
 <Aside>
-Metric definitions are managed through an AI assistant connected over [MCP](../getting-started/), or through the REST API; there is no screen for them in PlaidCloud yet. Metrics are available to PlaidCloud's built-in [AI assistant](/guides/ai-assistant/weave-tab/#weave-ai-chat) and to any assistant connected over MCP. The built-in assistant can find and calculate metrics, but cannot create, edit or retire them.
+Metric definitions are managed through an AI assistant connected over [MCP](../getting-started/), or through the REST API; there is no screen to define or edit them in PlaidCloud yet. Metrics are available to PlaidCloud's built-in [AI assistant](/guides/ai-assistant/weave-tab/#weave-ai-chat) and to any assistant connected over MCP. The built-in assistant can find and calculate metrics, but cannot create, edit or retire them.
 </Aside>
 
 **Architects**: start at [Define a Metric](#define-a-metric). **Analysts**: start at [Ask About a Metric](#ask-about-a-metric).
@@ -235,7 +235,13 @@ A definition's `prior` holds a measure and filters that a time comparison reads,
 
 ## Retire a Metric
 
-Retiring a metric takes it out of service for good: people who read the project no longer see it, Architects see it marked retired with its history, and it can no longer be edited or run. An Architect retires one by asking the assistant, or with `POST /rest/v1/analyze/metric/retire`. A metric that a derived metric is built from can't be retired until that derived metric is retired, or a version of it that no longer uses this input is saved. To replace a retired metric, define a new one.
+Retiring a metric takes it out of service: people who read the project no longer see it, Architects see it marked retired with its history, and it can no longer be edited or run. Restoring one of its versions puts it back in service (see [History, Restore and Duplicate](#history-restore-and-duplicate)). An Architect retires one by asking the assistant, or with `POST /rest/v1/analyze/metric/retire`. A metric that a derived metric is built from can't be retired until that derived metric is retired, or a version of it that no longer uses this input is saved. To replace a retired metric, define a new one.
+
+## History, Restore and Duplicate
+
+A project Architect has **History** in the window that shows a metric's figures. It lists the saved versions of the definition with who saved each and the fields it changed, compares two versions, and restores one. A restore is saved as a new version through the same checks as any save, so it is refused when the version no longer passes them, for example when a table it reads is gone. It is live at once, and restoring a version of a retired metric puts the metric back in service. See [Version History](/guides/projects/managing-projects/#version-history) for what a version shows and what a restore does.
+
+To duplicate a metric, pass `clone_from` with its id to `metric_upsert` or `POST /rest/v1/analyze/metric/definition`. The copy is named *Name (copy)*, or *Name (copy 2)* and so on, has the same definition, memo and synonyms, and is live at once. Only project Architects see a metric's versions, restore one or duplicate a metric.
 
 ## Through MCP and the REST API
 
@@ -247,7 +253,9 @@ Retiring a metric takes it out of service for good: people who read the project 
 | Define or edit | `metric_upsert` | `POST` / `PUT /rest/v1/analyze/metric/definition` |
 | Retire | `metric_review` with `action: retire` | `POST /rest/v1/analyze/metric/retire` |
 | Run | `metric_run` with `group_by`, `filters`, and the optional `period` (`{year, quarter or period, to_date, trailing}`), `compare`, `share`, `top`, `cumulative` and `max_rows`; a result cut at `max_rows` carries `rows_cut: true` | `POST /rest/v1/analyze/metric/run` with the same fields except `max_rows` |
-| Earlier versions (Architects only) | | `GET /rest/v1/analyze/metric/flashback-versions` |
+| Earlier versions, comparing two, deleted metrics (Architects only) | `metric_versions` with `list`, `diff` or `list_deleted` | `GET /rest/v1/analyze/metric/flashback-versions`, `flashback-diff` or `flashback-deleted` |
+| Restore, hold or release a version (Architects only) | `metric_versions` with `restore`, `hold` or `release` | `PUT /rest/v1/analyze/metric/flashback-restore`, `flashback-hold` or `flashback-release` |
+| Duplicate (Architects only) | `metric_upsert` with `clone_from` | `POST /rest/v1/analyze/metric/definition` with `clone_from` |
 
 `metric_upsert` takes a `spec` of `{name, memo, synonyms, definition}` and accepts `dry_run` to check a definition without saving it. A base metric's `definition` is `{source, joins, measure, filters, grain, dimensions, scenario, time}`, with `dimensions` as `{<breakdown column>: <dimension id>}`, `measure` as `{agg, column}` or `{agg: "weighted_avg", column, weight}`, `scenario` as `{column, actual, budget}` and `time` as `{column, fiscal_year_start, fiscal_year_label}` or `{year_column, period_column, periods_per_year}`. A derived metric's `definition` is `{kind, op, inputs, factor}`; its computed breakdown columns come back as `grain` beside the definition.
 

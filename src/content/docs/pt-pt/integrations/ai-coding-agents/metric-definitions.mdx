@@ -14,7 +14,7 @@ Uma **definição de indicador** é um número de negócio cujo cálculo foi aco
 Sem uma definição, um assistente de IA a quem se pergunta *«qual foi a receita líquida na EMEA no último trimestre?»* decide por si que tabela, coluna e filtros utilizar, e duas pessoas que façam a mesma pergunta podem obter números diferentes. Uma definição de indicador retira essa decisão ao assistente. Um Arquiteto do projeto escreve a definição uma só vez e, a partir do momento em que é guardada, o assistente calcula o valor exatamente como está escrito.
 
 <Aside>
-As definições de indicadores são geridas através de um assistente de IA ligado por [MCP](../getting-started/) ou através da API REST; ainda não existe um ecrã para elas no PlaidCloud. Os indicadores estão disponíveis para o [assistente de IA](/pt-pt/guides/ai-assistant/weave-tab/#chat-do-weave-ai) integrado do PlaidCloud e para qualquer assistente ligado por MCP. O assistente integrado consegue encontrar e calcular indicadores, mas não os pode criar, editar nem retirar.
+As definições de indicadores são geridas através de um assistente de IA ligado por [MCP](../getting-started/) ou através da API REST; ainda não existe um ecrã para as definir ou editar no PlaidCloud. Os indicadores estão disponíveis para o [assistente de IA](/pt-pt/guides/ai-assistant/weave-tab/#chat-do-weave-ai) integrado do PlaidCloud e para qualquer assistente ligado por MCP. O assistente integrado consegue encontrar e calcular indicadores, mas não os pode criar, editar nem retirar.
 </Aside>
 
 **Arquitetos**: comecem em [Definir um indicador](#definir-um-indicador). **Analistas**: comecem em [Questionar sobre um indicador](#questionar-sobre-um-indicador).
@@ -236,7 +236,13 @@ O `prior` de uma definição contém uma medida e filtros que uma comparação t
 
 ## Retirar um indicador
 
-Retirar um indicador tira-o de serviço definitivamente: quem lê o projeto deixa de o ver, os Arquitetos veem-no marcado como retirado com o seu histórico, e deixa de poder ser editado ou executado. Um Arquiteto retira-o pedindo ao assistente, ou com `POST /rest/v1/analyze/metric/retire`. Um indicador a partir do qual é construído um indicador derivado não pode ser retirado até esse indicador derivado ser retirado, ou até ser guardada uma versão dele que já não utilize este dado de entrada. Para substituir um indicador retirado, defina um novo.
+Retirar um indicador tira-o de serviço: quem lê o projeto deixa de o ver, os Arquitetos veem-no marcado como retirado com o seu histórico, e deixa de poder ser editado ou executado. Restaurar uma das suas versões volta a pô-lo em serviço (consulte [Histórico, restauro e duplicação](#histórico-restauro-e-duplicação)). Um Arquiteto retira-o pedindo ao assistente, ou com `POST /rest/v1/analyze/metric/retire`. Um indicador a partir do qual é construído um indicador derivado não pode ser retirado até esse indicador derivado ser retirado, ou até ser guardada uma versão dele que já não utilize este dado de entrada. Para substituir um indicador retirado, defina um novo.
+
+## Histórico, restauro e duplicação
+
+Um Arquiteto do projeto tem **Histórico** na janela que mostra os valores de um indicador. Lista as versões guardadas da definição com quem guardou cada uma e os campos que alterou, compara duas versões e restaura uma. Um restauro é guardado como uma nova versão através das mesmas verificações de qualquer gravação, pelo que é recusado quando a versão já não as passa, por exemplo quando uma tabela que lê já não existe. Fica ativo de imediato, e restaurar uma versão de um indicador retirado volta a pôr o indicador em serviço. Consulte [Histórico de versões](/pt-pt/guides/projects/managing-projects/#histórico-de-versões) para ver o que mostra uma versão e o que faz um restauro.
+
+Para duplicar um indicador, passe `clone_from` com o seu id a `metric_upsert` ou `POST /rest/v1/analyze/metric/definition`. A cópia chama-se *Nome (copy)*, ou *Nome (copy 2)* e assim sucessivamente, tem a mesma definição, o mesmo memorando e os mesmos sinónimos, e fica ativa de imediato. Apenas os Arquitetos do projeto veem as versões de um indicador, restauram uma ou duplicam um indicador.
 
 ## Através de MCP e da API REST
 
@@ -248,7 +254,9 @@ Retirar um indicador tira-o de serviço definitivamente: quem lê o projeto deix
 | Definir ou editar | `metric_upsert` | `POST` / `PUT /rest/v1/analyze/metric/definition` |
 | Retirar | `metric_review` com `action: retire` | `POST /rest/v1/analyze/metric/retire` |
 | Executar | `metric_run` com `group_by`, `filters` e, opcionalmente, `period` (`{year, quarter or period, to_date, trailing}`), `compare`, `share`, `top`, `cumulative` e `max_rows`; um resultado cortado em `max_rows` inclui `rows_cut: true` | `POST /rest/v1/analyze/metric/run` com os mesmos campos, exceto `max_rows` |
-| Versões anteriores (apenas Arquitetos) | | `GET /rest/v1/analyze/metric/flashback-versions` |
+| Versões anteriores, comparar duas, indicadores eliminados (apenas Arquitetos) | `metric_versions` com `list`, `diff` ou `list_deleted` | `GET /rest/v1/analyze/metric/flashback-versions`, `flashback-diff` ou `flashback-deleted` |
+| Restaurar, reter ou libertar uma versão (apenas Arquitetos) | `metric_versions` com `restore`, `hold` ou `release` | `PUT /rest/v1/analyze/metric/flashback-restore`, `flashback-hold` ou `flashback-release` |
+| Duplicar (apenas Arquitetos) | `metric_upsert` com `clone_from` | `POST /rest/v1/analyze/metric/definition` com `clone_from` |
 
 `metric_upsert` recebe um `spec` de `{name, memo, synonyms, definition}` e aceita `dry_run` para verificar uma definição sem a guardar. A `definition` de um indicador base é `{source, joins, measure, filters, grain, dimensions, scenario, time}`, com `dimensions` como `{<breakdown column>: <dimension id>}`, `measure` como `{agg, column}` ou `{agg: "weighted_avg", column, weight}`, `scenario` como `{column, actual, budget}` e `time` como `{column, fiscal_year_start, fiscal_year_label}` ou `{year_column, period_column, periods_per_year}`. A `definition` de um indicador derivado é `{kind, op, inputs, factor}`; as suas colunas de decomposição calculadas regressam como `grain` junto da definição.
 

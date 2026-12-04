@@ -14,7 +14,7 @@ Eine **Kennzahldefinition** ist eine Geschäftskennzahl, deren Berechnung verein
 Ohne Kennzahldefinition entscheidet ein KI-Assistent, der gefragt wird *„Wie hoch war der Nettoumsatz in EMEA im letzten Quartal?“*, selbst, welche Tabelle, Spalte und Filter er verwendet, und zwei Personen, die dieselbe Frage stellen, erhalten womöglich zwei verschiedene Zahlen. Eine Kennzahldefinition nimmt dem Assistenten diese Entscheidung ab. Ein Projekt-Architect schreibt die Definition einmal, und ab dem Moment, in dem sie gespeichert ist, berechnet der Assistent den Wert genau so, wie er festgelegt wurde.
 
 <Aside>
-Kennzahldefinitionen werden über einen per [MCP](../getting-started/) verbundenen KI-Assistenten oder über die REST-API verwaltet; in PlaidCloud gibt es dafür noch keinen Bildschirm. Kennzahlen stehen dem integrierten [KI-Assistenten](/de/guides/ai-assistant/weave-tab/#weave-ai-chat) von PlaidCloud und jedem über MCP verbundenen Assistenten zur Verfügung. Der integrierte Assistent kann Kennzahlen finden und berechnen, aber nicht erstellen, bearbeiten oder stilllegen.
+Kennzahldefinitionen werden über einen per [MCP](../getting-started/) verbundenen KI-Assistenten oder über die REST-API verwaltet; in PlaidCloud gibt es noch keinen Bildschirm, um sie zu definieren oder zu bearbeiten. Kennzahlen stehen dem integrierten [KI-Assistenten](/de/guides/ai-assistant/weave-tab/#weave-ai-chat) von PlaidCloud und jedem über MCP verbundenen Assistenten zur Verfügung. Der integrierte Assistent kann Kennzahlen finden und berechnen, aber nicht erstellen, bearbeiten oder stilllegen.
 </Aside>
 
 **Architects**: Beginnen Sie bei [Kennzahl definieren](#kennzahl-definieren). **Analysten**: Beginnen Sie bei [Nach einer Kennzahl fragen](#nach-einer-kennzahl-fragen).
@@ -236,7 +236,13 @@ Das `prior` einer Definition enthält eine Messgröße und Filter, die ein Zeitv
 
 ## Kennzahl stilllegen
 
-Das Stilllegen nimmt eine Kennzahl endgültig außer Betrieb: Wer das Projekt liest, sieht sie nicht mehr, Architects sehen sie als stillgelegt markiert mit ihrem Verlauf, und sie kann nicht mehr bearbeitet oder ausgeführt werden. Ein Architect legt sie still, indem er den Assistenten darum bittet oder `POST /rest/v1/analyze/metric/retire` verwendet. Eine Kennzahl, aus der eine abgeleitete Kennzahl aufgebaut ist, kann nicht stillgelegt werden, bis diese abgeleitete Kennzahl stillgelegt oder eine Version davon gespeichert wird, die diese Eingabe nicht mehr verwendet. Um eine stillgelegte Kennzahl zu ersetzen, definieren Sie eine neue.
+Das Stilllegen nimmt eine Kennzahl außer Betrieb: Wer das Projekt liest, sieht sie nicht mehr, Architects sehen sie als stillgelegt markiert mit ihrem Verlauf, und sie kann nicht mehr bearbeitet oder ausgeführt werden. Das Wiederherstellen einer ihrer Versionen setzt sie wieder in Betrieb (siehe [Verlauf, Wiederherstellen und Duplizieren](#verlauf-wiederherstellen-und-duplizieren)). Ein Architect legt sie still, indem er den Assistenten darum bittet oder `POST /rest/v1/analyze/metric/retire` verwendet. Eine Kennzahl, aus der eine abgeleitete Kennzahl aufgebaut ist, kann nicht stillgelegt werden, bis diese abgeleitete Kennzahl stillgelegt oder eine Version davon gespeichert wird, die diese Eingabe nicht mehr verwendet. Um eine stillgelegte Kennzahl zu ersetzen, definieren Sie eine neue.
+
+## Verlauf, Wiederherstellen und Duplizieren
+
+Ein Projekt-Architect hat **Verlauf** im Fenster, das die Zahlen einer Kennzahl zeigt. Er listet die gespeicherten Versionen der Definition auf, mit wem sie gespeichert hat und den Feldern, die sie geändert hat, vergleicht zwei Versionen und stellt eine wieder her. Eine Wiederherstellung wird als neue Version gespeichert, mit denselben Prüfungen wie jedes Speichern, und wird daher abgelehnt, wenn die Version sie nicht mehr besteht, zum Beispiel wenn eine Tabelle, die sie liest, nicht mehr existiert. Sie ist sofort aktiv, und das Wiederherstellen einer Version einer stillgelegten Kennzahl setzt die Kennzahl wieder in Betrieb. Was eine Version zeigt und was eine Wiederherstellung bewirkt, steht unter [Versionsverlauf](/de/guides/projects/managing-projects/#versionsverlauf).
+
+Um eine Kennzahl zu duplizieren, übergeben Sie `clone_from` mit ihrer ID an `metric_upsert` oder `POST /rest/v1/analyze/metric/definition`. Die Kopie heißt *Name (copy)* oder *Name (copy 2)* und so weiter, hat dieselbe Definition, Notiz und dieselben Synonyme und ist sofort aktiv. Nur Projekt-Architects sehen die Versionen einer Kennzahl, stellen eine wieder her oder duplizieren eine Kennzahl.
 
 ## Über MCP und die REST-API
 
@@ -248,7 +254,9 @@ Das Stilllegen nimmt eine Kennzahl endgültig außer Betrieb: Wer das Projekt li
 | Definieren oder bearbeiten | `metric_upsert` | `POST` / `PUT /rest/v1/analyze/metric/definition` |
 | Stilllegen | `metric_review` mit `action: retire` | `POST /rest/v1/analyze/metric/retire` |
 | Ausführen | `metric_run` mit `group_by`, `filters` und den optionalen `period` (`{year, quarter or period, to_date, trailing}`), `compare`, `share`, `top`, `cumulative` und `max_rows`; ein bei `max_rows` abgeschnittenes Ergebnis enthält `rows_cut: true` | `POST /rest/v1/analyze/metric/run` mit denselben Feldern außer `max_rows` |
-| Frühere Versionen (nur Architects) | | `GET /rest/v1/analyze/metric/flashback-versions` |
+| Frühere Versionen, Vergleich zweier Versionen, gelöschte Kennzahlen (nur Architects) | `metric_versions` mit `list`, `diff` oder `list_deleted` | `GET /rest/v1/analyze/metric/flashback-versions`, `flashback-diff` oder `flashback-deleted` |
+| Eine Version wiederherstellen, festhalten oder freigeben (nur Architects) | `metric_versions` mit `restore`, `hold` oder `release` | `PUT /rest/v1/analyze/metric/flashback-restore`, `flashback-hold` oder `flashback-release` |
+| Duplizieren (nur Architects) | `metric_upsert` mit `clone_from` | `POST /rest/v1/analyze/metric/definition` mit `clone_from` |
 
 `metric_upsert` nimmt eine `spec` aus `{name, memo, synonyms, definition}` entgegen und akzeptiert `dry_run`, um eine Definition zu prüfen, ohne sie zu speichern. Die `definition` einer Basiskennzahl ist `{source, joins, measure, filters, grain, dimensions, scenario, time}`, wobei `dimensions` als `{<breakdown column>: <dimension id>}`, `measure` als `{agg, column}` oder `{agg: "weighted_avg", column, weight}`, `scenario` als `{column, actual, budget}` und `time` als `{column, fiscal_year_start, fiscal_year_label}` oder `{year_column, period_column, periods_per_year}` angegeben wird. Die `definition` einer abgeleiteten Kennzahl ist `{kind, op, inputs, factor}`; ihre berechneten Aufschlüsselungsspalten kommen als `grain` neben der Definition zurück.
 

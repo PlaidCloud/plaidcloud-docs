@@ -14,7 +14,7 @@ Uma **definição de métrica** é um número de negócio cujo cálculo foi acor
 Sem uma definição, um assistente de IA que recebe a pergunta *"qual foi a receita líquida na EMEA no último trimestre?"* decide por conta própria qual tabela, coluna e filtros usar, e duas pessoas que fazem a mesma pergunta podem obter números diferentes. Uma definição de métrica tira essa decisão das mãos do assistente. Um Arquiteto do projeto escreve a definição uma única vez e, a partir do momento em que ela é salva, o assistente calcula o valor exatamente como foi escrito.
 
 <Aside>
-As definições de métricas são gerenciadas por meio de um assistente de IA conectado via [MCP](../getting-started/), ou pela API REST; ainda não há uma tela para elas no PlaidCloud. As métricas estão disponíveis para o [assistente de IA](/pt-br/guides/ai-assistant/weave-tab/#chat-do-weave-ai) integrado do PlaidCloud e para qualquer assistente conectado via MCP. O assistente integrado pode encontrar e calcular métricas, mas não pode criá-las, editá-las nem desativá-las.
+As definições de métricas são gerenciadas por meio de um assistente de IA conectado via [MCP](../getting-started/), ou pela API REST; ainda não há uma tela para defini-las ou editá-las no PlaidCloud. As métricas estão disponíveis para o [assistente de IA](/pt-br/guides/ai-assistant/weave-tab/#chat-do-weave-ai) integrado do PlaidCloud e para qualquer assistente conectado via MCP. O assistente integrado pode encontrar e calcular métricas, mas não pode criá-las, editá-las nem desativá-las.
 </Aside>
 
 **Arquitetos**: comecem em [Definir uma métrica](#definir-uma-métrica). **Analistas**: comecem em [Perguntar sobre uma métrica](#perguntar-sobre-uma-métrica).
@@ -236,7 +236,13 @@ O `prior` de uma definição contém uma medida e filtros que uma comparação d
 
 ## Desativar uma métrica
 
-Desativar uma métrica a retira de serviço definitivamente: quem lê o projeto deixa de vê-la, os Arquitetos a veem marcada como desativada, com seu histórico, e ela não pode mais ser editada nem executada. Um Arquiteto desativa uma pedindo ao assistente, ou com `POST /rest/v1/analyze/metric/retire`. Uma métrica a partir da qual uma métrica derivada é construída não pode ser desativada até que essa métrica derivada seja desativada, ou até que seja salva uma versão dela que não use mais essa entrada. Para substituir uma métrica desativada, defina uma nova.
+Desativar uma métrica a retira de serviço: quem lê o projeto deixa de vê-la, os Arquitetos a veem marcada como desativada, com seu histórico, e ela não pode mais ser editada nem executada. Restaurar uma de suas versões a devolve ao serviço (consulte [Histórico, restauração e duplicação](#histórico-restauração-e-duplicação)). Um Arquiteto desativa uma pedindo ao assistente, ou com `POST /rest/v1/analyze/metric/retire`. Uma métrica a partir da qual uma métrica derivada é construída não pode ser desativada até que essa métrica derivada seja desativada, ou até que seja salva uma versão dela que não use mais essa entrada. Para substituir uma métrica desativada, defina uma nova.
+
+## Histórico, restauração e duplicação
+
+Um Arquiteto do projeto tem **Histórico** na janela que mostra os valores de uma métrica. Ele lista as versões salvas da definição, com quem salvou cada uma e os campos que ela alterou, compara duas versões e restaura uma. Uma restauração é salva como uma nova versão pelas mesmas verificações de qualquer salvamento, então é recusada quando a versão não passa mais nelas, por exemplo quando uma tabela que ela lê não existe mais. Ela fica ativa na hora, e restaurar uma versão de uma métrica desativada devolve a métrica ao serviço. Consulte [Histórico de versões](/pt-br/guides/projects/managing-projects/#histórico-de-versões) para ver o que uma versão mostra e o que uma restauração faz.
+
+Para duplicar uma métrica, passe `clone_from` com o id dela para `metric_upsert` ou para `POST /rest/v1/analyze/metric/definition`. A cópia se chama *Nome (copy)*, ou *Nome (copy 2)* e assim por diante, tem a mesma definição, o mesmo memorando e os mesmos sinônimos, e fica ativa na hora. Somente Arquitetos do projeto veem as versões de uma métrica, restauram uma ou duplicam uma métrica.
 
 ## Por meio do MCP e da API REST
 
@@ -248,7 +254,9 @@ Desativar uma métrica a retira de serviço definitivamente: quem lê o projeto 
 | Definir ou editar | `metric_upsert` | `POST` / `PUT /rest/v1/analyze/metric/definition` |
 | Desativar | `metric_review` com `action: retire` | `POST /rest/v1/analyze/metric/retire` |
 | Executar | `metric_run` com `group_by`, `filters` e os opcionais `period` (`{year, quarter or period, to_date, trailing}`), `compare`, `share`, `top`, `cumulative` e `max_rows`; um resultado cortado em `max_rows` traz `rows_cut: true` | `POST /rest/v1/analyze/metric/run` com os mesmos campos, exceto `max_rows` |
-| Versões anteriores (somente Arquitetos) | | `GET /rest/v1/analyze/metric/flashback-versions` |
+| Versões anteriores, comparação de duas versões, métricas excluídas (somente Arquitetos) | `metric_versions` com `list`, `diff` ou `list_deleted` | `GET /rest/v1/analyze/metric/flashback-versions`, `flashback-diff` ou `flashback-deleted` |
+| Restaurar, reter ou liberar uma versão (somente Arquitetos) | `metric_versions` com `restore`, `hold` ou `release` | `PUT /rest/v1/analyze/metric/flashback-restore`, `flashback-hold` ou `flashback-release` |
+| Duplicar (somente Arquitetos) | `metric_upsert` com `clone_from` | `POST /rest/v1/analyze/metric/definition` com `clone_from` |
 
 `metric_upsert` recebe um `spec` de `{name, memo, synonyms, definition}` e aceita `dry_run` para verificar uma definição sem salvá-la. A `definition` de uma métrica base é `{source, joins, measure, filters, grain, dimensions, scenario, time}`, com `dimensions` como `{<breakdown column>: <dimension id>}`, `measure` como `{agg, column}` ou `{agg: "weighted_avg", column, weight}`, `scenario` como `{column, actual, budget}` e `time` como `{column, fiscal_year_start, fiscal_year_label}` ou `{year_column, period_column, periods_per_year}`. A `definition` de uma métrica derivada é `{kind, op, inputs, factor}`; suas colunas de detalhamento calculadas voltam como `grain` ao lado da definição.
 
