@@ -139,9 +139,11 @@ REST API에서는 `definition`이 입력을 ID로 지정하며, ID는 `metric_fi
 
 > *"FY26 지역별 순매출은 얼마였나요?"*
 
-어시스턴트는 이름이나 동의어 중 하나로 지표를 인식하고(조회는 대소문자를 무시하고 이름의 일부와도 일치하므로 *revenue*로 *Net Revenue*를 찾을 수 있습니다), 질문에서 세분화 기준과 필터를 가져와 정의를 실행합니다. 질문은 지표의 세분화 열로만 그룹화하거나 필터링할 수 있으며, 그 밖의 항목을 요청하면 추측으로 답하는 대신 거부됩니다. 저장된 이후 테이블에서 열이 사라진 지표도 마찬가지입니다. 이 경우 거부 메시지에 지표와 해당 버전이 표시되며, 아키텍트가 정의를 수정해야 합니다.
+어시스턴트는 이름이나 동의어 중 하나로 지표를 인식하고, 질문에서 세분화 기준과 필터를 가져와 정의를 실행합니다. 조회는 대소문자를 무시하고 이름의 일부와도 일치하므로 *revenue*로 *Net Revenue*를 찾을 수 있으며, 찾은 항목의 순위를 매깁니다. 사용자가 쓴 단어와 같은 이름이나 동의어가 그 단어를 포함하기만 하는 것보다 앞서며, 설명에 사용자의 단어가 모두 들어 있는 지표도 찾습니다. [분석 경로](../analysis-paths/)에서는 경로의 테이블을 읽는 지표가 똑같이 잘 맞는 항목 중 가장 앞에 옵니다. 둘 이상의 지표가 똑같이 잘 맞거나, 가장 잘 맞는 것이 경로에 없지만 경로에 있는 지표가 거의 똑같이 잘 맞으면, 어시스턴트는 최대 10개를 제시하며 어느 지표를 의미했는지 묻고 사용자가 답하기 전에는 어느 것도 실행하지 않도록 설정되어 있습니다. 질문은 지표의 세분화 열로만 그룹화하거나 필터링할 수 있으며, 그 밖의 항목을 요청하면 추측으로 답하는 대신 거부됩니다. 저장된 이후 테이블에서 열이 사라진 지표도 마찬가지입니다. 이 경우 거부 메시지에 지표와 해당 버전이 표시되며, 아키텍트가 정의를 수정해야 합니다.
 
-**질문의 단어는 차원을 통해 열의 값이 됩니다.** 아키텍트가 세분화 열을 차원에 연결해 두었거나 열 또는 열의 [프로젝트 요소](/ko/guides/projects/data-model/)에 차원이 있으면 어시스턴트는 질문의 단어를 해당 차원의 멤버 이름 및 별칭과 대소문자를 무시하고 대조합니다. 하나의 멤버를 가리키는 단어는 그 멤버의 값이 됩니다. 리프는 자기 자신이 값이고, *EMEA* 같은 상위 멤버는 자기 자신과 그 아래의 모든 멤버로 확장되므로, "EMEA의 순매출"은 EMEA의 모든 지역은 물론 연결 상위 엔터티가 자회사의 행과 별도로 자체 행을 보유하는 것처럼 EMEA 자체 아래에 보관된 행으로도 필터링됩니다. 어떤 멤버도 가리키지 않거나 둘 이상을 가리키는 단어(*Seaboard*가 두 멤버의 별칭일 수 있음)이면서 그중 어느 것도 사용자가 쓴 표기와 정확히 일치하지 않으면, 어시스턴트가 사용자에게 되물을 후보 목록으로 반환됩니다. 어시스턴트가 대신 하나를 고르는 일은 없습니다. 차원에서 단어를 조회하려면 PlaidCloud의 다른 곳에서 차원을 읽을 때와 마찬가지로 차원을 읽을 권한이 필요합니다. 지표가 연결한 차원이 열 자체의 차원보다 우선하며, 보도록 허용되지 않은 차원은 사용되지 않고, 볼 수 있는 차원이 전혀 없는 열은 *column 'region' has no dimension. Set one on the column or on its element.* 메시지와 함께 거부됩니다.
+**질문의 단어는 차원을 통해 열의 값이 됩니다.** 아키텍트가 세분화 열을 차원에 연결해 두었거나 열 또는 열의 [프로젝트 요소](/ko/guides/projects/data-model/)에 차원이 있으면 어시스턴트는 질문의 단어를 해당 차원의 멤버 이름 및 별칭과 대소문자를 무시하고 대조합니다. 단어는 차원의 각 계층에서 조회되므로, 엔터티의 Data Foundation `countries` 계층에 있는 국가처럼 대체 계층의 멤버를 단어가 가리킬 수 있습니다. 하나의 멤버를 가리키는 단어는 그 멤버의 값이 됩니다. 리프는 자기 자신이 값이고, *EMEA* 같은 상위 멤버는 자기 자신과 한 계층에서 그 아래에 있는 모든 멤버(멤버가 기본 계층에 있으면 기본 계층)로 확장되므로, "EMEA의 순매출"은 EMEA의 모든 지역은 물론 연결 상위 엔터티가 자회사의 행과 별도로 자체 행을 보유하는 것처럼 EMEA 자체 아래에 보관된 행으로도 필터링됩니다. 어떤 멤버도 가리키지 않거나 둘 이상을 가리키는 단어(*Seaboard*가 두 멤버의 별칭일 수 있음)이면서 그중 어느 것도 사용자가 쓴 표기와 정확히 일치하지 않으면, 어시스턴트가 사용자에게 되물을 후보 목록으로 반환됩니다. 어시스턴트가 대신 하나를 고르는 일은 없습니다. 차원에서 단어를 조회하려면 PlaidCloud의 다른 곳에서 차원을 읽을 때와 마찬가지로 차원을 읽을 권한이 필요합니다. 지표가 연결한 차원이 열 자체의 차원보다 우선하며, 보도록 허용되지 않은 차원은 사용되지 않고, 볼 수 있는 차원이 전혀 없는 열은 *column 'region' has no dimension. Set one on the column or on its element.* 메시지와 함께 거부됩니다.
+
+**빈 답변에는 이유가 표시됩니다.** 지표가 제공할 값이 없으면 답변은 사용자의 행 액세스 권한 기준으로 집계한 이유를 알려 줍니다(예: *이 지표와 일치하는, 볼 수 있는 행이 없습니다*). 지표가 합산하거나 필터링하는 열에 사용자가 볼 수 있는 행에서 값이 없거나, 사용자가 볼 수 있는 어떤 행도 조건(필터, 시나리오 또는 기간)을 충족하지 않거나, 조건을 충족하는 행에 합산할 값이 없는 경우도 이유가 될 수 있습니다. 이유는 MCP 또는 REST API로 실행할 때 함께 제공되며, Weave는 지표 카드에 표시합니다. 이전 버전을 읽을 때(`as_of`)는 제공되지 않습니다.
 
 어시스턴트가 사용하는 결과에는 지표와 그 버전이 명시되고 행 접근 권한이 적용되었는지 표시됩니다. 답변에 어떤 지표를 사용했는지 나와 있지 않으면 물어보십시오. PlaidCloud 기본 제공 AI 어시스턴트에서는 수치가 ✓ 표시가 있는 별도 카드에 나타납니다. [지표에서 가져온 수치](/ko/guides/ai-assistant/weave-tab/#지표의-수치)를 참조하십시오. PlaidCloud가 AI 답변에 등급을 매기고 주의 사항을 덧붙이는 방식에 대한 전반적인 내용은 [신뢰할 수 있는 답변](../honest-answers/)을 참조하십시오.
 
@@ -249,12 +251,12 @@ REST API에서는 `definition`이 입력을 ID로 지정하며, ID는 `metric_fi
 
 | 작업 | MCP 도구 | REST |
 |---|---|---|
-| 프로젝트의 지표를 전체 정의와 함께 나열합니다. `q`는 이름이나 동의어에 해당 문자열이 포함된 지표만 남깁니다 | `metric_find` | `GET /rest/v1/analyze/metric/definitions?project_id=&q=` |
+| 프로젝트의 지표를 전체 정의와 함께 나열합니다. `q`는 그 문자열이 지정하는 지표를 가장 잘 맞는 순서로 남기고, `analysis_path`(경로의 id 또는 이름)는 경로의 테이블을 읽는 지표를 똑같이 잘 맞는 항목 중 가장 앞에 둡니다. MCP에서는 `ask`가 질문할 지표를 나열하고, `setup_offer`는 일치하는 지표가 없을 때 프로젝트를 변경할 수 있는 멤버에게 [설정](../analysis-paths/#weave로-설정하기)할 경로와 단어를 알려 주며, `note`는 경로가 프로젝트에 없거나 사용자가 볼 수 없을 때 그 사실을 알려 줍니다 | `metric_find` | `GET /rest/v1/analyze/metric/definitions?project_id=&q=&analysis_path=` |
 | 질문의 단어를 세분화 열의 값으로 변환합니다 | `column`과 `words`가 있는 `metric_values` | `GET /rest/v1/analyze/metric/values?project_id=&metric_id=&column=&words=` |
 | 지표 하나를 읽습니다 | | `GET /rest/v1/analyze/metric/definition?project_id=&metric_id=` |
 | 정의 또는 편집 | `metric_upsert` | `POST` / `PUT /rest/v1/analyze/metric/definition` |
 | 폐기 | `action: retire`가 있는 `metric_review` | `POST /rest/v1/analyze/metric/retire` |
-| 실행 | `group_by`, `filters`, 선택적 `period`(`{year, quarter or period, to_date, trailing}`), `compare`, `share`, `top`, `cumulative`, `max_rows`가 있는 `metric_run`. `max_rows`에서 잘린 결과에는 `rows_cut: true`가 포함됩니다 | `max_rows`를 제외한 같은 필드가 있는 `POST /rest/v1/analyze/metric/run` |
+| 실행 | `group_by`, `filters`, 선택적 `period`(`{year, quarter or period, to_date, trailing}`), `compare`, `share`, `top`, `cumulative`, `max_rows`가 있는 `metric_run`. `max_rows`에서 잘린 결과에는 `rows_cut: true`가, 비어 있는 결과에는 `why_empty`가 포함됩니다 | `max_rows`를 제외한 같은 필드가 있는 `POST /rest/v1/analyze/metric/run` |
 | 이전 버전, 두 버전 비교, 삭제된 지표(아키텍트 전용) | `list`, `diff` 또는 `list_deleted`가 있는 `metric_versions` | `GET /rest/v1/analyze/metric/flashback-versions`, `flashback-diff` 또는 `flashback-deleted` |
 | 버전 복원, 보류 또는 해제(아키텍트 전용) | `restore`, `hold` 또는 `release`가 있는 `metric_versions` | `PUT /rest/v1/analyze/metric/flashback-restore`, `flashback-hold` 또는 `flashback-release` |
 | 복사본 만들기(아키텍트 전용) | `clone_from`이 있는 `metric_upsert` | `clone_from`이 있는 `POST /rest/v1/analyze/metric/definition` |
