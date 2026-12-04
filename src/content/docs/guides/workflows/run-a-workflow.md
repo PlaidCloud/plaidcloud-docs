@@ -20,28 +20,41 @@ Every run carries an ERP posting mode. To choose one in PlaidCloud, use **Run Wi
 | Mode | What happens |
 |---|---|
 | Live | Posting steps post exactly as they always have. This is the default. |
-| Simulate | Every ERP posting step builds and validates exactly what it would post, then commits nothing and never contacts the ERP. The would-post entries are recorded so you can review them before running live: a **Post Documents** step's in the [Posting Register](/guides/connections/posting-register/) as **Would post** (see [Post Documents to ERP Systems](/guides/connections/post-documents/)), a system's own posting step's in [ERP Post History](/guides/connections/erp-post-history/), marked simulated. |
+| Simulate | Nothing posts. Every ERP posting step builds and validates exactly what it would post, then commits nothing and never sends it to the ERP. Read and extract steps still run against the ERP, and a generic SAP RFC step runs only for the project's [read-only SAP functions](#read-only-sap-functions). The would-post entries are recorded so you can review them before running live: a **Post Documents** step's in the [Posting Register](/guides/connections/posting-register/) as **Would post** (see [Post Documents to ERP Systems](/guides/connections/post-documents/)), a system's own posting step's in [ERP Post History](/guides/connections/erp-post-history/), marked simulated. |
 | Off | Posting steps are skipped entirely. |
 
-A project also carries its own posting mode cap, set through the project API or the assistant by any member with write access to an unlocked project. The cap only ever makes a run safer, never more permissive: a run's effective mode is the more restrictive of the mode you chose and the project's cap, so a project capped to Simulate stays simulated even if you start the run as Live.
+A project also carries its own posting mode cap: **Posting mode** under **ERP posting** on the project's **Data & connections** page, also set through the project API or the assistant. Any member with write access to an unlocked project can change it; on a project with row access, only a project Architect or a tenant admin can. The cap only ever makes a run safer, never more permissive: a run's effective mode is the more restrictive of the mode you chose and the project's cap, so a project capped to Simulate stays simulated even if you start the run as Live.
 
 A [scheduled event](/administration/scheduled-events/event-scheduler/#erp-posting-mode) keeps its own posting mode, so a schedule set to Simulate runs simulated every time it fires.
 
 The mode carries through everything the run touches. A sub-workflow, a macro, and a **Run Model**, **Conditional Run Model**, or **Loop Model** step all inherit the parent run's mode, and so does a run you [resume](#pause-stop-and-resume) after a stop — a simulated run can't post for real anywhere inside itself.
 
 :::caution
-SAP posting, SAP attachment, and generic SAP RFC steps don't dry-run. Under Simulate or Off they're skipped outright, because SAP's own test flags still open a real connection to SAP — skipping the step is the only way a simulated run never reaches SAP.
+SAP posting, SAP attachment, and generic SAP RFC steps don't dry-run. Under Simulate or Off they're skipped outright, because SAP's own test flags still open a real connection to SAP — skipping the step is the only way a simulated run never posts to SAP. The one exception is a generic SAP RFC step under Simulate that calls one of the project's read-only SAP functions.
 :::
 
 :::note
 An individual ERP posting step also carries its own Validate Only setting (labeled Preview or Test Only Mode on some steps), independent of the run's posting mode above. The step editor always saves this explicitly. A step configuration written another way — the REST API, MCP, or a workflow bundle import — that leaves the setting out entirely now also defaults to a preview rather than a live post. The **Post Documents** step has no such setting: the run's mode and its system's own mode decide whether it posts — see [Post Documents to ERP Systems](/guides/connections/post-documents/).
 :::
 
+### Read-Only SAP Functions
+
+A project can list SAP functions that only read data, so its Simulate runs still call them for real. Every other generic SAP RFC step is skipped under Simulate with a message that names its function and says to add it under **Data & connections** → **Read-only SAP functions** if it only reads data.
+
+To list them, open the project's home page, go to **Data & connections**, and under **ERP posting** enter the names in **Read-only SAP functions**, one per line. The field is hidden while the project's **Posting mode** is Off, because Off calls no SAP function.
+
+- A name must be an SAP function name: letters, digits and `_`, after an optional `/NAMESPACE/`. Names are saved in upper case, and a step's function name, with its variables filled in, must match one exactly.
+- Functions that run transactions, start background jobs or reports, fill batch-input sessions, commit or roll back work, or read whole tables generically can't be listed, such as `BAPI_TRANSACTION_COMMIT`, `ABAP4_CALL_TRANSACTION`, `JOB_SUBMIT` and `RFC_READ_TABLE2`. A listed function is checked again each time a Simulate run calls it.
+- Only a person can change the list, not Weave, an AI agent or a service account, and only while the project is unlocked. A Manager or an Architect can change it; on a project with row access, only a project Architect or a tenant admin can. Each change is recorded in the Security Log.
+- A copy or an archive of the project doesn't carry the list, and restoring a version of the project keeps its current list.
+
+List only functions that never change data in SAP. The names that are refused are the ones known to change data or run other code; a function that saves its own changes isn't caught by its name.
+
 ## Authorize the Project to Post
 
 A workflow run posts to an ERP as the project, not as the person who started it. Before a run can post, the project needs an authorization for each ERP connection and environment its posting steps use. Without one, the step fails with "This project isn't authorized to post to connection …", naming the connection and environment. The **Call SAP Financial Document Attachment**, **Call SAP Master Data Table RFC** and **Call SAP RFC** steps don't need one.
 
-To authorize a project, open its home page and select **ERP Write Authorizations** under **ERP Posting**. Each row is one connection in one environment. Tick **Authorized** to let the project post there, or clear it to stop. **Authorized By** and **Authorized At** show who last authorized it and when.
+To authorize a project, open its home page, go to **Data & connections**, and select **Manage authorizations ›** beside **Write authorizations** under **ERP posting**. The **ERP Write Authorizations** window opens. Each row is one connection in one environment. Tick **Authorized** to let the project post there, or clear it to stop. **Authorized By** and **Authorized At** show who last authorized it and when.
 
 - The button is shown to the project's Architects and to workspace admins, but only an Architect can change an authorization, and only while the project is unlocked. A workspace admin who isn't an Architect can add themselves as one first.
 - Selecting a row to authorize or clear it doesn't reload the list: the scroll position and any column sort you chose stay where they are. The window can be resized, and the note about public projects wraps in full.
