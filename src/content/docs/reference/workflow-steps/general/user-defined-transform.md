@@ -51,6 +51,7 @@ A UDF's code runs with a credential limited to its project. With it, the code ca
 - read a connection's passwords, tokens or keys;
 - read a registered system's secret, or register a system;
 - change a connection, or send a job to a PlaidLink agent;
+- create or import a project, or create, move, copy or delete a folder of projects;
 - manage workspace members.
 
 Besides a public connection, the code can use only the Git connection its own step reads code from, and only while the person who last saved the step may use it (see [Who a Step Uses a Connection As](/guides/connections/create-connection/#who-a-step-uses-a-connection-as)); any other connection is refused with "You do not have access to connection …."

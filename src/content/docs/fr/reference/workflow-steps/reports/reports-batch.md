@@ -26,6 +26,10 @@ Le nom de chaque source et de chaque colonne du lot doit être renseigné, uniqu
 
 Si vous enregistrez avec une table source de lot choisie mais un mappage de lot vide, le mappage est rempli à partir de cette table, comme le ferait Populate.
 
+## Ce qu'un modèle ne peut pas exécuter
+
+Un modèle ne peut pas exécuter de code, écrire un fichier ni lire une entité externe : l'étape omet ces éléments et se termine avec un avertissement, comme pour [Report Single](/fr/reference/workflow-steps/reports/report-single/#ce-quun-modèle-ne-peut-pas-exécuter) (étape).
+
 
 ## Table de lot vide
 

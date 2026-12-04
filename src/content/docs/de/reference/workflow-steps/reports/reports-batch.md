@@ -27,6 +27,11 @@ Jeder Quell- und Stapelspaltenname muss angegeben, eindeutig und von der Vorlage
 Wird gespeichert, obwohl eine Stapelquelltabelle gewählt, die Stapelzuordnung aber leer ist, füllt der Schritt die Zuordnung aus dieser Tabelle, so wie es Populate täte.
 
 
+## Was eine Vorlage nicht ausführen kann
+
+Eine Vorlage kann weder Code ausführen noch eine Datei schreiben noch eine externe Entität lesen: Der Schritt lässt diese Teile weg und endet mit einer Warnung, wie bei [Report Single](/de/reference/workflow-steps/reports/report-single/#was-eine-vorlage-nicht-ausführen-kann).
+
+
 ## Leere Stapeltabelle
 
 Hat die Stapelquelltabelle keine Zeilen, wird der Schritt erfolgreich mit einer Warnung beendet, die die Stapeltabelle nennt, und es werden keine Berichte erzeugt.

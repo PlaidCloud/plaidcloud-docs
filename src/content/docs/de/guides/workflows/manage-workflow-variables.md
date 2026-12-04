@@ -35,3 +35,5 @@ Schreiben Sie den Namen einer Variablen in geschweiften Klammern, etwa `{region}
 - Ein einzelnes `{}` wird weggelassen.
 
 Dieselben Regeln füllen den Namen, den jede Tabelle erhält, wenn Sie eine Tabelle über die API aufteilen.
+
+Liest ein Schritt, der eine Verbindung verwendet, eine Variable in seinen Einstellungen, muss auch die Person, die den Wert der Variablen gewählt hat, diese Verbindung verwenden dürfen. Siehe [Als wer ein Schritt eine Verbindung verwendet](/de/guides/connections/create-connection/#als-wer-ein-schritt-eine-verbindung-verwendet).

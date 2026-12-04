@@ -30,6 +30,19 @@ RML 템플릿은 레이아웃(페이지 크기, 글꼴, 고정 텍스트, 테이
 - **템플릿이 예약한 단어가 아니어야 합니다** — `True`, `False`, `None`, `true`, `false`, `none`, `not`, `self`는 데이터가 아닌 다른 것으로 읽힙니다. *Source name 'self' is a word the template reserves, so it can't be read as a name.*
 
 
+## 템플릿이 실행할 수 없는 것
+
+템플릿은 코드를 실행하거나, 파일을 쓰거나, 외부 엔터티를 읽을 수 없습니다. 템플릿에 이 중 하나라도 있으면 단계는 해당 부분을 제외하고 보고서를 렌더링하며, 템플릿과 제외된 내용을 명시한 경고와 함께 완료됩니다. *Report template … rendered without …: a template cannot run code, write a file or read an external entity.*
+
+- `plugInFlowable`, `plugInGraphic`, `evalString` 요소.
+- `logConfig`, 그리고 그 로그에 기록하는 `log`, `debug`, `info`, `warning`, `error`, `critical` 요소.
+- 이미지나 글꼴처럼, 파일이 Python 패키지 안의 `[package]/path` 형태로 지정된 요소.
+- 형식을 지정하지 않고 Python 객체를 지정하는 `labelTextFormat`: 차트의 축 레이블에는 기본 형식이 사용됩니다.
+- 비어 있는 것으로 읽히는 외부 엔터티. 템플릿이 직접 선언한 엔터티는 계속 확장됩니다.
+
+경고를 없애려면 템플릿에서 이들을 제거하십시오.
+
+
 ## 예제
 
 아직 예제가 없습니다...

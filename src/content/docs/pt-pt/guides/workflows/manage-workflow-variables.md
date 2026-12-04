@@ -35,3 +35,5 @@ Escreva o nome de uma variável entre chavetas, como `{region}`, na maioria das 
 - Um `{}` isolado é omitido.
 
 As mesmas regras preenchem o nome que cada tabela recebe quando divide uma tabela através da API.
+
+Quando um passo que utiliza uma ligação lê uma variável nas suas definições, quem escolheu o valor da variável também tem de poder utilizar essa ligação. Consulte [Em nome de quem um passo utiliza uma ligação](/pt-pt/guides/connections/create-connection/#em-nome-de-quem-um-passo-utiliza-uma-ligação).

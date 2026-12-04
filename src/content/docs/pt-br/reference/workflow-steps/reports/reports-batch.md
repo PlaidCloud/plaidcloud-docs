@@ -27,6 +27,11 @@ Todo nome de fonte e de coluna do lote deve ser informado, exclusivo e legível 
 Salvar com uma tabela de origem do lote escolhida, mas com o mapeamento do lote vazio, preenche o mapeamento a partir dessa tabela, como Populate faria.
 
 
+## O Que um Modelo Não Pode Executar
+
+Um modelo não pode executar código, gravar um arquivo nem ler uma entidade externa: a etapa deixa essas partes de fora e termina com um aviso, como em [Report Single](/pt-br/reference/workflow-steps/reports/report-single/#o-que-um-modelo-não-pode-executar).
+
+
 ## Tabela de Lote Vazia
 
 Quando a tabela de origem do lote não tem linhas, a etapa termina com sucesso, com um aviso que nomeia a tabela do lote, e nenhum relatório é produzido.

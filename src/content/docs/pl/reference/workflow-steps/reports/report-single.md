@@ -30,6 +30,19 @@ Każda nazwa źródła i stałej musi być:
 - **Nie słowem zastrzeżonym przez szablon** — `True`, `False`, `None`, `true`, `false`, `none`, `not` i `self` są odczytywane jako coś innego niż Twoje dane: *Source name 'self' is a word the template reserves, so it can't be read as a name.*
 
 
+## Czego szablon nie może uruchomić
+
+Szablon nie może uruchamiać kodu, zapisywać plików ani odczytywać zewnętrznych encji. Gdy szablon zawiera cokolwiek z tego, krok renderuje raport bez tych elementów i kończy się ostrzeżeniem, które wskazuje szablon i to, co pominięto: *Report template … rendered without …: a template cannot run code, write a file or read an external entity.*
+
+- Elementy `plugInFlowable`, `plugInGraphic` i `evalString`.
+- `logConfig` oraz elementy `log`, `debug`, `info`, `warning`, `error` i `critical`, które zapisują do jego dziennika.
+- Element, na przykład obraz lub czcionka, którego plik jest wskazany wewnątrz pakietu Pythona jako `[package]/path`.
+- `labelTextFormat`, który wskazuje obiekt Pythona zamiast podawać format: etykiety osi wykresu używają formatu domyślnego.
+- Encja zewnętrzna, która jest odczytywana jako pusta. Encje, które szablon sam deklaruje, nadal są rozwijane.
+
+Usuń je z szablonu, aby usunąć ostrzeżenie.
+
+
 ## Przykłady
 
 Brak przykładów...

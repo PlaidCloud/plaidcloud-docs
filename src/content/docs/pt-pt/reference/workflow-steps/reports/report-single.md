@@ -30,6 +30,19 @@ Todos os nomes de origens e constantes têm de ser:
 - **Não ser uma palavra reservada pelo modelo** — `True`, `False`, `None`, `true`, `false`, `none`, `not` e `self` são lidas como algo diferente dos seus dados: *Source name 'self' is a word the template reserves, so it can't be read as a name.*
 
 
+## O que um modelo não consegue executar
+
+Um modelo não consegue executar código, escrever um ficheiro nem ler uma entidade externa. Quando um modelo tem algum destes elementos, o passo produz o relatório sem eles e termina com um aviso que indica o modelo e o que foi omitido: *Report template … rendered without …: a template cannot run code, write a file or read an external entity.*
+
+- Elementos `plugInFlowable`, `plugInGraphic` e `evalString`.
+- `logConfig`, e os elementos `log`, `debug`, `info`, `warning`, `error` e `critical` que escrevem no seu registo.
+- Um elemento, como uma imagem ou um tipo de letra, cujo ficheiro é indicado dentro de um pacote Python, como `[package]/path`.
+- Um `labelTextFormat` que indica um objeto Python em vez de um formato: as etiquetas do eixo do gráfico utilizam o formato predefinido.
+- Uma entidade externa, que é lida como vazia. As entidades que o próprio modelo declara continuam a ser expandidas.
+
+Remova-os do modelo para eliminar o aviso.
+
+
 ## Exemplos
 
 Ainda sem exemplos...

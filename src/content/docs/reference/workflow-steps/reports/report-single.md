@@ -29,6 +29,19 @@ Every source and constant name must be:
 - **Not a word the template reserves** — `True`, `False`, `None`, `true`, `false`, `none`, `not` and `self` read as something other than your data: *Source name 'self' is a word the template reserves, so it can't be read as a name.*
 
 
+## What a Template Can't Run
+
+A template can't run code, write a file or read an external entity. When a template has any of these, the step renders the report without them and finishes with a warning that names the template and what was left out: *Report template … rendered without …: a template cannot run code, write a file or read an external entity.*
+
+- `plugInFlowable`, `plugInGraphic` and `evalString` elements.
+- `logConfig`, and the `log`, `debug`, `info`, `warning`, `error` and `critical` elements that write to its log.
+- An element, such as an image or a font, whose file is named inside a Python package, as `[package]/path`.
+- A `labelTextFormat` that names a Python object rather than giving a format: the chart's axis labels use the default format.
+- An external entity, which reads as empty. Entities the template declares itself still expand.
+
+Remove them from the template to clear the warning.
+
+
 ## Examples
 
 No examples yet...

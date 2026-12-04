@@ -52,6 +52,7 @@ Kod UDF działa z poświadczeniem ograniczonym do jej projektu. Dzięki niemu ko
 - odczytywać haseł, tokenów ani kluczy połączenia;
 - odczytywać klucza tajnego zarejestrowanego systemu ani rejestrować systemu;
 - zmieniać połączenia ani wysyłać zadania do agenta PlaidLink;
+- tworzyć ani importować projektu oraz tworzyć, przenosić, kopiować lub usuwać folderu projektów;
 - zarządzać członkami obszaru roboczego.
 
 Oprócz połączenia publicznego kod może używać tylko połączenia Git, z którego odczytuje kod jego własny krok, i to tylko dopóki może z niego korzystać osoba, która ostatnio zapisała krok (zobacz [Jako kto krok używa połączenia](/pl/guides/connections/create-connection/#jako-kto-krok-używa-połączenia)); każde inne połączenie jest odrzucane z komunikatem „Nie masz dostępu do połączenia ….”

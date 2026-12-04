@@ -29,6 +29,18 @@ Le nom de chaque source et de chaque constante doit être :
 - **Lisible par le modèle** : lettres, chiffres et traits de soulignement, en commençant par une lettre ou un trait de soulignement : *Constant name 'fiscal year' can't be read by the template: use letters, digits and underscores, starting with a letter or underscore.*
 - **Différent des mots réservés par le modèle** : `True`, `False`, `None`, `true`, `false`, `none`, `not` et `self` sont interprétés autrement que comme vos données : *Source name 'self' is a word the template reserves, so it can't be read as a name.*
 
+## Ce qu'un modèle ne peut pas exécuter
+
+Un modèle ne peut pas exécuter de code, écrire un fichier ni lire une entité externe. Lorsqu'un modèle en contient, l'étape produit le rapport sans ces éléments et se termine avec un avertissement qui nomme le modèle et ce qui a été omis : *Report template … rendered without …: a template cannot run code, write a file or read an external entity.*
+
+- Les éléments `plugInFlowable`, `plugInGraphic` et `evalString`.
+- `logConfig`, ainsi que les éléments `log`, `debug`, `info`, `warning`, `error` et `critical` qui écrivent dans son journal.
+- Un élément, comme une image ou une police, dont le fichier est nommé à l'intérieur d'un paquet Python, sous la forme `[package]/path`.
+- Un `labelTextFormat` qui nomme un objet Python au lieu de donner un format : les libellés d'axe du graphique utilisent le format par défaut.
+- Une entité externe, qui est lue comme vide. Les entités que le modèle déclare lui-même sont toujours développées.
+
+Retirez-les du modèle pour faire disparaître l'avertissement.
+
 
 ## Exemples
 

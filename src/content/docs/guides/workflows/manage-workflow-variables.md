@@ -34,3 +34,5 @@ Write a variable's name in braces, such as `{region}`, in most steps' text setti
 - A bare `{}` is left out.
 
 The same rules fill the name each table gets when you split a table through the API.
+
+When a step that uses a connection reads a variable in its settings, whoever chose the variable's value must be able to use that connection too. See [Who a Step Uses a Connection As](/guides/connections/create-connection/#who-a-step-uses-a-connection-as).

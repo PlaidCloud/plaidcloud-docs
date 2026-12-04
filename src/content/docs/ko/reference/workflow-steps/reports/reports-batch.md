@@ -27,6 +27,11 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 배치 소스 테이블을 선택했지만 배치 매핑이 비어 있는 상태로 저장하면, 채우기를 실행한 것처럼 해당 테이블에서 매핑이 채워집니다.
 
 
+## 템플릿이 실행할 수 없는 것
+
+템플릿은 코드를 실행하거나, 파일을 쓰거나, 외부 엔터티를 읽을 수 없습니다. [Report Single](/ko/reference/workflow-steps/reports/report-single/#템플릿이-실행할-수-없는-것)과 마찬가지로, 단계는 해당 부분을 제외하고 경고와 함께 완료됩니다.
+
+
 ## 빈 배치 테이블
 
 배치 소스 테이블에 행이 없으면 단계는 배치 테이블을 명시한 경고와 함께 성공적으로 완료되며, 보고서는 생성되지 않습니다.

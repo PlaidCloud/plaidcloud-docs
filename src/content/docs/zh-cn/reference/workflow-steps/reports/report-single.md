@@ -29,6 +29,18 @@ RML 模板定义布局（页面大小、字体、固定文本、表的位置）�
 - **模板可读取**：由字母、数字和下划线组成，并以字母或下划线开头：*Constant name 'fiscal year' can't be read by the template: use letters, digits and underscores, starting with a letter or underscore.*
 - **不是模板保留字**：`True`、`False`、`None`、`true`、`false`、`none`、`not` 和 `self` 会被解读为数据以外的含义：*Source name 'self' is a word the template reserves, so it can't be read as a name.*
 
+## 模板无法运行的内容
+
+模板无法运行代码、写入文件或读取外部实体。当模板包含其中任何一项时，步骤会在渲染报表时略去这些内容，并以警告结束，警告会指出模板以及被略去的内容：*Report template … rendered without …: a template cannot run code, write a file or read an external entity.*
+
+- `plugInFlowable`、`plugInGraphic` 和 `evalString` 元素。
+- `logConfig`，以及写入其日志的 `log`、`debug`、`info`、`warning`、`error` 和 `critical` 元素。
+- 文件名指定在 Python 包内部的元素（例如图像或字体），写法为 `[package]/path`。
+- 指定 Python 对象而不是给出格式的 `labelTextFormat`：图表的坐标轴标签会使用默认格式。
+- 外部实体，其读取结果为空。模板自己声明的实体仍会展开。
+
+从模板中删除它们即可清除警告。
+
 
 ## 示例
 

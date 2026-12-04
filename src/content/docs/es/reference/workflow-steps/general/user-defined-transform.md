@@ -52,6 +52,7 @@ El código de una UDF se ejecuta con una credencial limitada a su proyecto. Con 
 - leer las contraseñas, los tokens ni las claves de una conexión;
 - leer el secreto de un sistema registrado, ni registrar un sistema;
 - cambiar una conexión, ni enviar un trabajo a un agente de PlaidLink;
+- crear ni importar un proyecto, ni crear, mover, copiar o eliminar una carpeta de proyectos;
 - administrar miembros del espacio de trabajo.
 
 Además de una conexión pública, el código solo puede usar la conexión de Git de la que su propio paso lee el código, y solo mientras la persona que guardó el paso por última vez pueda usarla (consulte [Con qué identidad usa un paso una conexión](/es/guides/connections/create-connection/#con-qué-identidad-usa-un-paso-una-conexión)); cualquier otra conexión se rechaza con “No tiene acceso a la conexión …”.
