@@ -9,6 +9,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 ## 步骤
 
 - [归档表](/zh-cn/reference/workflow-steps/export/archive-tables/)
+- [投递文档](/zh-cn/reference/workflow-steps/export/deliver-documents/)——通过电子邮件发送文档，或将文档复制到文档账户，每份只投递一次
 - [Export External Database Tables](/zh-cn/reference/workflow-steps/export/export-external-tables/)
 - [导出 Kafka](/zh-cn/reference/workflow-steps/export/export-kafka/)
 - [导出 MongoDB](/zh-cn/reference/workflow-steps/export/export-mongodb/)
@@ -29,6 +30,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 - [Export to PDF](/zh-cn/reference/workflow-steps/export/export-to-pdf/)
 - [Export To Table Archive](/zh-cn/reference/workflow-steps/export/export-to-table-archive/)
 - [Export To XML](/zh-cn/reference/workflow-steps/export/export-to-xml/)
+- [凭证编号](/zh-cn/reference/workflow-steps/export/number-documents/)——从无间断的系列中为每份凭证分配编号
 - [过账凭证](/zh-cn/reference/workflow-steps/export/post-documents/)——将一个凭证表过账到您已设置的任何 ERP 系统
 - [空间文件导出](/zh-cn/reference/workflow-steps/spatial/spatial-file-export/)
 - [Publish to Tableau](/zh-cn/reference/workflow-steps/export/export-to-tableau/)

@@ -48,6 +48,8 @@ Los pasos de flujo de trabajo son los bloques de construcción de la automatizac
 ### Integraciones empresariales
 
 - [Contabilizar documentos](/es/reference/workflow-steps/export/post-documents/): contabilice desde un solo paso una tabla de diarios, facturas, notas y pagos en cualquier sistema ERP que haya configurado
+- [Numerar documentos](/es/reference/workflow-steps/export/number-documents/): dé a cada documento su número de una serie sin huecos, libere los números de los documentos fallidos o revierta una serie
+- [Entregar documentos](/es/reference/workflow-steps/export/deliver-documents/): envíe documentos por correo electrónico o cópielos en una cuenta de documentos, una sola vez cada uno
 - [Agente](/es/reference/workflow-steps/agent/): operaciones del agente de PlaidLink para recursos locales
 - [NetSuite](/es/reference/workflow-steps/netsuite/): importe saldos, detalle del libro mayor, datos maestros o su propia [consulta SuiteQL](/es/reference/workflow-steps/netsuite/import-suiteql-query/); contabilice asientos de diario en NetSuite
 - [Acumatica](/es/reference/workflow-steps/acumatica/): importe entidades maestras y transaccionales; contabilice transacciones de diario, facturas, facturas de proveedor y pagos

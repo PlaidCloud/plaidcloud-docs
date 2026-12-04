@@ -9,6 +9,7 @@ Etapas de fluxo de trabalho que gravam tabelas de projeto em destinos externos �
 ## Etapas
 
 - [Arquivar tabelas](/pt-br/reference/workflow-steps/export/archive-tables/)
+- [Entregar documentos](/pt-br/reference/workflow-steps/export/deliver-documents/) — envie documentos por e-mail ou copie-os para uma conta de documentos, uma vez cada
 - [Export External Database Tables (etapa)](/pt-br/reference/workflow-steps/export/export-external-tables/)
 - [Exportar Kafka](/pt-br/reference/workflow-steps/export/export-kafka/)
 - [Exportar MongoDB](/pt-br/reference/workflow-steps/export/export-mongodb/)
@@ -29,6 +30,7 @@ Etapas de fluxo de trabalho que gravam tabelas de projeto em destinos externos �
 - [Export to PDF (etapa)](/pt-br/reference/workflow-steps/export/export-to-pdf/)
 - [Export to Table Archive (etapa)](/pt-br/reference/workflow-steps/export/export-to-table-archive/)
 - [Export to XML (etapa)](/pt-br/reference/workflow-steps/export/export-to-xml/)
+- [Numerar documentos](/pt-br/reference/workflow-steps/export/number-documents/) — dê a cada documento o seu número de uma série sem lacunas
 - [Lançar documentos](/pt-br/reference/workflow-steps/export/post-documents/) — lance uma tabela de documentos em qualquer sistema ERP que você tenha configurado
 - [Exportação de arquivo espacial](/pt-br/reference/workflow-steps/spatial/spatial-file-export/)
 - [Publish to Tableau (etapa)](/pt-br/reference/workflow-steps/export/export-to-tableau/)

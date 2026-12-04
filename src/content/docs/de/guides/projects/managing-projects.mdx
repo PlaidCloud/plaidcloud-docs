@@ -213,7 +213,15 @@ Eine Freigabe wird an ein Projekt erteilt und gilt daher nur für die Mitglieder
 
 Workflows laufen unter der eigenen Identität ihres Projekts, daher funktionieren die Schritte Import Project Table und Export Project Table über eine Freigabe, unabhängig davon, wer die Ausführung startet.
 
-Bei einem Projekt, dessen Daten in Snowflake oder Databricks liegen, erreicht SQL nur die eigenen Schemas des Projekts und die der Projekte, die Daten mit ihm teilen. Eine Freigabe erlaubt ihm, die Tabellen des freigebenden Projekts zu lesen, und eine Freigabe mit **Schreiben** erlaubt ihm, sie auch zu ändern. Das gilt für das SQL, das Sie schreiben, das SQL, das ein Schritt ausführt, und die Abfragen des KI-Assistenten. Eine Abfrage, die ein anderes Schema erreicht, wird abgelehnt, bevor sie läuft, mit einer Meldung, die das Schema nennt, etwa „Es wurde nichts ausgeführt: Die Abfrage liest das Schema …, das nicht zu diesem Projekt gehört und das dieses Projekt auch über keine Datenfreigabe lesen darf.“
+SQL erreicht nur die eigenen Schemas des Projekts und die der Projekte, die Daten mit ihm teilen. Das gilt für das SQL, das Sie schreiben, das SQL, das ein Schritt ausführt, und die Abfragen des KI-Assistenten. Auf Snowflake und Databricks wird eine Abfrage, die ein anderes Schema erreicht, abgelehnt, bevor sie läuft, mit einer Meldung, die das Schema nennt, etwa "Nothing was run: the query reads schema …, which is not this project's and no data share lets this project read." Auf StarRocks und PostgreSQL meldet sich jedes Projekt als es selbst am Warehouse an, und eine Freigabe gibt ihm Lesezugriff auf die Tabellen des freigebenden Projekts.
+
+- **Lesen** der Tabellen eines freigebenden Projekts mit SQL funktioniert auf Snowflake, Databricks, StarRocks und PostgreSQL. Ein Projekt auf einem anderen Lakehouse als das freigebende Projekt kann dessen Tabellen nicht mit SQL lesen; kopieren Sie sie stattdessen mit einem Schritt [Import Project Table](/de/reference/workflow-steps/import/import-project-table/).
+- **Schreiben** mit SQL über eine Freigabe mit **Schreiben** funktioniert nur auf Snowflake und Databricks. Schreiben Sie auf anderen Warehouses mit einem Schritt [Export Project Table](/de/reference/workflow-steps/export/export-project-table/) in das freigebende Projekt.
+- **Zeilenzugriff** auf dem freigebenden Projekt stoppt jedes SQL über die Freigabe, weil SQL, das Sie schreiben, den Zeilenzugriff dieses Projekts nicht mitführen kann: "Nothing was run: project … has row access, which a query you write cannot carry." Lesen Sie stattdessen die Tabelle selbst, so wie ein Tabellenzugriff über die API oder ein KI-Agent es tut, oder kopieren Sie sie mit einem Schritt Import Project Table: Beide wenden den Zeilenzugriff des freigebenden Projekts an.
+- **Ansichten** können auf keinem Warehouse die Tabellen eines anderen Projekts lesen, weil eine Ansicht sie nach dem Entfernen der Freigabe weiter lesen würde. Das Erstellen einer solchen Ansicht wird mit einer Meldung abgelehnt, die sagt, dass Sie die Tabelle stattdessen mit einem Schritt Import Project Table kopieren sollen.
+- **Frühere Versionen** einer freigegebenen Tabelle können über eine Freigabe nicht gelesen werden: nur die aktuelle Version.
+
+Auf StarRocks nimmt das Warehouse den Lesezugriff des empfangenden Projekts zurück, wenn eine Freigabe entfernt wird oder das freigebende Projekt Zeilenzugriff erhält, und jede Ansicht des empfangenden Projekts, die die Tabellen des freigebenden Projekts noch liest, wird gelöscht.
 
 
 ## Verschiedene Ansichtsrollen festlegen
@@ -332,7 +340,7 @@ Bevor etwas kopiert wird, fasst **Vor dem Kopieren prüfen** die Kopie zusammen:
 
 ### Wer die Kopie sehen kann
 
-Eine Kopie, die mit Daten erstellt wurde – Tabellenzeilen, Dimensionselemente oder beides –, ist privat für die Person, die sie erstellt hat. Geben Sie sie aus dem neuen Projekt frei, wenn Sie so weit sind. Eine Kopie eines Projekts mit Sicherheit auf Zeilenebene bleibt aus demselben Grund privat.
+Eine Kopie, die mit Daten erstellt wurde – Tabellenzeilen, Dimensionselemente oder beides –, ist privat für die Person, die sie erstellt hat. Geben Sie sie aus dem neuen Projekt frei, wenn Sie so weit sind. Eine Kopie eines Projekts mit Sicherheit auf Zeilenebene bleibt aus demselben Grund privat. Keine von beiden behält die Datenfreigaben der Quelle, sodass die Projekte, mit denen die Quelle Daten teilt, die Kopie nicht lesen können; jede andere neue Kopie behält sie.
 
 Das Kopieren von Daten in ein vorhandenes Projekt erfordert Schreibzugriff auf dieses Projekt.
 
@@ -345,9 +353,9 @@ Eine neue Kopie, die für Sie privat ist, behält die [ERP-Schreibautorisierunge
 
 Jede Autorisierung wird nur kopiert, wenn Sie sie heute selbst erteilen könnten: Ihre Verbindung und Umgebung existieren noch, und Sie haben Schreibzugriff auf die Verbindung. Die kopierten Autorisierungen werden als Ihre erfasst.
 
-**Die Kopie kommt in Simulate an.** Steht der **ERP-Buchungsmodus** des Quellprojekts auf Live, wird der der Kopie auf Simulate gesetzt, sodass ihre Workflows aufbauen und prüfen, was sie buchen würden, ohne den ERP zu kontaktieren. Eine Quelle mit Simulate oder Off behält diese Einstellung. Wenn Sie bereit sind, von der Kopie aus tatsächlich zu buchen, setzen Sie den **ERP-Buchungsmodus** unter **ERP-Buchung** auf der Startseite der Kopie auf Live – siehe [Buchungsmodus wählen](/de/guides/workflows/run-a-workflow/#einen-buchungsmodus-wählen). Zeitpläne und Sensoren kommen weiterhin pausiert und deaktiviert an, wie oben beschrieben, sodass auf der Kopie nichts läuft, bis Sie es einschalten.
+**Die Kopie kommt in Simulate an.** Steht der **Buchungsmodus** des Quellprojekts auf Live, wird der der Kopie auf Simulate gesetzt, sodass ihre Workflows aufbauen und prüfen, was sie buchen würden, ohne zu buchen. Eine Quelle mit Simulate oder Off behält diese Einstellung. Die Kopie übernimmt nicht die [schreibgeschützten SAP-Funktionen](/de/guides/workflows/run-a-workflow/#schreibgeschützte-sap-funktionen) der Quelle, daher überspringen ihre Simulate-Ausführungen jeden generischen SAP-RFC-Schritt, bis eine Person sie auf der Kopie auflistet. Wenn Sie bereit sind, von der Kopie aus tatsächlich zu buchen, setzen Sie den **Buchungsmodus** unter **ERP-Buchung** auf der Seite **Daten & Verbindungen** der Kopie auf Live – siehe [Buchungsmodus wählen](/de/guides/workflows/run-a-workflow/#einen-buchungsmodus-wählen). Zeitpläne und Sensoren kommen weiterhin pausiert und deaktiviert an, wie oben beschrieben, sodass auf der Kopie nichts läuft, bis Sie es einschalten.
 
-Eine Kopie in ein vorhandenes Projekt oder eine ohne Tabellendaten und ohne Dimensionselemente startet ohne die Autorisierungen der Quelle. Autorisieren Sie sie unter **ERP-Buchung** > **ERP-Schreibautorisierungen** auf ihrer Startseite, bevor sie bucht.
+Eine Kopie in ein vorhandenes Projekt oder eine ohne Tabellendaten und ohne Dimensionselemente startet ohne die Autorisierungen der Quelle. Autorisieren Sie sie mit **Autorisierungen verwalten ›** neben **Schreibautorisierungen** unter **ERP-Buchung** auf ihrer Seite **Daten & Verbindungen**, bevor sie bucht.
 
 **Kopierergebnisse** meldet, was geschehen ist, zum Beispiel „2 ERP write authorizations copied; ERP posting is in Simulate“, zusammen mit der Anzahl der nicht kopierten.
 

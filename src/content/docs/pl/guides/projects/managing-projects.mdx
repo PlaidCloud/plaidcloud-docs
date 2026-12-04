@@ -213,7 +213,15 @@ Udostępnienie jest przyznawane projektowi, więc dotyczy tylko członków tego 
 
 Przepływy pracy działają jako własna tożsamość swojego projektu, więc kroki Import Project Table i Export Project Table działają przez udostępnienie niezależnie od tego, kto rozpoczyna uruchomienie.
 
-W projekcie, którego dane znajdują się w Snowflake lub Databricks, SQL sięga tylko do schematów samego projektu i schematów projektów, które udostępniają mu dane. Udostępnienie pozwala mu odczytywać tabele projektu udostępniającego, a udostępnienie z uprawnieniem **Zapis** pozwala je także zmieniać. Dotyczy to SQL, który piszesz, SQL uruchamianego przez krok oraz zapytań asystenta AI. Zapytanie sięgające do dowolnego innego schematu jest odrzucane przed uruchomieniem, z komunikatem wskazującym schemat, na przykład „Nic nie zostało uruchomione: zapytanie odczytuje schemat …, który nie należy do tego projektu i którego żadne udostępnienie danych nie pozwala temu projektowi odczytywać.”
+SQL sięga tylko do schematów samego projektu i schematów projektów, które udostępniają mu dane. Dotyczy to SQL, który piszesz, SQL uruchamianego przez krok oraz zapytań asystenta AI. W Snowflake i Databricks zapytanie sięgające do dowolnego innego schematu jest odrzucane przed uruchomieniem, z komunikatem wskazującym schemat, na przykład „Nic nie zostało uruchomione: zapytanie odczytuje schemat …, który nie należy do tego projektu i którego żadne udostępnienie danych nie pozwala temu projektowi odczytywać.” W StarRocks i PostgreSQL każdy projekt loguje się do hurtowni jako on sam, a udostępnienie daje mu dostęp do odczytu tabel projektu udostępniającego.
+
+- **Odczytywanie** tabel projektu udostępniającego za pomocą SQL działa w Snowflake, Databricks, StarRocks i PostgreSQL. Projekt w innym Lakehouse niż projekt udostępniający nie może odczytywać jego tabel za pomocą SQL; skopiuj je zamiast tego krokiem [Import Project Table](/pl/reference/workflow-steps/import/import-project-table/).
+- **Zapisywanie** za pomocą SQL przez udostępnienie z uprawnieniem **Zapis** działa tylko w Snowflake i Databricks. W innych hurtowniach zapisuj do projektu udostępniającego krokiem [Export Project Table](/pl/reference/workflow-steps/export/export-project-table/).
+- **Dostęp do wierszy** w projekcie udostępniającym zatrzymuje cały SQL przez udostępnienie, ponieważ SQL, który piszesz, nie może przenosić dostępu do wierszy tego projektu: „Nic nie zostało uruchomione: projekt … ma dostęp do wierszy, którego zapytanie, które piszesz, nie może przenieść.” Odczytaj zamiast tego samą tabelę, tak jak robi to odczyt tabeli przez API lub agenta AI, albo skopiuj ją krokiem Import Project Table: oba stosują dostęp do wierszy projektu udostępniającego.
+- **Widoki** nie mogą odczytywać tabel innego projektu w żadnej hurtowni, ponieważ widok nadal odczytywałby je po usunięciu udostępnienia. Utworzenie takiego widoku jest odrzucane z komunikatem, który mówi, aby zamiast tego skopiować tabelę krokiem Import Project Table.
+- **Wcześniejsze wersje** udostępnionej tabeli nie mogą być odczytywane przez udostępnienie: tylko bieżąca wersja.
+
+W StarRocks, gdy udostępnienie zostaje usunięte lub projekt udostępniający uzyskuje dostęp do wierszy, hurtownia odbiera projektowi odbierającemu prawo odczytu, a każdy widok projektu odbierającego, który nadal odczytuje tabele projektu udostępniającego, jest usuwany.
 
 
 ## Ustawianie różnych ról przeglądających
@@ -332,7 +340,7 @@ Zanim cokolwiek zostanie skopiowane, **Przegląd przed kopiowaniem** podsumowuje
 
 ### Kto widzi kopię
 
-Kopia wykonana z danymi — wierszami tabel, elementami wymiarów lub jednym i drugim — jest prywatna dla osoby, która ją wykonała. Udostępnij ją z nowego projektu, gdy będziesz gotowy. Kopia projektu z zabezpieczeniami na poziomie wierszy pozostaje prywatna z tego samego powodu.
+Kopia wykonana z danymi — wierszami tabel, elementami wymiarów lub jednym i drugim — jest prywatna dla osoby, która ją wykonała. Udostępnij ją z nowego projektu, gdy będziesz gotowy. Kopia projektu z zabezpieczeniami na poziomie wierszy pozostaje prywatna z tego samego powodu. Żadna z nich nie zachowuje udostępnień danych źródła, więc projekty, którym źródło udostępnia dane, nie mogą odczytać kopii; każda inna nowa kopia je zachowuje.
 
 Kopiowanie danych do istniejącego projektu wymaga dostępu do zapisu w tym projekcie.
 
@@ -345,9 +353,9 @@ Nowa kopia prywatna dla Ciebie zachowuje [autoryzacje zapisu ERP](/pl/guides/wor
 
 Każda autoryzacja jest kopiowana tylko wtedy, gdy mógłbyś ją dziś przyznać samodzielnie: jej połączenie i środowisko nadal istnieją, a Ty masz dostęp do zapisu w połączeniu. Skopiowane autoryzacje są zapisywane jako Twoje.
 
-**Kopia trafia w tryb Simulate.** Jeśli **Tryb księgowania ERP** projektu źródłowego to Live, w kopii jest ustawiony na Simulate, więc jej przepływy pracy budują i sprawdzają to, co zaksięgowałyby, bez kontaktu z ERP. Źródło ustawione na Simulate lub Off zachowuje to ustawienie. Gdy będziesz gotowy do prawdziwego księgowania z kopii, ustaw **Tryb księgowania ERP** w sekcji **Księgowanie ERP** na stronie głównej kopii na Live — zobacz [Wybór trybu księgowania](/pl/guides/workflows/run-a-workflow/#wybór-trybu-księgowania). Harmonogramy i czujniki nadal są przenoszone jako wstrzymane i wyłączone, jak opisano powyżej, więc nic nie działa na kopii, dopóki tego nie włączysz.
+**Kopia trafia w tryb Simulate.** Jeśli **Tryb księgowania** projektu źródłowego to Live, w kopii jest ustawiony na Simulate, więc jej przepływy pracy budują i sprawdzają to, co zaksięgowałyby, bez księgowania. Źródło ustawione na Simulate lub Off zachowuje to ustawienie. Kopia nie przenosi [funkcji SAP tylko do odczytu](/pl/guides/workflows/run-a-workflow/#funkcje-sap-tylko-do-odczytu) źródła, więc jej uruchomienia w trybie Simulate pomijają każdy ogólny krok SAP RFC, dopóki ktoś nie wpisze ich na liście kopii. Gdy będziesz gotowy do prawdziwego księgowania z kopii, ustaw **Tryb księgowania** w sekcji **Księgowanie ERP** na stronie **Dane i połączenia** kopii na Live — zobacz [Wybór trybu księgowania](/pl/guides/workflows/run-a-workflow/#wybór-trybu-księgowania). Harmonogramy i czujniki nadal są przenoszone jako wstrzymane i wyłączone, jak opisano powyżej, więc nic nie działa na kopii, dopóki tego nie włączysz.
 
-Kopia do istniejącego projektu lub bez danych tabel i bez elementów wymiarów zaczyna bez autoryzacji źródła. Autoryzuj ją w **Księgowanie ERP** > **Autoryzacje zapisu ERP** na jej stronie głównej, zanim zacznie księgować.
+Kopia do istniejącego projektu lub bez danych tabel i bez elementów wymiarów zaczyna bez autoryzacji źródła. Autoryzuj ją przyciskiem **Zarządzaj autoryzacjami ›** obok **Autoryzacje zapisu** w sekcji **Księgowanie ERP** na jej stronie **Dane i połączenia**, zanim zacznie księgować.
 
 **Wyniki kopiowania** informują, co się stało, na przykład „2 ERP write authorizations copied; ERP posting is in Simulate”, wraz z liczbą tych, które nie zostały skopiowane.
 

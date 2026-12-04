@@ -21,28 +21,41 @@ Każde uruchomienie ma tryb księgowania ERP. Aby wybrać tryb w PlaidCloud, uż
 | Tryb | Co się dzieje |
 |---|---|
 | Live | Kroki księgowania księgują dokładnie tak jak zawsze. Jest to ustawienie domyślne. |
-| Simulate | Każdy krok księgowania ERP buduje i sprawdza dokładnie to, co zaksięguje, po czym niczego nie zatwierdza i nigdy nie łączy się z ERP. Wpisy, które zostałyby zaksięgowane, są zapisywane, dzięki czemu można je przejrzeć przed uruchomieniem na żywo: wpisy kroku **Księgowanie dokumentów** w [Rejestrze księgowań](/pl/guides/connections/posting-register/) jako **Zostałby zaksięgowany** (zobacz [Księgowanie dokumentów w systemach ERP](/pl/guides/connections/post-documents/)), a wpisy własnego kroku księgowania danego systemu w [historii księgowań ERP](/pl/guides/connections/erp-post-history/), oznaczone jako symulowane. |
+| Simulate | Nic nie jest księgowane. Każdy krok księgowania ERP buduje i sprawdza dokładnie to, co zaksięguje, po czym niczego nie zatwierdza i nigdy nie wysyła tego do ERP. Kroki odczytu i wyodrębniania nadal działają na ERP, a ogólny krok SAP RFC działa tylko dla [funkcji SAP projektu tylko do odczytu](#funkcje-sap-tylko-do-odczytu). Wpisy, które zostałyby zaksięgowane, są zapisywane, dzięki czemu można je przejrzeć przed uruchomieniem na żywo: wpisy kroku **Księgowanie dokumentów** w [Rejestrze księgowań](/pl/guides/connections/posting-register/) jako **Zostałby zaksięgowany** (zobacz [Księgowanie dokumentów w systemach ERP](/pl/guides/connections/post-documents/)), a wpisy własnego kroku księgowania danego systemu w [historii księgowań ERP](/pl/guides/connections/erp-post-history/), oznaczone jako symulowane. |
 | Off | Kroki księgowania są całkowicie pomijane. |
 
-Projekt ma również własny limit trybu księgowania, ustawiany za pomocą interfejsu API projektu lub asystenta przez dowolnego członka z uprawnieniami do zapisu w odblokowanym projekcie. Limit może jedynie zwiększać bezpieczeństwo uruchomienia, nigdy je zmniejszać: efektywny tryb uruchomienia to bardziej restrykcyjny z wybranego trybu i limitu projektu, więc projekt z limitem Simulate pozostaje symulowany, nawet jeśli uruchomienie rozpoczęto jako Live.
+Projekt ma również własny limit trybu księgowania: **Tryb księgowania** w sekcji **Księgowanie ERP** na stronie **Dane i połączenia** projektu, ustawiany także za pomocą interfejsu API projektu lub asystenta. Może go zmienić dowolny członek z uprawnieniami do zapisu w odblokowanym projekcie; w projekcie z dostępem do wierszy tylko Architekt projektu lub administrator obszaru roboczego. Limit może jedynie zwiększać bezpieczeństwo uruchomienia, nigdy je zmniejszać: efektywny tryb uruchomienia to bardziej restrykcyjny z wybranego trybu i limitu projektu, więc projekt z limitem Simulate pozostaje symulowany, nawet jeśli uruchomienie rozpoczęto jako Live.
 
 [Zdarzenie harmonogramu](/pl/administration/scheduled-events/event-scheduler/#tryb-księgowania-erp) zachowuje własny tryb księgowania, więc harmonogram ustawiony na Simulate działa w trybie symulacji przy każdym wyzwoleniu.
 
 Tryb obejmuje wszystko, czego dotyka uruchomienie. Podprzepływ pracy, makro oraz kroki **Run Model**, **Conditional Run Model** i **Loop Model** dziedziczą tryb uruchomienia nadrzędnego, podobnie jak uruchomienie [wznowione](#wstrzymywanie-zatrzymywanie-i-wznawianie) po zatrzymaniu — uruchomienie symulowane nie może nigdzie w swoim obrębie zaksięgować naprawdę.
 
 :::caution
-Kroki księgowania SAP, załączników SAP i ogólne kroki SAP RFC nie wykonują próbnego uruchomienia. W trybie Simulate lub Off są po prostu pomijane, ponieważ własne flagi testowe SAP nadal otwierają rzeczywiste połączenie z SAP — pominięcie kroku to jedyny sposób, aby uruchomienie symulowane nigdy nie dotarło do SAP.
+Kroki księgowania SAP, załączników SAP i ogólne kroki SAP RFC nie wykonują próbnego uruchomienia. W trybie Simulate lub Off są po prostu pomijane, ponieważ własne flagi testowe SAP nadal otwierają rzeczywiste połączenie z SAP — pominięcie kroku to jedyny sposób, aby uruchomienie symulowane nigdy nie zaksięgowało w SAP. Jedynym wyjątkiem jest ogólny krok SAP RFC w trybie Simulate, który wywołuje jedną z funkcji SAP projektu tylko do odczytu.
 :::
 
 :::note
 Pojedynczy krok księgowania ERP ma także własne ustawienie Validate Only (w niektórych krokach oznaczone jako Preview lub Test Only Mode), niezależne od trybu księgowania uruchomienia opisanego powyżej. Edytor kroku zawsze zapisuje je jawnie. Konfiguracja kroku zapisana w inny sposób — przez REST API, MCP lub import pakietu przepływu pracy — która całkowicie pomija to ustawienie, teraz również domyślnie wykonuje podgląd zamiast księgowania na żywo. Krok **Księgowanie dokumentów** nie ma takiego ustawienia: o tym, czy księguje, decydują tryb uruchomienia i tryb jego systemu — zobacz [Księgowanie dokumentów w systemach ERP](/pl/guides/connections/post-documents/).
 :::
 
+### Funkcje SAP tylko do odczytu
+
+Projekt może wymienić funkcje SAP, które tylko odczytują dane, aby jego uruchomienia w trybie Simulate nadal wywoływały je naprawdę. Każdy inny ogólny krok SAP RFC jest w trybie Simulate pomijany z komunikatem, który podaje jego funkcję i mówi, aby dodać ją w **Dane i połączenia** → **Funkcje SAP tylko do odczytu**, jeśli tylko odczytuje dane.
+
+Aby je wymienić, otwórz stronę główną projektu, przejdź do **Dane i połączenia** i w sekcji **Księgowanie ERP** wpisz nazwy w polu **Funkcje SAP tylko do odczytu**, po jednej w wierszu. Pole jest ukryte, gdy **Tryb księgowania** projektu to Off, ponieważ tryb Off nie wywołuje żadnej funkcji SAP.
+
+- Nazwa musi być nazwą funkcji SAP: litery, cyfry i `_`, po opcjonalnym `/NAMESPACE/`. Nazwy są zapisywane wielkimi literami, a nazwa funkcji kroku, z uzupełnionymi zmiennymi, musi dokładnie do niej pasować.
+- Funkcji, które uruchamiają transakcje, zlecenia w tle lub raporty, wypełniają sesje wsadowe, zatwierdzają lub wycofują prace albo ogólnie odczytują całe tabele, nie można wpisać na listę, na przykład `BAPI_TRANSACTION_COMMIT`, `ABAP4_CALL_TRANSACTION`, `JOB_SUBMIT` i `RFC_READ_TABLE2`. Funkcja z listy jest sprawdzana ponownie za każdym razem, gdy uruchomienie w trybie Simulate ją wywołuje.
+- Listę może zmienić tylko osoba, nie Weave, agent AI ani konto usługowe, i tylko gdy projekt jest odblokowany. Może to zrobić Menedżer lub Architekt; w projekcie z dostępem do wierszy tylko Architekt projektu lub administrator obszaru roboczego. Każda zmiana jest zapisywana w Dzienniku zabezpieczeń.
+- Kopia lub archiwum projektu nie przenosi listy, a przywrócenie wersji projektu zachowuje jego bieżącą listę.
+
+Wpisuj tylko funkcje, które nigdy nie zmieniają danych w SAP. Odrzucane są nazwy znane z tego, że zmieniają dane lub uruchamiają inny kod; funkcja, która sama zapisuje swoje zmiany, nie zostanie rozpoznana po nazwie.
+
 ## Autoryzowanie projektu do księgowania
 
 Uruchomienie przepływu pracy księguje w ERP jako projekt, a nie jako osoba, która je rozpoczęła. Aby uruchomienie mogło księgować, projekt potrzebuje autoryzacji dla każdego połączenia ERP i środowiska używanego przez jego kroki księgowania. Bez niej krok kończy się błędem „This project isn't authorized to post to connection …” z nazwą połączenia i środowiska. Kroki **Call SAP Financial Document Attachment**, **Call SAP Master Data Table RFC** i **Call SAP RFC** nie wymagają autoryzacji.
 
-Aby autoryzować projekt, otwórz jego stronę główną i wybierz **Autoryzacje zapisu ERP** w sekcji **Księgowanie ERP**. Każdy wiersz to jedno połączenie w jednym środowisku. Zaznacz **Autoryzowano**, aby umożliwić projektowi księgowanie w tym miejscu, lub wyczyść zaznaczenie, aby to zatrzymać. Kolumny **Autoryzowane przez** i **Autoryzowano o** pokazują, kto ostatnio udzielił autoryzacji i kiedy.
+Aby autoryzować projekt, otwórz jego stronę główną, przejdź do **Dane i połączenia** i wybierz **Zarządzaj autoryzacjami ›** obok **Autoryzacje zapisu** w sekcji **Księgowanie ERP**. Otwiera się okno **Autoryzacje zapisu ERP**. Każdy wiersz to jedno połączenie w jednym środowisku. Zaznacz **Autoryzowano**, aby umożliwić projektowi księgowanie w tym miejscu, lub wyczyść zaznaczenie, aby to zatrzymać. Kolumny **Autoryzowane przez** i **Autoryzowano o** pokazują, kto ostatnio udzielił autoryzacji i kiedy.
 
 - Przycisk jest widoczny dla Architektów projektu i administratorów obszaru roboczego, ale tylko Architekt może zmienić autoryzację i to tylko wtedy, gdy projekt jest odblokowany. Administrator obszaru roboczego, który nie jest Architektem, może najpierw dodać siebie jako Architekta.
 - Wybranie wiersza w celu autoryzowania lub wyczyszczenia autoryzacji nie przeładowuje listy: pozycja przewijania i wybrane sortowanie kolumn pozostają bez zmian. Rozmiar okna można zmieniać, a uwaga o projektach publicznych jest wyświetlana w całości.

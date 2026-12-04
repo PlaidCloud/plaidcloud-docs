@@ -21,28 +21,41 @@ Cada execução tem um modo de lançamento ERP. Para escolher um no PlaidCloud, 
 | Modo | O que acontece |
 |---|---|
 | Live | Os passos de lançamento lançam exatamente como sempre o fizeram. É o valor predefinido. |
-| Simulate | Cada passo de lançamento ERP constrói e valida exatamente o que lançaria, não confirma nada e nunca contacta o ERP. Os lançamentos que seriam efetuados ficam registados para que possa revê-los antes de executar em modo Live: os de um passo **Contabilizar documentos** no [Registo de lançamentos](/pt-pt/guides/connections/posting-register/) como **Seria lançado** (consulte [Contabilizar documentos em sistemas ERP](/pt-pt/guides/connections/post-documents/)), e os do passo de lançamento próprio de um sistema no [Histórico de lançamentos ERP](/pt-pt/guides/connections/erp-post-history/), marcados como simulados. |
+| Simulate | Nada é lançado. Cada passo de lançamento ERP constrói e valida exatamente o que lançaria, não confirma nada e nunca o envia ao ERP. Os passos de leitura e de extração continuam a ser executados no ERP, e um passo RFC do SAP genérico só é executado para as [funções SAP só de leitura](#funções-sap-só-de-leitura) do projeto. Os lançamentos que seriam efetuados ficam registados para que possa revê-los antes de executar em modo Live: os de um passo **Contabilizar documentos** no [Registo de lançamentos](/pt-pt/guides/connections/posting-register/) como **Seria lançado** (consulte [Contabilizar documentos em sistemas ERP](/pt-pt/guides/connections/post-documents/)), e os do passo de lançamento próprio de um sistema no [Histórico de lançamentos ERP](/pt-pt/guides/connections/erp-post-history/), marcados como simulados. |
 | Off | Os passos de lançamento são ignorados por completo. |
 
-Um projeto tem também o seu próprio limite de modo de lançamento, definido através da API do projeto ou do assistente por qualquer membro com acesso de escrita a um projeto desbloqueado. O limite só torna uma execução mais segura, nunca mais permissiva: o modo efetivo de uma execução é o mais restritivo entre o modo escolhido e o limite do projeto, pelo que um projeto limitado a Simulate permanece simulado mesmo que a execução seja iniciada em Live.
+Um projeto tem também o seu próprio limite de modo de lançamento: **Modo de lançamento** em **Lançamento ERP** na página **Dados e ligações** do projeto, que também pode ser definido através da API do projeto ou do assistente. Qualquer membro com acesso de escrita a um projeto desbloqueado pode alterá-lo; num projeto com acesso por linha, só um Arquiteto do projeto ou um administrador do inquilino o pode fazer. O limite só torna uma execução mais segura, nunca mais permissiva: o modo efetivo de uma execução é o mais restritivo entre o modo escolhido e o limite do projeto, pelo que um projeto limitado a Simulate permanece simulado mesmo que a execução seja iniciada em Live.
 
 Um [evento agendado](/pt-pt/administration/scheduled-events/event-scheduler/#modo-de-lançamento-erp) mantém o seu próprio modo de lançamento, pelo que um agendamento definido como Simulate é executado em modo simulado sempre que é acionado.
 
 O modo estende-se a tudo o que a execução toca. Um subfluxo de trabalho, uma macro e um passo **Run Model**, **Conditional Run Model** ou **Loop Model** herdam todos o modo da execução principal, tal como uma execução que [retome](#pausar-parar-e-retomar) após uma paragem — uma execução simulada não pode lançar a sério em lado nenhum do seu interior.
 
 :::caution
-Os passos de lançamento SAP, de anexos SAP e de RFC SAP genéricas não fazem simulação. Em Simulate ou Off são ignorados por completo, porque os indicadores de teste do próprio SAP continuam a abrir uma ligação real ao SAP — ignorar o passo é a única forma de uma execução simulada nunca chegar ao SAP.
+Os passos de lançamento SAP, de anexos SAP e de RFC SAP genéricas não fazem simulação. Em Simulate ou Off são ignorados por completo, porque os indicadores de teste do próprio SAP continuam a abrir uma ligação real ao SAP — ignorar o passo é a única forma de uma execução simulada nunca lançar no SAP. A única exceção é um passo RFC do SAP genérico em Simulate que chama uma das funções SAP só de leitura do projeto.
 :::
 
 :::note
 Um passo individual de lançamento ERP tem também a sua própria definição Validate Only (designada Preview ou Test Only Mode em alguns passos), independente do modo de lançamento da execução acima. O editor de passos guarda sempre esta definição de forma explícita. Uma configuração de passo escrita por outra via — a API REST, o MCP ou a importação de um pacote de fluxo de trabalho — que omita totalmente a definição passa agora também a ter por predefinição uma pré-visualização em vez de um lançamento real. O passo **Contabilizar documentos** não tem uma definição deste tipo: o modo da execução e o modo do próprio sistema decidem se lança — consulte [Contabilizar documentos em sistemas ERP](/pt-pt/guides/connections/post-documents/).
 :::
 
+### Funções SAP só de leitura
+
+Um projeto pode listar funções SAP que apenas leem dados, para que as suas execuções em Simulate as continuem a chamar a sério. Todos os outros passos RFC do SAP genéricos são ignorados em Simulate, com uma mensagem que indica a respetiva função e diz para a adicionar em **Dados e ligações** → **Funções SAP só de leitura** se apenas ler dados.
+
+Para as listar, abra a página inicial do projeto, aceda a **Dados e ligações** e, em **Lançamento ERP**, introduza os nomes em **Funções SAP só de leitura**, um por linha. O campo fica oculto enquanto o **Modo de lançamento** do projeto for Desligado, porque Desligado não chama nenhuma função SAP.
+
+- Um nome tem de ser um nome de função SAP: letras, algarismos e `_`, depois de um `/NAMESPACE/` opcional. Os nomes são guardados em maiúsculas, e o nome da função de um passo, com as respetivas variáveis preenchidas, tem de corresponder exatamente a um deles.
+- As funções que executam transações, iniciam tarefas ou relatórios em segundo plano, preenchem sessões de batch input, confirmam ou revertem trabalho, ou leem tabelas inteiras de forma genérica não podem ser listadas, como `BAPI_TRANSACTION_COMMIT`, `ABAP4_CALL_TRANSACTION`, `JOB_SUBMIT` e `RFC_READ_TABLE2`. Uma função listada é verificada novamente de cada vez que uma execução em Simulate a chama.
+- Só uma pessoa pode alterar a lista, e não o Weave, um agente de IA ou uma conta de serviço, e só enquanto o projeto estiver desbloqueado. Um Gestor ou um Arquiteto pode alterá-la; num projeto com acesso por linha, só um Arquiteto do projeto ou um administrador do inquilino o pode fazer. Cada alteração é registada no Registo de segurança.
+- Uma cópia ou um arquivo do projeto não transporta a lista, e restaurar uma versão do projeto mantém a lista atual.
+
+Liste apenas funções que nunca alteram dados no SAP. Os nomes que são recusados são os que se sabe que alteram dados ou executam outro código; uma função que guarda as suas próprias alterações não é detetada pelo nome.
+
 ## Autorizar o projeto a lançar
 
 Uma execução de fluxo de trabalho lança num ERP como o projeto, e não como a pessoa que a iniciou. Antes de uma execução poder lançar, o projeto precisa de uma autorização para cada ligação e ambiente ERP que os seus passos de lançamento utilizam. Sem ela, o passo falha com "This project isn't authorized to post to connection …", indicando a ligação e o ambiente. Os passos **Call SAP Financial Document Attachment**, **Call SAP Master Data Table RFC** e **Call SAP RFC** não precisam de uma.
 
-Para autorizar um projeto, abra a respetiva página inicial e selecione **Autorizações de escrita no ERP** em **Lançamento ERP**. Cada linha corresponde a uma ligação num ambiente. Marque **Autorizado** para permitir que o projeto lance aí, ou desmarque para impedir. **Autorizado por** e **Autorizado em** mostram quem autorizou por último e quando.
+Para autorizar um projeto, abra a respetiva página inicial, aceda a **Dados e ligações** e selecione **Gerir autorizações ›** junto a **Autorizações de escrita**, em **Lançamento ERP**. Abre-se a janela **Autorizações de escrita no ERP**. Cada linha corresponde a uma ligação num ambiente. Marque **Autorizado** para permitir que o projeto lance aí, ou desmarque para impedir. **Autorizado por** e **Autorizado em** mostram quem autorizou por último e quando.
 
 - O botão é apresentado aos Arquitetos do projeto e aos administradores da área de trabalho, mas só um Arquiteto pode alterar uma autorização, e apenas enquanto o projeto estiver desbloqueado. Um administrador da área de trabalho que não seja Arquiteto pode primeiro adicionar-se a si próprio como Arquiteto.
 - Selecionar uma linha para autorizar ou limpar não recarrega a lista: a posição de deslocação e qualquer ordenação de colunas que tenha escolhido mantêm-se. A janela pode ser redimensionada e a nota sobre projetos públicos é apresentada na íntegra.

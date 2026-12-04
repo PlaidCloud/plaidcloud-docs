@@ -9,6 +9,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 ## ステップ
 
 - [テーブルのアーカイブ](/ja/reference/workflow-steps/export/archive-tables/)
+- [文書を配信 ステップ](/ja/reference/workflow-steps/export/deliver-documents/) — 文書をメールで送信するか、ドキュメントアカウントにコピーします（各文書につき1回のみ）
 - [Export External Database Tables ステップ](/ja/reference/workflow-steps/export/export-external-tables/)
 - [Kafkaのエクスポート](/ja/reference/workflow-steps/export/export-kafka/)
 - [MongoDBのエクスポート](/ja/reference/workflow-steps/export/export-mongodb/)
@@ -29,6 +30,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 - [Export to PDF ステップ](/ja/reference/workflow-steps/export/export-to-pdf/)
 - [Export To Table Archive ステップ](/ja/reference/workflow-steps/export/export-to-table-archive/)
 - [Export To XML ステップ](/ja/reference/workflow-steps/export/export-to-xml/)
+- [伝票の採番 ステップ](/ja/reference/workflow-steps/export/number-documents/) — 各伝票に、欠番のない系列から番号を付けます
 - [伝票を転記 ステップ](/ja/reference/workflow-steps/export/post-documents/) — テーブルのドキュメントを、設定済みの任意のERPシステムに転記します
 - [空間ファイルのエクスポート](/ja/reference/workflow-steps/spatial/spatial-file-export/)
 - [Publish to Tableau ステップ](/ja/reference/workflow-steps/export/export-to-tableau/)

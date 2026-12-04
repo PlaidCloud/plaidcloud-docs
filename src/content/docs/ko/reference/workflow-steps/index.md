@@ -48,6 +48,8 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 ### 엔터프라이즈 통합
 
 - [문서 전기](/ko/reference/workflow-steps/export/post-documents/) — 설정한 모든 ERP 시스템에 분개, 송장, 메모, 결제 테이블을 하나의 단계로 전기합니다
+- [문서 번호 발급](/ko/reference/workflow-steps/export/number-documents/) — 빈 번호 없는 시리즈에서 각 문서에 번호를 부여하고, 실패한 문서의 번호를 해제하거나, 시리즈를 되돌립니다
+- [문서 전달](/ko/reference/workflow-steps/export/deliver-documents/) — 문서를 이메일로 보내거나 문서 계정에 복사하며, 문서마다 한 번씩 처리합니다
 - [에이전트](/ko/reference/workflow-steps/agent/) — 온프레미스 리소스를 위한 PlaidLink 에이전트 작업
 - [NetSuite](/ko/reference/workflow-steps/netsuite/) — 잔액, 총계정원장 상세, 마스터 데이터 또는 사용자 고유의 [SuiteQL 쿼리](/ko/reference/workflow-steps/netsuite/import-suiteql-query/)를 가져오고 NetSuite에 분개 전표를 전기합니다
 - [Acumatica](/ko/reference/workflow-steps/acumatica/) — 마스터 및 트랜잭션 엔터티를 가져오고 분개 거래, 송장, 청구서, 지급을 전기합니다

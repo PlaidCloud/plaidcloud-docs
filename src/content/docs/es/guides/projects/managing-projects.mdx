@@ -213,7 +213,15 @@ Un recurso compartido se concede a un proyecto, por lo que solo habla en nombre 
 
 Los flujos de trabajo se ejecutan con la identidad propia de su proyecto, por lo que los pasos Import Project Table y Export Project Table funcionan mediante un recurso compartido sin importar quién inicie la ejecución.
 
-En un proyecto cuyos datos están en Snowflake o Databricks, el SQL solo llega a los esquemas del propio proyecto y a los de los proyectos que comparten datos con él. Un recurso compartido le permite leer las tablas del proyecto que comparte, y un recurso compartido de **escritura** le permite también modificarlas. Esto abarca el SQL que usted escribe, el SQL que ejecuta un paso y las consultas del asistente de IA. Una consulta que llega a cualquier otro esquema se rechaza antes de ejecutarse, con un mensaje que nombra el esquema, como "No se ejecutó nada: la consulta lee el esquema …, que no pertenece a este proyecto y que ningún recurso compartido de datos permite leer a este proyecto."
+El SQL solo llega a los esquemas del propio proyecto y a los de los proyectos que comparten datos con él. Esto abarca el SQL que usted escribe, el SQL que ejecuta un paso y las consultas del asistente de IA. En Snowflake y Databricks, una consulta que llega a cualquier otro esquema se rechaza antes de ejecutarse, con un mensaje que nombra el esquema, como "Nothing was run: the query reads schema …, which is not this project's and no data share lets this project read." En StarRocks y PostgreSQL cada proyecto inicia sesión en el almacén como sí mismo, y un recurso compartido le da acceso de lectura a las tablas del proyecto que comparte.
+
+- **Leer** las tablas de un proyecto que comparte con SQL funciona en Snowflake, Databricks, StarRocks y PostgreSQL. Un proyecto que está en un Lakehouse distinto del que comparte no puede leer sus tablas con SQL; cópielas con un paso [Import Project Table](/es/reference/workflow-steps/import/import-project-table/) en su lugar.
+- **Escribir** con SQL mediante un recurso compartido de **escritura** solo funciona en Snowflake y Databricks. En otros almacenes, escriba en el proyecto que comparte con un paso [Export Project Table](/es/reference/workflow-steps/export/export-project-table/).
+- El **acceso a filas** del proyecto que comparte detiene todo el SQL a través del recurso compartido, porque el SQL que usted escribe no puede llevar el acceso a filas de ese proyecto: "Nothing was run: project … has row access, which a query you write cannot carry." En su lugar, lea la tabla en sí, como lo hace una lectura de tabla mediante la API o un agente de IA, o cópiela con un paso Import Project Table: ambos aplican el acceso a filas del proyecto que comparte.
+- Las **vistas** no pueden leer las tablas de otro proyecto en ningún almacén, porque una vista seguiría leyéndolas después de quitar el recurso compartido. Crear una se rechaza con un mensaje que indica que se copie la tabla con un paso Import Project Table en su lugar.
+- Las **versiones anteriores** de una tabla compartida no se pueden leer a través de un recurso compartido: solo la versión actual.
+
+En StarRocks, cuando se quita un recurso compartido, o el proyecto que comparte obtiene acceso a filas, el almacén retira la lectura del proyecto receptor, y se elimina cualquier vista del proyecto receptor que siga leyendo las tablas del proyecto que comparte.
 
 
 ## Configuración de distintos roles de visualización
@@ -332,7 +340,7 @@ Antes de copiar nada, **Revisar antes de copiar** resume la copia: el proyecto d
 
 ### Quién puede ver la copia
 
-Una copia hecha con datos (filas de tablas, miembros de dimensión, o ambos) es privada para la persona que la hizo. Compártala desde el proyecto nuevo cuando esté listo. Una copia de un proyecto con seguridad a nivel de fila sigue siendo privada por el mismo motivo.
+Una copia hecha con datos (filas de tablas, miembros de dimensión, o ambos) es privada para la persona que la hizo. Compártala desde el proyecto nuevo cuando esté listo. Una copia de un proyecto con seguridad a nivel de fila sigue siendo privada por el mismo motivo. Ninguna conserva los recursos compartidos de datos del origen, por lo que los proyectos con los que el origen comparte datos no pueden leer la copia; cualquier otra copia nueva los conserva.
 
 Copiar datos en un proyecto existente requiere acceso de escritura a ese proyecto.
 
@@ -345,9 +353,9 @@ Una copia nueva que es privada para usted conserva las [autorizaciones de escrit
 
 Cada autorización se copia solo si usted mismo podría concederla hoy: su conexión y su entorno siguen existiendo y usted tiene acceso de escritura a la conexión. Las autorizaciones copiadas se registran como suyas.
 
-**La copia llega en Simulate.** Si el **Modo de contabilización en ERP** del proyecto de origen es Live, el de la copia se establece en Simulate, de modo que sus flujos de trabajo crean y comprueban lo que contabilizarían sin contactar con el ERP. Un origen configurado en Simulate o Off conserva ese valor. Cuando esté listo para contabilizar de verdad desde la copia, establezca el **Modo de contabilización en ERP** en **Contabilización en ERP** en la página de inicio de la copia en Live; consulte [Elección de un modo de contabilización](/es/guides/workflows/run-a-workflow/#elegir-un-modo-de-contabilización). Las programaciones y los sensores siguen llegando en pausa y deshabilitados como se describió antes, de modo que nada se ejecuta en la copia hasta que usted lo active.
+**La copia llega en Simulate.** Si el **Modo de contabilización** del proyecto de origen es Live, el de la copia se establece en Simulate, de modo que sus flujos de trabajo crean y comprueban lo que contabilizarían sin contabilizar. Un origen configurado en Simulate o Off conserva ese valor. La copia no lleva las [funciones SAP de solo lectura](/es/guides/workflows/run-a-workflow/#funciones-sap-de-solo-lectura) del origen, por lo que sus ejecuciones en Simulate omiten todos los pasos genéricos de RFC de SAP hasta que una persona las enumere en la copia. Cuando esté listo para contabilizar de verdad desde la copia, establezca el **Modo de contabilización** en **Contabilización en ERP** en la página **Datos y conexiones** de la copia en Live; consulte [Elección de un modo de contabilización](/es/guides/workflows/run-a-workflow/#elegir-un-modo-de-contabilización). Las programaciones y los sensores siguen llegando en pausa y deshabilitados como se describió antes, de modo que nada se ejecuta en la copia hasta que usted lo active.
 
-Una copia en un proyecto existente, o una sin datos de tabla ni miembros de dimensión, comienza sin las autorizaciones del origen. Autorícela en **Contabilización en ERP** > **Autorizaciones de escritura en ERP** en su página de inicio antes de que contabilice.
+Una copia en un proyecto existente, o una sin datos de tabla ni miembros de dimensión, comienza sin las autorizaciones del origen. Autorícela con **Administrar autorizaciones ›** junto a **Autorizaciones de escritura** en **Contabilización en ERP** en su página **Datos y conexiones** antes de que contabilice.
 
 **Resultados de la copia** informa de lo ocurrido, por ejemplo "2 ERP write authorizations copied; ERP posting is in Simulate", junto con cuántas no se copiaron.
 

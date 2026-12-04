@@ -9,6 +9,7 @@ Workflow-Schritte, die Projekttabellen in externe Ziele schreiben — Dateiforma
 ## Schritte
 
 - [Tabellen archivieren](/de/reference/workflow-steps/export/archive-tables/)
+- [Dokumente zustellen](/de/reference/workflow-steps/export/deliver-documents/) – Dokumente per E-Mail senden oder in ein Dokumentenkonto kopieren, jeweils einmal
 - [Export External Database Tables](/de/reference/workflow-steps/export/export-external-tables/)
 - [Kafka exportieren](/de/reference/workflow-steps/export/export-kafka/)
 - [MongoDB exportieren](/de/reference/workflow-steps/export/export-mongodb/)
@@ -29,6 +30,7 @@ Workflow-Schritte, die Projekttabellen in externe Ziele schreiben — Dateiforma
 - [Export to PDF](/de/reference/workflow-steps/export/export-to-pdf/)
 - [Export To Table Archive](/de/reference/workflow-steps/export/export-to-table-archive/)
 - [Export To XML](/de/reference/workflow-steps/export/export-to-xml/)
+- [Belege nummerieren](/de/reference/workflow-steps/export/number-documents/) – jedem Beleg seine Nummer aus einer lückenlosen Serie geben
 - [Belege buchen](/de/reference/workflow-steps/export/post-documents/) – eine Tabelle mit Belegen in ein beliebiges eingerichtetes ERP-System buchen
 - [Geodatei-Export](/de/reference/workflow-steps/spatial/spatial-file-export/)
 - [Publish to Tableau](/de/reference/workflow-steps/export/export-to-tableau/)
