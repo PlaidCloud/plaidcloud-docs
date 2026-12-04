@@ -11,19 +11,21 @@ import { Aside, Steps } from '@astrojs/starlight/components';
 
 PlaidCloud only reads data. Nobody sends a password by email.
 
-## Send the Access Request
-
-On the project's **Systems** page, under **Data Foundation** in **Home**, choose your system in **System** under **Add a system** and click **Don't have access yet?**. The system waits for access, and one request covering the project's systems is shown. Click **Copy request** to paste it into your own message, or **Email request** to open it in your mail program with the subject "Access for PlaidCloud."
+**The one step a PlaidCloud user does** is create the PlaidLink agent, as in [Creating an Agent](/reference/cli/plaidlink/agents/#creating-an-agent). Its credentials are in [Obtaining Agent Credentials](/reference/cli/plaidlink/agents/#obtaining-agent-credentials). They send you the values its configuration file needs through your password manager, and you install the agent on a computer that can reach the system.
 
 ## What the SAP Administrator Sets Up
 
 <Steps>
 
-1. **Install the PlaidCloud ABAP package** (function group of `Z_PLAIDCL_B5_READ_TABLE`) in the client you report from, and install a PlaidLink agent that can reach the system over RFC.
+1. **Install the PlaidCloud ABAP package** from [plaidcloud-sap-abap](https://github.com/PlaidCloud/plaidcloud-sap-abap), release [v1.0.0](https://github.com/PlaidCloud/plaidcloud-sap-abap/releases/tag/v1.0.0), with abapGit, into the package `ZPLAIDCL` on the system you report from. abapGit must already be installed. Where the system has no internet access, use **New Offline** with the release ZIP. Where it can reach GitHub over HTTPS, use **New Online** with the repository URL, and import the repository's certificate in `STRUST` first if the clone fails on a TLS handshake. Then run **Pull** and activate the objects. There is no transport to import. The full steps are in [INSTALL.md](https://github.com/PlaidCloud/plaidcloud-sap-abap/blob/v1.0.0/docs/INSTALL.md).
 
-2. **Create a communication user**, for example `PLAIDCLOUD_RFC`, with a role holding these authorizations:
+2. **Check the install.** In `SE37`, execute `Z_PLAIDCL_B1_CAPABILITIES`. `EV_PACKAGE_VERSION` must be `1.0.0`, `EV_OP_RFC_READ_TABLE` must be `X`, and every `ET_DDIC_READABLE` row must end in `|X`. The SQ01 catalog and SALV headless results don't matter for Data Foundation.
 
-   - `S_RFC`: execute the function group of `Z_PLAIDCL_B5_READ_TABLE`.
+3. **Install a PlaidLink agent** that can reach the system over RFC, with the agent values the PlaidCloud user sends you. See [Install PlaidLink](/reference/cli/plaidlink/install/).
+
+4. **Create a communication user**, for example `PLAIDCLOUD_RFC`, with a role holding these authorizations:
+
+   - `S_RFC`: `ACTVT` = `16` (Execute), `RFC_TYPE` = `FUGR` and `RFC_NAME` = `Z_PLAIDCL` and `SYST`, to call the package's function modules.
    - `S_TABU_NAM` (display, `ACTVT` 03) for the tables below.
 
    | Tables | What they hold |
@@ -40,7 +42,7 @@ On the project's **Systems** page, under **Data Foundation** in **Home**, choose
    | `TCURR`, `TCURF`, `TCURX` | Exchange rates and currency decimals |
    | `BKPF`, `BSEG` | Accounting documents and their line items |
    | `FAGLFLEXT`, or on the classic general ledger `GLT0` | General ledger totals |
-   | `CSKB`, `CSKU`, `COEP` | Cost elements and controlling line items: assessments and allocations |
+   | `CSKB`, `CSKU`, `COEP`, `COBK` | Cost elements and controlling line items: assessments and allocations |
    | `COSP`, `COSS`, `COSR` | Cost center plan and statistical key figures (optional) |
    | `VBRK`, `VBRP`, `KONV` | Billing documents and their pricing conditions (optional) |
    | `T001K`, `MBEW`, `MBEWH` | Valuation areas, material stock values and standard prices (optional) |
@@ -53,9 +55,11 @@ On the project's **Systems** page, under **Data Foundation** in **Home**, choose
    | `ANLA`, `ANLZ`, `ANLB`, `ANKA`, `T095`, `ANLC`, `ANEP`, `ANEA`, `ANLP` | The fixed asset register and its movements (optional) |
    | The operating concern's line item table (`CE1` followed by its name) | CO-PA by valuation (optional) |
 
+   The package reads with the user's own authorizations and writes nothing, so this role is what limits what PlaidCloud can read.
+
    Open items and payments are read from the customer and vendor line items of `BSEG`, with their `BKPF` headers.
 
-3. **Answer the accounting questions** (see below).
+5. **Answer the accounting questions** (see below).
 
 </Steps>
 
@@ -76,9 +80,12 @@ On the project's **Systems** page, under **Data Foundation** in **Home**, choose
 
 ## What to Send Back
 
+Reply to the PlaidCloud user with the values in the left column. The right column says where they enter each one, so you don't need to open PlaidCloud.
+
 | The administrator sends | Entered in PlaidCloud as |
 |---|---|
-| The system ID and the application server (or message server and logon group) | **Host** and **System Number**, or, with **Use Load Balanced Multi-System Connection**, **MS Host**, **MS Server**, **System ID** and **Group** |
+| That `Z_PLAIDCL_B1_CAPABILITIES` returned package version `1.0.0` with `EV_OP_RFC_READ_TABLE` equal to `X` and every `ET_DDIC_READABLE` row ending in `\|X` | Nothing to enter |
+| The application server and system number, or the message server, its service and the logon group | **Host** and **System Number**, or, with **Use Load Balanced Multi-System Connection**, **MS Host**, **MS Server**, **System ID** and **Group** |
 | The client | **Client** |
 | The communication user's name | **User** |
 | The communication user's password, through your password manager | **Password**, which your team enters itself |
@@ -103,7 +110,7 @@ SAP is read through a PlaidLink agent, so **Test connection** doesn't read it: t
 | Profit centers | `CEPC`, `CEPCT`, `SETHEADER`, `SETNODE` |
 | Customers | `KNA1`, `KNVV`, `KNVH` |
 | Products | `MARA`, `MAKT`, `T006A` |
-| General ledger | `BKPF`, `BSEG`, `COEP` |
+| General ledger | `BKPF`, `BSEG`, `COEP`, `COBK` |
 | Trial balance | `FAGLFLEXT` or `GLT0` |
 | Sales lines | `VBRK`, `VBRP`, `KONV` |
 | Budget | `COSP`, `COSS` |

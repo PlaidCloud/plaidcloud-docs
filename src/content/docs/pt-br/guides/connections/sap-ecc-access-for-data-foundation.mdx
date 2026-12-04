@@ -12,19 +12,21 @@ O [Data Foundation](/pt-br/guides/projects/data-foundation/) reúne os dados de 
 
 O PlaidCloud apenas lê dados. Ninguém envia uma senha por e-mail.
 
-## Enviar a solicitação de acesso
-
-Na página **Sistemas** do projeto, em **Data Foundation**, no **Início**, escolha seu sistema em **Sistema**, em **Adicionar um sistema**, e clique em **Ainda não tem acesso?**. O sistema fica aguardando acesso, e é exibida uma única solicitação que abrange os sistemas do projeto. Clique em **Copiar solicitação** para colá-la na sua própria mensagem ou em **Enviar solicitação por e-mail** para abri-la no seu programa de e-mail com o assunto "Acesso ao PlaidCloud."
+**A única etapa de um usuário do PlaidCloud** é criar o agente PlaidLink, como em [Criar um agente](/pt-br/reference/cli/plaidlink/agents/#criar-um-agente). As credenciais dele estão em [Obter as credenciais do agente](/pt-br/reference/cli/plaidlink/agents/#obter-as-credenciais-do-agente). Ele envia a você os valores de que o arquivo de configuração do agente precisa por meio do seu gerenciador de senhas, e você instala o agente em um computador que consiga acessar o sistema.
 
 ## O que o administrador do SAP configura
 
 <Steps>
 
-1. **Instalar o pacote ABAP do PlaidCloud** (grupo de funções de `Z_PLAIDCL_B5_READ_TABLE`) no mandante a partir do qual você gera relatórios e instalar um agente PlaidLink que consiga acessar o sistema via RFC.
+1. **Instalar o pacote ABAP do PlaidCloud** de [plaidcloud-sap-abap](https://github.com/PlaidCloud/plaidcloud-sap-abap), versão [v1.0.0](https://github.com/PlaidCloud/plaidcloud-sap-abap/releases/tag/v1.0.0), com o abapGit, no pacote `ZPLAIDCL` do sistema a partir do qual você gera relatórios. O abapGit já deve estar instalado. Onde o sistema não tem acesso à internet, use **New Offline** com o ZIP da versão. Onde ele consegue acessar o GitHub por HTTPS, use **New Online** com a URL do repositório e, se o clone falhar em um handshake TLS, importe antes o certificado do repositório em `STRUST`. Em seguida, execute **Pull** e ative os objetos. Não há transporte a importar. As etapas completas estão em [INSTALL.md](https://github.com/PlaidCloud/plaidcloud-sap-abap/blob/v1.0.0/docs/INSTALL.md).
 
-2. **Criar um usuário de comunicação**, por exemplo `PLAIDCLOUD_RFC`, com uma função que contenha estas autorizações:
+2. **Verificar a instalação.** Em `SE37`, execute `Z_PLAIDCL_B1_CAPABILITIES`. `EV_PACKAGE_VERSION` deve ser `1.0.0`, `EV_OP_RFC_READ_TABLE` deve ser `X` e toda linha de `ET_DDIC_READABLE` deve terminar em `|X`. Os resultados do catálogo do SQ01 e do SALV sem interface não importam para o Data Foundation.
 
-   - `S_RFC`: executar o grupo de funções de `Z_PLAIDCL_B5_READ_TABLE`.
+3. **Instalar um agente PlaidLink** que consiga acessar o sistema via RFC, com os valores do agente que o usuário do PlaidCloud envia a você. Consulte [Instalar o PlaidLink](/pt-br/reference/cli/plaidlink/install/).
+
+4. **Criar um usuário de comunicação**, por exemplo `PLAIDCLOUD_RFC`, com uma função que contenha estas autorizações:
+
+   - `S_RFC`: `ACTVT` = `16` (Executar), `RFC_TYPE` = `FUGR` e `RFC_NAME` = `Z_PLAIDCL` e `SYST`, para chamar os módulos de função do pacote.
    - `S_TABU_NAM` (exibir, `ACTVT` 03) para as tabelas abaixo.
 
    | Tabelas | O que elas contêm |
@@ -41,7 +43,7 @@ Na página **Sistemas** do projeto, em **Data Foundation**, no **Início**, esco
    | `TCURR`, `TCURF`, `TCURX` | Taxas de câmbio e casas decimais das moedas |
    | `BKPF`, `BSEG` | Documentos contábeis e seus itens de linha |
    | `FAGLFLEXT`, ou, no razão geral clássico, `GLT0` | Totais do razão geral |
-   | `CSKB`, `CSKU`, `COEP` | Elementos de custo e itens de linha de controladoria: rateios e alocações |
+   | `CSKB`, `CSKU`, `COEP`, `COBK` | Elementos de custo e itens de linha de controladoria: rateios e alocações |
    | `COSP`, `COSS`, `COSR` | Planejamento de centros de custo e indicadores estatísticos (opcional) |
    | `VBRK`, `VBRP`, `KONV` | Documentos de faturamento e suas condições de preço (opcional) |
    | `T001K`, `MBEW`, `MBEWH` | Áreas de avaliação, valores de estoque de materiais e preços padrão (opcional) |
@@ -54,9 +56,11 @@ Na página **Sistemas** do projeto, em **Data Foundation**, no **Início**, esco
    | `ANLA`, `ANLZ`, `ANLB`, `ANKA`, `T095`, `ANLC`, `ANEP`, `ANEA`, `ANLP` | O registro de ativos imobilizados e suas movimentações (opcional) |
    | A tabela de itens de linha da área de resultado (`CE1` seguido do nome dela) | CO-PA por avaliação (opcional) |
 
+   O pacote lê com as autorizações do próprio usuário e não grava nada, então esta função é o que limita o que o PlaidCloud pode ler.
+
    Os itens em aberto e os pagamentos são lidos dos itens de linha de clientes e de fornecedores do `BSEG`, com os cabeçalhos `BKPF` deles.
 
-3. **Responder às perguntas contábeis** (veja abaixo).
+5. **Responder às perguntas contábeis** (veja abaixo).
 
 </Steps>
 
@@ -77,9 +81,12 @@ Na página **Sistemas** do projeto, em **Data Foundation**, no **Início**, esco
 
 ## O que devolver
 
+Responda ao usuário do PlaidCloud com os valores da coluna da esquerda. A coluna da direita indica onde ele informa cada um, então você não precisa abrir o PlaidCloud.
+
 | O administrador envia | Informado no PlaidCloud como |
 |---|---|
-| O ID do sistema e o servidor de aplicação (ou servidor de mensagens e grupo de logon) | **Host** e **Número do sistema** ou, com **Usar conexão de vários sistemas com balanceamento de carga**, **Host MS**, **Servidor MS**, **ID do sistema** e **Grupo** |
+| Que o `Z_PLAIDCL_B1_CAPABILITIES` retornou a versão do pacote `1.0.0` com `EV_OP_RFC_READ_TABLE` igual a `X` e toda linha de `ET_DDIC_READABLE` terminando em `\|X` | Nada a informar |
+| O servidor de aplicação e o número do sistema, ou o servidor de mensagens, o respectivo serviço e o grupo de logon | **Host** e **Número do sistema** ou, com **Usar conexão de vários sistemas com balanceamento de carga**, **Host MS**, **Servidor MS**, **ID do sistema** e **Grupo** |
 | O mandante | **Cliente** |
 | O nome do usuário de comunicação | **Usuário** |
 | A senha do usuário de comunicação, pelo seu gerenciador de senhas | **Senha**, que a sua equipe informa por conta própria |
@@ -104,7 +111,7 @@ O SAP é lido por um agente PlaidLink, então o **Testar conexão** não o lê: 
 | Centros de lucro | `CEPC`, `CEPCT`, `SETHEADER`, `SETNODE` |
 | Clientes | `KNA1`, `KNVV`, `KNVH` |
 | Produtos | `MARA`, `MAKT`, `T006A` |
-| Razão geral | `BKPF`, `BSEG`, `COEP` |
+| Razão geral | `BKPF`, `BSEG`, `COEP`, `COBK` |
 | Balancete | `FAGLFLEXT` ou `GLT0` |
 | Linhas de vendas | `VBRK`, `VBRP`, `KONV` |
 | Orçamento | `COSP`, `COSS` |

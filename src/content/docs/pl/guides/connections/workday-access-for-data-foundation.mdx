@@ -1,111 +1,219 @@
 ---
 title: Dostęp do Workday dla Data Foundation
-description: Co administrator Workday buduje i udostępnia, aby PlaidCloud Data Foundation mogło odczytywać dane z Workday — raporty niestandardowe, dwie usługi sieci Web Financial Management oraz użytkownika systemu integracji — oraz co należy odesłać.
+description: Co administrator Workday buduje i udostępnia, aby PlaidCloud Data Foundation mogło odczytywać dane z Workday — pięć raportów niestandardowych na pierwsze ładowanie, trzynaście opcjonalnych oraz użytkownika systemu integracji — oraz co należy odesłać.
 sidebar:
   label: Dostęp do Workday dla Data Foundation
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/connections/workday-access-for-data-foundation.mdx
 ---
 
-import { Steps, Aside } from '@astrojs/starlight/components';
+import { Steps } from '@astrojs/starlight/components';
 
 [Data Foundation](/pl/guides/projects/data-foundation/) łączy dane ze wszystkich podłączonych systemów ERP i ich instancji w jeden Common Finance Model. Workday to jeden z systemów, które odczytuje bezpośrednio. Workday nie udostępnia usługi sieci Web dla pozycji dziennika ani sald, dlatego ta strona jest przeznaczona dla administratora Workday, który buduje odczytywane raporty, oraz dla użytkownika PlaidCloud, który go o to prosi.
 
 PlaidCloud tylko odczytuje dane. Hasła nigdy nie wysyła się e-mailem.
 
-## Wysyłanie żądania dostępu
-
-Na stronie projektu **Systemy**, w sekcji **Data Foundation** w obszarze **Strona główna**, wybierz swój system w polu **System** w sekcji **Dodaj system** i kliknij **Brak jeszcze dostępu?**. System czeka na dostęp, a wyświetlane jest jedno żądanie obejmujące systemy projektu, ze specyfikacją raportów dla Workday. Kliknij **Kopiuj żądanie**, aby wkleić ją do własnej wiadomości, lub **Wyślij żądanie e-mailem**, aby otworzyć ją w programie pocztowym.
-
 ## Co konfiguruje administrator Workday
 
 <Steps>
 
-1. **Zbuduj osiemnaście raportów niestandardowych (RaaS)**, z których trzynaście jest opcjonalnych, i udostępnij je użytkownikowi systemu integracji. Użyj dokładnie podanych nazw kolumn: Data Foundation mapuje dane według nazw, więc kolumny ze zmienioną nazwą nie można odczytać. Każda kolumna z kodem zawiera identyfikator referencyjny (Reference ID) obiektu, a nie opis, taki jak „C100 Acme US”. Formatem wyjściowym każdego raportu jest JSON.
+1. **Zbuduj pięć wymaganych raportów** jako zaawansowane raporty niestandardowe z zaznaczoną opcją Enable As Web Service i udostępnij je użytkownikowi systemu integracji. Wystarczą do pierwszego ładowania. Raporty opcjonalne zbuduj później, w dowolnej kolejności: każdy dodaje część modelu.
 
-2. **Nadaj usługi sieci Web Financial_Management** `Get_Workday_Companies` i `Get_Currency_Conversion_Rates` temu samemu użytkownikowi.
+2. **Nazwij każdą kolumnę i każdy monit dokładnie** tak, jak wymieniono poniżej.
 
-3. **Prześlij adresy URL raportów** oraz dane użytkownika systemu integracji.
+3. **Nadaj użytkownikowi systemu integracji dostęp do usług sieci Web Financial Management w Workday** `Get_Workday_Companies` i `Get_Currency_Conversion_Rates`. Data Foundation odczytuje z nich firmy i kursy przeliczania walut, więc dla tych dwóch niczego nie budujesz.
+
+4. **Prześlij adresy URL raportów** oraz dane użytkownika systemu integracji.
 
 </Steps>
 
-| Raport | Wymagany | Zawartość |
-|---|---|---|
-| Journal Lines | Tak | Jeden wiersz na zaksięgowaną pozycję dziennika. Monity: Company (firma pozycji, jako Reference ID) i Period (Reference ID okresu fiskalnego). Zawiera tagi robocze Region, Fund, Program i Project, partnera wewnątrzgrupowego (Intercompany affiliate), kwoty w walucie transakcji i walucie księgi oraz księgę, a także lokalizację (location), źródło dziennika, datę dokumentu, informację, kto go utworzył i zatwierdził oraz kiedy został utworzony, dziennik, który stornuje, oraz jego kod i kwotę podatku |
-| Beginning Balances | Tak | Jeden wiersz na firmę, okres fiskalny i konto księgowe, dla każdego okresu: saldo na początek okresu oraz, w Ending_Balance, na jego koniec. Saldo końcowe to saldo na koniec miesiąca, z którym porównywana jest księga; bez niego księga jest porównywana z jej własnym saldem otwarcia |
-| Ledger Accounts | Tak | Konto, nazwa, typ, znacznik wewnątrzgrupowy, opcjonalnie kategoria i konto nadrzędne |
-| Cost Centers | Tak | Miejsce powstawania kosztów, nazwa i element nadrzędny |
-| Fiscal Periods | Tak | Jeden wiersz na firmę i okres fiskalny, także okresy korygujące, z datą początku, końca i statusem |
-| Headcount | Opcjonalny | Aktywni pracownicy na koniec każdego okresu, według miejsca powstawania kosztów, z ekwiwalentem pełnego etatu (FTE) |
-| Worktag Values | Opcjonalny | Jeden wiersz na wartość Region, Fund, Program i Project, z elementem nadrzędnym |
-| Customers | Opcjonalny | Klient, nazwa, element nadrzędny, kategoria, region, kraj, branża, segment i data pierwszej faktury |
-| Sales Items | Opcjonalny | Pozycja, nazwa, element nadrzędny, grupa, jednostka miary i rodzina |
-| Sales Invoice Lines | Opcjonalny | Jeden wiersz na pozycję faktury sprzedaży, z ilością oraz kwotami brutto, rabatu, netto i kosztu, lokalizacją, terminem płatności, warunkami, podatkiem i kwotą w walucie faktury |
-| Statistical Drivers | Opcjonalny | Wyprodukowane jednostki, metry kwadratowe i podobne, według firmy, końca okresu i klucza |
-| Suppliers | Opcjonalny | Dostawca, nazwa, element nadrzędny, kategoria, kraj, warunki płatności i identyfikator podatkowy |
-| Customer Invoices | Opcjonalny | Każda faktura sprzedaży i nota kredytowa z całej historii, dla otwartych należności na koniec każdego miesiąca |
-| Supplier Invoices | Opcjonalny | To samo dla faktur dostawców, dla otwartych zobowiązań |
-| Supplier Invoice Lines | Opcjonalny | Jeden wiersz na pozycję faktury dostawcy, z kontem, miejscem powstawania kosztów, lokalizacją, projektem, pozycją, ilością, ceną i podatkiem |
-| Payments | Opcjonalny | Jeden wiersz na każdy dokument rozliczany płatnością i jeden na to, co pozostawiła na koncie |
-| Bank Balances | Opcjonalny | Własne saldo każdego rachunku bankowego na koniec każdego okresu |
-| Budgets | Opcjonalny | Budżety i prognozy według scenariusza, wersji, firmy, końca okresu, konta i miejsca powstawania kosztów |
+<a href="/downloads/workday-report-build-checklist.csv" download>Pobierz listę kontrolną budowy</a>: wiersz dla każdego monitu i każdej kolumny poniżej, do odhaczania w trakcie budowania.
 
-Pełna lista kolumn każdego raportu znajduje się w żądaniu dostępu. Do danych zwracanych przez raporty stosuje się kilka reguł:
+## Nazwij kolumny i monity
+
+Data Foundation mapuje dane według nazw, więc kolumny ze zmienioną nazwą nie można odczytać. Workday nazywa każdą wartość w wyniku raportu aliasem XML, który ustawiasz, więc ustaw te aliasy w każdym raporcie:
+
+- **Column Heading Override XML Alias** w każdej kolumnie: dokładna nazwa kolumny podana poniżej.
+- **Label for Prompt XML Alias** w każdym monicie: dokładna nazwa monitu podana poniżej.
+
+Każda kolumna z kodem zawiera identyfikator referencyjny (Reference ID) obiektu, a nie opis, taki jak „C100 Acme US”: drukuj Reference ID. Daty mają format `YYYY-MM-DD`, chyba że kolumna podaje inaczej. Pozostaw kolumnę pustą, gdy wiersz nie ma dla niej wartości.
+
+## Pięć raportów na pierwsze ładowanie
+
+### Journal Lines
+
+Jeden wiersz na zaksięgowaną pozycję dziennika.
+
+- **Monity:** `Company` (firma pozycji, jako Reference ID) i `Period` (Reference ID okresu fiskalnego).
+- **Kolumny:** `Journal_WID`, `Journal_Number`, `Journal_Status_ID`, `Ledger_Type_ID`, `Book_Code`, `Company_ID`, `Line_Company_ID`, `Line_Number`, `Accounting_Date`, `Ledger_Account_ID`, `Cost_Center_ID`, `Location_ID`, `Region_ID`, `Fund_ID`, `Program_ID`, `Project_ID`, `Customer_ID`, `Sales_Item_ID`, `Intercompany_Affiliate_ID`, `Currency_ID`, `Debit_Amount`, `Credit_Amount`, `Ledger_Currency_ID`, `Ledger_Debit_Amount`, `Ledger_Credit_Amount`, `Memo`, `Journal_Source`, `Document_Date`, `Created_By_ID`, `Created_By_Name`, `Created_Moment`, `Approved_By_ID`, `Approved_By_Name`, `Reversal_Of_Journal_Number`, `Tax_Code`, `Tax_Amount`.
+
+`Debit_Amount` i `Credit_Amount` są w walucie transakcji, a te z przedrostkiem `Ledger_` w walucie firmy. Pozostaw stronę pustą, gdy pozycja jej nie ma. `Created_Moment` to data i godzina w formacie ISO. `Journal_Source` to źródło dziennika w słowach samego Workday. `Line_Number` to stały numer pozycji w jej dzienniku: pozostaw puste, jeśli Workday go nie ma, a pozycje zostaną ponumerowane w kolejności. `Intercompany_Affiliate_ID` to tag roboczy partnera wewnątrzgrupowego (intercompany affiliate): bez niego pozycje wewnątrzgrupowe nie mają partnera handlowego.
+
+### Beginning Balances
+
+Jeden wiersz na firmę, okres fiskalny i konto księgowe, dla każdego okresu.
+
+- **Kolumny:** `Company_ID`, `Fiscal_Year`, `Fiscal_Period`, `Period_Start`, `Period_End`, `Book_Code`, `Ledger_Account_ID`, `Ledger_Account_Type_ID`, `Currency_ID`, `Beginning_Balance`, `Ending_Balance`.
+
+`Beginning_Balance` to saldo na początek okresu, debet minus kredyt, w walucie firmy. `Ending_Balance` to to samo na koniec okresu. Saldo końcowe to saldo na koniec miesiąca, z którym porównywana jest księga: konto bilansowe na koniec miesiąca, konto wynikowe narastająco od początku roku obrotowego, a zyski zatrzymane z każdym zamkniętym rokiem. Bez niego księga jest porównywana z jej własnym saldem otwarcia. `Book_Code` jest puste dla księgi podstawowej. Wydrukuj zestaw wierszy dla każdej innej księgi z pełnym saldem tej księgi: księga bez wierszy nie ma sald otwarcia, gdy raportuje.
+
+### Ledger Accounts
+
+- **Kolumny:** `Ledger_Account_ID`, `Ledger_Account_Name`, `Ledger_Account_Type_ID`, `Intercompany_Account`, `Ledger_Account_Category`, `Parent_Ledger_Account_ID`.
+
+`Intercompany_Account` ma wartość `1` lub `0`. `Parent_Ledger_Account_ID` to konto nadrzędne w hierarchii podsumowań lub puste. Zobacz regułę dotyczącą typu konta poniżej.
+
+### Cost Centers
+
+- **Kolumny:** `Cost_Center_ID`, `Cost_Center_Name`, `Parent_Cost_Center_ID`.
+
+`Parent_Cost_Center_ID` to nadrzędne miejsce powstawania kosztów lub puste.
+
+### Fiscal Periods
+
+Jeden wiersz na firmę i okres fiskalny, także okresy korygujące.
+
+- **Kolumny:** `Period_ID`, `Company_ID`, `Fiscal_Year`, `Fiscal_Period`, `Period_Start`, `Period_End`, `Adjustment_Period`, `Period_Status`.
+
+`Period_ID` to Reference ID, którego oczekuje monit `Period` w Journal Lines. `Fiscal_Year` to rok, w którym kończy się rok obrotowy. `Fiscal_Period` to numer okresu. `Adjustment_Period` ma wartość `1` lub `0`. `Period_Status` ma wartość `Closed`, gdy okres jest zamknięty.
+
+## Trzynaście raportów opcjonalnych
+
+Nieutworzony raport opcjonalny pozostawia puste to, co od niego zależy, z wyjątkiem pięciu raportów historii wymienionych w regułach poniżej.
+
+### Headcount
+
+Aktywni członkowie personelu na koniec każdego okresu.
+
+- **Kolumny:** `Company_ID`, `Period_End`, `Cost_Center_ID`, `Headcount`, `FTE`.
+
+Pozostaw `FTE` puste, gdy go nie raportujesz. Licz według przypisania do miejsca powstawania kosztów, a nie według organizacji nadzorczej.
+
+### Worktag Values
+
+Jeden wiersz na wartość tagu roboczego typów Region, Fund, Program i Project. Inne typy są ignorowane.
+
+- **Kolumny:** `Worktag_Type`, `Worktag_ID`, `Worktag_Name`, `Parent_Worktag_ID`.
+
+`Parent_Worktag_ID` jest puste dla wartości najwyższego poziomu.
+
+### Customers
+
+- **Kolumny:** `Customer_ID`, `Customer_Name`, `Parent_Customer_ID`, `Customer_Category_ID`, `Region_ID`, `Country_ID`, `Industry_ID`, `Customer_Segment_ID`, `First_Invoice_Date`.
+
+### Sales Items
+
+- **Kolumny:** `Sales_Item_ID`, `Sales_Item_Name`, `Parent_Sales_Item_ID`, `Item_Group_ID`, `Unit_of_Measure_ID`, `Item_Family_ID`.
+
+### Sales Invoice Lines
+
+Jeden wiersz na pozycję faktury sprzedaży.
+
+- **Kolumny:** `Invoice_WID`, `Invoice_Number`, `Invoice_Status_ID`, `Company_ID`, `Line_Number`, `Invoice_Date`, `Customer_ID`, `Sales_Item_ID`, `Cost_Center_ID`, `Location_ID`, `Quantity`, `Currency_ID`, `Gross_Amount`, `Discount_Amount`, `Net_Amount`, `Cost_Amount`, `Document_Type`, `Due_Date`, `Payment_Terms_ID`, `Invoice_Currency_ID`, `Net_Amount_Invoice`, `Tax_Amount`, `List_Price`.
+
+Faktury Draft, In Progress, Canceled i Denied nie są ładowane. Pozostaw `Line_Number` puste: pozycje są numerowane w kolejności. `Currency_ID` to waluta firmy. `Cost_Amount` to koszt sprzedanych towarów pozycji, ze znakiem jak `Net_Amount`, a noty kredytowe są ujemne. `Net_Amount_Invoice` jest w walucie faktury.
+
+### Statistical Drivers
+
+Wyprodukowane jednostki, metry kwadratowe, liczba pracowników według lokalizacji i podobne: jeden wiersz na firmę, koniec okresu i klucz.
+
+- **Kolumny:** `Company_ID`, `Period_End`, `Scenario_ID`, `Version_ID`, `Driver_ID`, `Cost_Center_ID`, `Location_ID`, `Sales_Item_ID`, `Value`, `Unit_of_Measure_ID`.
+
+Pozostaw `Scenario_ID` puste dla Actual.
+
+### Suppliers
+
+- **Kolumny:** `Supplier_ID`, `Supplier_Name`, `Parent_Supplier_ID`, `Supplier_Category_ID`, `Country_ID`, `Payment_Terms_ID`, `Tax_ID`.
+
+### Customer Invoices
+
+Jeden wiersz na fakturę sprzedaży lub notę kredytową z całej historii. Otwarte należności na koniec miesiąca są odtwarzane na jego podstawie.
+
+- **Kolumny:** `Invoice_WID`, `Invoice_Number`, `Invoice_Status_ID`, `Company_ID`, `Document_Type`, `Invoice_Date`, `Due_Date`, `Customer_ID`, `Intercompany_Affiliate_ID`, `Payment_Terms_ID`, `Discount_Date`, `Discount_Amount`, `Currency_ID`, `Exchange_Rate`, `Total_Amount`.
+
+Faktury Draft, In Progress, Canceled i Denied nie są ładowane. Nota kredytowa ma w `Document_Type` słowo „credit”. `Currency_ID` to waluta faktury. `Exchange_Rate` to kurs do waluty firmy. `Total_Amount` jest wprowadzone tak jak w dokumencie i nigdy nie jest ujemne.
+
+### Supplier Invoices
+
+To samo co w Customer Invoices, dla faktur dostawców i kwot, które nadal pozostają do zapłaty.
+
+- **Kolumny:** `Invoice_WID`, `Invoice_Number`, `Supplier_Invoice_Number`, `Invoice_Status_ID`, `Company_ID`, `Document_Type`, `Invoice_Date`, `Due_Date`, `Supplier_ID`, `Intercompany_Affiliate_ID`, `Payment_Terms_ID`, `Discount_Date`, `Discount_Amount`, `Currency_ID`, `Exchange_Rate`, `Total_Amount`.
+
+Ma `Supplier_Invoice_Number` i `Supplier_ID` zamiast `Customer_ID`. `Document_Type` zawiera „adjustment” lub „credit” dla korekty faktury dostawcy.
+
+### Supplier Invoice Lines
+
+Jeden wiersz na pozycję faktury dostawcy.
+
+- **Kolumny:** `Invoice_WID`, `Invoice_Number`, `Supplier_Invoice_Number`, `Invoice_Status_ID`, `Company_ID`, `Line_Number`, `Invoice_Date`, `Due_Date`, `Payment_Terms_ID`, `Supplier_ID`, `Ledger_Account_ID`, `Cost_Center_ID`, `Location_ID`, `Project_ID`, `Sales_Item_ID`, `Spend_Category_ID`, `Quantity`, `Unit_of_Measure_ID`, `Quantity_Base`, `Unit_Price`, `Tax_Amount`, `Purchase_Order_Number`, `Purchase_Order_Line`, `Discount_Date`, `Discount_Amount`, `Currency_ID`, `Amount`, `Exchange_Rate`.
+
+`Amount` jest wprowadzone tak jak w dokumencie, w walucie faktury. `Exchange_Rate` to kurs do waluty firmy.
+
+### Payments
+
+Jeden wiersz na każdy dokument rozliczany płatnością i jeden z pustym `Invoice_Number` dla tego, co płatność pozostawiła na koncie w chwili jej dokonania. Ten drugi wiersz nigdy się nie zmienia.
+
+- **Kolumny:** `Payment_WID`, `Payment_Number`, `Side`, `Payment_Status_ID`, `Company_ID`, `Payment_Date`, `Customer_ID`, `Supplier_ID`, `Bank_Account_ID`, `Payment_Type_ID`, `Invoice_Number`, `Currency_ID`, `Amount`, `Exchange_Rate`.
+
+`Side` ma wartość `receivable` lub `payable`. Nota kredytowa lub korekta faktury dostawcy zastosowana do dokumentu, korekta lub odpis nie przenoszą pieniędzy. Wydrukuj je jako wiersze z `Payment_Type_ID` `Applied Credit`, `Adjustment` lub `Write-off`, po jednym dla każdego rozliczanego dokumentu (także dla dokumentu samego kredytu), z datą alokacji. Rozliczają one pozycje otwarte i nie są płatnościami. Pieniądze pozostawione na koncie i zastosowane do dokumentu później drukuje się tak samo: wiersz `Applied Credit` dla dokumentu oraz wiersz z własnym `Payment_Number` płatności jako `Invoice_Number`, oba z datą zastosowania.
+
+### Bank Balances
+
+Jeden wiersz na rachunek bankowy i koniec okresu, z własnym saldem tego rachunku, a nigdy z saldem całego konta księgowego, gdy kilka rachunków bankowych je współdzieli.
+
+- **Kolumny:** `Company_ID`, `Period_End`, `Bank_Account_ID`, `Bank_Name`, `Currency_ID`, `Ledger_Account_ID`, `Balance_Account_Currency`, `Ledger_Currency_ID`, `Balance_Ledger_Currency`.
+
+### Budgets
+
+Budżety i prognozy: jeden wiersz na scenariusz, wersję, firmę, koniec okresu, konto i miejsce powstawania kosztów.
+
+- **Kolumny:** `Scenario_ID`, `Version_ID`, `Company_ID`, `Period_End`, `Ledger_Account_ID`, `Cost_Center_ID`, `Location_ID`, `Sales_Item_ID`, `Currency_ID`, `Amount`, `Quantity`.
+
+`Scenario_ID` ma wartość `Budget` lub `Forecast`.
+
+## Reguły dotyczące wartości
 
 - Ładowane są tylko pozycje dziennika o statusie Posted i tylko księga Actuals. Księgi Commitment i Obligation nie są ładowane.
-- Pusty Book_Code oznacza księgę podstawową. Pusta pozycja jest liczona w każdej księdze swojej firmy i okresu, a pozycja z wartością Book_Code należy wyłącznie do tej księgi.
-- Firma pozycji ma pierwszeństwo przed firmą dziennika.
-- Ledger_Account_Type_ID ma wartość Revenue, COGS, Opex, NonOperating, Asset, Liability lub Equity. Workday ma jeden typ Expense, który jest ładowany jako Opex. Aby oddzielić koszt sprzedanych towarów lub koszty nieoperacyjne, wydrukuj pole obliczane zwracające COGS lub NonOperating. Konto bez typu nie jest ładowane do rachunku zysków i strat.
+- Pusty `Book_Code` oznacza księgę podstawową. Pusta pozycja jest liczona w każdej księdze swojej firmy i okresu, a pozycja z wartością `Book_Code` należy wyłącznie do tej księgi.
+- Firma pozycji ma pierwszeństwo przed firmą dziennika: `Line_Company_ID` jest puste, gdy firmą pozycji jest firma dziennika.
+- `Ledger_Account_Type_ID` ma wartość Revenue, COGS, Opex, NonOperating, Asset, Liability lub Equity. Workday ma jeden typ Expense, który jest ładowany jako Opex. Aby oddzielić koszt sprzedanych towarów lub koszty nieoperacyjne, wydrukuj pole obliczane zwracające COGS lub NonOperating dla kont z własnych podsumowań kont księgowych. Bez niego konto typu Expense lub Revenue jest ładowane jako NonOperating, gdy jego typ lub `Ledger_Account_Category` (nazwa podsumowania lub grupy kont księgowych) wskazuje na pozostałe przychody, pozostałe koszty, odsetki, podatek dochodowy albo zyski lub straty z różnic kursowych. Konto bez typu nie jest ładowane do rachunku zysków i strat.
 - Faktury i płatności o statusie Draft, In Progress, Canceled i Denied nie są ładowane.
-- W raporcie Payments nota kredytowa lub korekta zastosowana do dokumentu, korekta lub odpis nie przenoszą pieniędzy: wydrukuj je jako wiersze z Payment_Type_ID `Applied Credit`, `Adjustment` lub `Write-off`. Rozliczają one pozycje otwarte i nie są płatnościami.
-- Niezbudowany raport opcjonalny pozostawia puste to, co od niego zależy. Bez raportów Customer Invoices, Supplier Invoices, Supplier Invoice Lines, Payments lub Bank Balances miesiące, które zasilają, nie są ładowane, a ładowanie wyświetla ostrzeżenie.
+- Raport opcjonalny, którego nie zbudowano, lub taki, którego użytkownik systemu integracji nie może odczytać, to pusty odczyt: to, co od niego zależy, pozostaje puste, a ładowanie trwa dalej. Wyjątkiem jest pięć raportów, z których budowana jest historia miesięczna: Payments, Customer Invoices, Supplier Invoices, Supplier Invoice Lines i Bank Balances. Gdy któryś z nich nie jest skonfigurowany lub nie można go odczytać, miesiące, które zasila, nie są ładowane, zachowują to, co wprowadziło wcześniejsze ładowanie, a każde ładowanie zgłasza ostrzeżenie. Zapisany adres URL, który Workday zgłasza jako „not found”, na przykład zmieniona lub błędnie wpisana nazwa raportu, kończy się niepowodzeniem.
 - Adaptive Planning nie jest podłączone.
 
 ## Co odesłać
 
-| Administrator przesyła | Zapisywane w połączeniu Workday jako |
+Odpowiedz użytkownikowi PlaidCloud, podając wartości z lewej kolumny. Prawa kolumna wskazuje, gdzie użytkownik PlaidCloud zapisuje każdą z nich.
+
+| Administrator przesyła | Gdzie użytkownik PlaidCloud ją zapisuje |
 |---|---|
-| Host Workday | **Host Workday** |
-| Nazwę tenanta | **Tenant** |
-| Nazwę użytkownika systemu integracji | **Użytkownik systemu integracji** |
-| Adres URL każdego wymaganego raportu | **Journal Lines report URL**, **Beginning Balances report URL**, **Ledger Accounts report URL**, **Cost Centers report URL**, **Fiscal Periods report URL** |
-| Adres URL każdego zbudowanego raportu opcjonalnego | **Headcount report URL (optional)**, **Worktag Values report URL (optional)**, **Customers report URL (optional)**, **Sales Items report URL (optional)**, **Sales Invoice Lines report URL (optional)**, **Statistical Drivers report URL (optional)**, **Suppliers report URL (optional)**, **Customer Invoices report URL (optional)**, **Supplier Invoices report URL (optional)**, **Supplier Invoice Lines report URL (optional)**, **Payments report URL (optional)**, **Bank Balances report URL (optional)**, **Budgets report URL (optional)** |
-| Identyfikatory referencyjne firm, które PlaidCloud może odczytywać | W sekcji **Opcje**, w polu **Spółki** podczas dodawania systemu: zaznacz je lub nie zaznaczaj żadnej, aby odczytywać wszystkie firmy |
+| Host Workday | Host Workday w połączeniu |
+| Nazwę tenanta | Tenant w połączeniu |
+| Nazwę użytkownika systemu integracji | Użytkownik systemu integracji w połączeniu |
+| Adres URL każdego wymaganego raportu | Adres URL tego raportu w połączeniu |
+| Adres URL każdego zbudowanego raportu opcjonalnego | Adres URL tego raportu w połączeniu |
+| Identyfikatory referencyjne firm, które PlaidCloud może odczytywać | W sekcji **Opcje**, w polu **Spółki** gdy dodają system: zaznacz je lub nie zaznaczaj żadnej, aby odczytywać wszystkie firmy |
+
+Formularz połączenia nie ma pola na adresy URL raportów Statistical Drivers, Suppliers, Customer Invoices, Supplier Invoices, Supplier Invoice Lines, Payments, Bank Balances i Budgets. Użytkownik PlaidCloud zapisuje każdy z nich w ustawieniu połączenia `workday_raas_statistical_drivers_url`, `workday_raas_suppliers_url`, `workday_raas_customer_invoices_url`, `workday_raas_supplier_invoices_url`, `workday_raas_supplier_invoice_lines_url`, `workday_raas_payments_url`, `workday_raas_bank_balances_url` lub `workday_raas_budgets_url` przez REST API lub MCP.
 
 Użytkownik PlaidCloud sam wprowadza hasło użytkownika systemu integracji w połączeniu; jest to klucz tajny i nigdy nie jest wysyłane e-mailem. Adresy URL raportów są ustawieniami połączenia, a nie **Ustawienia systemu**.
 
 W sekcji **System settings** pole **Retained earnings account** wskazuje konto Equity, na które przenoszony jest początkowy rachunek zysków i strat, gdy nazwy kont tego nie określają. Jest opcjonalne.
 
-<Aside type="note">
-Jedyny typ Expense w Workday jest ładowany jako Opex, a sprawdzenie gotowości w Data Foundation to sygnalizuje. Jeśli konta kosztu sprzedanych towarów lub konta nieoperacyjne muszą być rozróżnione, użyj pola obliczanego opisanego powyżej.
-</Aside>
-
 ## Sprawdzanie dostępu
 
-Po powrocie do PlaidCloud, gdy system zostanie już dodany, kliknij **Testuj połączenie** w jego wierszu na stronie **Systemy**. Test odczytuje wymagane zbiory danych i oznacza każdy z nich jako **Czytelne**, **Brak uprawnienia** lub **Błąd**. Opcjonalne zbiory danych nie są objęte testem:
+Gdy użytkownik PlaidCloud doda już system, sprawdza dostęp za pomocą **Testuj połączenie**. Test odczytuje wymagane zbiory danych i oznacza każdy z nich jako **Czytelne**, **Brak uprawnienia** lub **Błąd**. Opcjonalne zbiory danych nie są objęte testem:
 
 | Zbiór danych | Pochodzi z |
 |---|---|
-| Jednostki | `Get_Workday_Companies` |
+| Jednostki | Usługa sieci Web firm Workday |
 | Plan kont | Raport Ledger Accounts |
 | Działy | Raport Cost Centers |
 | Kalendarz fiskalny | Raport Fiscal Periods |
-| Kursy walut | `Get_Currency_Conversion_Rates` |
+| Kursy walut | Usługa sieci Web kursów przeliczania walut Workday |
 | Bilans próbny | Raport Beginning Balances |
 | Księga główna | Raport Journal Lines |
-| Klucze alokacji (opcjonalne) | Raporty Headcount i Statistical Drivers |
-| Wartości segmentów (opcjonalne) | Raport Worktag Values |
-| Klienci (opcjonalne) | Raport Customers |
-| Produkty (opcjonalne) | Raport Sales Items |
-| Pozycje sprzedaży (opcjonalne) | Raport Sales Invoice Lines |
-| Dostawcy (opcjonalne) | Raport Suppliers |
-| Saldo na koniec miesiąca (opcjonalne) | Ending_Balance raportu Beginning Balances |
-| Salda bankowe (opcjonalne) | Raport Bank Balances |
-| Pozycje faktur dostawców (opcjonalne) | Raporty Supplier Invoice Lines i Supplier Invoices |
-| Pozycje otwarte (opcjonalne) | Raporty Customer Invoices, Supplier Invoices i Payments |
-| Płatności (opcjonalne) | Raport Payments |
-| Budżet (opcjonalne) | Raport Budgets |
 
-Gdy zbiór danych ma status **Brak uprawnienia**, test wskazuje nazwę raportu lub usługi sieci Web. Poproś administratora o udostępnienie jej użytkownikowi systemu integracji i przetestuj ponownie. Tenant bez raportów opcjonalnych nadal ładuje wszystko pozostałe.
+Gdy zbiór danych ma status **Brak uprawnienia**, test wskazuje nazwę raportu lub usługi sieci Web. Poproś administratora o udostępnienie jej użytkownikowi systemu integracji i przetestuj ponownie. Tenant bez raportów opcjonalnych nadal ładuje wszystko pozostałe, z tą różnicą, że brakujący raport historii pozostawia niezaładowane miesiące, które zasila, i sprawia, że każde ładowanie zgłasza ostrzeżenie.
 
 ## Powiązane
 
