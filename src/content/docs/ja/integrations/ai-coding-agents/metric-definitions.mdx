@@ -14,7 +14,7 @@ import { Aside, Steps } from '@astrojs/starlight/components';
 メトリック定義がない場合、AI アシスタントに *「先四半期の EMEA の純売上高はいくらでしたか?」* と尋ねると、アシスタントが使用するテーブル、列、フィルターを自分で判断するため、同じ質問をしても人によって異なる数値が返されることがあります。メトリック定義は、その判断をアシスタントから取り除きます。プロジェクトのアーキテクトが定義を一度書けば、保存した時点から、アシスタントは書かれたとおりに数値を計算します。
 
 <Aside>
-メトリック定義は、[MCP](../getting-started/) で接続した AI アシスタントまたは REST API で管理します。PlaidCloud にはまだ専用の画面がありません。メトリックは、PlaidCloud 組み込みの [AI アシスタント](/ja/guides/ai-assistant/weave-tab/#weave-aiチャット)と、MCP で接続した任意のアシスタントで利用できます。組み込みのアシスタントはメトリックの検索と計算はできますが、作成、編集、廃止はできません。
+メトリック定義は、[MCP](../getting-started/) で接続した AI アシスタントまたは REST API で管理します。PlaidCloud にはまだ定義や編集のための画面がありません。メトリックは、PlaidCloud 組み込みの [AI アシスタント](/ja/guides/ai-assistant/weave-tab/#weave-aiチャット)と、MCP で接続した任意のアシスタントで利用できます。組み込みのアシスタントはメトリックの検索と計算はできますが、作成、編集、廃止はできません。
 </Aside>
 
 **アーキテクト**の方は、[メトリックを定義する](#メトリックを定義する)から始めてください。**アナリスト**の方は、[メトリックについて質問する](#メトリックについて質問する)から始めてください。
@@ -236,7 +236,13 @@ REST API では、`definition` で入力をその ID によって指定します
 
 ## メトリックを廃止する
 
-メトリックを廃止すると、そのメトリックは恒久的に使用されなくなります。プロジェクトを読み取る人には表示されなくなり、アーキテクトには履歴とともに廃止済みとして表示され、編集も実行もできなくなります。アーキテクトは、アシスタントに依頼するか、`POST /rest/v1/analyze/metric/retire` を使用して廃止します。派生メトリックの元になっているメトリックは、その派生メトリックを廃止するか、この入力を使用しなくなったバージョンを保存するまで、廃止できません。廃止したメトリックを置き換えるには、新しいメトリックを定義します。
+メトリックを廃止すると、そのメトリックは使用されなくなります。プロジェクトを読み取る人には表示されなくなり、アーキテクトには履歴とともに廃止済みとして表示され、編集も実行もできなくなります。そのバージョンのいずれかを復元すると、再び使用できる状態に戻ります（[履歴、復元、コピー](#履歴復元コピー)を参照）。アーキテクトは、アシスタントに依頼するか、`POST /rest/v1/analyze/metric/retire` を使用して廃止します。派生メトリックの元になっているメトリックは、その派生メトリックを廃止するか、この入力を使用しなくなったバージョンを保存するまで、廃止できません。廃止したメトリックを置き換えるには、新しいメトリックを定義します。
+
+## 履歴、復元、コピー
+
+プロジェクトのアーキテクトは、メトリックの数値を表示するウィンドウで**履歴**を使用できます。定義の保存済みバージョンを、保存したユーザーと変更されたフィールドとともに一覧表示し、2 つのバージョンを比較し、1 つを復元します。復元は、通常の保存と同じチェックを経て新しいバージョンとして保存されるため、バージョンがチェックに通らなくなった場合（たとえば、読み取るテーブルが存在しない場合）は拒否されます。復元したメトリックはすぐに有効になり、廃止されたメトリックのバージョンを復元すると、そのメトリックは再び使用できる状態に戻ります。バージョンに表示される内容と復元で行われることについては、[バージョン履歴](/ja/guides/projects/managing-projects/#バージョン履歴)を参照してください。
+
+メトリックをコピーするには、その ID を `clone_from` に指定して、`metric_upsert` または `POST /rest/v1/analyze/metric/definition` に渡します。コピーは*名前 (copy)*、または*名前 (copy 2)* のような名前になり、定義、メモ、類義語は同じで、すぐに有効になります。メトリックのバージョンを表示したり、復元したり、メトリックをコピーしたりできるのは、プロジェクトのアーキテクトだけです。
 
 ## MCP と REST API 経由
 
@@ -248,7 +254,9 @@ REST API では、`definition` で入力をその ID によって指定します
 | 定義または編集します | `metric_upsert` | `POST` / `PUT /rest/v1/analyze/metric/definition` |
 | 廃止します | `action: retire` を指定した `metric_review` | `POST /rest/v1/analyze/metric/retire` |
 | 実行します | `group_by`、`filters`、および任意の `period`（`{year, quarter or period, to_date, trailing}`）、`compare`、`share`、`top`、`cumulative`、`max_rows` を指定した `metric_run`。`max_rows` で打ち切られた結果には `rows_cut: true` が付きます | `max_rows` を除く同じフィールドを指定した `POST /rest/v1/analyze/metric/run` |
-| 以前のバージョン（アーキテクトのみ） | | `GET /rest/v1/analyze/metric/flashback-versions` |
+| 以前のバージョン、2 つのバージョンの比較、削除されたメトリック（アーキテクトのみ） | `list`、`diff`、`list_deleted` を指定した `metric_versions` | `GET /rest/v1/analyze/metric/flashback-versions`、`flashback-diff`、`flashback-deleted` |
+| バージョンの復元、保持、解放（アーキテクトのみ） | `restore`、`hold`、`release` を指定した `metric_versions` | `PUT /rest/v1/analyze/metric/flashback-restore`、`flashback-hold`、`flashback-release` |
+| コピー（アーキテクトのみ） | `clone_from` を指定した `metric_upsert` | `clone_from` を指定した `POST /rest/v1/analyze/metric/definition` |
 
 `metric_upsert` は `{name, memo, synonyms, definition}` の `spec` を取り、保存せずに定義を確認するための `dry_run` を受け付けます。ベースメトリックの `definition` は `{source, joins, measure, filters, grain, dimensions, scenario, time}` です。`dimensions` は `{<breakdown column>: <dimension id>}`、`measure` は `{agg, column}` または `{agg: "weighted_avg", column, weight}`、`scenario` は `{column, actual, budget}`、`time` は `{column, fiscal_year_start, fiscal_year_label}` または `{year_column, period_column, periods_per_year}` です。派生メトリックの `definition` は `{kind, op, inputs, factor}` です。算出された内訳列は、定義の横に `grain` として返されます。
 

@@ -60,6 +60,6 @@ Abra o menu **⋯** de uma linha, clique com o botão direito na linha ou use o 
 - **Credenciais**: campos somente de gravação para o serviço que você escolheu. Uma observação **Credenciais salvas** mostra que as credenciais estão definidas, e os valores salvos nunca são exibidos. Deixe um campo em branco para manter o que está salvo. As contas SFTP também têm **Testar conexão**.
 - **SSH**: as configurações de chave, somente para contas SFTP.
 
-O cabeçalho tem **Procurar**, **Onde é usado** e um menu **Ações** com **Clonar**, **Histórico de versões**, **Ativar** ou **Desativar** e **Excluir**. Se você sair de uma página com alterações não salvas, o PlaidCloud pergunta se deve descartá-las.
+O cabeçalho tem **Procurar**, **Onde é usado** e um menu **Ações** com **Clonar**, **Histórico de versões**, **Histórico de acesso**, **Ativar** ou **Desativar** e **Excluir**. Se você sair de uma página com alterações não salvas, o PlaidCloud pergunta se deve descartá-las.
 
 Links e favoritos antigos para as telas de documentos ainda abrem a página correspondente.

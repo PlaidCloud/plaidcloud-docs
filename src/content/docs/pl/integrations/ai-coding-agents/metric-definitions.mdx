@@ -14,7 +14,7 @@ import { Aside, Steps } from '@astrojs/starlight/components';
 Bez takiej definicji asystent AI zapytany *„jaki był przychód netto w EMEA w ostatnim kwartale?”* sam decyduje, której tabeli, kolumny i filtrów użyć, a dwie osoby zadające to samo pytanie mogą dostać dwie różne liczby. Definicja metryki odbiera tę decyzję asystentowi. Architekt projektu zapisuje definicję raz, a od chwili jej zapisania asystent oblicza wartość dokładnie tak, jak jest zapisana.
 
 <Aside>
-Definicjami metryk zarządza się przez asystenta AI połączonego przez [MCP](../getting-started/) lub przez REST API; w PlaidCloud nie ma jeszcze dla nich ekranu. Metryki są dostępne dla wbudowanego [asystenta AI](/pl/guides/ai-assistant/weave-tab/#czat-weave-ai) PlaidCloud i dla każdego asystenta połączonego przez MCP. Wbudowany asystent potrafi wyszukiwać i obliczać metryki, ale nie może ich tworzyć, edytować ani wycofywać.
+Definicjami metryk zarządza się przez asystenta AI połączonego przez [MCP](../getting-started/) lub przez REST API; w PlaidCloud nie ma jeszcze ekranu do ich definiowania ani edytowania. Metryki są dostępne dla wbudowanego [asystenta AI](/pl/guides/ai-assistant/weave-tab/#czat-weave-ai) PlaidCloud i dla każdego asystenta połączonego przez MCP. Wbudowany asystent potrafi wyszukiwać i obliczać metryki, ale nie może ich tworzyć, edytować ani wycofywać.
 </Aside>
 
 **Architekci**: zacznijcie od sekcji [Definiowanie metryki](#definiowanie-metryki). **Analitycy**: zacznijcie od sekcji [Pytanie o metrykę](#pytanie-o-metrykę).
@@ -236,7 +236,13 @@ Pytanie o saldo, które nie wskazuje okresu i nie rozbija metryki ani nie filtru
 
 ## Wycofanie metryki
 
-Wycofanie metryki wyłącza ją z użycia na stałe: osoby czytające projekt już jej nie widzą, Architekci widzą ją oznaczoną jako wycofaną wraz z historią, a nie można jej już edytować ani uruchamiać. Architekt wycofuje ją, prosząc asystenta, lub za pomocą `POST /rest/v1/analyze/metric/retire`. Metryki, z której zbudowana jest metryka pochodna, nie można wycofać, dopóki ta metryka pochodna nie zostanie wycofana albo nie zostanie zapisana jej wersja, która nie używa już tych danych wejściowych. Aby zastąpić wycofaną metrykę, zdefiniuj nową.
+Wycofanie metryki wyłącza ją z użycia: osoby czytające projekt już jej nie widzą, Architekci widzą ją oznaczoną jako wycofaną wraz z historią, a nie można jej już edytować ani uruchamiać. Przywrócenie jednej z jej wersji ponownie włącza ją do użycia (zobacz [Historia, przywracanie i duplikowanie](#historia-przywracanie-i-duplikowanie)). Architekt wycofuje ją, prosząc asystenta, lub za pomocą `POST /rest/v1/analyze/metric/retire`. Metryki, z której zbudowana jest metryka pochodna, nie można wycofać, dopóki ta metryka pochodna nie zostanie wycofana albo nie zostanie zapisana jej wersja, która nie używa już tych danych wejściowych. Aby zastąpić wycofaną metrykę, zdefiniuj nową.
+
+## Historia, przywracanie i duplikowanie
+
+Architekt projektu widzi **Historia** w oknie, które pokazuje liczby metryki. Wyświetla zapisane wersje definicji wraz z informacją, kto zapisał każdą z nich i jakie pola zmieniła, porównuje dwie wersje i przywraca jedną z nich. Przywrócenie jest zapisywane jako nowa wersja z tymi samymi sprawdzeniami co każdy zapis, więc jest odrzucane, gdy wersja już ich nie przechodzi, na przykład gdy tabela, którą odczytuje, już nie istnieje. Jest aktywne od razu, a przywrócenie wersji wycofanej metryki ponownie włącza metrykę do użycia. Zobacz [Historia wersji](/pl/guides/projects/managing-projects/#historia-wersji), aby dowiedzieć się, co pokazuje wersja i co robi przywrócenie.
+
+Aby zduplikować metrykę, przekaż `clone_from` z jej identyfikatorem do `metric_upsert` lub `POST /rest/v1/analyze/metric/definition`. Kopia ma nazwę *Nazwa (copy)* lub *Nazwa (copy 2)* itd., tę samą definicję, notatkę i synonimy i jest aktywna od razu. Tylko Architekci projektu widzą wersje metryki, przywracają je lub duplikują metrykę.
 
 ## Przez MCP i REST API
 
@@ -248,7 +254,9 @@ Wycofanie metryki wyłącza ją z użycia na stałe: osoby czytające projekt ju
 | Definiowanie lub edycja | `metric_upsert` | `POST` / `PUT /rest/v1/analyze/metric/definition` |
 | Wycofanie | `metric_review` z `action: retire` | `POST /rest/v1/analyze/metric/retire` |
 | Uruchomienie | `metric_run` z `group_by`, `filters` i opcjonalnymi `period` (`{year, quarter or period, to_date, trailing}`), `compare`, `share`, `top`, `cumulative` i `max_rows`; wynik obcięty na `max_rows` zawiera `rows_cut: true` | `POST /rest/v1/analyze/metric/run` z tymi samymi polami oprócz `max_rows` |
-| Wcześniejsze wersje (tylko Architekci) | | `GET /rest/v1/analyze/metric/flashback-versions` |
+| Wcześniejsze wersje, porównanie dwóch, usunięte metryki (tylko Architekci) | `metric_versions` z `list`, `diff` lub `list_deleted` | `GET /rest/v1/analyze/metric/flashback-versions`, `flashback-diff` lub `flashback-deleted` |
+| Przywrócenie, zablokowanie lub zwolnienie wersji (tylko Architekci) | `metric_versions` z `restore`, `hold` lub `release` | `PUT /rest/v1/analyze/metric/flashback-restore`, `flashback-hold` lub `flashback-release` |
+| Duplikowanie (tylko Architekci) | `metric_upsert` z `clone_from` | `POST /rest/v1/analyze/metric/definition` z `clone_from` |
 
 `metric_upsert` przyjmuje `spec` w postaci `{name, memo, synonyms, definition}` i obsługuje `dry_run`, aby sprawdzić definicję bez jej zapisywania. `definition` metryki bazowej ma postać `{source, joins, measure, filters, grain, dimensions, scenario, time}`, gdzie `dimensions` to `{<breakdown column>: <dimension id>}`, `measure` to `{agg, column}` lub `{agg: "weighted_avg", column, weight}`, `scenario` to `{column, actual, budget}`, a `time` to `{column, fiscal_year_start, fiscal_year_label}` lub `{year_column, period_column, periods_per_year}`. `definition` metryki pochodnej ma postać `{kind, op, inputs, factor}`; jej obliczone kolumny podziału wracają jako `grain` obok definicji.
 

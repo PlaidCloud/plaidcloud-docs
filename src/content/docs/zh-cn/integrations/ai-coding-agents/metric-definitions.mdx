@@ -14,7 +14,7 @@ import { Aside, Steps } from '@astrojs/starlight/components';
 如果没有指标定义，向 AI 助手提问“*上个季度 EMEA 的净收入是多少？*”时，助手会自行决定使用哪张表、哪一列和哪些筛选器，两个人问同样的问题可能得到两个不同的数字。指标定义把这个决定权从助手手中拿走。项目架构师只需撰写一次定义，从保存的那一刻起，助手就完全按照所写的方式计算数字。
 
 <Aside>
-指标定义通过连接到 [MCP](../getting-started/) 的 AI 助手或 REST API 管理；PlaidCloud 中目前还没有相应的屏幕。指标可供 PlaidCloud 内置的 [AI 助手](/zh-cn/guides/ai-assistant/weave-tab/#weave-ai-聊天)以及任何通过 MCP 连接的助手使用。内置助手可以查找和计算指标，但不能创建、编辑或停用它们。
+指标定义通过连接到 [MCP](../getting-started/) 的 AI 助手或 REST API 管理；PlaidCloud 中目前还没有用于定义或编辑它们的屏幕。指标可供 PlaidCloud 内置的 [AI 助手](/zh-cn/guides/ai-assistant/weave-tab/#weave-ai-聊天)以及任何通过 MCP 连接的助手使用。内置助手可以查找和计算指标，但不能创建、编辑或停用它们。
 </Aside>
 
 **架构师**：从[定义指标](#定义指标)开始。**分析师**：从[询问指标](#询问指标)开始。
@@ -236,7 +236,13 @@ POST /rest/v1/analyze/metric/definition
 
 ## 停用指标
 
-停用指标会使其永久停止使用：读取项目的人不再能看到它，架构师会看到它被标记为已停用并保留其历史，并且它不能再被编辑或运行。架构师通过请助手或使用 `POST /rest/v1/analyze/metric/retire` 来停用指标。被派生指标所基于的指标，在该派生指标被停用之前，或保存了不再使用此输入的版本之前，不能被停用。要替换已停用的指标，请定义一个新指标。
+停用指标会使其停止使用：读取项目的人不再能看到它，架构师会看到它被标记为已停用并保留其历史，并且它不能再被编辑或运行。还原其某个版本会使其重新投入使用（请参阅[历史记录、还原和创建副本](#历史记录还原和创建副本)）。架构师通过请助手或使用 `POST /rest/v1/analyze/metric/retire` 来停用指标。被派生指标所基于的指标，在该派生指标被停用之前，或保存了不再使用此输入的版本之前，不能被停用。要替换已停用的指标，请定义一个新指标。
+
+## 历史记录、还原和创建副本
+
+项目架构师在显示指标数字的窗口中有**历史记录**。它会列出定义已保存的各个版本，包括每个版本的保存者及其更改的字段，可比较两个版本，也可还原其中一个。还原会作为新版本保存，并经过与任何保存相同的检查，因此如果该版本已不能通过这些检查（例如它读取的某个表已不存在），还原会被拒绝。还原后立即生效，还原已停用指标的某个版本会使该指标重新投入使用。有关版本显示的内容以及还原会执行的操作，请参阅[版本历史](/zh-cn/guides/projects/managing-projects/#版本历史)。
+
+要创建指标的副本，请将 `clone_from` 连同其 id 传给 `metric_upsert` 或 `POST /rest/v1/analyze/metric/definition`。副本名为*名称 (copy)*，或*名称 (copy 2)*，依此类推，其定义、备注和同义词与原指标相同，并立即生效。只有项目架构师才能看到指标的版本、还原某个版本或创建指标的副本。
 
 ## 通过 MCP 和 REST API
 
@@ -248,7 +254,9 @@ POST /rest/v1/analyze/metric/definition
 | 定义或编辑 | `metric_upsert` | `POST` / `PUT /rest/v1/analyze/metric/definition` |
 | 停用 | 带有 `action: retire` 的 `metric_review` | `POST /rest/v1/analyze/metric/retire` |
 | 运行 | 带有 `group_by`、`filters` 以及可选的 `period`（`{year, quarter or period, to_date, trailing}`）、`compare`、`share`、`top`、`cumulative` 和 `max_rows` 的 `metric_run`；在 `max_rows` 处截断的结果带有 `rows_cut: true` | 使用除 `max_rows` 外相同字段的 `POST /rest/v1/analyze/metric/run` |
-| 早期版本（仅限架构师） | | `GET /rest/v1/analyze/metric/flashback-versions` |
+| 早期版本、比较两个版本、已删除的指标（仅限架构师） | 带有 `list`、`diff` 或 `list_deleted` 的 `metric_versions` | `GET /rest/v1/analyze/metric/flashback-versions`、`flashback-diff` 或 `flashback-deleted` |
+| 还原、挂起或释放版本（仅限架构师） | 带有 `restore`、`hold` 或 `release` 的 `metric_versions` | `PUT /rest/v1/analyze/metric/flashback-restore`、`flashback-hold` 或 `flashback-release` |
+| 创建副本（仅限架构师） | 带有 `clone_from` 的 `metric_upsert` | 带有 `clone_from` 的 `POST /rest/v1/analyze/metric/definition` |
 
 `metric_upsert` 接受 `{name, memo, synonyms, definition}` 形式的 `spec`，并接受 `dry_run` 以便在不保存的情况下检查定义。基础指标的 `definition` 是 `{source, joins, measure, filters, grain, dimensions, scenario, time}`，其中 `dimensions` 为 `{<breakdown column>: <dimension id>}`，`measure` 为 `{agg, column}` 或 `{agg: "weighted_avg", column, weight}`，`scenario` 为 `{column, actual, budget}`，`time` 为 `{column, fiscal_year_start, fiscal_year_label}` 或 `{year_column, period_column, periods_per_year}`。派生指标的 `definition` 是 `{kind, op, inputs, factor}`；其计算得出的细分列会作为 `grain` 与定义一起返回。
 

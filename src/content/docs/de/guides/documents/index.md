@@ -60,6 +60,6 @@ Die Navigationsleiste zeigt neben **Ihre Konten** einen Zähler an. Die Übersic
 - **Anmeldedaten**: nur beschreibbare Felder für den gewählten Dienst. Ein Hinweis **Anmeldedaten gespeichert** zeigt, dass die Anmeldedaten festgelegt sind; gespeicherte Werte werden nie angezeigt. Lassen Sie ein Feld leer, um den gespeicherten Wert beizubehalten. SFTP-Konten bieten außerdem **Verbindung testen**.
 - **SSH**: die Schlüsseleinstellungen, nur für SFTP-Konten.
 
-Die Kopfzeile enthält **Durchsuchen**, **Verwendungsnachweis** und ein Menü **Aktionen** mit **Klonen**, **Versionsverlauf**, **Aktivieren** oder **Deaktivieren** und **Löschen**. Wenn Sie eine Seite mit nicht gespeicherten Änderungen verlassen, fragt PlaidCloud, ob diese verworfen werden sollen.
+Die Kopfzeile enthält **Durchsuchen**, **Verwendungsnachweis** und ein Menü **Aktionen** mit **Klonen**, **Versionsverlauf**, **Zugriffsverlauf**, **Aktivieren** oder **Deaktivieren** und **Löschen**. Wenn Sie eine Seite mit nicht gespeicherten Änderungen verlassen, fragt PlaidCloud, ob diese verworfen werden sollen.
 
 Alte Links und Lesezeichen zu Document-Bildschirmen öffnen weiterhin die entsprechende Seite.

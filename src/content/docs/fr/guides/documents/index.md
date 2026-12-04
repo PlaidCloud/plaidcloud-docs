@@ -60,6 +60,6 @@ Ouvrez le menu **⋯** d'une ligne, cliquez avec le bouton droit sur la ligne ou
 - **Identifiants** : des champs en écriture seule pour le service choisi. Une mention **Identifiants enregistrés** indique que les identifiants sont définis ; les valeurs enregistrées ne sont jamais affichées. Laissez un champ vide pour conserver la valeur enregistrée. Les comptes SFTP disposent également de **Tester la connexion**.
 - **SSH** : les paramètres de clé, pour les comptes SFTP uniquement.
 
-L'en-tête comporte **Parcourir**, **Où utilisé** et un menu **Actions** avec **Cloner**, **Historique des versions**, **Activer** ou **Désactiver** et **Supprimer**. Si vous quittez une page dont les modifications ne sont pas enregistrées, PlaidCloud vous demande s'il faut les abandonner.
+L'en-tête comporte **Parcourir**, **Où utilisé** et un menu **Actions** avec **Cloner**, **Historique des versions**, **Historique des accès**, **Activer** ou **Désactiver** et **Supprimer**. Si vous quittez une page dont les modifications ne sont pas enregistrées, PlaidCloud vous demande s'il faut les abandonner.
 
 Les anciens liens et favoris vers les écrans Document ouvrent toujours la page correspondante.

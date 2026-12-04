@@ -60,6 +60,6 @@ Abra el menú **⋯** de una fila, haga clic con el botón derecho en la fila o 
 - **Credenciales**: campos de solo escritura para el servicio que eligió. Una nota **Credenciales guardadas** indica que las credenciales están establecidas, y los valores guardados nunca se muestran. Deje un campo en blanco para conservar lo que está guardado. Las cuentas SFTP también tienen **Probar conexión**.
 - **SSH**: la configuración de la clave, solo para cuentas SFTP.
 
-El encabezado tiene **Examinar**, **Dónde se usa** y un menú **Acciones** con **Clonar**, **Historial de versiones**, **Habilitar** o **Deshabilitar** y **Eliminar**. Si sale de una página con cambios sin guardar, PlaidCloud le pregunta si desea descartarlos.
+El encabezado tiene **Examinar**, **Dónde se usa** y un menú **Acciones** con **Clonar**, **Historial de versiones**, **Historial de acceso**, **Habilitar** o **Deshabilitar** y **Eliminar**. Si sale de una página con cambios sin guardar, PlaidCloud le pregunta si desea descartarlos.
 
 Los vínculos y marcadores antiguos a las pantallas de documentos siguen abriendo la página correspondiente.

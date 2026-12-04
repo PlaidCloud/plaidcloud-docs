@@ -14,7 +14,7 @@ Une **définition de métrique** est un chiffre d'activité dont le calcul a ét
 Sans définition, un assistant IA à qui l'on demande *« quel a été le chiffre d'affaires net en EMEA le trimestre dernier ? »* décide lui-même de la table, de la colonne et des filtres à utiliser, et deux personnes posant la même question peuvent obtenir deux chiffres différents. Une définition de métrique retire cette décision à l'assistant. Un Architecte de projet rédige la définition une seule fois et, dès qu'elle est enregistrée, l'assistant calcule le chiffre exactement comme elle l'indique.
 
 <Aside>
-Les définitions de métriques se gèrent via un assistant IA connecté par [MCP](../getting-started/), ou via l'API REST ; PlaidCloud n'offre pas encore d'écran dédié. Les métriques sont disponibles pour l'[assistant IA](/fr/guides/ai-assistant/weave-tab/#chat-weave-ai) intégré de PlaidCloud et pour tout assistant connecté par MCP. L'assistant intégré peut rechercher et calculer des métriques, mais ne peut ni les créer, ni les modifier, ni les retirer.
+Les définitions de métriques se gèrent via un assistant IA connecté par [MCP](../getting-started/), ou via l'API REST ; PlaidCloud n'offre pas encore d'écran pour les définir ou les modifier. Les métriques sont disponibles pour l'[assistant IA](/fr/guides/ai-assistant/weave-tab/#chat-weave-ai) intégré de PlaidCloud et pour tout assistant connecté par MCP. L'assistant intégré peut rechercher et calculer des métriques, mais ne peut ni les créer, ni les modifier, ni les retirer.
 </Aside>
 
 **Architectes** : commencez par [Définir une métrique](#définir-une-métrique). **Analystes** : commencez par [Interroger une métrique](#interroger-une-métrique).
@@ -236,7 +236,13 @@ Le `prior` d'une définition contient une mesure et des filtres qu'une comparais
 
 ## Retirer une métrique
 
-Retirer une métrique la met définitivement hors service : les personnes qui lisent le projet ne la voient plus, les Architectes la voient marquée comme retirée avec son historique, et elle ne peut plus être modifiée ni exécutée. Un Architecte retire une métrique en le demandant à l'assistant, ou avec `POST /rest/v1/analyze/metric/retire`. Une métrique à partir de laquelle une métrique dérivée est construite ne peut pas être retirée tant que cette métrique dérivée n'est pas retirée, ou qu'une de ses versions n'utilisant plus cette entrée n'est pas enregistrée. Pour remplacer une métrique retirée, définissez-en une nouvelle.
+Retirer une métrique la met hors service : les personnes qui lisent le projet ne la voient plus, les Architectes la voient marquée comme retirée avec son historique, et elle ne peut plus être modifiée ni exécutée. Restaurer l'une de ses versions la remet en service (voir [Historique, restauration et duplication](#historique-restauration-et-duplication)). Un Architecte retire une métrique en le demandant à l'assistant, ou avec `POST /rest/v1/analyze/metric/retire`. Une métrique à partir de laquelle une métrique dérivée est construite ne peut pas être retirée tant que cette métrique dérivée n'est pas retirée, ou qu'une de ses versions n'utilisant plus cette entrée n'est pas enregistrée. Pour remplacer une métrique retirée, définissez-en une nouvelle.
+
+## Historique, restauration et duplication
+
+Un Architecte du projet dispose de **Historique** dans la fenêtre qui affiche les chiffres d'une métrique. Il liste les versions enregistrées de la définition avec la personne qui a enregistré chacune et les champs qu'elle a modifiés, compare deux versions et en restaure une. Une restauration est enregistrée comme une nouvelle version, avec les mêmes contrôles que n'importe quel enregistrement ; elle est donc refusée lorsque la version ne les passe plus, par exemple lorsqu'une table qu'elle lit n'existe plus. Elle est active immédiatement, et restaurer une version d'une métrique retirée remet la métrique en service. Consultez [Historique des versions](/fr/guides/projects/managing-projects/#historique-des-versions) pour ce que montre une version et ce que fait une restauration.
+
+Pour dupliquer une métrique, transmettez `clone_from` avec son identifiant à `metric_upsert` ou `POST /rest/v1/analyze/metric/definition`. La copie est nommée *Nom (copy)*, ou *Nom (copy 2)* et ainsi de suite, a la même définition, le même mémo et les mêmes synonymes, et est active immédiatement. Seuls les Architectes du projet voient les versions d'une métrique, en restaurent une ou dupliquent une métrique.
 
 ## Via MCP et l'API REST
 
@@ -248,7 +254,9 @@ Retirer une métrique la met définitivement hors service : les personnes qui li
 | Définir ou modifier | `metric_upsert` | `POST` / `PUT /rest/v1/analyze/metric/definition` |
 | Retirer | `metric_review` avec `action: retire` | `POST /rest/v1/analyze/metric/retire` |
 | Exécuter | `metric_run` avec `group_by`, `filters`, et les champs facultatifs `period` (`{year, quarter or period, to_date, trailing}`), `compare`, `share`, `top`, `cumulative` et `max_rows` ; un résultat tronqué à `max_rows` porte `rows_cut: true` | `POST /rest/v1/analyze/metric/run` avec les mêmes champs, sauf `max_rows` |
-| Versions antérieures (Architectes uniquement) | | `GET /rest/v1/analyze/metric/flashback-versions` |
+| Versions antérieures, comparaison de deux versions, métriques supprimées (Architectes uniquement) | `metric_versions` avec `list`, `diff` ou `list_deleted` | `GET /rest/v1/analyze/metric/flashback-versions`, `flashback-diff` ou `flashback-deleted` |
+| Restaurer, conserver ou libérer une version (Architectes uniquement) | `metric_versions` avec `restore`, `hold` ou `release` | `PUT /rest/v1/analyze/metric/flashback-restore`, `flashback-hold` ou `flashback-release` |
+| Dupliquer (Architectes uniquement) | `metric_upsert` avec `clone_from` | `POST /rest/v1/analyze/metric/definition` avec `clone_from` |
 
 `metric_upsert` accepte un `spec` de la forme `{name, memo, synonyms, definition}` et prend en charge `dry_run` pour vérifier une définition sans l'enregistrer. La `definition` d'une métrique de base est `{source, joins, measure, filters, grain, dimensions, scenario, time}`, avec `dimensions` sous la forme `{<breakdown column>: <dimension id>}`, `measure` sous la forme `{agg, column}` ou `{agg: "weighted_avg", column, weight}`, `scenario` sous la forme `{column, actual, budget}` et `time` sous la forme `{column, fiscal_year_start, fiscal_year_label}` ou `{year_column, period_column, periods_per_year}`. La `definition` d'une métrique dérivée est `{kind, op, inputs, factor}` ; ses colonnes de ventilation calculées sont renvoyées sous `grain` à côté de la définition.
 
