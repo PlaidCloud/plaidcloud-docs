@@ -26,13 +26,13 @@ A guia **Geral** tem quatro seções.
 | `channel` | `email` ou `account`. Em branco, é `email`. |
 | `target` | Para `email`, o endereço para o qual enviar. Para `account`, a conta de documentos para a qual copiar. |
 | `target_path` | Para `account`, a pasta na conta de destino. |
-| Chave | Opcional: a chave própria da entrega, da coluna que você nomeia em **Coluna de chave** em **▸ Nomes das colunas (somente se forem diferentes)**. Nenhuma coluna é lida como chave a menos que você a nomeie ali. |
+| Chave | Opcional: a chave própria da entrega, da coluna que você nomeia em **Coluna de chave** em **▸ Nomes das colunas (somente se forem diferentes)**. Ao entregar, nenhuma coluna é lida como chave a menos que você a nomeie ali. |
 
 Para entregar em uma conta de documentos, você precisa de acesso de gravação a ela.
 
 ## Cada documento uma vez
 
-Toda entrega tem uma chave. Sem uma coluna `key`, a chave vem do projeto, do documento, do conteúdo dele, do canal e do destino, então um documento alterado é uma nova entrega e um inalterado nunca é enviado de novo ao mesmo destino. Quando você nomeia uma **Coluna de chave** e uma linha tem um valor nela, a chave é esse valor com o projeto, o canal e o destino, então o conteúdo não importa: uma linha cuja chave e destino já foram entregues não é enviada de novo, mesmo para outro documento, e um aviso nomeia o documento que foi entregue.
+Toda entrega tem uma chave. A menos que você nomeie uma **Coluna de chave**, ou para uma linha sem valor nela, a chave vem do projeto, do documento, do conteúdo dele, do canal e do destino, então um documento alterado é uma nova entrega e um inalterado nunca é enviado de novo ao mesmo destino. Quando você nomeia uma **Coluna de chave** e uma linha tem um valor nela, a chave é esse valor com o projeto, o canal e o destino, então o conteúdo não importa: uma linha cuja chave e destino já foram entregues não é enviada de novo, mesmo para outro documento, e um aviso nomeia o documento que foi entregue.
 
 Cada linha recebe um `status` na tabela de resultado:
 
