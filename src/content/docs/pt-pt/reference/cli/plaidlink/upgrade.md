@@ -10,7 +10,7 @@ Pode ser necessária uma atualização manual do PlaidLink se o agente não tive
 
 ## Transferir o Agente
 
-Consulte as versões disponíveis em [PlaidCloud.com](https://plaidcloud.com/) para o **PlaidLink**
+Transfira a nova versão como em [Transferir o Agente](/pt-pt/reference/cli/plaidlink/install/#transferir-o-agente).
 
 ## Parar o Agente Atual
 

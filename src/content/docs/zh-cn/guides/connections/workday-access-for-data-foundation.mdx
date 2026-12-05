@@ -7,8 +7,9 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 ---
 
 import { Steps } from '@astrojs/starlight/components';
+import SpecNames from '@components/SpecNames.astro';
 
-[Data Foundation](/zh-cn/guides/projects/data-foundation/) 将您连接的每个 ERP 系统和实例中的数据汇集到同一个 Common Finance Model 中。Workday 是它可直接读取的系统之一。Workday 没有提供日记账行或余额的 Web 服务，因此本页面面向负责构建所读取报表的 Workday 管理员，以及向其提出请求的 PlaidCloud 用户。
+[Data Foundation](/zh-cn/guides/projects/data-foundation/) 将您连接的每个 ERP 系统和实例中的数据汇集到同一个 Common Finance Model 中。Workday 是它可直接读取的系统之一。Workday 没有提供日记账行或余额的 Web 服务，因此本页面面向负责构建所读取报表的 Workday 管理员，以及向其请求访问权限的 PlaidCloud 用户。
 
 PlaidCloud 只读取数据。切勿通过电子邮件发送密码。
 
@@ -16,19 +17,21 @@ PlaidCloud 只读取数据。切勿通过电子邮件发送密码。
 
 <Steps>
 
-1. **构建五个必需的报表**，作为高级自定义报表并勾选 Enable As Web Service，然后将它们共享给集成系统用户。它们足以完成首次加载。可稍后按任意顺序构建可选报表：每个报表会补充模型的一部分。
+1. **构建五个必需的报表**，作为高级自定义报表并勾选 Enable As Web Service，然后将它们共享给集成系统用户。它们足以完成首次加载。可稍后按任意顺序构建可选报表：每个报表会补充模型的一部分。请用同一个 Workday 账户（报表所有者）构建每个报表，并使用下文所列的报表名称。
 
 2. **严格按下文所列命名每个列和提示词**。
 
 3. **授予集成系统用户对 Workday 的 Financial Management Web 服务的访问权限** `Get_Workday_Companies` 和 `Get_Currency_Conversion_Rates`。Data Foundation 从中读取公司和货币换算汇率，因此这两项无需您构建任何内容。
 
-4. **发送报表 URL** 以及集成系统用户的详细信息。
+4. **在 PlaidCloud 用户发给您的设置链接上完成**，或发回[需要回传的信息](#需要回传的信息)中的值。
 
 </Steps>
 
 <a href="/downloads/workday-report-build-checklist.csv" download>下载构建清单</a>：下文每个提示词和列各占一行，可在构建时逐项勾选。
 
 ## 为列和提示词命名
+
+PlaidCloud 通过报表的名称和所有者找到每个报表：它读取 `https://<host>/ccx/service/customreport2/<tenant>/<report owner>/<report name>`。名称或所有者不同的报表，则改为从连接上为其保存的 URL 读取（参见[需要回传的信息](#需要回传的信息)）。
 
 Data Foundation 按名称映射，列被重命名后将无法读取。Workday 通过您设置的 XML 别名来命名报表输出中的每个值，因此请在每个报表上设置：
 
@@ -43,8 +46,9 @@ Data Foundation 按名称映射，列被重命名后将无法读取。Workday �
 
 每个已过账日记账行一行。
 
+- **报表名称：** <SpecNames system="workday" item="journal_lines" field="name" />
 - **提示词：** `Company`（该行所属公司，以参考 ID 表示）和 `Period`（会计期间的参考 ID）。
-- **列：** `Journal_WID`、`Journal_Number`、`Journal_Status_ID`、`Ledger_Type_ID`、`Book_Code`、`Company_ID`、`Line_Company_ID`、`Line_Number`、`Accounting_Date`、`Ledger_Account_ID`、`Cost_Center_ID`、`Location_ID`、`Region_ID`、`Fund_ID`、`Program_ID`、`Project_ID`、`Customer_ID`、`Sales_Item_ID`、`Intercompany_Affiliate_ID`、`Currency_ID`、`Debit_Amount`、`Credit_Amount`、`Ledger_Currency_ID`、`Ledger_Debit_Amount`、`Ledger_Credit_Amount`、`Memo`、`Journal_Source`、`Document_Date`、`Created_By_ID`、`Created_By_Name`、`Created_Moment`、`Approved_By_ID`、`Approved_By_Name`、`Reversal_Of_Journal_Number`、`Tax_Code`、`Tax_Amount`。
+- **列：** <SpecNames system="workday" item="journal_lines" />。
 
 `Debit_Amount` 和 `Credit_Amount` 以交易货币计，带 `Ledger_` 前缀的列以公司货币计。当某行没有某一侧金额时，请将该侧留空。`Created_Moment` 为 ISO 日期和时间。`Journal_Source` 是 Workday 自身用语所表示的日记账来源。`Line_Number` 是该行在其日记账中的稳定编号：如果 Workday 没有，请留空，系统会按顺序为各行编号。`Intercompany_Affiliate_ID` 是公司间关联方工作标记：没有它，公司间行就不带交易伙伴。
 
@@ -52,19 +56,22 @@ Data Foundation 按名称映射，列被重命名后将无法读取。Workday �
 
 每个公司、会计期间和总账科目一行，涵盖每个期间。
 
-- **列：** `Company_ID`、`Fiscal_Year`、`Fiscal_Period`、`Period_Start`、`Period_End`、`Book_Code`、`Ledger_Account_ID`、`Ledger_Account_Type_ID`、`Currency_ID`、`Beginning_Balance`、`Ending_Balance`。
+- **报表名称：** <SpecNames system="workday" item="beginning_balances" field="name" />
+- **列：** <SpecNames system="workday" item="beginning_balances" />。
 
 `Beginning_Balance` 是期间开始时的余额，借方减贷方，以公司货币计。`Ending_Balance` 是期间结束时的同一余额。期末余额是总账用于比较的月末余额：资产负债表科目为截至月末的余额，损益科目为财年累计，留存收益则包含每个已结账年度。没有它时，总账会与其自身的期初余额进行比较。`Book_Code` 对主账簿为空。请为其他每个账簿打印一组行，包含该账簿的全部余额：没有行的账簿在报告时没有期初余额。
 
 ### Ledger Accounts
 
-- **列：** `Ledger_Account_ID`、`Ledger_Account_Name`、`Ledger_Account_Type_ID`、`Intercompany_Account`、`Ledger_Account_Category`、`Parent_Ledger_Account_ID`。
+- **报表名称：** <SpecNames system="workday" item="ledger_accounts" field="name" />
+- **列：** <SpecNames system="workday" item="ledger_accounts" />。
 
 `Intercompany_Account` 为 `1` 或 `0`。`Parent_Ledger_Account_ID` 是该科目在汇总层次结构中的上级，或为空。请参阅下文的科目类型规则。
 
 ### Cost Centers
 
-- **列：** `Cost_Center_ID`、`Cost_Center_Name`、`Parent_Cost_Center_ID`。
+- **报表名称：** <SpecNames system="workday" item="cost_centers" field="name" />
+- **列：** <SpecNames system="workday" item="cost_centers" />。
 
 `Parent_Cost_Center_ID` 是上级成本中心，或为空。
 
@@ -72,7 +79,8 @@ Data Foundation 按名称映射，列被重命名后将无法读取。Workday �
 
 每个公司和会计期间一行，包括调整期间。
 
-- **列：** `Period_ID`、`Company_ID`、`Fiscal_Year`、`Fiscal_Period`、`Period_Start`、`Period_End`、`Adjustment_Period`、`Period_Status`。
+- **报表名称：** <SpecNames system="workday" item="fiscal_periods" field="name" />
+- **列：** <SpecNames system="workday" item="fiscal_periods" />。
 
 `Period_ID` 是 Journal Lines 的 `Period` 提示词所接受的参考 ID。`Fiscal_Year` 是财年结束所在的年份。`Fiscal_Period` 是期间的编号。`Adjustment_Period` 为 `1` 或 `0`。`Period_Status` 在期间已结账时为 `Closed`。
 
@@ -84,7 +92,8 @@ Data Foundation 按名称映射，列被重命名后将无法读取。Workday �
 
 每个期末的在职人员。
 
-- **列：** `Company_ID`、`Period_End`、`Cost_Center_ID`、`Headcount`、`FTE`。
+- **报表名称：** <SpecNames system="workday" item="headcount" field="name" />
+- **列：** <SpecNames system="workday" item="headcount" />。
 
 如果您不报告 `FTE`，请将其留空。请按成本中心分配统计，而不是按主管组织统计。
 
@@ -92,51 +101,59 @@ Data Foundation 按名称映射，列被重命名后将无法读取。Workday �
 
 Region、Fund、Program 和 Project 类型的每个工作标记值一行。其他类型会被忽略。
 
-- **列：** `Worktag_Type`、`Worktag_ID`、`Worktag_Name`、`Parent_Worktag_ID`。
+- **报表名称：** <SpecNames system="workday" item="worktags" field="name" />
+- **列：** <SpecNames system="workday" item="worktags" />。
 
 最上层的值，`Parent_Worktag_ID` 为空。
 
 ### Customers
 
-- **列：** `Customer_ID`、`Customer_Name`、`Parent_Customer_ID`、`Customer_Category_ID`、`Region_ID`、`Country_ID`、`Industry_ID`、`Customer_Segment_ID`、`First_Invoice_Date`。
+- **报表名称：** <SpecNames system="workday" item="customers" field="name" />
+- **列：** <SpecNames system="workday" item="customers" />。
 
 ### Sales Items
 
-- **列：** `Sales_Item_ID`、`Sales_Item_Name`、`Parent_Sales_Item_ID`、`Item_Group_ID`、`Unit_of_Measure_ID`、`Item_Family_ID`。
+- **报表名称：** <SpecNames system="workday" item="sales_items" field="name" />
+- **列：** <SpecNames system="workday" item="sales_items" />。
 
 ### Sales Invoice Lines
 
 每个客户发票行一行。
 
-- **列：** `Invoice_WID`、`Invoice_Number`、`Invoice_Status_ID`、`Company_ID`、`Line_Number`、`Invoice_Date`、`Customer_ID`、`Sales_Item_ID`、`Cost_Center_ID`、`Location_ID`、`Quantity`、`Currency_ID`、`Gross_Amount`、`Discount_Amount`、`Net_Amount`、`Cost_Amount`、`Document_Type`、`Due_Date`、`Payment_Terms_ID`、`Invoice_Currency_ID`、`Net_Amount_Invoice`、`Tax_Amount`、`List_Price`。
+- **报表名称：** <SpecNames system="workday" item="sales_lines" field="name" />
+- **列：** <SpecNames system="workday" item="sales_lines" />。
 
-草稿（Draft）、进行中（In Progress）、已取消（Canceled）和已拒绝（Denied）的发票不加载。请将 `Line_Number` 留空：系统会按顺序为各行编号。`Currency_ID` 是公司的货币。`Cost_Amount` 是该行的销货成本，符号与 `Net_Amount` 相同，贷项通知单为负数。`Net_Amount_Invoice` 以发票的货币计。
+请将 `Line_Number` 留空：系统会按顺序为各行编号。`Currency_ID` 是公司的货币。`Cost_Amount` 是该行的销货成本，符号与 `Net_Amount` 相同，贷项通知单为负数。`Net_Amount_Invoice` 以发票的货币计。
 
 ### Statistical Drivers
 
 产量、平方英尺、按站点划分的人数等：每个公司、期末和动因一行。
 
-- **列：** `Company_ID`、`Period_End`、`Scenario_ID`、`Version_ID`、`Driver_ID`、`Cost_Center_ID`、`Location_ID`、`Sales_Item_ID`、`Value`、`Unit_of_Measure_ID`。
+- **报表名称：** <SpecNames system="workday" item="statistical_drivers" field="name" />
+- **列：** <SpecNames system="workday" item="statistical_drivers" />。
 
 对于 Actual，请将 `Scenario_ID` 留空。
 
 ### Suppliers
 
-- **列：** `Supplier_ID`、`Supplier_Name`、`Parent_Supplier_ID`、`Supplier_Category_ID`、`Country_ID`、`Payment_Terms_ID`、`Tax_ID`。
+- **报表名称：** <SpecNames system="workday" item="suppliers" field="name" />
+- **列：** <SpecNames system="workday" item="suppliers" />。
 
 ### Customer Invoices
 
 历史期间内每张客户发票或贷项通知单一行。每个月末的未清应收账款由它重建。
 
-- **列：** `Invoice_WID`、`Invoice_Number`、`Invoice_Status_ID`、`Company_ID`、`Document_Type`、`Invoice_Date`、`Due_Date`、`Customer_ID`、`Intercompany_Affiliate_ID`、`Payment_Terms_ID`、`Discount_Date`、`Discount_Amount`、`Currency_ID`、`Exchange_Rate`、`Total_Amount`。
+- **报表名称：** <SpecNames system="workday" item="customer_invoices" field="name" />
+- **列：** <SpecNames system="workday" item="customer_invoices" />。
 
-草稿（Draft）、进行中（In Progress）、已取消（Canceled）和已拒绝（Denied）的发票不加载。贷项通知单在 `Document_Type` 中写明“credit”。`Currency_ID` 是发票的货币。`Exchange_Rate` 是对公司货币的汇率。`Total_Amount` 为录入的金额，绝不为负数。
+贷项通知单在 `Document_Type` 中写明“credit”。`Currency_ID` 是发票的货币。`Exchange_Rate` 是对公司货币的汇率。`Total_Amount` 为录入的金额，绝不为负数。
 
 ### Supplier Invoices
 
 与 Customer Invoices 相同，用于供应商发票和这些发票上仍未付清的款项。
 
-- **列：** `Invoice_WID`、`Invoice_Number`、`Supplier_Invoice_Number`、`Invoice_Status_ID`、`Company_ID`、`Document_Type`、`Invoice_Date`、`Due_Date`、`Supplier_ID`、`Intercompany_Affiliate_ID`、`Payment_Terms_ID`、`Discount_Date`、`Discount_Amount`、`Currency_ID`、`Exchange_Rate`、`Total_Amount`。
+- **报表名称：** <SpecNames system="workday" item="supplier_invoices" field="name" />
+- **列：** <SpecNames system="workday" item="supplier_invoices" />。
 
 它使用 `Supplier_Invoice_Number` 和 `Supplier_ID` 代替 `Customer_ID`。对于供应商发票调整，`Document_Type` 写明“adjustment”或“credit”。
 
@@ -144,7 +161,8 @@ Region、Fund、Program 和 Project 类型的每个工作标记值一行。其�
 
 每个供应商发票行一行。
 
-- **列：** `Invoice_WID`、`Invoice_Number`、`Supplier_Invoice_Number`、`Invoice_Status_ID`、`Company_ID`、`Line_Number`、`Invoice_Date`、`Due_Date`、`Payment_Terms_ID`、`Supplier_ID`、`Ledger_Account_ID`、`Cost_Center_ID`、`Location_ID`、`Project_ID`、`Sales_Item_ID`、`Spend_Category_ID`、`Quantity`、`Unit_of_Measure_ID`、`Quantity_Base`、`Unit_Price`、`Tax_Amount`、`Purchase_Order_Number`、`Purchase_Order_Line`、`Discount_Date`、`Discount_Amount`、`Currency_ID`、`Amount`、`Exchange_Rate`。
+- **报表名称：** <SpecNames system="workday" item="supplier_invoice_lines" field="name" />
+- **列：** <SpecNames system="workday" item="supplier_invoice_lines" />。
 
 `Amount` 为录入的金额，以发票的货币计。`Exchange_Rate` 是对公司货币的汇率。
 
@@ -152,7 +170,8 @@ Region、Fund、Program 和 Project 类型的每个工作标记值一行。其�
 
 付款所核销的每份单据各一行，另有一行 `Invoice_Number` 为空，记录付款在发生时留在账户上的余额。第二行永不更改。
 
-- **列：** `Payment_WID`、`Payment_Number`、`Side`、`Payment_Status_ID`、`Company_ID`、`Payment_Date`、`Customer_ID`、`Supplier_ID`、`Bank_Account_ID`、`Payment_Type_ID`、`Invoice_Number`、`Currency_ID`、`Amount`、`Exchange_Rate`。
+- **报表名称：** <SpecNames system="workday" item="payments" field="name" />
+- **列：** <SpecNames system="workday" item="payments" />。
 
 `Side` 为 `receivable` 或 `payable`。应用于单据的贷项通知单或供应商发票调整、调整或核销不涉及资金变动。请将其打印为 `Payment_Type_ID` 为 `Applied Credit`、`Adjustment` 或 `Write-off` 的行，每份被其核销的单据一行（包括贷项本身的单据），日期取核销分配的日期。它们用于核销未清项，不属于付款。留在账户上、之后才应用于某份单据的款项以相同方式打印：为该单据打印一行 `Applied Credit`，再打印一行以该付款自己的 `Payment_Number` 作为 `Invoice_Number` 的行，两行的日期均取应用的日期。
 
@@ -160,13 +179,15 @@ Region、Fund、Program 和 Project 类型的每个工作标记值一行。其�
 
 每个银行账户和期末一行，记录该银行账户自身的余额；当多个银行账户共用一个总账科目时，绝不要使用整个总账科目的余额。
 
-- **列：** `Company_ID`、`Period_End`、`Bank_Account_ID`、`Bank_Name`、`Currency_ID`、`Ledger_Account_ID`、`Balance_Account_Currency`、`Ledger_Currency_ID`、`Balance_Ledger_Currency`。
+- **报表名称：** <SpecNames system="workday" item="bank_balances" field="name" />
+- **列：** <SpecNames system="workday" item="bank_balances" />。
 
 ### Budgets
 
 预算和预测：每个方案、版本、公司、期末、科目和成本中心一行。
 
-- **列：** `Scenario_ID`、`Version_ID`、`Company_ID`、`Period_End`、`Ledger_Account_ID`、`Cost_Center_ID`、`Location_ID`、`Sales_Item_ID`、`Currency_ID`、`Amount`、`Quantity`。
+- **报表名称：** <SpecNames system="workday" item="budgets" field="name" />
+- **列：** <SpecNames system="workday" item="budgets" />。
 
 `Scenario_ID` 为 `Budget` 或 `Forecast`。
 
@@ -177,31 +198,35 @@ Region、Fund、Program 和 Project 类型的每个工作标记值一行。其�
 - 以行的公司为准，而不是日记账的公司：当行的公司就是日记账的公司时，`Line_Company_ID` 为空。
 - `Ledger_Account_Type_ID` 为 Revenue、COGS、Opex、NonOperating、Asset、Liability 或 Equity。Workday 只有一种 Expense 类型，它会作为 Opex 加载。若要区分销货成本或营业外支出，请为您自己的总账科目汇总打印一个返回 COGS 或 NonOperating 的计算字段。没有它时，当 Expense 或 Revenue 科目的类型或 `Ledger_Account_Category`（总账科目汇总或分组名称）表示其他收入、其他费用、利息、所得税或汇兑损益时，该科目会作为 NonOperating 加载。没有类型的科目不会加载到损益表中。
 - 草稿（Draft）、进行中（In Progress）、已取消（Canceled）和已拒绝（Denied）的发票和付款不加载。
-- 未构建的可选报表，或集成系统用户无权读取的报表，会读取为空：依赖它的内容保持为空，加载继续进行。例外是构建月末历史所依据的五个报表：Payments、Customer Invoices、Supplier Invoices、Supplier Invoice Lines 和 Bank Balances。其中任何一个未设置或无法读取时，它所对应的月份不会加载，而是保留之前加载写入的内容，并且每次加载都会发出警告。已保存的 URL 如果被 Workday 报告为未找到（例如报表被重命名或输入有误），则会失败。
+- 未构建的可选报表（即 Workday 中没有该报表所有者名下以其命名的报表，且没有保存其自身的 URL），或集成系统用户无权读取的报表，会读取为空：依赖它的内容保持为空，加载继续进行。例外是构建月末历史所依据的五个报表：Payments、Customer Invoices、Supplier Invoices、Supplier Invoice Lines 和 Bank Balances。其中任何一个未设置或无法读取时，它所对应的月份不会加载，而是保留之前加载写入的内容，并且每次加载都会发出警告。已保存的 URL 如果被 Workday 报告为未找到（例如报表被重命名或输入有误），则会失败。
 - 不连接 Adaptive Planning。
+
+## 在设置链接页面上完成
+
+借助 PlaidCloud 用户发给您的[设置链接](/zh-cn/guides/projects/data-foundation/#设置链接页面)，您可以自行输入主机、租户、集成系统用户及其密码，并在 **可选设置** 下输入报表所有者，或每个必需报表的 URL，以及名称或所有者不同的任何报表的 URL。该链接只以集成系统用户的身份登录，不使用 OAuth 客户端。然后 **测试连接** 会按[检查访问权限](#检查访问权限)中的说明检查每个报表，**完成设置** 保存连接。**下载报表结构** 会保存一个文件，其中是每个报表的列名和值的类型，不含数据，当报表的列有疑问时可发给 PlaidCloud。
 
 ## 需要回传的信息
 
-请用左列的值回复 PlaidCloud 用户。右列说明他们在哪里保存每个值。
+不使用设置链接时，请用左列的值回复 PlaidCloud 用户。右列说明他们在哪里保存每个值。
 
 | 管理员发送的内容 | PlaidCloud 用户保存它的位置 |
 |---|---|
 | Workday 主机 | 连接的 Workday 主机 |
 | 租户名称 | 连接的租户 |
 | 集成系统用户的名称 | 连接的集成系统用户 |
-| 每个必需报表的 URL | 连接上该报表的 URL |
-| 您构建的每个可选报表的 URL | 连接上该报表的 URL |
-| PlaidCloud 可读取的公司的参考 ID | 他们添加系统时在 **选项** 的 **公司** 下勾选，或不勾选以读取所有公司 |
+| 报表所有者：拥有这些报表的 Workday 账户 | **报表所有者**，位于 **报表** 下 |
+| 名称或所有者不同的任何报表的 URL | 该报表在 **不同的报表 URL** 下的字段 |
+| PlaidCloud 可读取的公司的参考 ID | **公司**，位于他们添加系统时的 **选项** 下，或系统添加后的 **编辑** 下：不勾选表示所有公司 |
 
-连接表单中没有 Statistical Drivers、Suppliers、Customer Invoices、Supplier Invoices、Supplier Invoice Lines、Payments、Bank Balances 和 Budgets 报表 URL 的字段。PlaidCloud 用户通过 REST API 或 MCP，将每个 URL 保存到连接设置 `workday_raas_statistical_drivers_url`、`workday_raas_suppliers_url`、`workday_raas_customer_invoices_url`、`workday_raas_supplier_invoices_url`、`workday_raas_supplier_invoice_lines_url`、`workday_raas_payments_url`、`workday_raas_bank_balances_url` 或 `workday_raas_budgets_url` 中。
+**不同的报表 URL** 是一个收起的分组：**显示** 会展开它，当其中有已保存的 URL 时会自动展开。其中保存的 URL 会用于该报表，取代报表所有者的报表。该 URL 必须位于连接的主机和租户上，并以报表的所有者和名称结尾。清除它即可重新使用所有者的报表。
 
-PlaidCloud 用户需自行在连接中输入集成系统用户的密码；它属于机密信息，切勿通过电子邮件发送。报表 URL 是连接的设置，而不是 **系统设置**。
+PlaidCloud 用户需自行在连接中输入集成系统用户的密码；它属于机密信息，切勿通过电子邮件发送。报表所有者和报表 URL 是连接的设置，而不是 **系统设置**。
 
-在 **System settings** 下，**Retained earnings account** 用于指定期初损益结转到的权益科目（当科目名称本身未说明时）。该项为可选。
+在 **系统设置** 下，**Retained earnings account** 用于指定期初损益结转到的权益科目（当科目名称本身未说明时）。该项为可选。
 
 ## 检查访问权限
 
-PlaidCloud 用户添加系统后，会通过 **测试连接** 检查访问权限。它会读取必需的数据集，并将每个数据集显示为 **可读取**、**缺少权限** 或 **错误**。可选数据集不在测试范围内：
+无论是在设置链接上还是在项目的 **系统** 页面上，**测试连接** 都会完整读取公司、会计期间、总账科目和成本中心，然后对其读取的其他所有内容各读取 200 行：其他必需报表和 Web 服务，以及每个有报表所有者或 URL 的可选报表。Workday 中没有该报表所有者名下的某个可选报表，且未保存其自己的 URL 时，该报表会被略过。日记账行按一个公司和 Fiscal Periods 报表中最近一个已结束的常规会计期间读取，如果没有已结束的，则按最近一个常规会计期间读取；如果那里没有会计期间，则显示 **错误**。每个报表在 **系统** 页面上显示为 **可读取**、**缺少权限**、**错误** 或 **需要更改**，在设置链接上显示为 **可读取**、**可读取，需要修改** 或 **无法读取**。必需的报表如下：
 
 | 数据集 | 来源 |
 |---|---|
@@ -213,7 +238,15 @@ PlaidCloud 用户添加系统后，会通过 **测试连接** 检查访问权限
 | 试算平衡表 | Beginning Balances 报表 |
 | 总账 | Journal Lines 报表 |
 
-数据集显示 **缺少权限** 时，测试会指出相应的报表或 Web 服务。请管理员将其共享给集成系统用户后再次测试。没有可选报表的租户仍可加载其他所有数据，但缺少历史报表时，它所对应的月份不会加载，并且每次加载都会发出警告。
+数据集在 **系统** 页面上显示 **缺少权限** 时，测试会指出相应的报表或 Web 服务。请管理员将其共享给集成系统用户后再次测试。在规定时间内没有应答的报表显示为 **错误**，在设置链接上显示为 **无法读取**：请再次测试。
+
+本指南也会用来检查每个报表：
+
+- **以 JSON 应答但没有 `Report_Entry` 列表的报表**需要更改：请检查它是否是共享给集成系统用户的高级自定义报表，且输出格式为 JSON。必需的报表会使测试无法通过。以网页或错误应答的报表显示为 **错误**，在设置链接上显示为 **无法读取**。
+- **本指南说每一行都有的某一列（例如 `Ledger_Account_ID` 或 `Accounting_Date`）缺失，而有一个名称相近的列**，会成为一个问题，例如 `Ledger_Account` 是否就是 `Ledger_Account_ID`。在设置链接上，回答 **重命名** 或 **这是另一列**：任一回答都可让您完成设置。
+- **与本指南不同的其他任何情况**，例如缺少其中另一列、日期或金额的形式不符合预期，或 Companies、Ledger Accounts 或 Cost Centers 报表没有返回的 ID，会记为一条备注。备注绝不会使测试停止。
+
+每次加载还会说明必需报表的哪些列与本指南不同，并继续使用报表提供的内容。没有可选报表的租户仍可加载其他所有数据，但缺少历史报表时，它所对应的月份不会加载，并且每次加载都会发出警告。
 
 ## 相关内容
 

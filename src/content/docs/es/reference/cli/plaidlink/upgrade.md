@@ -10,7 +10,7 @@ Puede ser necesaria una actualización manual de PlaidLink si el agente no tiene
 
 ## Descargar el agente
 
-Consulte las versiones publicadas en [PlaidCloud.com](https://plaidcloud.com/) para **PlaidLink**
+Descargue la versión nueva como se explica en [Descargar el agente](/es/reference/cli/plaidlink/install/#descargar-el-agente).
 
 ## Detener el agente actual
 

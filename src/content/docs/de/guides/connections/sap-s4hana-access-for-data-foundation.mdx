@@ -12,7 +12,7 @@ import { Aside, Steps } from '@astrojs/starlight/components';
 
 PlaidCloud liest Daten ausschließlich. Niemand sendet ein Kennwort per E-Mail.
 
-**Der eine Schritt eines PlaidCloud-Benutzers** ist das Erstellen des PlaidLink-Agents, wie unter [Einen Agent erstellen](/de/reference/cli/plaidlink/agents/#agent-erstellen) beschrieben. Die Anmeldedaten stehen unter [Agent-Anmeldedaten abrufen](/de/reference/cli/plaidlink/agents/#agent-anmeldedaten-abrufen). Er schickt Ihnen die Werte, die die Konfigurationsdatei des Agents benötigt, über Ihren Passwort-Manager, und Sie installieren den Agent auf einem Computer, der das System erreichen kann.
+**Sie registrieren den PlaidLink-Agent selbst** auf dem [Einrichtungslink](/de/guides/projects/data-foundation/#auf-dem-einrichtungslink), den der PlaidCloud-Benutzer Ihnen sendet: Installieren Sie PlaidLink auf einem Computer, der das System erreichen kann, klicken Sie auf **Registrierungscode anzeigen** und führen Sie den Befehl `enrol` aus, den die Seite zeigt. Ohne den Link erstellt der PlaidCloud-Benutzer den Agent, wie unter [Einen Agent erstellen](/de/reference/cli/plaidlink/agents/#agent-erstellen) beschrieben, und schickt Ihnen die Werte, die die Konfigurationsdatei des Agents benötigt, aus [Agent-Anmeldedaten abrufen](/de/reference/cli/plaidlink/agents/#agent-anmeldedaten-abrufen), über Ihren Passwort-Manager.
 
 ## Was der SAP-Administrator einrichtet
 
@@ -20,9 +20,9 @@ PlaidCloud liest Daten ausschließlich. Niemand sendet ein Kennwort per E-Mail.
 
 1. **Installieren Sie das PlaidCloud-ABAP-Paket** aus [plaidcloud-sap-abap](https://github.com/PlaidCloud/plaidcloud-sap-abap), Release [v1.0.0](https://github.com/PlaidCloud/plaidcloud-sap-abap/releases/tag/v1.0.0), mit abapGit in das Paket `ZPLAIDCL` auf dem System, aus dem Sie berichten. abapGit muss bereits installiert sein. Wenn das System keinen Internetzugang hat, verwenden Sie **New Offline** mit der ZIP-Datei des Releases. Wenn es GitHub über HTTPS erreichen kann, verwenden Sie **New Online** mit der Repository-URL und importieren Sie zuvor das Zertifikat des Repositorys in `STRUST`, falls das Klonen an einem TLS-Handshake scheitert. Führen Sie danach **Pull** aus und aktivieren Sie die Objekte. Es muss kein Transport importiert werden. Die vollständigen Schritte stehen in [INSTALL.md](https://github.com/PlaidCloud/plaidcloud-sap-abap/blob/v1.0.0/docs/INSTALL.md).
 
-2. **Prüfen Sie die Installation.** Führen Sie in `SE37` `Z_PLAIDCL_B1_CAPABILITIES` aus. `EV_PACKAGE_VERSION` muss `1.0.0` sein, `EV_OP_RFC_READ_TABLE` muss `X` sein, und jede Zeile von `ET_DDIC_READABLE` muss auf `|X` enden. Die Ergebnisse für den SQ01-Katalog und SALV headless spielen für Data Foundation keine Rolle.
+2. **Prüfen Sie die Installation.** Führen Sie in `SE37` `Z_PLAIDCL_B1_CAPABILITIES` aus. `EV_PACKAGE_VERSION` muss `1.0.0` sein, `EV_OP_RFC_READ_TABLE` muss `X` sein, und jede Zeile von `ET_DDIC_READABLE` muss auf `|X` enden. Die Ergebnisse für den SQ01-Katalog und SALV headless spielen für Data Foundation keine Rolle. `SE37` führt sie als Sie aus. **Verbindung testen** führt sie erneut als Kommunikationsbenutzer aus.
 
-3. **Installieren Sie einen PlaidLink-Agent**, der das System per RFC erreichen kann, mit den Agent-Werten, die der PlaidCloud-Benutzer Ihnen schickt. Siehe [PlaidLink installieren](/de/reference/cli/plaidlink/install/).
+3. **Installieren Sie einen PlaidLink-Agent**, der das System per RFC erreichen kann, und registrieren Sie ihn auf dem Einrichtungslink, oder konfigurieren Sie ihn mit den Agent-Werten, die der PlaidCloud-Benutzer Ihnen schickt. Siehe [PlaidLink installieren](/de/reference/cli/plaidlink/install/).
 
 4. **Erstellen Sie einen Kommunikationsbenutzer**, zum Beispiel `PLAIDCLOUD_RFC`, mit einer Rolle, die diese Berechtigungen enthält:
 
@@ -31,6 +31,7 @@ PlaidCloud liest Daten ausschließlich. Niemand sendet ein Kennwort per E-Mail.
 
    | Tabellen | Was sie enthalten |
    |---|---|
+   | `DD02L` | Die Tabellenliste des Data Dictionary, die **Verbindung testen** liest, um zu prüfen, ob die Tabellen existieren |
    | `T001` | Buchungskreise |
    | `T009`, `T009B`, `T001B` | Geschäftsjahresvarianten und Buchungsperioden |
    | `SKA1`, `SKAT` | Sachkonten |
@@ -55,7 +56,7 @@ PlaidCloud liest Daten ausschließlich. Niemand sendet ein Kennwort per E-Mail.
    | `ANLA`, `ANLZ`, `ANLB`, `ANKA`, `T095` | Das Anlagenverzeichnis (optional) |
    | Die Einzelpostentabelle des Ergebnisbereichs (`CE1` gefolgt von seinem Namen) | CO-PA nach Bewertung (optional) |
 
-   Das Paket liest mit den eigenen Berechtigungen des Benutzers und schreibt nichts, daher begrenzt diese Rolle, was PlaidCloud lesen kann.
+   Das Paket liest mit den eigenen Berechtigungen des Benutzers und ändert keine Geschäftsdaten, daher begrenzt diese Rolle, was PlaidCloud lesen kann.
 
    Offene Posten und Zahlungen werden aus den Debitoren- und Kreditorenzeilen von `ACDOCA` gelesen, Anlagenbewegungen aus seinen Buchungen auf den Anlagenkonten.
 
@@ -77,17 +78,21 @@ PlaidCloud liest Daten ausschließlich. Niemand sendet ein Kennwort per E-Mail.
 | Die Einzelpostentabelle des Ergebnisbereichs, wenn Sie CO-PA nach Bewertung möchten. Ist keine angegeben, wird kein CO-PA gelesen. | **Operating concern line item table** |
 | Das CO-PA-Wertfeld jedes Kontos und welche davon Kosten sind | **Value field of each CO-PA account**, **CO-PA cost value fields** |
 
+## Auf dem Einrichtungslink abschließen
+
+Sobald der Agent online ist, fragt der Einrichtungslink nach den Werten der Verbindung: Mandant, Kommunikationsbenutzer und dessen Kennwort und unter **Optionale Einstellungen** Anwendungsserver und Systemnummer oder Meldungsserver, sein Dienst und die Anmeldegruppe, mit der System-ID. **Verbindung testen** läuft über den Agent, wie unter [Zugriff prüfen](#zugriff-prüfen) beschrieben. Klicken Sie auf **Einrichtung abschließen**, sobald der Test bestanden ist. Nichts geht per E-Mail. Senden Sie dem PlaidCloud-Benutzer die Buchungskreise, die PlaidCloud lesen darf.
+
 ## Was zurückzusenden ist
 
-Antworten Sie dem PlaidCloud-Benutzer mit den Werten in der linken Spalte. Die rechte Spalte sagt, wo er jeden Wert eingibt, sodass Sie PlaidCloud nicht öffnen müssen.
+Ohne den Einrichtungslink antworten Sie dem PlaidCloud-Benutzer mit den Werten in der linken Spalte. Die rechte Spalte sagt, wo er jeden Wert eingibt.
 
 | Der Administrator sendet | Eingabe in PlaidCloud als |
 |---|---|
 | Dass `Z_PLAIDCL_B1_CAPABILITIES` die Paketversion `1.0.0` mit `EV_OP_RFC_READ_TABLE` gleich `X` und jeder Zeile von `ET_DDIC_READABLE` auf `\|X` endend zurückgegeben hat | Nichts einzugeben |
-| Den Anwendungsserver und die Systemnummer oder den Meldungsserver, seinen Dienst und die Anmeldegruppe | **Host** und **Systemnummer** oder, mit **Lastverteilte Mehrsystemverbindung verwenden**, **MS-Host**, **MS-Server**, **System-ID** und **Gruppe** |
+| Den Anwendungsserver und die Systemnummer oder den Meldungsserver, seinen Dienst, die System-ID und die Anmeldegruppe | **Host** und **Systemnummer** oder, mit **Lastverteilte Mehrsystemverbindung verwenden**, **MS-Host**, **MS-Server**, **System-ID** und **Gruppe** |
 | Den Mandanten | **Mandant** |
 | Den Namen des Kommunikationsbenutzers | **Benutzer** |
-| Das Kennwort des Kommunikationsbenutzers über Ihren Kennwortmanager | **Kennwort**, das Ihr Team selbst eingibt |
+| Das Kennwort des Kommunikationsbenutzers über Ihren Kennwortmanager | **Kennwort**, das das Team des PlaidCloud-Benutzers selbst eingibt |
 | Den Namen des PlaidLink-Agents, der das System erreicht | Die Systemeinstellung **PlaidLink agent** |
 | Die Buchungskreise, die PlaidCloud lesen darf | Unter **Optionen**, **Gesellschaften**, die SAP nicht auflisten kann: Geben Sie die Buchungskreise durch Kommas getrennt ein oder lassen Sie das Feld leer, um jeden Buchungskreis zu laden |
 
@@ -97,7 +102,7 @@ Senden Sie das Kennwort nie per E-Mail. **Kennwort** ist ein Geheimnis: Es wird 
 
 ## Zugriff prüfen
 
-SAP wird über einen PlaidLink-Agent gelesen, daher liest **Verbindung testen** es nicht: Das erste Laden liest es und nennt eine Tabelle, die der Benutzer nicht lesen darf. Jedes Dataset liest:
+**Verbindung testen** auf dem Einrichtungslink oder auf der Seite **Systeme** des Projekts bittet den PlaidLink-Agent, `Z_PLAIDCL_B1_CAPABILITIES` als Kommunikationsbenutzer aufzurufen. Es prüft, ob das Paket die Version `1.0.0` oder höher hat, ob der Benutzer das Data Dictionary über `RFC_READ_TABLE` lesen darf und ob die Haupttabelle jedes erforderlichen Datasets im System existiert. Es benötigt PlaidLink 1.2.37 oder höher. Eine optionale Tabelle, die das System nicht hat, ist ein Hinweis: Was sie liest, bleibt leer. Der Test liest die Tabellen selbst nicht: Das erste Laden liest sie und nennt eine Tabelle, die der Benutzer nicht lesen darf. Jedes Dataset liest:
 
 | Dataset | Tabellen, die es liest |
 |---|---|
@@ -111,10 +116,10 @@ SAP wird über einen PlaidLink-Agent gelesen, daher liest **Verbindung testen** 
 | Produkte | `MARA`, `MAKT`, `T006A` |
 | Hauptbuch | `ACDOCA` |
 | Saldenliste | `ACDOCA`, Saldovortrag |
-| Verkaufspositionen | `VBRK`, `VBRP`, `PRCD_ELEMENTS` |
+| Verkaufspositionen | `VBRK`, `VBRP`, `PRCD_ELEMENTS`, `TCURX` |
 | Budget | `ACDOCP` |
 | Verteilungstreiber | `COSR` |
-| Lagerbestände | `T001K`, `MBEW`, `MBEWH` |
+| Lagerbestände | `T001K`, `MBEW`, `MBEWH`, `TCURX` |
 | Standorte | `T001W`, `T001K` |
 | Lieferanten | `LFA1`, `LFB1` |
 | Lieferantenrechnungspositionen | `RBKP`, `RSEG`, `BKPF` |

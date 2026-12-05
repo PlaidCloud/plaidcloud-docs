@@ -6,8 +6,9 @@ sidebar:
 ---
 
 import { Steps } from '@astrojs/starlight/components';
+import SpecNames from '@components/SpecNames.astro';
 
-[Data Foundation](/guides/projects/data-foundation/) brings data from every ERP system and instance you connect into one Common Finance Model. Workday is one of the systems it reads directly. Workday has no web service for journal lines or balances, so this page is for the Workday administrator who builds the reports it reads, and for the PlaidCloud user who asks them to.
+[Data Foundation](/guides/projects/data-foundation/) brings data from every ERP system and instance you connect into one Common Finance Model. Workday is one of the systems it reads directly. Workday has no web service for journal lines or balances, so this page is for the Workday administrator who builds the reports it reads, and for the PlaidCloud user who asks them for the access.
 
 PlaidCloud only reads data. Nobody sends a password by email.
 
@@ -15,19 +16,21 @@ PlaidCloud only reads data. Nobody sends a password by email.
 
 <Steps>
 
-1. **Build the five required reports** as advanced custom reports with Enable As Web Service ticked, and share them with the integration system user. They are enough for a first load. Build the optional ones later, in any order: each adds a part of the model.
+1. **Build the five required reports** as advanced custom reports with Enable As Web Service ticked, and share them with the integration system user. They are enough for a first load. Build the optional ones later, in any order: each adds a part of the model. Build every report as the same Workday account, the report owner, and give it the report name listed below.
 
 2. **Name every column and prompt exactly** as listed below.
 
 3. **Give the integration system user access to Workday's Financial Management web services** `Get_Workday_Companies` and `Get_Currency_Conversion_Rates`. Data Foundation reads the companies and the currency conversion rates from them, so you build nothing for these two.
 
-4. **Send the report URLs** and the integration system user's details.
+4. **Finish on the setup link** the PlaidCloud user sends you, or send back the values in [What to Send Back](#what-to-send-back).
 
 </Steps>
 
 <a href="/downloads/workday-report-build-checklist.csv" download>Download the build checklist</a>: a row for every prompt and column below, to tick off as you build.
 
 ## Name the Columns and Prompts
+
+PlaidCloud finds each report by its name and owner: it reads `https://<host>/ccx/service/customreport2/<tenant>/<report owner>/<report name>`. A report with another name or owner is read from a URL saved for it on the connection instead (see [What to Send Back](#what-to-send-back)).
 
 Data Foundation maps by name, so a renamed column can't be read. Workday names each value in a report's output by an XML alias that you set, so set these on every report:
 
@@ -42,8 +45,9 @@ Every code column holds the object's Reference ID, not a descriptor such as "C10
 
 One row per posted journal line.
 
+- **Report name:** <SpecNames system="workday" item="journal_lines" field="name" />
 - **Prompts:** `Company` (the line's company, as a Reference ID) and `Period` (the fiscal period's Reference ID).
-- **Columns:** `Journal_WID`, `Journal_Number`, `Journal_Status_ID`, `Ledger_Type_ID`, `Book_Code`, `Company_ID`, `Line_Company_ID`, `Line_Number`, `Accounting_Date`, `Ledger_Account_ID`, `Cost_Center_ID`, `Location_ID`, `Region_ID`, `Fund_ID`, `Program_ID`, `Project_ID`, `Customer_ID`, `Sales_Item_ID`, `Intercompany_Affiliate_ID`, `Currency_ID`, `Debit_Amount`, `Credit_Amount`, `Ledger_Currency_ID`, `Ledger_Debit_Amount`, `Ledger_Credit_Amount`, `Memo`, `Journal_Source`, `Document_Date`, `Created_By_ID`, `Created_By_Name`, `Created_Moment`, `Approved_By_ID`, `Approved_By_Name`, `Reversal_Of_Journal_Number`, `Tax_Code`, `Tax_Amount`.
+- **Columns:** <SpecNames system="workday" item="journal_lines" />.
 
 `Debit_Amount` and `Credit_Amount` are in the transaction currency, and the `Ledger_` ones in the company's currency. Leave a side empty when the line has none. `Created_Moment` is an ISO date and time. `Journal_Source` is the journal's source in Workday's own words. `Line_Number` is the line's stable number in its journal: leave it empty if Workday has none, and the lines are numbered in order. `Intercompany_Affiliate_ID` is the intercompany affiliate worktag: without it, intercompany lines carry no trading partner.
 
@@ -51,19 +55,22 @@ One row per posted journal line.
 
 One row per company, fiscal period and ledger account, for every period.
 
-- **Columns:** `Company_ID`, `Fiscal_Year`, `Fiscal_Period`, `Period_Start`, `Period_End`, `Book_Code`, `Ledger_Account_ID`, `Ledger_Account_Type_ID`, `Currency_ID`, `Beginning_Balance`, `Ending_Balance`.
+- **Report name:** <SpecNames system="workday" item="beginning_balances" field="name" />
+- **Columns:** <SpecNames system="workday" item="beginning_balances" />.
 
 `Beginning_Balance` is the balance at the start of the period, debit minus credit, in the company's currency. `Ending_Balance` is the same at the period's end. The ending balance is the month-end balance the ledger is compared with: a balance sheet account to the month end, a profit and loss account the fiscal year to date, and retained earnings with each closed year in it. Without it, the ledger is compared with its own opening balance. `Book_Code` is blank for the primary book. Print a set of rows for every other book with that book's whole balance: a book without rows has no opening balances when it reports.
 
 ### Ledger Accounts
 
-- **Columns:** `Ledger_Account_ID`, `Ledger_Account_Name`, `Ledger_Account_Type_ID`, `Intercompany_Account`, `Ledger_Account_Category`, `Parent_Ledger_Account_ID`.
+- **Report name:** <SpecNames system="workday" item="ledger_accounts" field="name" />
+- **Columns:** <SpecNames system="workday" item="ledger_accounts" />.
 
 `Intercompany_Account` is `1` or `0`. `Parent_Ledger_Account_ID` is the account's parent in the summary hierarchy, or empty. See the account type rule below.
 
 ### Cost Centers
 
-- **Columns:** `Cost_Center_ID`, `Cost_Center_Name`, `Parent_Cost_Center_ID`.
+- **Report name:** <SpecNames system="workday" item="cost_centers" field="name" />
+- **Columns:** <SpecNames system="workday" item="cost_centers" />.
 
 `Parent_Cost_Center_ID` is the parent cost center, or empty.
 
@@ -71,7 +78,8 @@ One row per company, fiscal period and ledger account, for every period.
 
 One row per company and fiscal period, adjustment periods too.
 
-- **Columns:** `Period_ID`, `Company_ID`, `Fiscal_Year`, `Fiscal_Period`, `Period_Start`, `Period_End`, `Adjustment_Period`, `Period_Status`.
+- **Report name:** <SpecNames system="workday" item="fiscal_periods" field="name" />
+- **Columns:** <SpecNames system="workday" item="fiscal_periods" />.
 
 `Period_ID` is the Reference ID that the Journal Lines `Period` prompt takes. `Fiscal_Year` is the year the fiscal year ends in. `Fiscal_Period` is the period's number. `Adjustment_Period` is `1` or `0`. `Period_Status` is `Closed` when the period is closed.
 
@@ -83,7 +91,8 @@ An optional report you don't build leaves what depends on it empty, except the f
 
 Active staff at each period end.
 
-- **Columns:** `Company_ID`, `Period_End`, `Cost_Center_ID`, `Headcount`, `FTE`.
+- **Report name:** <SpecNames system="workday" item="headcount" field="name" />
+- **Columns:** <SpecNames system="workday" item="headcount" />.
 
 Leave `FTE` empty when you don't report it. Count by cost center assignment, not by supervisory organization.
 
@@ -91,51 +100,59 @@ Leave `FTE` empty when you don't report it. Count by cost center assignment, not
 
 One row per worktag value of the types Region, Fund, Program and Project. Other types are ignored.
 
-- **Columns:** `Worktag_Type`, `Worktag_ID`, `Worktag_Name`, `Parent_Worktag_ID`.
+- **Report name:** <SpecNames system="workday" item="worktags" field="name" />
+- **Columns:** <SpecNames system="workday" item="worktags" />.
 
 `Parent_Worktag_ID` is empty for a top value.
 
 ### Customers
 
-- **Columns:** `Customer_ID`, `Customer_Name`, `Parent_Customer_ID`, `Customer_Category_ID`, `Region_ID`, `Country_ID`, `Industry_ID`, `Customer_Segment_ID`, `First_Invoice_Date`.
+- **Report name:** <SpecNames system="workday" item="customers" field="name" />
+- **Columns:** <SpecNames system="workday" item="customers" />.
 
 ### Sales Items
 
-- **Columns:** `Sales_Item_ID`, `Sales_Item_Name`, `Parent_Sales_Item_ID`, `Item_Group_ID`, `Unit_of_Measure_ID`, `Item_Family_ID`.
+- **Report name:** <SpecNames system="workday" item="sales_items" field="name" />
+- **Columns:** <SpecNames system="workday" item="sales_items" />.
 
 ### Sales Invoice Lines
 
 One row per customer invoice line.
 
-- **Columns:** `Invoice_WID`, `Invoice_Number`, `Invoice_Status_ID`, `Company_ID`, `Line_Number`, `Invoice_Date`, `Customer_ID`, `Sales_Item_ID`, `Cost_Center_ID`, `Location_ID`, `Quantity`, `Currency_ID`, `Gross_Amount`, `Discount_Amount`, `Net_Amount`, `Cost_Amount`, `Document_Type`, `Due_Date`, `Payment_Terms_ID`, `Invoice_Currency_ID`, `Net_Amount_Invoice`, `Tax_Amount`, `List_Price`.
+- **Report name:** <SpecNames system="workday" item="sales_lines" field="name" />
+- **Columns:** <SpecNames system="workday" item="sales_lines" />.
 
-Draft, In Progress, Canceled and Denied invoices don't load. Leave `Line_Number` empty: the lines are numbered in order. `Currency_ID` is the company's currency. `Cost_Amount` is the line's cost of goods sold, signed as `Net_Amount`, with credit memos negative. `Net_Amount_Invoice` is in the invoice's currency.
+Leave `Line_Number` empty: the lines are numbered in order. `Currency_ID` is the company's currency. `Cost_Amount` is the line's cost of goods sold, signed as `Net_Amount`, with credit memos negative. `Net_Amount_Invoice` is in the invoice's currency.
 
 ### Statistical Drivers
 
 Units produced, square feet, headcount by site and the like: one row per company, period end and driver.
 
-- **Columns:** `Company_ID`, `Period_End`, `Scenario_ID`, `Version_ID`, `Driver_ID`, `Cost_Center_ID`, `Location_ID`, `Sales_Item_ID`, `Value`, `Unit_of_Measure_ID`.
+- **Report name:** <SpecNames system="workday" item="statistical_drivers" field="name" />
+- **Columns:** <SpecNames system="workday" item="statistical_drivers" />.
 
 Leave `Scenario_ID` empty for Actual.
 
 ### Suppliers
 
-- **Columns:** `Supplier_ID`, `Supplier_Name`, `Parent_Supplier_ID`, `Supplier_Category_ID`, `Country_ID`, `Payment_Terms_ID`, `Tax_ID`.
+- **Report name:** <SpecNames system="workday" item="suppliers" field="name" />
+- **Columns:** <SpecNames system="workday" item="suppliers" />.
 
 ### Customer Invoices
 
 One row per customer invoice or credit memo over the history. A month end's open receivables are rebuilt from it.
 
-- **Columns:** `Invoice_WID`, `Invoice_Number`, `Invoice_Status_ID`, `Company_ID`, `Document_Type`, `Invoice_Date`, `Due_Date`, `Customer_ID`, `Intercompany_Affiliate_ID`, `Payment_Terms_ID`, `Discount_Date`, `Discount_Amount`, `Currency_ID`, `Exchange_Rate`, `Total_Amount`.
+- **Report name:** <SpecNames system="workday" item="customer_invoices" field="name" />
+- **Columns:** <SpecNames system="workday" item="customer_invoices" />.
 
-Draft, In Progress, Canceled and Denied invoices don't load. A credit memo says "credit" in `Document_Type`. `Currency_ID` is the invoice's. `Exchange_Rate` is to the company's currency. `Total_Amount` is as entered, never negative.
+A credit memo says "credit" in `Document_Type`. `Currency_ID` is the invoice's. `Exchange_Rate` is to the company's currency. `Total_Amount` is as entered, never negative.
 
 ### Supplier Invoices
 
 The same as Customer Invoices, for supplier invoices and what is still owed on them.
 
-- **Columns:** `Invoice_WID`, `Invoice_Number`, `Supplier_Invoice_Number`, `Invoice_Status_ID`, `Company_ID`, `Document_Type`, `Invoice_Date`, `Due_Date`, `Supplier_ID`, `Intercompany_Affiliate_ID`, `Payment_Terms_ID`, `Discount_Date`, `Discount_Amount`, `Currency_ID`, `Exchange_Rate`, `Total_Amount`.
+- **Report name:** <SpecNames system="workday" item="supplier_invoices" field="name" />
+- **Columns:** <SpecNames system="workday" item="supplier_invoices" />.
 
 It has `Supplier_Invoice_Number` and `Supplier_ID` in place of `Customer_ID`. `Document_Type` says "adjustment" or "credit" for a supplier invoice adjustment.
 
@@ -143,7 +160,8 @@ It has `Supplier_Invoice_Number` and `Supplier_ID` in place of `Customer_ID`. `D
 
 One row per supplier invoice line.
 
-- **Columns:** `Invoice_WID`, `Invoice_Number`, `Supplier_Invoice_Number`, `Invoice_Status_ID`, `Company_ID`, `Line_Number`, `Invoice_Date`, `Due_Date`, `Payment_Terms_ID`, `Supplier_ID`, `Ledger_Account_ID`, `Cost_Center_ID`, `Location_ID`, `Project_ID`, `Sales_Item_ID`, `Spend_Category_ID`, `Quantity`, `Unit_of_Measure_ID`, `Quantity_Base`, `Unit_Price`, `Tax_Amount`, `Purchase_Order_Number`, `Purchase_Order_Line`, `Discount_Date`, `Discount_Amount`, `Currency_ID`, `Amount`, `Exchange_Rate`.
+- **Report name:** <SpecNames system="workday" item="supplier_invoice_lines" field="name" />
+- **Columns:** <SpecNames system="workday" item="supplier_invoice_lines" />.
 
 `Amount` is as entered, in the invoice's currency. `Exchange_Rate` is to the company's currency.
 
@@ -151,7 +169,8 @@ One row per supplier invoice line.
 
 One row for each document a payment settles, and one with an empty `Invoice_Number` for what the payment left on account when it was made. That second row never changes.
 
-- **Columns:** `Payment_WID`, `Payment_Number`, `Side`, `Payment_Status_ID`, `Company_ID`, `Payment_Date`, `Customer_ID`, `Supplier_ID`, `Bank_Account_ID`, `Payment_Type_ID`, `Invoice_Number`, `Currency_ID`, `Amount`, `Exchange_Rate`.
+- **Report name:** <SpecNames system="workday" item="payments" field="name" />
+- **Columns:** <SpecNames system="workday" item="payments" />.
 
 `Side` is `receivable` or `payable`. A credit memo or supplier invoice adjustment applied to a document, an adjustment or a write-off moves no money. Print it as rows with `Payment_Type_ID` `Applied Credit`, `Adjustment` or `Write-off`, one for each document it settles (the credit's own too), dated by the allocation. They settle open items and aren't payments. Money left on account and applied to a document later is printed the same way: an `Applied Credit` row for the document, and one with the payment's own `Payment_Number` as `Invoice_Number`, both dated by the application.
 
@@ -159,13 +178,15 @@ One row for each document a payment settles, and one with an empty `Invoice_Numb
 
 One row per bank account and period end, with that bank account's own balance, never the whole ledger account's when several bank accounts share one.
 
-- **Columns:** `Company_ID`, `Period_End`, `Bank_Account_ID`, `Bank_Name`, `Currency_ID`, `Ledger_Account_ID`, `Balance_Account_Currency`, `Ledger_Currency_ID`, `Balance_Ledger_Currency`.
+- **Report name:** <SpecNames system="workday" item="bank_balances" field="name" />
+- **Columns:** <SpecNames system="workday" item="bank_balances" />.
 
 ### Budgets
 
 Budgets and forecasts: one row per scenario, version, company, period end, account and cost center.
 
-- **Columns:** `Scenario_ID`, `Version_ID`, `Company_ID`, `Period_End`, `Ledger_Account_ID`, `Cost_Center_ID`, `Location_ID`, `Sales_Item_ID`, `Currency_ID`, `Amount`, `Quantity`.
+- **Report name:** <SpecNames system="workday" item="budgets" field="name" />
+- **Columns:** <SpecNames system="workday" item="budgets" />.
 
 `Scenario_ID` is `Budget` or `Forecast`.
 
@@ -176,31 +197,35 @@ Budgets and forecasts: one row per scenario, version, company, period end, accou
 - The line's company wins over the journal's: `Line_Company_ID` is blank when the line's company is the journal's.
 - `Ledger_Account_Type_ID` is Revenue, COGS, Opex, NonOperating, Asset, Liability or Equity. Workday has one Expense type, which loads as Opex. To separate cost of goods sold or non-operating expense, print a calculated field that returns COGS or NonOperating for the accounts in your own ledger account summaries. Without one, an Expense or Revenue account loads as NonOperating when its type or `Ledger_Account_Category` (the ledger account summary or group name) says other income, other expense, interest, income tax or foreign exchange gain or loss. An account with no type isn't loaded into the profit and loss.
 - Draft, In Progress, Canceled and Denied invoices and payments don't load.
-- An optional report you haven't built, or one the integration system user may not read, is an empty read: what depends on it is left blank and the load goes on. The exception is the five reports that month-end history is built from: Payments, Customer Invoices, Supplier Invoices, Supplier Invoice Lines and Bank Balances. When one of them isn't set up or can't be read, the months it feeds aren't loaded, they keep what an earlier load landed, and every load warns. A saved URL that Workday reports as not found, such as a renamed or mistyped report, fails.
+- An optional report you haven't built, so that Workday has no report of its name for the report owner and no URL of its own is saved, or one the integration system user may not read, is an empty read: what depends on it is left blank and the load goes on. The exception is the five reports that month-end history is built from: Payments, Customer Invoices, Supplier Invoices, Supplier Invoice Lines and Bank Balances. When one of them isn't set up or can't be read, the months it feeds aren't loaded, they keep what an earlier load landed, and every load warns. A saved URL that Workday reports as not found, such as a renamed or mistyped report, fails.
 - Adaptive Planning is not connected.
+
+## Finish on the Setup Link
+
+With the [setup link](/guides/projects/data-foundation/#on-the-setup-link) the PlaidCloud user sends you, you enter the host, the tenant, the integration system user and its password yourself, and, under **Optional settings**, the report owner, or a URL for each required report, and the URL of any report with another name or owner. The link signs in only as an integration system user, not with an OAuth client. **Test connection** then checks every report as described in [Check the Access](#check-the-access), and **Finish setup** saves the connection. **Download report shapes** saves a file of each report's column names and value kinds, with no data, that you can send to PlaidCloud when a report's columns are in question.
 
 ## What to Send Back
 
-Reply to the PlaidCloud user with the values in the left column. The right column says where they save each one.
+Without the setup link, reply to the PlaidCloud user with the values in the left column. The right column says where they save each one.
 
 | The administrator sends | Where the PlaidCloud user saves it |
 |---|---|
 | The Workday host | The Workday host of the connection |
 | The tenant name | The tenant of the connection |
 | The integration system user's name | The integration system user of the connection |
-| The URL of each required report | The URL of that report on the connection |
-| The URL of each optional report you built | The URL of that report on the connection |
-| The Reference IDs of the companies PlaidCloud may read | Under **Options**, **Companies** when they add the system: tick them, or none for every company |
+| The report owner: the Workday account that owns the reports | **Report owner**, under **Reports** |
+| The URL of any report with another name or owner | That report's field under **Different report URLs** |
+| The Reference IDs of the companies PlaidCloud may read | **Companies**, under **Options** when they add the system or under **Edit** once it's added: none means every company |
 
-The connection form has no field for the Statistical Drivers, Suppliers, Customer Invoices, Supplier Invoices, Supplier Invoice Lines, Payments, Bank Balances and Budgets report URLs. The PlaidCloud user saves each of them in the connection setting `workday_raas_statistical_drivers_url`, `workday_raas_suppliers_url`, `workday_raas_customer_invoices_url`, `workday_raas_supplier_invoices_url`, `workday_raas_supplier_invoice_lines_url`, `workday_raas_payments_url`, `workday_raas_bank_balances_url` or `workday_raas_budgets_url`, through the REST API or MCP.
+**Different report URLs** is a closed group: **Show** opens it, and it opens by itself when it holds a saved URL. A URL saved there is used for that report instead of the report owner's. It must be on the connection's host and tenant, ending in the report's owner and name. Clear it to use the owner's report again.
 
-The PlaidCloud user enters the integration system user's password on the connection themselves; it's a secret and is never emailed. The report URLs are settings of the connection, not **System settings**.
+The PlaidCloud user enters the integration system user's password on the connection themselves; it's a secret and is never emailed. The report owner and the report URLs are settings of the connection, not **System settings**.
 
 Under **System settings**, **Retained earnings account** names the Equity account the opening profit and loss rolls into, when the account names don't already say. It's optional.
 
 ## Check the Access
 
-Once the PlaidCloud user has added the system, they check the access with **Test connection**. It reads the required datasets and shows each as **Readable**, **Missing permission** or **Error**. The optional ones aren't part of the test:
+**Test connection**, on the setup link or on the project's **Systems** page, reads the companies, fiscal periods, ledger accounts and cost centers in full, then 200 rows of everything else it reads: the other required reports and web service, and every optional report there is a report owner or a URL for. An optional report that Workday doesn't have for the report owner, with no URL of its own saved, is left out. The journal lines are read for one company and the latest regular fiscal period that has ended, or else the latest regular period, from the Fiscal Periods report; with no period there, they show **Error**. Each report shows as **Readable**, **Missing permission**, **Error** or **Needs changes** on the **Systems** page, and as **Readable**, **Readable, needs changes** or **Not readable** on the setup link. The required ones are:
 
 | Dataset | Comes from |
 |---|---|
@@ -212,7 +237,15 @@ Once the PlaidCloud user has added the system, they check the access with **Test
 | Trial balance | The Beginning Balances report |
 | General ledger | The Journal Lines report |
 
-When a dataset shows **Missing permission**, the test names the report or web service. Ask the administrator to share it with the integration system user and test again. A tenant without the optional reports still loads everything else, except that a missing history report leaves the months it feeds unloaded and makes every load warn.
+When a dataset shows **Missing permission** on the **Systems** page, the test names the report or web service. Ask the administrator to share it with the integration system user and test again. A report that doesn't answer in time shows **Error**, or **Not readable** on the setup link: test again.
+
+Every report is also checked against this guide:
+
+- **A report that answers with JSON but no `Report_Entry` list** needs changes: check that it's an advanced custom report shared with the integration system user, with JSON as its output format. A required one stops the test from passing. A report that answers with a web page or an error shows **Error**, or **Not readable** on the setup link.
+- **A column the guide says every row has, such as `Ledger_Account_ID` or `Accounting_Date`, that is missing while one with a close name is there** is a question, such as whether `Ledger_Account` is `Ledger_Account_ID`. On the setup link, answer **Rename it** or **That is a different column**: either answer lets you finish.
+- **Anything else that differs from this guide**, such as another of those columns missing, a date or amount not in the expected form, or an ID the Companies, Ledger Accounts or Cost Centers report didn't return, is a note. Notes never stop the test.
+
+Each load also says which columns of a required report differ from this guide, and goes on with what the report gave. A tenant without the optional reports still loads everything else, except that a missing history report leaves the months it feeds unloaded and makes every load warn.
 
 ## Related
 

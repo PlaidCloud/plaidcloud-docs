@@ -7,8 +7,9 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 ---
 
 import { Steps } from '@astrojs/starlight/components';
+import SpecNames from '@components/SpecNames.astro';
 
-[Data Foundation](/ja/guides/projects/data-foundation/)は、接続したすべてのERPシステムとインスタンスのデータを1つのCommon Finance Modelに集約します。Workdayは、Data Foundationが直接読み取るシステムの1つです。Workdayには仕訳明細や残高を取得するWebサービスがないため、Data Foundationはレポートを読み取ります。このページは、そのレポートを作成するWorkday管理者と、管理者に作成を依頼するPlaidCloudユーザーを対象としています。
+[Data Foundation](/ja/guides/projects/data-foundation/)は、接続したすべてのERPシステムとインスタンスのデータを1つのCommon Finance Modelに集約します。Workdayは、Data Foundationが直接読み取るシステムの1つです。Workdayには仕訳明細や残高を取得するWebサービスがないため、Data Foundationはレポートを読み取ります。このページは、そのレポートを作成するWorkday管理者と、管理者にアクセスを依頼するPlaidCloudユーザーを対象としています。
 
 PlaidCloudはデータの読み取りのみを行います。パスワードをメールで送信することは決してありません。
 
@@ -16,19 +17,21 @@ PlaidCloudはデータの読み取りのみを行います。パスワードを�
 
 <Steps>
 
-1. **必須の5つのレポートを作成し**、Enable As Web Service にチェックを入れた高度なカスタムレポートとして、統合システムユーザーと共有します。初回のロードにはこれで十分です。任意のレポートは、あとから好きな順に作成してください。それぞれがモデルの一部を追加します。
+1. **必須の5つのレポートを作成し**、Enable As Web Service にチェックを入れた高度なカスタムレポートとして、統合システムユーザーと共有します。初回のロードにはこれで十分です。任意のレポートは、あとから好きな順に作成してください。それぞれがモデルの一部を追加します。すべてのレポートを同じWorkdayアカウント（レポートの所有者）で作成し、下記に記載したレポート名を付けてください。
 
 2. **すべての列とプロンプトに、以下に記載した名前を正確に付け**ます。
 
 3. **統合システムユーザーに、WorkdayのFinancial Management Webサービスへのアクセスを付与します。** `Get_Workday_Companies` と `Get_Currency_Conversion_Rates`。Data Foundationは、会社と通貨換算レートをそこから読み取るため、この2つについて作成するものはありません。
 
-4. **レポートのURLと**統合システムユーザーの詳細を送ります。
+4. PlaidCloudユーザーから送られる**セットアップリンクで完了する**か、[返送する情報](#返送する情報)の値を送ります。
 
 </Steps>
 
 <a href="/downloads/workday-report-build-checklist.csv" download>ビルドチェックリストをダウンロード</a>：以下のすべてのプロンプトと列について1行ずつあり、作成しながらチェックを付けられます。
 
 ## 列とプロンプトの名前
+
+PlaidCloudは、名前と所有者でレポートを見つけます。`https://<host>/ccx/service/customreport2/<tenant>/<report owner>/<report name>` を読み取ります。名前または所有者が異なるレポートは、代わりに接続に保存されたURLから読み取られます（[返送する情報](#返送する情報)を参照）。
 
 Data Foundationは名前で列をマッピングするため、列名を変更すると読み取れなくなります。Workdayは、レポートの出力に含まれる各値を、ユーザーが設定するXMLエイリアスで命名します。そのため、すべてのレポートで次を設定してください。
 
@@ -43,8 +46,9 @@ Data Foundationは名前で列をマッピングするため、列名を変更�
 
 転記済みの仕訳明細1行につき1行。
 
+- **レポート名:** <SpecNames system="workday" item="journal_lines" field="name" />
 - **プロンプト:** `Company`（明細の会社を参照IDで指定）と`Period`（会計期間の参照ID）。
-- **列:** `Journal_WID`, `Journal_Number`, `Journal_Status_ID`, `Ledger_Type_ID`, `Book_Code`, `Company_ID`, `Line_Company_ID`, `Line_Number`, `Accounting_Date`, `Ledger_Account_ID`, `Cost_Center_ID`, `Location_ID`, `Region_ID`, `Fund_ID`, `Program_ID`, `Project_ID`, `Customer_ID`, `Sales_Item_ID`, `Intercompany_Affiliate_ID`, `Currency_ID`, `Debit_Amount`, `Credit_Amount`, `Ledger_Currency_ID`, `Ledger_Debit_Amount`, `Ledger_Credit_Amount`, `Memo`, `Journal_Source`, `Document_Date`, `Created_By_ID`, `Created_By_Name`, `Created_Moment`, `Approved_By_ID`, `Approved_By_Name`, `Reversal_Of_Journal_Number`, `Tax_Code`, `Tax_Amount`.
+- **列:** <SpecNames system="workday" item="journal_lines" />.
 
 `Debit_Amount`と`Credit_Amount`は取引通貨での金額、`Ledger_`で始まるものは会社の通貨での金額です。明細にない側は空にしてください。`Created_Moment`はISO形式の日付と時刻です。`Journal_Source`は、Workday自身の表記による仕訳のソースです。`Line_Number`は、仕訳内での明細の固定番号です。Workdayにない場合は空にすると、明細は順番に番号が付けられます。`Intercompany_Affiliate_ID`は会社間取引の関連会社のワークタグです。これがないと、会社間取引の明細には取引相手が付きません。
 
@@ -52,19 +56,22 @@ Data Foundationは名前で列をマッピングするため、列名を変更�
 
 すべての期間について、会社、会計期間、元帳勘定科目ごとに1行。
 
-- **列:** `Company_ID`, `Fiscal_Year`, `Fiscal_Period`, `Period_Start`, `Period_End`, `Book_Code`, `Ledger_Account_ID`, `Ledger_Account_Type_ID`, `Currency_ID`, `Beginning_Balance`, `Ending_Balance`.
+- **レポート名:** <SpecNames system="workday" item="beginning_balances" field="name" />
+- **列:** <SpecNames system="workday" item="beginning_balances" />.
 
 `Beginning_Balance`は期首時点の残高で、借方から貸方を引いた額を会社の通貨で表します。`Ending_Balance`は期末時点の同じ値です。期末残高は、元帳と比較される月末残高です。貸借対照表の勘定科目は月末まで、損益計算書の勘定科目は会計年度の累計、利益剰余金は締め済みの各年度を含めた値です。期末残高がない場合、元帳は元帳自体の期首残高と比較されます。`Book_Code`は主要帳簿では空白です。それ以外の帳簿には、その帳簿の残高全体を含む行のセットを出力してください。行のない帳簿は、レポート時に期首残高がありません。
 
 ### 元帳勘定科目
 
-- **列:** `Ledger_Account_ID`, `Ledger_Account_Name`, `Ledger_Account_Type_ID`, `Intercompany_Account`, `Ledger_Account_Category`, `Parent_Ledger_Account_ID`.
+- **レポート名:** <SpecNames system="workday" item="ledger_accounts" field="name" />
+- **列:** <SpecNames system="workday" item="ledger_accounts" />.
 
 `Intercompany_Account`は`1`または`0`です。`Parent_Ledger_Account_ID`は、サマリー階層における勘定科目の親、または空です。下記の勘定科目タイプのルールを参照してください。
 
 ### コストセンター
 
-- **列:** `Cost_Center_ID`, `Cost_Center_Name`, `Parent_Cost_Center_ID`.
+- **レポート名:** <SpecNames system="workday" item="cost_centers" field="name" />
+- **列:** <SpecNames system="workday" item="cost_centers" />.
 
 `Parent_Cost_Center_ID`は親のコストセンター、または空です。
 
@@ -72,7 +79,8 @@ Data Foundationは名前で列をマッピングするため、列名を変更�
 
 会社と会計期間ごとに1行（調整期間も含む）。
 
-- **列:** `Period_ID`, `Company_ID`, `Fiscal_Year`, `Fiscal_Period`, `Period_Start`, `Period_End`, `Adjustment_Period`, `Period_Status`.
+- **レポート名:** <SpecNames system="workday" item="fiscal_periods" field="name" />
+- **列:** <SpecNames system="workday" item="fiscal_periods" />.
 
 `Period_ID`は、仕訳明細の`Period`プロンプトが受け取る参照IDです。`Fiscal_Year`は会計年度が終了する年です。`Fiscal_Period`は期間の番号です。`Adjustment_Period`は`1`または`0`です。`Period_Status`は、期間が締め済みの場合は`Closed`です。
 
@@ -84,7 +92,8 @@ Data Foundationは名前で列をマッピングするため、列名を変更�
 
 各期末時点の在籍スタッフ。
 
-- **列:** `Company_ID`, `Period_End`, `Cost_Center_ID`, `Headcount`, `FTE`.
+- **レポート名:** <SpecNames system="workday" item="headcount" field="name" />
+- **列:** <SpecNames system="workday" item="headcount" />.
 
 `FTE`を報告しない場合は空にしてください。監督組織ではなく、コストセンターの割り当てで数えてください。
 
@@ -92,51 +101,59 @@ Data Foundationは名前で列をマッピングするため、列名を変更�
 
 Region、Fund、Program、Projectのタイプのワークタグ値ごとに1行。それ以外のタイプは無視されます。
 
-- **列:** `Worktag_Type`, `Worktag_ID`, `Worktag_Name`, `Parent_Worktag_ID`.
+- **レポート名:** <SpecNames system="workday" item="worktags" field="name" />
+- **列:** <SpecNames system="workday" item="worktags" />.
 
 `Parent_Worktag_ID`は、最上位の値では空です。
 
 ### 顧客
 
-- **列:** `Customer_ID`, `Customer_Name`, `Parent_Customer_ID`, `Customer_Category_ID`, `Region_ID`, `Country_ID`, `Industry_ID`, `Customer_Segment_ID`, `First_Invoice_Date`.
+- **レポート名:** <SpecNames system="workday" item="customers" field="name" />
+- **列:** <SpecNames system="workday" item="customers" />.
 
 ### 販売品目
 
-- **列:** `Sales_Item_ID`, `Sales_Item_Name`, `Parent_Sales_Item_ID`, `Item_Group_ID`, `Unit_of_Measure_ID`, `Item_Family_ID`.
+- **レポート名:** <SpecNames system="workday" item="sales_items" field="name" />
+- **列:** <SpecNames system="workday" item="sales_items" />.
 
 ### 販売請求書明細
 
 顧客請求書の明細1行につき1行。
 
-- **列:** `Invoice_WID`, `Invoice_Number`, `Invoice_Status_ID`, `Company_ID`, `Line_Number`, `Invoice_Date`, `Customer_ID`, `Sales_Item_ID`, `Cost_Center_ID`, `Location_ID`, `Quantity`, `Currency_ID`, `Gross_Amount`, `Discount_Amount`, `Net_Amount`, `Cost_Amount`, `Document_Type`, `Due_Date`, `Payment_Terms_ID`, `Invoice_Currency_ID`, `Net_Amount_Invoice`, `Tax_Amount`, `List_Price`.
+- **レポート名:** <SpecNames system="workday" item="sales_lines" field="name" />
+- **列:** <SpecNames system="workday" item="sales_lines" />.
 
-ドラフト、処理中、取消済み、却下の請求書は読み込まれません。`Line_Number`は空にしてください。明細は順番に番号が付けられます。`Currency_ID`は会社の通貨です。`Cost_Amount`は明細の売上原価で、`Net_Amount`と同じ符号とし、クレジットメモは負の値にします。`Net_Amount_Invoice`は請求書の通貨での金額です。
+`Line_Number`は空にしてください。明細は順番に番号が付けられます。`Currency_ID`は会社の通貨です。`Cost_Amount`は明細の売上原価で、`Net_Amount`と同じ符号とし、クレジットメモは負の値にします。`Net_Amount_Invoice`は請求書の通貨での金額です。
 
 ### 統計ドライバー
 
 生産数量、床面積（平方フィート）、サイト別の人員数など：会社、期末、ドライバーごとに1行。
 
-- **列:** `Company_ID`, `Period_End`, `Scenario_ID`, `Version_ID`, `Driver_ID`, `Cost_Center_ID`, `Location_ID`, `Sales_Item_ID`, `Value`, `Unit_of_Measure_ID`.
+- **レポート名:** <SpecNames system="workday" item="statistical_drivers" field="name" />
+- **列:** <SpecNames system="workday" item="statistical_drivers" />.
 
 実績の場合は`Scenario_ID`を空にしてください。
 
 ### 仕入先
 
-- **列:** `Supplier_ID`, `Supplier_Name`, `Parent_Supplier_ID`, `Supplier_Category_ID`, `Country_ID`, `Payment_Terms_ID`, `Tax_ID`.
+- **レポート名:** <SpecNames system="workday" item="suppliers" field="name" />
+- **列:** <SpecNames system="workday" item="suppliers" />.
 
 ### 顧客請求書
 
 履歴期間全体の顧客請求書またはクレジットメモごとに1行。月末時点の未決済の売掛金は、これから再構築されます。
 
-- **列:** `Invoice_WID`, `Invoice_Number`, `Invoice_Status_ID`, `Company_ID`, `Document_Type`, `Invoice_Date`, `Due_Date`, `Customer_ID`, `Intercompany_Affiliate_ID`, `Payment_Terms_ID`, `Discount_Date`, `Discount_Amount`, `Currency_ID`, `Exchange_Rate`, `Total_Amount`.
+- **レポート名:** <SpecNames system="workday" item="customer_invoices" field="name" />
+- **列:** <SpecNames system="workday" item="customer_invoices" />.
 
-ドラフト、処理中、取消済み、却下の請求書は読み込まれません。クレジットメモは、`Document_Type`に「credit」と表示されます。`Currency_ID`は請求書の通貨です。`Exchange_Rate`は会社の通貨へのレートです。`Total_Amount`は入力されたとおりの値で、負の値にはしません。
+クレジットメモは、`Document_Type`に「credit」と表示されます。`Currency_ID`は請求書の通貨です。`Exchange_Rate`は会社の通貨へのレートです。`Total_Amount`は入力されたとおりの値で、負の値にはしません。
 
 ### 仕入先請求書
 
 顧客請求書と同じで、仕入先請求書とその未払残高用です。
 
-- **列:** `Invoice_WID`, `Invoice_Number`, `Supplier_Invoice_Number`, `Invoice_Status_ID`, `Company_ID`, `Document_Type`, `Invoice_Date`, `Due_Date`, `Supplier_ID`, `Intercompany_Affiliate_ID`, `Payment_Terms_ID`, `Discount_Date`, `Discount_Amount`, `Currency_ID`, `Exchange_Rate`, `Total_Amount`.
+- **レポート名:** <SpecNames system="workday" item="supplier_invoices" field="name" />
+- **列:** <SpecNames system="workday" item="supplier_invoices" />.
 
 `Customer_ID`の代わりに、`Supplier_Invoice_Number`と`Supplier_ID`があります。仕入先請求書の調整の場合、`Document_Type`に「adjustment」または「credit」と表示されます。
 
@@ -144,7 +161,8 @@ Region、Fund、Program、Projectのタイプのワークタグ値ごとに1行�
 
 仕入先請求書の明細1行につき1行。
 
-- **列:** `Invoice_WID`, `Invoice_Number`, `Supplier_Invoice_Number`, `Invoice_Status_ID`, `Company_ID`, `Line_Number`, `Invoice_Date`, `Due_Date`, `Payment_Terms_ID`, `Supplier_ID`, `Ledger_Account_ID`, `Cost_Center_ID`, `Location_ID`, `Project_ID`, `Sales_Item_ID`, `Spend_Category_ID`, `Quantity`, `Unit_of_Measure_ID`, `Quantity_Base`, `Unit_Price`, `Tax_Amount`, `Purchase_Order_Number`, `Purchase_Order_Line`, `Discount_Date`, `Discount_Amount`, `Currency_ID`, `Amount`, `Exchange_Rate`.
+- **レポート名:** <SpecNames system="workday" item="supplier_invoice_lines" field="name" />
+- **列:** <SpecNames system="workday" item="supplier_invoice_lines" />.
 
 `Amount`は入力されたとおりの、請求書の通貨での金額です。`Exchange_Rate`は会社の通貨へのレートです。
 
@@ -152,7 +170,8 @@ Region、Fund、Program、Projectのタイプのワークタグ値ごとに1行�
 
 支払が決済する伝票ごとに1行と、`Invoice_Number`が空で、支払時点に未消込として残った金額に1行。この2つ目の行は変わりません。
 
-- **列:** `Payment_WID`, `Payment_Number`, `Side`, `Payment_Status_ID`, `Company_ID`, `Payment_Date`, `Customer_ID`, `Supplier_ID`, `Bank_Account_ID`, `Payment_Type_ID`, `Invoice_Number`, `Currency_ID`, `Amount`, `Exchange_Rate`.
+- **レポート名:** <SpecNames system="workday" item="payments" field="name" />
+- **列:** <SpecNames system="workday" item="payments" />.
 
 `Side`は`receivable`または`payable`です。伝票に適用されたクレジットメモや仕入先請求書の調整、調整、償却は資金を移動しません。`Payment_Type_ID`が`Applied Credit`、`Adjustment`、`Write-off`の行として、決済する伝票ごとに1行（そのクレジット自体の伝票も含む）出力し、配賦日を日付にしてください。これらは未決済項目を決済するもので、支払ではありません。未消込として残り、あとで伝票に適用された金額も同じように出力します。その伝票の`Applied Credit`行と、`Invoice_Number`に支払自体の`Payment_Number`を入れた行の2行で、どちらも適用日を日付にします。
 
@@ -160,13 +179,15 @@ Region、Fund、Program、Projectのタイプのワークタグ値ごとに1行�
 
 銀行口座と期末ごとに1行。その銀行口座自体の残高とし、複数の銀行口座が1つの元帳勘定科目を共有している場合でも、元帳勘定科目全体の残高にはしないでください。
 
-- **列:** `Company_ID`, `Period_End`, `Bank_Account_ID`, `Bank_Name`, `Currency_ID`, `Ledger_Account_ID`, `Balance_Account_Currency`, `Ledger_Currency_ID`, `Balance_Ledger_Currency`.
+- **レポート名:** <SpecNames system="workday" item="bank_balances" field="name" />
+- **列:** <SpecNames system="workday" item="bank_balances" />.
 
 ### 予算
 
 予算と予測：シナリオ、バージョン、会社、期末、勘定科目、コストセンターごとに1行。
 
-- **列:** `Scenario_ID`, `Version_ID`, `Company_ID`, `Period_End`, `Ledger_Account_ID`, `Cost_Center_ID`, `Location_ID`, `Sales_Item_ID`, `Currency_ID`, `Amount`, `Quantity`.
+- **レポート名:** <SpecNames system="workday" item="budgets" field="name" />
+- **列:** <SpecNames system="workday" item="budgets" />.
 
 `Scenario_ID`は`Budget`または`Forecast`です。
 
@@ -176,32 +197,36 @@ Region、Fund、Program、Projectのタイプのワークタグ値ごとに1行�
 - `Book_Code`が空白の場合は主要帳簿です。空白の明細は、その会社と期間のすべての帳簿に計上され、`Book_Code`がある明細は、その帳簿にのみ属します。
 - 仕訳の会社よりも、明細の会社が優先されます。明細の会社が仕訳の会社と同じ場合、`Line_Company_ID`は空白です。
 - `Ledger_Account_Type_ID`は、Revenue、COGS、Opex、NonOperating、Asset、Liability、Equityのいずれかです。Workdayの費用タイプは1つだけで、Opexとして読み込まれます。売上原価や営業外費用を区別するには、独自の元帳勘定科目サマリーの勘定科目について、COGSまたはNonOperatingを返す計算フィールドを出力してください。計算フィールドがない場合、ExpenseまたはRevenueの勘定科目は、そのタイプまたは`Ledger_Account_Category`（元帳勘定科目サマリーまたはグループ名）がその他の収益、その他の費用、利息、法人所得税、為替差損益を示していると、NonOperatingとして読み込まれます。タイプのない勘定科目は、損益計算書に読み込まれません。
-- ドラフト、処理中、取消済み、却下の請求書と支払は読み込まれません。
-- 作成していない任意のレポートや、統合システムユーザーが読み取れないレポートは、空の読み取りとして扱われます。それに依存する内容は空のままになり、ロードは続行されます。例外は、月末履歴の元になる5つのレポート（支払、顧客請求書、仕入先請求書、仕入先請求書明細、銀行残高）です。これらのいずれかが設定されていない、または読み取れない場合、そのレポートが対象とする月は読み込まれず、以前のロードで取り込まれた内容が保持され、ロードのたびに警告が表示されます。保存したURLをWorkdayが「見つからない」と報告する場合（レポート名の変更や入力ミスなど）は、失敗します。
+- Draft、In Progress、Canceled、Denied の請求書と支払は読み込まれません。
+- 作成していない任意のレポート（Workdayにレポートの所有者用のその名前のレポートがなく、独自のURLも保存されていない場合）や、統合システムユーザーが読み取れないレポートは、空の読み取りとして扱われます。それに依存する内容は空のままになり、ロードは続行されます。例外は、月末履歴の元になる5つのレポート（Payments、Customer Invoices、Supplier Invoices、Supplier Invoice Lines、Bank Balances）です。これらのいずれかが設定されていない、または読み取れない場合、そのレポートが対象とする月は読み込まれず、以前のロードで取り込まれた内容が保持され、ロードのたびに警告が表示されます。保存したURLをWorkdayが「見つからない」と報告する場合（レポート名の変更や入力ミスなど）は、失敗します。
 - Adaptive Planningには接続されていません。
+
+## セットアップリンクで完了する
+
+PlaidCloudユーザーから送られた[セットアップリンク](/ja/guides/projects/data-foundation/#セットアップリンクでの操作)で、ホスト、テナント、統合システムユーザーとそのパスワードをご自身で入力し、**オプション設定**の下に、レポートの所有者、または必須の各レポートのURL、および名前または所有者が異なるレポートのURLを入力します。このリンクでサインインできるのは統合システムユーザーのみで、OAuthクライアントは使えません。その後、**接続をテスト**が[アクセスの確認](#アクセスの確認)で説明するとおりにすべてのレポートを確認し、**セットアップを完了**が接続を保存します。レポートの列に疑問がある場合は、**レポート構造をダウンロード**で、各レポートの列名と値の種類をデータなしで保存したファイルを、PlaidCloudに送れます。
 
 ## 返送する情報
 
-左の列の値をPlaidCloudユーザーに返信してください。右の列は、PlaidCloudユーザーがそれぞれをどこに保存するかを示しています。
+セットアップリンクを使わない場合は、左の列の値をPlaidCloudユーザーに返信してください。右の列は、PlaidCloudユーザーがそれぞれをどこに保存するかを示しています。
 
 | 管理者が送る情報 | PlaidCloudユーザーの保存先 |
 |---|---|
 | Workdayホスト | 接続のWorkdayホスト |
 | テナント名 | 接続のテナント |
 | 統合システムユーザーの名前 | 接続の統合システムユーザー |
-| 必須レポートそれぞれのURL | 接続内のそのレポートのURL |
-| 作成した任意レポートそれぞれのURL | 接続内のそのレポートのURL |
-| PlaidCloudが読み取ってよい会社の参照ID | ユーザーがシステムを追加するときの**オプション**の**会社**：会社にチェックを入れます。どれにもチェックを入れない場合は、すべての会社が対象になります |
+| レポートの所有者：レポートを所有するWorkdayアカウント | **レポート**の下の**レポートの所有者** |
+| 名前または所有者が異なるレポートのURL | **別のレポート URL** の下のそのレポートのフィールド |
+| PlaidCloudが読み取ってよい会社の参照ID | システムの追加時は**オプション**の下、追加後は**編集**の下にある**会社**：どれにもチェックを入れない場合は、すべての会社が対象になります |
 
-接続フォームには、統計ドライバー、仕入先、顧客請求書、仕入先請求書、仕入先請求書明細、支払、銀行残高、予算の各レポートのURLを入力するフィールドがありません。PlaidCloudユーザーは、REST APIまたはMCPを通じて、それぞれを接続設定の `workday_raas_statistical_drivers_url`、`workday_raas_suppliers_url`、`workday_raas_customer_invoices_url`、`workday_raas_supplier_invoices_url`、`workday_raas_supplier_invoice_lines_url`、`workday_raas_payments_url`、`workday_raas_bank_balances_url`、`workday_raas_budgets_url` のいずれかに保存します。
+**別のレポート URL** は閉じたグループです。**表示**で開き、保存されたURLがある場合は自動的に開きます。そこに保存したURLは、レポートの所有者のレポートの代わりに、そのレポートに使われます。URLは、接続のホストとテナントにあり、末尾がレポートの所有者と名前である必要があります。クリアすると、所有者のレポートが再び使われます。
 
-統合システムユーザーのパスワードは、PlaidCloudユーザーが自分で接続に入力します。パスワードは秘密情報であり、メールでは送信しません。レポートのURLは接続の設定であり、**システム設定**ではありません。
+統合システムユーザーのパスワードは、PlaidCloudユーザーが自分で接続に入力します。パスワードは秘密情報であり、メールでは送信しません。レポートの所有者とレポートのURLは接続の設定であり、**システム設定**ではありません。
 
-**System settings**の**Retained earnings account**には、勘定科目名から判別できない場合に、期首の損益計算書を繰り越す資本勘定科目を指定します。任意です。
+**システム設定**の**Retained earnings account**には、勘定科目名から判別できない場合に、期首の損益計算書を繰り越す資本勘定科目を指定します。任意です。
 
 ## アクセスの確認
 
-PlaidCloudユーザーがシステムを追加したら、**接続をテスト**でアクセスを確認します。テストでは、必須のデータセットを読み取り、それぞれを**読み取り可能**、**権限が不足しています**、**エラー**のいずれかで表示します。任意のデータセットはテストの対象外です。
+セットアップリンク上、またはプロジェクトの**システム**ページの**接続をテスト**は、会社、会計期間、元帳勘定科目、コストセンターをすべて読み取り、それ以外のすべて（ほかの必須レポートとWebサービス、およびレポートの所有者またはURLがある任意のすべてのレポート）は200行を読み取ります。Workdayにレポートの所有者用のそのレポートがなく、独自のURLも保存されていない任意のレポートは、対象外になります。Journal Lines は、1つの会社と、Fiscal Periods レポートで終了済みの最新の通常会計期間、それがなければ最新の通常会計期間について読み取ります。そこに会計期間がない場合は、**エラー**と表示されます。各レポートは、**システム**ページでは**読み取り可能**、**権限が不足しています**、**エラー**、**変更が必要です**のいずれかで、セットアップリンクでは**読み取り可能**、**読み取り可能、変更が必要**、**読み取り不可**のいずれかで表示されます。必須のものは次のとおりです。
 
 | データセット | 取得元 |
 |---|---|
@@ -213,7 +238,15 @@ PlaidCloudユーザーがシステムを追加したら、**接続をテスト**
 | 試算表 | 期首残高レポート |
 | 総勘定元帳 | 仕訳明細レポート |
 
-データセットに**権限が不足しています**と表示された場合は、テスト結果にレポートまたはWebサービスの名前が表示されます。管理者に統合システムユーザーとの共有を依頼してから、もう一度テストしてください。任意のレポートがないテナントでも、それ以外のデータはすべて読み込まれます。ただし、履歴レポートがない場合は、そのレポートが対象とする月が読み込まれず、ロードのたびに警告が表示されます。
+データセットが**システム**ページで**権限が不足しています**と表示された場合は、テスト結果にレポートまたはWebサービスの名前が表示されます。管理者に統合システムユーザーとの共有を依頼してから、もう一度テストしてください。時間内に応答しないレポートは**エラー**（セットアップリンクでは**読み取り不可**）と表示され、読み取り可能とは表示されません。もう一度テストしてください。
+
+すべてのレポートは、このガイドとも照合されます。
+
+- **JSONで応答するが `Report_Entry` のリストがないレポート**は、変更が必要です。高度なカスタムレポートであること、統合システムユーザーと共有されていること、出力形式がJSONであることを確認してください。必須のレポートがこの状態だと、テストは合格しません。Webページまたはエラーで応答するレポートは**エラー**（セットアップリンクでは**読み取り不可**）と表示されます。
+- **ガイドがすべての行にあるとしている列（`Ledger_Account_ID` や `Accounting_Date` など）がなく、近い名前の列がある場合**は、質問になります。たとえば、`Ledger_Account` が `Ledger_Account_ID` かどうか、などです。セットアップリンクでは、**名前を変更する**か**別の列です**のどちらかを選びます。どちらを選んでも完了できます。
+- **このガイドと異なるそのほかのもの**（それらの列のうち別の列の不足、想定される形式でない日付や金額、Companies、Ledger Accounts、Cost Centers のレポートが返さなかったIDなど）は、注記になります。注記でテストが止まることはありません。
+
+ロードのたびに、必須レポートのどの列がこのガイドと異なるかも表示され、レポートが返した内容でロードは続行されます。任意のレポートがないテナントでも、それ以外のデータはすべて読み込まれます。ただし、履歴レポートがない場合は、そのレポートが対象とする月が読み込まれず、ロードのたびに警告が表示されます。
 
 ## 関連項目
 
