@@ -7,8 +7,9 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 ---
 
 import { Steps } from '@astrojs/starlight/components';
+import SpecNames from '@components/SpecNames.astro';
 
-[Data Foundation](/es/guides/projects/data-foundation/) reúne los datos de cada sistema ERP e instancia que usted conecta en un único Common Finance Model. Workday es uno de los sistemas que lee directamente. Workday no tiene un servicio web para líneas de diario ni saldos, por lo que esta página está dirigida al administrador de Workday que crea los informes que se leen y al usuario de PlaidCloud que se lo solicita.
+[Data Foundation](/es/guides/projects/data-foundation/) reúne los datos de cada sistema ERP e instancia que usted conecta en un único Common Finance Model. Workday es uno de los sistemas que lee directamente. Workday no tiene un servicio web para líneas de diario ni saldos, por lo que esta página está dirigida al administrador de Workday que crea los informes que se leen y al usuario de PlaidCloud que le solicita el acceso.
 
 PlaidCloud solo lee datos. Nadie envía una contraseña por correo electrónico.
 
@@ -16,19 +17,21 @@ PlaidCloud solo lee datos. Nadie envía una contraseña por correo electrónico.
 
 <Steps>
 
-1. **Cree los cinco informes obligatorios** como informes personalizados avanzados con Enable As Web Service marcado, y compártalos con el usuario del sistema de integración. Bastan para una primera carga. Cree los opcionales más tarde, en cualquier orden: cada uno agrega una parte del modelo.
+1. **Cree los cinco informes obligatorios** como informes personalizados avanzados con Enable As Web Service marcado, y compártalos con el usuario del sistema de integración. Bastan para una primera carga. Cree los opcionales más tarde, en cualquier orden: cada uno agrega una parte del modelo. Cree cada informe con la misma cuenta de Workday, la propietaria del informe, y dele el nombre de informe que se indica a continuación.
 
 2. **Nombre cada columna y cada indicador exactamente** como se indica a continuación.
 
 3. **Dé al usuario del sistema de integración acceso a los servicios web de Financial Management de Workday** `Get_Workday_Companies` y `Get_Currency_Conversion_Rates`. Data Foundation lee de ellos las compañías y los tipos de conversión de moneda, por lo que no tiene que crear nada para estos dos.
 
-4. **Envíe las URL de los informes** y los datos del usuario del sistema de integración.
+4. **Termine en el enlace de configuración** que le envía el usuario de PlaidCloud, o envíe los valores de [Qué enviar de vuelta](#qué-enviar-de-vuelta).
 
 </Steps>
 
 <a href="/downloads/workday-report-build-checklist.csv" download>Descargue la lista de comprobación de la creación</a>: una fila por cada indicador y columna de los siguientes, para ir marcando a medida que los crea.
 
 ## Nombre de las columnas y los indicadores
+
+PlaidCloud encuentra cada informe por su nombre y su propietario: lee `https://<host>/ccx/service/customreport2/<tenant>/<report owner>/<report name>`. Un informe con otro nombre u otro propietario se lee, en su lugar, desde una URL guardada para él en la conexión (consulte [Qué enviar de vuelta](#qué-enviar-de-vuelta)).
 
 Data Foundation asigna por nombre, por lo que una columna renombrada no se puede leer. Workday nombra cada valor de la salida de un informe mediante un alias XML que usted establece, así que defina estos en cada informe:
 
@@ -43,8 +46,9 @@ Cada columna de código contiene el Reference ID del objeto, no un descriptor co
 
 Una fila por línea de diario contabilizada.
 
+- **Nombre del informe:** <SpecNames system="workday" item="journal_lines" field="name" />
 - **Indicadores:** `Company` (la compañía de la línea, como Reference ID) y `Period` (el Reference ID del período fiscal).
-- **Columnas:** `Journal_WID`, `Journal_Number`, `Journal_Status_ID`, `Ledger_Type_ID`, `Book_Code`, `Company_ID`, `Line_Company_ID`, `Line_Number`, `Accounting_Date`, `Ledger_Account_ID`, `Cost_Center_ID`, `Location_ID`, `Region_ID`, `Fund_ID`, `Program_ID`, `Project_ID`, `Customer_ID`, `Sales_Item_ID`, `Intercompany_Affiliate_ID`, `Currency_ID`, `Debit_Amount`, `Credit_Amount`, `Ledger_Currency_ID`, `Ledger_Debit_Amount`, `Ledger_Credit_Amount`, `Memo`, `Journal_Source`, `Document_Date`, `Created_By_ID`, `Created_By_Name`, `Created_Moment`, `Approved_By_ID`, `Approved_By_Name`, `Reversal_Of_Journal_Number`, `Tax_Code`, `Tax_Amount`.
+- **Columnas:** <SpecNames system="workday" item="journal_lines" />.
 
 `Debit_Amount` y `Credit_Amount` están en la moneda de transacción, y los `Ledger_` en la moneda de la compañía. Deje vacío un lado cuando la línea no lo tenga. `Created_Moment` es una fecha y hora ISO. `Journal_Source` es el origen del diario con las propias palabras de Workday. `Line_Number` es el número estable de la línea en su diario: déjelo vacío si Workday no tiene ninguno, y las líneas se numeran por orden. `Intercompany_Affiliate_ID` es la etiqueta de trabajo de la filial intercompañía: sin ella, las líneas intercompañía no llevan contraparte comercial.
 
@@ -52,19 +56,22 @@ Una fila por línea de diario contabilizada.
 
 Una fila por compañía, período fiscal y cuenta del libro mayor, para cada período.
 
-- **Columnas:** `Company_ID`, `Fiscal_Year`, `Fiscal_Period`, `Period_Start`, `Period_End`, `Book_Code`, `Ledger_Account_ID`, `Ledger_Account_Type_ID`, `Currency_ID`, `Beginning_Balance`, `Ending_Balance`.
+- **Nombre del informe:** <SpecNames system="workday" item="beginning_balances" field="name" />
+- **Columnas:** <SpecNames system="workday" item="beginning_balances" />.
 
 `Beginning_Balance` es el saldo al inicio del período, débito menos crédito, en la moneda de la compañía. `Ending_Balance` es lo mismo al final del período. El saldo final es el saldo de cierre de mes con el que se compara el libro mayor: una cuenta del balance general hasta el cierre del mes, una cuenta de pérdidas y ganancias el acumulado del ejercicio fiscal, y las ganancias retenidas con cada ejercicio cerrado incluido. Sin él, el libro mayor se compara con su propio saldo inicial. `Book_Code` está en blanco para el libro principal. Imprima un conjunto de filas para cada otro libro con el saldo completo de ese libro: un libro sin filas no tiene saldos iniciales cuando informa.
 
 ### Ledger Accounts
 
-- **Columnas:** `Ledger_Account_ID`, `Ledger_Account_Name`, `Ledger_Account_Type_ID`, `Intercompany_Account`, `Ledger_Account_Category`, `Parent_Ledger_Account_ID`.
+- **Nombre del informe:** <SpecNames system="workday" item="ledger_accounts" field="name" />
+- **Columnas:** <SpecNames system="workday" item="ledger_accounts" />.
 
 `Intercompany_Account` es `1` o `0`. `Parent_Ledger_Account_ID` es la cuenta superior de la cuenta en la jerarquía de resumen, o vacío. Consulte la regla del tipo de cuenta más abajo.
 
 ### Cost Centers
 
-- **Columnas:** `Cost_Center_ID`, `Cost_Center_Name`, `Parent_Cost_Center_ID`.
+- **Nombre del informe:** <SpecNames system="workday" item="cost_centers" field="name" />
+- **Columnas:** <SpecNames system="workday" item="cost_centers" />.
 
 `Parent_Cost_Center_ID` es el centro de costo superior, o vacío.
 
@@ -72,7 +79,8 @@ Una fila por compañía, período fiscal y cuenta del libro mayor, para cada per
 
 Una fila por compañía y período fiscal, incluidos los períodos de ajuste.
 
-- **Columnas:** `Period_ID`, `Company_ID`, `Fiscal_Year`, `Fiscal_Period`, `Period_Start`, `Period_End`, `Adjustment_Period`, `Period_Status`.
+- **Nombre del informe:** <SpecNames system="workday" item="fiscal_periods" field="name" />
+- **Columnas:** <SpecNames system="workday" item="fiscal_periods" />.
 
 `Period_ID` es el Reference ID que toma el indicador `Period` de Journal Lines. `Fiscal_Year` es el año en el que termina el ejercicio fiscal. `Fiscal_Period` es el número del período. `Adjustment_Period` es `1` o `0`. `Period_Status` es `Closed` cuando el período está cerrado.
 
@@ -84,7 +92,8 @@ Un informe opcional que no cree deja vacío lo que depende de él, excepto los c
 
 Personal activo al cierre de cada período.
 
-- **Columnas:** `Company_ID`, `Period_End`, `Cost_Center_ID`, `Headcount`, `FTE`.
+- **Nombre del informe:** <SpecNames system="workday" item="headcount" field="name" />
+- **Columnas:** <SpecNames system="workday" item="headcount" />.
 
 Deje `FTE` vacío cuando no lo informe. Cuente por asignación de centro de costo, no por organización de supervisión.
 
@@ -92,51 +101,59 @@ Deje `FTE` vacío cuando no lo informe. Cuente por asignación de centro de cost
 
 Una fila por valor de etiqueta de trabajo de los tipos Region, Fund, Program y Project. Los demás tipos se ignoran.
 
-- **Columnas:** `Worktag_Type`, `Worktag_ID`, `Worktag_Name`, `Parent_Worktag_ID`.
+- **Nombre del informe:** <SpecNames system="workday" item="worktags" field="name" />
+- **Columnas:** <SpecNames system="workday" item="worktags" />.
 
 `Parent_Worktag_ID` está vacío para un valor de nivel superior.
 
 ### Customers
 
-- **Columnas:** `Customer_ID`, `Customer_Name`, `Parent_Customer_ID`, `Customer_Category_ID`, `Region_ID`, `Country_ID`, `Industry_ID`, `Customer_Segment_ID`, `First_Invoice_Date`.
+- **Nombre del informe:** <SpecNames system="workday" item="customers" field="name" />
+- **Columnas:** <SpecNames system="workday" item="customers" />.
 
 ### Sales Items
 
-- **Columnas:** `Sales_Item_ID`, `Sales_Item_Name`, `Parent_Sales_Item_ID`, `Item_Group_ID`, `Unit_of_Measure_ID`, `Item_Family_ID`.
+- **Nombre del informe:** <SpecNames system="workday" item="sales_items" field="name" />
+- **Columnas:** <SpecNames system="workday" item="sales_items" />.
 
 ### Sales Invoice Lines
 
 Una fila por línea de factura de cliente.
 
-- **Columnas:** `Invoice_WID`, `Invoice_Number`, `Invoice_Status_ID`, `Company_ID`, `Line_Number`, `Invoice_Date`, `Customer_ID`, `Sales_Item_ID`, `Cost_Center_ID`, `Location_ID`, `Quantity`, `Currency_ID`, `Gross_Amount`, `Discount_Amount`, `Net_Amount`, `Cost_Amount`, `Document_Type`, `Due_Date`, `Payment_Terms_ID`, `Invoice_Currency_ID`, `Net_Amount_Invoice`, `Tax_Amount`, `List_Price`.
+- **Nombre del informe:** <SpecNames system="workday" item="sales_lines" field="name" />
+- **Columnas:** <SpecNames system="workday" item="sales_lines" />.
 
-Las facturas en estado Draft, In Progress, Canceled y Denied no se cargan. Deje `Line_Number` vacío: las líneas se numeran por orden. `Currency_ID` es la moneda de la compañía. `Cost_Amount` es el costo de ventas de la línea, con el mismo signo que `Net_Amount`, con las notas de crédito en negativo. `Net_Amount_Invoice` está en la moneda de la factura.
+Deje `Line_Number` vacío: las líneas se numeran por orden. `Currency_ID` es la moneda de la compañía. `Cost_Amount` es el costo de ventas de la línea, con el mismo signo que `Net_Amount`, con las notas de crédito en negativo. `Net_Amount_Invoice` está en la moneda de la factura.
 
 ### Statistical Drivers
 
 Unidades producidas, pies cuadrados, personal por sitio y similares: una fila por compañía, cierre de período e inductor.
 
-- **Columnas:** `Company_ID`, `Period_End`, `Scenario_ID`, `Version_ID`, `Driver_ID`, `Cost_Center_ID`, `Location_ID`, `Sales_Item_ID`, `Value`, `Unit_of_Measure_ID`.
+- **Nombre del informe:** <SpecNames system="workday" item="statistical_drivers" field="name" />
+- **Columnas:** <SpecNames system="workday" item="statistical_drivers" />.
 
 Deje `Scenario_ID` vacío para Actual.
 
 ### Suppliers
 
-- **Columnas:** `Supplier_ID`, `Supplier_Name`, `Parent_Supplier_ID`, `Supplier_Category_ID`, `Country_ID`, `Payment_Terms_ID`, `Tax_ID`.
+- **Nombre del informe:** <SpecNames system="workday" item="suppliers" field="name" />
+- **Columnas:** <SpecNames system="workday" item="suppliers" />.
 
 ### Customer Invoices
 
 Una fila por factura o nota de crédito de cliente del historial. A partir de ella se reconstruyen las cuentas por cobrar abiertas de un cierre de mes.
 
-- **Columnas:** `Invoice_WID`, `Invoice_Number`, `Invoice_Status_ID`, `Company_ID`, `Document_Type`, `Invoice_Date`, `Due_Date`, `Customer_ID`, `Intercompany_Affiliate_ID`, `Payment_Terms_ID`, `Discount_Date`, `Discount_Amount`, `Currency_ID`, `Exchange_Rate`, `Total_Amount`.
+- **Nombre del informe:** <SpecNames system="workday" item="customer_invoices" field="name" />
+- **Columnas:** <SpecNames system="workday" item="customer_invoices" />.
 
-Las facturas en estado Draft, In Progress, Canceled y Denied no se cargan. Una nota de crédito dice “credit” en `Document_Type`. `Currency_ID` es la de la factura. `Exchange_Rate` es hacia la moneda de la compañía. `Total_Amount` es el importe tal como se introdujo, nunca negativo.
+Una nota de crédito dice “credit” en `Document_Type`. `Currency_ID` es la de la factura. `Exchange_Rate` es hacia la moneda de la compañía. `Total_Amount` es el importe tal como se introdujo, nunca negativo.
 
 ### Supplier Invoices
 
 Igual que Customer Invoices, para las facturas de proveedores y lo que aún se debe por ellas.
 
-- **Columnas:** `Invoice_WID`, `Invoice_Number`, `Supplier_Invoice_Number`, `Invoice_Status_ID`, `Company_ID`, `Document_Type`, `Invoice_Date`, `Due_Date`, `Supplier_ID`, `Intercompany_Affiliate_ID`, `Payment_Terms_ID`, `Discount_Date`, `Discount_Amount`, `Currency_ID`, `Exchange_Rate`, `Total_Amount`.
+- **Nombre del informe:** <SpecNames system="workday" item="supplier_invoices" field="name" />
+- **Columnas:** <SpecNames system="workday" item="supplier_invoices" />.
 
 Tiene `Supplier_Invoice_Number` y `Supplier_ID` en lugar de `Customer_ID`. `Document_Type` dice “adjustment” o “credit” para un ajuste de factura de proveedor.
 
@@ -144,7 +161,8 @@ Tiene `Supplier_Invoice_Number` y `Supplier_ID` en lugar de `Customer_ID`. `Docu
 
 Una fila por línea de factura de proveedor.
 
-- **Columnas:** `Invoice_WID`, `Invoice_Number`, `Supplier_Invoice_Number`, `Invoice_Status_ID`, `Company_ID`, `Line_Number`, `Invoice_Date`, `Due_Date`, `Payment_Terms_ID`, `Supplier_ID`, `Ledger_Account_ID`, `Cost_Center_ID`, `Location_ID`, `Project_ID`, `Sales_Item_ID`, `Spend_Category_ID`, `Quantity`, `Unit_of_Measure_ID`, `Quantity_Base`, `Unit_Price`, `Tax_Amount`, `Purchase_Order_Number`, `Purchase_Order_Line`, `Discount_Date`, `Discount_Amount`, `Currency_ID`, `Amount`, `Exchange_Rate`.
+- **Nombre del informe:** <SpecNames system="workday" item="supplier_invoice_lines" field="name" />
+- **Columnas:** <SpecNames system="workday" item="supplier_invoice_lines" />.
 
 `Amount` es el importe tal como se introdujo, en la moneda de la factura. `Exchange_Rate` es hacia la moneda de la compañía.
 
@@ -152,7 +170,8 @@ Una fila por línea de factura de proveedor.
 
 Una fila por cada documento que liquida un pago, y otra con `Invoice_Number` vacío por lo que el pago dejó a cuenta cuando se hizo. Esa segunda fila nunca cambia.
 
-- **Columnas:** `Payment_WID`, `Payment_Number`, `Side`, `Payment_Status_ID`, `Company_ID`, `Payment_Date`, `Customer_ID`, `Supplier_ID`, `Bank_Account_ID`, `Payment_Type_ID`, `Invoice_Number`, `Currency_ID`, `Amount`, `Exchange_Rate`.
+- **Nombre del informe:** <SpecNames system="workday" item="payments" field="name" />
+- **Columnas:** <SpecNames system="workday" item="payments" />.
 
 `Side` es `receivable` o `payable`. Una nota de crédito o un ajuste de factura de proveedor aplicado a un documento, un ajuste o una cancelación contable no mueven dinero. Imprímalo como filas con `Payment_Type_ID` `Applied Credit`, `Adjustment` o `Write-off`, una por cada documento que liquida (también el del propio crédito), con la fecha de la asignación. Liquidan partidas abiertas y no son pagos. El dinero que queda a cuenta y se aplica a un documento más tarde se imprime del mismo modo: una fila `Applied Credit` para el documento, y otra con el propio `Payment_Number` del pago como `Invoice_Number`, ambas con la fecha de la aplicación.
 
@@ -160,13 +179,15 @@ Una fila por cada documento que liquida un pago, y otra con `Invoice_Number` vac
 
 Una fila por cuenta bancaria y cierre de período, con el saldo propio de esa cuenta bancaria, nunca el de toda la cuenta del libro mayor cuando varias cuentas bancarias comparten una.
 
-- **Columnas:** `Company_ID`, `Period_End`, `Bank_Account_ID`, `Bank_Name`, `Currency_ID`, `Ledger_Account_ID`, `Balance_Account_Currency`, `Ledger_Currency_ID`, `Balance_Ledger_Currency`.
+- **Nombre del informe:** <SpecNames system="workday" item="bank_balances" field="name" />
+- **Columnas:** <SpecNames system="workday" item="bank_balances" />.
 
 ### Budgets
 
 Presupuestos y pronósticos: una fila por escenario, versión, compañía, cierre de período, cuenta y centro de costo.
 
-- **Columnas:** `Scenario_ID`, `Version_ID`, `Company_ID`, `Period_End`, `Ledger_Account_ID`, `Cost_Center_ID`, `Location_ID`, `Sales_Item_ID`, `Currency_ID`, `Amount`, `Quantity`.
+- **Nombre del informe:** <SpecNames system="workday" item="budgets" field="name" />
+- **Columnas:** <SpecNames system="workday" item="budgets" />.
 
 `Scenario_ID` es `Budget` o `Forecast`.
 
@@ -177,31 +198,35 @@ Presupuestos y pronósticos: una fila por escenario, versión, compañía, cierr
 - La compañía de la línea prevalece sobre la del diario: `Line_Company_ID` está en blanco cuando la compañía de la línea es la del diario.
 - `Ledger_Account_Type_ID` es Revenue, COGS, Opex, NonOperating, Asset, Liability o Equity. Workday tiene un único tipo Expense, que se carga como Opex. Para separar el costo de los productos vendidos o el gasto no operativo, imprima un campo calculado que devuelva COGS o NonOperating para las cuentas de los resúmenes de cuentas del libro mayor de su propia empresa. Sin uno, una cuenta Expense o Revenue se carga como NonOperating cuando su tipo o su `Ledger_Account_Category` (el nombre del resumen o grupo de cuentas del libro mayor) indica otros ingresos, otros gastos, intereses, impuesto sobre la renta o ganancias o pérdidas por tipo de cambio. Una cuenta sin tipo no se carga en el estado de pérdidas y ganancias.
 - Las facturas y los pagos en estado Draft, In Progress, Canceled y Denied no se cargan.
-- Un informe opcional que no ha creado, o que el usuario del sistema de integración no puede leer, es una lectura vacía: lo que depende de él se deja en blanco y la carga continúa. La excepción son los cinco informes con los que se construye el historial de fin de mes: Payments, Customer Invoices, Supplier Invoices, Supplier Invoice Lines y Bank Balances. Cuando uno de ellos no está configurado o no se puede leer, los meses que alimenta no se cargan, conservan lo que dejó una carga anterior y cada carga muestra una advertencia. Una URL guardada que Workday informa como no encontrada, como la de un informe renombrado o escrito incorrectamente, falla.
+- Un informe opcional que no ha creado, de modo que Workday no tiene un informe con su nombre para el propietario del informe y no se guarda una URL propia, o que el usuario del sistema de integración no puede leer, es una lectura vacía: lo que depende de él se deja en blanco y la carga continúa. La excepción son los cinco informes con los que se construye el historial de fin de mes: Payments, Customer Invoices, Supplier Invoices, Supplier Invoice Lines y Bank Balances. Cuando uno de ellos no está configurado o no se puede leer, los meses que alimenta no se cargan, conservan lo que dejó una carga anterior y cada carga muestra una advertencia. Una URL guardada que Workday informa como no encontrada, como la de un informe renombrado o escrito incorrectamente, falla.
 - Adaptive Planning no está conectado.
+
+## Terminar en el enlace de configuración
+
+Con el [enlace de configuración](/es/guides/projects/data-foundation/#en-el-enlace-de-configuración) que le envía el usuario de PlaidCloud, usted mismo introduce el host, el inquilino, el usuario del sistema de integración y su contraseña y, en **Configuración opcional**, el propietario del informe o una URL para cada informe obligatorio y la URL de cualquier informe con otro nombre u otro propietario. El enlace inicia sesión solo como usuario del sistema de integración, no con un cliente OAuth. **Probar conexión** comprueba entonces cada informe como se describe en [Comprobar el acceso](#comprobar-el-acceso), y **Finalizar configuración** guarda la conexión. **Descargar estructuras de informes** guarda un archivo con los nombres de columna y los tipos de valor de cada informe, sin datos, que puede enviar a PlaidCloud cuando hay dudas sobre las columnas de un informe.
 
 ## Qué enviar de vuelta
 
-Responda al usuario de PlaidCloud con los valores de la columna izquierda. La columna derecha indica dónde guarda cada uno el usuario de PlaidCloud.
+Sin el enlace de configuración, responda al usuario de PlaidCloud con los valores de la columna izquierda. La columna derecha indica dónde guarda cada uno el usuario de PlaidCloud.
 
 | El administrador envía | Dónde lo guarda el usuario de PlaidCloud |
 |---|---|
 | El host de Workday | El host de Workday de la conexión |
 | El nombre del inquilino | El inquilino de la conexión |
 | El nombre del usuario del sistema de integración | El usuario del sistema de integración de la conexión |
-| La URL de cada informe obligatorio | La URL de ese informe en la conexión |
-| La URL de cada informe opcional que haya creado | La URL de ese informe en la conexión |
-| Los Reference ID de las compañías que PlaidCloud puede leer | En **Opciones**, **Empresas**, cuando agreguen el sistema: márquelas, o no marque ninguna para cargar todas las compañías |
+| El propietario del informe: la cuenta de Workday que es propietaria de los informes | **Propietario de los informes**, en **Informes** |
+| La URL de cualquier informe con otro nombre u otro propietario | El campo de ese informe en **URL de informe distintas** |
+| Los Reference ID de las compañías que PlaidCloud puede leer | **Empresas**, en **Opciones** cuando agreguen el sistema o en **Editar** una vez agregado: ninguna significa todas las compañías |
 
-El formulario de conexión no tiene un campo para las URL de los informes Statistical Drivers, Suppliers, Customer Invoices, Supplier Invoices, Supplier Invoice Lines, Payments, Bank Balances y Budgets. El usuario de PlaidCloud guarda cada una en el ajuste de la conexión `workday_raas_statistical_drivers_url`, `workday_raas_suppliers_url`, `workday_raas_customer_invoices_url`, `workday_raas_supplier_invoices_url`, `workday_raas_supplier_invoice_lines_url`, `workday_raas_payments_url`, `workday_raas_bank_balances_url` o `workday_raas_budgets_url`, mediante la API REST o MCP.
+**URL de informe distintas** es un grupo cerrado: **Mostrar** lo abre, y se abre solo cuando contiene una URL guardada. Una URL guardada allí se usa para ese informe en lugar del informe del propietario. Debe estar en el host y el inquilino de la conexión y terminar con el propietario y el nombre del informe. Bórrela para volver a usar el informe del propietario.
 
-El usuario de PlaidCloud introduce personalmente en la conexión la contraseña del usuario del sistema de integración; es un secreto y nunca se envía por correo electrónico. Las URL de los informes son ajustes de la conexión, no **Ajustes del sistema**.
+El usuario de PlaidCloud introduce personalmente en la conexión la contraseña del usuario del sistema de integración; es un secreto y nunca se envía por correo electrónico. El propietario del informe y las URL de los informes son ajustes de la conexión, no **Ajustes del sistema**.
 
-En **System settings**, **Retained earnings account** indica la cuenta de tipo Equity en la que se acumulan las pérdidas y ganancias de apertura, cuando los nombres de las cuentas no lo indican ya. Es opcional.
+En **Ajustes del sistema**, **Retained earnings account** indica la cuenta de tipo Equity en la que se acumulan las pérdidas y ganancias de apertura, cuando los nombres de las cuentas no lo indican ya. Es opcional.
 
 ## Comprobar el acceso
 
-Una vez que el usuario de PlaidCloud haya agregado el sistema, comprobará el acceso con **Probar conexión**. Lee los conjuntos de datos obligatorios y muestra cada uno como **Legible**, **Falta un permiso** o **Error**. Los opcionales no forman parte de la prueba:
+**Probar conexión**, en el enlace de configuración o en la página **Sistemas** del proyecto, lee en su totalidad las compañías, los períodos fiscales, las cuentas del libro mayor y los centros de costo, y luego 200 filas de todo lo demás que lee: los demás informes obligatorios y el servicio web, y cada informe opcional para el que hay un propietario del informe o una URL. Un informe opcional que Workday no tiene para el propietario del informe, y para el que no hay guardada una URL propia, se omite. Las líneas de diario se leen para una compañía y el último período fiscal regular que ha terminado, o si no el último período regular, a partir del informe Fiscal Periods; si ese informe no tiene ningún período, aparecen como **Error**. Cada informe aparece como **Legible**, **Falta un permiso**, **Error** o **Requiere cambios** en la página **Sistemas**, y como **Legible**, **Legible, necesita cambios** o **No legible** en el enlace de configuración. Los obligatorios son:
 
 | Conjunto de datos | Procede de |
 |---|---|
@@ -213,7 +238,15 @@ Una vez que el usuario de PlaidCloud haya agregado el sistema, comprobará el ac
 | Balance de comprobación | El informe Beginning Balances |
 | Libro mayor | El informe Journal Lines |
 
-Cuando un conjunto de datos aparece como **Falta un permiso**, la prueba indica el informe o el servicio web. Pida al administrador que lo comparta con el usuario del sistema de integración y pruebe de nuevo. Un inquilino sin los informes opcionales carga igualmente todo lo demás, salvo que un informe de historial que falte deja sin cargar los meses que alimenta y hace que cada carga muestre una advertencia.
+Cuando un conjunto de datos aparece como **Falta un permiso** en la página **Sistemas**, la prueba indica el informe o el servicio web. Pida al administrador que lo comparta con el usuario del sistema de integración y pruebe de nuevo. Un informe que no responde a tiempo aparece como **Error**, o como **No legible** en el enlace de configuración: pruebe de nuevo.
+
+Cada informe también se comprueba con esta guía:
+
+- **Un informe que responde con JSON pero sin una lista `Report_Entry`** requiere cambios: compruebe que es un informe personalizado avanzado compartido con el usuario del sistema de integración, con JSON como formato de salida. Uno obligatorio impide que la prueba pase. Un informe que responde con una página web o un error aparece como **Error**, o como **No legible** en el enlace de configuración.
+- **Una columna que según la guía tiene toda fila, como `Ledger_Account_ID` o `Accounting_Date`, y que falta mientras hay otra con un nombre parecido** es una pregunta, como si `Ledger_Account` es `Ledger_Account_ID`. En el enlace de configuración, responda **Cambiarle el nombre** o **Es una columna distinta**: cualquiera de las dos respuestas permite terminar.
+- **Cualquier otra cosa que difiera de esta guía**, como que falte otra de esas columnas, una fecha o un importe que no tiene la forma esperada o un ID que el informe Companies, Ledger Accounts o Cost Centers no devolvió, es una nota. Las notas nunca detienen la prueba.
+
+Cada carga también indica qué columnas de un informe obligatorio difieren de esta guía, y continúa con lo que el informe devolvió. Un inquilino sin los informes opcionales carga igualmente todo lo demás, salvo que un informe de historial que falte deja sin cargar los meses que alimenta y hace que cada carga muestre una advertencia.
 
 ## Contenido relacionado
 

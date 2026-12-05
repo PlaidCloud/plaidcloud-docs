@@ -1,0 +1,33 @@
+---
+/**
+ * Report and column names from the Data Foundation spec, never typed by hand.
+ *
+ *   <SpecNames system="workday" item="journal_lines" />               every column, in order
+ *   <SpecNames system="oracle_fusion" item="labels" field="name" />   the report's name
+ *   <SpecNames system="onestream" item="Foundation_Results" pick="ud1,ud5" />  those columns, each checked
+ *
+ * src/data/foundation-specs.json is a copy of plaid's
+ * plaid/core/api_utilities/analyze/foundation/templates/specs/foundation_specs.json, which plaid writes from the code
+ * that reads each system and pins with a test. A name not in it fails the build.
+ */
+import specs from '../data/foundation-specs.json';
+
+interface Props {
+  system: string;
+  item: string;
+  /** `columns` (default) or `name`. */
+  field?: 'columns' | 'name';
+  /** A comma-separated subset of the columns, in the order to show them. */
+  pick?: string;
+}
+
+const { system, item, field = 'columns', pick } = Astro.props;
+const spec = (specs as Record<string, Record<string, { name?: string; columns?: string[] }>>)[system]?.[item];
+if (!spec) throw new Error(`SpecNames: no ${system}.${item} in foundation-specs.json`);
+const all = field === 'name' ? [spec.name] : spec.columns;
+if (!all || all.some((n) => !n)) throw new Error(`SpecNames: ${system}.${item} has no ${field}`);
+const names = pick ? pick.split(',').map((n) => n.trim()) : (all as string[]);
+const unknown = names.filter((n) => !all.includes(n));
+if (unknown.length) throw new Error(`SpecNames: ${unknown.join(', ')} not in ${system}.${item}`);
+---
+{names.map((n, i) => <>{i > 0 && ', '}<code>{n}</code></>)}

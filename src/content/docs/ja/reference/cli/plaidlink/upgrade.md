@@ -10,7 +10,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## エージェントのダウンロード
 
-[PlaidCloud.com](https://plaidcloud.com/)のリリースで**PlaidLink**を確認します。
+[エージェントのダウンロード](/ja/reference/cli/plaidlink/install/#エージェントのダウンロード)の手順で新しいバージョンをダウンロードします。
 
 ## 現在のエージェントの停止
 

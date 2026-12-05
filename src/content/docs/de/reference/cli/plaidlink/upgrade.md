@@ -10,7 +10,7 @@ Ein manuelles Upgrade von PlaidLink kann erforderlich sein, wenn der Agent nicht
 
 ## Den Agent herunterladen
 
-Suchen Sie auf [PlaidCloud.com](https://plaidcloud.com/) in den Releases nach **PlaidLink**.
+Laden Sie die neue Version herunter, wie unter [Agent herunterladen](/de/reference/cli/plaidlink/install/#agent-herunterladen) beschrieben.
 
 ## Den aktuellen Agent beenden
 
