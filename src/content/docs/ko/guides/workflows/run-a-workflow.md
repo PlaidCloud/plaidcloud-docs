@@ -21,8 +21,8 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 | 모드 | 동작 |
 |---|---|
 | Live | 전기 단계가 기존과 똑같이 전기됩니다. 기본값입니다. |
-| Simulate | 아무것도 전기되지 않습니다. 모든 ERP 전기 단계가 전기할 내용을 그대로 빌드하고 검증한 다음, 아무것도 커밋하지 않으며 ERP로 보내지도 않습니다. 읽기 및 추출 단계는 ERP를 대상으로 계속 실행되고, 일반 SAP RFC 단계는 프로젝트의 [읽기 전용 SAP 함수](#읽기-전용-sap-함수)에 대해서만 실행됩니다. 전기될 항목은 Live로 실행하기 전에 검토할 수 있도록 기록됩니다. **문서 전기** 단계의 항목은 [전기 등록부](/ko/guides/connections/posting-register/)에 **전기 예정**으로 기록되며([ERP 시스템에 문서 전기](/ko/guides/connections/post-documents/) 참조), 시스템 자체 전기 단계의 항목은 [ERP 전기 기록](/ko/guides/connections/erp-post-history/)에 시뮬레이션으로 표시되어 기록됩니다. |
-| Off | 전기 단계를 완전히 건너뜁니다. |
+| Simulate | 아무것도 전기되지 않습니다. 모든 ERP 전기 단계가 전기할 내용을 그대로 빌드하고 검증한 다음, 아무것도 커밋하지 않으며 ERP로 보내지도 않습니다. 읽기 및 추출 단계는 ERP를 대상으로 계속 실행되고, 일반 SAP RFC 단계는 프로젝트의 [읽기 전용 SAP 함수](#읽기-전용-sap-함수)에 대해서만 실행됩니다. [문서 전달](/ko/reference/workflow-steps/export/deliver-documents/) 단계는 아무것도 보내지 않으며, [ERP: 문서 번호 발급](/ko/reference/workflow-steps/export/number-documents/) 단계는 번호를 보관하지 않습니다. 전기될 항목은 Live로 실행하기 전에 검토할 수 있도록 기록됩니다. **문서 전기** 단계의 항목은 [전기 등록부](/ko/guides/connections/posting-register/)에 **전기 예정**으로 기록되며([ERP 시스템에 문서 전기](/ko/guides/connections/post-documents/) 참조), 시스템 자체 전기 단계의 항목은 [ERP 전기 기록](/ko/guides/connections/erp-post-history/)에 시뮬레이션으로 표시되어 기록됩니다. |
+| Off | 전기 단계를 완전히 건너뜁니다. 문서 전달 및 ERP: 문서 번호 발급 단계도 포함됩니다. |
 
 프로젝트에도 자체 전기 모드 상한이 있으며, 프로젝트의 **데이터 및 연결** 페이지에서 **ERP 전기** 아래의 **전기 모드**로 설정하고 프로젝트 API 또는 어시스턴트를 통해서도 설정합니다. 잠기지 않은 프로젝트에 대한 쓰기 권한이 있는 모든 멤버가 변경할 수 있으며, 행 액세스가 있는 프로젝트에서는 프로젝트 아키텍트 또는 테넌트 관리자만 변경할 수 있습니다. 상한은 실행을 더 안전하게 만들 뿐 더 허용적으로 만들지는 않습니다. 실행의 유효 모드는 사용자가 선택한 모드와 프로젝트 상한 중 더 제한적인 모드이므로, Simulate로 제한된 프로젝트는 Live로 실행을 시작하더라도 시뮬레이션 상태를 유지합니다.
 

@@ -26,13 +26,13 @@ O separador **Geral** tem quatro secções.
 | `channel` | `email` ou `account`. Em branco equivale a `email`. |
 | `target` | Em `email`, o endereço para onde enviar. Em `account`, a conta de documentos para onde copiar. |
 | `target_path` | Em `account`, a pasta na conta de destino. |
-| `key` | Opcional: a chave própria da entrega. |
+| Chave | Opcional: a chave própria da entrega, a partir da coluna que indicar em **Coluna da chave** em **▸ Nomes das colunas (só se forem diferentes)**. Nenhuma coluna é lida como chave, a menos que a indique aí. |
 
 Para entregar numa conta de documentos, é necessário ter acesso de escrita a essa conta.
 
 ## Cada documento uma só vez
 
-Cada entrega tem uma chave. Sem uma coluna `key`, a chave resulta do projeto, do documento, do respetivo conteúdo, do canal e do destino, pelo que um documento alterado é uma nova entrega e um inalterado nunca é enviado novamente para o mesmo destino. Com um valor na coluna `key`, a chave é esse valor e o destino, pelo que o conteúdo não importa: uma linha cuja chave e destino já foram entregues não é enviada novamente, mesmo para outro documento, e um aviso indica o documento que foi entregue.
+Cada entrega tem uma chave. Sem uma coluna `key`, a chave resulta do projeto, do documento, do respetivo conteúdo, do canal e do destino, pelo que um documento alterado é uma nova entrega e um inalterado nunca é enviado novamente para o mesmo destino. Quando indica uma **Coluna da chave** e uma linha tem um valor nela, a chave é esse valor com o projeto, o canal e o destino, pelo que o conteúdo não importa: uma linha cuja chave e destino já foram entregues não é enviada novamente, mesmo para outro documento, e um aviso indica o documento que foi entregue.
 
 Cada linha recebe um `status` na tabela de resultados:
 

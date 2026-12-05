@@ -26,13 +26,13 @@ Die Registerkarte **Allgemein** hat vier Abschnitte.
 | `channel` | `email` oder `account`. Leer entspricht `email`. |
 | `target` | Bei `email` die Adresse, an die gesendet wird. Bei `account` das Dokumentenkonto, in das kopiert wird. |
 | `target_path` | Bei `account` der Ordner im Zielkonto. |
-| `key` | Optional: der eigene Schlüssel der Zustellung. |
+| Schlüssel | Optional: der eigene Schlüssel der Zustellung, aus der Spalte, die Sie unter **Schlüsselspalte** in **▸ Spaltennamen (nur wenn abweichend)** angeben. Ohne diese Angabe wird keine Spalte als Schlüssel gelesen. |
 
 Um in ein Dokumentenkonto zuzustellen, benötigen Sie Schreibzugriff darauf.
 
 ## Jedes Dokument einmal
 
-Jede Zustellung hat einen Schlüssel. Ohne Spalte `key` ergibt sich der Schlüssel aus dem Projekt, dem Dokument, seinem Inhalt, dem Kanal und dem Ziel, sodass ein geändertes Dokument eine neue Zustellung ist und ein unverändertes nie erneut an dasselbe Ziel gesendet wird. Bei einem Wert in der Spalte `key` ist der Schlüssel dieser Wert zusammen mit dem Ziel, der Inhalt spielt also keine Rolle: Eine Zeile, deren Schlüssel und Ziel bereits zugestellt wurden, wird nicht erneut gesendet, auch nicht für ein anderes Dokument, und eine Warnung nennt das Dokument, das zugestellt wurde.
+Jede Zustellung hat einen Schlüssel. Ohne Spalte `key` ergibt sich der Schlüssel aus dem Projekt, dem Dokument, seinem Inhalt, dem Kanal und dem Ziel, sodass ein geändertes Dokument eine neue Zustellung ist und ein unverändertes nie erneut an dasselbe Ziel gesendet wird. Wenn Sie eine **Schlüsselspalte** angeben und eine Zeile einen Wert darin hat, ist der Schlüssel dieser Wert zusammen mit dem Projekt, dem Kanal und dem Ziel, der Inhalt spielt also keine Rolle: Eine Zeile, deren Schlüssel und Ziel bereits zugestellt wurden, wird nicht erneut gesendet, auch nicht für ein anderes Dokument, und eine Warnung nennt das Dokument, das zugestellt wurde.
 
 Jede Zeile erhält in der Ergebnistabelle einen `status`:
 

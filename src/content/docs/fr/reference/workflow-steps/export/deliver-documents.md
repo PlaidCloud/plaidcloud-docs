@@ -26,13 +26,13 @@ L'onglet **Général** comporte quatre sections.
 | `channel` | `email` ou `account`. Vide équivaut à `email`. |
 | `target` | Pour `email`, l'adresse à laquelle envoyer. Pour `account`, le compte de documents dans lequel copier. |
 | `target_path` | Pour `account`, le dossier du compte cible. |
-| `key` | Facultatif : la clé propre à la livraison. |
+| Clé | Facultatif : la clé propre à la livraison, tirée de la colonne que vous indiquez dans **Colonne de clé** sous **▸ Noms de colonnes (seulement s'ils diffèrent)**. Aucune colonne n'est lue comme clé tant que vous ne l'indiquez pas là. |
 
 Pour livrer vers un compte de documents, vous devez y avoir un accès en écriture.
 
 ## Chaque document une seule fois
 
-Chaque livraison a une clé. Sans colonne `key`, la clé est calculée à partir du projet, du document, de son contenu, du canal et de la cible : un document modifié est donc une nouvelle livraison, et un document inchangé n'est jamais renvoyé à la même cible. Avec une valeur dans la colonne `key`, la clé est cette valeur et la cible, si bien que le contenu n'a pas d'importance : une ligne dont la clé et la cible ont déjà été livrées n'est pas renvoyée, même pour un autre document, et un avertissement nomme le document qui a été livré.
+Chaque livraison a une clé. Sans colonne `key`, la clé est calculée à partir du projet, du document, de son contenu, du canal et de la cible : un document modifié est donc une nouvelle livraison, et un document inchangé n'est jamais renvoyé à la même cible. Quand vous indiquez une **Colonne de clé** et qu'une ligne y a une valeur, la clé est cette valeur avec le projet, le canal et la cible, si bien que le contenu n'a pas d'importance : une ligne dont la clé et la cible ont déjà été livrées n'est pas renvoyée, même pour un autre document, et un avertissement nomme le document qui a été livré.
 
 Chaque ligne reçoit un `status` dans la table de résultats :
 

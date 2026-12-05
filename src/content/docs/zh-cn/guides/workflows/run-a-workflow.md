@@ -21,8 +21,8 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 | 模式 | 效果 |
 |---|---|
 | 实时 | 过账步骤按以往方式正常过账。这是默认模式。 |
-| 模拟 | 不会过账任何内容。每个 ERP 过账步骤都会构建并验证其将要过账的内容，然后不提交任何内容，也从不将其发送到 ERP。读取和提取步骤仍会针对 ERP 运行，通用 SAP RFC 步骤只会针对项目的[只读 SAP 函数](#只读-sap-函数)运行。将要过账的分录会被记录下来，以便在实时运行之前进行审阅：**过账凭证**步骤的记录在[过账登记簿](/zh-cn/guides/connections/posting-register/)中显示为**将过账**（请参阅[向 ERP 系统过账凭证](/zh-cn/guides/connections/post-documents/)），系统自己的过账步骤的记录在 [ERP 过账历史记录](/zh-cn/guides/connections/erp-post-history/)中并标记为模拟。 |
-| 关闭 | 完全跳过过账步骤。 |
+| 模拟 | 不会过账任何内容。每个 ERP 过账步骤都会构建并验证其将要过账的内容，然后不提交任何内容，也从不将其发送到 ERP。读取和提取步骤仍会针对 ERP 运行，通用 SAP RFC 步骤只会针对项目的[只读 SAP 函数](#只读-sap-函数)运行。[投递文档](/zh-cn/reference/workflow-steps/export/deliver-documents/)步骤不会发送任何内容，[ERP：凭证编号](/zh-cn/reference/workflow-steps/export/number-documents/)步骤不会保留任何编号。将要过账的分录会被记录下来，以便在实时运行之前进行审阅：**过账凭证**步骤的记录在[过账登记簿](/zh-cn/guides/connections/posting-register/)中显示为**将过账**（请参阅[向 ERP 系统过账凭证](/zh-cn/guides/connections/post-documents/)），系统自己的过账步骤的记录在 [ERP 过账历史记录](/zh-cn/guides/connections/erp-post-history/)中并标记为模拟。 |
+| 关闭 | 完全跳过过账步骤，包括投递文档和 ERP：凭证编号步骤。 |
 
 项目也有自己的过账模式上限：项目**数据与连接**页面上 **ERP 过账**下的**过账模式**，也可通过项目 API 或助手设置。具有写入权限的任何成员都可以更改未锁定的项目；在有行访问的项目上，只有项目架构师或租户管理员可以更改。该上限只会让运行更安全，绝不会更宽松：运行的有效模式取您所选模式与项目上限中限制更严格的一个，因此即使以实时模式启动运行，上限为模拟的项目仍保持模拟。
 

@@ -26,13 +26,13 @@ La pestaña **General** tiene cuatro secciones.
 | `channel` | `email` o `account`. En blanco equivale a `email`. |
 | `target` | Para `email`, la dirección a la que se envía. Para `account`, la cuenta de documentos en la que se copia. |
 | `target_path` | Para `account`, la carpeta de la cuenta de destino. |
-| `key` | Opcional: la clave propia de la entrega. |
+| Clave | Opcional: la clave propia de la entrega, tomada de la columna que indique en **Columna de clave** dentro de **▸ Nombres de columna (solo si son distintos)**. Ninguna columna se lee como clave si no la indica ahí. |
 
 Para entregar a una cuenta de documentos, necesita acceso de escritura a ella.
 
 ## Cada documento una sola vez
 
-Cada entrega tiene una clave. Sin una columna `key`, la clave se forma a partir del proyecto, el documento, su contenido, el canal y el destino, de modo que un documento modificado es una entrega nueva y uno sin cambios nunca se envía de nuevo al mismo destino. Con un valor en la columna `key`, la clave es ese valor y el destino, por lo que el contenido no importa: una fila cuya clave y destino ya se entregaron no se envía de nuevo, ni siquiera para otro documento, y una advertencia nombra el documento que se entregó.
+Cada entrega tiene una clave. Sin una columna `key`, la clave se forma a partir del proyecto, el documento, su contenido, el canal y el destino, de modo que un documento modificado es una entrega nueva y uno sin cambios nunca se envía de nuevo al mismo destino. Cuando indica una **Columna de clave** y una fila tiene un valor en ella, la clave es ese valor junto con el proyecto, el canal y el destino, por lo que el contenido no importa: una fila cuya clave y destino ya se entregaron no se envía de nuevo, ni siquiera para otro documento, y una advertencia nombra el documento que se entregó.
 
 Cada fila recibe un `status` en la tabla de resultados:
 

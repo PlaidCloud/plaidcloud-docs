@@ -26,13 +26,13 @@ Karta **Ogólne** ma cztery sekcje.
 | `channel` | `email` lub `account`. Puste oznacza `email`. |
 | `target` | Dla `email` adres, na który wysłać. Dla `account` konto dokumentów, do którego skopiować. |
 | `target_path` | Dla `account` folder na koncie docelowym. |
-| `key` | Opcjonalnie: własny klucz dostarczenia. |
+| Klucz | Opcjonalnie: własny klucz dostarczenia, z kolumny wskazanej w polu **Kolumna klucza** w sekcji **▸ Nazwy kolumn (tylko jeśli inne)**. Żadna kolumna nie jest odczytywana jako klucz, jeśli nie wskażesz jej tam. |
 
 Aby dostarczać na konto dokumentów, potrzebujesz dostępu do zapisu na tym koncie.
 
 ## Każdy dokument raz
 
-Każde dostarczenie ma klucz. Bez kolumny `key` klucz powstaje z projektu, dokumentu, jego zawartości, kanału i celu, więc zmieniony dokument to nowe dostarczenie, a niezmieniony nigdy nie jest wysyłany ponownie do tego samego celu. Gdy kolumna `key` ma wartość, kluczem jest ta wartość i cel, więc zawartość nie ma znaczenia: wiersz, którego klucz i cel zostały już dostarczone, nie jest wysyłany ponownie, nawet dla innego dokumentu, a ostrzeżenie wskazuje dokument, który został dostarczony.
+Każde dostarczenie ma klucz. Bez kolumny `key` klucz powstaje z projektu, dokumentu, jego zawartości, kanału i celu, więc zmieniony dokument to nowe dostarczenie, a niezmieniony nigdy nie jest wysyłany ponownie do tego samego celu. Gdy wskażesz **Kolumnę klucza**, a wiersz ma w niej wartość, kluczem jest ta wartość wraz z projektem, kanałem i celem, więc zawartość nie ma znaczenia: wiersz, którego klucz i cel zostały już dostarczone, nie jest wysyłany ponownie, nawet dla innego dokumentu, a ostrzeżenie wskazuje dokument, który został dostarczony.
 
 Każdy wiersz dostaje w tabeli wyników `status`:
 
