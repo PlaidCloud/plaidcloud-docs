@@ -9,6 +9,8 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 SAP ECC / S/4HANA RFC(Remote Function Call)를 호출하여 데이터를 표 형식으로 가져옵니다. 이 데이터는 PlaidCloud의 변환 프로세스에서 사용할 수 있습니다.
 
+Simulate [전기 모드](/ko/guides/workflows/run-a-workflow/#전기-모드-선택)로 실행하면 함수가 프로젝트의 [읽기 전용 SAP 함수](/ko/guides/workflows/run-a-workflow/#읽기-전용-sap-함수) 중 하나가 아닌 한 이 단계는 건너뜁니다. Off에서는 항상 건너뜁니다.
+
 
 ## 데이터 대상
 

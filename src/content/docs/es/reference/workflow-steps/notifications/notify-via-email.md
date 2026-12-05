@@ -55,6 +55,8 @@ Adjuntar archivos a los correos electrónicos es muy sencillo. Seleccione un arc
 
 Para adjuntar varios documentos, marque **Agregar archivo adjunto al correo electrónico** y enumérelos en **Más archivos adjuntos** (`attachments`), dentro de **Más opciones de correo**, cada uno con un **ID de cuenta** y una **Ruta del documento**; se envían junto con el archivo adjunto que seleccione, y una ruta puede usar variables y tokens de fila de la misma manera.
 
+Cuando se envía un solo correo, en lugar de uno por cada fila, una ruta de archivo adjunto que no es un archivo ni una carpeta con archivos se omite: el correo se envía sin ella, y el paso termina con una advertencia que nombra la ruta. Un correo enviado con la herramienta MCP `email_send` devuelve una advertencia por su archivo adjunto de la misma manera.
+
 ### Prioridad y texto sin formato
 
 En **Más opciones de correo**, **Prioridad** (`priority`) marca el mensaje como **Baja**, **Normal** o **Alta** (`low`, `normal`, `high`), y **Enviar como** (`content_type`) definido como **Texto sin formato** (`text`) envía el cuerpo como texto sin formato en lugar de **HTML** (`html`, el valor predeterminado).

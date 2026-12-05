@@ -9,6 +9,7 @@ Pasos de flujo de trabajo que escriben tablas de proyecto en destinos externos: 
 ## Pasos
 
 - [Archivar tablas](/es/reference/workflow-steps/export/archive-tables/)
+- [Entregar documentos](/es/reference/workflow-steps/export/deliver-documents/) — envíe documentos por correo electrónico o cópielos en una cuenta de documentos, una sola vez cada uno
 - [Export External Database Tables](/es/reference/workflow-steps/export/export-external-tables/)
 - [Exportar Kafka](/es/reference/workflow-steps/export/export-kafka/)
 - [Exportar MongoDB](/es/reference/workflow-steps/export/export-mongodb/)
@@ -29,6 +30,7 @@ Pasos de flujo de trabajo que escriben tablas de proyecto en destinos externos: 
 - [Export to PDF](/es/reference/workflow-steps/export/export-to-pdf/)
 - [Export To Table Archive](/es/reference/workflow-steps/export/export-to-table-archive/)
 - [Export To XML](/es/reference/workflow-steps/export/export-to-xml/)
+- [Numerar documentos](/es/reference/workflow-steps/export/number-documents/) — dé a cada documento su número de una serie sin huecos
 - [Contabilizar documentos](/es/reference/workflow-steps/export/post-documents/) — contabilice una tabla de documentos en cualquier sistema ERP que haya configurado
 - [Exportación de archivo espacial](/es/reference/workflow-steps/spatial/spatial-file-export/)
 - [Publish to Tableau](/es/reference/workflow-steps/export/export-to-tableau/)

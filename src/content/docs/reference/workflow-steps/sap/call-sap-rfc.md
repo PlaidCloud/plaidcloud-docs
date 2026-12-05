@@ -8,6 +8,8 @@ description: Call SAP RFC function modules from a PlaidCloud workflow step for d
 
 Calls an SAP ECC / S/4HANA Remote Function Call (RFC) and retrieves the data in tabular form. This data is then available for transformation processes in PlaidCloud.
 
+In a run under the Simulate [posting mode](/guides/workflows/run-a-workflow/#choose-a-posting-mode), the step is skipped unless its function is one of the project's [read-only SAP functions](/guides/workflows/run-a-workflow/#read-only-sap-functions). Under Off, it is always skipped.
+
 
 ## Data Destination
 

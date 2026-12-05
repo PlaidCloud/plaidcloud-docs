@@ -9,6 +9,8 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 Ruft einen SAP-ECC- / S/4HANA-Remote-Function-Call (RFC) auf und liefert die Daten in tabellarischer Form. Diese Daten stehen anschließend für Transformationsprozesse in PlaidCloud zur Verfügung.
 
+In einer Ausführung unter dem [Buchungsmodus](/de/guides/workflows/run-a-workflow/#einen-buchungsmodus-wählen) Simulate wird der Schritt übersprungen, es sei denn, seine Funktion gehört zu den [schreibgeschützten SAP-Funktionen](/de/guides/workflows/run-a-workflow/#schreibgeschützte-sap-funktionen) des Projekts. Unter Off wird er immer übersprungen.
+
 
 ## Datenziel
 

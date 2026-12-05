@@ -9,6 +9,8 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 调用 SAP ECC / S/4HANA 远程函数调用 (RFC)，并以表格形式检索数据。这些数据随后可用于 PlaidCloud 中的转换流程。
 
+在模拟[过账模式](/zh-cn/guides/workflows/run-a-workflow/#选择过账模式)下运行时，除非其函数是项目的[只读 SAP 函数](/zh-cn/guides/workflows/run-a-workflow/#只读-sap-函数)之一，否则该步骤会被跳过。在关闭模式下，它始终会被跳过。
+
 
 ## 数据目标
 

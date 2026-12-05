@@ -9,6 +9,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 ## Étapes
 
 - [Archiver les tables](/fr/reference/workflow-steps/export/archive-tables/)
+- [Livrer des documents](/fr/reference/workflow-steps/export/deliver-documents/) : envoyez des documents par e-mail ou copiez-les dans un compte de documents, une seule fois chacun
 - [Export External Database Tables](/fr/reference/workflow-steps/export/export-external-tables/)
 - [Exporter vers Kafka](/fr/reference/workflow-steps/export/export-kafka/)
 - [Exporter vers MongoDB](/fr/reference/workflow-steps/export/export-mongodb/)
@@ -29,6 +30,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 - [Export to PDF](/fr/reference/workflow-steps/export/export-to-pdf/)
 - [Export To Table Archive](/fr/reference/workflow-steps/export/export-to-table-archive/)
 - [Export To XML](/fr/reference/workflow-steps/export/export-to-xml/)
+- [Numéroter les documents](/fr/reference/workflow-steps/export/number-documents/) : donnez à chaque document son numéro à partir d'une série sans trou
 - [Comptabiliser des documents](/fr/reference/workflow-steps/export/post-documents/) : comptabilisez une table de documents dans n'importe quel système ERP que vous avez configuré
 - [Export de fichier spatial](/fr/reference/workflow-steps/spatial/spatial-file-export/)
 - [Publish to Tableau](/fr/reference/workflow-steps/export/export-to-tableau/)

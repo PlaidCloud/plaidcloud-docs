@@ -213,7 +213,15 @@ Un partage est accordé à un projet ; il ne vaut donc que pour les membres de
 
 Les workflows s’exécutent avec l’identité propre à leur projet ; les étapes Import Project Table et Export Project Table fonctionnent donc via un partage, quelle que soit la personne qui lance l’exécution.
 
-Sur un projet dont les données se trouvent dans Snowflake ou Databricks, le SQL n’atteint que les schémas propres au projet et ceux des projets qui partagent des données avec lui. Un partage lui permet de lire les tables du projet qui partage, et un partage en **Écriture** lui permet aussi de les modifier. Cela couvre le SQL que vous écrivez, le SQL qu’exécute une étape et les requêtes de l’assistant IA. Une requête qui atteint un autre schéma est refusée avant son exécution, avec un message qui nomme le schéma, par exemple « Rien n’a été exécuté : la requête lit le schéma …, qui n’appartient pas à ce projet et qu’aucun partage de données ne permet à ce projet de lire. »
+Le SQL n’atteint que les schémas propres au projet et ceux des projets qui partagent des données avec lui. Cela couvre le SQL que vous écrivez, le SQL qu’exécute une étape et les requêtes de l’assistant IA. Sur Snowflake et Databricks, une requête qui atteint un autre schéma est refusée avant son exécution, avec un message qui nomme le schéma, par exemple « Rien n’a été exécuté : la requête lit le schéma …, qui n’appartient pas à ce projet et qu’aucun partage de données ne permet à ce projet de lire. » Sur StarRocks et PostgreSQL, chaque projet se connecte à l’entrepôt sous sa propre identité, et un partage lui donne un accès en lecture aux tables du projet qui partage.
+
+- La **lecture** des tables d’un projet qui partage avec du SQL fonctionne sur Snowflake, Databricks, StarRocks et PostgreSQL. Un projet situé sur un Lakehouse différent de celui du projet qui partage ne peut pas lire ses tables avec du SQL ; copiez-les plutôt avec une étape [Import Project Table](/fr/reference/workflow-steps/import/import-project-table/).
+- L’**écriture** avec du SQL via un partage en **Écriture** ne fonctionne que sur Snowflake et Databricks. Sur les autres entrepôts, écrivez dans le projet qui partage avec une étape [Export Project Table](/fr/reference/workflow-steps/export/export-project-table/).
+- L’**accès aux lignes** du projet qui partage bloque tout le SQL passant par le partage, car le SQL que vous écrivez ne peut pas porter l’accès aux lignes de ce projet : « Rien n’a été exécuté : le projet … a un accès par ligne, qu’une requête que vous écrivez ne peut pas appliquer. » Lisez plutôt la table elle-même, comme le fait une lecture de table via l’API ou un agent IA, ou copiez-la avec une étape Import Project Table : toutes deux appliquent l’accès aux lignes du projet qui partage.
+- Les **vues** ne peuvent lire les tables d’un autre projet sur aucun entrepôt, car une vue continuerait à les lire après la suppression du partage. Leur création est refusée avec un message qui indique de copier plutôt la table avec une étape Import Project Table.
+- Les **versions antérieures** d’une table partagée : une lecture de table via l’API ou un agent IA ne lit que la version actuelle.
+
+Sur StarRocks, lorsqu’un partage est supprimé, ou que le projet qui partage reçoit un accès aux lignes, l’entrepôt retire au projet récepteur son droit de lecture, et toute vue du projet récepteur qui lit encore les tables du projet qui partage est supprimée.
 
 
 ## Définir différents rôles de consultation
@@ -332,7 +340,7 @@ Avant toute copie, **Vérifier avant de copier** récapitule la copie : le proj
 
 ### Qui peut voir la copie
 
-Une copie réalisée avec des données (lignes de table, membres de dimension, ou les deux) est privée pour la personne qui l’a effectuée. Partagez-la depuis le nouveau projet lorsque vous êtes prêt. Une copie d’un projet doté d’une sécurité au niveau des lignes reste privée pour la même raison.
+Une copie réalisée avec des données (lignes de table, membres de dimension, ou les deux) est privée pour la personne qui l’a effectuée. Partagez-la depuis le nouveau projet lorsque vous êtes prêt. Une copie d’un projet doté d’une sécurité au niveau des lignes reste privée pour la même raison. Aucune des deux ne conserve les partages de données de la source : les projets avec lesquels la source partage des données ne peuvent donc pas lire la copie. Toute autre nouvelle copie les conserve.
 
 Copier des données dans un projet existant exige un accès en écriture à ce projet.
 
@@ -345,9 +353,9 @@ Une nouvelle copie privée pour vous conserve les [autorisations d’écriture E
 
 Chaque autorisation n’est copiée que si vous pourriez l’accorder vous-même aujourd’hui : sa connexion et son environnement existent toujours, et vous avez un accès en écriture à la connexion. Les autorisations copiées sont enregistrées comme étant les vôtres.
 
-**La copie arrive en Simulate.** Si le **Mode d'écriture ERP** du projet source est Live, celui de la copie est défini sur Simulate ; ses workflows construisent donc et vérifient ce qu’ils comptabiliseraient sans contacter l’ERP. Une source définie sur Simulate ou Off conserve ce paramètre. Lorsque vous êtes prêt à comptabiliser pour de bon depuis la copie, définissez **Mode d'écriture ERP** sous **Écriture ERP** sur la page d’accueil de la copie sur Live ; consultez [Choisir un mode de comptabilisation](/fr/guides/workflows/run-a-workflow/#choisir-un-mode-décriture). Les planifications et les capteurs arrivent toujours suspendus et désactivés comme décrit plus haut ; rien ne s’exécute donc sur la copie tant que vous ne l’activez pas.
+**La copie arrive en Simulate.** Si le **Mode de comptabilisation** du projet source est Live, celui de la copie est défini sur Simulate ; ses workflows construisent donc et vérifient ce qu’ils comptabiliseraient, sans rien comptabiliser. Une source définie sur Simulate ou Off conserve ce paramètre. La copie ne reprend pas les [fonctions SAP en lecture seule](/fr/guides/workflows/run-a-workflow/#fonctions-sap-en-lecture-seule) de la source ; ses exécutions en mode Simulate ignorent donc toute étape RFC SAP générique tant qu’une personne ne les a pas listées sur la copie. Lorsque vous êtes prêt à comptabiliser pour de bon depuis la copie, définissez **Mode de comptabilisation** sous **Écriture ERP** sur la page **Données et connexions** de la copie sur Live ; consultez [Choisir un mode de comptabilisation](/fr/guides/workflows/run-a-workflow/#choisir-un-mode-décriture). Les planifications et les capteurs arrivent toujours suspendus et désactivés comme décrit plus haut ; rien ne s’exécute donc sur la copie tant que vous ne l’activez pas.
 
-Une copie vers un projet existant, ou une copie sans données de table ni membres de dimension, démarre sans les autorisations de la source. Autorisez-la sous **Écriture ERP** > **Autorisations d'écriture ERP** sur sa page d’accueil avant qu’elle ne comptabilise.
+Une copie vers un projet existant, ou une copie sans données de table ni membres de dimension, démarre sans les autorisations de la source. Autorisez-la avec **Gérer les autorisations ›** à côté de **Autorisations d'écriture**, sous **Écriture ERP** sur sa page **Données et connexions**, avant qu’elle ne comptabilise.
 
 **Copier les résultats** indique ce qui s’est passé, par exemple « 2 ERP write authorizations copied; ERP posting is in Simulate », ainsi que le nombre d’autorisations non copiées.
 

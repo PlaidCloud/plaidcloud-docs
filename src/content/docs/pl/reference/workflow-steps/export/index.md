@@ -9,6 +9,7 @@ Kroki przepływu pracy, które zapisują tabele projektu w zewnętrznych miejsca
 ## Kroki
 
 - [Archiwizuj tabele](/pl/reference/workflow-steps/export/archive-tables/)
+- [Dostarcz dokumenty](/pl/reference/workflow-steps/export/deliver-documents/) — wysyłanie dokumentów e-mailem lub kopiowanie ich na konto dokumentów, po jednym razie każdy
 - [Export External Database Tables](/pl/reference/workflow-steps/export/export-external-tables/)
 - [Eksportuj Kafka](/pl/reference/workflow-steps/export/export-kafka/)
 - [Eksportuj MongoDB](/pl/reference/workflow-steps/export/export-mongodb/)
@@ -29,6 +30,7 @@ Kroki przepływu pracy, które zapisują tabele projektu w zewnętrznych miejsca
 - [Export to PDF](/pl/reference/workflow-steps/export/export-to-pdf/)
 - [Export to Table Archive](/pl/reference/workflow-steps/export/export-to-table-archive/)
 - [Export to XML](/pl/reference/workflow-steps/export/export-to-xml/)
+- [Numeruj dokumenty](/pl/reference/workflow-steps/export/number-documents/) — nadawanie każdemu dokumentowi numeru z serii bez luk
 - [Księgowanie dokumentów](/pl/reference/workflow-steps/export/post-documents/) — księgowanie tabeli dokumentów w dowolnym skonfigurowanym systemie ERP
 - [Eksport pliku przestrzennego](/pl/reference/workflow-steps/spatial/spatial-file-export/)
 - [Publish to Tableau](/pl/reference/workflow-steps/export/export-to-tableau/)

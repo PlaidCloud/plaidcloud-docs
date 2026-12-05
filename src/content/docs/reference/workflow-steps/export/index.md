@@ -8,6 +8,7 @@ Workflow steps that write project tables to external destinations — file forma
 ## Steps
 
 - [Archive Tables](/reference/workflow-steps/export/archive-tables/)
+- [Deliver Documents](/reference/workflow-steps/export/deliver-documents/) — send documents by email or copy them to a document account, once each
 - [Export External Database Tables](/reference/workflow-steps/export/export-external-tables/)
 - [Export Kafka](/reference/workflow-steps/export/export-kafka/)
 - [Export MongoDB](/reference/workflow-steps/export/export-mongodb/)
@@ -28,6 +29,7 @@ Workflow steps that write project tables to external destinations — file forma
 - [Export to PDF](/reference/workflow-steps/export/export-to-pdf/)
 - [Export To Table Archive](/reference/workflow-steps/export/export-to-table-archive/)
 - [Export To XML](/reference/workflow-steps/export/export-to-xml/)
+- [Number Documents](/reference/workflow-steps/export/number-documents/) — give each document its number from a gap-free series
 - [Post Documents](/reference/workflow-steps/export/post-documents/) — post a table of documents to any ERP system you have set up
 - [Spatial File Export](/reference/workflow-steps/spatial/spatial-file-export/)
 - [Publish to Tableau](/reference/workflow-steps/export/export-to-tableau/)
