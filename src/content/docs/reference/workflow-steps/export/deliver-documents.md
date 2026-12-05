@@ -25,13 +25,13 @@ The **General** tab has four sections.
 | `channel` | `email` or `account`. Blank is `email`. |
 | `target` | For `email`, the address to send to. For `account`, the document account to copy into. |
 | `target_path` | For `account`, the folder in the target account. |
-| Key | Optional: the delivery's own key, from the column you name in **Key column** under **▸ Column names (only if different)**. No column is read as the key unless you name it there. |
+| Key | Optional: the delivery's own key, from the column you name in **Key column** under **▸ Column names (only if different)**. When delivering, no column is read as the key unless you name it there. |
 
 To deliver to a document account, you need write access to it.
 
 ## Each Document Once
 
-Every delivery has a key. Without a `key` column, the key comes from the project, the document, its content, the channel and the target, so a changed document is a new delivery and an unchanged one is never sent to the same target again. When you name a **Key column** and a row has a value in it, the key is that value with the project, the channel and the target, so the content doesn't matter: a row whose key and target were already delivered is not sent again, even for another document, and a warning names the document that was delivered.
+Every delivery has a key. Unless you name a **Key column**, or for a row with no value in it, the key comes from the project, the document, its content, the channel and the target, so a changed document is a new delivery and an unchanged one is never sent to the same target again. When you name a **Key column** and a row has a value in it, the key is that value with the project, the channel and the target, so the content doesn't matter: a row whose key and target were already delivered is not sent again, even for another document, and a warning names the document that was delivered.
 
 Each row gets a `status` in the result table:
 
