@@ -13,6 +13,5 @@ Security is a priority for PlaidCloud. The Security subset of the Identity tab a
 
 Authentication is where security starts. PlaidCloud offers multiple authentication options to support most use cases:
 
-* Password Only
-* Two-Factor Authentication
+* Password with two-factor authentication
 * Single Sign-On
