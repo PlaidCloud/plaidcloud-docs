@@ -210,7 +210,9 @@ Uma linha sem data de início, uma linha cujo status diz que terminou mas que n�
 
 ## Carregar seus dados
 
-Uma carga lê os sistemas conectados e os arquivos confirmados, padroniza-os no Common Finance Model, converte-os para a moeda de relatório, executa as verificações de prontidão e reconstrói os modelos. Um sistema adicionado com a respectiva conexão inicia sozinho a primeira carga. Antes de qualquer carga, **Carregar** também é a próxima etapa em **Resumo**. Depois disso, **Carregar** na linha de um sistema em **Sistemas** lê apenas esse sistema e depois padroniza, reconstrói e consolida com os dados de todos os sistemas, de modo que adicionar um sistema nunca lê os outros novamente. Enquanto a carga é executada, **Resumo** informa o que está sendo carregado.
+Uma carga lê os sistemas conectados e os arquivos confirmados, padroniza-os no Common Finance Model, converte-os para a moeda de relatório, executa as verificações de prontidão e reconstrói os modelos. Um sistema adicionado com a respectiva conexão inicia sozinho a primeira carga. Antes de qualquer carga, **Carregar** também é a próxima etapa em **Resumo**. Depois disso, **Carregar** na linha de um sistema em **Sistemas** lê apenas esse sistema e depois padroniza, reconstrói e consolida com os dados de todos os sistemas, de modo que adicionar um sistema nunca lê os outros novamente. Enquanto a carga é executada, **Resumo** informa o que está sendo carregado, e o [Progresso do carregamento](#progresso-do-carregamento) mostra cada etapa.
+
+**Carregar** é um [fluxo de trabalho avançado](/pt-br/guides/workflows/advanced-workflows/): cada etapa espera apenas pelas etapas que gravam o que ela lê, e as etapas que não dependem umas das outras são executadas ao mesmo tempo. A leitura de cada sistema, a consolidação e os modelos do modelo de projeto são executados como fluxos de trabalho próprios dentro dele. **Aplicar alterações** executa as mesmas etapas que **Carregar**, incluindo as suas edições e as etapas que você adicionou, sem ler os seus sistemas.
 
 - Apenas uma carga é executada por projeto de cada vez. Um segundo **Carregar** ou **Apply changes** avisa que já há uma carga em execução, e você não pode alterar as origens enquanto ela é executada.
 - Se outros fluxos de trabalho usam a mesma conexão, a primeira carga os lista e pede que você confirme, porque uma carga lê do sistema e pode deixar esses fluxos de trabalho mais lentos. Clique em **Carregar mesmo assim** para continuar.
@@ -218,12 +220,29 @@ Uma carga lê os sistemas conectados e os arquivos confirmados, padroniza-os no 
   - Uma execução em um projeto bloqueado não os atualiza. Quando o projeto limita quem vê quais linhas, apenas o **Carregar** de um Arquiteto os atualiza. Uma execução de qualquer outra pessoa usa os fluxos de trabalho como foram gerados pela última vez, e um **Carregar** que ela pressione no Data Foundation avisa que apenas um Arquiteto pode atualizá-los.
   - Quando há uma versão mais recente do modelo disponível, a barra acima de todas as páginas do Data Foundation diz "Atualização disponível (v*installed* → v*latest*): um Load ou Apply changes de um Architect a instala, seja iniciado pelo Status, por um agendamento que ele configurou ou pelo fluxo de trabalho. Suas edições são mantidas."
   - Quando a atualização dos fluxos de trabalho altera as etapas do fluxo de trabalho que está em execução, a execução termina com um aviso e uma nova execução do fluxo de trabalho atualizado começa no lugar dela, para a mesma pessoa e o mesmo agendamento. Se a atualização falhar, a execução para antes de carregar qualquer coisa e informa o motivo; a próxima execução tenta de novo.
+  - Em um projeto cuja carga ainda era executada como arquivos Load separados e fluxos de trabalho Conform, Hierarchies, Readiness e Reports, a atualização move as etapas deles para **Carregar**, com as suas edições e as etapas que você adicionou a eles, torna **Carregar** e **Aplicar alterações** avançados e exclui esses fluxos de trabalho. Ela também organiza em pastas os objetos do Data Foundation do projeto; consulte [Pastas do Data Foundation](#pastas-do-data-foundation).
 - Aplicar uma atualização mantém as suas próprias edições nas etapas geradas. Se você alterou uma etapa e a atualização também a alterou, sua edição é mantida. Uma etapa que você editou e que a atualização não gera mais é mantida, mas desativada; exclua-a ou reative-a se ainda precisar dela. Uma etapa que a atualização substitui é indicada pelo nome, e a anterior permanece nas versões da etapa.
+- Uma etapa que você adiciona a **Carregar** mantém as arestas que você desenha para ela na tela. Uma sem arestas é executada depois das etapas da fase listada logo antes dela e antes das da fase listada logo depois.
 - Se uma atualização parou no meio do caminho, as etapas podem ser executadas fora de ordem até ela terminar. O próximo **Carregar** ou **Aplicar alterações** de um Gerente ou de um Arquiteto (ou, quando o projeto limita quem vê quais linhas, de um Arquiteto) a conclui, no Data Foundation, pelo agendamento ou pelo fluxo de trabalho. Se ela parar de novo, entre em contato com o suporte.
 - Um sistema que não é carregado mostra **Falhou** em **Sistemas**, com o motivo e a correção. Quando a última carga termina com um aviso, **Resumo** mostra **The last Load ended with a warning:** seguido do aviso.
   - Quando uma carga não consegue ler uma tabela do SAP que informa quais mestres podem receber um lançamento, o restante da carga continua, e o aviso tem uma linha para todos eles: *Prontidão para lançamento: não foi possível ler … do ERP, portanto os bloqueios e exclusões nelas não são conhecidos. O aviso da etapa de cada tabela informa o motivo.*
 - Se a leitura de uma entidade e período falhar, o restante ainda é carregado. Execute **Carregar** novamente para buscar apenas o que falhou.
 - Se um dataset de uma origem falhar na leitura, o restante da origem ainda é carregado, esse dataset mantém as linhas que tinha, e o sistema mostra **Falhou** em **Sistemas** até que uma carga o leia.
+
+### Progresso do carregamento
+
+**Progresso do carregamento** mostra em que ponto está uma carga. Para abri-lo, clique em **Ver progresso** no aviso de que um **Carregar** ou **Aplicar alterações** foi iniciado ou de que uma carga já está em execução, ou clique no status de um sistema, como **Carregando** ou **Carregado**, no cartão **Seu sistema** de **Resumo** ou em **Sistemas**. Ele permanece aberto ao lado da página enquanto você trabalha, lê a carga de novo a cada 10 segundos e fecha junto com o projeto.
+
+Enquanto uma carga é executada, ele mostra:
+
+- Há quanto tempo ela está carregando, quantas das etapas dela estão concluídas e quantos minutos faltam, aproximadamente.
+- Cada fase da carga e cada fluxo de trabalho que ela executa, com **Aguardando**, **Em execução**, **Concluído** ou **Falhou** e quantas das etapas dele estão concluídas.
+- **Em execução agora**: cada etapa que está em execução, com a respectiva fase.
+- **Etapas com falha**: cada etapa que falhou, com a mensagem dela e **Abrir fluxo de trabalho**, que abre o fluxo de trabalho em que ela está.
+
+O tempo restante é estimado a partir do tempo que cada etapa levou na última execução do mesmo fluxo de trabalho que foi concluída com sucesso nos últimos 30 dias. Enquanto não houver uma, como durante o primeiro **Carregar** de um projeto, nenhum tempo restante é mostrado.
+
+Quando nenhuma carga está em execução, ele diz **O último carregamento foi concluído com sucesso.** ou **O último carregamento falhou.**, quando essa carga começou e quanto tempo levou. Depois de uma carga com falha, as fases e as etapas com falha dela também são mostradas. Antes de qualquer carga, ele diz **Nenhum carregamento foi executado ainda.**
 
 ### Linhas retidas
 
@@ -636,7 +655,7 @@ Um modelo de projeto cria seus relatórios e modelos sobre o Common Finance Mode
 
 - As [tabelas do Common Finance Model](#tabelas-do-common-finance-model), vazias ou preenchidas com dados de exemplo.
 - As dimensões **Entidade**, **Conta**, **Departamento**, **Cliente**, **Produto**, **Segmento 1** e **Segmento 2**, criadas a partir dessas tabelas. Consulte [Hierarquias](#hierarquias).
-- O fluxo de trabalho **Carregar** e os fluxos de trabalho que ele executa para ler o ERP e os arquivos, padronizá-los, verificar a prontidão e montar os modelos do modelo de projeto.
+- O fluxo de trabalho **Carregar**, que lê o ERP e os arquivos, padroniza-os, verifica a prontidão e monta os modelos do modelo de projeto. Consulte [Carregar seus dados](#carregar-seus-dados).
 - Os relatórios e modelos próprios do modelo de projeto. O **Enterprise Profitability** acrescenta uma tabela de demonstração do resultado com receita, CMV, margem bruta, despesas operacionais diretas e indiretas, margem de contribuição e margem operacional, além de pontes de margem ano contra ano e contra o orçamento.
 - Métricas e um caminho de análise para fazer perguntas sobre os resultados.
 
@@ -681,9 +700,28 @@ Se o acesso às linhas mostrar apenas algumas entidades para você, **Resumo** m
 
 Uma pergunta sobre uma classe de receita ou sobre a função de uma equipe não retém nada. Consulte [Classes de receita e funções das equipes](#classes-de-receita-e-funções-das-equipes).
 
-Quando você altera as origens, uma barra acima de todas as páginas mostra **Você alterou suas origens. Clique em Aplicar alterações para usá-las.** Ela tem **Mostrar o que mudou** e **Aplicar alterações** e é o único lugar para aplicar uma alteração. O resultado de um **Carregar** ou **Aplicar alterações** aparece acima da página que estiver aberta, então você o vê em todas as páginas.
+Quando você altera as origens, uma barra acima de todas as páginas mostra **Você alterou suas origens. Clique em Aplicar alterações para usá-las.** Ela tem **Mostrar o que mudou** e **Aplicar alterações** e é o único lugar para aplicar uma alteração. O resultado de um **Carregar** ou **Aplicar alterações** aparece acima da página que estiver aberta, então você o vê em todas as páginas, com **Ver progresso**; consulte [Progresso do carregamento](#progresso-do-carregamento).
 
 Enquanto uma carga é executada, as páginas se atualizam sozinhas e continuam lendo mesmo que uma leitura falhe. Se não for possível ler o status, aparece **Não foi possível ler o status do Foundation.** com **Tentar novamente**, que lê o status de novo; as páginas também tentam novamente uma vez por conta própria antes de mostrar a mensagem, e a mensagem desaparece quando o servidor responde.
+
+## Pastas do Data Foundation
+
+O Data Foundation guarda as tabelas, visões, fluxos de trabalho e dimensões que cria em uma pasta chamada `Data Foundation` entre as tabelas, os fluxos de trabalho e as dimensões do projeto. Uma conexão que ele cria para um sistema é criada em uma pasta `Data Foundation` das suas conexões. As tabelas próprias de cada sistema ficam na pasta dele em `sources`.
+
+As tabelas e visões ficam nestas pastas dentro de `Data Foundation`:
+
+| Pasta | O que contém |
+|---|---|
+| `Model` | As [tabelas do Common Finance Model](#tabelas-do-common-finance-model), como `cfm_entity`. |
+| `Reports` | As visões de relatório, como `cfm_rv_sales_window`. As tabelas a partir das quais elas são construídas ficam em `Reports/Work`. |
+| `Status` | `foundation_status`, `assurances` e `assurance_items`. |
+| `Conform`, `Consolidation`, `Readiness`, `Hierarchies`, `Board pack`, `Proof` | As tabelas de trabalho de cada parte da carga. |
+| `Internal` | As outras tabelas de trabalho do Data Foundation. |
+| `Profitability` | As tabelas e visões dos modelos Enterprise Profitability, Cost to Serve e Operational Transfer Pricing. |
+
+As etapas citam essas tabelas pelo ID, não pela pasta nem pelo nome, de modo que uma tabela ou visão que você move ou renomeia continua funcionando em todas as cargas.
+
+Em um projeto criado antes de o Data Foundation usar essas pastas, a primeira atualização dos fluxos de trabalho dele depois da atualização do PlaidCloud (consulte [Carregar seus dados](#carregar-seus-dados)) move para elas as tabelas e visões dele, e os fluxos de trabalho e as dimensões que estão no nível superior do projeto, e remove as pastas que ficaram vazias. Antes, toda etapa do projeto que cita uma dessas tabelas pelo caminho, incluindo as suas próprias etapas, é alterada para citá-la pelo ID. Uma tabela, um fluxo de trabalho ou uma dimensão que você guardou em uma pasta sua permanece onde está.
 
 ## Tabelas do Common Finance Model
 

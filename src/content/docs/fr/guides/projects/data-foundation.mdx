@@ -210,7 +210,9 @@ Une ligne sans date de début, une ligne dont le statut indique qu'elle a pris f
 
 ## Charger vos données
 
-Un chargement lit vos systèmes connectés et vos fichiers confirmés, les conforme au Common Finance Model, les convertit dans la devise de reporting, exécute les contrôles de préparation et reconstruit les modèles de calcul. Un système ajouté avec sa connexion lance son premier chargement de lui-même. Tant que rien n'a été chargé, **Charger** est aussi l'étape suivante sur **Résumé**. Ensuite, **Charger** sur la ligne d'un système de la page **Systèmes** lit ce seul système, puis conforme, reconstruit et consolide à partir des données de tous les systèmes : l'ajout d'un système ne relit donc jamais les autres. Pendant l'exécution, **Résumé** indique ce qui est en cours de chargement.
+Un chargement lit vos systèmes connectés et vos fichiers confirmés, les conforme au Common Finance Model, les convertit dans la devise de reporting, exécute les contrôles de préparation et reconstruit les modèles de calcul. Un système ajouté avec sa connexion lance son premier chargement de lui-même. Tant que rien n'a été chargé, **Charger** est aussi l'étape suivante sur **Résumé**. Ensuite, **Charger** sur la ligne d'un système de la page **Systèmes** lit ce seul système, puis conforme, reconstruit et consolide à partir des données de tous les systèmes : l'ajout d'un système ne relit donc jamais les autres. Pendant l'exécution, **Résumé** indique ce qui est en cours de chargement, et [Progression du chargement](#progression-du-chargement) montre chaque étape.
+
+**Charger** est un seul [workflow avancé](/fr/guides/workflows/advanced-workflows/) : chaque étape n'attend que les étapes qui écrivent ce qu'elle lit, et les étapes qui ne dépendent pas les unes des autres s'exécutent en même temps. La lecture de chaque système, la consolidation et les modèles de calcul du modèle de projet s'exécutent comme des workflows à part entière à l'intérieur de celui-ci. **Appliquer les modifications** exécute les mêmes étapes que **Charger**, y compris vos modifications et les étapes que vous avez ajoutées, sans lire vos systèmes.
 
 - Un seul chargement s'exécute à la fois pour un projet. Un second **Charger** ou **Apply changes** indique qu'un chargement est déjà en cours, et vous ne pouvez pas modifier les sources pendant qu'il s'exécute.
 - Si d'autres workflows utilisent la même connexion, le premier chargement les répertorie et vous demande de confirmer, car un chargement lit le système et peut ralentir ces workflows. Cliquez sur **Charger quand même** pour continuer.
@@ -218,12 +220,29 @@ Un chargement lit vos systèmes connectés et vos fichiers confirmés, les confo
   - Une exécution sur un projet verrouillé ne les met pas à jour. Lorsque le projet limite les lignes que chacun voit, seul le **Charger** d'un Architecte les met à jour. Une exécution par toute autre personne utilise les workflows tels qu'ils ont été générés en dernier, et un **Charger** qu'elle lance dans Data Foundation avertit que seul un Architecte peut les mettre à jour.
   - Lorsqu'une version plus récente du modèle est disponible, la barre au-dessus de chaque page Data Foundation indique « Mise à jour disponible (v*installed* → v*latest*) : un Load ou Apply changes d’un architecte l’installe, qu’il soit lancé depuis Status, par une planification qu’il a configurée ou depuis le workflow. Vos modifications sont conservées. »
   - Lorsque la mise à jour des workflows modifie les étapes du workflow en cours d'exécution, l'exécution se termine par un avertissement et une nouvelle exécution du workflow mis à jour démarre à sa place, pour la même personne et la même planification. Si la mise à jour échoue, l'exécution s'arrête avant de charger quoi que ce soit et en indique la raison ; la suivante réessaie.
+  - Dans un projet dont le chargement s'exécutait encore sous forme de fichiers Load distincts et de workflows Conform, Hierarchies, Readiness et Reports, la mise à jour déplace leurs étapes dans **Charger**, avec vos modifications et les étapes que vous y avez ajoutées, rend **Charger** et **Appliquer les modifications** avancés, et supprime ces workflows. Elle range aussi les objets Data Foundation du projet dans des dossiers ; voir [Dossiers de Data Foundation](#dossiers-de-data-foundation).
 - L'application d'une mise à jour conserve vos propres modifications des étapes générées. Si vous avez modifié une étape et que la mise à jour l'a modifiée aussi, votre modification est conservée. Une étape que vous avez modifiée et que la mise à jour ne génère plus est conservée mais désactivée ; supprimez-la, ou réactivez-la si vous en avez encore besoin. Une étape que la mise à jour remplace est nommée, et l'ancienne reste dans ses versions d'étape.
+- Une étape que vous ajoutez à **Charger** garde les arêtes que vous tracez pour elle sur le canevas. Une étape sans arête s'exécute après les étapes de la phase listée juste avant elle et avant celles de la phase listée juste après.
 - Si une mise à jour s'est arrêtée en cours de route, ses étapes peuvent s'exécuter dans le désordre jusqu'à ce qu'elle se termine. Le prochain **Charger** ou **Appliquer les modifications** d'un Gestionnaire ou d'un Architecte la termine ou, lorsque le projet limite qui voit quelles lignes, celui d'un Architecte, depuis Data Foundation, par sa planification ou depuis le workflow. Si elle s'arrête de nouveau, contactez le support.
 - Un système dont le chargement échoue affiche **Échec** sur **Systèmes**, avec la raison et sa correction. Lorsque le dernier chargement s'est terminé par un avertissement, **Résumé** indique **The last Load ended with a warning:** suivi de l'avertissement.
   - Lorsqu'un chargement ne peut pas lire une table SAP qui indique quels éléments de données de base peuvent recevoir une comptabilisation, le reste du chargement se poursuit, et l'avertissement n'a qu'une ligne pour l'ensemble : *Préparation à la comptabilisation : impossible de lire … depuis l’ERP ; leurs blocages, verrouillages et suppressions ne sont donc pas connus. L’avertissement de l’étape de chaque table en indique la raison.*
 - Si la lecture d'une entité et d'une période échoue, le reste est quand même chargé. Exécutez de nouveau **Charger** pour ne récupérer que ce qui a échoué.
 - Si un jeu de données d'une source ne peut pas être lu, le reste de la source est quand même chargé, ce jeu de données conserve les lignes qu'il avait, et le système affiche **Échec** sur **Systèmes** jusqu'à ce qu'un chargement le lise.
+
+### Progression du chargement
+
+**Progression du chargement** indique où en est un chargement. Pour l'ouvrir, cliquez sur **Afficher la progression** dans la notification indiquant qu'un **Charger** ou un **Appliquer les modifications** a démarré, ou qu'un chargement est déjà en cours, ou cliquez sur le statut d'un système, comme **Chargement** ou **Chargé**, sur la carte **Votre système** de **Résumé** ou sur **Systèmes**. Elle reste ouverte à côté de la page pendant que vous travaillez, relit le chargement toutes les 10 secondes et se ferme avec le projet.
+
+Pendant l'exécution d'un chargement, elle affiche :
+
+- Depuis combien de temps le chargement est en cours, combien de ses étapes sont terminées, et environ combien de minutes restent.
+- Chaque phase du chargement, et chaque workflow qu'il exécute, avec **En attente**, **En cours d'exécution**, **Terminé** ou **Échec** et le nombre de ses étapes terminées.
+- **En cours maintenant** : chaque étape en cours d'exécution, avec sa phase.
+- **Étapes en échec** : chaque étape qui a échoué, avec son message et **Ouvrir le workflow**, qui ouvre le workflow dans lequel elle se trouve.
+
+Le temps restant est estimé à partir de la durée de chaque étape lors de la dernière exécution du même workflow qui a réussi au cours des 30 derniers jours. Tant qu'il n'y en a pas, par exemple pendant le premier **Charger** d'un projet, aucun temps restant ne s'affiche.
+
+Lorsqu'aucun chargement n'est en cours, elle indique **Le dernier chargement a réussi.** ou **Le dernier chargement a échoué.**, la date à laquelle ce chargement a démarré et sa durée. Après un chargement en échec, ses phases et ses étapes en échec s'affichent aussi. Avant tout chargement, elle indique **Aucun chargement n'a encore été exécuté.**
 
 ### Lignes retenues
 
@@ -636,7 +655,7 @@ Un modèle de projet construit ses rapports et ses modèles de calcul sur le Com
 
 - Les [tables du Common Finance Model](#tables-du-common-finance-model), vides ou remplies de données d'exemple.
 - Les dimensions **Entité**, **Compte**, **Département**, **Client**, **Produit**, **Segment 1** et **Segment 2**, construites à partir de ces tables. Consultez [Hiérarchies](#hiérarchies).
-- Le workflow **Charger** et les workflows qu'il exécute pour lire votre ERP et vos fichiers, les conformer, contrôler la préparation et construire les modèles de calcul du modèle de projet.
+- Le workflow **Charger**, qui lit votre ERP et vos fichiers, les conforme, contrôle la préparation et construit les modèles de calcul du modèle de projet. Voir [Charger vos données](#charger-vos-données).
 - Les rapports et modèles de calcul propres au modèle de projet. **Rentabilité de l'entreprise** ajoute une table de compte de résultat avec le chiffre d'affaires, le coût des ventes, la marge brute, les charges d'exploitation directes et de frais généraux, la contribution et la marge d'exploitation, ainsi que des ponts de marge d'une année sur l'autre et par rapport au budget.
 - Des métriques et un chemin d'analyse pour poser des questions sur les résultats.
 
@@ -681,9 +700,28 @@ Si l'accès aux lignes ne vous montre que certaines entités, **Résumé** indiq
 
 Une question sur une classe de revenus ou sur la fonction d'une équipe ne retient rien. Consultez [Classes de revenus et fonctions des équipes](#classes-de-revenus-et-fonctions-des-équipes).
 
-Lorsque vous modifiez vos sources, une barre au-dessus de chaque page indique **Vous avez modifié vos sources. Cliquez sur Appliquer les modifications pour les utiliser.** Elle comporte **Afficher les modifications** et **Appliquer les modifications**, et c'est le seul endroit où appliquer une modification. Le résultat d'un **Charger** ou d'un **Appliquer les modifications** s'affiche au-dessus de la page ouverte, quelle qu'elle soit : vous le voyez donc sur chaque page.
+Lorsque vous modifiez vos sources, une barre au-dessus de chaque page indique **Vous avez modifié vos sources. Cliquez sur Appliquer les modifications pour les utiliser.** Elle comporte **Afficher les modifications** et **Appliquer les modifications**, et c'est le seul endroit où appliquer une modification. Le résultat d'un **Charger** ou d'un **Appliquer les modifications** s'affiche au-dessus de la page ouverte, quelle qu'elle soit : vous le voyez donc sur chaque page, avec **Afficher la progression** ; voir [Progression du chargement](#progression-du-chargement).
 
 Pendant l'exécution d'un chargement, les pages s'actualisent d'elles-mêmes et continuent de lire même si une lecture échoue. Si le statut ne peut pas être lu, **Le statut de Foundation n'a pas pu être lu.** s'affiche avec **Réessayer**, qui le relit ; les pages réessaient aussi une fois d'elles-mêmes avant d'afficher le message, et le message disparaît lorsque le serveur répond.
+
+## Dossiers de Data Foundation
+
+Data Foundation range les tables, les vues, les workflows et les dimensions qu'il crée dans un dossier nommé `Data Foundation`, parmi les tables, les workflows et les dimensions du projet. Une connexion qu'il crée pour un système est créée dans un dossier `Data Foundation` de vos connexions. Les tables propres à chaque système restent dans son dossier sous `sources`.
+
+Les tables et les vues se trouvent dans ces dossiers sous `Data Foundation` :
+
+| Dossier | Ce qu'il contient |
+|---|---|
+| `Model` | Les [tables du Common Finance Model](#tables-du-common-finance-model), comme `cfm_entity`. |
+| `Reports` | Les vues de rapport, comme `cfm_rv_sales_window`. Les tables à partir desquelles elles sont construites se trouvent dans `Reports/Work`. |
+| `Status` | `foundation_status`, `assurances` et `assurance_items`. |
+| `Conform`, `Consolidation`, `Readiness`, `Hierarchies`, `Board pack`, `Proof` | Les tables de travail de chaque partie du chargement. |
+| `Internal` | Les autres tables de travail de Data Foundation. |
+| `Profitability` | Les tables et les vues des modèles Enterprise Profitability, Cost to Serve et Operational Transfer Pricing. |
+
+Les étapes désignent ces tables par leur ID, et non par leur dossier ou leur nom : une table ou une vue que vous déplacez ou renommez continue donc de fonctionner dans chaque chargement.
+
+Dans un projet créé avant que Data Foundation n'utilise ces dossiers, la première mise à jour de ses workflows après la mise à niveau de PlaidCloud (voir [Charger vos données](#charger-vos-données)) y déplace ses tables et ses vues, ainsi que les workflows et les dimensions situés au premier niveau du projet, et supprime les dossiers qu'elle a vidés. Auparavant, chaque étape du projet qui désigne l'une de ces tables par son chemin, y compris vos propres étapes, est modifiée pour la désigner par son ID. Une table, un workflow ou une dimension que vous avez rangé dans un dossier qui vous est propre reste où il est.
 
 ## Tables du Common Finance Model
 
