@@ -9,6 +9,8 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 SAP ECC / S/4HANAのRemote Function Call（RFC）を呼び出し、データを表形式で取得します。取得したデータは、PlaidCloudの変換処理で利用できます。
 
+Simulateの[転記モード](/ja/guides/workflows/run-a-workflow/#転記モードの選択)での実行では、関数がプロジェクトの[読み取り専用の SAP 関数](/ja/guides/workflows/run-a-workflow/#読み取り専用の-sap-関数)のいずれかでない限り、このステップはスキップされます。Offではつねにスキップされます。
+
 
 ## データ出力先
 

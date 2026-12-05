@@ -14,6 +14,5 @@ Sicherheit hat bei PlaidCloud Priorität. Im Bereich „Security“ der Register
 
 Authentifizierung ist der Ausgangspunkt der Sicherheit. PlaidCloud bietet mehrere Authentifizierungsoptionen für die meisten Anwendungsfälle:
 
-* Nur Kennwort
-* Zwei-Faktor-Authentifizierung
+* Kennwort mit Zwei-Faktor-Authentifizierung
 * Single Sign-On

@@ -12,7 +12,7 @@ import { Aside, Steps } from '@astrojs/starlight/components';
 
 PlaidCloud 只读取数据。切勿通过电子邮件发送密码。
 
-**PlaidCloud 用户要做的一步**是创建 PlaidLink 代理，参见[创建代理](/zh-cn/reference/cli/plaidlink/agents/#创建代理)。其凭据见[获取代理凭据](/zh-cn/reference/cli/plaidlink/agents/#获取代理凭据)。他们会通过您的密码管理器把代理配置文件所需的值发给您，您再将代理安装到可以访问该系统的计算机上。
+**您自行注册 PlaidLink 代理**，在 PlaidCloud 用户发给您的[设置链接](/zh-cn/guides/projects/data-foundation/#设置链接页面)上操作：在可以访问该系统的计算机上安装 PlaidLink，单击**显示注册码**，然后运行页面上显示的 `enrol` 命令。没有该链接时，由 PlaidCloud 用户创建代理，参见[创建代理](/zh-cn/reference/cli/plaidlink/agents/#创建代理)，并通过您的密码管理器把代理配置文件所需的值（参见[获取代理凭据](/zh-cn/reference/cli/plaidlink/agents/#获取代理凭据)）发给您。
 
 ## SAP 管理员需要设置的内容
 
@@ -20,9 +20,9 @@ PlaidCloud 只读取数据。切勿通过电子邮件发送密码。
 
 1. **安装 PlaidCloud ABAP 包**：来自 [plaidcloud-sap-abap](https://github.com/PlaidCloud/plaidcloud-sap-abap)，版本为 [v1.0.0](https://github.com/PlaidCloud/plaidcloud-sap-abap/releases/tag/v1.0.0)，使用 abapGit 安装到您用于报告的系统上的包 `ZPLAIDCL` 中。必须已安装 abapGit。如果系统无法访问互联网，请使用 **New Offline** 和发布版 ZIP。如果可以通过 HTTPS 访问 GitHub，请使用 **New Online** 和仓库 URL；如果克隆时因 TLS 握手失败，请先在 `STRUST` 中导入仓库的证书。然后运行 **Pull** 并激活对象。无需导入传输请求。完整步骤见 [INSTALL.md](https://github.com/PlaidCloud/plaidcloud-sap-abap/blob/v1.0.0/docs/INSTALL.md)。
 
-2. **检查安装。** 在 `SE37` 中执行 `Z_PLAIDCL_B1_CAPABILITIES`。`EV_PACKAGE_VERSION` 必须为 `1.0.0`，`EV_OP_RFC_READ_TABLE` 必须为 `X`，并且 `ET_DDIC_READABLE` 的每一行都必须以 `|X` 结尾。SQ01 目录和 SALV 无界面的结果对 Data Foundation 无关紧要。
+2. **检查安装。** 在 `SE37` 中执行 `Z_PLAIDCL_B1_CAPABILITIES`。`EV_PACKAGE_VERSION` 必须为 `1.0.0`，`EV_OP_RFC_READ_TABLE` 必须为 `X`，并且 `ET_DDIC_READABLE` 的每一行都必须以 `|X` 结尾。SQ01 目录和 SALV 无界面的结果对 Data Foundation 无关紧要。`SE37` 以您的身份运行它。**测试连接**则以通信用户的身份再运行一次。
 
-3. **安装 PlaidLink 代理**，使其可通过 RFC 访问该系统，并使用 PlaidCloud 用户发给您的代理值。参见[安装 PlaidLink](/zh-cn/reference/cli/plaidlink/install/)。
+3. **安装 PlaidLink 代理**，使其可通过 RFC 访问该系统，并在设置链接上注册，或使用 PlaidCloud 用户发给您的代理值进行配置。参见[安装 PlaidLink](/zh-cn/reference/cli/plaidlink/install/)。
 
 4. **创建通信用户**，例如 `PLAIDCLOUD_RFC`，其角色包含以下授权：
 
@@ -31,6 +31,7 @@ PlaidCloud 只读取数据。切勿通过电子邮件发送密码。
 
    | 表 | 内容 |
    |---|---|
+   | `DD02L` | 数据字典的表列表，**测试连接**读取它以检查这些表是否存在 |
    | `T001` | 公司代码 |
    | `T009`、`T009B`、`T001B` | 会计年度变式和过账期间 |
    | `SKA1`、`SKAT` | 总账科目 |
@@ -49,12 +50,13 @@ PlaidCloud 只读取数据。切勿通过电子邮件发送密码。
    | `T001W`、`TKA02` | 工厂（作为站点读取），以及每个公司代码的控制范围（可选） |
    | `T016T`、`TKUKT`、`KNVP`、`TSPAT`、`T052U` | 行业和客户分类名称、每个客户的销售员工、产品组和付款条件名称（可选） |
    | `LFA1`、`LFB1` | 供应商（可选） |
+   | `SKB1`、`KNB1`、`MARC` | 按公司代码和工厂划分的科目、客户和物料的过账冻结与删除标记，用于主数据状态（可选） |
    | `RBKP`、`RSEG`、`BKPF` | 供应商发票及其会计凭证（可选） |
    | `EKKO`、`EKPO`、`EKKN`、`EKET`、`EKBE` | 采购订单及其收货和发票（可选） |
    | `ANLA`、`ANLZ`、`ANLB`、`ANKA`、`T095` | 固定资产登记簿（可选） |
    | 经营范围的行项目表（`CE1` 后接其名称） | 按估值的 CO-PA（可选） |
 
-   该包使用用户自己的授权读取，不会写入任何内容，因此该角色决定了 PlaidCloud 可以读取什么。
+   该包使用用户自己的授权读取，不会更改任何业务数据，因此该角色决定了 PlaidCloud 可以读取什么。
 
    未清项和付款从 `ACDOCA` 的客户和供应商行中读取，资产变动则从其在资产科目上的过账中读取。
 
@@ -76,17 +78,21 @@ PlaidCloud 只读取数据。切勿通过电子邮件发送密码。
 | 经营范围的行项目表，如果需要按估值的 CO-PA。未指定时不读取 CO-PA。 | **Operating concern line item table** |
 | 每个科目的 CO-PA 值字段，以及其中哪些是成本 | **Value field of each CO-PA account**、**CO-PA cost value fields** |
 
+## 在设置链接页面上完成
+
+代理上线后，设置链接会询问连接的值：客户端、通信用户及其密码，以及在**可选设置**下的应用服务器和系统编号，或消息服务器、其服务和登录组，连同系统 ID。**测试连接**通过代理运行，参见[检查访问权限](#检查访问权限)。通过后单击**完成设置**。不会通过电子邮件发送任何内容。请将 PlaidCloud 可以读取的公司代码发给 PlaidCloud 用户。
+
 ## 需要回传的内容
 
-请用左列的值回复 PlaidCloud 用户。右列说明他们在哪里输入每个值，因此您无需打开 PlaidCloud。
+不使用设置链接时，请用左列的值回复 PlaidCloud 用户。右列说明他们在哪里输入每个值。
 
 | 管理员发送 | 在 PlaidCloud 中输入为 |
 |---|---|
 | `Z_PLAIDCL_B1_CAPABILITIES` 已返回包版本 `1.0.0`，`EV_OP_RFC_READ_TABLE` 等于 `X`，且 `ET_DDIC_READABLE` 的每一行都以 `\|X` 结尾 | 无需输入 |
-| 应用服务器和系统编号，或消息服务器、其服务和登录组 | **主机**和**系统编号**，或者在使用**使用负载均衡多系统连接**时，填写 **MS 主机**、**MS 服务器**、**系统 ID** 和**分组** |
+| 应用服务器和系统编号，或消息服务器、其服务、系统 ID 和登录组 | **主机**和**系统编号**，或者在使用**使用负载均衡多系统连接**时，填写 **MS 主机**、**MS 服务器**、**系统 ID** 和**分组** |
 | 客户端 | **客户端** |
 | 通信用户的名称 | **用户** |
-| 通信用户的密码，通过您的密码管理器提供 | **密码**，由您的团队自行输入 |
+| 通信用户的密码，通过您的密码管理器提供 | **密码**，由 PlaidCloud 用户的团队自行输入 |
 | 访问该系统的 PlaidLink 代理的名称 | 系统设置 **PlaidLink agent** |
 | PlaidCloud 可以读取的公司代码 | 在**选项**的**公司**下，SAP 无法列出这些代码：输入公司代码，以逗号分隔，或留空以加载所有公司代码 |
 
@@ -96,7 +102,7 @@ PlaidCloud 只读取数据。切勿通过电子邮件发送密码。
 
 ## 检查访问权限
 
-SAP 通过 PlaidLink 代理读取，因此**测试连接**不会读取它：首次加载时才会读取，并指出该用户无权读取的表。各数据集读取的表如下：
+无论是在设置链接上还是在项目的**系统**页面上，**测试连接**都会请 PlaidLink 代理以通信用户的身份调用 `Z_PLAIDCL_B1_CAPABILITIES`。它检查该包是否为 `1.0.0` 或更高版本、该用户是否可通过 `RFC_READ_TABLE` 读取数据字典，以及每个必需数据集的主表是否存在于系统中。它需要 PlaidLink 1.2.37 或更高版本。系统中没有的可选表只会记为一条备注：读取它的内容会留空。测试不会读取表本身：首次加载时才会读取，并指出该用户无权读取的表。各数据集读取的表如下：
 
 | 数据集 | 读取的表 |
 |---|---|
@@ -110,10 +116,10 @@ SAP 通过 PlaidLink 代理读取，因此**测试连接**不会读取它：首�
 | 产品 | `MARA`、`MAKT`、`T006A` |
 | 总账 | `ACDOCA` |
 | 试算平衡表 | `ACDOCA` 余额结转 |
-| 销售明细行 | `VBRK`、`VBRP`、`PRCD_ELEMENTS` |
+| 销售明细行 | `VBRK`、`VBRP`、`PRCD_ELEMENTS`、`TCURX` |
 | 预算 | `ACDOCP` |
 | 分摊动因 | `COSR` |
-| 库存余额 | `T001K`、`MBEW`、`MBEWH` |
+| 库存余额 | `T001K`、`MBEW`、`MBEWH`、`TCURX` |
 | 站点 | `T001W`、`T001K` |
 | 供应商 | `LFA1`、`LFB1` |
 | 供应商发票明细行 | `RBKP`、`RSEG`、`BKPF` |
@@ -123,8 +129,9 @@ SAP 通过 PlaidLink 代理读取，因此**测试连接**不会读取它：首�
 | 资产变动 | `ACDOCA`，以及 `ANLA`、`ANKA`、`T095` |
 | 标准成本 | `T001K`、`MBEW`、`MBEWH` |
 | 按估值的 CO-PA | 在 **Operating concern line item table** 中指定的表 |
+| 主数据状态（`cfm_master_status`） | `T001`、`SKA1`、`SKB1`、`KNA1`、`KNB1`、`LFA1`、`LFB1`、`CSKS`、`CEPC`、`MARA`、`MARC`、`T001W`、`T001K` |
 
-当加载指出该用户无权读取某个表时，请管理员将该表添加到角色后重新加载。利润中心、站点、供应商、供应商发票明细行、采购订单、未清项、付款、固定资产、资产变动、标准成本、CO-PA、销售明细行、预算、分摊动因和库存余额都是可选的：不包含其中某项的系统仍会加载其他所有内容。某个月份中被 SAP 拒绝读取的未清项或付款会保留其已有的行。
+当加载指出该用户无权读取某个表时，请管理员将该表添加到角色后重新加载。利润中心、站点、供应商、供应商发票明细行、采购订单、未清项、付款、固定资产、资产变动、标准成本、CO-PA、销售明细行、预算、分摊动因、库存余额和主数据状态都是可选的：不包含其中某项的系统仍会加载其他所有内容。某个月份中被 SAP 拒绝读取的未清项或付款会保留其已有的行。
 
 S/4HANA 没有单独保存可供 Data Foundation 读取的月末余额，因此总账会与其自身的试算平衡表进行比较。不过账到任何账簿的折旧范围不会被读取，就绪状态检查会指出它们。
 

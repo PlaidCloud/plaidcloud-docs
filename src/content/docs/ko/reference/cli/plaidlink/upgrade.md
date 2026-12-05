@@ -10,7 +10,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## 에이전트 다운로드
 
-[PlaidCloud.com](https://plaidcloud.com/)의 릴리스에서 **PlaidLink**를 확인합니다.
+[에이전트 다운로드](/ko/reference/cli/plaidlink/install/#에이전트-다운로드)에 따라 새 버전을 다운로드합니다.
 
 ## 현재 에이전트 중지
 

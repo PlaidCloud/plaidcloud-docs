@@ -10,7 +10,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## 下载代理
 
-在 [PlaidCloud.com](https://plaidcloud.com/) 的发布页面中查找 **PlaidLink**
+按[下载代理](/zh-cn/reference/cli/plaidlink/install/#下载代理)中的方法下载新版本。
 
 ## 停止当前代理
 

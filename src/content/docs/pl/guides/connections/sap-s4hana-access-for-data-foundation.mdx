@@ -12,7 +12,7 @@ import { Aside, Steps } from '@astrojs/starlight/components';
 
 PlaidCloud tylko odczytuje dane. Nikt nie wysyła hasła e-mailem.
 
-**Jedynym krokiem, który wykonuje użytkownik PlaidCloud**, jest utworzenie agenta PlaidLink, jak w [Tworzenie agenta](/pl/reference/cli/plaidlink/agents/#tworzenie-agenta). Jego poświadczenia opisuje [Uzyskiwanie poświadczeń agenta](/pl/reference/cli/plaidlink/agents/#uzyskiwanie-poświadczeń-agenta). Przesyła Ci wartości, których potrzebuje plik konfiguracyjny agenta, za pośrednictwem Twojego menedżera haseł, a Ty instalujesz agenta na komputerze, który ma dostęp do systemu.
+**Agenta PlaidLink rejestrujesz samodzielnie** na [linku konfiguracyjnym](/pl/guides/projects/data-foundation/#na-linku-konfiguracyjnym), który wysyła Ci użytkownik PlaidCloud: zainstaluj PlaidLink na komputerze, który ma dostęp do systemu, kliknij **Pokaż kod rejestracji** i uruchom polecenie `enrol`, które pokazuje strona. Bez linku użytkownik PlaidCloud tworzy agenta, jak w [Tworzenie agenta](/pl/reference/cli/plaidlink/agents/#tworzenie-agenta), i przesyła Ci za pośrednictwem Twojego menedżera haseł wartości, których potrzebuje plik konfiguracyjny agenta, z [Uzyskiwanie poświadczeń agenta](/pl/reference/cli/plaidlink/agents/#uzyskiwanie-poświadczeń-agenta).
 
 ## Co konfiguruje administrator SAP
 
@@ -20,9 +20,9 @@ PlaidCloud tylko odczytuje dane. Nikt nie wysyła hasła e-mailem.
 
 1. **Zainstaluj pakiet ABAP PlaidCloud** z [plaidcloud-sap-abap](https://github.com/PlaidCloud/plaidcloud-sap-abap), wydanie [v1.0.0](https://github.com/PlaidCloud/plaidcloud-sap-abap/releases/tag/v1.0.0), za pomocą abapGit, do pakietu `ZPLAIDCL` w systemie, z którego raportujesz. abapGit musi być już zainstalowany. Gdy system nie ma dostępu do internetu, użyj **New Offline** z plikiem ZIP wydania. Gdy może połączyć się z GitHub przez HTTPS, użyj **New Online** z adresem URL repozytorium i, jeśli klonowanie kończy się niepowodzeniem na uzgadnianiu TLS, najpierw zaimportuj certyfikat repozytorium w `STRUST`. Następnie uruchom **Pull** i aktywuj obiekty. Nie ma żadnego transportu do zaimportowania. Pełne kroki znajdują się w [INSTALL.md](https://github.com/PlaidCloud/plaidcloud-sap-abap/blob/v1.0.0/docs/INSTALL.md).
 
-2. **Sprawdź instalację.** W `SE37` wykonaj `Z_PLAIDCL_B1_CAPABILITIES`. `EV_PACKAGE_VERSION` musi mieć wartość `1.0.0`, `EV_OP_RFC_READ_TABLE` musi mieć wartość `X`, a każdy wiersz `ET_DDIC_READABLE` musi kończyć się na `|X`. Wyniki katalogu SQ01 i SALV w trybie bezgłowym nie mają znaczenia dla Data Foundation.
+2. **Sprawdź instalację.** W `SE37` wykonaj `Z_PLAIDCL_B1_CAPABILITIES`. `EV_PACKAGE_VERSION` musi mieć wartość `1.0.0`, `EV_OP_RFC_READ_TABLE` musi mieć wartość `X`, a każdy wiersz `ET_DDIC_READABLE` musi kończyć się na `|X`. Wyniki katalogu SQ01 i SALV w trybie bezgłowym nie mają znaczenia dla Data Foundation. `SE37` uruchamia ją jako Ty. **Testuj połączenie** uruchamia ją ponownie jako użytkownik komunikacyjny.
 
-3. **Zainstaluj agenta PlaidLink**, który ma dostęp do systemu przez RFC, z wartościami agenta, które prześle Ci użytkownik PlaidCloud. Zobacz [Instalacja PlaidLink](/pl/reference/cli/plaidlink/install/).
+3. **Zainstaluj agenta PlaidLink**, który ma dostęp do systemu przez RFC, i zarejestruj go na linku konfiguracyjnym albo skonfiguruj go za pomocą wartości agenta, które prześle Ci użytkownik PlaidCloud. Zobacz [Instalacja PlaidLink](/pl/reference/cli/plaidlink/install/).
 
 4. **Utwórz użytkownika komunikacyjnego**, na przykład `PLAIDCLOUD_RFC`, z rolą zawierającą te autoryzacje:
 
@@ -31,6 +31,7 @@ PlaidCloud tylko odczytuje dane. Nikt nie wysyła hasła e-mailem.
 
    | Tabele | Co zawierają |
    |---|---|
+   | `DD02L` | Lista tabel słownika danych, którą **Testuj połączenie** odczytuje, aby sprawdzić, czy tabele istnieją |
    | `T001` | Kody firm |
    | `T009`, `T009B`, `T001B` | Warianty roku obrotowego i okresy księgowania |
    | `SKA1`, `SKAT` | Konta księgi głównej |
@@ -49,12 +50,13 @@ PlaidCloud tylko odczytuje dane. Nikt nie wysyła hasła e-mailem.
    | `T001W`, `TKA02` | Zakłady, odczytywane jako lokalizacje, oraz obszar controllingu każdego kodu firmy (opcjonalne) |
    | `T016T`, `TKUKT`, `KNVP`, `TSPAT`, `T052U` | Nazwy branż i klasyfikacji klientów, pracownik sprzedaży każdego klienta, nazwy dywizji i warunków płatności (opcjonalne) |
    | `LFA1`, `LFB1` | Dostawcy (opcjonalne) |
+   | `SKB1`, `KNB1`, `MARC` | Blokady księgowania i flagi usunięcia kont, klientów i materiałów według kodu spółki i zakładu, na potrzeby statusu danych podstawowych (opcjonalne) |
    | `RBKP`, `RSEG`, `BKPF` | Faktury dostawców i ich dokumenty księgowe (opcjonalne) |
    | `EKKO`, `EKPO`, `EKKN`, `EKET`, `EKBE` | Zamówienia zakupu oraz ich przyjęcia i faktury (opcjonalne) |
    | `ANLA`, `ANLZ`, `ANLB`, `ANKA`, `T095` | Rejestr środków trwałych (opcjonalne) |
    | Tabela pozycji jednostkowych obszaru wynikowego (`CE1`, a po nim jego nazwa) | CO-PA według wyceny (opcjonalne) |
 
-   Pakiet odczytuje z uprawnieniami samego użytkownika i niczego nie zapisuje, więc to ta rola ogranicza, co PlaidCloud może odczytać.
+   Pakiet odczytuje z uprawnieniami samego użytkownika i nie zmienia żadnych danych biznesowych, więc to ta rola ogranicza, co PlaidCloud może odczytać.
 
    Pozycje otwarte i płatności są odczytywane z pozycji klientów i dostawców w `ACDOCA`, a ruchy środków trwałych z jej księgowań na kontach środków trwałych.
 
@@ -76,17 +78,21 @@ PlaidCloud tylko odczytuje dane. Nikt nie wysyła hasła e-mailem.
 | Tabeli pozycji jednostkowych obszaru wynikowego, jeśli chcesz uzyskać CO-PA według wyceny. Gdy żadna nie jest wskazana, CO-PA nie jest odczytywane. | **Operating concern line item table** |
 | Polu wartości CO-PA każdego konta oraz o tym, które z nich są kosztami | **Value field of each CO-PA account**, **CO-PA cost value fields** |
 
+## Zakończenie na linku konfiguracyjnym
+
+Gdy agent jest online, link konfiguracyjny prosi o wartości połączenia: klienta, użytkownika komunikacyjnego i jego hasło oraz, w sekcji **Ustawienia opcjonalne**, serwer aplikacji i numer systemu albo serwer komunikatów, jego usługę i grupę logowania, z ID systemu. **Testuj połączenie** działa przez agenta, jak w [Sprawdź dostęp](#sprawdź-dostęp). Gdy test się powiedzie, kliknij **Zakończ konfigurację**. Nic nie jest wysyłane e-mailem. Użytkownikowi PlaidCloud prześlij kody firm, które PlaidCloud może odczytywać.
+
 ## Co odesłać
 
-Odpowiedz użytkownikowi PlaidCloud, podając wartości z lewej kolumny. Prawa kolumna wskazuje, gdzie wprowadza on każdą z nich, więc nie musisz otwierać PlaidCloud.
+Bez linku konfiguracyjnego odpowiedz użytkownikowi PlaidCloud, podając wartości z lewej kolumny. Prawa kolumna wskazuje, gdzie wprowadza on każdą z nich.
 
 | Administrator przesyła | Wprowadzane w PlaidCloud jako |
 |---|---|
 | Że `Z_PLAIDCL_B1_CAPABILITIES` zwrócił wersję pakietu `1.0.0` z `EV_OP_RFC_READ_TABLE` równym `X` i każdym wierszem `ET_DDIC_READABLE` kończącym się na `\|X` | Nic do wprowadzenia |
-| Serwer aplikacji i numer systemu albo serwer komunikatów, jego usługa i grupa logowania | **Host** i **Numer systemu** albo, przy opcji **Użyj połączenia wielosystemowego z równoważeniem obciążenia**, **Host MS**, **Serwer MS**, **ID systemu** i **Grupa** |
+| Serwer aplikacji i numer systemu albo serwer komunikatów, jego usługa, ID systemu i grupa logowania | **Host** i **Numer systemu** albo, przy opcji **Użyj połączenia wielosystemowego z równoważeniem obciążenia**, **Host MS**, **Serwer MS**, **ID systemu** i **Grupa** |
 | Klient (client) | **Klient** |
 | Nazwa użytkownika komunikacyjnego | **Użytkownik** |
-| Hasło użytkownika komunikacyjnego, przez menedżera haseł | **Hasło**, które Twój zespół wprowadza samodzielnie |
+| Hasło użytkownika komunikacyjnego, przez menedżera haseł | **Hasło**, które samodzielnie wprowadza zespół użytkownika PlaidCloud |
 | Nazwa agenta PlaidLink, który łączy się z systemem | Ustawienie systemowe **PlaidLink agent** |
 | Kody firm, które PlaidCloud może odczytywać | W sekcji **Opcje**, w polu **Spółki**, ponieważ SAP nie może ich wylistować: wpisz kody firm oddzielone przecinkami lub pozostaw pole puste, aby załadować wszystkie kody firm |
 
@@ -96,7 +102,7 @@ Nigdy nie wysyłaj hasła e-mailem. **Hasło** jest sekretem: jest przechowywane
 
 ## Sprawdź dostęp
 
-SAP jest odczytywany przez agenta PlaidLink, więc **Testuj połączenie** go nie odczytuje: robi to pierwsze ładowanie, które wskazuje tabelę, której użytkownik nie może odczytać. Każdy zbiór danych odczytuje:
+**Testuj połączenie**, na linku konfiguracyjnym lub na stronie projektu **Systemy**, prosi agenta PlaidLink o wywołanie `Z_PLAIDCL_B1_CAPABILITIES` jako użytkownika komunikacyjnego. Sprawdza, czy pakiet ma wersję `1.0.0` lub nowszą, czy użytkownik może odczytać słownik danych przez `RFC_READ_TABLE` oraz czy główna tabela każdego wymaganego zbioru danych istnieje w systemie. Wymaga PlaidLink 1.2.37 lub nowszego. Brakująca tabela opcjonalna jest tylko uwagą: to, co ją odczytuje, pozostaje puste. Test nie odczytuje samych tabel: robi to pierwsze ładowanie, które wskazuje tabelę, której użytkownik nie może odczytać. Każdy zbiór danych odczytuje:
 
 | Zbiór danych | Tabele, które odczytuje |
 |---|---|
@@ -110,10 +116,10 @@ SAP jest odczytywany przez agenta PlaidLink, więc **Testuj połączenie** go ni
 | Produkty | `MARA`, `MAKT`, `T006A` |
 | Księga główna | `ACDOCA` |
 | Bilans próbny | Przeniesienie sald z `ACDOCA` |
-| Pozycje sprzedaży | `VBRK`, `VBRP`, `PRCD_ELEMENTS` |
+| Pozycje sprzedaży | `VBRK`, `VBRP`, `PRCD_ELEMENTS`, `TCURX` |
 | Budżet | `ACDOCP` |
 | Klucze alokacji | `COSR` |
-| Stany magazynowe | `T001K`, `MBEW`, `MBEWH` |
+| Stany magazynowe | `T001K`, `MBEW`, `MBEWH`, `TCURX` |
 | Lokalizacje | `T001W`, `T001K` |
 | Dostawcy | `LFA1`, `LFB1` |
 | Pozycje faktur dostawców | `RBKP`, `RSEG`, `BKPF` |
@@ -123,8 +129,9 @@ SAP jest odczytywany przez agenta PlaidLink, więc **Testuj połączenie** go ni
 | Ruchy środków trwałych | `ACDOCA` wraz z `ANLA`, `ANKA`, `T095` |
 | Koszty standardowe | `T001K`, `MBEW`, `MBEWH` |
 | CO-PA według wyceny | Tabela wskazana w **Operating concern line item table** |
+| Status danych podstawowych (`cfm_master_status`) | `T001`, `SKA1`, `SKB1`, `KNA1`, `KNB1`, `LFA1`, `LFB1`, `CSKS`, `CEPC`, `MARA`, `MARC`, `T001W`, `T001K` |
 
-Gdy ładowanie wskaże tabelę, której użytkownik nie może odczytać, poproś administratora o dodanie jej do roli i załaduj ponownie. Centra zysku, lokalizacje, dostawcy, pozycje faktur dostawców, zamówienia zakupu, pozycje otwarte, płatności, środki trwałe, ruchy środków trwałych, koszty standardowe, CO-PA, pozycje sprzedaży, budżet, klucze alokacji i stany magazynowe są opcjonalne: system, który któregoś z nich nie zawiera, nadal ładuje wszystko inne. Pozycje otwarte lub płatności za dany miesiąc, których odczytu SAP odmawia, zachowują wiersze, które już miały.
+Gdy ładowanie wskaże tabelę, której użytkownik nie może odczytać, poproś administratora o dodanie jej do roli i załaduj ponownie. Centra zysku, lokalizacje, dostawcy, pozycje faktur dostawców, zamówienia zakupu, pozycje otwarte, płatności, środki trwałe, ruchy środków trwałych, koszty standardowe, CO-PA, pozycje sprzedaży, budżet, klucze alokacji, stany magazynowe i status danych podstawowych są opcjonalne: system, który któregoś z nich nie zawiera, nadal ładuje wszystko inne. Pozycje otwarte lub płatności za dany miesiąc, których odczytu SAP odmawia, zachowują wiersze, które już miały.
 
 S/4HANA nie przechowuje osobnego salda na koniec miesiąca, które odczytywałby Data Foundation, więc księga jest porównywana z jej własnym zestawieniem obrotów i sald. Obszary amortyzacji, które nie księgują do żadnej księgi, nie są odczytywane, a sprawdzenia gotowości je wskazują.
 

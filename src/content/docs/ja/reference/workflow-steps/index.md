@@ -48,6 +48,8 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 ### エンタープライズ統合
 
 - [伝票を転記 ステップ](/ja/reference/workflow-steps/export/post-documents/) — 仕訳、請求書、メモ、支払のテーブルを、設定済みの任意のERPシステムに、1つのステップで転記します
+- [伝票の採番 ステップ](/ja/reference/workflow-steps/export/number-documents/) — 各伝票に欠番のない系列から番号を付け、失敗した伝票の番号を解放し、または系列を巻き戻します
+- [文書を配信 ステップ](/ja/reference/workflow-steps/export/deliver-documents/) — 文書をメールで送信するか、ドキュメントアカウントにコピーします（各文書につき1回のみ）
 - [エージェント](/ja/reference/workflow-steps/agent/) — オンプレミスリソース向けのPlaidLinkエージェント操作
 - [NetSuite](/ja/reference/workflow-steps/netsuite/) — 残高、GL明細、マスターデータ、または独自の[SuiteQLクエリ](/ja/reference/workflow-steps/netsuite/import-suiteql-query/)をインポートし、仕訳をNetSuiteに転記します
 - [Acumatica](/ja/reference/workflow-steps/acumatica/) — マスターエンティティとトランザクションエンティティをインポートし、仕訳トランザクション、請求書、買掛金、支払を転記します

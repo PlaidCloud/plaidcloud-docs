@@ -213,7 +213,15 @@ Um compartilhamento é concedido a um projeto, portanto vale apenas para os memb
 
 Os fluxos de trabalho são executados com a identidade do próprio projeto, então as etapas Import Project Table e Export Project Table funcionam por meio de um compartilhamento, seja quem for que iniciar a execução.
 
-Em um projeto cujos dados estão no Snowflake ou no Databricks, o SQL alcança apenas os esquemas do próprio projeto e os dos projetos que compartilham dados com ele. Um compartilhamento permite que ele leia as tabelas do projeto que compartilha, e um compartilhamento de **Gravação** permite que ele também as altere. Isso abrange o SQL que você escreve, o SQL que uma etapa executa e as consultas do assistente de IA. Uma consulta que alcança qualquer outro esquema é recusada antes de ser executada, com uma mensagem que nomeia o esquema, como "Nada foi executado: a consulta lê o esquema …, que não pertence a este projeto e que nenhum compartilhamento de dados permite que este projeto leia."
+O SQL alcança apenas os esquemas do próprio projeto e os dos projetos que compartilham dados com ele. Isso abrange o SQL que você escreve, o SQL que uma etapa executa e as consultas do assistente de IA. No Snowflake e no Databricks, uma consulta que alcança qualquer outro esquema é recusada antes de ser executada, com uma mensagem que nomeia o esquema, como "Nada foi executado: a consulta lê o esquema …, que não pertence a este projeto e que nenhum compartilhamento de dados permite que este projeto leia." No StarRocks e no PostgreSQL, cada projeto entra no warehouse como ele mesmo, e um compartilhamento dá a ele acesso de leitura às tabelas do projeto que compartilha.
+
+- **Ler** as tabelas de um projeto que compartilha com SQL funciona no Snowflake, no Databricks, no StarRocks e no PostgreSQL. Um projeto em um Lakehouse diferente do projeto que compartilha não consegue ler as tabelas dele com SQL; copie-as com uma etapa [Import Project Table](/pt-br/reference/workflow-steps/import/import-project-table/).
+- **Gravar** com SQL por meio de um compartilhamento de **Gravação** funciona apenas no Snowflake e no Databricks. Em outros warehouses, grave no projeto que compartilha com uma etapa [Export Project Table](/pt-br/reference/workflow-steps/export/export-project-table/).
+- O **acesso a linhas** no projeto que compartilha interrompe todo o SQL por meio do compartilhamento, porque o SQL que você escreve não consegue carregar o acesso a linhas desse projeto: "Nada foi executado: o projeto … tem acesso por linha, que uma consulta escrita por você não consegue aplicar." Leia a própria tabela, como faz uma leitura de tabela pela API ou por um agente de IA, ou copie-a com uma etapa Import Project Table: ambas aplicam o acesso a linhas do projeto que compartilha.
+- As **visões** não conseguem ler as tabelas de outro projeto em nenhum warehouse, porque uma visão continuaria lendo-as depois que o compartilhamento fosse removido. A criação de uma é recusada com uma mensagem que diz para copiar a tabela com uma etapa Import Project Table.
+- As **versões anteriores** de uma tabela compartilhada: uma leitura de tabela pela API ou por um agente de IA lê apenas a versão atual.
+
+No StarRocks, quando um compartilhamento é removido, ou quando o projeto que compartilha passa a ter acesso a linhas, o warehouse retira a leitura do projeto que recebe, e qualquer visão do projeto que recebe que ainda leia as tabelas do projeto que compartilha é excluída.
 
 
 ## Definir diferentes funções de visualização
@@ -332,7 +340,7 @@ Antes de qualquer coisa ser copiada, **Revisar antes de copiar** resume a cópia
 
 ### Quem pode ver a cópia
 
-Uma cópia feita com dados — linhas de tabelas, membros de dimensões ou ambos — é privada para a pessoa que a fez. Compartilhe-a a partir do novo projeto quando estiver pronto. Uma cópia de um projeto com segurança em nível de linha permanece privada pelo mesmo motivo.
+Uma cópia feita com dados — linhas de tabelas, membros de dimensões ou ambos — é privada para a pessoa que a fez. Compartilhe-a a partir do novo projeto quando estiver pronto. Uma cópia de um projeto com segurança em nível de linha permanece privada pelo mesmo motivo. Nenhuma das duas mantém os compartilhamentos de dados da origem, então os projetos com os quais a origem compartilha dados não conseguem ler a cópia; qualquer outra cópia nova os mantém.
 
 Copiar dados para um projeto existente exige acesso de gravação a esse projeto.
 
@@ -345,9 +353,9 @@ Uma nova cópia que é privada para você mantém as [autorizações de gravaç�
 
 Cada autorização é copiada somente se você mesmo pudesse concedê-la hoje: a conexão e o ambiente dela ainda existem e você tem acesso de gravação à conexão. As autorizações copiadas são registradas como suas.
 
-**A cópia chega em Simulate.** Se o **Modo de lançamento no ERP** do projeto de origem for Live, o da cópia é definido como Simulate, de modo que seus fluxos de trabalho montam e verificam o que lançariam sem contatar o ERP. Uma origem definida como Simulate ou Off mantém essa configuração. Quando estiver pronto para lançar de verdade a partir da cópia, defina o **Modo de lançamento no ERP** em **Lançamento no ERP** na página inicial da cópia como Live — consulte [Escolher um modo de lançamento](/pt-br/guides/workflows/run-a-workflow/#escolher-um-modo-de-lançamento). Os agendamentos e sensores ainda chegam pausados e desativados, como descrito acima, então nada é executado na cópia até que você o ative.
+**A cópia chega em Simulate.** Se o **Modo de lançamento** do projeto de origem for Live, o da cópia é definido como Simulate, de modo que seus fluxos de trabalho montam e verificam o que lançariam sem lançar. Uma origem definida como Simulate ou Off mantém essa configuração. A cópia não carrega as [funções SAP somente leitura](/pt-br/guides/workflows/run-a-workflow/#funções-sap-somente-leitura) da origem, então suas execuções em Simulate ignoram toda etapa genérica de RFC do SAP até que uma pessoa as liste na cópia. Quando estiver pronto para lançar de verdade a partir da cópia, defina o **Modo de lançamento** em **Lançamento no ERP** na página **Dados e conexões** da cópia como Live — consulte [Escolher um modo de lançamento](/pt-br/guides/workflows/run-a-workflow/#escolher-um-modo-de-lançamento). Os agendamentos e sensores ainda chegam pausados e desativados, como descrito acima, então nada é executado na cópia até que você o ative.
 
-Uma cópia para um projeto existente, ou uma sem dados de tabela e sem membros de dimensões, começa sem as autorizações da origem. Autorize-a em **Lançamento no ERP** > **Autorizações de gravação no ERP** na página inicial dela antes de lançar.
+Uma cópia para um projeto existente, ou uma sem dados de tabela e sem membros de dimensões, começa sem as autorizações da origem. Autorize-a com **Gerenciar autorizações ›**, ao lado de **Autorizações de gravação**, em **Lançamento no ERP** na página **Dados e conexões** dela antes de lançar.
 
 **Resultados da cópia** informa o que aconteceu, por exemplo "2 ERP write authorizations copied; ERP posting is in Simulate", junto com quantas não foram copiadas.
 

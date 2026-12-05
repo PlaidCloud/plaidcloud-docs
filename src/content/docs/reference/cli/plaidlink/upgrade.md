@@ -9,7 +9,7 @@ A manual upgrade of PlaidLink may be necessary if the agent does not have suffic
 
 ## Download the Agent
 
-Check the releases on [PlaidCloud.com](https://plaidcloud.com/) for **PlaidLink**
+Download the new version as in [Download the Agent](/reference/cli/plaidlink/install/#download-the-agent).
 
 ## Stop the Current Agent
 

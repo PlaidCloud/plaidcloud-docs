@@ -54,6 +54,8 @@ Attaching files to emails is very simple. Select a file or folder from Document 
 
 To attach several documents, check **Add Attachment to Email** and list them under **More Attachments** (`attachments`) in **More Email Options**, each with an **Account ID** and a **Document Path**; they are sent with the attachment you select, and a path can use variables and row tokens the same way.
 
+When one email is sent, rather than one for each row, an attachment path that is neither a file nor a folder with files is left out: the email is sent without it, and the step finishes with a warning that names the path. An email sent with the `email_send` MCP tool returns a warning for its attachment in the same way.
+
 ### Priority and Plain Text
 
 In **More Email Options**, **Priority** (`priority`) marks the message **Low**, **Normal** or **High** (`low`, `normal`, `high`), and **Send As** (`content_type`) set to **Plain text** (`text`) sends the body as plain text instead of **HTML** (`html`, the default).

@@ -48,6 +48,8 @@ Workflow-Schritte sind die Bausteine der PlaidCloud-Automatisierung. Jeder Schri
 ### Unternehmensintegrationen
 
 - [Belege buchen](/de/reference/workflow-steps/export/post-documents/) – eine Tabelle mit Journalen, Rechnungen, Memos und Zahlungen mit einem Schritt in ein beliebiges eingerichtetes ERP-System buchen
+- [Belege nummerieren](/de/reference/workflow-steps/export/number-documents/) – jedem Beleg seine Nummer aus einer lückenlosen Serie geben, die Nummern fehlgeschlagener Belege freigeben oder eine Serie zurücksetzen
+- [Dokumente zustellen](/de/reference/workflow-steps/export/deliver-documents/) – Dokumente per E-Mail senden oder in ein Dokumentenkonto kopieren, jeweils einmal
 - [Agent](/de/reference/workflow-steps/agent/) – PlaidLink-Agent-Operationen für lokale Ressourcen
 - [NetSuite](/de/reference/workflow-steps/netsuite/) – Salden, Hauptbuchdetails, Stammdaten oder Ihre eigene [SuiteQL-Abfrage](/de/reference/workflow-steps/netsuite/import-suiteql-query/) importieren; Journalbuchungen in NetSuite buchen
 - [Acumatica](/de/reference/workflow-steps/acumatica/) – Stamm- und Bewegungsentitäten importieren; Journaltransaktionen, Rechnungen, Eingangsrechnungen und Zahlungen buchen

@@ -14,6 +14,5 @@ A segurança é uma prioridade para o PlaidCloud. O subconjunto Security da guia
 
 A autenticação é onde a segurança começa. O PlaidCloud oferece várias opções de autenticação para atender à maioria dos casos de uso:
 
-* Somente senha
-* Autenticação de dois fatores
+* Senha com autenticação de dois fatores
 * Logon único (Single Sign-On)

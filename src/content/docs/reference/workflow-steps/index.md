@@ -47,6 +47,8 @@ Workflow steps are the building blocks of PlaidCloud automation. Each step perfo
 ### Enterprise Integrations
 
 - [Post Documents](/reference/workflow-steps/export/post-documents/) — post a table of journals, invoices, memos and payments to any ERP system you have set up, from one step
+- [Number Documents](/reference/workflow-steps/export/number-documents/) — give each document its number from a gap-free series, release the numbers of failed documents, or roll a series back
+- [Deliver Documents](/reference/workflow-steps/export/deliver-documents/) — send documents by email or copy them to a document account, once each
 - [Agent](/reference/workflow-steps/agent/) — PlaidLink Agent operations for on-premises resources
 - [NetSuite](/reference/workflow-steps/netsuite/) — import balances, GL detail, master data, or your own [SuiteQL query](/reference/workflow-steps/netsuite/import-suiteql-query/); post journal entries to NetSuite
 - [Acumatica](/reference/workflow-steps/acumatica/) — import master and transactional entities; post journal transactions, invoices, bills, and payments

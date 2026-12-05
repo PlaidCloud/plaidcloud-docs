@@ -10,7 +10,7 @@ Ręczne uaktualnienie PlaidLink może być konieczne, gdy agent nie ma wystarcza
 
 ## Pobieranie agenta
 
-Sprawdź wydania **PlaidLink** na stronie [PlaidCloud.com](https://plaidcloud.com/).
+Pobierz nową wersję, jak w [Pobieranie agenta](/pl/reference/cli/plaidlink/install/#pobieranie-agenta).
 
 ## Zatrzymanie bieżącego agenta
 

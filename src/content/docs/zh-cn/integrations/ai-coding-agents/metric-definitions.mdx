@@ -139,9 +139,11 @@ POST /rest/v1/analyze/metric/definition
 
 > “*FY26 各区域的净收入是多少？*”
 
-助手会通过名称或其某个同义词识别指标（查找时忽略大小写并匹配名称的一部分，因此 *revenue* 能找到 *Net Revenue*），从您的问题中获取细分方式和筛选器，然后运行该定义。问题只能按指标的细分列分组或筛选；询问其他任何内容的问题都会被拒绝，而不是靠猜测来回答。如果某个指标的表在保存后丢失了某一列，同样会被拒绝：拒绝消息会指明该指标及其版本，需要由架构师修复定义。
+助手会通过名称或其某个同义词识别指标，从您的问题中获取细分方式和筛选器，然后运行该定义。查找时忽略大小写并匹配名称的一部分，因此 *revenue* 能找到 *Net Revenue*，并且会对找到的结果排序：与您的措辞完全相同的名称或同义词排在仅包含该措辞的之前，说明中包含您全部措辞的指标也能被找到。在[分析路径](../analysis-paths/)上，读取该路径的表的指标在同样匹配的结果中排在最前。当两个或更多指标同样匹配，或最匹配的指标不在该路径上但路径上有一个指标几乎同样匹配时，助手被设置为询问您指的是哪一个（最多列出 10 个），在您回答之前不运行任何一个。问题只能按指标的细分列分组或筛选；询问其他任何内容的问题都会被拒绝，而不是靠猜测来回答。如果某个指标的表在保存后丢失了某一列，同样会被拒绝：拒绝消息会指明该指标及其版本，需要由架构师修复定义。
 
-**您的措辞会通过维度转换为该列的值。** 当架构师将某个细分列绑定到维度，或该列或其[项目元素](/zh-cn/guides/projects/data-model/)带有维度时，助手会将您问题中的词语与该维度的成员名称和别名进行比对，忽略大小写。只命中一个成员的词语会变成该成员的值：叶子成员就是它自己的值，而像 *EMEA* 这样的父成员会展开为它自身及其下的每一个成员，因此“EMEA 的净收入”会按 EMEA 的所有区域筛选，也会按保存在 EMEA 本身之下的任何行筛选，就像合并范围的父实体除了子公司的行之外还保留自己的行一样。没有命中任何成员、或命中多个成员的词语（*Seaboard* 可能是两个成员上的别名，且都不与您使用的拼写完全一致），会作为候选列表返回，由助手向您确认；它绝不会替您选择其中一个。在维度中查找词语需要读取维度的权限，这与 PlaidCloud 中其他任何地方读取维度的要求相同。指标所绑定的维度优先于列自身的维度，您无权查看的维度不会被使用，而没有您可查看的维度的列会被拒绝，并显示 *column 'region' has no dimension. Set one on the column or on its element.*
+**您的措辞会通过维度转换为该列的值。** 当架构师将某个细分列绑定到维度，或该列或其[项目元素](/zh-cn/guides/projects/data-model/)带有维度时，助手会将您问题中的词语与该维度的成员名称和别名进行比对，忽略大小写。词语会在该维度的每个层次结构中查找，因此一个词可以指明备用层次结构中的成员，例如 Data Foundation 的实体 `countries` 层次结构中的某个国家/地区。只命中一个成员的词语会变成该成员的值：叶子成员就是它自己的值，而像 *EMEA* 这样的父成员会展开为它自身及其在某一个层次结构中其下的每一个成员（成员在主层次结构中时取主层次结构），因此“EMEA 的净收入”会按 EMEA 的所有区域筛选，也会按保存在 EMEA 本身之下的任何行筛选，就像合并范围的父实体除了子公司的行之外还保留自己的行一样。没有命中任何成员、或命中多个成员的词语（*Seaboard* 可能是两个成员上的别名，且都不与您使用的拼写完全一致），会作为候选列表返回，由助手向您确认；它绝不会替您选择其中一个。在维度中查找词语需要读取维度的权限，这与 PlaidCloud 中其他任何地方读取维度的要求相同。指标所绑定的维度优先于列自身的维度，您无权查看的维度不会被使用，而没有您可查看的维度的列会被拒绝，并显示 *column 'region' has no dimension. Set one on the column or on its element.*
+
+**空答案会说明原因。** 当某个指标没有值可给出时，答案会说明原因，且按您的行访问权限计算，例如 *您可见的行中没有与此指标匹配的行*。其他原因可能是：指标求和或筛选所用的列在您能看到的行中没有值，您能看到的行中没有任何一行满足其条件（其筛选器、方案或期间），或者满足条件的行中没有可求和的内容。通过 MCP 或 REST API 运行时会附带该原因，Weave 会将其显示在指标的卡片上。读取早期版本（`as_of`）则没有该原因。
 
 助手所依据的结果会指明指标及其版本，并说明是否应用了行访问权限。如果答案没有说明使用了哪个指标，请询问。在 PlaidCloud 内置的 AI 助手中，数字会显示在带有 ✓ 的独立卡片中；请参阅[来自指标的数字](/zh-cn/guides/ai-assistant/weave-tab/#来自指标的数值)。关于 PlaidCloud 如何为 AI 答案评级并附上注意事项的更多信息，请参阅[值得信赖的答案](../honest-answers/)。
 
@@ -248,12 +250,12 @@ POST /rest/v1/analyze/metric/definition
 
 | 操作 | MCP 工具 | REST |
 |---|---|---|
-| 列出项目的指标及其完整定义；`q` 仅保留名称或某个同义词包含它的指标 | `metric_find` | `GET /rest/v1/analyze/metric/definitions?project_id=&q=` |
+| 列出项目的指标及其完整定义；`q` 仅保留它所指明的指标，最匹配的在前，`analysis_path`（路径的 id 或名称）会让读取该路径的表的指标在同样匹配的结果中排在最前。通过 MCP 时，`ask` 列出要询问的指标，`setup_offer` 在没有匹配项时向能更改该项目的成员指明要[设置](../analysis-paths/#使用-weave-设置)的路径和词语，`note` 说明路径不在该项目上或您看不到它 | `metric_find` | `GET /rest/v1/analyze/metric/definitions?project_id=&q=&analysis_path=` |
 | 将问题中的词语解析为细分列的值 | 带有 `column` 和 `words` 的 `metric_values` | `GET /rest/v1/analyze/metric/values?project_id=&metric_id=&column=&words=` |
 | 读取一个指标 | | `GET /rest/v1/analyze/metric/definition?project_id=&metric_id=` |
 | 定义或编辑 | `metric_upsert` | `POST` / `PUT /rest/v1/analyze/metric/definition` |
 | 停用 | 带有 `action: retire` 的 `metric_review` | `POST /rest/v1/analyze/metric/retire` |
-| 运行 | 带有 `group_by`、`filters` 以及可选的 `period`（`{year, quarter or period, to_date, trailing}`）、`compare`、`share`、`top`、`cumulative` 和 `max_rows` 的 `metric_run`；在 `max_rows` 处截断的结果带有 `rows_cut: true` | 使用除 `max_rows` 外相同字段的 `POST /rest/v1/analyze/metric/run` |
+| 运行 | 带有 `group_by`、`filters` 以及可选的 `period`（`{year, quarter or period, to_date, trailing}`）、`compare`、`share`、`top`、`cumulative` 和 `max_rows` 的 `metric_run`；在 `max_rows` 处截断的结果带有 `rows_cut: true`，空结果带有 `why_empty` | 使用除 `max_rows` 外相同字段的 `POST /rest/v1/analyze/metric/run` |
 | 早期版本、比较两个版本、已删除的指标（仅限架构师） | 带有 `list`、`diff` 或 `list_deleted` 的 `metric_versions` | `GET /rest/v1/analyze/metric/flashback-versions`、`flashback-diff` 或 `flashback-deleted` |
 | 还原、挂起或释放版本（仅限架构师） | 带有 `restore`、`hold` 或 `release` 的 `metric_versions` | `PUT /rest/v1/analyze/metric/flashback-restore`、`flashback-hold` 或 `flashback-release` |
 | 创建副本（仅限架构师） | 带有 `clone_from` 的 `metric_upsert` | 带有 `clone_from` 的 `POST /rest/v1/analyze/metric/definition` |

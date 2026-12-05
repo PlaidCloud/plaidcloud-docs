@@ -212,7 +212,15 @@ A share is granted to a project, so it speaks only for that project's members an
 
 Workflows run as their project's own identity, so Import Project Table and Export Project Table steps work through a share whoever starts the run.
 
-On a project whose data is in Snowflake or Databricks, SQL reaches only the project's own schemas and those of the projects that share data with it. A share lets it read the sharing project's tables, and a **Write** share lets it change them too. This covers the SQL you write, the SQL a step runs and the AI assistant's queries. A query that reaches any other schema is refused before it runs, with a message naming the schema, such as "Nothing was run: the query reads schema …, which is not this project's and no data share lets this project read."
+SQL reaches only the project's own schemas and those of the projects that share data with it. This covers the SQL you write, the SQL a step runs and the AI assistant's queries. On Snowflake and Databricks, a query that reaches any other schema is refused before it runs, with a message naming the schema, such as "Nothing was run: the query reads schema …, which is not this project's and no data share lets this project read." On StarRocks and PostgreSQL each project signs in to the warehouse as itself, and a share gives it read access to the sharing project's tables.
+
+- **Reading** a sharing project's tables with SQL works on Snowflake, Databricks, StarRocks and PostgreSQL. A project on a different Lakehouse from the sharing project can't read its tables with SQL; copy them with an [Import Project Table](/reference/workflow-steps/import/import-project-table/) step instead.
+- **Writing** with SQL through a **Write** share works only on Snowflake and Databricks. On other warehouses, write to the sharing project with an [Export Project Table](/reference/workflow-steps/export/export-project-table/) step.
+- **Row access** on the sharing project stops all SQL through the share, because SQL you write can't carry that project's row access: "Nothing was run: project … has row access, which a query you write cannot carry." Read the table itself instead, as a table read through the API or an AI agent does, or copy it with an Import Project Table step: both apply the sharing project's row access.
+- **Views** can't read another project's tables on any warehouse, because a view would go on reading them after the share is removed. Creating one is refused with a message that says to copy the table with an Import Project Table step instead.
+- **Earlier versions** of a shared table: a table read through the API or an AI agent reads only its current version.
+
+On StarRocks, when a share is removed, or the sharing project gets row access, the warehouse takes back the receiving project's read, and any view of the receiving project that still reads the sharing project's tables is deleted.
 
 
 ## Setting Different Viewing Roles
@@ -331,7 +339,7 @@ Before anything is copied, **Review Before Copying** summarizes the copy: the pr
 
 ### Who Can See the Copy
 
-A copy made with data — table rows, dimension members, or both — is private to the person who made it. Share it from the new project when you are ready. A copy of a project with row-level security stays private for the same reason.
+A copy made with data — table rows, dimension members, or both — is private to the person who made it. Share it from the new project when you are ready. A copy of a project with row-level security stays private for the same reason. Neither keeps the source's data shares, so the projects the source shares data with can't read the copy; any other new copy keeps them.
 
 Copying data into an existing project needs write access to that project.
 
@@ -344,9 +352,9 @@ A new copy that is private to you keeps the source project's [ERP write authoriz
 
 Each authorization is copied only if you could grant it yourself today: its connection and environment still exist, and you have write access to the connection. The copied authorizations are recorded as yours.
 
-**The copy arrives in Simulate.** If the source project's **ERP Posting Mode** is Live, the copy's is set to Simulate, so its workflows build and check what they would post without contacting the ERP. A source set to Simulate or Off keeps that setting. When you are ready to post for real from the copy, set **ERP Posting Mode** under **ERP Posting** on the copy's home page to Live — see [Choose a Posting Mode](/guides/workflows/run-a-workflow/#choose-a-posting-mode). Schedules and sensors still arrive paused and disabled as described above, so nothing runs on the copy until you turn it on.
+**The copy arrives in Simulate.** If the source project's **Posting mode** is Live, the copy's is set to Simulate, so its workflows build and check what they would post without posting. A source set to Simulate or Off keeps that setting. The copy doesn't carry the source's [read-only SAP functions](/guides/workflows/run-a-workflow/#read-only-sap-functions), so its Simulate runs skip every generic SAP RFC step until a person lists them on the copy. When you are ready to post for real from the copy, set **Posting mode** under **ERP posting** on the copy's **Data & connections** page to Live — see [Choose a Posting Mode](/guides/workflows/run-a-workflow/#choose-a-posting-mode). Schedules and sensors still arrive paused and disabled as described above, so nothing runs on the copy until you turn it on.
 
-A copy into an existing project, or one with no table data and no dimension members, starts without the source's authorizations. Authorize it under **ERP Posting** > **ERP Write Authorizations** on its home page before it posts.
+A copy into an existing project, or one with no table data and no dimension members, starts without the source's authorizations. Authorize it with **Manage authorizations ›** beside **Write authorizations** under **ERP posting** on its **Data & connections** page before it posts.
 
 **Copy Results** reports what happened, for example "2 ERP write authorizations copied; ERP posting is in Simulate", along with how many were not copied.
 

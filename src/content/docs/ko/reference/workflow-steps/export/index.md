@@ -9,6 +9,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 ## 단계
 
 - [테이블 보관](/ko/reference/workflow-steps/export/archive-tables/)
+- [문서 전달](/ko/reference/workflow-steps/export/deliver-documents/) — 문서를 이메일로 보내거나 문서 계정에 복사하며, 문서마다 한 번씩 처리합니다
 - [Export External Database Tables 단계](/ko/reference/workflow-steps/export/export-external-tables/)
 - [Kafka 내보내기](/ko/reference/workflow-steps/export/export-kafka/)
 - [MongoDB 내보내기](/ko/reference/workflow-steps/export/export-mongodb/)
@@ -29,6 +30,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 - [Export to PDF 단계](/ko/reference/workflow-steps/export/export-to-pdf/)
 - [Export to Table Archive 단계](/ko/reference/workflow-steps/export/export-to-table-archive/)
 - [Export to XML 단계](/ko/reference/workflow-steps/export/export-to-xml/)
+- [문서 번호 발급](/ko/reference/workflow-steps/export/number-documents/) — 빈 번호 없는 시리즈에서 각 문서에 번호를 부여합니다
 - [문서 전기](/ko/reference/workflow-steps/export/post-documents/) — 설정한 모든 ERP 시스템에 문서 테이블을 전기합니다
 - [공간 파일 내보내기](/ko/reference/workflow-steps/spatial/spatial-file-export/)
 - [Publish to Tableau 단계](/ko/reference/workflow-steps/export/export-to-tableau/)

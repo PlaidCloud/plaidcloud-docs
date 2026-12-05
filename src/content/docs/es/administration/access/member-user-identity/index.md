@@ -14,6 +14,5 @@ La seguridad es una prioridad para PlaidCloud. El subconjunto Seguridad de la pe
 
 La autenticación es donde empieza la seguridad. PlaidCloud ofrece varias opciones de autenticación para admitir la mayoría de los casos de uso:
 
-* Solo contraseña
-* Autenticación de dos factores
+* Contraseña con autenticación de dos factores
 * Inicio de sesión único
