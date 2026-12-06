@@ -103,6 +103,14 @@ Les éléments les plus graves sont listés en premier, et la fenêtre l'indique
 
 Le résultat reste attaché au projet jusqu'à ce que quelqu'un l'ignore, ou qu'une importation ultérieure dans le même projet le remplace. Cliquez sur **Ignorer le résultat** pour le supprimer pour toutes les personnes qui peuvent ouvrir le projet ; rien ne change dans le projet. Ignorer le résultat nécessite un accès en modification au projet, et le projet ne doit pas être verrouillé.
 
+### Restaurer dans un nouveau projet
+
+Un projet restauré dans un nouveau projet conserve les paramètres de l'archive : le compte de documents par défaut, le stockage de table par défaut, le nombre de jours de voyage dans le temps et l'environnement de connexion sont tous repris, de sorte que les étapes dont les sélecteurs de fichiers indiquent **Valeur par défaut du projet** lisent le compte qu'utilisait le projet source sans que personne ait à le redéfinir. Voir [Définir un compte de documents par défaut](/fr/guides/projects/managing-projects/#définir-un-compte-de-documents-par-défaut).
+
+Lorsqu'un paramètre de l'archive ne peut pas être utilisé ici — un compte de documents ou un environnement de connexion que cet espace de travail n'a pas, ou une valeur de stockage de table ou de voyage dans le temps qui n'est pas valide —, le projet prend la valeur par défaut habituelle (aucun compte de documents, l'environnement de connexion **Default**, le stockage de table **Standard**, un jour de voyage dans le temps), et le résultat de l'importation liste ce paramètre sous **Avertissements** pour que vous sachiez qu'il faut en choisir un.
+
+Quel que soit l'état du projet source au moment de son archivage, le projet restauré arrive déverrouillé et prêt à l'emploi.
+
 ### Importer dans un projet existant
 
 Importer dans un projet existant ajoute du contenu au projet au lieu de le remplacer. Deux éléments déterminent ce qui se passe lorsque l'archive et le projet contiennent le même élément.

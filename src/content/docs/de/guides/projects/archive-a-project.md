@@ -121,6 +121,18 @@ Die schwerwiegendsten Elemente stehen zuerst, und das Fenster weist darauf hin, 
 Das Ergebnis bleibt am Projekt, bis jemand es verwirft oder ein späterer Import in dasselbe Projekt es ersetzt. Klicken Sie auf **Ergebnis verwerfen**, um es für alle zu entfernen, die das Projekt öffnen können; im Projekt ändert sich dadurch nichts. Zum Verwerfen ist Bearbeitungszugriff auf das Projekt erforderlich, und das Projekt darf nicht gesperrt sein.
 
 
+### In ein neues Projekt wiederherstellen
+
+
+Ein Projekt, das in ein neues Projekt wiederhergestellt wird, behält die Einstellungen des Archivs: Standard-Dokumentkonto, Standardspeicher für Tabellen, Tage für Time Travel und Umgebung der Datenverbindung werden alle übernommen, sodass Schritte, deren Dateiauswahl **Projektstandard** lautet, das Konto lesen, das das Quellprojekt verwendet hat, ohne dass es jemand erneut festlegen muss. Siehe [Ein Standard-Dokumentkonto festlegen](/de/guides/projects/managing-projects/#standard-dokumentenkonto-festlegen).
+
+
+Kann eine Einstellung im Archiv hier nicht verwendet werden – ein Dokumentkonto oder eine Umgebung der Datenverbindung, die dieser Workspace nicht hat, oder ein ungültiger Wert für Tabellenspeicher oder Time Travel –, übernimmt das Projekt stattdessen den üblichen Standard (kein Dokumentkonto, die Datenverbindungsumgebung **Default**, **Standard**-Tabellenspeicher, ein Tag Time Travel), und das Importergebnis führt die Einstellung unter **Warnungen** auf, damit Sie wissen, dass Sie eine auswählen müssen.
+
+
+In welchem Zustand sich das Quellprojekt beim Archivieren auch befand: Das wiederhergestellte Projekt ist entsperrt und sofort einsatzbereit.
+
+
 ### In ein vorhandenes Projekt importieren
 
 

@@ -121,6 +121,18 @@ Os itens mais graves são listados primeiro, e a janela indica-o quando existem 
 O resultado permanece no projeto até alguém o dispensar ou até uma importação posterior para o mesmo projeto o substituir. Clique em **Dispensar resultado** para o remover para todos os que podem abrir o projeto; nada no projeto é alterado. Dispensar exige acesso de edição ao projeto, e o projeto não pode estar bloqueado.
 
 
+### Restaurar para um novo projeto
+
+
+Um projeto restaurado para um novo projeto mantém as definições do arquivo: a conta de documentos predefinida, o armazenamento de tabelas predefinido, os dias de viagem no tempo e o ambiente de ligação são todos transportados, pelo que os passos cujos seletores de ficheiros indicam **Predefinição do projeto** leem a conta que o projeto de origem utilizava, sem que ninguém tenha de a definir novamente. Consulte [Definir uma conta de documentos predefinida](/pt-pt/guides/projects/managing-projects/#definir-uma-conta-de-documentos-predefinida).
+
+
+Quando uma definição do arquivo não pode ser utilizada aqui — uma conta de documentos ou um ambiente de ligação que esta área de trabalho não tem, ou um valor de armazenamento de tabelas ou de viagem no tempo que não é válido —, o projeto assume a predefinição habitual (nenhuma conta de documentos, o ambiente de ligação **Default**, o armazenamento de tabelas **Standard** e um dia de viagem no tempo), e o resultado da importação lista a definição em **Avisos** para que saiba que tem de escolher uma.
+
+
+Qualquer que seja o estado do projeto de origem quando foi arquivado, o projeto restaurado chega desbloqueado e pronto a utilizar.
+
+
 ### Importar para um projeto existente
 
 
