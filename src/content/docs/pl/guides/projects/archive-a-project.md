@@ -130,7 +130,7 @@ Import do istniejącego projektu dodaje zawartość, a nie zastępuje go. O tym,
 **Musisz mieć możliwość zmiany projektu docelowego.** Import do projektu, w którym nie masz żadnej roli, jest odrzucany, podobnie jak import do projektu zablokowanego przed zmianami — sprawdzenie następuje przed odczytem lub zapisem czegokolwiek, więc odrzucony import nie zmienia projektu.
 
 
-**Projekt zachowuje własne ustawienia.** Jego nazwa, identyfikator, środowisko połączenia z danymi, domyślne ustawienia magazynu, konto dokumentów, typ dostępu, listy dostępu, udostępnienia danych i uprawnienia dostępu do wierszy pozostają bez zmian. Przenoszona jest tylko zaznaczona zawartość.
+**Projekt zachowuje własne ustawienia.** Jego nazwa, identyfikator, środowisko połączenia z danymi, domyślne ustawienia magazynu, konto dokumentów, tryb księgowania ERP, typ dostępu, listy dostępu, udostępnienia danych i uprawnienia dostępu do wierszy pozostają bez zmian. Przenoszona jest tylko zaznaczona zawartość.
 
 Krok ustawiony na **Domyślny projektu** przenosi to ustawienie, a nie konto — po przywróceniu przyjmuje domyślną wartość, jaką ma projekt, a nie tę, jaką miał w chwili archiwizacji.
 

@@ -6,7 +6,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## Descrição
 
-**Entregar documentos** envia os documentos indicados numa tabela: por correio eletrónico, como anexo, ou como cópia para uma pasta de uma conta de documentos. Cada documento vai uma só vez para cada destino. Execute o passo as vezes que quiser: um documento já entregue a um destino não é enviado novamente para lá, e um que falhou é tentado de novo na execução seguinte.
+**Exportar: Entregar documentos** envia os documentos indicados numa tabela: por correio eletrónico, como anexo, ou como cópia para uma pasta de uma conta de documentos. Cada documento vai uma só vez para cada destino. Execute o passo as vezes que quiser: um documento já entregue a um destino não é enviado novamente para lá, e um que falhou é tentado de novo na execução seguinte.
 
 ## Configuração
 
@@ -25,7 +25,7 @@ O separador **Geral** tem quatro secções.
 | `document_path` | O caminho do documento nessa conta. |
 | `channel` | `email` ou `account`. Em branco equivale a `email`. |
 | `target` | Em `email`, o endereço para onde enviar. Em `account`, a conta de documentos para onde copiar. |
-| `target_path` | Em `account`, a pasta na conta de destino. |
+| `target_path` | Em `account`, a pasta na conta de destino. Uma linha sem pasta entrega na pasta de topo da conta, e o aviso do passo indica a conta. |
 | Chave | Opcional: a chave própria da entrega, a partir da coluna que indicar em **Coluna da chave** em **▸ Nomes das colunas (só se forem diferentes)**. Ao entregar, nenhuma coluna é lida como chave, a menos que a indique aí. |
 
 Para entregar numa conta de documentos, é necessário ter acesso de escrita a essa conta.
@@ -50,7 +50,7 @@ Uma linha sem conta de documentos, caminho ou destino, com um canal diferente de
 
 Uma entrega é registada como `sending` antes de ser enviada. Uma execução que pára entre o envio de um documento e o registo do resultado deixa-a em `sending`, porque a PlaidCloud não consegue saber se foi enviada. Uma entrega em dúvida nunca volta a ser enviada por si própria: o passo avisa em cada execução até a resolver, indicando as primeiras chaves retidas e contando as restantes.
 
-Para resolver, verifique se o documento chegou e, depois, execute o passo com **Resolver documentos em dúvida** sobre uma tabela com duas colunas:
+Para resolver, verifique se o documento chegou e, depois, execute o passo com **Resolver documentos em dúvida** sobre uma tabela com duas colunas, com os nomes abaixo, a menos que indique outros em **Coluna da chave** e **Coluna do estado** em **▸ Nomes das colunas (só se forem diferentes)**:
 
 - `key` — a chave da entrega, da tabela de resultados ou do aviso.
 - `status` — `delivered` se chegou, ou `failed` para a enviar novamente na execução de entrega seguinte.

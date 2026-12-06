@@ -6,7 +6,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## Descripción
 
-**Entregar documentos** envía los documentos que nombra una tabla: por correo electrónico como archivo adjunto, o como una copia en una carpeta de una cuenta de documentos. Cada documento va a cada destino una sola vez. Ejecute el paso las veces que quiera: un documento ya entregado a un destino no se envía de nuevo allí, y uno que falló se reintenta en la siguiente ejecución.
+**Exportar: Entregar documentos** envía los documentos que nombra una tabla: por correo electrónico como archivo adjunto, o como una copia en una carpeta de una cuenta de documentos. Cada documento va a cada destino una sola vez. Ejecute el paso las veces que quiera: un documento ya entregado a un destino no se envía de nuevo allí, y uno que falló se reintenta en la siguiente ejecución.
 
 ## Configuración
 
@@ -25,7 +25,7 @@ La pestaña **General** tiene cuatro secciones.
 | `document_path` | La ruta del documento en esa cuenta. |
 | `channel` | `email` o `account`. En blanco equivale a `email`. |
 | `target` | Para `email`, la dirección a la que se envía. Para `account`, la cuenta de documentos en la que se copia. |
-| `target_path` | Para `account`, la carpeta de la cuenta de destino. |
+| `target_path` | Para `account`, la carpeta de la cuenta de destino. Una fila sin carpeta entrega en la carpeta superior de la cuenta, y la advertencia del paso nombra la cuenta. |
 | Clave | Opcional: la clave propia de la entrega, tomada de la columna que indique en **Columna de clave** dentro de **▸ Nombres de columna (solo si son distintos)**. Al entregar, ninguna columna se lee como clave si no la indica ahí. |
 
 Para entregar a una cuenta de documentos, necesita acceso de escritura a ella.
@@ -50,7 +50,7 @@ Una fila sin cuenta de documentos, ruta o destino, con un canal distinto de `ema
 
 Una entrega se registra como `sending` antes de enviarse. Una ejecución que se detiene entre el envío de un documento y el registro del resultado lo deja en `sending`, porque PlaidCloud no puede saber si llegó. Una entrega en duda nunca se envía de nuevo por sí sola: el paso advierte en cada ejecución hasta que usted la resuelva, nombrando las primeras claves retenidas y contando el resto.
 
-Para resolverla, compruebe si el documento llegó y, a continuación, ejecute el paso con **Resolver documentos en duda** sobre una tabla con dos columnas:
+Para resolverla, compruebe si el documento llegó y, a continuación, ejecute el paso con **Resolver documentos en duda** sobre una tabla con dos columnas, con los nombres que se indican a continuación, salvo que indique otros en **Columna de clave** y **Columna de estado** bajo **▸ Nombres de columna (solo si son distintos)**:
 
 - `key`: la clave de la entrega, de la tabla de resultados o de la advertencia.
 - `status`: `delivered` si llegó, o `failed` para enviarla de nuevo en la siguiente ejecución de entrega.

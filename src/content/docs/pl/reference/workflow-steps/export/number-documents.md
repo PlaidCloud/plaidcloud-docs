@@ -8,7 +8,11 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 **ERP: numeruj dokumenty** nadaje każdemu dokumentowi w tabeli kolejny numer jego serii, bez luk i bez numeru nadanego dwa razy. Dokument zachowuje swój numer: gdy ten sam dokument przechodzi ponownie, w tym uruchomieniu lub w późniejszym, dostaje numer, który już ma. Użyj go przed księgowaniem, gdy dokumenty potrzebują numerów, których ERP nie przypisuje, takich jak numery faktur, które muszą biec bez luk.
 
-Seria jest identyfikowana wyłącznie przez swój klucz, w całym obszarze roboczym: każdy krok, który używa tego samego klucza serii, w dowolnym projekcie, czerpie z tej samej serii. Nadawaj klucz każdej serii osobno dla spółki i środowiska, na przykład `PROD:1000`.
+Seria jest identyfikowana przez swój klucz w całym obszarze roboczym, więc nadawaj klucz każdej serii osobno dla spółki i środowiska, na przykład `PROD:1000`. Seria należy do projektu, który jako pierwszy ją zainicjuje albo nadaje, zwalnia lub cofa z niej numery, i tylko kroki tego projektu ją zmieniają:
+
+- W innym projekcie krok pozostawia serię bez zmian. Jej dokumenty dostają status `not_owned`, ziarno dla niej nie jest stosowane, cofnięcie ją pomija, a ostrzeżenie mówi, że seria należy do innego projektu.
+- Gdy projekt, do którego należy seria, zostanie usunięty, seria należy do następnego projektu, który jej użyje. Seria, która została cofnięta, należy do następnego projektu, który ją zainicjuje.
+- Seria utworzona przed uaktualnieniem obszaru roboczego do tego wydania należy do pierwszego projektu, który użyje jej po uaktualnieniu.
 
 ## Konfiguracja
 
@@ -38,18 +42,27 @@ Zwolnienie odbiera numery dokumentów, które się nie powiodły i nie będą pr
 - Numer poniżej numeru innego dokumentu pozostaje przy swoim dokumencie, ze statusem `not_tail`, a ostrzeżenie zlicza te dokumenty. Ponowne przedstawienie tego dokumentu używa jego numeru; jeśli nigdy nie zostanie przedstawiony ponownie, jego numer jest luką.
 - Numer równy wartości początkowej serii lub niższy nigdy nie jest zwalniany.
 - Dokument bez numeru ma status `not_issued`.
+- Jeśli ostatni numer serii [mógł zostać zaksięgowany](#numery-które-mogły-zostać-zaksięgowane), nie jest zwalniany: jego dokument go zachowuje, ze statusem `posted`, a ostrzeżenie je zlicza. Dokumenty poniżej niego zachowują swoje numery, ze statusem `not_tail`.
 
 Zwalniaj te same dokumenty za każdym razem, gdy krok jest uruchamiany: numer, który pozostał, bo inne miały numery po nim, jest zwalniany, gdy tamte zostaną zwolnione. Nigdy nie zwalniaj dokumentu, który mógł jeszcze zostać zaksięgowany, ani takiego, który raz się nie powiódł, a później został zaksięgowany. Zwolnienie nie odczytuje tabeli wartości początkowych.
 
 ### Cofanie serii
 
-Cofnięcie oddaje serię systemowi, z którego pochodzi. Odczytuje tylko **Tabelę wartości początkowych**, w której `last_value` to najwyższy numer, który został zaksięgowany. Każdy numer powyżej niego jest unieważniany, ze statusem `voided`, a seria jest usuwana, więc nie nadaje niczego, dopóki nie zostanie ponownie zainicjowana wartością początkową. Numery do `last_value` pozostają w zapisie.
+Cofnięcie oddaje serię systemowi, z którego pochodzi. Odczytuje tylko **Tabelę wartości początkowych**, w której `last_value` to najwyższy numer, który został zaksięgowany. Każdy numer powyżej niego jest unieważniany, ze statusem `voided`, chyba że [mógł zostać zaksięgowany](#numery-które-mogły-zostać-zaksięgowane), a seria jest usuwana, więc nie nadaje niczego, dopóki nie zostanie ponownie zainicjowana wartością początkową. Numery do `last_value` pozostają w zapisie.
+
+Numer powyżej `last_value`, który [mógł zostać zaksięgowany](#numery-które-mogły-zostać-zaksięgowane), nie jest unieważniany: pozostaje w zapisie ze statusem `posted`, a każdy inny numer poniżej niego pozostaje ze statusem `kept`. Ostrzeżenie wskazuje najwyższy zachowany numer, a system, któremu oddajesz serię, powinien kontynuować po nim.
 
 - Pusta `last_value` cofa serię do jej wartości początkowej.
 - `last_value` poniżej wartości początkowej serii jest pomijana, z ostrzeżeniem, ponieważ wartość początkowa została ustawiona lub podniesiona po zaksięgowaniu ostatniego numeru.
 - Seria, której ten obszar roboczy nie ma, jest pomijana.
 
 Zatrzymaj każde uruchomienie, które używa serii, zanim ją cofniesz.
+
+### Numery, które mogły zostać zaksięgowane
+
+Zwolnienie i cofnięcie zachowują każdy numer, który mógł zostać zaksięgowany, więc żaden numer nie jest nadany dwa razy; numer, który jest zachowany, ale nigdy nie został zaksięgowany, jest luką. Numer mógł zostać zaksięgowany, gdy niesie go księgowanie Rzeczywiste w [Rejestrze księgowań](/pl/guides/connections/posting-register/) albo gdy księgowanie Rzeczywiste bez numeru, które nie zostało odrzucone, zapisano lub zaktualizowano w dowolnym miejscu obszaru roboczego po nadaniu tego numeru.
+
+Aby zwolnienie i wycofanie mogły rozpoznać, które numery zostały zaksięgowane, zachowaj kolumny `series_key` i `number` **Tabeli wyników** tego kroku w tabeli, którą odczytuje krok [Księgowanie dokumentów](/pl/reference/workflow-steps/export/post-documents/). Każde jego księgowanie niesie wtedy numer swojego dokumentu.
 
 ## Tryb księgowania
 

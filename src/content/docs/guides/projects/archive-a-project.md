@@ -129,7 +129,7 @@ Importing into a project that already exists adds to it rather than replacing it
 **You need to be able to change the target project.** An import into a project you hold no role on is refused, as is an import into a project that has been locked to prevent changes — checked before anything is read or written, so a refused import leaves the project untouched.
 
 
-**The project keeps its own settings.** Its name, identifier, data connection environment, storage defaults, document account, access type, access lists, data shares and row-access grants are all left as they are. Only the contents you selected are brought in.
+**The project keeps its own settings.** Its name, identifier, data connection environment, storage defaults, document account, ERP posting mode, access type, access lists, data shares and row-access grants are all left as they are. Only the contents you selected are brought in.
 
 A step set to **Project Default** carries that setting across, not an account — once restored, it resolves to whatever default the project has, not the one it had when archived.
 

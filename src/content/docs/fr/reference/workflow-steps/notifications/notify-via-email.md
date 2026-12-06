@@ -55,7 +55,7 @@ Joindre des fichiers aux e-mails est très simple. Sélectionnez un fichier ou u
 
 Pour joindre plusieurs documents, cochez **Ajouter une pièce jointe à l'e-mail** et listez-les sous **Autres pièces jointes** (`attachments`) dans **Autres options d'e-mail**, chacun avec un **ID de compte** et un **Chemin du document** ; ils sont envoyés avec la pièce jointe que vous sélectionnez, et un chemin peut utiliser des variables et des jetons de ligne de la même manière.
 
-Lorsqu'un seul e-mail est envoyé, et non un par ligne, un chemin de pièce jointe qui n'est ni un fichier ni un dossier contenant des fichiers est écarté : l'e-mail est envoyé sans lui, et l'étape se termine par un avertissement qui nomme le chemin. Un e-mail envoyé avec l'outil MCP `email_send` renvoie de la même manière un avertissement pour sa pièce jointe.
+Lorsqu'un seul e-mail est envoyé, et non un par ligne, un chemin de pièce jointe qui n'est ni un fichier ni un dossier contenant des fichiers est écarté : l'e-mail est envoyé sans lui, et l'étape se termine par un avertissement qui nomme le chemin. Un e-mail envoyé avec l'outil MCP `email_send` obtient toujours une réponse avec `sent` et `warnings`, avec un avertissement si sa pièce jointe est absente.
 
 ### Priorité et texte brut
 

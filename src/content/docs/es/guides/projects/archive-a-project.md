@@ -130,7 +130,7 @@ Importar en un proyecto que ya existe agrega contenido en lugar de reemplazarlo.
 **Debe poder modificar el proyecto de destino.** Se rechaza una importación en un proyecto sobre el que no tenga ningún rol, así como en un proyecto bloqueado para impedir cambios; esto se comprueba antes de leer o escribir nada, de modo que una importación rechazada deja el proyecto intacto.
 
 
-**El proyecto conserva su propia configuración.** Su nombre, identificador, entorno de conexión de datos, valores predeterminados de almacenamiento, cuenta de documentos, tipo de acceso, listas de acceso, recursos compartidos de datos y concesiones de acceso a filas se dejan como están. Solo se trae el contenido que seleccionó.
+**El proyecto conserva su propia configuración.** Su nombre, identificador, entorno de conexión de datos, valores predeterminados de almacenamiento, cuenta de documentos, modo de contabilización en ERP, tipo de acceso, listas de acceso, recursos compartidos de datos y concesiones de acceso a filas se dejan como están. Solo se trae el contenido que seleccionó.
 
 Un paso configurado como **Predeterminado del proyecto** traslada ese ajuste, no una cuenta: una vez restaurado, se resuelve con el valor predeterminado que tenga el proyecto, no con el que tenía cuando se archivó.
 

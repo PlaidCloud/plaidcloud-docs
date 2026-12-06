@@ -8,7 +8,11 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 **ERP : numéroter les documents** donne à chaque document d'une table le numéro suivant de sa série, sans trou et sans numéro attribué deux fois. Un document garde son numéro : lorsque le même document repasse, dans cette exécution ou dans une exécution ultérieure, il reçoit le numéro qu'il a déjà. Utilisez cette étape avant la comptabilisation lorsque les documents ont besoin de numéros que l'ERP n'attribue pas, comme des numéros de facture qui doivent se suivre sans trou.
 
-Une série est identifiée par sa seule clé, dans tout l'espace de travail : toutes les étapes qui utilisent la même clé de série, dans n'importe quel projet, puisent dans la même série. Donnez à chaque série une clé par société et par environnement, par exemple `PROD:1000`.
+Une série est identifiée par sa clé dans tout l'espace de travail ; donnez donc à chaque série une clé par société et par environnement, par exemple `PROD:1000`. Une série appartient au projet qui l'initialise le premier, ou qui en attribue, en libère ou en annule des numéros le premier, et seules les étapes de ce projet la modifient :
+
+- Dans un autre projet, l'étape laisse la série telle quelle. Ses documents reçoivent le statut `not_owned`, une graine pour cette série n'est pas appliquée, un retour en arrière l'ignore, et un avertissement indique que la série appartient à un autre projet.
+- Lorsque le projet propriétaire d'une série est supprimé, la série appartient au projet suivant qui l'utilise. Une série dont on a annulé les numéros appartient au projet suivant qui l'initialise.
+- Une série créée avant la mise à niveau de votre espace de travail vers cette version appartient au premier projet qui l'utilise après la mise à niveau.
 
 ## Configuration
 
@@ -38,18 +42,27 @@ La libération reprend les numéros des documents qui ont échoué et ne seront 
 - Un numéro inférieur à celui d'un autre document reste à son document, avec le statut `not_tail`, et un avertissement compte ces documents. Présenter de nouveau ce document réutilise son numéro ; s'il n'est jamais présenté de nouveau, son numéro est un trou.
 - Un numéro égal ou inférieur à la graine de la série n'est jamais libéré.
 - Un document sans numéro a le statut `not_issued`.
+- Si le dernier numéro de la série [a peut-être été comptabilisé](#numéros-ayant-peut-être-été-comptabilisés), il n'est pas libéré : son document le garde, avec le statut `posted`, et un avertissement les compte. Les documents situés en dessous gardent le leur, avec le statut `not_tail`.
 
 Libérez les mêmes documents à chaque exécution de l'étape : un numéro resté parce que d'autres détenaient des numéros après lui est libéré une fois ceux-ci libérés. Ne libérez jamais un document qui a pu être comptabilisé, ni un document qui a échoué une fois puis a été comptabilisé ensuite. La libération ne lit pas la table de valeurs initiales.
 
 ### Revenir en arrière sur une série
 
-Le retour en arrière rend une série au système dont elle vient. Il ne lit que la **Table des valeurs initiales**, où `last_value` est le numéro le plus élevé qui a été comptabilisé. Chaque numéro supérieur est annulé, avec le statut `voided`, et la série est supprimée, de sorte qu'elle n'attribue rien tant qu'elle n'a pas reçu de nouvelle graine. Les numéros jusqu'à `last_value` restent enregistrés.
+Le retour en arrière rend une série au système dont elle vient. Il ne lit que la **Table des valeurs initiales**, où `last_value` est le numéro le plus élevé qui a été comptabilisé. Chaque numéro supérieur est annulé, avec le statut `voided`, sauf s'il [a peut-être été comptabilisé](#numéros-ayant-peut-être-été-comptabilisés), et la série est supprimée, de sorte qu'elle n'attribue rien tant qu'elle n'a pas reçu de nouvelle graine. Les numéros jusqu'à `last_value` restent enregistrés.
+
+Un numéro supérieur à `last_value` qui [a peut-être été comptabilisé](#numéros-ayant-peut-être-été-comptabilisés) n'est pas annulé : il reste enregistré avec le statut `posted`, et tous les autres numéros situés en dessous restent avec le statut `kept`. Un avertissement nomme le numéro le plus élevé conservé, et le système auquel vous rendez la série doit continuer après lui.
 
 - Un `last_value` vide ramène la série à sa graine.
 - Un `last_value` inférieur à la graine de la série est ignoré, avec un avertissement, car la graine a été définie ou relevée après la comptabilisation du dernier numéro.
 - Une série que cet espace de travail n'a pas est ignorée.
 
 Arrêtez toutes les exécutions qui utilisent la série avant de revenir en arrière.
+
+### Numéros ayant peut-être été comptabilisés
+
+La libération et le retour en arrière conservent tous les numéros qui ont peut-être été comptabilisés, de sorte qu'aucun numéro n'est jamais attribué deux fois ; un numéro conservé mais jamais comptabilisé est un trou. Un numéro a peut-être été comptabilisé lorsqu'une écriture en mode Réel du [Registre des écritures](/fr/guides/connections/posting-register/) le porte, ou lorsqu'une écriture en mode Réel qui ne porte aucun numéro et n'a pas été rejetée a été écrite ou mise à jour n'importe où dans l'espace de travail après l'attribution du numéro.
+
+Pour que la libération et le retour en arrière puissent distinguer les numéros comptabilisés, gardez les colonnes `series_key` et `number` de la **Table de résultats** de cette étape sur la table que lit l'étape [Comptabiliser des documents](/fr/reference/workflow-steps/export/post-documents/). Chacune de ses écritures porte alors le numéro de son document.
 
 ## Mode de comptabilisation
 

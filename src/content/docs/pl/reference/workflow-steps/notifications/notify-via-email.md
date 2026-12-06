@@ -55,7 +55,7 @@ Dołączanie plików do wiadomości e-mail jest bardzo proste. Wybierz plik lub 
 
 Aby dołączyć kilka dokumentów, zaznacz **Dodaj załącznik do e-maila** i wymień je w sekcji **Więcej załączników** (`attachments`) w **Więcej opcji e-mail**, każdy z **Identyfikatorem konta** i **Ścieżką dokumentu**; są wysyłane razem z wybranym załącznikiem, a ścieżka może używać zmiennych i tokenów wiersza w ten sam sposób.
 
-Gdy wysyłany jest jeden e-mail, a nie jeden dla każdego wiersza, ścieżka załącznika, która nie jest ani plikiem, ani folderem z plikami, jest pomijana: e-mail jest wysyłany bez niej, a krok kończy się ostrzeżeniem podającym ścieżkę. E-mail wysłany narzędziem MCP `email_send` zwraca w ten sam sposób ostrzeżenie dotyczące swojego załącznika.
+Gdy wysyłany jest jeden e-mail, a nie jeden dla każdego wiersza, ścieżka załącznika, która nie jest ani plikiem, ani folderem z plikami, jest pomijana: e-mail jest wysyłany bez niej, a krok kończy się ostrzeżeniem podającym ścieżkę. E-mail wysłany narzędziem MCP `email_send` zawsze zwraca odpowiedź z polami `sent` i `warnings`, z ostrzeżeniem, jeśli jego załącznika nie ma.
 
 ### Priorytet i zwykły tekst
 

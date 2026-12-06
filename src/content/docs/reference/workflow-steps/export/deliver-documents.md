@@ -5,7 +5,7 @@ description: Send the documents a table names by email, or copy them to a docume
 
 ## Description
 
-**Deliver Documents** sends the documents named in a table: by email as an attachment, or as a copy into a folder of a document account. Each document goes to each target once. Run the step as often as you like: a document already delivered to a target is not sent there again, and one that failed is tried again on the next run.
+**Export: Deliver Documents** sends the documents named in a table: by email as an attachment, or as a copy into a folder of a document account. Each document goes to each target once. Run the step as often as you like: a document already delivered to a target is not sent there again, and one that failed is tried again on the next run.
 
 ## Configuration
 
@@ -24,7 +24,7 @@ The **General** tab has four sections.
 | `document_path` | The document's path in that account. |
 | `channel` | `email` or `account`. Blank is `email`. |
 | `target` | For `email`, the address to send to. For `account`, the document account to copy into. |
-| `target_path` | For `account`, the folder in the target account. |
+| `target_path` | For `account`, the folder in the target account. A row with none delivers into the account's top folder, and the step's warning names the account. |
 | Key | Optional: the delivery's own key, from the column you name in **Key column** under **▸ Column names (only if different)**. When delivering, no column is read as the key unless you name it there. |
 
 To deliver to a document account, you need write access to it.
@@ -49,7 +49,7 @@ A row with no document account, path or target, a channel other than `email` or 
 
 A delivery is recorded as `sending` before it is sent. A run that stops between sending a document and recording the result leaves it `sending`, because PlaidCloud can't tell whether it went. A delivery in doubt is never sent again on its own: the step warns at each run until you settle it, naming the first few keys held and counting the rest.
 
-To settle, check whether the document arrived, then run the step with **Settle documents left in doubt** on a table with two columns:
+To settle, check whether the document arrived, then run the step with **Settle documents left in doubt** on a table with two columns, named as below unless you name others in **Key column** and **Status column** under **▸ Column names (only if different)**:
 
 - `key` — the delivery's key, from the result table or the warning.
 - `status` — `delivered` if it arrived, or `failed` to send it again on the next delivery run.

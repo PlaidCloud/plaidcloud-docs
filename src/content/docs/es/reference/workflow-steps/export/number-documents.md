@@ -8,7 +8,11 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 **ERP: Numerar documentos** da a cada documento de una tabla el siguiente número de su serie, sin huecos y sin repetir ningún número. Un documento conserva su número: cuando el mismo documento vuelve a pasar, en esta ejecución o en una posterior, recibe el número que ya tiene. Úselo antes de contabilizar cuando los documentos necesiten números que el ERP no asigna, como números de factura que deben seguir sin huecos.
 
-Una serie se identifica solo por su clave, en todo el espacio de trabajo: todos los pasos que usan la misma clave de serie, en cualquier proyecto, toman números de la misma serie. Asigne una clave a cada serie por empresa y entorno, como `PROD:1000`.
+Una serie se identifica por su clave en todo el espacio de trabajo, así que asigne una clave a cada serie por empresa y entorno, como `PROD:1000`. Una serie pertenece al proyecto que primero le da semilla, o que primero emite, libera o revierte desde ella, y solo los pasos de ese proyecto la cambian:
+
+- En otro proyecto, el paso deja la serie como está. Sus documentos reciben el estado `not_owned`, no se aplica una semilla para ella, una reversión la omite y una advertencia indica que la serie pertenece a otro proyecto.
+- Cuando se elimina el proyecto al que pertenece una serie, la serie pasa a pertenecer al siguiente proyecto que la use. Una serie que se revierte pasa a pertenecer al siguiente proyecto que le dé semilla.
+- Una serie creada antes de que su espacio de trabajo se actualizara a esta versión pertenece al primer proyecto que la use después de la actualización.
 
 ## Configuración
 
@@ -38,18 +42,27 @@ Liberar recupera los números de los documentos que fallaron y no se volverán a
 - Un número por debajo del número de otro documento se queda con su documento, con el estado `not_tail`, y una advertencia cuenta esos documentos. Si se vuelve a presentar ese documento, reutiliza su número; si nunca se vuelve a presentar, su número es un hueco.
 - Un número igual o inferior a la semilla de la serie nunca se libera.
 - Un documento sin número tiene el estado `not_issued`.
+- Si el último número de la serie [puede haberse contabilizado](#números-que-pueden-haberse-contabilizado), no se libera: su documento lo conserva, con el estado `posted`, y una advertencia los cuenta. Los documentos por debajo conservan sus números, con el estado `not_tail`.
 
 Libere los mismos documentos cada vez que se ejecute el paso: un número que se quedó porque otros tenían números posteriores se libera cuando estos se liberan. Nunca libere un documento que pudo haberse contabilizado, ni uno que falló una vez y se contabilizó después. Liberar no lee la tabla de semillas.
 
 ### Revertir una serie
 
-Revertir devuelve una serie al sistema del que procede. Lee solo la **Tabla de semillas**, donde `last_value` es el número más alto que se contabilizó. Todos los números por encima se anulan, con el estado `voided`, y la serie se elimina, por lo que no emite nada hasta que vuelva a tener semilla. Los números hasta `last_value` permanecen registrados.
+Revertir devuelve una serie al sistema del que procede. Lee solo la **Tabla de semillas**, donde `last_value` es el número más alto que se contabilizó. Todos los números por encima se anulan, con el estado `voided`, salvo que [pueda haberse contabilizado](#números-que-pueden-haberse-contabilizado), y la serie se elimina, por lo que no emite nada hasta que vuelva a tener semilla. Los números hasta `last_value` permanecen registrados.
+
+Un número por encima de `last_value` que [puede haberse contabilizado](#números-que-pueden-haberse-contabilizado) no se anula: permanece registrado con el estado `posted`, y todos los demás números por debajo de él conservan el estado `kept`. Una advertencia nombra el número más alto conservado, y el sistema al que devuelve la serie debe continuar después de él.
 
 - Un `last_value` en blanco revierte la serie a su semilla.
 - Un `last_value` por debajo de la semilla de la serie se omite, con una advertencia, porque la semilla se estableció o se aumentó después de contabilizarse el último número.
 - Una serie que este espacio de trabajo no tiene se omite.
 
 Detenga todas las ejecuciones que usan la serie antes de revertirla.
+
+### Números que pueden haberse contabilizado
+
+Liberar y revertir conservan todos los números que pueden haberse contabilizado, de modo que ningún número se da dos veces; un número que se conserva pero nunca se contabilizó es un hueco. Un número puede haberse contabilizado cuando una contabilización En vivo del [Registro de asientos](/es/guides/connections/posting-register/) lo lleva, o cuando, después de emitirse el número, se escribió o se actualizó en cualquier parte del espacio de trabajo una contabilización En vivo que no lleva número y que no fue rechazada.
+
+Para que la liberación y la reversión puedan saber qué números se contabilizaron, mantenga las columnas `series_key` y `number` de la **Tabla de resultados** de este paso en la tabla que lee el paso [Contabilizar documentos](/es/reference/workflow-steps/export/post-documents/). Cada una de sus contabilizaciones lleva entonces el número de su documento.
 
 ## Modo de contabilización
 

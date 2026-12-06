@@ -6,7 +6,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## Description
 
-**Livrer des documents** envoie les documents nommés dans une table : par e-mail en pièce jointe, ou sous forme de copie dans un dossier d'un compte de documents. Chaque document va une seule fois vers chaque cible. Exécutez l'étape aussi souvent que vous le souhaitez : un document déjà livré à une cible n'y est pas renvoyé, et un document en échec est retenté à l'exécution suivante.
+**Exportation : Livrer des documents** envoie les documents nommés dans une table : par e-mail en pièce jointe, ou sous forme de copie dans un dossier d'un compte de documents. Chaque document va une seule fois vers chaque cible. Exécutez l'étape aussi souvent que vous le souhaitez : un document déjà livré à une cible n'y est pas renvoyé, et un document en échec est retenté à l'exécution suivante.
 
 ## Configuration
 
@@ -25,7 +25,7 @@ L'onglet **Général** comporte quatre sections.
 | `document_path` | Le chemin du document dans ce compte. |
 | `channel` | `email` ou `account`. Vide équivaut à `email`. |
 | `target` | Pour `email`, l'adresse à laquelle envoyer. Pour `account`, le compte de documents dans lequel copier. |
-| `target_path` | Pour `account`, le dossier du compte cible. |
+| `target_path` | Pour `account`, le dossier du compte cible. Une ligne sans dossier livre dans le dossier racine du compte, et l'avertissement de l'étape nomme le compte. |
 | Clé | Facultatif : la clé propre à la livraison, tirée de la colonne que vous indiquez dans **Colonne de clé** sous **▸ Noms de colonnes (seulement s'ils diffèrent)**. À la livraison, aucune colonne n'est lue comme clé tant que vous ne l'indiquez pas là. |
 
 Pour livrer vers un compte de documents, vous devez y avoir un accès en écriture.
@@ -50,7 +50,7 @@ Une ligne sans compte de documents, sans chemin ou sans cible, avec un canal aut
 
 Une livraison est enregistrée comme `sending` avant d'être envoyée. Une exécution qui s'arrête entre l'envoi d'un document et l'enregistrement du résultat la laisse à `sending`, car PlaidCloud ne peut pas savoir si le document est parti. Une livraison en suspens n'est jamais renvoyée d'elle-même : l'étape émet un avertissement à chaque exécution jusqu'à ce que vous la régliez, en nommant les premières clés retenues et en comptant les autres.
 
-Pour la régler, vérifiez si le document est arrivé, puis exécutez l'étape avec **Régler les documents en suspens** sur une table de deux colonnes :
+Pour la régler, vérifiez si le document est arrivé, puis exécutez l'étape avec **Régler les documents en suspens** sur une table de deux colonnes, nommées comme ci-dessous sauf si vous en indiquez d'autres dans **Colonne de clé** et **Colonne de statut** sous **▸ Noms de colonnes (seulement s'ils diffèrent)** :
 
 - `key` : la clé de la livraison, tirée de la table de résultats ou de l'avertissement.
 - `status` : `delivered` s'il est arrivé, ou `failed` pour le renvoyer à la prochaine exécution de livraison.

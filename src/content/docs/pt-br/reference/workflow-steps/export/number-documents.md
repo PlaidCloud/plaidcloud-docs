@@ -8,7 +8,11 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 **ERP: Numerar documentos** dá a cada documento de uma tabela o próximo número da sua série, sem lacunas e sem dar um número duas vezes. Um documento mantém o seu número: quando o mesmo documento passa novamente, nesta execução ou em uma posterior, ele recebe o número que já tem. Use-a antes de lançar quando os documentos precisam de números que o ERP não atribui, como números de fatura que devem seguir sem lacunas.
 
-Uma série é identificada somente pela sua chave, em todo o espaço de trabalho: toda etapa que usa a mesma chave de série, em qualquer projeto, usa a mesma série. Defina a chave de cada série por empresa e ambiente, como `PROD:1000`.
+Uma série é identificada pela sua chave em todo o espaço de trabalho, então defina a chave de cada série por empresa e ambiente, como `PROD:1000`. Uma série pertence ao projeto que primeiro a semeia ou emite, libera ou reverte a partir dela, e somente as etapas desse projeto a alteram:
+
+- Em outro projeto, a etapa deixa a série como está. Os documentos dela recebem o status `not_owned`, uma semente para ela não é aplicada, uma reversão a ignora, e um aviso diz que a série pertence a outro projeto.
+- Quando o projeto dono de uma série é excluído, a série passa a pertencer ao próximo projeto que a usar. Uma série que foi revertida passa a pertencer ao próximo projeto que a semear.
+- Uma série criada antes de o seu espaço de trabalho ser atualizado para esta versão pertence ao primeiro projeto que a usar após a atualização.
 
 ## Configuração
 
@@ -38,18 +42,27 @@ Liberar retoma os números de documentos que falharam e que não serão apresent
 - Um número abaixo do número de outro documento permanece com o seu documento, com o status `not_tail`, e um aviso conta esses documentos. Apresentar esse documento de novo reutiliza o seu número; se ele nunca for apresentado novamente, o número dele é uma lacuna.
 - Um número igual ou abaixo da semente da série nunca é liberado.
 - Um documento sem número tem o status `not_issued`.
+- Se o último número da série [pode ter sido lançado](#números-que-podem-ter-sido-lançados), ele não é liberado: o documento o mantém, com o status `posted`, e um aviso conta esses documentos. Os documentos abaixo dele mantêm os seus, com o status `not_tail`.
 
 Libere os mesmos documentos toda vez que a etapa for executada: um número que permaneceu porque outros tinham números depois dele é liberado quando esses são liberados. Nunca libere um documento que possa ter sido lançado, nem um que falhou uma vez e foi lançado depois. Liberar não lê a tabela de valores iniciais.
 
 ### Reverter uma série
 
-Reverter devolve uma série ao sistema de onde ela veio. Ela lê apenas a **Tabela de valores iniciais**, em que `last_value` é o maior número que foi lançado. Todo número acima dele é anulado, com o status `voided`, e a série é removida, então ela não emite nada até receber uma semente de novo. Os números até `last_value` permanecem registrados.
+Reverter devolve uma série ao sistema de onde ela veio. Ela lê apenas a **Tabela de valores iniciais**, em que `last_value` é o maior número que foi lançado. Todo número acima dele é anulado, com o status `voided`, a menos que [possa ter sido lançado](#números-que-podem-ter-sido-lançados), e a série é removida, então ela não emite nada até receber uma semente de novo. Os números até `last_value` permanecem registrados.
+
+Um número acima de `last_value` que [pode ter sido lançado](#números-que-podem-ter-sido-lançados) não é anulado: ele permanece registrado com o status `posted`, e todo outro número abaixo dele permanece com o status `kept`. Um aviso nomeia o maior número mantido, e o sistema a que você devolve a série deve continuar a partir dele.
 
 - Um `last_value` em branco reverte a série até a sua semente.
 - Um `last_value` abaixo da semente da série é ignorado, com um aviso, porque a semente foi definida ou aumentada depois que o último número foi lançado.
 - Uma série que este espaço de trabalho não tem é ignorada.
 
 Pare toda execução que usa a série antes de revertê-la.
+
+### Números que podem ter sido lançados
+
+Liberar e reverter mantêm todo número que pode ter sido lançado, então nenhum número é dado duas vezes; um número que é mantido mas nunca lançado é uma lacuna. Um número pode ter sido lançado quando um lançamento em modo Ao vivo no [Registro de lançamentos](/pt-br/guides/connections/posting-register/) o carrega, ou quando um lançamento em modo Ao vivo que não carrega número e não foi rejeitado foi gravado ou atualizado em qualquer parte do espaço de trabalho depois que o número foi emitido.
+
+Para que a liberação e a reversão saibam quais números foram lançados, mantenha as colunas `series_key` e `number` da **Tabela de resultado** desta etapa na tabela que a etapa [Lançar documentos](/pt-br/reference/workflow-steps/export/post-documents/) lê. Cada lançamento dela então carrega o número do seu documento.
 
 ## Modo de lançamento
 
