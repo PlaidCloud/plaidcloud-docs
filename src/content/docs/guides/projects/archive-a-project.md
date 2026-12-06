@@ -120,6 +120,18 @@ The most serious items are listed first, and the window says so when there are m
 The result stays on the project until someone dismisses it, or a later import into the same project replaces it. Click **Dismiss Result** to remove it for everyone who can open the project; nothing in the project changes. Dismissing needs edit access to the project, and the project must not be locked.
 
 
+### Restoring Into a New Project
+
+
+A project restored into a new project keeps the archive's settings: the default document account, default table storage, time travel days and connection environment all come across, so steps whose file selectors say **Project Default** read the account the source project used without anyone setting it again. See [Setting a Default Document Account](/guides/projects/managing-projects/#setting-a-default-document-account).
+
+
+Where a setting in the archive can't be used here — a document account or connection environment this workspace doesn't have, or a table storage or time travel value that isn't valid — the project takes the usual default instead (no document account, the **Default** connection environment, **Standard** table storage, one day of time travel), and the import result lists the setting under **Warnings** so you know to pick one.
+
+
+Whatever state the source project was in when it was archived, the restored project arrives unlocked and ready to use.
+
+
 ### Importing Into an Existing Project
 
 

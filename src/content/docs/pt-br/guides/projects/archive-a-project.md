@@ -103,6 +103,14 @@ Os itens mais graves são listados primeiro, e a janela informa quando há mais 
 
 O resultado permanece no projeto até alguém dispensá-lo ou até uma importação posterior no mesmo projeto substituí-lo. Clique em **Dispensar resultado** para removê-lo para todos que podem abrir o projeto; nada no projeto é alterado. Dispensar exige acesso de edição ao projeto, e o projeto não pode estar bloqueado.
 
+### Restaurar em um novo projeto
+
+Um projeto restaurado em um novo projeto mantém as configurações do arquivo: a conta de documentos padrão, o armazenamento de tabelas padrão, os dias de viagem no tempo e o ambiente de conexão são todos trazidos, de modo que as etapas cujos seletores de arquivo indicam **Padrão do projeto** leem a conta que o projeto de origem usava sem que ninguém precise defini-la novamente. Consulte [Definir uma conta de documentos padrão](/pt-br/guides/projects/managing-projects/#definir-uma-conta-de-documentos-padrão).
+
+Quando uma configuração do arquivo não pode ser usada aqui — uma conta de documentos ou um ambiente de conexão que este espaço de trabalho não tem, ou um valor de armazenamento de tabelas ou de viagem no tempo que não é válido —, o projeto adota o padrão habitual (nenhuma conta de documentos, o ambiente de conexão **Default**, armazenamento de tabelas **Padrão**, um dia de viagem no tempo), e o resultado da importação lista a configuração em **Avisos** para que você saiba que precisa escolher uma.
+
+Seja qual for o estado do projeto de origem quando foi arquivado, o projeto restaurado chega desbloqueado e pronto para uso.
+
 ### Importar para um projeto existente
 
 Importar para um projeto que já existe adiciona a ele em vez de substituí-lo. Duas coisas decidem o que acontece quando o arquivo e o projeto têm o mesmo item.

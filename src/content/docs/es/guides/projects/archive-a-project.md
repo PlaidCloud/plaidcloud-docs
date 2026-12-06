@@ -121,6 +121,18 @@ Los elementos más graves aparecen primero, y la ventana lo indica cuando hay m�
 El resultado permanece en el proyecto hasta que alguien lo descarte o hasta que una importación posterior en el mismo proyecto lo reemplace. Haga clic en **Descartar resultado** para quitarlo para todos los que puedan abrir el proyecto; no cambia nada en el proyecto. Descartarlo requiere acceso de edición al proyecto, y el proyecto no debe estar bloqueado.
 
 
+### Restauración en un proyecto nuevo
+
+
+Un proyecto restaurado en un proyecto nuevo conserva la configuración del archivo: la cuenta de documentos predeterminada, el almacenamiento de tablas predeterminado, los días de viaje en el tiempo y el entorno de conexión se trasladan, de modo que los pasos cuyos selectores de archivos indican **Predeterminado del proyecto** leen la cuenta que usaba el proyecto de origen sin que nadie tenga que establecerla de nuevo. Consulte [Establecer una cuenta de documentos predeterminada](/es/guides/projects/managing-projects/#configuración-de-una-cuenta-de-documentos-predeterminada).
+
+
+Cuando una configuración del archivo no se puede usar aquí (una cuenta de documentos o un entorno de conexión que este espacio de trabajo no tiene, o un valor de almacenamiento de tablas o de viaje en el tiempo que no es válido), el proyecto adopta el valor predeterminado habitual (ninguna cuenta de documentos, el entorno de conexión **Default**, almacenamiento de tablas **Estándar** y un día de viaje en el tiempo), y el resultado de la importación enumera la configuración en **Advertencias** para que sepa que debe elegir una.
+
+
+Sea cual sea el estado del proyecto de origen cuando se archivó, el proyecto restaurado llega desbloqueado y listo para usar.
+
+
 ### Importación en un proyecto existente
 
 

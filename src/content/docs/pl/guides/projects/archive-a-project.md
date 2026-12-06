@@ -121,6 +121,18 @@ Najpoważniejsze elementy są wymienione jako pierwsze, a okno informuje, gdy je
 Wynik pozostaje przy projekcie, dopóki ktoś go nie odrzuci lub dopóki nie zastąpi go późniejszy import do tego samego projektu. Kliknij **Odrzuć wynik**, aby usunąć go dla wszystkich, którzy mogą otworzyć projekt; nic w projekcie się nie zmienia. Odrzucenie wymaga dostępu do edycji projektu, a projekt nie może być zablokowany.
 
 
+### Przywracanie do nowego projektu
+
+
+Projekt przywrócony do nowego projektu zachowuje ustawienia archiwum: domyślne konto dokumentów, domyślny magazyn tabel, liczba dni podróży w czasie i środowisko połączenia są przenoszone, więc kroki, w których selektory plików mają wartość **Ustawienie domyślne projektu**, odczytują konto używane przez projekt źródłowy bez konieczności ponownego ustawiania go przez kogokolwiek. Zobacz [Ustawianie domyślnego konta dokumentów](/pl/guides/projects/managing-projects/#ustawianie-domyślnego-konta-dokumentów).
+
+
+Gdy ustawienia z archiwum nie można tu użyć — konta dokumentów lub środowiska połączenia, których ten obszar roboczy nie ma, albo wartości magazynu tabel lub podróży w czasie, która jest nieprawidłowa — projekt przyjmuje zwykłą wartość domyślną (brak konta dokumentów, środowisko połączenia **Default**, magazyn tabel **Standardowy**, jeden dzień podróży w czasie), a wynik importu wymienia to ustawienie w sekcji **Ostrzeżenia**, abyś wiedział(a), że trzeba je wybrać.
+
+
+Niezależnie od stanu, w jakim projekt źródłowy był w chwili archiwizacji, przywrócony projekt jest odblokowany i gotowy do użycia.
+
+
 ### Importowanie do istniejącego projektu
 
 
