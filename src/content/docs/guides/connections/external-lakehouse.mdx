@@ -189,13 +189,13 @@ Grant these to the service principal, or to the user for a personal access token
 | Import files and documents (the `plaid_import` volume in the project's schema) | `CREATE VOLUME` on the schema, or `READ VOLUME` and `WRITE VOLUME` on a `plaid_import` volume an admin created |
 | Push a table from a workflow to a Databricks connection (the `plaid_export` volume in the target schema) | `USE CATALOG` and `USE SCHEMA` on the target, `MODIFY` on the target table (and `CREATE TABLE` on the schema when the step creates it), and `CREATE VOLUME` on the schema, or `READ VOLUME` and `WRITE VOLUME` on a `plaid_export` volume an admin created |
 
-A push stages each batch as a Parquet file in the volume and loads it with `COPY INTO`, with ANSI mode on, so a value that doesn't fit its column fails the step instead of becoming `NULL`. Without the volume grants, the push falls back to row-by-row `INSERT` statements, which are far slower, and the step warns and names the grants to add. On the `hive_metastore` catalog the push always runs row by row, with no warning.
+A push stages each batch as a Parquet file in the volume and loads it with `COPY INTO`, with ANSI mode on, so a value that doesn't fit its column fails the step instead of becoming `NULL`. Without the volume grants, the push falls back to row-by-row `INSERT` statements, which are far slower, and the step warns and names the grants to add. On the `hive_metastore` catalog the push always runs row by row, and the step warns that the catalog isn't in Unity Catalog and has no volume to stage it in.
 
 ## Databricks Behaviors to Know
 
 - **Importing files and documents needs the service principal.** On a warehouse attached by sign-in with no service principal (a SQL-only attach), an import stops and says a workspace admin needs to sign in with Databricks again to add one.
 - **Dashboards re-register once after the upgrade.** Each Databricks dashboard connection is registered again once with the PlaidCloud User-Agent. You don't need to do anything.
-- **Removing a warehouse can't revoke a sign-in at Databricks.** Databricks documents no way to revoke the sign-in token PlaidCloud holds for a person. PlaidCloud deletes its copy and, when each is the only one, the service principal's secret and a personal access token, but a sign-in token itself stays valid at Databricks. PlaidCloud doesn't delete the service principal it created; delete it in Databricks. To end sign-ins, remove the `PlaidCloud` app connection under **Account console > Settings > App connections**.
+- **Removing a warehouse can't revoke a person's sign-in at Databricks.** Databricks has no way to revoke the sign-in token PlaidCloud holds for a person, so PlaidCloud deletes its stored sign-ins and clears the credential its dashboards stored for the warehouse, and the token itself stays valid at Databricks. To end sign-ins, remove the `PlaidCloud` app connection under **Account console > Settings > App connections**. PlaidCloud also tries to remove the service principal it created. When it still holds the sign-in of the administrator who set the warehouse up, it deletes the service principal. Otherwise it deletes the principal's OAuth secret when that is the principal's only active secret, and the principal stays, so delete it in Databricks. A personal access token is deleted when it is the user's only token. When PlaidCloud can't finish, the warehouse is still removed, and a warning says what to do by hand in Databricks. If another PlaidCloud workspace signs in to the same Databricks account as the same principal, PlaidCloud leaves that access in place, deletes its own stored sign-ins for this workspace, and says which service principal it created.
 
 ## Manage Warehouses
 
@@ -228,7 +228,7 @@ For anything else, select a warehouse and choose from the ⋯ at the start of it
 
 <Aside type="note">A change, such as a new warehouse, a new default, a new name, or disabling one, takes a few minutes to reach your workspace. Each workspace runs isolated from the others and picks up configuration changes on its own, so until the change arrives the warehouse shows **Switching…**, and a new warehouse can't be used by projects yet. The list checks again every few seconds for up to 10 minutes, then shows **Still landing — refresh later.** If the change still hasn't arrived after an hour, contact PlaidCloud support.</Aside>
 
-When you remove a warehouse, PlaidCloud revokes its credential in your account and deletes its copy. On Snowflake that includes every sign-in and the service identity. On Databricks it includes the service principal's secret, but not people's sign-ins (see [Databricks Behaviors to Know](#databricks-behaviors-to-know)). Your data stays in your warehouse. If the credential can't be revoked, PlaidCloud tells you to revoke it in your account yourself.
+When you remove a warehouse, PlaidCloud revokes its credential in your account and deletes its copy. On Snowflake that includes every sign-in and the service identity. On Databricks it includes the service principal or its secret, and a personal access token, but not people's sign-ins at Databricks (see [Databricks Behaviors to Know](#databricks-behaviors-to-know)). Your data stays in your warehouse. If the credential can't be revoked, PlaidCloud tells you to revoke it in your account yourself.
 
 ### Run a Sample
 
@@ -334,6 +334,8 @@ Dashboards work over both engines.
 
 - **Databricks** — dashboards connect through the Databricks driver, with the service principal's OAuth credentials (or a personal access token). On a warehouse attached by [sign-in](#sign-in-with-snowflake-or-databricks), each viewer's dashboard runs with their own Databricks identity.
 - **Snowflake** — dashboards connect with the warehouse's service user and key pair. On a warehouse attached by [sign-in](#sign-in-with-snowflake-or-databricks), each viewer's dashboard runs with their own Snowflake identity instead. A project's dashboard is set up when the project is created or published.
+
+A dashboard dataset on a Unity Catalog metric view reads its measures as metrics. See [Databricks Metric Views](/guides/dashboards/example-metrics/#databricks-metric-views).
 
 ## Have PlaidCloud Register a Warehouse for You
 

@@ -31,6 +31,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 - [Tworzenie połączenia i zarządzanie nim](/pl/guides/connections/create-connection/) — tworzenie, edycja, testowanie i kontrola dostępu do połączenia oraz konfiguracja dla poszczególnych środowisk.
 - [Używanie własnej hurtowni danych](/pl/guides/connections/external-lakehouse/) — samodzielne podłączenie własnej hurtowni Snowflake lub Databricks, logowanie własną tożsamością, zarządzanie kilkoma hurtowniami i podgląd kosztu każdego uruchomienia.
+- [Połączenie Databricks](/pl/guides/connections/databricks/) — połączenie przepływów pracy z Databricks za pomocą podmiotu usługi, tokenu lub logowania do Databricks każdej osoby oraz podgląd tego, kto działa w czyim imieniu, jakie uprawnienia nadać i co robi Rozłącz.
 - [Połączenie PlaidCloud Git](/pl/guides/connections/plaidcloud-git/) — połączenie z własnym zarządzanym serwerem Git obszaru roboczego bez adresu serwera i poświadczeń oraz automatyzacja kompilacji aplikacji Panel na jego podstawie.
 - [Klonowanie połączenia](/pl/guides/connections/clone-connection/) — duplikowanie istniejącego połączenia dla nowego środowiska lub tenanta.
 - [Data Foundation: Common Finance Model](/pl/guides/projects/data-foundation/) — Common Finance Model łączy dane ERP z wielu systemów i instancji ERP w jeden model z jednym planem kont, jednym zestawem jednostek i jedną walutą raportowania, który odczytują raporty, metryki i asystenci AI.

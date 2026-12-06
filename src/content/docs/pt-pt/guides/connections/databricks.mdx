@@ -1,0 +1,116 @@
+---
+title: Ligação Databricks
+description: Ligue fluxos de trabalho ao Databricks com um service principal, um token de acesso pessoal ou o início de sessão Databricks de cada pessoa, e veja quem atua como quem, que concessões atribuir, como se comportam os catálogos e as etiquetas do Unity Catalog e o que faz Desligar.
+sidebar:
+  order: 3
+editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/connections/databricks.mdx
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Uma **ligação Databricks** permite que passos de fluxo de trabalho como **Importar: Tabelas de bases de dados externas** e **Exportar: Tabelas externas** leiam do Unity Catalog e escrevam nele. É distinta de [Utilizar o seu próprio data warehouse](/pt-pt/guides/connections/external-lakehouse/), que guarda no Databricks as tabelas de projeto de uma área de trabalho.
+
+## Criar a ligação
+
+Crie-a como descrito em [Criar e gerir uma ligação](/pt-pt/guides/connections/create-connection/), escolhendo **Databricks**. No editor, introduza:
+
+| Campo | O que introduzir |
+|---|---|
+| **Anfitrião ou endereço IP da base de dados** | O Server Hostname dos detalhes de ligação do seu SQL warehouse no Databricks. |
+| **Caminho HTTP** | O caminho dos mesmos detalhes de ligação. |
+| **Base de dados** | O catálogo no Unity Catalog ao qual ligar. Consulte [Catálogos](#catálogos). |
+| **Esquema inicial** | O esquema predefinido aberto dentro do catálogo. |
+| **Autenticação** | Como o PlaidCloud inicia sessão. Consulte [Autenticação](#autenticação). |
+
+## Autenticação
+
+| **Autenticação** | Campos | Tudo se liga como |
+|---|---|---|
+| **Token de acesso pessoal** | No Databricks, crie um token para um utilizador com as concessões abaixo. Cole o token em **Segredo OAuth ou token**. Expira na sua data e a ligação deixa de funcionar até adicionar um novo. | O utilizador do token. |
+| **Principal de serviço OAuth M2M** (a predefinição) | No Databricks, crie um service principal com as concessões abaixo e um segredo OAuth para o mesmo. **ID da aplicação** é o ID da aplicação (cliente) do service principal e **Segredo OAuth ou token** é o respetivo segredo OAuth. | O service principal. |
+| **Iniciar sessão com o Databricks (U2M)** | **ID do cliente da aplicação OAuth** e, opcionalmente, um service principal. Consulte [Iniciar sessão com o Databricks](#iniciar-sessão-com-o-databricks). | Cada pessoa, com o seu próprio início de sessão Databricks, exceto quando ninguém está a atuar. Consulte [Quem atua como quem](#quem-atua-como-quem). |
+
+## Iniciar sessão com o Databricks
+
+### Configuração
+
+1. Como administrador da conta Databricks, abra **Settings > App connections** na consola da conta e adicione uma ligação de aplicação OAuth. Todos os inícios de sessão no Databricks que o PlaidCloud faz utilizam um único URL de redirecionamento, que um administrador da área de trabalho pode copiar da caixa de diálogo **Adicionar armazém de dados** em **Gerir data warehouses**. O PlaidCloud pede o âmbito `sql` e `offline_access`. Deixe **Generate a client secret** desativado, porque o PlaidCloud inicia sessão com PKCE e não envia nenhum segredo do cliente. A ligação de aplicação `PlaidCloud` que criou para [Utilizar o seu próprio data warehouse](/pt-pt/guides/connections/external-lakehouse/#iniciar-sessão-com-o-databricks) também funciona. Copie o ID do cliente da aplicação.
+2. Crie a ligação, defina **Autenticação** como **Iniciar sessão com o Databricks (U2M)**, preencha o anfitrião, o **Caminho HTTP**, a base de dados e o esquema, e introduza o ID do cliente em **ID do cliente da aplicação OAuth**. Guarde-a. O editor permanece aberto depois de a guardar para que possa iniciar sessão.
+3. Opcionalmente, introduza **ID do cliente do principal de serviço (opcional)** e **Segredo do principal de serviço (opcional)**, ambos ou nenhum. Os fluxos de trabalho, agendados ou iniciados manualmente, são executados sem ninguém com sessão iniciada, pelo que se ligam como este service principal. Consulte [Quem atua como quem](#quem-atua-como-quem). Sem um, essas execuções são recusadas.
+4. Escolha **Iniciar sessão com o Databricks**, inicie sessão no Databricks e aprove. O editor passa então a indicar **Sessão iniciada como** e o seu nome de utilizador do Databricks.
+
+Se alterou alguma coisa no editor desde a última gravação, **Iniciar sessão com o Databricks** indica **Atualize primeiro a ligação e, em seguida, inicie sessão.**
+
+O service principal é guardado com a ligação e o seu segredo nunca é carregado de volta para o formulário. Deixe ambos os campos do service principal em branco para manter o service principal guardado.
+
+### Quem inicia sessão
+
+- **O primeiro início de sessão** liga a ligação para todos. Só o seu proprietário ou um administrador da área de trabalho o pode fazer, e também inicia a sessão dessa pessoa. Até lá, as outras pessoas veem **Esta ligação ainda não está ligada. Primeiro inicia sessão o proprietário ou um administrador da área de trabalho.**
+- **Depois disso,** quem pode utilizar a ligação escolhe **Iniciar sessão com o Databricks** para iniciar sessão como si próprio. Até o fazer, o editor indica **Não tem sessão iniciada. Inicie sessão com o Databricks para utilizar esta ligação.**
+- **Voltar a ligar para todos** destina-se ao proprietário ou a um administrador da área de trabalho. Pede-lhe que confirme e depois inicia novamente a sessão da ligação, substituindo o respetivo início de sessão. Todas as pessoas que iniciaram sessão a título pessoal têm de iniciar sessão novamente. Um service principal introduzido ao mesmo tempo substitui o guardado.
+
+O início de sessão de uma ligação pertence a um ambiente. Um ambiente sem início de sessão próprio utiliza o do ambiente predefinido. Consulte [Ambientes](/pt-pt/guides/connections/create-connection/).
+
+O início de sessão de uma pessoa só funciona para a área de trabalho do Databricks em que iniciou sessão. Se alterar o anfitrião da ligação, inicie novamente a sessão para todos e volte a introduzir o service principal.
+
+## Quem atua como quem
+
+Numa ligação que utiliza **Iniciar sessão com o Databricks (U2M)**:
+
+| Trabalho | Liga-se como |
+|---|---|
+| Algo que uma pessoa está a fazer: pré-visualizar ou testar no editor, executar uma consulta, um chat do Weave ou um cliente MCP com sessão iniciada como essa pessoa | O próprio início de sessão Databricks dessa pessoa. Uma pessoa que não tenha iniciado sessão é recusada com *A ligação NAME não conseguiu iniciar sessão no Databricks* e nunca recebe o service principal. |
+| Trabalho que ninguém está a fazer: fluxos de trabalho, agendados ou iniciados manualmente, e os passos, UDFs e tarefas que executam, e a conta própria de um projeto ou de um agente | O service principal da ligação, com sessão iniciada com o seu segredo OAuth. Sem nenhum, o trabalho é recusado com *A ligação NAME não conseguiu iniciar sessão no Databricks: Nobody is signed in to run this, and the connection has no service principal for workflows. Add one to the connection.* |
+
+Um pedido que o PlaidCloud não consiga associar a uma pessoa também é recusado, em vez de ser executado como o service principal.
+
+Uma ligação com **Principal de serviço OAuth M2M** ou **Token de acesso pessoal** liga-se como essa única identidade para tudo.
+
+## Concessões mínimas para o service principal
+
+Dê ao service principal apenas o que o seu trabalho exige. O PlaidCloud não o cria nem o altera para uma ligação, pelo que não precisa de nenhuma função de administrador. As pessoas que iniciam sessão utilizam os seus próprios privilégios do Databricks, não os do service principal.
+
+| Para | Conceder |
+|---|---|
+| Utilizar o SQL warehouse | `CAN_USE` no SQL warehouse que **Caminho HTTP** indica |
+| Ler tabelas | `USE CATALOG` no catálogo, e `USE SCHEMA` e `SELECT` nos esquemas e nas tabelas que um passo lê |
+| Enviar uma tabela | Os privilégios de [Privilégios mínimos do Databricks](/pt-pt/guides/connections/external-lakehouse/#privilégios-mínimos-do-databricks), na linha para enviar uma tabela de um fluxo de trabalho para uma ligação Databricks |
+
+Sem as concessões sobre o volume, um envio é feito linha a linha e o passo emite um aviso e indica as concessões a adicionar.
+
+## Catálogos
+
+**Base de dados** é obrigatória no editor de ligações. Uma ligação guardada com ela em branco, por exemplo uma criada através da API, utiliza o catálogo em que a sua sessão do Databricks abre, que pode ser `hive_metastore`. Um catálogo que introduza prevalece sempre.
+
+No `hive_metastore`, um envio é feito linha a linha, e o passo avisa que a exportação foi feita linha a linha porque o catálogo não está no Unity Catalog e não tem nenhum volume onde a colocar em stage.
+
+## Etiquetas do Unity Catalog
+
+Quando **Importar: Tabelas de bases de dados externas** lê tabelas de um esquema do Unity Catalog, lê as respetivas etiquetas e as das suas colunas quando as tabelas do passo são listadas e, de cada vez que o passo é executado, escreve as etiquetas que leu nessa altura como descrições na tabela importada e nas suas colunas. Uma etiqueta alterada no Databricks aparece depois de as tabelas serem listadas novamente. Uma etiqueta com valor lê-se `name=value`, uma etiqueta sem valor lê-se `name` e várias são unidas por vírgulas, pelo que `pii=email, owner=finance` é uma só descrição.
+
+Uma tabela ou coluna sem etiquetas mantém a sua descrição. Uma etiqueta que não possa ser lida, como no `hive_metastore`, que não tem etiquetas, nunca interrompe a importação.
+
+## Enviar structs, arrays e mapas
+
+Uma tabela enviada para o Databricks mantém as suas colunas `STRUCT`, `ARRAY` e `MAP`: os valores seguem como texto JSON e o Databricks interpreta-os no tipo da coluna, incluindo, em computação que suporte `DESCRIBE TABLE EXTENDED … AS JSON`, campos de struct cujos nomes contêm espaços ou vírgulas. Um valor que não possa ser interpretado faz o passo falhar, em vez de ser carregado como `NULL`.
+
+## Desligar
+
+| Escolha | Quem | O que faz |
+|---|---|---|
+| **Desligar** | Qualquer pessoa com sessão iniciada na ligação | O PlaidCloud esquece o seu início de sessão nesta ligação. Inicie sessão novamente para a utilizar. |
+| **Desligar para todos** | O proprietário ou um administrador da área de trabalho | O PlaidCloud esquece todos os inícios de sessão nesta ligação, e os fluxos de trabalho deixam de utilizar o respetivo service principal. Inicie sessão novamente para a voltar a ligar. A ligação mantém para essa altura o ID do cliente e o segredo do service principal. |
+
+Cada uma pede-lhe que confirme. Num ambiente que utiliza o início de sessão do ambiente predefinido, **Desligar para todos** indica que deve desligá-lo aí.
+
+Nada muda no Databricks. O Databricks não consegue revogar o token de início de sessão que o PlaidCloud detém para uma pessoa, pelo que o PlaidCloud elimina a sua própria cópia. Para terminar todos os inícios de sessão, remova a ligação da aplicação OAuth na consola da sua conta Databricks. Para retirar o service principal, elimine o respetivo segredo ou o principal no Databricks.
+
+Eliminar a ligação, ou alterar a sua **Autenticação** de **Iniciar sessão com o Databricks (U2M)** para outra opção, também elimina a cópia do PlaidCloud dos respetivos inícios de sessão. Um [clone](/pt-pt/guides/connections/clone-connection/) mantém o service principal, mas não os inícios de sessão, pelo que tem de iniciar sessão novamente. Uma ligação eliminada que restaure volta sem os respetivos inícios de sessão, sem o segredo do service principal e sem a sua escolha de **Autenticação**. Escolha novamente **Iniciar sessão com o Databricks (U2M)** e inicie sessão.
+
+<Aside type="note">Remover um warehouse que associou com **Utilizar o seu próprio data warehouse** é diferente. Consulte [Remover um warehouse](/pt-pt/guides/connections/external-lakehouse/#gerir-data-warehouses).</Aside>
+
+## Ver também
+
+- [Utilizar o seu próprio data warehouse](/pt-pt/guides/connections/external-lakehouse/)
+- [Referência do conector Azure Databricks](/pt-pt/reference/connectors/databases/azure-databricks/)
+- [Vistas de indicadores do Databricks](/pt-pt/guides/dashboards/example-metrics/#vistas-de-indicadores-do-databricks) nos painéis de controlo

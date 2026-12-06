@@ -1,0 +1,116 @@
+---
+title: Databricks 连接
+description: 使用服务主体、个人访问令牌或每个人自己的 Databricks 登录，将工作流连接到 Databricks，并了解谁以谁的身份运行、需要授予哪些权限、目录和 Unity Catalog 标签的行为方式，以及断开连接会做什么。
+sidebar:
+  order: 3
+editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/connections/databricks.mdx
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**Databricks 连接**让**导入：外部数据库表**和**导出：外部表**等工作流步骤可以读取和写入 Unity Catalog。它与[使用您自己的数据仓库](/zh-cn/guides/connections/external-lakehouse/)是分开的，后者将工作区自己的项目表存储在 Databricks 中。
+
+## 创建连接
+
+按照[创建和管理连接](/zh-cn/guides/connections/create-connection/)中的说明创建，并选择 **Databricks**。在编辑器中输入：
+
+| 字段 | 填写内容 |
+|---|---|
+| **数据库主机或 IP 地址** | Databricks 中 SQL 仓库连接详细信息里的 Server Hostname。 |
+| **HTTP 路径** | 同一连接详细信息中的路径。 |
+| **数据库** | 要连接的 Unity Catalog 中的目录。请参阅[目录](#目录)。 |
+| **初始架构** | 在该目录中默认打开的架构。 |
+| **身份验证** | PlaidCloud 的登录方式。请参阅[身份验证](#身份验证)。 |
+
+## 身份验证
+
+| **身份验证** | 字段 | 一切均以此身份连接 |
+|---|---|---|
+| **个人访问令牌** | 在 Databricks 中，为具有下列授权的用户创建令牌。将其粘贴到 **OAuth 密文或令牌**。令牌到期后连接将停止工作，直到您添加新令牌。 | 令牌所属的用户。 |
+| **OAuth M2M 服务主体**（默认） | 在 Databricks 中，创建具有下列授权的服务主体，并为其创建 OAuth 密文。**应用程序 ID** 是服务主体的应用程序（客户端）ID，**OAuth 密文或令牌**是其 OAuth 密文。 | 服务主体。 |
+| **使用 Databricks 登录 (U2M)** | **OAuth 应用客户端 ID**，以及可选的服务主体。请参阅[使用 Databricks 登录](#使用-databricks-登录)。 | 每个人，使用其自己的 Databricks 登录，无人操作时除外。请参阅[谁以谁的身份运行](#谁以谁的身份运行)。 |
+
+## 使用 Databricks 登录
+
+### 设置
+
+1. 以 Databricks 账户管理员身份，在账户控制台中打开 **Settings > App connections** 并添加一个 OAuth 应用连接。PlaidCloud 进行的每次 Databricks 登录都使用同一个重定向 URL，工作区管理员可以从**管理数据仓库**中的**添加 Warehouse** 对话框复制它。PlaidCloud 请求 `sql` 范围和 `offline_access`。请将 **Generate a client secret** 保持关闭，因为 PlaidCloud 使用 PKCE 登录，不发送客户端密文。您为[使用您自己的数据仓库](/zh-cn/guides/connections/external-lakehouse/#使用-databricks-登录)创建的 `PlaidCloud` 应用连接也可使用。复制该应用的客户端 ID。
+2. 创建连接，将**身份验证**设置为**使用 Databricks 登录 (U2M)**，填写主机、**HTTP 路径**、数据库和架构，并在 **OAuth 应用客户端 ID** 中输入客户端 ID。保存。保存后编辑器保持打开，以便您登录。
+3. 可选：输入**服务主体客户端 ID（可选）** 和**服务主体密文（可选）**，两者都填或都不填。工作流无论是按计划运行还是手动启动，运行时都无人登录，因此它们以此服务主体的身份连接。请参阅[谁以谁的身份运行](#谁以谁的身份运行)。没有服务主体时，这些运行会被拒绝。
+4. 选择**使用 Databricks 登录**，在 Databricks 登录并批准。编辑器随后会显示 **已登录为** 和您的 Databricks 用户名。
+
+如果自上次保存以来您在编辑器中更改了任何内容，**使用 Databricks 登录**会提示**请先更新连接，然后再登录。**
+
+服务主体与连接一起保存，其密文绝不会重新加载回表单。将两个服务主体字段都留空即可保留已保存的服务主体。
+
+### 谁来登录
+
+- **第一次登录**会为所有人连接该连接。只有其所有者或工作区管理员可以进行，同时也会让该用户登录。在此之前，其他人会看到 **此连接尚未连通。需要先由其所有者或工作区管理员登录。**
+- **此后**，任何有权使用该连接的人都可以选择**使用 Databricks 登录**，以自己的身份登录。在他们登录之前，编辑器会显示**您尚未登录。请使用 Databricks 登录以使用此连接。**
+- **为所有人重新连接**供所有者或工作区管理员使用。它会请您确认，然后重新登录该连接，替换其登录。所有以个人身份登录的人都必须重新登录。同时输入的服务主体会替换已保存的服务主体。
+
+连接的登录属于某一个环境。没有自己登录的环境会使用默认环境的登录。请参阅[环境](/zh-cn/guides/connections/create-connection/)。
+
+个人的登录只对其登录的那个 Databricks 工作区有效。如果更改了连接的主机，请为所有人重新登录，并再次输入服务主体。
+
+## 谁以谁的身份运行
+
+在使用**使用 Databricks 登录 (U2M)** 的连接上：
+
+| 工作 | 连接身份 |
+|---|---|
+| 某人正在进行的操作：在编辑器中预览或测试、运行查询、Weave 聊天，或以其身份登录的 MCP 客户端 | 该人自己的 Databricks 登录。未登录的人会被拒绝，并提示 *连接 NAME 无法登录 Databricks*，绝不会被交给服务主体。 |
+| 无人进行的工作：工作流（无论按计划运行还是手动启动）及其运行的步骤、UDF 和作业，以及项目或代理自己的账户 | 连接的服务主体，使用其 OAuth 密文登录。没有服务主体时，工作会被拒绝，并提示 *连接 NAME 无法登录 Databricks：Nobody is signed in to run this, and the connection has no service principal for workflows. Add one to the connection.* |
+
+PlaidCloud 无法关联到某个人的请求同样会被拒绝，而不是以服务主体身份运行。
+
+使用 **OAuth M2M 服务主体**或**个人访问令牌**的连接，所有操作都以那一个身份连接。
+
+## 服务主体的最低权限
+
+只给服务主体授予其工作所需的权限。PlaidCloud 不会为连接创建或更改它，因此它不需要管理员角色。登录的人使用其自己的 Databricks 权限，而不是服务主体的权限。
+
+| 目的 | 授权 |
+|---|---|
+| 使用 SQL 仓库 | 对 **HTTP 路径**所指定的 SQL 仓库的 `CAN_USE` |
+| 读取表 | 对目录的 `USE CATALOG`，以及对步骤读取的架构和表的 `USE SCHEMA` 和 `SELECT` |
+| 推送表 | [Databricks 最低权限](/zh-cn/guides/connections/external-lakehouse/#databricks-最低权限)中列出的权限，见将表从工作流推送到 Databricks 连接的那一行 |
+
+没有卷权限时，推送会逐行进行，步骤会发出警告并指明需要添加的权限。
+
+## 目录
+
+**数据库**在连接编辑器中是必填项。保存时将其留空的连接（例如通过 API 创建的连接）会使用其 Databricks 会话打开时所在的目录，可能是 `hive_metastore`。您输入的目录始终优先。
+
+在 `hive_metastore` 上，推送会逐行运行，步骤会警告已逐行导出，因为该目录不在 Unity Catalog 中，没有可用于暂存的卷。
+
+## Unity Catalog 标签
+
+**导入：外部数据库表**从 Unity Catalog 架构读取表时，会读取它们的标签以及其列上的标签，并在每次步骤运行时将当时读取到的标签写为导入表及其列的说明。在 Databricks 中更改的标签会在再次列出这些表后出现。带值的标签读作 `name=value`，不带值的标签读作 `name`，多个标签以逗号连接，因此 `pii=email, owner=finance` 是一条说明。
+
+没有标签的表或列会保留其说明。无法读取的标签（例如没有标签的 `hive_metastore`）绝不会中断导入。
+
+## 推送结构体、数组和映射
+
+推送到 Databricks 的表会保留其 `STRUCT`、`ARRAY` 和 `MAP` 列：值以 JSON 文本形式发送，由 Databricks 解析为该列的类型，包括（在支持 `DESCRIBE TABLE EXTENDED … AS JSON` 的计算资源上）字段名称含空格或逗号的结构体字段。无法解析的值会使步骤失败，而不是作为 `NULL` 加载。
+
+## 断开连接
+
+| 选择 | 谁 | 作用 |
+|---|---|---|
+| **断开连接** | 在该连接上已登录的任何人 | PlaidCloud 会忘记您在此连接上的登录。再次登录即可使用。 |
+| **为所有人断开连接** | 所有者或工作区管理员 | PlaidCloud 会忘记此连接上的每个登录，工作流也不再使用其服务主体。再次登录即可重新连接。连接会保留服务主体的客户端 ID 和密文以备此时使用。 |
+
+每个操作都会请您确认。在使用默认环境登录的环境中，**为所有人断开连接**会提示在默认环境中断开。
+
+Databricks 中不会有任何变化。Databricks 无法撤销 PlaidCloud 为某人持有的登录令牌，因此 PlaidCloud 会删除其自己的副本。要终止所有登录，请在 Databricks 账户控制台中移除该 OAuth 应用连接。要停用服务主体，请在 Databricks 中删除其密文或该主体。
+
+删除连接，或将其**身份验证**从**使用 Databricks 登录 (U2M)** 改为其他方式，也会删除 PlaidCloud 持有的其登录副本。[克隆](/zh-cn/guides/connections/clone-connection/)会保留服务主体但不保留登录，因此请重新登录。还原已删除的连接时，它会没有其登录、服务主体密文和**身份验证**选择。请再次选择**使用 Databricks 登录 (U2M)** 并登录。
+
+<Aside type="note">移除您通过**使用您自己的数据仓库**挂接的数据仓库则不同。请参阅[移除数据仓库](/zh-cn/guides/connections/external-lakehouse/#管理数据仓库)。</Aside>
+
+## 另请参阅
+
+- [使用您自己的数据仓库](/zh-cn/guides/connections/external-lakehouse/)
+- [Azure Databricks 连接器参考](/zh-cn/reference/connectors/databases/azure-databricks/)
+- 仪表板中的 [Databricks 指标视图](/zh-cn/guides/dashboards/example-metrics/#databricks-指标视图)

@@ -6,7 +6,7 @@ sidebar:
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/connectors/databases/azure-databricks.md
 ---
 
-**Azure Databricks** łączy Apache Spark, Delta Lake i zarządzane środowisko notatników na platformie Microsoft Azure. Użyj tego konektora, aby odczytywać i zapisywać tabele w obszarze roboczym Databricks z przepływów pracy PlaidCloud. Uwierzytelnianie korzysta z osobistego tokenu dostępu lub jednostki usługi; adres URL obszaru roboczego i ścieżka HTTP wskazują docelowy magazyn SQL.
+**Azure Databricks** łączy Apache Spark, Delta Lake i zarządzane środowisko notatników na platformie Microsoft Azure. Użyj tego konektora, aby odczytywać i zapisywać tabele w obszarze roboczym Databricks z przepływów pracy PlaidCloud. Uwierzytelnianie korzysta z osobistego tokenu dostępu, podmiotu usługi (OAuth M2M) lub logowania do Databricks każdej osoby (OAuth U2M), jak opisuje [Połączenie Databricks](/pl/guides/connections/databricks/). Adres URL obszaru roboczego i ścieżka HTTP wskazują docelowy magazyn SQL.
 
 ## Dokumentacja producenta
 [Dokumentacja Azure Databricks](https://learn.microsoft.com/en-us/azure/databricks/).

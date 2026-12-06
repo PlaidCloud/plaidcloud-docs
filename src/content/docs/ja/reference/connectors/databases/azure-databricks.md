@@ -6,7 +6,7 @@ sidebar:
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/connectors/databases/azure-databricks.md
 ---
 
-**Azure Databricks**は、Apache Spark、Delta Lake、マネージドノートブック環境をMicrosoft Azure上で組み合わせたものです。このコネクターを使用すると、PlaidCloudのワークフローからDatabricksワークスペースのテーブルを読み書きできます。認証には個人用アクセストークンまたはサービスプリンシパルを使用します。ワークスペースURLとHTTPパスで、対象のSQLウェアハウスを指定します。
+**Azure Databricks**は、Apache Spark、Delta Lake、マネージドノートブック環境をMicrosoft Azure上で組み合わせたものです。このコネクターを使用すると、PlaidCloudのワークフローからDatabricksワークスペースのテーブルを読み書きできます。認証には、個人用アクセストークン、サービスプリンシパル（OAuth M2M）、または利用する人それぞれの Databricks サインイン（OAuth U2M）を使用します。詳しくは [Databricks 接続](/ja/guides/connections/databricks/)を参照してください。ワークスペースURLとHTTPパスで、対象のSQLウェアハウスを指定します。
 
 ## 上流のドキュメント
 [Azure Databricksのドキュメント](https://learn.microsoft.com/en-us/azure/databricks/)。

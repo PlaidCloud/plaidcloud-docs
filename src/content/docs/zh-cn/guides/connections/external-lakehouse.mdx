@@ -190,13 +190,13 @@ PlaidCloud 在签发令牌时会请求 `all-apis` 范围。
 | 导入文件和文档（项目架构中的 `plaid_import` 卷） | 架构上的 `CREATE VOLUME`，或管理员创建的 `plaid_import` 卷上的 `READ VOLUME` 和 `WRITE VOLUME` |
 | 将表从工作流推送到 Databricks 连接（目标架构中的 `plaid_export` 卷） | 目标上的 `USE CATALOG` 和 `USE SCHEMA`，目标表上的 `MODIFY`（步骤创建该表时还需架构上的 `CREATE TABLE`），以及架构上的 `CREATE VOLUME`，或管理员创建的 `plaid_export` 卷上的 `READ VOLUME` 和 `WRITE VOLUME` |
 
-推送会将每个批次作为 Parquet 文件暂存到卷中，并在开启 ANSI 模式的情况下用 `COPY INTO` 加载，因此无法放入其列的值会使步骤失败，而不是变成 `NULL`。没有卷授权时，推送会退回到逐行 `INSERT` 语句，速度要慢得多，步骤会发出警告并指明需要添加的授权。在 `hive_metastore` 目录上，推送始终逐行运行，且不会发出警告。
+推送会将每个批次作为 Parquet 文件暂存到卷中，并在开启 ANSI 模式的情况下用 `COPY INTO` 加载，因此无法放入其列的值会使步骤失败，而不是变成 `NULL`。没有卷授权时，推送会退回到逐行 `INSERT` 语句，速度要慢得多，步骤会发出警告并指明需要添加的授权。在 `hive_metastore` 目录上，推送始终逐行运行，步骤会警告该目录不在 Unity Catalog 中，没有可用于暂存的卷。
 
 ## Databricks 须知事项
 
 - **导入文件和文档需要服务主体。** 在通过登录挂接且没有服务主体的数据仓库（仅 SQL 挂接）上，导入会停止，并提示需要工作区管理员再次使用 Databricks 登录以添加服务主体。
 - **仪表板会在升级后重新注册一次。** 每个 Databricks 仪表板连接会使用 PlaidCloud 的 User-Agent 重新注册一次。您无需执行任何操作。
-- **移除数据仓库无法在 Databricks 撤销登录。** Databricks 没有文档说明如何撤销 PlaidCloud 为某人持有的登录令牌。PlaidCloud 会删除其副本，并在各自为唯一时删除服务主体的密文和个人访问令牌，但登录令牌本身在 Databricks 仍然有效。PlaidCloud 不会删除其创建的服务主体，请在 Databricks 中删除。要终止登录，请在 **Account console > Settings > App connections** 下移除 `PlaidCloud` 应用连接。
+- **移除数据仓库无法在 Databricks 撤销某人的登录。** Databricks 无法撤销 PlaidCloud 为某人持有的登录令牌，因此 PlaidCloud 会删除其存储的登录，并清除其仪表板为该数据仓库存储的凭据，而令牌本身在 Databricks 仍然有效。要终止登录，请在 **Account console > Settings > App connections** 下移除 `PlaidCloud` 应用连接。PlaidCloud 还会尝试移除其创建的服务主体。当它仍持有设置该数据仓库的管理员的登录时，会删除该服务主体。否则，当该密文是服务主体仅有的有效密文时，会删除该密文，而服务主体会保留，请在 Databricks 中删除。个人访问令牌是用户唯一的令牌时会被删除。当 PlaidCloud 无法完成时，数据仓库仍会被移除，并会通过警告说明需要在 Databricks 中手动做什么。如果另一个 PlaidCloud 工作区以同一个主体登录同一个 Databricks 账户，PlaidCloud 会保留该访问权限，删除其为此工作区存储的登录，并说明它创建的是哪个服务主体。
 
 ## 管理数据仓库
 
@@ -229,7 +229,7 @@ PlaidCloud 在签发令牌时会请求 `all-apis` 范围。
 
 <Aside type="note">更改（例如新增数据仓库、新的默认值、新名称或停用某个数据仓库）需要几分钟才能到达您的工作区。每个工作区相互隔离运行，并自行获取配置更改，因此在更改到达之前，该数据仓库会显示**正在切换…**，新数据仓库也暂时无法被项目使用。列表会每隔几秒重新检查一次，最长 10 分钟，之后显示**仍在生效中 — 请稍后刷新。** 如果一小时后更改仍未到达，请联系 PlaidCloud 支持人员。</Aside>
 
-移除数据仓库时，PlaidCloud 会撤销其在您账户中的凭据并删除其副本。在 Snowflake 上，这包括所有登录和服务身份。在 Databricks 上，这包括服务主体的密文，但不包括人员的登录（请参阅 [Databricks 须知事项](#databricks-须知事项)）。您的数据仍保留在您的数据仓库中。如果无法撤销凭据，PlaidCloud 会告知您自行在账户中撤销。
+移除数据仓库时，PlaidCloud 会撤销其在您账户中的凭据并删除其副本。在 Snowflake 上，这包括所有登录和服务身份。在 Databricks 上，这包括服务主体或其密文以及个人访问令牌，但不包括人员在 Databricks 的登录（请参阅 [Databricks 须知事项](#databricks-须知事项)）。您的数据仍保留在您的数据仓库中。如果无法撤销凭据，PlaidCloud 会告知您自行在账户中撤销。
 
 ### 运行示例
 
@@ -335,6 +335,8 @@ PlaidCloud 在签发令牌时会请求 `all-apis` 范围。
 
 - **Databricks** — 仪表板通过 Databricks 驱动程序连接，使用服务主体的 OAuth 凭据（或个人访问令牌）。在通过[登录](#使用-snowflake-或-databricks-登录)挂接的数据仓库上，每位查看者的仪表板以其本人的 Databricks 身份运行。
 - **Snowflake** — 仪表板使用数据仓库的服务用户和密钥对连接。在通过[登录](#使用-snowflake-或-databricks-登录)挂接的数据仓库上，每位查看者的仪表板则改为以其本人的 Snowflake 身份运行。项目的仪表板在创建或发布项目时设置。
+
+基于 Unity Catalog 指标视图的仪表板数据集会将其度量读取为指标。请参阅 [Databricks 指标视图](/zh-cn/guides/dashboards/example-metrics/#databricks-指标视图)。
 
 ## 让 PlaidCloud 为您注册数据仓库
 

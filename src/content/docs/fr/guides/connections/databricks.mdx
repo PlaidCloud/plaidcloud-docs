@@ -1,0 +1,116 @@
+---
+title: Connexion Databricks
+description: Connectez des workflows à Databricks avec un principal de service, un jeton d'accès personnel ou la connexion Databricks de chaque personne, et découvrez qui s'exécute sous quelle identité, quels droits accorder, comment se comportent les catalogues et les balises Unity Catalog, et ce que fait Déconnecter.
+sidebar:
+  order: 3
+editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/connections/databricks.mdx
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Une **connexion Databricks** permet à des étapes de workflow telles que **Importation : tables de base de données externe** et **Exportation : tables externes** de lire et d'écrire dans Unity Catalog. Elle est distincte de [Utiliser votre propre entrepôt de données](/fr/guides/connections/external-lakehouse/), qui stocke dans Databricks les tables de projet d'un espace de travail.
+
+## Créer la connexion
+
+Créez-la comme décrit dans [Créer et gérer une connexion](/fr/guides/connections/create-connection/), en choisissant **Databricks**. Dans l'éditeur, saisissez :
+
+| Champ | Ce qu'il faut saisir |
+|---|---|
+| **Hôte ou adresse IP de la base de données** | Le Server Hostname figurant dans les détails de connexion de votre SQL warehouse dans Databricks. |
+| **Chemin HTTP** | Le chemin figurant dans les mêmes détails de connexion. |
+| **Base de données** | Le catalogue dans Unity Catalog auquel se connecter. Voir [Catalogues](#catalogues). |
+| **Schéma initial** | Le schéma ouvert par défaut dans le catalogue. |
+| **Authentification** | La manière dont PlaidCloud se connecte. Voir [Authentification](#authentification). |
+
+## Authentification
+
+| **Authentification** | Champs | Tout se connecte en tant que |
+|---|---|---|
+| **Jeton d'accès personnel** | Dans Databricks, créez un jeton pour un utilisateur disposant des privilèges ci-dessous. Collez-le dans **Secret OAuth ou jeton**. Il expire à sa date, et la connexion cesse de fonctionner jusqu'à ce que vous en ajoutiez un nouveau. | L'utilisateur du jeton. |
+| **Principal de service OAuth M2M** (valeur par défaut) | Dans Databricks, créez un principal de service disposant des privilèges ci-dessous, ainsi qu'un secret OAuth pour lui. **ID d'application** est l'ID d'application (client) du principal de service, et **Secret OAuth ou jeton** est son secret OAuth. | Le principal de service. |
+| **Se connecter avec Databricks (U2M)** | **ID client de l'application OAuth**, et éventuellement un principal de service. Voir [Se connecter avec Databricks](#se-connecter-avec-databricks). | Chaque personne, avec sa propre connexion Databricks, sauf lorsque personne n'agit. Voir [Qui s'exécute sous quelle identité](#qui-sexécute-sous-quelle-identité). |
+
+## Se connecter avec Databricks
+
+### Configuration
+
+1. En tant qu'administrateur de compte Databricks, ouvrez **Settings > App connections** dans la console de compte et ajoutez une connexion d'application OAuth. Toutes les connexions Databricks que PlaidCloud établit utilisent une seule URL de redirection, qu'un administrateur de l'espace de travail peut copier depuis la boîte de dialogue **Ajouter un entrepôt de données** sous **Gérer les entrepôts de données**. PlaidCloud demande l'étendue `sql` et `offline_access`. Laissez **Generate a client secret** désactivé, car PlaidCloud se connecte avec PKCE et n'envoie aucun secret client. La connexion d'application `PlaidCloud` que vous avez créée pour [Utiliser votre propre entrepôt de données](/fr/guides/connections/external-lakehouse/#se-connecter-avec-databricks) fonctionne aussi. Copiez l'ID client de l'application.
+2. Créez la connexion, définissez **Authentification** sur **Se connecter avec Databricks (U2M)**, renseignez l'hôte, **Chemin HTTP**, la base de données et le schéma, puis saisissez l'ID client dans **ID client de l'application OAuth**. Enregistrez-la. L'éditeur reste ouvert après l'enregistrement afin que vous puissiez vous connecter.
+3. Saisissez éventuellement **ID client du principal de service (facultatif)** et **Secret du principal de service (facultatif)**, tous les deux ou aucun. Les workflows, qu'ils soient planifiés ou lancés manuellement, s'exécutent sans personne de connecté ; ils se connectent donc avec ce principal de service. Voir [Qui s'exécute sous quelle identité](#qui-sexécute-sous-quelle-identité). Sans principal de service, ces exécutions sont refusées.
+4. Choisissez **Se connecter avec Databricks**, connectez-vous chez Databricks et approuvez. L'éditeur affiche alors **Connecté en tant que** suivi de votre nom d'utilisateur Databricks.
+
+Si vous avez modifié quoi que ce soit dans l'éditeur depuis le dernier enregistrement, **Se connecter avec Databricks** affiche **Mettez d'abord la connexion à jour, puis connectez-vous.**
+
+Le principal de service est enregistré avec la connexion, et son secret n'est jamais rechargé dans le formulaire. Laissez les deux champs du principal de service vides pour conserver le principal de service enregistré.
+
+### Qui se connecte
+
+- **La première connexion** connecte la connexion pour tout le monde. Seul son propriétaire ou un administrateur de l'espace de travail peut l'établir, et elle connecte aussi cette personne. D'ici là, les autres personnes voient **Cette connexion n'est pas encore connectée. Son propriétaire ou un administrateur de l'espace de travail doit d'abord se connecter.**
+- **Ensuite,** toute personne autorisée à utiliser la connexion choisit **Se connecter avec Databricks** pour se connecter en son nom propre. Tant qu'elle ne l'a pas fait, l'éditeur affiche **Vous n'êtes pas connecté. Connectez-vous avec Databricks pour utiliser cette connexion.**
+- **Reconnecter pour tout le monde** s'adresse au propriétaire ou à un administrateur de l'espace de travail. Il vous demande de confirmer, puis connecte de nouveau la connexion en remplaçant sa connexion actuelle. Toutes les personnes qui s'étaient connectées à titre personnel doivent se reconnecter. Un principal de service saisi en même temps remplace celui qui est enregistré.
+
+La connexion d'une connexion appartient à un seul environnement. Un environnement sans connexion propre utilise celle de l'environnement par défaut. Voir [Environnements](/fr/guides/connections/create-connection/).
+
+La connexion d'une personne ne fonctionne que pour l'espace de travail Databricks auquel elle s'est connectée. Si vous modifiez l'hôte de la connexion, reconnectez-la pour tout le monde et saisissez de nouveau le principal de service.
+
+## Qui s'exécute sous quelle identité
+
+Sur une connexion qui utilise **Se connecter avec Databricks (U2M)** :
+
+| Travail | Se connecte en tant que |
+|---|---|
+| Ce qu'une personne est en train de faire : prévisualiser ou tester dans l'éditeur, exécuter une requête, un chat Weave, ou un client MCP connecté en son nom | La propre connexion Databricks de cette personne. Une personne qui ne s'est pas connectée est refusée avec *La connexion NAME n'a pas pu se connecter à Databricks*, et ne se voit jamais attribuer le principal de service. |
+| Le travail dont personne n'est l'auteur : les workflows, qu'ils soient planifiés ou lancés manuellement, et les étapes, UDF et jobs qu'ils exécutent, ainsi que le compte propre d'un projet ou d'un agent | Le principal de service de la connexion, connecté avec son secret OAuth. Sans principal de service, le travail est refusé avec *La connexion NAME n'a pas pu se connecter à Databricks : Nobody is signed in to run this, and the connection has no service principal for workflows. Add one to the connection.* |
+
+Une requête que PlaidCloud ne peut pas rattacher à une personne est elle aussi refusée, au lieu d'être exécutée avec le principal de service.
+
+Une connexion en **Principal de service OAuth M2M** ou **Jeton d'accès personnel** se connecte sous cette seule identité pour tout.
+
+## Droits minimaux du principal de service
+
+Accordez au principal de service uniquement ce dont son travail a besoin. PlaidCloud ne le crée ni ne le modifie pour une connexion ; il n'a donc besoin d'aucun rôle d'administrateur. Les personnes qui se connectent utilisent leurs propres privilèges Databricks, pas ceux du principal de service.
+
+| Pour | Droit à accorder |
+|---|---|
+| Utiliser le SQL warehouse | `CAN_USE` sur le SQL warehouse que nomme **Chemin HTTP** |
+| Lire des tables | `USE CATALOG` sur le catalogue, ainsi que `USE SCHEMA` et `SELECT` sur les schémas et les tables qu'une étape lit |
+| Envoyer une table | Les privilèges décrits dans [Privilèges minimaux Databricks](/fr/guides/connections/external-lakehouse/#privilèges-minimaux-databricks), dans la ligne relative à l'envoi d'une table d'un workflow vers une connexion Databricks |
+
+Sans les droits sur les volumes, l'envoi se fait ligne par ligne, et l'étape émet un avertissement qui nomme les droits à ajouter.
+
+## Catalogues
+
+**Base de données** est obligatoire dans l'éditeur de connexion. Une connexion enregistrée avec ce champ vide, par exemple une connexion créée par l'API, utilise le catalogue dans lequel s'ouvre sa session Databricks, qui peut être `hive_metastore`. Un catalogue que vous saisissez l'emporte toujours.
+
+Sur `hive_metastore`, l'envoi se fait ligne par ligne, et l'étape avertit qu'elle a exporté ligne par ligne parce que le catalogue n'est pas dans Unity Catalog et n'a pas de volume où préparer les données.
+
+## Balises Unity Catalog
+
+Lorsque **Importation : tables de base de données externe** lit des tables d'un schéma Unity Catalog, elle lit leurs balises et celles de leurs colonnes lorsque les tables de l'étape sont listées, et à chaque exécution de l'étape, elle écrit les balises lues à ce moment-là comme descriptions de la table importée et de ses colonnes. Une balise modifiée dans Databricks apparaît après une nouvelle liste des tables. Une balise avec valeur s'écrit `name=value`, une balise sans valeur s'écrit `name`, et plusieurs balises sont séparées par des virgules ; `pii=email, owner=finance` forme donc une seule description.
+
+Une table ou une colonne sans balise conserve sa description. Une balise qui ne peut pas être lue, par exemple sur `hive_metastore`, qui n'a pas de balises, n'arrête jamais l'importation.
+
+## Envoyer des structs, des tableaux et des maps
+
+Une table envoyée vers Databricks conserve ses colonnes `STRUCT`, `ARRAY` et `MAP` : les valeurs partent sous forme de texte JSON et Databricks les analyse dans le type de la colonne, y compris, sur un calcul qui prend en charge `DESCRIBE TABLE EXTENDED … AS JSON`, pour les champs de struct dont le nom contient des espaces ou des virgules. Une valeur qui ne s'analyse pas fait échouer l'étape au lieu d'être chargée comme `NULL`.
+
+## Déconnecter
+
+| Choisissez | Qui | Ce que cela fait |
+|---|---|---|
+| **Déconnecter** | Toute personne connectée à la connexion | PlaidCloud oublie votre connexion sur cette connexion. Connectez-vous de nouveau pour l'utiliser. |
+| **Déconnecter pour tout le monde** | Le propriétaire ou un administrateur de l'espace de travail | PlaidCloud oublie toutes les connexions de cette connexion, et les workflows cessent d'utiliser son principal de service. Connectez-vous de nouveau pour la reconnecter. La connexion conserve pour cela l'ID client et le secret du principal de service. |
+
+Chacune vous demande de confirmer. Dans un environnement qui utilise la connexion de l'environnement par défaut, **Déconnecter pour tout le monde** indique de la déconnecter là-bas.
+
+Rien ne change dans Databricks. Databricks ne peut pas révoquer le jeton de connexion que PlaidCloud détient pour une personne ; PlaidCloud supprime donc sa propre copie. Pour mettre fin à toutes les connexions, supprimez la connexion d'application OAuth dans la console de compte Databricks. Pour retirer le principal de service, supprimez son secret ou le principal lui-même dans Databricks.
+
+Supprimer la connexion, ou changer son **Authentification** pour autre chose que **Se connecter avec Databricks (U2M)**, supprime aussi la copie qu'a PlaidCloud de ses connexions. Un [clone](/fr/guides/connections/clone-connection/) conserve le principal de service mais pas les connexions ; connectez-le de nouveau. Une connexion supprimée que vous restaurez revient sans ses connexions, le secret de son principal de service ni son choix d'**Authentification**. Choisissez de nouveau **Se connecter avec Databricks (U2M)** et connectez-la.
+
+<Aside type="note">Supprimer un entrepôt de données que vous avez rattaché avec **Utiliser votre propre entrepôt de données** est différent. Voir [Supprimer un entrepôt de données](/fr/guides/connections/external-lakehouse/#gérer-les-entrepôts-de-données).</Aside>
+
+## Voir aussi
+
+- [Utiliser votre propre entrepôt de données](/fr/guides/connections/external-lakehouse/)
+- [Référence du connecteur Azure Databricks](/fr/reference/connectors/databases/azure-databricks/)
+- [Vues de métriques Databricks](/fr/guides/dashboards/example-metrics/#vues-de-métriques-databricks) dans les tableaux de bord
