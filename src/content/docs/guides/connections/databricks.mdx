@@ -1,0 +1,116 @@
+---
+title: Databricks Connection
+description: Connect workflows to Databricks with a service principal, a personal access token or each person's own Databricks sign-in, and see who runs as whom, which grants to give, how catalogs and Unity Catalog tags behave, and what Disconnect does.
+sidebar:
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+A **Databricks connection** lets workflow steps such as **Import: External Database Tables** and **Export: External Tables** read from and write to Unity Catalog. It is separate from [Use Your Own Warehouse](/guides/connections/external-lakehouse/), which stores a workspace's own project tables in Databricks.
+
+## Create the Connection
+
+Create it as described in [Create and Manage a Connection](/guides/connections/create-connection/), choosing **Databricks**. In the editor, enter:
+
+| Field | What to enter |
+|---|---|
+| **Database Host or IP Address** | The Server Hostname from your SQL warehouse's connection details in Databricks. |
+| **Http Path** | The HTTP Path from the same connection details. |
+| **Database** | The Unity Catalog catalog to connect to. See [Catalogs](#catalogs). |
+| **Initial Schema** | The default schema opened within the catalog. |
+| **Authentication** | How PlaidCloud signs in. See [Authentication](#authentication). |
+
+## Authentication
+
+| **Authentication** | Fields | Everything connects as |
+|---|---|---|
+| **Personal access token** | Paste the token into **OAuth secret or token**. It expires on its date, and the connection stops working until you add a new one. | The token's user. |
+| **OAuth M2M service principal** (the default) | **Application ID** is the service principal's application (client) ID, and **OAuth secret or token** is its OAuth secret. | The service principal. |
+| **Sign in with Databricks (U2M)** | **OAuth app client ID**, and optionally a service principal. See [Sign In With Databricks](#sign-in-with-databricks). | Each person, with their own Databricks sign-in, except where nobody is acting. See [Who Runs as Whom](#who-runs-as-whom). |
+
+## Sign In With Databricks
+
+### Set Up
+
+1. As a Databricks account admin, open **Settings > App connections** in the account console and add an OAuth app connection. It needs the redirect URL that the **Add warehouse** dialog in **Manage warehouses** shows, because every Databricks sign-in PlaidCloud makes uses that one URL. PlaidCloud asks for the `sql` scope only. Copy the app's client ID.
+2. Create the connection, set **Authentication** to **Sign in with Databricks (U2M)**, and fill in the host, HTTP path, database and schema. Save it. The editor stays open after the first save so you can sign in.
+3. Enter the client ID in **OAuth app client ID**.
+4. Optionally enter **Service principal client ID (optional)** and **Service principal secret (optional)**, both or neither. Scheduled workflows run with nobody signed in, so they connect as this service principal. See [Who Runs as Whom](#who-runs-as-whom). Without one, those runs are refused.
+5. Choose **Sign in with Databricks**, sign in at Databricks, and approve. The editor then says **Signed in as** and your Databricks user name.
+
+If you changed anything in the editor since the last save, **Sign in with Databricks** says **Update the connection first, then sign in.**
+
+The service principal is saved with the connection, and its secret is never loaded back into the form. Leave **Service principal secret (optional)** blank to keep the saved one.
+
+### Who Signs In
+
+- **The first sign-in** connects the connection for everyone. Only its owner or a workspace admin can make it, and it also signs that person in. Until then, other people see **This connection isn't connected yet. Its owner or a workspace admin signs in first.**
+- **After that,** anyone who may use the connection chooses **Sign in with Databricks** to sign in as themselves. Until they do, the editor says **You aren't signed in. Sign in with Databricks to use this connection.**
+- **Reconnect for everyone** is for the owner or a workspace admin. It asks you to confirm, then signs the connection in again, replacing its sign-in. Everyone who signed in personally has to sign in again. A service principal entered at the same time replaces the saved one.
+
+A connection's sign-in belongs to one environment. An environment with no sign-in of its own uses the default environment's. See [Environments](/guides/connections/create-connection/).
+
+A person's sign-in works only for the Databricks workspace they signed in to. If you change the connection's host, sign in again.
+
+## Who Runs as Whom
+
+On a connection that uses **Sign in with Databricks (U2M)**:
+
+| Work | Connects as |
+|---|---|
+| Something a person is doing: previewing or testing in the editor, running a query, a Weave chat, or an MCP client signed in as them | That person's own Databricks sign-in. A person who hasn't signed in is refused with *Connection NAME could not sign in to Databricks*, and is never handed the service principal. |
+| Work nobody is doing: scheduled workflows and the steps, UDFs and jobs they run, and a project's or an agent's own account | The connection's service principal, signed in with its OAuth secret. With none, the work is refused with *Nobody is signed in to run this, and the connection has no service principal for workflows. Add one to the connection.* |
+
+A request PlaidCloud can't tie to a person is refused too, rather than run as the service principal.
+
+A connection on **OAuth M2M service principal** or **Personal access token** connects as that one identity for everything.
+
+## Minimum Grants for the Service Principal
+
+Give the service principal only what its work needs. PlaidCloud doesn't create or change it for a connection, so it needs no administrator role. People who sign in use their own Databricks privileges, not the service principal's.
+
+| To | Grant |
+|---|---|
+| Use the SQL warehouse | `CAN_USE` on the SQL warehouse that **Http Path** names |
+| Read tables | `USE CATALOG` on the catalog, and `USE SCHEMA` and `SELECT` on the schemas and tables a step reads |
+| Push a table | The privileges in [Databricks Minimum Privileges](/guides/connections/external-lakehouse/#databricks-minimum-privileges), in the row for pushing a table from a workflow to a Databricks connection |
+
+Without the volume grants, a push goes row by row and the step warns and names the grants to add.
+
+## Catalogs
+
+**Database** is required in the connection editor. A connection saved with it blank, for example one created through the API, uses the catalog its Databricks session opens in, which can be `hive_metastore`. A catalog you enter always wins.
+
+On `hive_metastore` a push runs row by row, and the step warns that it was exported row by row because the catalog isn't a Unity Catalog catalog and has no volume to stage it in.
+
+## Unity Catalog Tags
+
+When **Import: External Database Tables** reads tables from a Unity Catalog schema, it reads their tags and the tags on their columns, and each time the step runs it writes them as descriptions on the imported table and its columns. A tag with a value reads `name=value`, a tag without one reads `name`, and several are joined with commas, so `pii=email, owner=finance` is one description.
+
+A table or column with no tags keeps its description. A tag that can't be read, such as on `hive_metastore`, which has no tags, never stops the import.
+
+## Push Structs, Arrays, and Maps
+
+A table pushed to Databricks keeps its `STRUCT`, `ARRAY` and `MAP` columns: values go as JSON text and Databricks parses them into the column's type, including struct fields whose names contain spaces or commas. A value that doesn't parse fails the step instead of loading as `NULL`.
+
+## Disconnect
+
+| Choose | Who | What it does |
+|---|---|---|
+| **Disconnect** | Anyone signed in to the connection | PlaidCloud forgets your sign-in on this connection. Sign in again to use it. |
+| **Disconnect for everyone** | The owner or a workspace admin | PlaidCloud forgets every sign-in on this connection, and scheduled workflows stop using its service principal. Sign in again to reconnect it. The connection keeps the service principal's client ID and secret for then. |
+
+Each asks you to confirm. In an environment that uses the default environment's sign-in, **Disconnect for everyone** says to disconnect it there.
+
+Nothing changes in Databricks. Databricks can't revoke the sign-in token PlaidCloud holds for a person, so PlaidCloud deletes its own copy of it. To end every sign-in, remove the OAuth app connection in your Databricks account console. To retire the service principal, delete its secret or the principal in Databricks.
+
+Deleting the connection, or changing its **Authentication** away from **Sign in with Databricks (U2M)**, also deletes PlaidCloud's copy of its sign-ins. A [clone](/guides/connections/clone-connection/) keeps the service principal but not the sign-ins, so sign it in again. A version you restore comes back signed out.
+
+<Aside type="note">Removing a warehouse you attached with **Use your own warehouse** is different. See [Removing a Warehouse](/guides/connections/external-lakehouse/#manage-warehouses).</Aside>
+
+## See Also
+
+- [Use Your Own Warehouse](/guides/connections/external-lakehouse/)
+- [Azure Databricks connector reference](/reference/connectors/databases/azure-databricks/)
+- [Databricks Metric Views](/guides/dashboards/example-metrics/#databricks-metric-views) in dashboards

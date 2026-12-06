@@ -294,6 +294,7 @@ export default defineConfig({
 								'guides/connections/create-connection',
 								'guides/connections/clone-connection',
 								'guides/connections/external-lakehouse',
+								'guides/connections/databricks',
 								'guides/connections/singer-sources',
 								'guides/connections/plaidcloud-git',
 								{

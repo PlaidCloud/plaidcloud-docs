@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-**Azure Databricks** combines Apache Spark, Delta Lake, and a managed notebook environment on Microsoft Azure. Use this connector to read and write tables in a Databricks workspace from PlaidCloud workflows. Authentication uses a personal access token or service principal; the workspace URL and HTTP path identify the SQL warehouse to target.
+**Azure Databricks** combines Apache Spark, Delta Lake, and a managed notebook environment on Microsoft Azure. Use this connector to read and write tables in a Databricks workspace from PlaidCloud workflows. Authentication uses a personal access token, a service principal (OAuth M2M) or each person's own Databricks sign-in (OAuth U2M); see [Databricks Connection](/guides/connections/databricks/); the workspace URL and HTTP path identify the SQL warehouse to target.
 
 ## Upstream Documentation
 [Azure Databricks documentation](https://learn.microsoft.com/en-us/azure/databricks/).

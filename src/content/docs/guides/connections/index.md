@@ -30,6 +30,7 @@ A **connection** is a saved configuration that lets PlaidCloud reach an external
 
 - [Create and Manage a Connection](/guides/connections/create-connection/) — create, edit, test, and control access to a connection, and configure it per environment.
 - [Use Your Own Warehouse](/guides/connections/external-lakehouse/) — connect your own Snowflake or Databricks warehouse yourself, sign in with your own identity, manage several warehouses, and see what each run costs.
+- [Databricks Connection](/guides/connections/databricks/) — connect workflows to Databricks with a service principal, a token or each person's own Databricks sign-in, and see who runs as whom, the grants to give, and what Disconnect does.
 - [PlaidCloud Git Connection](/guides/connections/plaidcloud-git/) — connect to your workspace's own managed Git server with no server URL or credentials, and automate Panel app builds from it.
 - [Clone a Connection](/guides/connections/clone-connection/) — duplicate an existing connection for a new environment or tenant.
 - [Data Foundation: The Common Finance Model](/guides/projects/data-foundation/) — the Common Finance Model brings together ERP data from multiple ERP systems and instances into one model, with one chart of accounts, one set of entities and one reporting currency, that reports, metrics and AI assistants all read.
