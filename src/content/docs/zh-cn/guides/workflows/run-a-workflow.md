@@ -21,10 +21,10 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 | 模式 | 效果 |
 |---|---|
 | 实时 | 过账步骤按以往方式正常过账。这是默认模式。 |
-| 模拟 | 不会过账任何内容。每个 ERP 过账步骤都会构建并验证其将要过账的内容，然后不提交任何内容，也从不将其发送到 ERP。读取和提取步骤仍会针对 ERP 运行，通用 SAP RFC 步骤只会针对项目的[只读 SAP 函数](#只读-sap-函数)运行。[投递文档](/zh-cn/reference/workflow-steps/export/deliver-documents/)步骤不会发送任何内容，[ERP：凭证编号](/zh-cn/reference/workflow-steps/export/number-documents/)步骤不会保留任何编号。将要过账的分录会被记录下来，以便在实时运行之前进行审阅：**过账凭证**步骤的记录在[过账登记簿](/zh-cn/guides/connections/posting-register/)中显示为**将过账**（请参阅[向 ERP 系统过账凭证](/zh-cn/guides/connections/post-documents/)），系统自己的过账步骤的记录在 [ERP 过账历史记录](/zh-cn/guides/connections/erp-post-history/)中并标记为模拟。 |
-| 关闭 | 完全跳过过账步骤，包括投递文档和 ERP：凭证编号步骤。 |
+| 模拟 | 不会过账任何内容。每个 ERP 过账步骤都会构建并验证其将要过账的内容，然后不提交任何内容，也从不将其发送到 ERP。读取和提取步骤仍会针对 ERP 运行，通用 SAP RFC 步骤只会针对项目的[只读 SAP 函数](#只读-sap-函数)运行。[导出：投递文档](/zh-cn/reference/workflow-steps/export/deliver-documents/)步骤不会发送任何内容，[ERP：凭证编号](/zh-cn/reference/workflow-steps/export/number-documents/)步骤不会保留任何编号。将要过账的分录会被记录下来，以便在实时运行之前进行审阅：**过账凭证**步骤的记录在[过账登记簿](/zh-cn/guides/connections/posting-register/)中显示为**将过账**（请参阅[向 ERP 系统过账凭证](/zh-cn/guides/connections/post-documents/)），系统自己的过账步骤的记录在 [ERP 过账历史记录](/zh-cn/guides/connections/erp-post-history/)中并标记为模拟。 |
+| 关闭 | 完全跳过过账步骤，包括导出：投递文档和 ERP：凭证编号步骤。 |
 
-项目也有自己的过账模式上限：项目**数据与连接**页面上 **ERP 过账**下的**过账模式**，也可通过项目 API 或助手设置。具有写入权限的任何成员都可以更改未锁定的项目；在有行访问的项目上，只有项目架构师或租户管理员可以更改。该上限只会让运行更安全，绝不会更宽松：运行的有效模式取您所选模式与项目上限中限制更严格的一个，因此即使以实时模式启动运行，上限为模拟的项目仍保持模拟。
+项目也有自己的过账模式上限：项目**数据与连接**页面上 **ERP 过账**下的**过账模式**，也可通过项目 API 设置。只有人员可以更改它；请参阅[谁可以更改这些设置](/zh-cn/guides/projects/project-home/#谁可以更改这些设置)。该上限只会让运行更安全，绝不会更宽松：运行的有效模式取您所选模式与项目上限中限制更严格的一个，因此即使以实时模式启动运行，上限为模拟的项目仍保持模拟。
 
 [计划事件](/zh-cn/administration/scheduled-events/event-scheduler/#erp过账模式)保留自己的过账模式，因此设置为模拟的计划每次触发时都以模拟方式运行。
 
@@ -46,7 +46,7 @@ SAP 过账、SAP 附件和通用 SAP RFC 步骤不支持试运行。在模拟或
 
 - 名称必须是 SAP 函数名称：字母、数字和 `_`，前面可带可选的 `/NAMESPACE/`。名称以大写形式保存，步骤的函数名称在填入其变量后必须与其中一个完全匹配。
 - 运行事务、启动后台作业或报表、填充批输入会话、提交或回滚工作，或以通用方式读取整张表的函数不能列出，例如 `BAPI_TRANSACTION_COMMIT`、`ABAP4_CALL_TRANSACTION`、`JOB_SUBMIT` 和 `RFC_READ_TABLE2`。每次模拟运行调用已列出的函数时，都会再次检查它。
-- 只有人员可以更改该列表，Weave、AI 代理或服务账户不可以，并且只能在项目未锁定时更改。管理者或架构师可以更改；在有行访问的项目上，只有项目架构师或租户管理员可以更改。每次更改都会记录在安全日志中。
+- 只有人员可以更改该列表，与项目的其他过账设置相同；请参阅[谁可以更改这些设置](/zh-cn/guides/projects/project-home/#谁可以更改这些设置)。每次更改都会记录在安全日志中。
 - 项目的副本或归档不会带入该列表，还原项目的某个版本会保留其当前列表。
 
 只列出绝不会更改 SAP 中数据的函数。被拒绝的名称是已知会更改数据或运行其他代码的名称；会自行保存其更改的函数无法通过名称识别。

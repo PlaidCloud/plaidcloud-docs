@@ -130,7 +130,7 @@ Der Import in ein bereits vorhandenes Projekt ergänzt es, statt es zu ersetzen.
 **Sie müssen das Zielprojekt ändern dürfen.** Ein Import in ein Projekt, in dem Sie keine Rolle haben, wird abgelehnt, ebenso ein Import in ein Projekt, das gegen Änderungen gesperrt wurde – dies wird geprüft, bevor etwas gelesen oder geschrieben wird, sodass ein abgelehnter Import das Projekt unberührt lässt.
 
 
-**Das Projekt behält seine eigenen Einstellungen.** Name, Kennung, Umgebung der Datenverbindung, Speicherstandards, Dokumentenkonto, Zugriffstyp, Zugriffslisten, Datenfreigaben und Zeilenzugriffsberechtigungen bleiben unverändert. Nur die ausgewählten Inhalte werden übernommen.
+**Das Projekt behält seine eigenen Einstellungen.** Name, Kennung, Umgebung der Datenverbindung, Speicherstandards, Dokumentenkonto, ERP-Buchungsmodus, Zugriffstyp, Zugriffslisten, Datenfreigaben und Zeilenzugriffsberechtigungen bleiben unverändert. Nur die ausgewählten Inhalte werden übernommen.
 
 Ein Schritt, der auf **Projektstandard** festgelegt ist, übernimmt diese Einstellung, kein Konto – nach der Wiederherstellung wird sie zu dem Standard aufgelöst, den das Projekt hat, nicht zu dem, den es beim Archivieren hatte.
 

@@ -6,7 +6,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## Opis
 
-**Dostarcz dokumenty** wysyła dokumenty wskazane w tabeli: e-mailem jako załącznik lub jako kopię do folderu konta dokumentów. Każdy dokument trafia do każdego celu raz. Możesz uruchamiać krok tak często, jak chcesz: dokument już dostarczony do celu nie jest tam wysyłany ponownie, a dokument, którego dostarczenie się nie powiodło, jest ponawiany przy następnym uruchomieniu.
+**Eksport: Dostarczanie dokumentów** wysyła dokumenty wskazane w tabeli: e-mailem jako załącznik lub jako kopię do folderu konta dokumentów. Każdy dokument trafia do każdego celu raz. Możesz uruchamiać krok tak często, jak chcesz: dokument już dostarczony do celu nie jest tam wysyłany ponownie, a dokument, którego dostarczenie się nie powiodło, jest ponawiany przy następnym uruchomieniu.
 
 ## Konfiguracja
 
@@ -25,7 +25,7 @@ Karta **Ogólne** ma cztery sekcje.
 | `document_path` | Ścieżka dokumentu na tym koncie. |
 | `channel` | `email` lub `account`. Puste oznacza `email`. |
 | `target` | Dla `email` adres, na który wysłać. Dla `account` konto dokumentów, do którego skopiować. |
-| `target_path` | Dla `account` folder na koncie docelowym. |
+| `target_path` | Dla `account` folder na koncie docelowym. Wiersz bez folderu dostarcza do folderu głównego konta, a ostrzeżenie kroku wskazuje to konto. |
 | Klucz | Opcjonalnie: własny klucz dostarczenia, z kolumny wskazanej w polu **Kolumna klucza** w sekcji **▸ Nazwy kolumn (tylko jeśli inne)**. Przy dostarczaniu żadna kolumna nie jest odczytywana jako klucz, jeśli nie wskażesz jej tam. |
 
 Aby dostarczać na konto dokumentów, potrzebujesz dostępu do zapisu na tym koncie.
@@ -50,7 +50,7 @@ Wiersz bez konta dokumentów, ścieżki lub celu, z kanałem innym niż `email` 
 
 Dostarczenie jest zapisywane jako `sending` przed wysłaniem. Uruchomienie, które zatrzymuje się między wysłaniem dokumentu a zapisaniem wyniku, zostawia je jako `sending`, ponieważ PlaidCloud nie może stwierdzić, czy dokument dotarł. Dostarczenie w niepewnym stanie nigdy nie jest samo wysyłane ponownie: krok ostrzega przy każdym uruchomieniu, dopóki go nie rozstrzygniesz, podając kilka pierwszych wstrzymanych kluczy i liczbę pozostałych.
 
-Aby rozstrzygnąć, sprawdź, czy dokument dotarł, a następnie uruchom krok z **Rozstrzygnij dokumenty w niepewnym stanie** na tabeli z dwiema kolumnami:
+Aby rozstrzygnąć, sprawdź, czy dokument dotarł, a następnie uruchom krok z **Rozstrzygnij dokumenty w niepewnym stanie** na tabeli z dwiema kolumnami, nazwanymi jak poniżej, chyba że wskażesz inne w polach **Kolumna klucza** i **Kolumna statusu** w sekcji **▸ Nazwy kolumn (tylko jeśli inne)**:
 
 - `key` — klucz dostarczenia, z tabeli wyników lub z ostrzeżenia.
 - `status` — `delivered`, jeśli dotarło, lub `failed`, aby wysłać ponownie przy następnym uruchomieniu dostarczania.

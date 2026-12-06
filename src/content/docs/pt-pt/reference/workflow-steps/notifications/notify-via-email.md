@@ -55,7 +55,7 @@ Anexar ficheiros a mensagens de correio eletrónico é muito simples. Selecione 
 
 Para anexar vários documentos, assinale **Adicionar anexo ao correio eletrónico** e liste-os em **Mais anexos** (`attachments`), em **Mais opções de e-mail**, cada um com um **ID da conta** e um **Caminho do documento**; são enviados juntamente com o anexo que selecionar, e um caminho pode utilizar variáveis e tokens de linha da mesma forma.
 
-Quando é enviado um único e-mail, e não um por linha, um caminho de anexo que não seja um ficheiro nem uma pasta com ficheiros é omitido: o e-mail é enviado sem ele, e o passo termina com um aviso que indica o caminho. Um e-mail enviado com a ferramenta MCP `email_send` devolve um aviso para o respetivo anexo da mesma forma.
+Quando é enviado um único e-mail, e não um por linha, um caminho de anexo que não seja um ficheiro nem uma pasta com ficheiros é omitido: o e-mail é enviado sem ele, e o passo termina com um aviso que indica o caminho. Um e-mail enviado com a ferramenta MCP `email_send` responde sempre com `sent` e `warnings`, com um aviso se o seu anexo não existir.
 
 ### Prioridade e texto simples
 

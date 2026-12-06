@@ -6,7 +6,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## Beschreibung
 
-**Dokumente zustellen** sendet die Dokumente, die in einer Tabelle genannt sind: per E-Mail als Anhang oder als Kopie in einen Ordner eines Dokumentenkontos. Jedes Dokument geht an jedes Ziel einmal. Führen Sie den Schritt so oft aus, wie Sie möchten: Ein Dokument, das einem Ziel bereits zugestellt wurde, wird dort nicht erneut gesendet, und ein fehlgeschlagenes wird bei der nächsten Ausführung erneut versucht.
+**Export: Dokumente zustellen** sendet die Dokumente, die in einer Tabelle genannt sind: per E-Mail als Anhang oder als Kopie in einen Ordner eines Dokumentenkontos. Jedes Dokument geht an jedes Ziel einmal. Führen Sie den Schritt so oft aus, wie Sie möchten: Ein Dokument, das einem Ziel bereits zugestellt wurde, wird dort nicht erneut gesendet, und ein fehlgeschlagenes wird bei der nächsten Ausführung erneut versucht.
 
 ## Konfiguration
 
@@ -25,7 +25,7 @@ Die Registerkarte **Allgemein** hat vier Abschnitte.
 | `document_path` | Der Pfad des Dokuments in diesem Konto. |
 | `channel` | `email` oder `account`. Leer entspricht `email`. |
 | `target` | Bei `email` die Adresse, an die gesendet wird. Bei `account` das Dokumentenkonto, in das kopiert wird. |
-| `target_path` | Bei `account` der Ordner im Zielkonto. |
+| `target_path` | Bei `account` der Ordner im Zielkonto. Eine Zeile ohne Ordner stellt in den obersten Ordner des Kontos zu, und die Warnung des Schritts nennt das Konto. |
 | Schlüssel | Optional: der eigene Schlüssel der Zustellung, aus der Spalte, die Sie unter **Schlüsselspalte** in **▸ Spaltennamen (nur wenn abweichend)** angeben. Bei der Zustellung wird keine Spalte als Schlüssel gelesen, solange Sie sie dort nicht angeben. |
 
 Um in ein Dokumentenkonto zuzustellen, benötigen Sie Schreibzugriff darauf.
@@ -50,7 +50,7 @@ Eine Zeile ohne Dokumentenkonto, Pfad oder Ziel, mit einem anderen Kanal als `em
 
 Eine Zustellung wird als `sending` erfasst, bevor sie gesendet wird. Eine Ausführung, die zwischen dem Senden eines Dokuments und dem Erfassen des Ergebnisses anhält, lässt sie auf `sending` stehen, weil PlaidCloud nicht erkennen kann, ob sie erfolgt ist. Eine unklare Zustellung wird nie von selbst erneut gesendet: Der Schritt warnt bei jeder Ausführung, bis Sie sie abschließen, und nennt die ersten gehaltenen Schlüssel und zählt die übrigen.
 
-Um sie abzuschließen, prüfen Sie, ob das Dokument angekommen ist, und führen Sie dann den Schritt mit **Unklare Dokumente abschließen** auf einer Tabelle mit zwei Spalten aus:
+Um sie abzuschließen, prüfen Sie, ob das Dokument angekommen ist, und führen Sie dann den Schritt mit **Unklare Dokumente abschließen** auf einer Tabelle mit zwei Spalten aus, die wie unten benannt sind, sofern Sie unter **Schlüsselspalte** und **Statusspalte** in **▸ Spaltennamen (nur wenn abweichend)** keine anderen angeben:
 
 - `key` — der Schlüssel der Zustellung, aus der Ergebnistabelle oder der Warnung.
 - `status` — `delivered`, wenn es angekommen ist, oder `failed`, um es bei der nächsten Zustellungsausführung erneut zu senden.
