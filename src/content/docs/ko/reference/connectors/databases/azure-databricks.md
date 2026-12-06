@@ -6,7 +6,7 @@ sidebar:
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/connectors/databases/azure-databricks.md
 ---
 
-**Azure Databricks**는 Microsoft Azure에서 Apache Spark, Delta Lake 및 관리형 노트북 환경을 결합한 서비스입니다. 이 커넥터를 사용하여 PlaidCloud 워크플로에서 Databricks 워크스페이스의 테이블을 읽고 씁니다. 인증에는 개인 액세스 토큰, 서비스 주체(OAuth M2M) 또는 각 사용자의 Databricks 로그인(OAuth U2M)을 사용하며([Databricks 연결](/ko/guides/connections/databricks/) 참조), 워크스페이스 URL과 HTTP 경로가 대상 SQL 웨어하우스를 식별합니다.
+**Azure Databricks**는 Microsoft Azure에서 Apache Spark, Delta Lake 및 관리형 노트북 환경을 결합한 서비스입니다. 이 커넥터를 사용하여 PlaidCloud 워크플로에서 Databricks 워크스페이스의 테이블을 읽고 씁니다. 인증에는 개인 액세스 토큰, 서비스 주체(OAuth M2M) 또는 각 사용자의 Databricks 로그인(OAuth U2M)을 사용하며, 자세한 내용은 [Databricks 연결](/ko/guides/connections/databricks/)에서 설명합니다. 워크스페이스 URL과 HTTP 경로가 대상 SQL 웨어하우스를 식별합니다.
 
 ## 업스트림 문서
 [Azure Databricks 문서](https://learn.microsoft.com/en-us/azure/databricks/)
