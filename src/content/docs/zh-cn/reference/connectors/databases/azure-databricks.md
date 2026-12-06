@@ -6,7 +6,7 @@ sidebar:
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/connectors/databases/azure-databricks.md
 ---
 
-**Azure Databricks** 在 Microsoft Azure 上结合了 Apache Spark、Delta Lake 和托管笔记本环境。使用此连接器可从 PlaidCloud 工作流读取和写入 Databricks 工作区中的表。身份验证使用个人访问令牌或服务主体；工作区 URL 和 HTTP 路径用于确定目标 SQL 仓库。
+**Azure Databricks** 在 Microsoft Azure 上结合了 Apache Spark、Delta Lake 和托管笔记本环境。使用此连接器可从 PlaidCloud 工作流读取和写入 Databricks 工作区中的表。身份验证使用个人访问令牌、服务主体 (OAuth M2M) 或每个人自己的 Databricks 登录 (OAuth U2M)，请参阅 [Databricks 连接](/zh-cn/guides/connections/databricks/)；工作区 URL 和 HTTP 路径用于确定目标 SQL 仓库。
 
 ## 上游文档
 [Azure Databricks 文档](https://learn.microsoft.com/en-us/azure/databricks/)。

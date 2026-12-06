@@ -6,7 +6,7 @@ sidebar:
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/connectors/databases/azure-databricks.md
 ---
 
-**Azure Databricks** combina o Apache Spark, o Delta Lake e um ambiente de blocos de notas gerido no Microsoft Azure. Utilize este conector para ler e escrever tabelas numa área de trabalho do Databricks a partir de fluxos de trabalho do PlaidCloud. A autenticação utiliza um token de acesso pessoal ou um principal de serviço; o URL da área de trabalho e o caminho HTTP identificam o armazém SQL de destino.
+**Azure Databricks** combina o Apache Spark, o Delta Lake e um ambiente de blocos de notas gerido no Microsoft Azure. Utilize este conector para ler e escrever tabelas numa área de trabalho do Databricks a partir de fluxos de trabalho do PlaidCloud. A autenticação utiliza um token de acesso pessoal, um principal de serviço (OAuth M2M) ou o início de sessão Databricks de cada pessoa (OAuth U2M); consulte [Ligação Databricks](/pt-pt/guides/connections/databricks/); o URL da área de trabalho e o caminho HTTP identificam o armazém SQL de destino.
 
 ## Documentação de origem
 [Documentação do Azure Databricks](https://learn.microsoft.com/en-us/azure/databricks/).

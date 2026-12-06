@@ -1,0 +1,117 @@
+---
+title: Połączenie Databricks
+description: Połącz przepływy pracy z Databricks za pomocą podmiotu usługi, osobistego tokenu dostępu lub logowania do Databricks każdej osoby. Sprawdź, kto działa w czyim imieniu, jakie uprawnienia nadać, jak działają katalogi i tagi Unity Catalog oraz co robi Rozłącz.
+sidebar:
+  order: 3
+editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/connections/databricks.mdx
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**Połączenie Databricks** pozwala krokom przepływu pracy, takim jak **Import: zewnętrzne tabele bazy danych** i **Eksport: tabele zewnętrzne**, odczytywać dane z Unity Catalog i zapisywać je tam. Jest ono odrębne od [Użyj własnej hurtowni danych](/pl/guides/connections/external-lakehouse/), co przechowuje tabele projektów obszaru roboczego w Databricks.
+
+## Tworzenie połączenia
+
+Utwórz je zgodnie z opisem w [Create and Manage a Connection](/pl/guides/connections/create-connection/), wybierając **Databricks**. W edytorze wprowadź:
+
+| Pole | Co wprowadzić |
+|---|---|
+| **Host lub adres IP bazy danych** | Server Hostname ze szczegółów połączenia Twojego SQL warehouse w Databricks. |
+| **Ścieżka HTTP** | HTTP Path z tych samych szczegółów połączenia. |
+| **Baza danych** | Katalog Unity Catalog, z którym ma się łączyć. Zobacz [Katalogi](#katalogi). |
+| **Schemat początkowy** | Domyślny schemat otwierany w katalogu. |
+| **Uwierzytelnianie** | Sposób logowania PlaidCloud. Zobacz [Uwierzytelnianie](#uwierzytelnianie). |
+
+## Uwierzytelnianie
+
+| **Uwierzytelnianie** | Pola | Wszystko łączy się jako |
+|---|---|---|
+| **Osobisty token dostępu** | Wklej token w polu **Sekret OAuth lub token**. Token wygasa w swojej dacie, a połączenie przestaje działać, dopóki nie dodasz nowego. | Użytkownik tokenu. |
+| **Podmiot usługi OAuth M2M** (domyślnie) | **Identyfikator aplikacji** to identyfikator aplikacji (klienta) podmiotu usługi, a **Sekret OAuth lub token** to jego sekret OAuth. | Podmiot usługi. |
+| **Zaloguj się przez Databricks (U2M)** | **Identyfikator klienta aplikacji OAuth** oraz opcjonalnie podmiot usługi. Zobacz [Logowanie przez Databricks](#logowanie-przez-databricks). | Każda osoba, z własnym logowaniem do Databricks, z wyjątkiem sytuacji, gdy nikt nie działa. Zobacz [Kto działa w czyim imieniu](#kto-działa-w-czyim-imieniu). |
+
+## Logowanie przez Databricks
+
+### Konfiguracja
+
+1. Jako administrator konta Databricks otwórz w konsoli konta **Settings > App connections** i dodaj połączenie aplikacji OAuth. Wymaga ono adresu URL przekierowania, który pokazuje okno **Dodaj warehouse** w sekcji **Zarządzaj hurtowniami danych**, ponieważ każde logowanie do Databricks wykonywane przez PlaidCloud używa tego jednego adresu URL. PlaidCloud prosi wyłącznie o zakres `sql`. Skopiuj identyfikator klienta aplikacji.
+2. Utwórz połączenie, ustaw **Uwierzytelnianie** na **Zaloguj się przez Databricks (U2M)** i uzupełnij host, ścieżkę HTTP, bazę danych oraz schemat. Zapisz je. Po pierwszym zapisie edytor pozostaje otwarty, abyś mógł się zalogować.
+3. Wprowadź identyfikator klienta w polu **Identyfikator klienta aplikacji OAuth**.
+4. Opcjonalnie wprowadź **Identyfikator klienta podmiotu usługi (opcjonalnie)** i **Sekret podmiotu usługi (opcjonalnie)**, oba albo żadne. Zaplanowane przepływy pracy działają bez zalogowanej osoby, więc łączą się jako ten podmiot usługi. Zobacz [Kto działa w czyim imieniu](#kto-działa-w-czyim-imieniu). Bez niego takie uruchomienia są odrzucane.
+5. Wybierz **Zaloguj się przez Databricks**, zaloguj się w Databricks i zatwierdź. Edytor wyświetli wtedy **Signed in as** oraz Twoją nazwę użytkownika Databricks.
+
+Jeśli po ostatnim zapisie coś zmieniono w edytorze, **Zaloguj się przez Databricks** wyświetla komunikat **Najpierw zaktualizuj połączenie, a następnie zaloguj się.**
+
+Podmiot usługi jest zapisywany razem z połączeniem, a jego sekret nigdy nie jest ponownie ładowany do formularza. Pozostaw **Sekret podmiotu usługi (opcjonalnie)** puste, aby zachować zapisany sekret.
+
+### Kto się loguje
+
+- **Pierwsze logowanie** łączy połączenie dla wszystkich. Może je wykonać wyłącznie właściciel połączenia lub administrator obszaru roboczego, a przy okazji loguje to również tę osobę. Do tego czasu inne osoby widzą komunikat **This connection isn't connected yet. Its owner or a workspace admin signs in first.**
+- **Później** każdy, kto może używać połączenia, wybiera **Zaloguj się przez Databricks**, aby zalogować się jako on sam. Do tego czasu edytor wyświetla komunikat **Nie jesteś zalogowany. Zaloguj się przez Databricks, aby użyć tego połączenia.**
+- **Połącz ponownie dla wszystkich** jest przeznaczone dla właściciela lub administratora obszaru roboczego. Prosi o potwierdzenie, a następnie loguje połączenie ponownie, zastępując jego logowanie. Wszystkie osoby, które zalogowały się osobiście, muszą zalogować się ponownie. Podmiot usługi wprowadzony w tym samym czasie zastępuje zapisany.
+
+Logowanie połączenia należy do jednego środowiska. Środowisko bez własnego logowania używa logowania środowiska domyślnego. Zobacz [Environments](/pl/guides/connections/create-connection/).
+
+Logowanie danej osoby działa tylko dla obszaru roboczego Databricks, do którego się zalogowała. Jeśli zmienisz host połączenia, zaloguj się ponownie.
+
+## Kto działa w czyim imieniu
+
+W połączeniu używającym **Zaloguj się przez Databricks (U2M)**:
+
+| Praca | Łączy się jako |
+|---|---|
+| Coś, co wykonuje osoba: podgląd lub testowanie w edytorze, uruchamianie zapytania, czat Weave albo klient MCP zalogowany jako ta osoba | Własne logowanie tej osoby do Databricks. Osoba, która się nie zalogowała, jest odrzucana z komunikatem *Connection NAME could not sign in to Databricks* i nigdy nie otrzymuje podmiotu usługi. |
+| Praca, której nikt nie wykonuje: zaplanowane przepływy pracy oraz uruchamiane przez nie kroki, UDF-y i zadania, a także konto projektu lub agenta | Podmiot usługi połączenia, zalogowany za pomocą swojego sekretu OAuth. Gdy go brak, praca jest odrzucana z komunikatem *Nobody is signed in to run this, and the connection has no service principal for workflows. Add one to the connection.* |
+
+Żądanie, którego PlaidCloud nie może przypisać do osoby, jest również odrzucane, zamiast być uruchamiane jako podmiot usługi.
+
+Połączenie używające **Podmiot usługi OAuth M2M** lub **Osobisty token dostępu** łączy się jako ta jedna tożsamość we wszystkim.
+
+## Minimalne uprawnienia dla podmiotu usługi
+
+Nadaj podmiotowi usługi tylko to, czego wymaga jego praca. PlaidCloud nie tworzy go ani nie zmienia dla połączenia, więc nie potrzebuje roli administratora. Osoby, które się logują, używają własnych uprawnień w Databricks, a nie uprawnień podmiotu usługi.
+
+| Cel | Uprawnienie |
+|---|---|
+| Używanie SQL warehouse | `CAN_USE` na SQL warehouse wskazanym w polu **Ścieżka HTTP** |
+| Odczyt tabel | `USE CATALOG` na katalogu oraz `USE SCHEMA` i `SELECT` na schematach i tabelach, które odczytuje krok |
+| Wypychanie tabeli | Uprawnienia z [Databricks Minimum Privileges](/pl/guides/connections/external-lakehouse/#minimalne-uprawnienia-databricks), w wierszu dotyczącym wypychania tabeli z przepływu pracy do połączenia Databricks |
+
+Bez uprawnień do woluminów wypychanie odbywa się wiersz po wierszu, a krok wyświetla ostrzeżenie i wskazuje uprawnienia do dodania.
+
+## Katalogi
+
+Pole **Baza danych** jest wymagane w edytorze połączenia. Połączenie zapisane z pustym polem, na przykład utworzone przez API, używa katalogu, w którym otwiera się jego sesja Databricks, którym może być `hive_metastore`. Wprowadzony katalog zawsze ma pierwszeństwo.
+
+W `hive_metastore` wypychanie odbywa się wiersz po wierszu, a krok ostrzega, że eksport poszedł wiersz po wierszu, ponieważ katalog nie jest katalogiem Unity Catalog i nie ma woluminu, w którym można by go przygotować.
+
+## Tagi Unity Catalog
+
+Gdy **Import: zewnętrzne tabele bazy danych** odczytuje tabele ze schematu Unity Catalog, odczytuje ich tagi oraz tagi ich kolumn, a przy każdym uruchomieniu kroku zapisuje je jako opisy zaimportowanej tabeli i jej kolumn. Tag z wartością jest zapisywany jako `name=value`, tag bez wartości jako `name`, a kilka tagów łączy się przecinkami, więc `pii=email, owner=finance` to jeden opis.
+
+Tabela lub kolumna bez tagów zachowuje swój opis. Tag, którego nie można odczytać, na przykład w `hive_metastore`, który nie ma tagów, nigdy nie zatrzymuje importu.
+
+## Wypychanie struktur, tablic i map
+
+Tabela wypchnięta do Databricks zachowuje swoje kolumny `STRUCT`, `ARRAY` i `MAP`: wartości są przesyłane jako tekst JSON, a Databricks analizuje je do typu kolumny, w tym pola struktur, których nazwy zawierają spacje lub przecinki. Wartość, której nie można przeanalizować, powoduje niepowodzenie kroku, zamiast zostać załadowana jako `NULL`.
+
+## Rozłączanie
+
+| Wybierz | Kto | Co robi |
+|---|---|---|
+| **Rozłącz** | Każda osoba zalogowana do połączenia | PlaidCloud zapomina Twoje logowanie w tym połączeniu. Zaloguj się ponownie, aby go używać. |
+| **Rozłącz dla wszystkich** | Właściciel lub administrator obszaru roboczego | PlaidCloud zapomina każde logowanie w tym połączeniu, a zaplanowane przepływy pracy przestają używać jego podmiotu usługi. Zaloguj się ponownie, aby je ponownie połączyć. Połączenie zachowuje na ten czas identyfikator klienta i sekret podmiotu usługi. |
+
+Każda z tych opcji prosi o potwierdzenie. W środowisku używającym logowania środowiska domyślnego **Rozłącz dla wszystkich** informuje, że należy je rozłączyć tam.
+
+W Databricks nic się nie zmienia. Databricks nie może unieważnić tokenu logowania, który PlaidCloud przechowuje dla danej osoby, więc PlaidCloud usuwa własną kopię tego tokenu. Aby zakończyć każde logowanie, usuń połączenie aplikacji OAuth w konsoli konta Databricks. Aby wycofać podmiot usługi, usuń jego sekret lub sam podmiot w Databricks.
+
+Usunięcie połączenia lub zmiana jego pola **Uwierzytelnianie** z **Zaloguj się przez Databricks (U2M)** na inną wartość również usuwa kopię logowań przechowywaną przez PlaidCloud. [Klon](/pl/guides/connections/clone-connection/) zachowuje podmiot usługi, ale nie logowania, więc zaloguj go ponownie. Przywrócona wersja wraca jako niezalogowana.
+
+<Aside type="note">Usunięcie hurtowni danych dołączonej za pomocą **Użyj własnej hurtowni danych** to coś innego. Zobacz [Removing a Warehouse](/pl/guides/connections/external-lakehouse/#zarządzanie-hurtowniami-danych).</Aside>
+
+## Zobacz także
+
+- [Użyj własnej hurtowni danych](/pl/guides/connections/external-lakehouse/)
+- [Dokumentacja referencyjna łącznika Azure Databricks](/pl/reference/connectors/databases/azure-databricks/)
+- [Databricks Metric Views](/pl/guides/dashboards/example-metrics/#widoki-metryk-databricks) w pulpitach

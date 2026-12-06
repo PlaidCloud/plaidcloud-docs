@@ -31,6 +31,7 @@ Eine **Verbindung** ist eine gespeicherte Konfiguration, über die PlaidCloud ei
 
 - [Verbindung erstellen und verwalten](/de/guides/connections/create-connection/) – eine Verbindung erstellen, bearbeiten, testen, den Zugriff darauf steuern und sie pro Umgebung konfigurieren.
 - [Eigenes Warehouse verwenden](/de/guides/connections/external-lakehouse/) – Ihr eigenes Snowflake- oder Databricks-Warehouse selbst verbinden, sich mit Ihrer eigenen Identität anmelden, mehrere Warehouses verwalten und sehen, was jede Ausführung kostet.
+- [Databricks-Verbindung](/de/guides/connections/databricks/) – Workflows mit Databricks über einen Service Principal, ein Token oder die eigene Databricks-Anmeldung jeder Person verbinden und sehen, wer als wer ausgeführt wird, welche Berechtigungen zu erteilen sind und was „Trennen“ bewirkt.
 - [PlaidCloud-Git-Verbindung](/de/guides/connections/plaidcloud-git/) – eine Verbindung zum eigenen verwalteten Git-Server Ihres Workspace ohne Server-URL und Anmeldedaten herstellen und darüber Panel-App-Builds automatisieren.
 - [Verbindung klonen](/de/guides/connections/clone-connection/) – eine bestehende Verbindung für eine neue Umgebung oder einen neuen Mandanten duplizieren.
 - [Data Foundation: Das Common Finance Model](/de/guides/projects/data-foundation/) – das Common Finance Model führt ERP-Daten aus mehreren ERP-Systemen und Instanzen in einem Modell mit einem Kontenplan, einem Satz Entitäten und einer Berichtswährung zusammen, das Berichte, Kennzahlen und KI-Assistenten alle lesen.

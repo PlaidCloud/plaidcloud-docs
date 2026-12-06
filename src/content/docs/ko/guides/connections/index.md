@@ -31,6 +31,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 - [연결 만들기 및 관리](/ko/guides/connections/create-connection/) — 연결을 만들고, 편집하고, 테스트하고, 액세스를 제어하며, 환경별로 구성합니다.
 - [자체 웨어하우스 사용](/ko/guides/connections/external-lakehouse/) — 자체 Snowflake 또는 Databricks 웨어하우스를 직접 연결하고, 자신의 ID로 로그인하며, 여러 웨어하우스를 관리하고, 실행마다 드는 비용을 확인합니다.
+- [Databricks 연결](/ko/guides/connections/databricks/) — 서비스 주체, 토큰 또는 각 사용자의 Databricks 로그인으로 워크플로를 Databricks에 연결하고, 누가 누구의 권한으로 실행하는지, 부여할 권한, 연결 해제가 무엇을 하는지 확인합니다.
 - [PlaidCloud Git 연결](/ko/guides/connections/plaidcloud-git/) — 서버 URL이나 자격 증명 없이 워크스페이스 자체의 관리형 Git 서버에 연결하고, 이를 통해 Panel 앱 빌드를 자동화합니다.
 - [연결 복제](/ko/guides/connections/clone-connection/) — 새 환경이나 테넌트를 위해 기존 연결을 복제합니다.
 - [Data Foundation: Common Finance Model](/ko/guides/projects/data-foundation/) — Common Finance Model은 여러 ERP 시스템과 인스턴스의 ERP 데이터를 하나의 계정과목표, 하나의 엔터티 집합, 하나의 보고 통화를 가진 단일 모델로 통합하며, 보고서, 지표, AI 어시스턴트가 모두 이를 읽습니다.

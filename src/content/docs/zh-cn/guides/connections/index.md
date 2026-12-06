@@ -31,6 +31,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 - [创建和管理连接](/zh-cn/guides/connections/create-connection/)：创建、编辑、测试和控制连接的访问权限，并按环境配置连接。
 - [使用您自己的仓库](/zh-cn/guides/connections/external-lakehouse/)：自行连接您自己的 Snowflake 或 Databricks 仓库，使用您自己的身份登录，管理多个仓库，并查看每次运行的成本。
+- [Databricks 连接](/zh-cn/guides/connections/databricks/)：使用服务主体、令牌或每个人自己的 Databricks 登录，将工作流连接到 Databricks，并了解谁以谁的身份运行、需要授予哪些权限，以及断开连接会做什么。
 - [PlaidCloud Git 连接](/zh-cn/guides/connections/plaidcloud-git/)：连接到工作区自带的托管 Git 服务器，无需服务器 URL 或凭据，并据此自动构建 Panel 应用。
 - [克隆连接](/zh-cn/guides/connections/clone-connection/)：为新环境或新租户复制现有连接。
 - [Data Foundation：Common Finance Model](/zh-cn/guides/projects/data-foundation/)：Common Finance Model 将来自多个 ERP 系统和实例的 ERP 数据汇集到一个模型中，具有统一的会计科目表、统一的实体集和统一的报告货币，供报表、指标和 AI 助手读取。

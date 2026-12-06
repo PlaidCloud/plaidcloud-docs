@@ -31,6 +31,7 @@ Una **conexión** es una configuración guardada que permite a PlaidCloud accede
 
 - [Crear y administrar una conexión](/es/guides/connections/create-connection/): cree, edite, pruebe y controle el acceso a una conexión, y configúrela por entorno.
 - [Use su propio almacén](/es/guides/connections/external-lakehouse/): conecte usted mismo su propio almacén de Snowflake o Databricks, inicie sesión con su propia identidad, administre varios almacenes y consulte cuánto cuesta cada ejecución.
+- [Conexión de Databricks](/es/guides/connections/databricks/): conecte flujos de trabajo a Databricks con una entidad de servicio, un token o el inicio de sesión de Databricks de cada persona, y consulte quién se conecta como quién, las concesiones que debe otorgar y qué hace Desconectar.
 - [Conexión de PlaidCloud Git](/es/guides/connections/plaidcloud-git/): conéctese al servidor Git administrado de su propio espacio de trabajo sin URL de servidor ni credenciales, y automatice a partir de él las compilaciones de aplicaciones de Panel.
 - [Clonar una conexión](/es/guides/connections/clone-connection/): duplique una conexión existente para un entorno o inquilino nuevo.
 - [Data Foundation: el Common Finance Model](/es/guides/projects/data-foundation/): el Common Finance Model reúne los datos de ERP de varios sistemas e instancias de ERP en un solo modelo, con un único plan de cuentas, un único conjunto de entidades y una única moneda de informe, que leen los informes, las métricas y los asistentes de IA.

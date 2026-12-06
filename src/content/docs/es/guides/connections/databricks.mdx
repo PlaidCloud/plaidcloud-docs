@@ -1,0 +1,117 @@
+---
+title: Conexión de Databricks
+description: Conecte los flujos de trabajo a Databricks con una entidad de servicio, un token de acceso personal o el inicio de sesión de Databricks de cada persona, y consulte quién se conecta como quién, qué concesiones otorgar, cómo se comportan los catálogos y las etiquetas de Unity Catalog, y qué hace Desconectar.
+sidebar:
+  order: 3
+editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/connections/databricks.mdx
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Una **conexión de Databricks** permite que los pasos de un flujo de trabajo, como **Importar: tablas de bases de datos externas** y **Exportar: tablas externas**, lean de Unity Catalog y escriban en él. Es independiente de [Use su propio almacén de datos](/es/guides/connections/external-lakehouse/), que almacena en Databricks las tablas de proyecto propias de un espacio de trabajo.
+
+## Crear la conexión
+
+Créela como se describe en [Crear y administrar una conexión](/es/guides/connections/create-connection/) y elija **Databricks**. En el editor, escriba lo siguiente:
+
+| Campo | Qué escribir |
+|---|---|
+| **Host o dirección IP de la base de datos** | El Server Hostname de los detalles de conexión de su SQL warehouse en Databricks. |
+| **Ruta HTTP** | La HTTP Path de los mismos detalles de conexión. |
+| **Base de datos** | El catálogo de Unity Catalog al que conectarse. Consulte [Catálogos](#catálogos). |
+| **Esquema inicial** | El esquema predeterminado que se abre dentro del catálogo. |
+| **Autenticación** | Cómo inicia sesión PlaidCloud. Consulte [Autenticación](#autenticación). |
+
+## Autenticación
+
+| **Autenticación** | Campos | Todo se conecta como |
+|---|---|---|
+| **Token de acceso personal** | Pegue el token en **Secreto de OAuth o token**. Caduca en su fecha, y la conexión deja de funcionar hasta que agregue uno nuevo. | El usuario del token. |
+| **Entidad de servicio OAuth M2M** (el valor predeterminado) | **ID de aplicación** es el ID de aplicación (cliente) de la entidad de servicio, y **Secreto de OAuth o token** es su secreto de OAuth. | La entidad de servicio. |
+| **Iniciar sesión con Databricks (U2M)** | **ID de cliente de la aplicación OAuth** y, opcionalmente, una entidad de servicio. Consulte [Iniciar sesión con Databricks](#iniciar-sesión-con-databricks). | Cada persona, con su propio inicio de sesión de Databricks, salvo cuando nadie está actuando. Consulte [Quién se conecta como quién](#quién-se-conecta-como-quién). |
+
+## Iniciar sesión con Databricks
+
+### Configurar
+
+1. Como administrador de la cuenta de Databricks, abra **Settings > App connections** en la consola de la cuenta y agregue una conexión de aplicación OAuth. Necesita la URL de redirección que muestra el cuadro de diálogo **Agregar almacén de datos** en **Administrar almacenes de datos**, porque todos los inicios de sesión de Databricks que hace PlaidCloud usan esa misma URL. PlaidCloud solicita únicamente el ámbito `sql`. Copie el ID de cliente de la aplicación.
+2. Cree la conexión, establezca **Autenticación** en **Iniciar sesión con Databricks (U2M)** y complete el host, la ruta HTTP, la base de datos y el esquema. Guárdela. El editor sigue abierto después del primer guardado para que pueda iniciar sesión.
+3. Escriba el ID de cliente en **ID de cliente de la aplicación OAuth**.
+4. Opcionalmente, escriba **ID de cliente de la entidad de servicio (opcional)** y **Secreto de la entidad de servicio (opcional)**, ambos o ninguno. Los flujos de trabajo programados se ejecutan sin que nadie haya iniciado sesión, así que se conectan como esta entidad de servicio. Consulte [Quién se conecta como quién](#quién-se-conecta-como-quién). Sin una, esas ejecuciones se rechazan.
+5. Elija **Iniciar sesión con Databricks**, inicie sesión en Databricks y apruebe. El editor muestra entonces **Signed in as** y su nombre de usuario de Databricks.
+
+Si cambió algo en el editor desde el último guardado, **Iniciar sesión con Databricks** dice **Actualice primero la conexión y luego inicie sesión.**
+
+La entidad de servicio se guarda con la conexión y su secreto nunca se vuelve a cargar en el formulario. Deje **Secreto de la entidad de servicio (opcional)** en blanco para conservar el guardado.
+
+### Quién inicia sesión
+
+- **El primer inicio de sesión** conecta la conexión para todos. Solo puede hacerlo su propietario o un administrador del espacio de trabajo, y además inicia la sesión de esa persona. Hasta entonces, las demás personas ven **This connection isn't connected yet. Its owner or a workspace admin signs in first.**
+- **Después,** cualquier persona que pueda usar la conexión elige **Iniciar sesión con Databricks** para iniciar sesión como ella misma. Hasta que lo hace, el editor dice **No ha iniciado sesión. Inicie sesión con Databricks para usar esta conexión.**
+- **Reconectar para todos** es para el propietario o un administrador del espacio de trabajo. Le pide que confirme y luego vuelve a iniciar sesión en la conexión, reemplazando su inicio de sesión. Todas las personas que iniciaron sesión personalmente tienen que volver a hacerlo. Una entidad de servicio escrita al mismo tiempo reemplaza a la guardada.
+
+El inicio de sesión de una conexión pertenece a un entorno. Un entorno sin un inicio de sesión propio usa el del entorno predeterminado. Consulte [Entornos](/es/guides/connections/create-connection/).
+
+El inicio de sesión de una persona solo funciona para el espacio de trabajo de Databricks en el que inició sesión. Si cambia el host de la conexión, vuelva a iniciar sesión.
+
+## Quién se conecta como quién
+
+En una conexión que usa **Iniciar sesión con Databricks (U2M)**:
+
+| Trabajo | Se conecta como |
+|---|---|
+| Algo que una persona está haciendo: obtener una vista previa o probar en el editor, ejecutar una consulta, un chat de Weave o un cliente MCP con la sesión iniciada como ella | El propio inicio de sesión de Databricks de esa persona. A una persona que no ha iniciado sesión se le rechaza con *Connection NAME could not sign in to Databricks*, y nunca se le entrega la entidad de servicio. |
+| Trabajo que nadie está haciendo: los flujos de trabajo programados y los pasos, las UDF y los trabajos que ejecutan, y la cuenta propia de un proyecto o de un agente | La entidad de servicio de la conexión, con la sesión iniciada con su secreto de OAuth. Sin ninguna, el trabajo se rechaza con *Nobody is signed in to run this, and the connection has no service principal for workflows. Add one to the connection.* |
+
+Una solicitud que PlaidCloud no puede vincular a una persona también se rechaza, en lugar de ejecutarse como la entidad de servicio.
+
+Una conexión con **Entidad de servicio OAuth M2M** o **Token de acceso personal** se conecta como esa única identidad para todo.
+
+## Concesiones mínimas para la entidad de servicio
+
+Otorgue a la entidad de servicio solo lo que su trabajo necesita. PlaidCloud no la crea ni la modifica para una conexión, así que no necesita ningún rol de administrador. Las personas que inician sesión usan sus propios privilegios de Databricks, no los de la entidad de servicio.
+
+| Para | Concesión |
+|---|---|
+| Usar el SQL warehouse | `CAN_USE` sobre el SQL warehouse que nombra **Ruta HTTP** |
+| Leer tablas | `USE CATALOG` sobre el catálogo, y `USE SCHEMA` y `SELECT` sobre los esquemas y las tablas que lee un paso |
+| Enviar una tabla | Los privilegios de [Privilegios mínimos de Databricks](/es/guides/connections/external-lakehouse/#privilegios-mínimos-de-databricks), en la fila para enviar una tabla desde un flujo de trabajo a una conexión de Databricks |
+
+Sin las concesiones de volumen, el envío se hace fila por fila y el paso muestra una advertencia y nombra las concesiones que hay que agregar.
+
+## Catálogos
+
+**Base de datos** es obligatorio en el editor de conexiones. Una conexión guardada con él en blanco, por ejemplo una creada mediante la API, usa el catálogo en el que se abre su sesión de Databricks, que puede ser `hive_metastore`. Un catálogo que usted escribe siempre prevalece.
+
+En `hive_metastore`, un envío se hace fila por fila, y el paso advierte que se exportó fila por fila porque el catálogo no es un catálogo de Unity Catalog y no tiene ningún volumen en el que prepararlo.
+
+## Etiquetas de Unity Catalog
+
+Cuando **Importar: tablas de bases de datos externas** lee tablas de un esquema de Unity Catalog, lee sus etiquetas y las de sus columnas, y cada vez que se ejecuta el paso las escribe como descripciones de la tabla importada y de sus columnas. Una etiqueta con valor se lee `name=value`, una etiqueta sin valor se lee `name`, y varias se unen con comas, de modo que `pii=email, owner=finance` es una sola descripción.
+
+Una tabla o columna sin etiquetas conserva su descripción. Una etiqueta que no se puede leer, como en `hive_metastore`, que no tiene etiquetas, nunca detiene la importación.
+
+## Enviar structs, arrays y maps
+
+Una tabla enviada a Databricks conserva sus columnas `STRUCT`, `ARRAY` y `MAP`: los valores se envían como texto JSON y Databricks los analiza al tipo de la columna, incluidos los campos de struct cuyos nombres contienen espacios o comas. Un valor que no se puede analizar hace fallar el paso en lugar de cargarse como `NULL`.
+
+## Desconectar
+
+| Elija | Quién | Qué hace |
+|---|---|---|
+| **Desconectar** | Cualquier persona con la sesión iniciada en la conexión | PlaidCloud olvida su inicio de sesión en esta conexión. Vuelva a iniciar sesión para usarla. |
+| **Desconectar para todos** | El propietario o un administrador del espacio de trabajo | PlaidCloud olvida todos los inicios de sesión de esta conexión, y los flujos de trabajo programados dejan de usar su entidad de servicio. Vuelva a iniciar sesión para reconectarla. La conexión conserva para entonces el ID de cliente y el secreto de la entidad de servicio. |
+
+Cada una le pide que confirme. En un entorno que usa el inicio de sesión del entorno predeterminado, **Desconectar para todos** le indica que lo desconecte allí.
+
+No cambia nada en Databricks. Databricks no puede revocar el token de inicio de sesión que PlaidCloud conserva para una persona, así que PlaidCloud elimina su propia copia. Para poner fin a todos los inicios de sesión, quite la conexión de aplicación OAuth en la consola de su cuenta de Databricks. Para retirar la entidad de servicio, elimine su secreto o la propia entidad en Databricks.
+
+Eliminar la conexión, o cambiar su **Autenticación** para que deje de ser **Iniciar sesión con Databricks (U2M)**, también elimina la copia de PlaidCloud de sus inicios de sesión. Un [clon](/es/guides/connections/clone-connection/) conserva la entidad de servicio pero no los inicios de sesión, así que vuelva a iniciar sesión. Una versión que restaure vuelve sin sesión iniciada.
+
+<Aside type="note">Quitar un almacén de datos que asoció con **Usar su propio almacén de datos** es diferente. Consulte [Quitar un almacén de datos](/es/guides/connections/external-lakehouse/#administrar-almacenes-de-datos).</Aside>
+
+## Consulte también
+
+- [Use su propio almacén de datos](/es/guides/connections/external-lakehouse/)
+- [Referencia del conector de Azure Databricks](/es/reference/connectors/databases/azure-databricks/)
+- [Vistas de métricas de Databricks](/es/guides/dashboards/example-metrics/#vistas-de-métricas-de-databricks) en los paneles de control

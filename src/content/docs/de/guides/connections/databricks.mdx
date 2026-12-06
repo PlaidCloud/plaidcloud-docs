@@ -1,0 +1,117 @@
+---
+title: Databricks-Verbindung
+description: Verbinden Sie Workflows mit Databricks über einen Service Principal, ein persönliches Zugriffstoken oder die eigene Databricks-Anmeldung jeder Person, und erfahren Sie, wer als wer ausgeführt wird, welche Berechtigungen zu erteilen sind, wie sich Kataloge und Unity-Catalog-Tags verhalten und was „Trennen“ bewirkt.
+sidebar:
+  order: 3
+editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/connections/databricks.mdx
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Eine **Databricks-Verbindung** ermöglicht es Workflow-Schritten wie **Import: Externe Datenbanktabellen** und **Export: Externe Tabellen**, in Unity Catalog zu lesen und dorthin zu schreiben. Sie ist unabhängig von [Eigenes Warehouse verwenden](/de/guides/connections/external-lakehouse/), wodurch die eigenen Projekttabellen eines Workspace in Databricks gespeichert werden.
+
+## Die Verbindung erstellen
+
+Erstellen Sie sie wie unter [Verbindung erstellen und verwalten](/de/guides/connections/create-connection/) beschrieben und wählen Sie **Databricks**. Geben Sie im Editor Folgendes ein:
+
+| Feld | Was einzugeben ist |
+|---|---|
+| **Datenbankhost oder IP-Adresse** | Der Server-Hostname aus den Verbindungsdetails Ihres SQL Warehouse in Databricks. |
+| **HTTP-Pfad** | Der HTTP-Pfad aus denselben Verbindungsdetails. |
+| **Datenbank** | Der Unity-Catalog-Katalog, mit dem die Verbindung hergestellt wird. Siehe [Kataloge](#kataloge). |
+| **Anfangsschema** | Das Standardschema, das innerhalb des Katalogs geöffnet wird. |
+| **Authentifizierung** | Wie sich PlaidCloud anmeldet. Siehe [Authentifizierung](#authentifizierung). |
+
+## Authentifizierung
+
+| **Authentifizierung** | Felder | Alles verbindet sich als |
+|---|---|---|
+| **Persönliches Zugriffstoken** | Fügen Sie das Token in **OAuth-Secret oder Token** ein. Es läuft zum angegebenen Datum ab, und die Verbindung funktioniert nicht mehr, bis Sie ein neues hinzufügen. | Der Benutzer des Tokens. |
+| **OAuth-M2M-Dienstprinzipal** (Standard) | **Anwendungs-ID** ist die Anwendungs-ID (Client-ID) des Service Principal, und **OAuth-Secret oder Token** ist sein OAuth-Secret. | Der Service Principal. |
+| **Mit Databricks anmelden (U2M)** | **Client-ID der OAuth-App** und optional ein Service Principal. Siehe [Anmeldung mit Databricks](#anmeldung-mit-databricks). | Jede Person, mit ihrer eigenen Databricks-Anmeldung, außer wenn niemand handelt. Siehe [Wer als wer ausgeführt wird](#wer-als-wer-ausgeführt-wird). |
+
+## Anmeldung mit Databricks
+
+### Einrichtung
+
+1. Öffnen Sie als Databricks-Account-Administrator in der Account-Konsole **Settings > App connections** und fügen Sie eine OAuth-App-Verbindung hinzu. Sie benötigt die Weiterleitungs-URL, die der Dialog **Warehouse hinzufügen** unter **Warehouses verwalten** anzeigt, denn jede Databricks-Anmeldung, die PlaidCloud durchführt, verwendet diese eine URL. PlaidCloud fordert nur den Scope `sql` an. Kopieren Sie die Client-ID der App.
+2. Erstellen Sie die Verbindung, setzen Sie **Authentifizierung** auf **Mit Databricks anmelden (U2M)** und füllen Sie Host, HTTP-Pfad, Datenbank und Schema aus. Speichern Sie sie. Der Editor bleibt nach dem ersten Speichern geöffnet, damit Sie sich anmelden können.
+3. Geben Sie die Client-ID unter **Client-ID der OAuth-App** ein.
+4. Geben Sie optional **Client-ID des Dienstprinzipals (optional)** und **Secret des Dienstprinzipals (optional)** ein, entweder beides oder keines. Geplante Workflows laufen ohne angemeldete Person und verbinden sich daher als dieser Service Principal. Siehe [Wer als wer ausgeführt wird](#wer-als-wer-ausgeführt-wird). Ohne ihn werden diese Ausführungen abgelehnt.
+5. Wählen Sie **Mit Databricks anmelden**, melden Sie sich bei Databricks an und genehmigen Sie. Der Editor zeigt dann **Signed in as** und Ihren Databricks-Benutzernamen.
+
+Wenn Sie seit dem letzten Speichern etwas im Editor geändert haben, meldet **Mit Databricks anmelden**: **Aktualisieren Sie zuerst die Verbindung und melden Sie sich dann an.**
+
+Der Service Principal wird mit der Verbindung gespeichert, und sein Secret wird nie wieder in das Formular geladen. Lassen Sie **Secret des Dienstprinzipals (optional)** leer, um das gespeicherte Secret beizubehalten.
+
+### Wer sich anmeldet
+
+- **Die erste Anmeldung** verbindet die Verbindung für alle. Nur ihr Eigentümer oder ein Workspace-Administrator kann sie vornehmen, und sie meldet auch diese Person an. Bis dahin sehen andere Personen **This connection isn't connected yet. Its owner or a workspace admin signs in first.**
+- **Danach** wählt jeder, der die Verbindung verwenden darf, **Mit Databricks anmelden**, um sich als er selbst anzumelden. Bis dahin meldet der Editor: **Sie sind nicht angemeldet. Melden Sie sich mit Databricks an, um diese Verbindung zu verwenden.**
+- **Für alle erneut verbinden** ist für den Eigentümer oder einen Workspace-Administrator gedacht. Es fordert Sie zur Bestätigung auf und meldet die Verbindung dann erneut an, wobei ihre Anmeldung ersetzt wird. Alle, die sich persönlich angemeldet haben, müssen sich erneut anmelden. Ein gleichzeitig eingegebener Service Principal ersetzt den gespeicherten.
+
+Die Anmeldung einer Verbindung gehört zu einer Umgebung. Eine Umgebung ohne eigene Anmeldung verwendet die der Standardumgebung. Siehe [Umgebungen](/de/guides/connections/create-connection/).
+
+Die Anmeldung einer Person funktioniert nur für den Databricks-Workspace, bei dem sie sich angemeldet hat. Wenn Sie den Host der Verbindung ändern, melden Sie sich erneut an.
+
+## Wer als wer ausgeführt wird
+
+Bei einer Verbindung, die **Mit Databricks anmelden (U2M)** verwendet:
+
+| Arbeit | Verbindet sich als |
+|---|---|
+| Etwas, das eine Person gerade tut: eine Vorschau oder ein Test im Editor, eine Abfrage, ein Weave-Chat oder ein MCP-Client, der als sie angemeldet ist | Die eigene Databricks-Anmeldung dieser Person. Eine Person, die sich nicht angemeldet hat, wird mit *Connection NAME could not sign in to Databricks* abgewiesen und erhält nie den Service Principal. |
+| Arbeit, die niemand ausführt: geplante Workflows und die Schritte, UDFs und Jobs, die sie ausführen, sowie das eigene Konto eines Projekts oder Agenten | Der Service Principal der Verbindung, angemeldet mit seinem OAuth-Secret. Ohne ihn wird die Arbeit mit *Nobody is signed in to run this, and the connection has no service principal for workflows. Add one to the connection.* abgewiesen. |
+
+Eine Anfrage, die PlaidCloud keiner Person zuordnen kann, wird ebenfalls abgewiesen, statt als Service Principal ausgeführt zu werden.
+
+Eine Verbindung mit **OAuth-M2M-Dienstprinzipal** oder **Persönliches Zugriffstoken** verbindet sich für alles als diese eine Identität.
+
+## Minimale Berechtigungen für den Service Principal
+
+Erteilen Sie dem Service Principal nur, was seine Arbeit benötigt. PlaidCloud erstellt oder ändert ihn für eine Verbindung nicht, daher braucht er keine Administratorrolle. Personen, die sich anmelden, verwenden ihre eigenen Databricks-Berechtigungen, nicht die des Service Principal.
+
+| Um | Berechtigung |
+|---|---|
+| Das SQL Warehouse zu verwenden | `CAN_USE` für das SQL Warehouse, das **HTTP-Pfad** nennt |
+| Tabellen zu lesen | `USE CATALOG` für den Katalog sowie `USE SCHEMA` und `SELECT` für die Schemas und Tabellen, die ein Schritt liest |
+| Eine Tabelle zu übertragen | Die Berechtigungen aus [Minimale Databricks-Berechtigungen](/de/guides/connections/external-lakehouse/#minimale-databricks-berechtigungen), in der Zeile für das Übertragen einer Tabelle aus einem Workflow in eine Databricks-Verbindung |
+
+Ohne die Volume-Berechtigungen läuft eine Übertragung zeilenweise, und der Schritt gibt eine Warnung aus und nennt die hinzuzufügenden Berechtigungen.
+
+## Kataloge
+
+**Datenbank** ist im Verbindungseditor erforderlich. Eine Verbindung, die mit leerem Feld gespeichert wurde, zum Beispiel eine über die API erstellte, verwendet den Katalog, in dem ihre Databricks-Sitzung startet; das kann `hive_metastore` sein. Ein Katalog, den Sie eingeben, hat immer Vorrang.
+
+In `hive_metastore` läuft eine Übertragung zeilenweise, und der Schritt warnt, dass zeilenweise exportiert wurde, weil der Katalog kein Unity-Catalog-Katalog ist und kein Volume zum Zwischenspeichern hat.
+
+## Unity-Catalog-Tags
+
+Wenn **Import: Externe Datenbanktabellen** Tabellen aus einem Unity-Catalog-Schema liest, liest der Schritt deren Tags und die Tags ihrer Spalten und schreibt sie bei jeder Ausführung als Beschreibungen auf die importierte Tabelle und ihre Spalten. Ein Tag mit Wert lautet `name=value`, ein Tag ohne Wert lautet `name`, und mehrere werden mit Kommas verbunden, sodass `pii=email, owner=finance` eine Beschreibung ist.
+
+Eine Tabelle oder Spalte ohne Tags behält ihre Beschreibung. Ein Tag, der sich nicht lesen lässt, etwa in `hive_metastore`, das keine Tags hat, stoppt den Import nie.
+
+## Structs, Arrays und Maps übertragen
+
+Eine an Databricks übertragene Tabelle behält ihre Spalten vom Typ `STRUCT`, `ARRAY` und `MAP`: Werte gehen als JSON-Text, und Databricks parst sie in den Typ der Spalte, auch Struct-Felder, deren Namen Leerzeichen oder Kommas enthalten. Ein Wert, der sich nicht parsen lässt, lässt den Schritt fehlschlagen, statt als `NULL` geladen zu werden.
+
+## Trennen
+
+| Auswahl | Wer | Was sie bewirkt |
+|---|---|---|
+| **Trennen** | Jeder, der bei der Verbindung angemeldet ist | PlaidCloud vergisst Ihre Anmeldung bei dieser Verbindung. Melden Sie sich erneut an, um sie zu verwenden. |
+| **Für alle trennen** | Der Eigentümer oder ein Workspace-Administrator | PlaidCloud vergisst jede Anmeldung bei dieser Verbindung, und geplante Workflows verwenden ihren Service Principal nicht mehr. Melden Sie sich erneut an, um sie wieder zu verbinden. Die Verbindung behält dafür die Client-ID und das Secret des Service Principal. |
+
+Jede Auswahl fordert zur Bestätigung auf. In einer Umgebung, die die Anmeldung der Standardumgebung verwendet, weist **Für alle trennen** darauf hin, dass Sie sie dort trennen müssen.
+
+In Databricks ändert sich nichts. Databricks kann das Anmeldetoken, das PlaidCloud für eine Person hält, nicht widerrufen, daher löscht PlaidCloud nur seine eigene Kopie davon. Um jede Anmeldung zu beenden, entfernen Sie die OAuth-App-Verbindung in Ihrer Databricks-Account-Konsole. Um den Service Principal stillzulegen, löschen Sie sein Secret oder den Principal in Databricks.
+
+Das Löschen der Verbindung oder das Ändern ihrer **Authentifizierung** weg von **Mit Databricks anmelden (U2M)** löscht ebenfalls die Kopie ihrer Anmeldungen bei PlaidCloud. Ein [Klon](/de/guides/connections/clone-connection/) behält den Service Principal, aber nicht die Anmeldungen, melden Sie ihn also erneut an. Eine wiederhergestellte Version kommt abgemeldet zurück.
+
+<Aside type="note">Das Entfernen eines Warehouse, das Sie mit **Eigenes Warehouse verwenden** angehängt haben, ist etwas anderes. Siehe [Ein Warehouse entfernen](/de/guides/connections/external-lakehouse/#warehouses-verwalten).</Aside>
+
+## Siehe auch
+
+- [Eigenes Warehouse verwenden](/de/guides/connections/external-lakehouse/)
+- [Referenz zum Azure-Databricks-Konnektor](/de/reference/connectors/databases/azure-databricks/)
+- [Databricks Metric Views](/de/guides/dashboards/example-metrics/#databricks-metric-views) in Dashboards

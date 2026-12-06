@@ -31,6 +31,7 @@ Uma **ligação** é uma configuração guardada que permite ao PlaidCloud chega
 
 - [Criar e gerir uma ligação](/pt-pt/guides/connections/create-connection/) — criar, editar, testar e controlar o acesso a uma ligação, e configurá-la por ambiente.
 - [Utilizar o seu próprio armazém](/pt-pt/guides/connections/external-lakehouse/) — ligar por si o seu próprio armazém Snowflake ou Databricks, iniciar sessão com a sua própria identidade, gerir vários armazéns e ver o custo de cada execução.
+- [Ligação Databricks](/pt-pt/guides/connections/databricks/) — ligar fluxos de trabalho ao Databricks com um service principal, um token ou o início de sessão Databricks de cada pessoa, e ver quem atua como quem, as concessões a atribuir e o que faz Desligar.
 - [Ligação PlaidCloud Git](/pt-pt/guides/connections/plaidcloud-git/) — ligar ao servidor Git gerido da sua própria área de trabalho sem URL de servidor nem credenciais, e automatizar a partir dele as compilações de aplicações Panel.
 - [Clonar uma ligação](/pt-pt/guides/connections/clone-connection/) — duplicar uma ligação existente para um novo ambiente ou inquilino.
 - [Data Foundation: o Common Finance Model](/pt-pt/guides/projects/data-foundation/) — o Common Finance Model reúne os dados de ERP de vários sistemas ERP e instâncias num único modelo, com um só plano de contas, um só conjunto de entidades e uma só moeda de relato, que os relatórios, os indicadores e os assistentes de IA leem.
