@@ -63,5 +63,6 @@ Se está a integrar com um fornecedor de identidade existente:
 - [Autenticação de membros](/pt-pt/administration/access/member-authentication/) — opções de palavra-passe e MFA para membros sem SSO
 - [Gestão de membros](/pt-pt/administration/access/member-management/) — adicionar, remover e atualizar membros
 - [Identidade de utilizador do membro](/pt-pt/administration/access/member-user-identity/) — atributos de identidade e como o PlaidCloud os utiliza
+- [Registo de segurança](/pt-pt/administration/access/security-log/) — quem adicionou, alterou, eliminou ou consultou membros, acessos e objetos, com exportação para CSV
 - [Relatórios de utilização](/pt-pt/administration/access/usage-reports/) — quem utiliza o quê na aplicação, no Superset, nas aplicações Panel e no JupyterHub
 - [Definir a expiração de membros](/pt-pt/administration/access/advanced/setting-member-expiration-period/) — políticas de desativação automática

@@ -63,5 +63,6 @@ Jeśli integrujesz się z istniejącym dostawcą tożsamości:
 - [Uwierzytelnianie członków](/pl/administration/access/member-authentication/) — opcje hasła i MFA dla członków niekorzystających z SSO
 - [Zarządzanie członkami](/pl/administration/access/member-management/) — dodawanie, usuwanie i aktualizowanie członków
 - [Tożsamość użytkownika członka](/pl/administration/access/member-user-identity/) — atrybuty tożsamości i sposób ich wykorzystania przez PlaidCloud
+- [Dziennik zabezpieczeń](/pl/administration/access/security-log/) — kto dodał, zmienił, usunął lub wyświetlił członków, dostęp i obiekty, z eksportem do pliku CSV
 - [Raporty użycia](/pl/administration/access/usage-reports/) — kto z czego korzysta w aplikacji, Superset, aplikacjach Panel i JupyterHub
 - [Ustawianie wygasania członkostwa](/pl/administration/access/advanced/setting-member-expiration-period/) — zasady automatycznej dezaktywacji
