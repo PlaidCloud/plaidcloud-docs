@@ -63,5 +63,6 @@ Si vous vous intégrez à un fournisseur d'identité existant :
 - [Authentification des membres](/fr/administration/access/member-authentication/) — options de mot de passe et d'authentification multifacteur pour les membres hors SSO
 - [Gestion des membres](/fr/administration/access/member-management/) — ajouter, supprimer et mettre à jour des membres
 - [Identité utilisateur des membres](/fr/administration/access/member-user-identity/) — attributs d'identité et usage qu'en fait PlaidCloud
+- [Journal de sécurité](/fr/administration/access/security-log/) — qui a ajouté, modifié, supprimé ou consulté des membres, des accès et des objets, avec un export CSV
 - [Rapports d'utilisation](/fr/administration/access/usage-reports/) — qui utilise quoi dans l'application, Superset, les applications Panel et JupyterHub
 - [Définir l'expiration des membres](/fr/administration/access/advanced/setting-member-expiration-period/) — politiques de désactivation automatique

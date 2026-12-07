@@ -843,6 +843,7 @@ export default defineConfig({
 										'administration/access/advanced/setting-member-expiration-period',
 									],
 								},
+								'administration/access/security-log',
 								'administration/access/usage-reports',
 							],
 						},
