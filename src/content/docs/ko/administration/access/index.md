@@ -63,5 +63,6 @@ PlaidCloud의 액세스 제어는 몇 가지 핵심 개념을 중심으로 구�
 - [멤버 인증](/ko/administration/access/member-authentication/) — SSO를 사용하지 않는 멤버를 위한 비밀번호 및 MFA 옵션
 - [멤버 관리](/ko/administration/access/member-management/) — 멤버 추가, 제거, 업데이트
 - [멤버 사용자 ID](/ko/administration/access/member-user-identity/) — ID 속성과 PlaidCloud가 이를 사용하는 방법
+- [보안 로그](/ko/administration/access/security-log/) — 누가 멤버, 액세스, 개체를 추가, 변경, 삭제 또는 조회했는지 확인하고 CSV로 내보내기
 - [사용 현황 보고서](/ko/administration/access/usage-reports/) — 앱, Superset, 패널 앱, JupyterHub 전반에서 누가 무엇을 사용하는지
 - [멤버 만료 설정](/ko/administration/access/advanced/setting-member-expiration-period/) — 자동 비활성화 정책

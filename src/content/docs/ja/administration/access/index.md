@@ -63,5 +63,6 @@ PlaidCloudのアクセス制御は、いくつかの中核となる概念を中�
 - [メンバー認証](/ja/administration/access/member-authentication/) — SSOを使用しないメンバー向けのパスワードとMFAのオプション
 - [メンバー管理](/ja/administration/access/member-management/) — メンバーの追加、削除、更新
 - [メンバーのユーザーID](/ja/administration/access/member-user-identity/) — IDの属性と、PlaidCloudでの使われ方
+- [セキュリティログ](/ja/administration/access/security-log/) — メンバー、アクセス、オブジェクトを誰が追加、変更、削除、閲覧したかを、CSVエクスポートとともに確認
 - [利用状況レポート](/ja/administration/access/usage-reports/) — アプリ、Superset、Panelアプリ、JupyterHub全体での利用状況
 - [メンバーの有効期限の設定](/ja/administration/access/advanced/setting-member-expiration-period/) — 自動無効化ポリシー

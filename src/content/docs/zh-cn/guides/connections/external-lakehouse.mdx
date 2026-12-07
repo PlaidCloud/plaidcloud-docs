@@ -187,14 +187,14 @@ PlaidCloud 在签发令牌时会请求 `all-apis` 范围。
 |---|---|
 | 挂接数据仓库 | 目录上的 `USE CATALOG`、`CREATE SCHEMA` 和 `USE SCHEMA`，以及 SQL 仓库上的 `CAN_USE` |
 | 查询和写入表 | 项目架构上的 `USE SCHEMA`、`SELECT`、`MODIFY` 和 `CREATE TABLE`，以及 SQL 仓库上的 `CAN_USE` |
-| 导入文件和文档（项目架构中的 `plaid_import` 卷） | 架构上的 `CREATE VOLUME`，或管理员创建的 `plaid_import` 卷上的 `READ VOLUME` 和 `WRITE VOLUME` |
+| 导入文件和文档，以及加载从其他系统拉入的数据（项目架构中的 `plaid_import` 卷） | 架构上的 `CREATE VOLUME`，或管理员创建的 `plaid_import` 卷上的 `READ VOLUME` 和 `WRITE VOLUME` |
 | 将表从工作流推送到 Databricks 连接（目标架构中的 `plaid_export` 卷） | 目标上的 `USE CATALOG` 和 `USE SCHEMA`，目标表上的 `MODIFY`（步骤创建该表时还需架构上的 `CREATE TABLE`），以及架构上的 `CREATE VOLUME`，或管理员创建的 `plaid_export` 卷上的 `READ VOLUME` 和 `WRITE VOLUME` |
 
 推送会将每个批次作为 Parquet 文件暂存到卷中，并在开启 ANSI 模式的情况下用 `COPY INTO` 加载，因此无法放入其列的值会使步骤失败，而不是变成 `NULL`。没有卷授权时，推送会退回到逐行 `INSERT` 语句，速度要慢得多，步骤会发出警告并指明需要添加的授权。在 `hive_metastore` 目录上，推送始终逐行运行，步骤会警告该目录不在 Unity Catalog 中，没有可用于暂存的卷。
 
 ## Databricks 须知事项
 
-- **导入文件和文档需要服务主体。** 在通过登录挂接且没有服务主体的数据仓库（仅 SQL 挂接）上，导入会停止，并提示需要工作区管理员再次使用 Databricks 登录以添加服务主体。
+- **导入文件和文档，以及加载从其他系统拉入的数据，需要服务主体。** 在通过登录挂接且没有服务主体的数据仓库（仅 SQL 挂接）上，导入或拉取会停止，并提示需要工作区管理员再次使用 Databricks 登录以添加服务主体。
 - **仪表板会在升级后重新注册一次。** 每个 Databricks 仪表板连接会使用 PlaidCloud 的 User-Agent 重新注册一次。您无需执行任何操作。
 - **移除数据仓库无法在 Databricks 撤销某人的登录。** Databricks 无法撤销 PlaidCloud 为某人持有的登录令牌，因此 PlaidCloud 会删除其存储的登录，并清除其仪表板为该数据仓库存储的凭据，而令牌本身在 Databricks 仍然有效。要终止登录，请在 **Account console > Settings > App connections** 下移除 `PlaidCloud` 应用连接。PlaidCloud 还会尝试移除其创建的服务主体。当它仍持有设置该数据仓库的管理员的登录时，会删除该服务主体。否则，当该密文是服务主体仅有的有效密文时，会删除该密文，而服务主体会保留，请在 Databricks 中删除。个人访问令牌是用户唯一的令牌时会被删除。当 PlaidCloud 无法完成时，数据仓库仍会被移除，并会通过警告说明需要在 Databricks 中手动做什么。如果另一个 PlaidCloud 工作区以同一个主体登录同一个 Databricks 账户，PlaidCloud 会保留该访问权限，删除其为此工作区存储的登录，并说明它创建的是哪个服务主体。
 

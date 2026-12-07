@@ -63,5 +63,6 @@ PlaidCloud 的访问控制围绕几个核心概念组织：
 - [成员身份验证](/zh-cn/administration/access/member-authentication/) — 非 SSO 成员的密码和 MFA 选项
 - [成员管理](/zh-cn/administration/access/member-management/) — 添加、移除和更新成员
 - [成员用户身份](/zh-cn/administration/access/member-user-identity/) — 身份属性及 PlaidCloud 如何使用它们
+- [安全日志](/zh-cn/administration/access/security-log/) — 谁添加、更改、删除或查看了成员、访问权限和对象，可导出为 CSV
 - [使用情况报告](/zh-cn/administration/access/usage-reports/) — 谁在应用、Superset、Panel 应用和 JupyterHub 中使用了什么
 - [设置成员过期](/zh-cn/administration/access/advanced/setting-member-expiration-period/) — 自动停用策略

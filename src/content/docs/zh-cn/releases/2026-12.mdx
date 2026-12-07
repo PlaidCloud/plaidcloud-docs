@@ -40,6 +40,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## 变更
 
+- **安全日志会读取一个期间内的每个事件，可对其缩小范围并分组，并能将一个期间导出为 CSV 文件。** 身份中**安全**下的**安全日志**默认显示最近 7 天而非 30 天，或您上次选择的 **7天**、**30 天**、**90 天**和**今年**之一，旁边有**自定义…**，并可通过**显示之前 7 天**或**跳转到日期…** 读取更早的事件。类别标签（带计数）、**成员**、**操作**和**搜索**可缩小列表范围，事件按日分组，同一成员在一分钟内所做的多次相同更改合并为一行。点击一行会打开**事件详情**，其中有**查看此成员的事件**和**显示此时间前后的事件**。**导出**可将屏幕上的期间或您选择的日期范围内的事件（全部事件，或仅您的筛选条件显示的事件）保存为 CSV 文件，最多涵盖 366 天，每次导出都会记录在日志中。该列表取代了网格，因此网格的卡片视图、行密度、列选择器和筛选框已不再提供。通过 REST API，`GET /rest/v1/identity/log/events` 按页读取日志，`GET /rest/v1/identity/log/export` 返回 CSV 文件；MCP 工具 `identity_log_search` 返回最新事件的一页，并附带用于下一页的游标。请参阅[安全日志](/zh-cn/administration/access/security-log/)。
 - **Workday 的报表由一位报表所有者找到，测试连接会按设置指南检查每个报表。** 请参阅[Data Foundation 的 Workday 访问权限](/zh-cn/guides/connections/workday-access-for-data-foundation/)。
   - **一位报表所有者。** 按设置指南所列为每个报表命名，例如 `PlaidCloud_Journal_Lines`，并将拥有它们的 Workday 账户保存在**报表所有者**中。名称或所有者不同的报表在**不同的报表 URL** 下保存自己的 URL，这是连接表单中的一个收起的分组，位于**连接**、**登录方式**和**过账默认值**旁边。
   - **每个报表都会被检查。** **测试连接**会完整读取公司、会计期间、总账科目和成本中心，并对每个其他报表（包括您构建的可选报表）读取 200 行，并说明要更改什么。不能作为报表应答的报表**需要更改**，名称相近的列是一个问题，与指南不同的其他任何情况是一条备注。
@@ -74,6 +75,8 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 ## 已修复
 
 - **向 Databricks 连接推送结构体、数组和映射列会保留其值。** 推送过去会将它们加载为空，或使步骤失败。现在值会以该列自己的类型到达，无法解析的值会使步骤失败。请参阅 [Databricks 连接](/zh-cn/guides/connections/databricks/#推送结构体数组和映射)。
+- **从 PlaidCloud 外部拉入的数据会加载到您自己的 Databricks 或 Snowflake 数据仓库。** 在表存储于[您自己的 Databricks 或 Snowflake 数据仓库](/zh-cn/guides/connections/external-lakehouse/)的项目中，PlaidCloud 向表中运行的拉取操作，例如**导入：外部数据库表**、REST API 导入、Kafka、MongoDB、Singer 或 Monday 导入，或 SAP 提取，过去会失败而不是加载。现在这些操作可以加载，每个值都按其列在表中的类型存储。替换表中行的加载失败时，表会保留原有的行；返回零行的查询会使表为空。请参阅[导入外部数据库表](/zh-cn/reference/workflow-steps/import/import-external-database-tables/)。
+- **还原连接会保留其凭据所对应的登录方式。** 还原连接的早期版本会保留其已有的凭据，但可能带回该版本的登录方式，例如连接现在以服务主体登录，却带回了个人访问令牌，导致连接停止工作。现在，还原会保留与连接当前凭据对应的登录方式，且不会还原任何版本的凭据。请参阅[还原会做什么](/zh-cn/guides/projects/managing-projects/#还原会做什么)。
 - **从归档还原的项目会保留其设置。** 将项目归档还原到新项目时，项目的默认文档账户、默认表存储、时间旅行天数和连接环境会被重置，导致读取**项目默认**的文件步骤在有人重新设置账户之前拒绝运行。现在，还原后的项目会保留归档中的设置；无法在此处使用的设置会回退到通常的默认值，并在导入结果的**警告**下列出。还原后的项目也是未锁定的，即使源项目在归档时处于锁定状态。请参阅[还原到新项目](/zh-cn/guides/projects/archive-a-project/#还原到新项目)。
 - **SAP ECC 访问请求会要求提供首次加载所读取的全部内容。** 它遗漏了总账所读取的 `COBK`，因此管理员恰好授予其所列内容时，会在首次加载时遭到拒绝。SAP ECC 和 SAP S/4HANA 的请求现在还会给 `S_RFC` 在函数组 `Z_PLAIDCL` 上授予 `ACTVT` 16。请参阅[Data Foundation 的 SAP ECC 访问设置](/zh-cn/guides/connections/sap-ecc-access-for-data-foundation/)。
 - **Workday 加载不再因报表列的名称仅大小写与设置指南中的列名不同而失败。** 其值会归入指南中的列名下，加载会在提示中提醒您按指南的方式命名该列。如果报表输出两个名称仅大小写互不相同的列，加载仍会停止，并指出这两个列名。请参阅[Data Foundation 的 Workday 访问权限](/zh-cn/guides/connections/workday-access-for-data-foundation/#检查访问权限)。
@@ -115,7 +118,10 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 - **工作流的“探索者”和“管理者”复选框现在可用。** 在项目的**工作流**选项卡中，勾选或清除工作流所在行的“探索者”或“管理者”复选框过去会被拒绝并报错。现在它会更改该角色是否可以查看该工作流。
 - **保存电子邮件模板现在可用。** 在电子邮件的**模板**面板中点击现有模板上的**保存**过去会被拒绝并报错。现在可以保存。请参阅[使用电子邮件](/zh-cn/guides/email/using-email/)。
 - **在 Data Foundation 中更改系统的公司时，更多公司名称现在都可用。** 当公司名称包含逗号、与号或括号，或超过 40 个字符时，保存对**公司**的更改会提示*其他更改已保存，但无法更改公司。*现在公司可以保存。请参阅[系统](/zh-cn/guides/projects/data-foundation/#系统)。
-- **闪回管理器的还原和挂起现在可用。** 在项目、工作流、步骤、用户定义函数、维度、数据编辑器或文档账户的**闪回管理器**中，**还原所选项**、**标记为挂起**和**解除挂起**过去会被拒绝并报错。现在它们可以正常使用。请参阅[版本历史](/zh-cn/guides/projects/managing-projects/#版本历史)。
+- **更新其工作流的 Data Foundation 加载不再在加载任何内容之前就停止。** 当项目生成的工作流需要更新（例如在更改其设置之后），并且某个步骤使用了非公开的连接时，计划加载或从其工作流运行的加载会在第一个步骤 *Take the project run lock* 处停止，提示该步骤使用了您无权使用的连接，之后的每次加载也是如此。现在更新会为该运行所代表的人保存这些步骤，即启动它的人或最后保存其计划的人，并据此检查连接。请参阅[加载您的数据](/zh-cn/guides/projects/data-foundation/#加载您的数据)。
+- **Data Foundation 的财务和营销活动报表视图可在 Databend 上构建。** 在 Databend 上加载期间，构建 `cfm_rv_finance_month` 和 `cfm_rv_campaign_window` 的步骤可能失败，导致 `cfm_rv_finance_month` 没有金额，`cfm_rv_campaign_window` 也没有重新构建。现在它们可以正常构建。
+- **实体维度的 `countries` 层次结构在实体有父级时也能加载。** 当有国家/地区的实体是其他实体的父级时，加载 `countries` 备用层次结构会失败，或者在没有报错的情况下把实体放错位置。现在它会把不是其他任何实体的父级的每个实体放在其国家/地区之下。请参阅[层次结构](/zh-cn/guides/projects/data-foundation/#层次结构)。
+- **闪回管理器的还原和挂起现在可用，挂起会保留版本的创建者。** 在项目、工作流、步骤、用户定义函数、维度、数据编辑器或文档账户的**闪回管理器**中，**还原所选项**、**标记为挂起**和**解除挂起**过去会被拒绝并报错。现在它们可以正常使用，并且**标记为挂起**和**解除挂起**不再清空该版本的**更改者**、**操作**和**已更改字段**。之前的挂起已清空的版本仍保持为空。请参阅[版本历史](/zh-cn/guides/projects/managing-projects/#版本历史)。
 - **之前被拒绝的维度编辑现在可以保存。** 在维度中，清除某个值、设置复选框、数字或多选属性、为**属性类型**为**无**或没有配置的属性保存**属性配置**，以及在**定义聚合**或**编辑聚合**中保存聚合，过去都会被拒绝并报错。现在它们可以保存。
 - **导入 Monday 和 Postman 请求步骤再次列出其连接的看板和集合。** 导入 Monday 步骤的**看板**列表过去是空的，而 Postman 请求步骤的**集合**列表无法加载。现在两者都会列出连接的令牌或 API 密钥可以读取的内容，PlaidCloud 会代您读取这些内容，因此密钥绝不会到达您的浏览器，而列出它们需要您能够使用该连接。请参阅[导入 Monday](/zh-cn/reference/workflow-steps/import/import-monday/)。
 - **数据库步骤的“连接”列表现在包含 Databricks 连接。** 在读取或写入外部数据库的步骤中，例如**导入：外部数据库表**、**导出：外部表**或**远程执行：SQL**，**连接**列表过去会遗漏 Databricks 连接，而已使用 Databricks 连接设置的步骤会将其连接显示为缺失。现在，Databricks 连接会与其他连接一起列出。请参阅[导入外部数据库表](/zh-cn/reference/workflow-steps/import/import-external-database-tables/)。
@@ -144,6 +150,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 - **填充列和检查源可以读取项目默认值中的文件，打开其步骤时也不再报错。** 对于文件位于**项目默认值**的导入步骤，即使项目设置了默认文档账户，**填充列**和**检查源**也会被拒绝，并显示“项目 … 未设置默认文档账户。”现在它们会从该账户读取文件。此外，当文件选择器使用在得知项目之前读取的账户列表时，打开此类步骤可能会报告读取该账户文件时出错，或将**项目默认值**标记为“此账户已不存在。请选择其他账户。”现在它会等到确定**项目默认值**代表哪个账户之后再列出文件。请参阅[设置默认文档账户](/zh-cn/guides/projects/managing-projects/#设置默认文档账户)。
 - **达到步骤数量上限的分摊追踪会保留它已找到的分摊。** 经过联接的追踪，如果向上游的追踪达到步骤数量上限，返回的结果可能缺少它已找到的分摊。现在它会保留这些分摊，并说明它无法确定联接的哪个输入承载该值。请参阅[须知](/zh-cn/integrations/ai-coding-agents/tracing-allocations/#须知)。
 - **从未设置过相应权限的工作区重新显示安全日志和使用情况报告。** 在一些较旧的工作区中，**安全日志**和**使用情况报告**的权限从未设置，因此两者对所有人都处于隐藏状态，也无人能够授予。现在，PlaidCloud 更新时，工作区会添加其应用缺少的任何权限，并将其授予已拥有该应用其余权限的组：读取权限授予拥有该应用所有其他读取权限的每个组，其他权限授予拥有该应用所有其他权限的每个组（默认安全组除外）。没有任何组符合条件的权限留给工作区管理员授予。请参阅[管理安全组](/zh-cn/administration/access/managing-security-groups-and-assignments/#管理安全组)。
+- **安全日志显示一个期间内的每个事件。** 安全日志以及通过 REST API 和 MCP 对它的读取，只显示一个期间内最新的 5,000 个事件，因此在繁忙的工作区中，该期间内较早的事件会缺失，提供 `UNDROP` 的[已删除表列表](/zh-cn/reference/expressions/lakehouse-v2/lakehouse-management/)中最近删除的表也可能缺失。现在会按页读取该期间的每个事件。请参阅[安全日志](/zh-cn/administration/access/security-log/)。
 - **从查询结果保存的 Excel 文件重新将数字存储为数字。** AI 代理、Weave 聊天或 Microsoft 365 Copilot 通过 `query_export_file` 保存的 Excel 文件，以及 REST API 的表导出在没有 `target_columns` 时写入的 Excel 文件，过去会将每个数字和日期都存储为文本，因此列的求和结果为 0。现在数字为数字，日期为 Excel 日期，日期时间则写为 `Tuesday, 05 March 2024 02:30PM` 这样的文本。请参阅[将查询结果导出到文件](/zh-cn/integrations/ai-coding-agents/getting-started/#将查询结果导出到文件)。
 - **设置了缺失单元格写为的 Excel 导出不再因缺失的日期时间而失败。** 设置了**缺失单元格写为**并写入新工作簿的 Excel 导出，过去在日期时间列缺少值时会失败。现在该单元格会写入**缺失单元格写为**的文本。请参阅[Export to Excel 步骤](/zh-cn/reference/workflow-steps/export/export-to-excel/)。
 - **失败的粘贴所移除的步骤不再显示在已删除的项目中。** 粘贴已复制的步骤，或 AI 代理通过 MCP 执行的复制，在中途失败或被停止时，会移除已添加的步骤，但**已删除的项目…** 会将它们列为由您删除，恢复其中一个会带回部分副本。现在它们不再显示在那里。请参阅[粘贴步骤](/zh-cn/guides/workflows/copy-paste-steps/#粘贴步骤)。
