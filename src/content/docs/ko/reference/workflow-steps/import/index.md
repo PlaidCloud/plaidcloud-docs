@@ -38,6 +38,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 - [ORC 가져오기](/ko/reference/workflow-steps/import/import-orc/)
 - [Parquet 가져오기](/ko/reference/workflow-steps/import/import-parquet/)
 - [Import Project Table 단계](/ko/reference/workflow-steps/import/import-project-table/)
+- [Import Project Variables 단계](/ko/reference/workflow-steps/import/import-project-variables/)
 - [Import Quandl 단계](/ko/reference/workflow-steps/import/import-quandl/)
 - [Import Singer Source 단계](/ko/reference/workflow-steps/import/import-singer/)
 - [Import SPSS 단계](/ko/reference/workflow-steps/import/import-spss/)

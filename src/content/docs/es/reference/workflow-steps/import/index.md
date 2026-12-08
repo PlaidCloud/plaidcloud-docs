@@ -38,6 +38,7 @@ Lo mismo ocurre antes de que se ejecute un paso. **Rellenar** en la asignación 
 - [Importar ORC](/es/reference/workflow-steps/import/import-orc/)
 - [Importar Parquet](/es/reference/workflow-steps/import/import-parquet/)
 - [Paso Import Project Table](/es/reference/workflow-steps/import/import-project-table/)
+- [Paso Import Project Variables](/es/reference/workflow-steps/import/import-project-variables/)
 - [Paso Import Quandl](/es/reference/workflow-steps/import/import-quandl/)
 - [Paso Import Singer Source](/es/reference/workflow-steps/import/import-singer/)
 - [Paso Import SPSS](/es/reference/workflow-steps/import/import-spss/)

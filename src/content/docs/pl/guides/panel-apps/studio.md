@@ -83,6 +83,12 @@ Opcja **Opublikuj** zastępuje aktywną aplikację zapisaną wersją roboczą. W
 
 Jeśli ktoś inny opublikował zmianę po otwarciu aplikacji przez Ciebie, Studio zgłasza konflikt zamiast nadpisać jego pracę. Załaduj aplikację ponownie, przenieś swoje zmiany i opublikuj jeszcze raz.
 
+### Z agenta AI
+
+[Agent AI](/pl/integrations/ai-coding-agents/getting-started/), który łączysz za pomocą własnego logowania, może utworzyć aplikację Studio, pustą lub zbudowaną na tabeli, zapisać pliki w jej wersji roboczej i ją opublikować, za pomocą narzędzia MCP `panel_app_write`. Agent działa jako Ty: pliki są zatwierdzane w repozytorium `apps` w Twoim imieniu, potrzebujesz uprawnienia do edycji w projekcie aplikacji, a narzędzie wymaga zakresów `dashboard.panel.write` i `git.admin.write`. Obowiązują limity Studio dotyczące liczby i rozmiaru plików oraz ich ścieżek.
+
+Publikowanie za pomocą `panel_app_write` nie prosi Cię wcześniej o potwierdzenie. Z tego powodu Weave, Microsoft 365 Copilot, sesje agenta, kroki przepływu pracy i konta usługowe nie mogą używać tego narzędzia.
+
 ## Stan budowania i błędy
 
 Karta **Zbuduj** pokazuje stan ostatniego budowania i aktualizuje się w trakcie jego trwania. Gdy budowanie się nie powiedzie, karta wyświetla każdy błąd wraz z plikiem i numerem wiersza, dzięki czemu można od razu przejść do właściwego wiersza. Problemy z zależnościami w `requirements.txt` zawierają wskazówkę dotyczącą poprawki.

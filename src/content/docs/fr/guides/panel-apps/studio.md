@@ -83,6 +83,12 @@ Choisissez **Demander à Weave** pour que Weave écrive ou modifie l’applicati
 
 Si quelqu’un d’autre a publié une modification après que vous avez ouvert l’application, Studio signale un conflit au lieu d’écraser son travail. Rechargez l’application, reportez-y vos modifications, puis publiez de nouveau.
 
+### Depuis un agent IA
+
+Un [agent IA](/fr/integrations/ai-coding-agents/getting-started/) que vous connectez avec votre propre connexion peut créer une application Studio, vierge ou construite sur une table, enregistrer des fichiers dans son brouillon et la publier, grâce à l’outil MCP `panel_app_write`. L’agent agit en votre nom : les fichiers sont validés dans le dépôt `apps` sous votre nom, vous devez disposer de l’accès en modification au projet de l’application, et l’outil requiert les portées `dashboard.panel.write` et `git.admin.write`. Les limites de Studio sur le nombre et la taille des fichiers, ainsi que sur leurs chemins, s’appliquent.
+
+Publier avec `panel_app_write` ne vous demande pas de confirmer au préalable. Pour cette raison, Weave, Microsoft 365 Copilot, les sessions d’agent, les étapes de workflow et les comptes de service ne peuvent pas utiliser l’outil.
+
 ## État de la génération et erreurs
 
 L’onglet **Créer** affiche l’état de la dernière génération et se met à jour pendant son déroulement. Lorsqu’une génération échoue, l’onglet liste chaque erreur avec son fichier et son numéro de ligne, ce qui vous permet d’aller directement à la ligne concernée. Les problèmes de dépendances dans `requirements.txt` s’accompagnent d’une indication pour les corriger.

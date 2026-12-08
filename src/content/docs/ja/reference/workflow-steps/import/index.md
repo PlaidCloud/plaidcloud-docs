@@ -38,6 +38,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 - [ORC のインポート](/ja/reference/workflow-steps/import/import-orc/)
 - [Parquetのインポート](/ja/reference/workflow-steps/import/import-parquet/)
 - [Import Project Table ステップ](/ja/reference/workflow-steps/import/import-project-table/)
+- [Import Project Variables ステップ](/ja/reference/workflow-steps/import/import-project-variables/)
 - [Import Quandl ステップ](/ja/reference/workflow-steps/import/import-quandl/)
 - [Import Singer Source ステップ](/ja/reference/workflow-steps/import/import-singer/)
 - [Import SPSS ステップ](/ja/reference/workflow-steps/import/import-spss/)

@@ -1,0 +1,60 @@
+---
+title: Import Project Variables
+description: Copiez les variables d'un autre projet PlaidCloud dans une table, une ligne par variable, grâce à un partage de données.
+sidebar:
+  order: 11.5
+editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/import/import-project-variables.mdx
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+## Description
+
+Copie les [variables de projet](/fr/guides/projects/managing-projects/#gérer-les-variables-de-projet) d'un autre projet dans une table du projet actuel, une ligne par variable. Utilisez cette étape lorsqu'un workflow doit lire ou vérifier les variables avec lesquelles un autre projet s'exécute, sans les recopier à la main.
+
+L'étape ne fait que lire l'autre projet : rien n'y est écrit. Elle lit les variables du projet, pas celles d'un workflow.
+
+L'éditeur d'étape n'a pas de formulaire pour cette étape. Un [agent IA](/fr/integrations/ai-coding-agents/getting-started/) l'ajoute à un workflow avec l'outil MCP `step_upsert`, et l'API REST l'enregistre de la même manière, avec l'opération `import_project_variables` et les paramètres ci-dessous.
+
+## Gestion du partage de données
+
+Le projet source doit accorder à ce projet un partage de données qui autorise la **Lecture**. Consultez [Partage de données entre projets](/fr/guides/projects/managing-projects/#partager-des-données-entre-projets).
+
+L'étape s'exécute avec l'identité propre à ce projet ; une exécution fonctionne donc grâce au partage, quel que soit l'utilisateur qui la lance.
+
+## Paramètres
+
+- `source_project` — le projet dont vous copiez les variables. Il peut s'agir de l'ID du projet, de son nom ou de son chemin, et une variable telle que `{source_project}` peut remplacer n'importe lequel des trois.
+- `target_frame` — la table de ce projet qui reçoit les variables.
+- `append` — `true` ajoute les lignes à ce que la table cible contient déjà. Omettez-le, ou définissez-le sur `false`, pour remplacer les lignes de la table.
+
+## La table cible
+
+L'étape écrit une ligne par variable, triée par nom :
+
+| Colonne | Type | Contient |
+|---|---|---|
+| `name` | Texte | Le nom de la variable. |
+| `value` | Texte | La valeur actuelle de la variable. Une valeur qui n'est pas du texte, comme un nombre ou une liste, est écrite en JSON. |
+| `data_type` | Texte | Le type de données de la variable. |
+| `updated_at` | Horodatage | La date de la dernière définition de la variable, en UTC. |
+
+## Ce qui est copié
+
+Seules les variables que le projet source montre à son rôle **Explorateur** sont copiées, car une variable masquée aux Explorateurs peut contenir une clé. Lorsque certaines sont laissées de côté, l'étape se termine avec un avertissement qui indique combien. Pour copier une telle variable, rendez-la visible aux Explorateurs dans le projet source.
+
+<Aside type="note" title="Quand rien n'est copié">
+L'étape se termine avec un avertissement et laisse la table cible telle quelle lorsque :
+
+- le projet source est introuvable ou ne partage pas ses données avec ce projet ;
+- le partage du projet source avec ce projet n'autorise pas la **Lecture** ;
+- `append` est désactivé et le projet source n'a aucune variable que l'étape puisse copier.
+
+Lorsque `append` est activé et qu'il n'y a aucune variable à copier, l'étape n'ajoute aucune ligne à la table cible.
+</Aside>
+
+## Voir aussi
+
+- [Import Project Table](/fr/reference/workflow-steps/import/import-project-table/)
+- [Gestion des variables de projet](/fr/guides/projects/managing-projects/#gérer-les-variables-de-projet)
+- [Étapes d'importation](/fr/reference/workflow-steps/import/)

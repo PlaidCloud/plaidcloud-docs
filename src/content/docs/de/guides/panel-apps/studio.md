@@ -83,6 +83,12 @@ Wählen Sie **Weave fragen**, damit Weave die App für Sie schreibt oder ändert
 
 Hat jemand anderes eine Änderung veröffentlicht, nachdem Sie die App geöffnet haben, meldet Studio einen Konflikt, anstatt dessen Arbeit zu überschreiben. Laden Sie die App neu, übernehmen Sie Ihre Änderungen und veröffentlichen Sie erneut.
 
+### Über einen KI-Agenten
+
+Ein [KI-Agent](/de/integrations/ai-coding-agents/getting-started/), den Sie mit Ihrer eigenen Anmeldung verbinden, kann über das MCP-Tool `panel_app_write` eine Studio-App erstellen, leer oder auf einer Tabelle aufgebaut, Dateien in deren Entwurf speichern und sie veröffentlichen. Der Agent arbeitet als Sie: Die Dateien werden unter Ihrem Namen in das Repository `apps` committet, Sie benötigen Bearbeitungsberechtigung für das Projekt der App, und das Tool benötigt die Scopes `dashboard.panel.write` und `git.admin.write`. Die Grenzen von Studio für Anzahl und Größe der Dateien und für ihre Pfade gelten weiterhin.
+
+Das Veröffentlichen über `panel_app_write` bittet Sie nicht zuvor um Bestätigung. Deshalb können Weave, Microsoft 365 Copilot, Agent-Sitzungen, Workflow-Schritte und Servicekonten das Tool nicht verwenden.
+
 ## Build-Status und Fehler
 
 Die Registerkarte **Erstellen** zeigt den Status des letzten Builds und aktualisiert sich während der Ausführung. Schlägt ein Build fehl, listet die Registerkarte jeden Fehler mit Datei und Zeilennummer auf, sodass Sie direkt zur Zeile springen können. Zu Abhängigkeitsproblemen in der `requirements.txt` erhalten Sie einen Hinweis zur Behebung.

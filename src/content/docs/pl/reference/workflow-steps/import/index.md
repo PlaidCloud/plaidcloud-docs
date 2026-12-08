@@ -38,6 +38,7 @@ To samo dotyczy czasu przed uruchomieniem kroku. **Wypełnij** w mapowaniu impor
 - [Importuj ORC](/pl/reference/workflow-steps/import/import-orc/)
 - [Importuj Parquet](/pl/reference/workflow-steps/import/import-parquet/)
 - [Krok Import Project Table](/pl/reference/workflow-steps/import/import-project-table/)
+- [Krok Import Project Variables](/pl/reference/workflow-steps/import/import-project-variables/)
 - [Krok Import Quandl](/pl/reference/workflow-steps/import/import-quandl/)
 - [Krok Import Singer Source](/pl/reference/workflow-steps/import/import-singer/)
 - [Krok Import SPSS](/pl/reference/workflow-steps/import/import-spss/)
