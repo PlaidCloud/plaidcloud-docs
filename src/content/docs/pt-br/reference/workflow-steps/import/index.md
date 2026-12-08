@@ -38,6 +38,7 @@ O mesmo vale antes de uma etapa ser executada. **Preencher** no mapeamento de um
 - [Importar ORC](/pt-br/reference/workflow-steps/import/import-orc/)
 - [Importar Parquet](/pt-br/reference/workflow-steps/import/import-parquet/)
 - [Import Project Table](/pt-br/reference/workflow-steps/import/import-project-table/)
+- [Import Project Variables](/pt-br/reference/workflow-steps/import/import-project-variables/)
 - [Import Quandl](/pt-br/reference/workflow-steps/import/import-quandl/)
 - [Import Singer Source](/pt-br/reference/workflow-steps/import/import-singer/)
 - [Import SPSS](/pt-br/reference/workflow-steps/import/import-spss/)

@@ -37,6 +37,7 @@ The same holds before a step runs. **Populate** on a file import's mapping, and 
 - [Import ORC](/reference/workflow-steps/import/import-orc/)
 - [Import Parquet](/reference/workflow-steps/import/import-parquet/)
 - [Import Project Table](/reference/workflow-steps/import/import-project-table/)
+- [Import Project Variables](/reference/workflow-steps/import/import-project-variables/)
 - [Import Quandl](/reference/workflow-steps/import/import-quandl/)
 - [Import Singer Source](/reference/workflow-steps/import/import-singer/)
 - [Import SPSS](/reference/workflow-steps/import/import-spss/)

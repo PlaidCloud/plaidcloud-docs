@@ -83,6 +83,12 @@ Studio 应用是工作区 `apps` 仓库中以应用命名的文件夹（`<app-sl
 
 如果在您打开应用后有其他人发布了更改，Studio 会报告冲突，而不是覆盖对方的工作。请重新加载应用，将您的编辑合并过去，然后再次发布。
 
+### 来自 AI 代理
+
+使用您自己的登录连接的 [AI 代理](/zh-cn/integrations/ai-coding-agents/getting-started/)，可以通过 MCP 工具 `panel_app_write` 创建 Studio 应用（空白应用或基于表构建），将文件保存到其草稿并发布。代理以您的身份工作：文件会以您的名义提交到 `apps` 仓库，您需要对应用所在项目具有编辑权限，该工具还需要 `dashboard.panel.write` 和 `git.admin.write` 范围。Studio 对文件数量、大小及其路径的限制同样适用。
+
+通过 `panel_app_write` 发布时不会先请您确认。因此，Weave、Microsoft 365 Copilot、代理会话、工作流步骤和服务账户无法使用该工具。
+
 ## 构建状态与错误
 
 **构建**选项卡显示最新构建的状态，并在运行时实时更新。构建失败时，该选项卡会列出每个错误及其所在文件和行号，便于直接跳转到相应行。`requirements.txt` 中的依赖项问题会附带修复提示。

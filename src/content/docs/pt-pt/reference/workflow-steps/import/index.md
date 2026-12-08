@@ -38,6 +38,7 @@ O mesmo acontece antes de um passo ser executado. **Preencher** no mapeamento de
 - [Importar ORC](/pt-pt/reference/workflow-steps/import/import-orc/)
 - [Importar Parquet](/pt-pt/reference/workflow-steps/import/import-parquet/)
 - [Importar tabela de projeto](/pt-pt/reference/workflow-steps/import/import-project-table/)
+- [Importar variáveis de projeto](/pt-pt/reference/workflow-steps/import/import-project-variables/)
 - [Importar Quandl](/pt-pt/reference/workflow-steps/import/import-quandl/)
 - [Importar: Origem Singer](/pt-pt/reference/workflow-steps/import/import-singer/)
 - [Importar SPSS](/pt-pt/reference/workflow-steps/import/import-spss/)

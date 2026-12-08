@@ -82,6 +82,12 @@ Choose **Ask Weave** to have Weave write or change the app for you. See [Build P
 
 If someone else published a change after you opened the app, Studio reports a conflict instead of overwriting their work. Reload the app, bring your edits across, and publish again.
 
+### From an AI Agent
+
+An [AI agent](/integrations/ai-coding-agents/getting-started/) that you connect with your own sign-in can create a Studio app, blank or built on a table, save files to its draft and publish it, through the MCP tool `panel_app_write`. The agent works as you: the files are committed to the `apps` repository under your name, you need edit access to the app's project, and the tool needs the `dashboard.panel.write` and `git.admin.write` scopes. Studio's limits on the number and size of files, and on their paths, apply.
+
+Publishing through `panel_app_write` doesn't ask you to confirm first. For that reason Weave, Microsoft 365 Copilot, agent sessions, workflow steps and service accounts can't use the tool.
+
 ## Build Status and Errors
 
 The **Build** tab shows the status of the latest build, and updates as it runs. When a build fails, the tab lists each error with its file and line number, so you can go straight to the line. Dependency problems in `requirements.txt` come with a hint about the fix.

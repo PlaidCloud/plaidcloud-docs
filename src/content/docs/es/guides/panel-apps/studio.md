@@ -83,6 +83,12 @@ Elija **Preguntar a Weave** para que Weave escriba o modifique la aplicación po
 
 Si otra persona publicó un cambio después de que usted abrió la aplicación, Studio informa de un conflicto en lugar de sobrescribir su trabajo. Vuelva a cargar la aplicación, traslade sus ediciones y publique de nuevo.
 
+### Desde un agente de IA
+
+Un [agente de IA](/es/integrations/ai-coding-agents/getting-started/) que usted conecta con su propio inicio de sesión puede crear una aplicación Studio, en blanco o basada en una tabla, guardar archivos en su borrador y publicarla, mediante la herramienta MCP `panel_app_write`. El agente trabaja como usted: los archivos se confirman en el repositorio `apps` con su nombre, usted necesita permiso de edición sobre el proyecto de la aplicación, y la herramienta requiere los ámbitos `dashboard.panel.write` y `git.admin.write`. Se aplican los límites de Studio sobre el número y el tamaño de los archivos y sobre sus rutas.
+
+Publicar mediante `panel_app_write` no le pide que lo confirme antes. Por ese motivo, Weave, Microsoft 365 Copilot, las sesiones de agente, los pasos de flujo de trabajo y las cuentas de servicio no pueden usar la herramienta.
+
 ## Estado de la compilación y errores
 
 La pestaña **Compilación** muestra el estado de la última compilación y se actualiza mientras se ejecuta. Cuando una compilación falla, la pestaña enumera cada error con su archivo y número de línea, para que pueda ir directamente a la línea. Los problemas de dependencias en `requirements.txt` incluyen una sugerencia para solucionarlos.

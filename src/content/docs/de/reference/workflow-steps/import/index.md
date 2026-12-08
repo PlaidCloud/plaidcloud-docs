@@ -38,6 +38,7 @@ Dasselbe gilt, bevor ein Schritt läuft. **Übernehmen** bei der Zuordnung eines
 - [ORC importieren](/de/reference/workflow-steps/import/import-orc/)
 - [Parquet importieren](/de/reference/workflow-steps/import/import-parquet/)
 - [Import Project Table](/de/reference/workflow-steps/import/import-project-table/)
+- [Import Project Variables](/de/reference/workflow-steps/import/import-project-variables/)
 - [Import Quandl](/de/reference/workflow-steps/import/import-quandl/)
 - [Import Singer Source](/de/reference/workflow-steps/import/import-singer/)
 - [Import SPSS](/de/reference/workflow-steps/import/import-spss/)

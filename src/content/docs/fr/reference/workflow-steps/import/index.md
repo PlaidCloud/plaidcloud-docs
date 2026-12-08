@@ -38,6 +38,7 @@ Il en va de même avant l'exécution d'une étape. **Renseigner** sur le mappage
 - [Importer ORC](/fr/reference/workflow-steps/import/import-orc/)
 - [Importer depuis Parquet](/fr/reference/workflow-steps/import/import-parquet/)
 - [Import Project Table](/fr/reference/workflow-steps/import/import-project-table/)
+- [Import Project Variables](/fr/reference/workflow-steps/import/import-project-variables/)
 - [Import Quandl](/fr/reference/workflow-steps/import/import-quandl/)
 - [Import Singer Source](/fr/reference/workflow-steps/import/import-singer/)
 - [Import SPSS](/fr/reference/workflow-steps/import/import-spss/)

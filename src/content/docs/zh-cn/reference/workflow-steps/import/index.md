@@ -38,6 +38,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 - [导入 ORC](/zh-cn/reference/workflow-steps/import/import-orc/)
 - [导入 Parquet](/zh-cn/reference/workflow-steps/import/import-parquet/)
 - [Import Project Table 步骤](/zh-cn/reference/workflow-steps/import/import-project-table/)
+- [Import Project Variables 步骤](/zh-cn/reference/workflow-steps/import/import-project-variables/)
 - [Import Quandl 步骤](/zh-cn/reference/workflow-steps/import/import-quandl/)
 - [Import Singer Source 步骤](/zh-cn/reference/workflow-steps/import/import-singer/)
 - [Import SPSS 步骤](/zh-cn/reference/workflow-steps/import/import-spss/)
