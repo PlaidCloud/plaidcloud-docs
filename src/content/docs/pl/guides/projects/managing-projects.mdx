@@ -77,6 +77,7 @@ Dane tabeli mają własną historię — migawki wykonywane przez Lakehouse przy
 | Harmonogram, czujnik | **Historia wersji** w jego wierszu w **Harmonogramy i czujniki** na [stronie głównej projektu](/pl/guides/projects/project-home/#harmonogramy-i-czujniki), jeśli możesz go zmieniać | **Usunięte elementy** na pasku narzędzi jego wersji |
 | Kto może otworzyć projekt | **Historia ›** obok **Historia dostępu** w **Dostęp i udostępnianie** na stronie głównej projektu | — |
 | Elementy projektu | **Historia** na stronie **Model danych** strony głównej projektu, jeśli możesz zmieniać projekt | — |
+| Cały projekt (Architekci projektu) | **Przywróć do punktu w czasie…** w menu **Akcje** lub menu prawego przycisku okna **Projekty**, na pasku narzędzi **Menedżera Flashback** projektu albo na [stronie głównej projektu](/pl/guides/projects/project-home/) | — |
 | Dostęp do wierszy projektu (Architekci projektu) | **Historia** na karcie **Zabezpieczenia** projektu | — |
 | Notatki tabeli | **Historia** obok notatki w oknie tabeli lub **Historia notatek** w jej właściwościach | — |
 | Ścieżka analizy | **Historia wersji** w jej wierszu w **Ścieżki analizy**, jeśli możesz ją zmieniać, lub **Historia** podczas jej edycji | **Usunięte elementy…** na pasku narzędzi **Ścieżki analizy** |
@@ -125,10 +126,63 @@ Przez MCP to samo robią `clone_from` w `analysis_path_upsert`, `metric_upsert`,
 
 ### Przywracanie części projektu
 
-Przywrócenie wersji całego projektu zachowuje jego bieżący dostęp do wierszy i autoryzacje zapisu ERP. Aby przywrócić jedną część projektu i zostawić resztę bez zmian:
+Przywrócenie wersji projektu zachowuje jego bieżący dostęp do wierszy i autoryzacje zapisu ERP. Aby przywrócić jedną część projektu i zostawić resztę bez zmian:
 
 - **Historia** na stronie **Model danych** strony głównej projektu przywraca tylko elementy projektu.
 - **Historia** na karcie **Zabezpieczenia** projektu przywraca tylko jego dostęp do wierszy i jest przeznaczona dla Architektów projektu.
+
+Aby przywrócić cały projekt do jednego wcześniejszego punktu, zobacz [Przywracanie całego projektu do punktu w czasie](#przywracanie-całego-projektu-do-punktu-w-czasie).
+
+### Przywracanie całego projektu do punktu w czasie
+
+**Przywróć do punktu w czasie…** przywraca cały projekt do stanu z wcześniejszego punktu. Większość tego, co zmieniono po tym punkcie, jest cofana w jednym uruchomieniu: najpierw przeglądasz, co zostanie zrobione, a **Cofnij przywracanie** odwraca to później. Otwórz je z:
+
+- menu **Akcje** lub menu prawego przycisku okna **Projekty**, gdy zaznaczony jest jeden projekt;
+- paska narzędzi **Menedżera Flashback** projektu;
+- nagłówka [strony głównej projektu](/pl/guides/projects/project-home/).
+
+Jest przeznaczone dla Architekta projektu we własnym zakresie. Administrator obszaru roboczego, który nie jest Architektem projektu, osoba będąca Architektem tylko dlatego, że projekt jest publiczny, oraz token AI lub usługi są odrzucani. Jest niedostępne, gdy projekt jest zablokowany lub trwa inne jego przywracanie, a wymaga włączonej funkcji Flashback dla obszaru roboczego.
+
+#### Wybór punktu
+
+Okno przywracania otwiera się z wykresem zmian z ostatnich 30 dni. Punkt, do którego chcesz wrócić, wybierasz, klikając słupek lub przeciągając suwak przez punkty, do których projekt może wrócić: jego zdarzenia Aktywności, koniec każdego uruchomienia przepływu pracy oraz punkty przywracania, które Data Foundation zachowuje przed ładowaniem lub zmianą mapowania. Możesz też użyć szybkiego wyboru:
+
+- **Ostatnie czyste uruchomienie** to najnowsze uruchomienie przepływu pracy, które zakończyło się bez błędów.
+- **Przed pierwszą dzisiejszą zmianą** to ostatni punkt przed jakąkolwiek zmianą dzisiaj.
+- **Cofnij tylko zmiany użytkownika…** wskazuje członka, wraca do punktu przed pierwszą zmianą tego członka w ciągu ostatnich 30 dni i cofa tylko to, co ten członek zmienił. Dane tabel nie są wtedy przywracane, a element, który po tym punkcie zmienili także inni, pozostaje bez zmian.
+
+Aby wrócić dalej niż 30 dni, do roku wstecz, wpisz **Lub data i godzina** w swoim czasie lokalnym i kliknij **Użyj tego czasu**. Przywraca to najbliższą zapisaną wersję sprzed tego czasu. Następnie kliknij **Przejrzyj zmiany**.
+
+#### Przeglądanie zmian
+
+Plan wymienia każdy element, który zmieni przywracanie, pogrupowany według rodzaju, z polem wyboru, które możesz wyczyścić, aby pozostawić dany element bez zmian:
+
+- **Cofnij do wcześniejszej wersji** przywraca element do jego najnowszej wersji z punktu lub wcześniejszej. **Porównaj…** dla projektów, kroków, przepływów pracy, UDF, edytorów danych, widoków i metryk pokazuje element obecnie obok punktu przywracania.
+- **Cofnij dane** przywraca dane tabeli do migawki, która obowiązywała w tym punkcie, o ile magazyn danych jeszcze ją ma. Tabela bez migawki sięgającej tego punktu zachowuje swoje dane, z ostrzeżeniem.
+- **Usunięte po, do przywrócenia** przywraca element usunięty od tego czasu oraz dane tabeli z kosza magazynu danych, dopóki tam są. Tabela, której zapisana wersja z tego punktu jest starsza, zachowuje tylko nazwę, foldery, notatkę i retencję.
+- **Utworzone po, odłożone na bok** usuwa element utworzony od tego czasu, za pomocą jego własnego usuwania, więc nadal można go odzyskać. Jest zaznaczone domyślnie; wyczyść je, aby zachować element. Krok, którego przepływ pracy nadal używa, jest pomijany podczas przywracania, z ostrzeżeniem, a widok pozostaje bez zmian.
+- Tabela utworzona po tym punkcie jest zachowywana, chyba że zaznaczysz ją do usunięcia. Usunięta tabela trafia do kosza i można ją przywrócić tylko do czasu, aż magazyn danych go opróżni.
+- Tabela zasilana kursorem, na przykład przez ładowanie przyrostowe, zachowuje swoje dane, ponieważ przywracanie nie cofa kursora. Zaznacz ją, aby mimo to cofnąć jej dane.
+
+Ostrzeżenia i **Pozostawione bez zmian** wymieniają, co przywracanie pomija i dlaczego. **Elementy bez historii** wskazuje, co nie przechowuje wersji i dlatego nigdy nie jest przywracane: aplikacje Panel, pulpity, magazyny danych, filtry tabel, rejestry ERP, zadania i propozycje Weave, zakładki Singer oraz pliki dokumentów. Tabel usuniętych, zanim zaczęto przechowywać ich historię, również nie można przywrócić, podobnie jak jego udostępnień danych, które pozostają bez zmian.
+
+Plan przywraca ustawienia projektu, zmienne, etykiety i foldery, ale tylko ustawienia, które może zmienić osoba: to, kto może otworzyć projekt, jego blokada, jego autoryzacje zapisu ERP i funkcje ERP tylko do odczytu, domyślni odbiorcy jego pulpitów, jego powiązanie z Lakehouse i jego dane uwierzytelniające bazy danych pozostają bez zmian. Dostęp do wierszy jest przywracany tylko po zaznaczeniu **Przywróć także dostęp do wierszy**, które jest oferowane, gdy projekt ma zapisaną wersję z tego punktu.
+
+**Zapisz plan jako CSV** zachowuje plan. **Przywróć projekt** prosi o potwierdzenie.
+
+#### Co się dzieje podczas uruchomienia
+
+- **Trwająca praca jest najpierw zatrzymywana.** Uruchomione i oczekujące przepływy pracy w projekcie są zatrzymywane, gdy zaczyna się przywracanie lub jego cofnięcie, a plan ostrzega, ile ich jest.
+- **To, co zmieniono od przeglądu, pozostaje bez zmian.** Element edytowany po przejrzeniu planu lub w trakcie, gdy przywracanie pracuje nad innymi, jest pomijany z ostrzeżeniem, a tabela załadowana w tym czasie kończy się błędem, więc przywracanie nigdy nie nadpisuje nowszej pracy.
+- **Harmonogramy i czujniki wracają wyłączone.** Każdy z nich jest wymieniony w **Harmonogramy i czujniki przywracane jako wyłączone**. Po zakończeniu przywracania **Włącz ponownie harmonogramy i czujniki** włącza te, które w tym punkcie były włączone.
+- **Stajesz się osobą, która wybrała wartości.** Dla każdego kroku, zmiennej i czujnika, które przywracanie cofa, jesteś zapisywany jako osoba, która je wybrała, więc krok korzystający z prywatnego połączenia innego członka może odmówić uruchomienia.
+- **Jedno przywracanie naraz.** Drugie w tym samym projekcie jest odrzucane, dopóki pierwsze się nie zakończy.
+
+**Uruchom w tle** zamyka okno i powiadamia Cię o zakończeniu, z przyciskiem **Widok**, który ponownie otwiera wynik. Wynik zlicza, co cofnięto, odłożono na bok, przywrócono, pominięto i co się nie powiodło, oraz wymienia każdy element pozostawiony bez zmian. Przywracanie i jego cofnięcie są zapisywane w Aktywności projektu.
+
+#### Cofanie przywracania
+
+**Cofnij przywracanie** przywraca każdy element zmieniony przez przywracanie do stanu sprzed chwili, a dane tabel przywraca z kopii zapasowej wykonanej przez przywracanie. Element zmieniony od czasu przywracania pozostaje bez zmian, z ostrzeżeniem, a cofnięcie przywracania, które zatrzymało się w połowie, cofa to, co zostało zrobione. **Cofnij przywracanie** znajduje się w oknie wyniku, które ponownie otwiera **Widok**; później `project_versions` ma `status` i `undo` przez MCP. Dane tabel można przywrócić dla trzech ostatnich przywróceń projektu. Cofnięcie także najpierw zatrzymuje uruchomione przepływy pracy projektu i przywraca harmonogramy i czujniki do stanu sprzed przywracania.
 
 ### Jak długo przechowywane są wersje
 
@@ -138,7 +192,7 @@ Najnowsza wersja każdego elementu jest przechowywana. Wersja zastąpiona nowsz�
 
 Za pośrednictwem asystenta AI lub MCP `dimension_versions` przywraca, blokuje i zwalnia wersję wymiaru według jej `version_id`, a `restore_project` cofa każdy wymiar w projekcie do jego ostatniej kopii zapasowej, a każde zestawienie `*_versions` pokazuje `version_id` każdej wersji, informację, czy jest zablokowana, oraz, dla wersji, która je zapisuje, kto ją zapisał, jej akcję i zmienione przez nią pola. Operacja `restore` w dowolnym narzędziu `*_versions` lub w REST API przywraca element w miejscu: pomiń cel albo ustaw go na sam element. W przypadku zapisanych układów `identity_me_flashback` wyświetla, przywraca, blokuje, zwalnia i archiwizuje wersje układów, z których możesz korzystać, i nie przyjmuje celu. `project_upsert` może odblokować zablokowany projekt i honoruje `if_match`, więc kończy się niepowodzeniem zamiast nadpisać zmianę wprowadzoną od ostatniego odczytu projektu.
 
-Pozostałe rodzaje mają własne narzędzia: `analysis_path_versions`, `metric_versions`, `reconciliation_versions`, `readiness_versions`, `agent_versions` i `connection_versions`, w którym `kind` to `connection` lub `environment`. Każde ma `list`, `diff` i `restore`, a usunięte elementy wyświetla przez `list_deleted`, a dla ścieżek analizy przez `list_eligible`. `step_versions`, `udf_versions`, `workflow_versions` i `editor_versions` dodają `read`, `diff` i `list_deleted`. `project_versions` dodaje `read` i `diff`, a `restore_section` z `section` równym `elements`, `variables` lub `row_access` przywraca tylko tę część. `workflow_schedule`, `publication_manage` i `identity_distro_manage` mają `versions`, `diff`, `restore` i `list_deleted`; `project_acl_manage` i `document_account_acl` mają `versions`, `diff` i `restore`; a `table_versions` ma `semantics_list`, `semantics_diff` i `semantics_restore` dla notatek tabeli. Weave, Microsoft 365 Copilot, sesje agentów, kroki przepływu pracy i konta usługowe nie mogą wywoływać `publication_manage`, `identity_distro_manage`, `project_acl_manage` ani `document_account_acl` i nie mogą używać akcji `restore` w `project_versions` ani `connection_versions`; używaj ich z asystenta połączonego z Twoim własnym loginem.
+Pozostałe rodzaje mają własne narzędzia: `analysis_path_versions`, `metric_versions`, `reconciliation_versions`, `readiness_versions`, `agent_versions` i `connection_versions`, w którym `kind` to `connection` lub `environment`. Każde ma `list`, `diff` i `restore`, a usunięte elementy wyświetla przez `list_deleted`, a dla ścieżek analizy przez `list_eligible`. `step_versions`, `udf_versions`, `workflow_versions` i `editor_versions` dodają `read`, `diff` i `list_deleted`. `project_versions` dodaje `read` i `diff`, a `restore_section` z `section` równym `elements`, `variables` lub `row_access` przywraca tylko tę część. Jego akcja `anchors` wyświetla punkty, do których może wrócić cały projekt, `preview` planuje przywracanie do `anchor`, `start` uruchamia je z wersjami `expected` z podglądu, a `status` i `undo` przyjmują jego `run_id`. `workflow_schedule`, `publication_manage` i `identity_distro_manage` mają `versions`, `diff`, `restore` i `list_deleted`; `project_acl_manage` i `document_account_acl` mają `versions`, `diff` i `restore`; a `table_versions` ma `semantics_list`, `semantics_diff` i `semantics_restore` dla notatek tabeli. Weave, Microsoft 365 Copilot, sesje agentów, kroki przepływu pracy i konta usługowe nie mogą wywoływać `publication_manage`, `identity_distro_manage`, `project_acl_manage` ani `document_account_acl` i nie mogą używać akcji `restore` w `project_versions` ani `connection_versions` ani akcji całego projektu `anchors`, `preview`, `start`, `status` i `undo`; używaj ich z asystenta połączonego z Twoim własnym loginem.
 
 
 ## Zarządzanie dostępem do projektu

@@ -76,6 +76,7 @@ Table data has its own history — snapshots taken by the Lakehouse on every wri
 | Schedule, sensor | **Version history** on its row in **Schedules & sensors** on [project home](/guides/projects/project-home/#schedules--sensors), if you can change it | **Deleted items** in the toolbar of its versions |
 | Who can open the project | **History ›** beside **Access history** in **Access & sharing** on project home | — |
 | The project's elements | **History** on the **Data model** page of project home, if you can change the project | — |
+| The whole project (project Architects) | **Restore to a point in time…** in the **Actions** menu or right-click menu of the **Projects** window, in the toolbar of the project's **Flashback Manager**, or on [project home](/guides/projects/project-home/) | — |
 | The project's row access (project Architects) | **History** on the project's **Security** tab | — |
 | A table's memos | **History** beside the memo in the table's window, or **Memo history** in its properties | — |
 | Analysis path | **Version history** on its row in **Analysis Paths**, if you can change it, or **History** while you edit it | **Deleted items…** in the **Analysis Paths** toolbar |
@@ -124,10 +125,63 @@ Over MCP, `clone_from` on `analysis_path_upsert`, `metric_upsert`, `reconciliati
 
 ### Restoring Part of a Project
 
-Restoring a version of the whole project keeps its current row access and ERP write authorizations. To put back one part of a project and leave the rest as it is:
+Restoring a project version keeps its current row access and ERP write authorizations. To put back one part of a project and leave the rest as it is:
 
 - **History** on the **Data model** page of project home restores only the project's elements.
 - **History** on the project's **Security** tab restores only its row access, and is for project Architects.
+
+To put back everything in the project to one earlier point, see [Restoring a Whole Project to a Point in Time](#restoring-a-whole-project-to-a-point-in-time).
+
+### Restoring a Whole Project to a Point in Time
+
+**Restore to a point in time…** puts the whole project back to how it was at an earlier point. Most of what changed after that point is reverted in one run: you review what it will do first, and **Undo restore** reverses it afterwards. Open it from:
+
+- the **Actions** menu or the right-click menu of the **Projects** window, with one project selected;
+- the toolbar of the project's **Flashback Manager**;
+- the header of [project home](/guides/projects/project-home/).
+
+It is for an Architect of the project in their own right. A tenant admin who isn't an Architect of it, someone who is an Architect only because the project is public, and an AI or service token are refused. It is unavailable while the project is locked or another restore of it is running, and it needs Flashback to be on for the workspace.
+
+#### Choosing the Point
+
+The restore window opens on a chart of the last 30 days of changes. Choose the point to go back to by clicking a bar or dragging the slider through the points the project can go back to: its Activity events, the end of each workflow run, and the restore points a Data Foundation keeps before a load or a mapping change. Or use a quick pick:
+
+- **Last clean run** is the most recent workflow run that finished cleanly.
+- **Before today's first change** is the last point before anything changed today.
+- **Undo only the changes by…** names a member, goes back to the point before that member's first change in the last 30 days, and reverts only what they changed. Table data isn't put back in this case, and an item that others also changed after the point is left as it is.
+
+To go back further than 30 days, up to a year, enter **Or a date and time** in your local time and click **Use this time**. It goes back to the nearest saved version before that time. Then click **Review changes**.
+
+#### Reviewing the Changes
+
+The plan lists each item the restore will change, grouped by kind, with a checkbox you clear to leave that item as it is:
+
+- **Revert to the earlier version** puts an item back to its newest version at or before the point. **Compare…**, for projects, steps, workflows, UDFs, data editors, views and metrics, shows the item now beside the restore point.
+- **Revert data** puts a table's data back to the snapshot that stood at the point, where the warehouse still has one. A table with no snapshot reaching the point keeps its data, with a warning.
+- **Deleted after, bring back** restores an item deleted since, and a table's data from the warehouse's recycle bin, while it is still there. A table whose saved version from the point is an older one keeps only its name, folders, memo and retention.
+- **Created after, set aside** deletes an item created since, through its own delete, so it can still be recovered. It is ticked by default; clear it to keep the item. A step that a workflow still uses is skipped when the restore runs, with a warning, and a view stays as it is.
+- A table created after the point is kept unless you tick it to delete. A deleted table goes to the recycle bin and can be brought back only until the warehouse empties it.
+- A table fed by a cursor, such as an incremental load, keeps its data, because a restore doesn't roll the cursor back. Tick it to revert its data anyway.
+
+Warnings and **Left as it is** list what the restore skips and why. **Items without history** names what keeps no versions and so is never restored: Panel apps, dashboards, warehouses, table filters, ERP registers, Weave jobs and proposals, Singer bookmarks and document files. Tables deleted before their history was kept can't be brought back either, and neither can its data shares, which stay as they are.
+
+The plan restores the project's settings, variables, labels and folders, but only the settings a person can change: who can open the project, its lock, its ERP write authorizations and read-only ERP functions, its dashboard default audience, its Lakehouse binding and its database credentials stay as they are. Row access is put back only when you tick **Also restore row access**, which is offered when the project has a saved version from the point.
+
+**Save plan as CSV** keeps the plan. **Restore project** asks you to confirm.
+
+#### What Happens When It Runs
+
+- **Running work is stopped first.** Running and queued workflows in the project are stopped when a restore or an Undo starts, and the plan warns you how many.
+- **Changed since you reviewed is left alone.** An item edited after you reviewed the plan, or while the restore works on others, is skipped with a warning, and a table loaded in that time fails instead, so a restore never overwrites newer work.
+- **Schedules and sensors come back switched off.** Each is listed under **Schedules and sensors that come back switched off**. When the restore is done, **Turn schedules and sensors back on** switches on those that were on at the point.
+- **You become who chose the values.** For every step, variable and sensor the restore puts back, you are recorded as who chose them, so a step that uses another member's private connection may refuse to run.
+- **One restore at a time.** A second one on the same project is refused until the first ends.
+
+**Run in background** closes the window and tells you when it finishes, with a **View** button that reopens the result. The result counts what was reverted, set aside, brought back, skipped and failed, and names each item left as it is. The restore and its Undo are recorded in the project's Activity.
+
+#### Undoing a Restore
+
+**Undo restore** puts every item the restore changed back to how it was just before, and brings table data back from the safety copy the restore made. An item changed since the restore is left as it is, with a warning, and an Undo of a restore that stopped part-way undoes what it had done. **Undo restore** is on the result window, which **View** reopens; later, `project_versions` has `status` and `undo` over MCP. Table data can be put back for the project's latest three restores. Undo also stops the project's running workflows first, and puts schedules and sensors back as they were before the restore.
 
 ### How Long Versions Are Kept
 
@@ -137,7 +191,7 @@ The latest version of each item is kept. A version that a newer one replaces is 
 
 Through the AI assistant or MCP, `dimension_versions` restores, holds, and releases a dimension version by its `version_id`, and `restore_project` rolls every dimension in the project back to its last backup, and every `*_versions` listing shows each version's `version_id`, whether it is held, and, for a version that records them, who saved it, its action and the fields it changed. A `restore` through any `*_versions` tool, or the REST API, restores the item in place: leave the target out, or set it to the item itself. For saved layouts, `identity_me_flashback` lists, restores, holds, releases and backs up the versions of the layouts you can use, and takes no target. `project_upsert` can unlock a locked project, and honors `if_match` so it fails rather than overwrite a change made since you last read the project.
 
-The other kinds have tools of their own: `analysis_path_versions`, `metric_versions`, `reconciliation_versions`, `readiness_versions`, `agent_versions` and `connection_versions`, whose `kind` is `connection` or `environment`. Each has `list`, `diff` and `restore`, and lists deleted items with `list_deleted`, or `list_eligible` for analysis paths. `step_versions`, `udf_versions`, `workflow_versions` and `editor_versions` add `read`, `diff` and `list_deleted`. `project_versions` adds `read` and `diff`, and `restore_section` with a `section` of `elements`, `variables` or `row_access` restores only that part. `workflow_schedule`, `publication_manage` and `identity_distro_manage` have `versions`, `diff`, `restore` and `list_deleted`; `project_acl_manage` and `document_account_acl` have `versions`, `diff` and `restore`; and `table_versions` has `semantics_list`, `semantics_diff` and `semantics_restore` for a table's memos. Weave, Microsoft 365 Copilot, agent sessions, workflow steps and service accounts can't call `publication_manage`, `identity_distro_manage`, `project_acl_manage` or `document_account_acl`, and can't use the `restore` action of `project_versions` or `connection_versions`; use those from an assistant connected with your own login.
+The other kinds have tools of their own: `analysis_path_versions`, `metric_versions`, `reconciliation_versions`, `readiness_versions`, `agent_versions` and `connection_versions`, whose `kind` is `connection` or `environment`. Each has `list`, `diff` and `restore`, and lists deleted items with `list_deleted`, or `list_eligible` for analysis paths. `step_versions`, `udf_versions`, `workflow_versions` and `editor_versions` add `read`, `diff` and `list_deleted`. `project_versions` adds `read` and `diff`, and `restore_section` with a `section` of `elements`, `variables` or `row_access` restores only that part. Its `anchors` action lists the points a whole project can go back to, `preview` plans a restore to an `anchor`, `start` runs it with the preview's `expected` versions, and `status` and `undo` take its `run_id`. `workflow_schedule`, `publication_manage` and `identity_distro_manage` have `versions`, `diff`, `restore` and `list_deleted`; `project_acl_manage` and `document_account_acl` have `versions`, `diff` and `restore`; and `table_versions` has `semantics_list`, `semantics_diff` and `semantics_restore` for a table's memos. Weave, Microsoft 365 Copilot, agent sessions, workflow steps and service accounts can't call `publication_manage`, `identity_distro_manage`, `project_acl_manage` or `document_account_acl`, and can't use the `restore` action of `project_versions` or `connection_versions`, or the whole-project actions `anchors`, `preview`, `start`, `status` and `undo`; use those from an assistant connected with your own login.
 
 
 ## Managing Project Access

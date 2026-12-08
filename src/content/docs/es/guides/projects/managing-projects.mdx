@@ -77,6 +77,7 @@ Los datos de las tablas tienen su propio historial (las instantáneas que toma L
 | Programación, sensor | **Historial de versiones** en su fila de **Programaciones y sensores** en el [inicio del proyecto](/es/guides/projects/project-home/#programaciones-y-sensores), si puede cambiarlo | **Elementos eliminados** en la barra de herramientas de sus versiones |
 | Quién puede abrir el proyecto | **Historial ›** junto a **Historial de acceso** en **Acceso y uso compartido** en el inicio del proyecto | — |
 | Los elementos del proyecto | **Historial** en la página **Modelo de datos** del inicio del proyecto, si puede cambiar el proyecto | — |
+| El proyecto completo (Arquitectos del proyecto) | **Restaurar a un momento dado…** en el menú **Acciones** o en el menú contextual de la ventana **Proyectos**, en la barra de herramientas del **Administrador de flashback** del proyecto, o en el [inicio del proyecto](/es/guides/projects/project-home/) | — |
 | El acceso a filas del proyecto (Arquitectos del proyecto) | **Historial** en la pestaña **Seguridad** del proyecto | — |
 | Las notas de una tabla | **Historial** junto a la nota en la ventana de la tabla, o **Historial de notas** en sus propiedades | — |
 | Ruta de análisis | **Historial de versiones** en su fila de **Rutas de análisis**, si puede cambiarla, o **Historial** mientras la edita | **Elementos eliminados…** en la barra de herramientas de **Rutas de análisis** |
@@ -125,10 +126,63 @@ Mediante MCP, `clone_from` en `analysis_path_upsert`, `metric_upsert`, `reconcil
 
 ### Restauración de una parte de un proyecto
 
-Restaurar una versión de todo el proyecto conserva su acceso a filas y sus autorizaciones de escritura en ERP actuales. Para recuperar una parte de un proyecto y dejar el resto como está:
+Restaurar una versión del proyecto conserva su acceso a filas y sus autorizaciones de escritura en ERP actuales. Para recuperar una parte de un proyecto y dejar el resto como está:
 
 - **Historial** en la página **Modelo de datos** del inicio del proyecto restaura solo los elementos del proyecto.
 - **Historial** en la pestaña **Seguridad** del proyecto restaura solo su acceso a filas y es para los Arquitectos del proyecto.
+
+Para volver todo el proyecto a un punto anterior, consulte [Restauración de todo un proyecto a un momento dado](#restauración-de-todo-un-proyecto-a-un-momento-dado).
+
+### Restauración de todo un proyecto a un momento dado
+
+**Restaurar a un momento dado…** devuelve todo el proyecto a cómo estaba en un punto anterior. La mayor parte de lo que cambió después de ese punto se revierte en una sola ejecución: usted revisa primero lo que hará, y **Deshacer restauración** la revierte después. Ábrala desde:
+
+- el menú **Acciones** o el menú contextual de la ventana **Proyectos**, con un proyecto seleccionado;
+- la barra de herramientas del **Administrador de flashback** del proyecto;
+- el encabezado del [inicio del proyecto](/es/guides/projects/project-home/).
+
+Es para un Arquitecto del proyecto por derecho propio. Se rechaza a un administrador del inquilino que no sea Arquitecto del proyecto, a quien sea Arquitecto solo porque el proyecto es público, y a un token de IA o de servicio. No está disponible mientras el proyecto está bloqueado o se ejecuta otra restauración del mismo, y requiere que Flashback esté activado para el espacio de trabajo.
+
+#### Elección del punto
+
+La ventana de restauración se abre con un gráfico de los cambios de los últimos 30 días. Elija el punto al que volver haciendo clic en una barra o arrastrando el control deslizante por los puntos a los que puede volver el proyecto: sus eventos de Actividad, el final de cada ejecución de un flujo de trabajo y los puntos de restauración que conserva un Data Foundation antes de una carga o de un cambio de asignación. O use una selección rápida:
+
+- **Última ejecución correcta** es la ejecución de un flujo de trabajo más reciente que terminó sin errores.
+- **Antes del primer cambio de hoy** es el último punto anterior a cualquier cambio de hoy.
+- **Deshacer solo los cambios de…** nombra a un miembro, vuelve al punto anterior al primer cambio de ese miembro en los últimos 30 días y revierte solo lo que cambió esa persona. En este caso no se restauran los datos de las tablas, y un elemento que otros también cambiaron después del punto se deja como está.
+
+Para volver más atrás de 30 días, hasta un año, introduzca **O una fecha y una hora** en su hora local y haga clic en **Usar esta hora**. Vuelve a la versión guardada más cercana anterior a esa hora. Después haga clic en **Revisar cambios**.
+
+#### Revisión de los cambios
+
+El plan enumera cada elemento que cambiará la restauración, agrupado por tipo, con una casilla que usted desmarca para dejar ese elemento como está:
+
+- **Revertir a la versión anterior** devuelve un elemento a su versión más reciente en el punto o antes de él. **Comparar…**, para proyectos, pasos, flujos de trabajo, UDF, editores de datos, vistas y métricas, muestra el elemento actual junto al punto de restauración.
+- **Revertir datos** devuelve los datos de una tabla a la instantánea vigente en el punto, cuando el almacén todavía tiene una. Una tabla sin una instantánea que llegue hasta el punto conserva sus datos, con una advertencia.
+- **Eliminado después, se recupera** restaura un elemento eliminado desde entonces, y los datos de una tabla desde la papelera de reciclaje del almacén, mientras siga allí. Una tabla cuya versión guardada del punto es una anterior conserva solo su nombre, sus carpetas, su nota y su retención.
+- **Creado después, se aparta** elimina un elemento creado desde entonces, mediante su propia eliminación, de modo que aún se pueda recuperar. Está marcado de forma predeterminada; desmárquelo para conservar el elemento. Un paso que un flujo de trabajo todavía usa se omite cuando se ejecuta la restauración, con una advertencia, y una vista se queda como está.
+- Una tabla creada después del punto se conserva a menos que usted la marque para eliminarla. Una tabla eliminada va a la papelera de reciclaje y solo se puede recuperar hasta que el almacén la vacíe.
+- Una tabla alimentada por un cursor, como una carga incremental, conserva sus datos, porque una restauración no retrocede el cursor. Márquela para revertir sus datos de todos modos.
+
+Las advertencias y **Se deja como está** enumeran lo que la restauración omite y por qué. **Elementos sin historial** nombra lo que no conserva versiones y por lo tanto nunca se restaura: las aplicaciones de Panel, los paneles de control, los almacenes, los filtros de tabla, los registros de ERP, los trabajos y las propuestas de Weave, los marcadores de Singer y los archivos de documentos. Tampoco se pueden recuperar las tablas eliminadas antes de que se conservara su historial, ni sus recursos compartidos de datos, que se quedan como están.
+
+El plan restaura la configuración, las variables, las etiquetas y las carpetas del proyecto, pero solo la configuración que una persona puede cambiar: quién puede abrir el proyecto, su bloqueo, sus autorizaciones de escritura en ERP y sus funciones de ERP de solo lectura, la audiencia predeterminada de sus paneles de control, su vínculo con Lakehouse y sus credenciales de base de datos se quedan como están. El acceso a filas se restaura solo cuando usted marca **Restaurar también el acceso a filas**, que se ofrece cuando el proyecto tiene una versión guardada del punto.
+
+**Guardar plan como CSV** conserva el plan. **Restaurar proyecto** le pide que confirme.
+
+#### Qué ocurre al ejecutarla
+
+- **El trabajo en ejecución se detiene primero.** Los flujos de trabajo en ejecución y en cola del proyecto se detienen cuando empieza una restauración o un Deshacer, y el plan le advierte cuántos son.
+- **Lo que cambió desde su revisión se deja como está.** Un elemento editado después de que usted revisó el plan, o mientras la restauración trabaja en otros, se omite con una advertencia, y una tabla cargada en ese tiempo falla, de modo que una restauración nunca sobrescribe trabajo más reciente.
+- **Las programaciones y los sensores vuelven desactivados.** Cada uno aparece en **Programaciones y sensores que vuelven desactivados**. Cuando termina la restauración, **Volver a activar programaciones y sensores** activa los que estaban activos en el punto.
+- **Usted pasa a ser quien eligió los valores.** Para cada paso, variable y sensor que restaura la restauración, usted queda registrado como quien los eligió, por lo que un paso que usa la conexión privada de otro miembro puede negarse a ejecutarse.
+- **Una restauración a la vez.** Una segunda restauración del mismo proyecto se rechaza hasta que termine la primera.
+
+**Ejecutar en segundo plano** cierra la ventana y le avisa cuando termina, con un botón **Vista** que vuelve a abrir el resultado. El resultado cuenta lo que se revirtió, se apartó, se recuperó, se omitió y falló, y nombra cada elemento que se deja como está. La restauración y su Deshacer quedan registrados en la Actividad del proyecto.
+
+#### Cómo deshacer una restauración
+
+**Deshacer restauración** devuelve cada elemento que cambió la restauración a cómo estaba justo antes, y recupera los datos de las tablas desde la copia de seguridad que hizo la restauración. Un elemento cambiado desde la restauración se deja como está, con una advertencia, y un Deshacer de una restauración que se detuvo a medias deshace lo que había hecho. **Deshacer restauración** está en la ventana de resultados, que **Vista** vuelve a abrir; más adelante, `project_versions` tiene `status` y `undo` mediante MCP. Los datos de las tablas se pueden recuperar para las últimas tres restauraciones del proyecto. Deshacer también detiene primero los flujos de trabajo en ejecución del proyecto, y devuelve las programaciones y los sensores a como estaban antes de la restauración.
 
 ### Cuánto tiempo se conservan las versiones
 
@@ -138,7 +192,7 @@ Se conserva la última versión de cada elemento. Una versión que una más reci
 
 Mediante el asistente de IA o MCP, `dimension_versions` restaura, retiene y libera una versión de dimensión por su `version_id`, y `restore_project` revierte todas las dimensiones del proyecto a su última copia de seguridad; además, cada listado `*_versions` muestra el `version_id` de cada versión, si está retenida y, para una versión que los registra, quién la guardó, su acción y los campos que cambió. Un `restore` mediante cualquier herramienta `*_versions`, o mediante la API REST, restaura el elemento en su lugar: omita el destino o establézcalo en el propio elemento. Para los diseños guardados, `identity_me_flashback` enumera, restaura, retiene, libera y respalda las versiones de los diseños que usted puede usar, y no recibe destino. `project_upsert` puede desbloquear un proyecto bloqueado y respeta `if_match`, de modo que falla en lugar de sobrescribir un cambio hecho desde la última vez que usted leyó el proyecto.
 
-Los demás tipos tienen herramientas propias: `analysis_path_versions`, `metric_versions`, `reconciliation_versions`, `readiness_versions`, `agent_versions` y `connection_versions`, cuyo `kind` es `connection` o `environment`. Cada una tiene `list`, `diff` y `restore`, y enumera los elementos eliminados con `list_deleted`, o `list_eligible` para las rutas de análisis. `step_versions`, `udf_versions`, `workflow_versions` y `editor_versions` agregan `read`, `diff` y `list_deleted`. `project_versions` agrega `read` y `diff`, y `restore_section` con un `section` de `elements`, `variables` o `row_access` restaura solo esa parte. `workflow_schedule`, `publication_manage` e `identity_distro_manage` tienen `versions`, `diff`, `restore` y `list_deleted`; `project_acl_manage` y `document_account_acl` tienen `versions`, `diff` y `restore`; y `table_versions` tiene `semantics_list`, `semantics_diff` y `semantics_restore` para las notas de una tabla. Weave, Microsoft 365 Copilot, las sesiones de agente, los pasos de flujo de trabajo y las cuentas de servicio no pueden llamar a `publication_manage`, `identity_distro_manage`, `project_acl_manage` ni `document_account_acl`, y no pueden usar la acción `restore` de `project_versions` o `connection_versions`; úselos desde un asistente conectado con su propio inicio de sesión.
+Los demás tipos tienen herramientas propias: `analysis_path_versions`, `metric_versions`, `reconciliation_versions`, `readiness_versions`, `agent_versions` y `connection_versions`, cuyo `kind` es `connection` o `environment`. Cada una tiene `list`, `diff` y `restore`, y enumera los elementos eliminados con `list_deleted`, o `list_eligible` para las rutas de análisis. `step_versions`, `udf_versions`, `workflow_versions` y `editor_versions` agregan `read`, `diff` y `list_deleted`. `project_versions` agrega `read` y `diff`, y `restore_section` con un `section` de `elements`, `variables` o `row_access` restaura solo esa parte. Su acción `anchors` enumera los puntos a los que puede volver todo un proyecto, `preview` planifica una restauración a un `anchor`, `start` la ejecuta con las versiones `expected` de la vista previa, y `status` y `undo` reciben su `run_id`. `workflow_schedule`, `publication_manage` e `identity_distro_manage` tienen `versions`, `diff`, `restore` y `list_deleted`; `project_acl_manage` y `document_account_acl` tienen `versions`, `diff` y `restore`; y `table_versions` tiene `semantics_list`, `semantics_diff` y `semantics_restore` para las notas de una tabla. Weave, Microsoft 365 Copilot, las sesiones de agente, los pasos de flujo de trabajo y las cuentas de servicio no pueden llamar a `publication_manage`, `identity_distro_manage`, `project_acl_manage` ni `document_account_acl`, y no pueden usar la acción `restore` de `project_versions` o `connection_versions`, ni las acciones de proyecto completo `anchors`, `preview`, `start`, `status` y `undo`; úselos desde un asistente conectado con su propio inicio de sesión.
 
 
 ## Administración del acceso a los proyectos
