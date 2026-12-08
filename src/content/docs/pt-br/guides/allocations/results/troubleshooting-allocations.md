@@ -8,7 +8,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## Por que uma etapa de alocação não é salva
 
-O PlaidCloud verifica o mapeamento de colunas de uma etapa de alocação quando você a salva. Um mapeamento que não pode ser executado é recusado nesse momento, com uma notificação **Não é possível salvar** listando o que corrigir, e o formulário passa para a guia que contém o problema. Antes, uma etapa assim era salva sem reclamação e depois interrompia o fluxo de trabalho no meio de uma execução, muitas vezes minutos depois, e com uma mensagem que citava uma contagem em vez de um campo.
+O PlaidCloud verifica o mapeamento de colunas de uma etapa de alocação quando você a salva. Um mapeamento que não pode ser executado é recusado nesse momento: a faixa acima dos botões **Salvar** lista o que corrigir, e o formulário passa para a guia que contém o primeiro problema (consulte [Quando o Salvar recusa a etapa](/pt-br/guides/ai-assistant/check-while-you-edit/#quando-o-salvar-recusa-a-etapa)). Antes, uma etapa assim era salva sem reclamação e depois interrompia o fluxo de trabalho no meio de uma execução, muitas vezes minutos depois, e com uma mensagem que citava uma contagem em vez de um campo.
 
 Nada é verificado até que você tenha escolhido a **Tabela de valores a alocar** e a **Tabela de dados do direcionador**. O mapeamento de colunas é construído a partir dessas duas tabelas, então, até que ambas estejam definidas, a etapa pede apenas as próprias tabelas.
 

@@ -8,7 +8,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## Pourquoi une étape d'allocation ne s'enregistre pas
 
-PlaidCloud vérifie le mappage des colonnes d'une étape d'allocation lorsque vous l'enregistrez. Un mappage qui ne peut pas s'exécuter est refusé à ce moment-là, avec une notification **Impossible d'enregistrer** qui liste ce qu'il faut corriger, et le formulaire bascule vers l'onglet qui contient le problème. Auparavant, une telle étape s'enregistrait sans broncher, puis interrompait le workflow en cours d'exécution, souvent plusieurs minutes plus tard, avec un message qui nommait un nombre plutôt qu'un champ.
+PlaidCloud vérifie le mappage des colonnes d'une étape d'allocation lorsque vous l'enregistrez. Un mappage qui ne peut pas s'exécuter est refusé à ce moment-là : la bande au-dessus des boutons **Enregistrer** liste ce qu'il faut corriger, et le formulaire bascule vers l'onglet qui contient le premier problème (voir [Quand l'enregistrement refuse l'étape](/fr/guides/ai-assistant/check-while-you-edit/#quand-lenregistrement-refuse-létape)). Auparavant, une telle étape s'enregistrait sans broncher, puis interrompait le workflow en cours d'exécution, souvent plusieurs minutes plus tard, avec un message qui nommait un nombre plutôt qu'un champ.
 
 Rien n'est vérifié tant que vous n'avez pas choisi à la fois la **Table des valeurs à allouer** et la **Table de données de l'inducteur**. Le mappage des colonnes est construit à partir de ces deux tables ; tant qu'elles ne sont pas définies, l'étape ne demande que les tables elles-mêmes.
 

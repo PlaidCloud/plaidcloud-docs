@@ -8,7 +8,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## Por qué no se puede guardar un paso de asignación
 
-PlaidCloud comprueba la asignación de columnas de un paso de asignación al guardarlo. Una asignación que no se puede ejecutar se rechaza en ese momento, con una notificación **No se puede guardar** que enumera lo que debe corregir, y el formulario cambia a la pestaña que contiene el problema. Antes, un paso así se guardaba sin quejas y luego detenía el flujo de trabajo a mitad de una ejecución, a menudo minutos después y con un mensaje que nombraba un recuento en lugar de un campo.
+PlaidCloud comprueba la asignación de columnas de un paso de asignación al guardarlo. Una asignación que no se puede ejecutar se rechaza en ese momento: la franja sobre los botones **Guardar** enumera lo que debe corregir, y el formulario cambia a la pestaña que contiene el primer problema (consulte [Cuando Guardar rechaza el paso](/es/guides/ai-assistant/check-while-you-edit/#cuando-guardar-rechaza-el-paso)). Antes, un paso así se guardaba sin quejas y luego detenía el flujo de trabajo a mitad de una ejecución, a menudo minutos después y con un mensaje que nombraba un recuento en lugar de un campo.
 
 No se comprueba nada hasta que haya elegido tanto la **Tabla de valores que asignar** como la **Tabla de datos de inductores**. La asignación de columnas se construye a partir de esas dos tablas, así que mientras no estén definidas ambas, el paso solo solicita las tablas.
 
