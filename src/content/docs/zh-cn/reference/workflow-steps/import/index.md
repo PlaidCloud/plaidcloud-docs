@@ -8,6 +8,8 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 文件导入会在运行之前检查加载其目标表的查询。如果查询包含的不只是针对带类型列的普通 SQL 语句，则会在目标表被创建、替换或加载之前被拒绝，因此目标表保持原样。
 
+替换表中行的导入会先加载新行，只有全部加载完成后才会取代表中的行。无论是文件导入，还是从数据库或其他系统拉取数据，导入失败时，表及其行都保持原样。有两个例外：[导入 Access](/zh-cn/reference/workflow-steps/import/import-access/) 和读取**每个元素一行**的[导入 XML](/zh-cn/reference/workflow-steps/import/import-xml/) 步骤会在加载表之前先清空该表，因此在加载某个表时失败的此类导入会使该表为空。在[导入 SQL](/zh-cn/reference/workflow-steps/import/import-sql/) 中，返回零行的查询会使表为空，步骤会发出警告 *查询未返回任何行。* 在[导入外部数据库表](/zh-cn/reference/workflow-steps/import/import-external-database-tables/)中，此类查询会使其表为空。如果在拉取所加载的路径下没有找到任何暂存内容，表保持不变，导入 SQL 或 REST API 导入等步骤会发出带有该路径的警告。
+
 源文件缺失不属于错误。导入会给出包含路径的警告，并使目标表保持为空（保留其已声明的列），因此后续步骤读取到的是零行。这适用于 CSV、Excel、JSON、固定宽度、YXDB、dBASE、ORC、Avro、Parquet、XML 和 Db2 提取导入。带标记的 XML 导入只会为每个声明了字段的标记创建空表。归档导入和 Access 导入同样会给出警告，但它们不声明列，因此不会创建表。通过文档搜索查找文件的归档导入不会给出文件缺失警告。
 
 在步骤运行之前也是如此。当文件缺失或为空时，文件导入映射上的**填充**，以及通过 REST API 或 AI 助手读取文件的列，都会返回*没有可填充的内容*（API 则返回空的列列表）并给出指明路径的警告，而不是报错。从文档将缺失的文件导入新表或新步骤时，不会创建任何内容，会将该文件标记为**已跳过**，并显示指明路径的警告。
