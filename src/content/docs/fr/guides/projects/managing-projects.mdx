@@ -77,6 +77,7 @@ Les données de table ont leur propre historique, des instantanés pris par le L
 | Planification, capteur | **Historique des versions** sur sa ligne dans **Planifications et capteurs** de l’[accueil du projet](/fr/guides/projects/project-home/#planifications-et-capteurs), si vous pouvez le modifier | **Éléments supprimés** dans la barre d’outils de ses versions |
 | Liste des personnes qui peuvent ouvrir le projet | **Historique ›** à côté de **Historique des accès** dans **Accès et partage** de l’accueil du projet | — |
 | Les éléments du projet | **Historique** sur la page **Modèle de données** de l’accueil du projet, si vous pouvez modifier le projet | — |
+| Le projet entier (Architectes du projet) | **Restaurer à un moment donné…** dans le menu **Actions** ou le menu contextuel de la fenêtre **Projets**, dans la barre d’outils du **Gestionnaire Flashback** du projet, ou sur l’[accueil du projet](/fr/guides/projects/project-home/) | — |
 | L’accès aux lignes du projet (Architectes du projet) | **Historique** dans l’onglet **Sécurité** du projet | — |
 | Les mémos d’une table | **Historique** à côté du mémo dans la fenêtre de la table, ou **Historique des mémos** dans ses propriétés | — |
 | Chemin d’analyse | **Historique des versions** sur sa ligne dans **Chemins d’analyse**, si vous pouvez le modifier, ou **Historique** pendant que vous le modifiez | **Éléments supprimés…** dans la barre d’outils de **Chemins d’analyse** |
@@ -125,10 +126,63 @@ Via MCP, `clone_from` sur `analysis_path_upsert`, `metric_upsert`, `reconciliati
 
 ### Restaurer une partie d’un projet
 
-La restauration d’une version du projet entier conserve son accès aux lignes et ses autorisations d’écriture ERP actuels. Pour remettre en place une seule partie d’un projet et laisser le reste en l’état :
+La restauration d’une version du projet conserve son accès aux lignes et ses autorisations d’écriture ERP actuels. Pour remettre en place une seule partie d’un projet et laisser le reste en l’état :
 
 - **Historique** sur la page **Modèle de données** de l’accueil du projet restaure uniquement les éléments du projet.
 - **Historique** dans l’onglet **Sécurité** du projet restaure uniquement son accès aux lignes, et s’adresse aux Architectes du projet.
+
+Pour remettre en place tout le projet à un même moment antérieur, voir [Restaurer un projet entier à un moment donné](#restaurer-un-projet-entier-à-un-moment-donné).
+
+### Restaurer un projet entier à un moment donné
+
+**Restaurer à un moment donné…** remet le projet entier tel qu’il était à un moment antérieur. La plupart de ce qui a changé après ce moment est rétabli en une seule exécution : vous vérifiez d’abord ce qu’elle fait, et **Annuler la restauration** l’inverse ensuite. Ouvrez-la depuis :
+
+- le menu **Actions** ou le menu contextuel de la fenêtre **Projets**, avec un seul projet sélectionné qui n’est pas dans la corbeille ;
+- la barre d’outils du **Gestionnaire Flashback** du projet ;
+- l’en-tête de l’[accueil du projet](/fr/guides/projects/project-home/).
+
+Elle s’adresse à un Architecte du projet à titre propre. Un administrateur du locataire qui n’est pas Architecte du projet, une personne qui n’est Architecte que parce que le projet est public, et un jeton d’IA ou de service sont refusés. Elle n’est pas disponible tant que le projet est verrouillé ou qu’une autre restauration du projet est en cours, et Flashback doit être activé pour le locataire.
+
+#### Choisir le moment
+
+La fenêtre de restauration s’ouvre sur un graphique des modifications des 30 derniers jours. Choisissez le moment auquel revenir en cliquant sur une barre ou en faisant glisser le curseur parmi les points auxquels le projet peut revenir : ses événements d’activité, la fin de chaque exécution de workflow, et les points de restauration que garde Data Foundation avant un chargement ou une modification de mappage. Ou utilisez un raccourci :
+
+- **Dernière exécution réussie** est l’exécution de workflow la plus récente qui s’est terminée sans erreur.
+- **Avant la première modification d'aujourd'hui** est le dernier point avant toute modification de la journée.
+- **Annuler uniquement les modifications de…** désigne un membre, revient au point précédant la première modification de ce membre au cours des 30 derniers jours, et rétablit uniquement ce qu’il a modifié. Les données des tables ne sont pas remises en place dans ce cas, et un élément que d’autres ont aussi modifié après ce point reste tel quel, le Modèle de données compris.
+
+Pour revenir plus loin que 30 jours, jusqu’à un an, saisissez **Ou une date et une heure** dans votre heure locale et cliquez sur **Utiliser cette heure**. La restauration revient à la version enregistrée la plus proche avant cette heure. Cliquez ensuite sur **Vérifier les modifications**.
+
+#### Vérifier les modifications
+
+Le plan liste chaque élément que la restauration modifie, regroupé par type, avec une case à décocher pour laisser cet élément tel quel :
+
+- **Revenir à la version antérieure** remet un élément dans sa version la plus récente à ce point ou avant. **Comparer…**, pour les projets, étapes, workflows, UDF, éditeurs de données, vues et métriques, affiche l’élément actuel à côté du point de restauration.
+- **Rétablir les données** remet les données d’une table dans l’instantané en vigueur à ce point, lorsque l’entrepôt en conserve encore un. Une table sans instantané remontant jusqu’à ce point garde ses données, avec un avertissement.
+- **Supprimé après, à restituer** restaure un élément supprimé depuis, sauf une dimension qui n’a pas été modifiée entre ce point et sa suppression, lorsque cette suppression date des 30 derniers jours, qui figure sous **Laissé tel quel** avec ses versions conservées, ainsi que les données d’une table depuis la corbeille de l’entrepôt, tant qu’elles s’y trouvent. Une table dont la version enregistrée à ce moment est plus ancienne ne garde que son nom, ses dossiers, son mémo et sa rétention.
+- **Créé après, mis de côté** supprime un élément créé depuis (une métrique est retirée), par sa propre suppression, de sorte qu’il reste récupérable. Il est coché par défaut ; décochez-le pour conserver l’élément. Une étape qu’un workflow utilise encore est ignorée à l’exécution de la restauration, avec un avertissement, et une vue reste telle quelle.
+- Une table créée après ce point est conservée, sauf si vous la cochez pour la supprimer. Une table supprimée va dans la corbeille et ne peut être restituée que jusqu’à ce que l’entrepôt la vide.
+- Une table alimentée par un curseur, comme un chargement incrémentiel, garde ses données, car une restauration ne fait pas revenir le curseur en arrière. Cochez-la pour rétablir tout de même ses données.
+
+Les avertissements et **Laissé tel quel** listent ce que la restauration ignore et pourquoi. **Éléments sans historique** nomme ce qui ne conserve aucune version et n’est donc jamais restauré : les applications Panel, les tableaux de bord, les entrepôts, les filtres de table, les registres ERP, les tâches et propositions Weave, les signets Singer et les fichiers de documents. Les tables supprimées avant que leur historique ne soit conservé ne peuvent pas non plus être restituées. Les partages de données que d’autres projets détiennent sur les données de ce projet restent tels quels.
+
+Le plan restaure les paramètres, ses éléments de la page **Modèle de données**, les variables, les libellés et les dossiers du projet, mais uniquement les paramètres qu’une personne peut modifier : qui peut ouvrir le projet, son verrou, ses autorisations d’écriture ERP et ses fonctions ERP en lecture seule, l’audience par défaut de ses tableaux de bord, sa liaison au Lakehouse et ses identifiants de base de données restent tels quels. L’accès aux lignes n’est remis en place que si vous cochez **Restaurer aussi l'accès aux lignes**, proposé lorsque le projet a une version enregistrée à ce point.
+
+**Enregistrer le plan au format CSV** conserve le plan. **Restaurer le projet** vous demande de confirmer.
+
+#### Ce qui se passe à l’exécution
+
+- **Le travail en cours est d’abord arrêté.** Les workflows en cours d’exécution et en file d’attente du projet sont arrêtés au démarrage d’une restauration ou d’une annulation, et le plan vous avertit de leur nombre.
+- **Ce qui a changé depuis votre vérification est laissé de côté.** Un élément modifié après que vous avez vérifié le plan, ou pendant que la restauration en traite d’autres, est ignoré avec un avertissement, et une table chargée entre-temps échoue, de sorte qu’une restauration n’écrase jamais un travail plus récent.
+- **Les planifications et les capteurs reviennent désactivés.** Chacun est listé sous **Planifications et capteurs qui reviennent désactivés**. Lorsque la restauration est terminée, **Réactiver les planifications et les capteurs** réactive ceux qui étaient actifs à ce point.
+- **Vous devenez la personne qui a choisi les valeurs.** Pour chaque étape, variable et capteur que la restauration remet en place, vous êtes enregistré comme la personne qui les a choisis, de sorte qu’une étape qui utilise la connexion privée d’un autre membre peut refuser de s’exécuter.
+- **Une restauration à la fois.** Une deuxième restauration du même projet est refusée tant que la première n’est pas terminée.
+
+**Exécuter en arrière-plan** ferme la fenêtre et vous prévient à la fin, avec un bouton **Vue** qui rouvre le résultat. Le résultat compte ce qui a été rétabli, mis de côté, restitué, ignoré et en échec, et nomme chaque élément ignoré ou en échec, avec la raison. La restauration et son annulation sont enregistrées dans l’activité du projet.
+
+#### Annuler une restauration
+
+**Annuler la restauration** ne peut pas être relancée une fois qu’une restauration a été annulée, mais une annulation qui échoue ou s’interrompt en cours de route peut être relancée. Elle exige que le projet soit déverrouillé, sans autre restauration ni autre annulation en cours. Elle remet chaque élément modifié par la restauration tel qu’il était juste avant, le Modèle de données compris, et restitue les données des tables à partir de la copie de sécurité faite par la restauration. Un élément modifié depuis la restauration reste tel quel, avec un avertissement, et l’annulation d’une restauration interrompue en cours de route annule ce qu’elle avait fait. **Annuler la restauration** se trouve dans la fenêtre de résultat, que **Vue** rouvre ; plus tard, `project_versions` a `status` et `undo` via MCP. Les données des tables peuvent être remises en place pour les trois dernières restaurations du projet. L’annulation arrête aussi d’abord les workflows en cours du projet, et remet les planifications et les capteurs comme ils étaient avant la restauration.
 
 ### Durée de conservation des versions
 
@@ -138,7 +192,7 @@ La dernière version de chaque élément est gardée. Une version qu’une versi
 
 Via l’assistant IA ou MCP, `dimension_versions` restaure, conserve et libère une version de dimension grâce à son `version_id`, et `restore_project` rétablit chaque dimension du projet à sa dernière sauvegarde ; chaque liste `*_versions` affiche le `version_id` de chaque version, si elle est conservée et, pour une version qui les enregistre, qui l’a enregistrée, son action et les champs qu’elle a modifiés. Une action `restore` via n’importe quel outil `*_versions`, ou via l’API REST, restaure l’élément sur place : omettez la cible, ou définissez-la sur l’élément lui-même. Pour les dispositions enregistrées, `identity_me_flashback` liste, restaure, conserve, libère et sauvegarde les versions des dispositions que vous pouvez utiliser, et n’accepte aucune cible. `project_upsert` peut déverrouiller un projet verrouillé et honore `if_match` : il échoue plutôt que d’écraser une modification effectuée depuis votre dernière lecture du projet.
 
-Les autres types ont leurs propres outils : `analysis_path_versions`, `metric_versions`, `reconciliation_versions`, `readiness_versions`, `agent_versions` et `connection_versions`, dont le `kind` vaut `connection` ou `environment`. Chacun a `list`, `diff` et `restore`, et liste les éléments supprimés avec `list_deleted`, ou `list_eligible` pour les chemins d’analyse. `step_versions`, `udf_versions`, `workflow_versions` et `editor_versions` ajoutent `read`, `diff` et `list_deleted`. `project_versions` ajoute `read` et `diff`, ainsi que `restore_section` avec un `section` valant `elements`, `variables` ou `row_access`, qui restaure uniquement cette partie. `workflow_schedule`, `publication_manage` et `identity_distro_manage` ont `versions`, `diff`, `restore` et `list_deleted` ; `project_acl_manage` et `document_account_acl` ont `versions`, `diff` et `restore` ; et `table_versions` a `semantics_list`, `semantics_diff` et `semantics_restore` pour les mémos d’une table. Weave, Microsoft 365 Copilot, les sessions d’agent, les étapes de workflow et les comptes de service ne peuvent pas appeler `publication_manage`, `identity_distro_manage`, `project_acl_manage` ni `document_account_acl`, et ne peut pas utiliser l’action `restore` de `project_versions` ou `connection_versions` ; utilisez ces outils depuis un assistant connecté avec votre propre identifiant.
+Les autres types ont leurs propres outils : `analysis_path_versions`, `metric_versions`, `reconciliation_versions`, `readiness_versions`, `agent_versions` et `connection_versions`, dont le `kind` vaut `connection` ou `environment`. Chacun a `list`, `diff` et `restore`, et liste les éléments supprimés avec `list_deleted`, ou `list_eligible` pour les chemins d’analyse. `step_versions`, `udf_versions`, `workflow_versions` et `editor_versions` ajoutent `read`, `diff` et `list_deleted`. `project_versions` ajoute `read` et `diff`, ainsi que `restore_section` avec un `section` valant `elements`, `variables` ou `row_access`, qui restaure uniquement cette partie. Son action `anchors` liste les points auxquels un projet entier peut revenir, `preview` planifie une restauration vers un `anchor`, `start` l’exécute avec les versions `expected` de l’aperçu, et `status` et `undo` prennent son `run_id`. `workflow_schedule`, `publication_manage` et `identity_distro_manage` ont `versions`, `diff`, `restore` et `list_deleted` ; `project_acl_manage` et `document_account_acl` ont `versions`, `diff` et `restore` ; et `table_versions` a `semantics_list`, `semantics_diff` et `semantics_restore` pour les mémos d’une table. Weave, Microsoft 365 Copilot, les sessions d’agent, les étapes de workflow et les comptes de service ne peuvent pas appeler `publication_manage`, `identity_distro_manage`, `project_acl_manage` ni `document_account_acl`, et ne peuvent pas utiliser l’action `restore` de `project_versions` ou `connection_versions`, ni les actions de projet entier `anchors`, `preview`, `start`, `status` et `undo` ; utilisez ces outils depuis un assistant connecté avec votre propre identifiant.
 
 
 ## Gérer l’accès aux projets
