@@ -87,7 +87,7 @@ Hat jemand anderes eine Änderung veröffentlicht, nachdem Sie die App geöffnet
 
 Ein [KI-Agent](/de/integrations/ai-coding-agents/getting-started/), den Sie mit Ihrer eigenen Anmeldung verbinden, kann über das MCP-Tool `panel_app_write` eine Studio-App erstellen, leer oder auf einer Tabelle aufgebaut, Dateien in deren Entwurf speichern und sie veröffentlichen. Der Agent arbeitet als Sie: Die Dateien werden unter Ihrem Namen in das Repository `apps` committet, Sie benötigen Bearbeitungsberechtigung für das Projekt der App, und das Tool benötigt die Scopes `dashboard.panel.write` und `git.admin.write`. Die Grenzen von Studio für Anzahl und Größe der Dateien und für ihre Pfade gelten weiterhin.
 
-Das Veröffentlichen über `panel_app_write` bittet Sie nicht zuvor um Bestätigung. Deshalb können Weave, Microsoft 365 Copilot, Agent-Sitzungen, Workflow-Schritte und Servicekonten das Tool nicht verwenden.
+Das Veröffentlichen über `panel_app_write` bittet Sie nicht zuvor um Bestätigung. Eine Agent-Sitzung kann das Tool ebenfalls verwenden, wenn der [**Agent-Zugriff**](/de/integrations/ai-architecture/llm-providers/#agent-zugriff) ihrer LLM-Verbindung **Lesen und Schreiben** oder **Vollständig** ist. Sie handelt als die Person, für die sie läuft, daher braucht diese Person dieselben Scopes und dieselbe Bearbeitungsberechtigung, und die Dateien werden unter ihrem Namen committet. Weave, Microsoft 365 Copilot, Workflow-Schritte, der Code einer benutzerdefinierten Funktion oder eines anderen Auftrags, den ein Schritt ausführt, und Servicekonten können das Tool nicht verwenden.
 
 ## Build-Status und Fehler
 
