@@ -87,7 +87,7 @@ Studio 应用是工作区 `apps` 仓库中以应用命名的文件夹（`<app-sl
 
 使用您自己的登录连接的 [AI 代理](/zh-cn/integrations/ai-coding-agents/getting-started/)，可以通过 MCP 工具 `panel_app_write` 创建 Studio 应用（空白应用或基于表构建），将文件保存到其草稿并发布。代理以您的身份工作：文件会以您的名义提交到 `apps` 仓库，您需要对应用所在项目具有编辑权限，该工具还需要 `dashboard.panel.write` 和 `git.admin.write` 范围。Studio 对文件数量、大小及其路径的限制同样适用。
 
-通过 `panel_app_write` 发布时不会先请您确认。因此，Weave、Microsoft 365 Copilot、代理会话、工作流步骤和服务账户无法使用该工具。
+通过 `panel_app_write` 发布时不会先请您确认。当代理会话所用 LLM 连接的[**代理访问**](/zh-cn/integrations/ai-architecture/llm-providers/#代理访问)为**读取和写入**或**完整**时，它也可以使用该工具。它以其所代表运行的人员的身份操作，因此该人员需要相同的范围和编辑权限，文件也以该人员的名义提交。Weave、Microsoft 365 Copilot、工作流步骤、用户定义函数或步骤所运行的其他作业的代码，以及服务账户无法使用该工具。
 
 ## 构建状态与错误
 

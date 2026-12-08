@@ -87,7 +87,7 @@ Jeśli ktoś inny opublikował zmianę po otwarciu aplikacji przez Ciebie, Studi
 
 [Agent AI](/pl/integrations/ai-coding-agents/getting-started/), który łączysz za pomocą własnego logowania, może utworzyć aplikację Studio, pustą lub zbudowaną na tabeli, zapisać pliki w jej wersji roboczej i ją opublikować, za pomocą narzędzia MCP `panel_app_write`. Agent działa jako Ty: pliki są zatwierdzane w repozytorium `apps` w Twoim imieniu, potrzebujesz uprawnienia do edycji w projekcie aplikacji, a narzędzie wymaga zakresów `dashboard.panel.write` i `git.admin.write`. Obowiązują limity Studio dotyczące liczby i rozmiaru plików oraz ich ścieżek.
 
-Publikowanie za pomocą `panel_app_write` nie prosi Cię wcześniej o potwierdzenie. Z tego powodu Weave, Microsoft 365 Copilot, sesje agenta, kroki przepływu pracy i konta usługowe nie mogą używać tego narzędzia.
+Publikowanie za pomocą `panel_app_write` nie prosi Cię wcześniej o potwierdzenie. Sesja agenta również może używać tego narzędzia, gdy [**Dostęp agenta**](/pl/integrations/ai-architecture/llm-providers/#dostęp-agenta) jej połączenia LLM to **Odczyt i zapis** lub **Pełny**. Działa jako osoba, dla której jest uruchomiona, więc ta osoba potrzebuje tych samych zakresów i tych samych uprawnień do edycji, a pliki są zatwierdzane pod jej nazwiskiem. Weave, Microsoft 365 Copilot, kroki przepływu pracy, kod funkcji zdefiniowanej przez użytkownika lub innego zadania uruchamianego przez krok oraz konta usługowe nie mogą używać tego narzędzia.
 
 ## Stan budowania i błędy
 

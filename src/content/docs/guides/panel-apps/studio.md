@@ -86,7 +86,7 @@ If someone else published a change after you opened the app, Studio reports a co
 
 An [AI agent](/integrations/ai-coding-agents/getting-started/) that you connect with your own sign-in can create a Studio app, blank or built on a table, save files to its draft and publish it, through the MCP tool `panel_app_write`. The agent works as you: the files are committed to the `apps` repository under your name, you need edit access to the app's project, and the tool needs the `dashboard.panel.write` and `git.admin.write` scopes. Studio's limits on the number and size of files, and on their paths, apply.
 
-Publishing through `panel_app_write` doesn't ask you to confirm first. For that reason Weave, Microsoft 365 Copilot, agent sessions, workflow steps and service accounts can't use the tool.
+Publishing through `panel_app_write` doesn't ask you to confirm first. An agent session can use the tool too when its LLM connection's [**Agent Access**](/integrations/ai-architecture/llm-providers/#agent-access) is **Read & write** or **Full**. It acts as the person it runs for, so that person needs the same scopes and edit access, and the files are committed under their name. Weave, Microsoft 365 Copilot, workflow steps, the code of a user-defined function or of another job a step runs, and service accounts can't use the tool.
 
 ## Build Status and Errors
 

@@ -87,7 +87,7 @@ Studio 앱은 [PlaidCloud Git](/ko/guides/git/)에 있는 워크스페이스의 
 
 내 로그인으로 연결한 [AI 에이전트](/ko/integrations/ai-coding-agents/getting-started/)는 MCP 도구 `panel_app_write`를 통해 빈 앱이나 테이블 기반 Studio 앱을 만들고, 초안에 파일을 저장하고, 게시할 수 있습니다. 에이전트는 내 권한으로 작업합니다. 파일은 내 이름으로 `apps` 리포지토리에 커밋되며, 앱 프로젝트에 대한 편집 권한이 필요하고, 이 도구에는 `dashboard.panel.write` 및 `git.admin.write` 범위가 필요합니다. 파일 수와 크기, 경로에 대한 Studio의 제한이 그대로 적용됩니다.
 
-`panel_app_write`를 통한 게시는 먼저 확인을 요청하지 않습니다. 이 때문에 Weave, Microsoft 365 Copilot, 에이전트 세션, 워크플로 단계, 서비스 계정은 이 도구를 사용할 수 없습니다.
+`panel_app_write`를 통한 게시는 먼저 확인을 요청하지 않습니다. 에이전트 세션도 해당 LLM 연결의 [**에이전트 액세스**](/ko/integrations/ai-architecture/llm-providers/#에이전트-액세스)가 **읽기 및 쓰기** 또는 **전체**이면 이 도구를 사용할 수 있습니다. 에이전트 세션은 자신이 실행되는 대상 사용자로서 동작하므로 그 사용자에게 같은 범위와 편집 권한이 필요하며, 파일은 그 사용자의 이름으로 커밋됩니다. Weave, Microsoft 365 Copilot, 워크플로 단계, 사용자 정의 함수 또는 단계가 실행하는 다른 작업의 코드, 서비스 계정은 이 도구를 사용할 수 없습니다.
 
 ## 빌드 상태와 오류
 

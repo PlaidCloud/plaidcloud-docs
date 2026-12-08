@@ -87,7 +87,7 @@ Se outra pessoa publicou uma alteração depois que você abriu o aplicativo, o 
 
 Um [agente de IA](/pt-br/integrations/ai-coding-agents/getting-started/) que você conecta com o seu próprio login pode criar um aplicativo Studio, em branco ou baseado em uma tabela, salvar arquivos no rascunho dele e publicá-lo, por meio da ferramenta MCP `panel_app_write`. O agente trabalha como você: os arquivos são confirmados no repositório `apps` em seu nome, você precisa de permissão de edição no projeto do aplicativo, e a ferramenta exige os escopos `dashboard.panel.write` e `git.admin.write`. Os limites do Studio para o número e o tamanho dos arquivos e para os caminhos deles se aplicam.
 
-Publicar por meio de `panel_app_write` não pede que você confirme antes. Por isso, o Weave, o Microsoft 365 Copilot, as sessões de agente, as etapas de fluxo de trabalho e as contas de serviço não podem usar a ferramenta.
+Publicar por meio de `panel_app_write` não pede que você confirme antes. Uma sessão de agente também pode usar a ferramenta quando o [**Acesso do agente**](/pt-br/integrations/ai-architecture/llm-providers/#acesso-do-agente) da conexão LLM dela é **Leitura e gravação** ou **Completo**. Ela age como a pessoa para quem é executada, então essa pessoa precisa dos mesmos escopos e da mesma permissão de edição, e os arquivos são confirmados em nome dela. O Weave, o Microsoft 365 Copilot, as etapas de fluxo de trabalho, o código de uma função definida pelo usuário ou de outro trabalho que uma etapa executa e as contas de serviço não podem usar a ferramenta.
 
 ## Status da compilação e erros
 

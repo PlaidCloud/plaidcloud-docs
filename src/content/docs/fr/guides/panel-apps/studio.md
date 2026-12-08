@@ -87,7 +87,7 @@ Si quelqu’un d’autre a publié une modification après que vous avez ouvert 
 
 Un [agent IA](/fr/integrations/ai-coding-agents/getting-started/) que vous connectez avec votre propre connexion peut créer une application Studio, vierge ou construite sur une table, enregistrer des fichiers dans son brouillon et la publier, grâce à l’outil MCP `panel_app_write`. L’agent agit en votre nom : les fichiers sont validés dans le dépôt `apps` sous votre nom, vous devez disposer de l’accès en modification au projet de l’application, et l’outil requiert les portées `dashboard.panel.write` et `git.admin.write`. Les limites de Studio sur le nombre et la taille des fichiers, ainsi que sur leurs chemins, s’appliquent.
 
-Publier avec `panel_app_write` ne vous demande pas de confirmer au préalable. Pour cette raison, Weave, Microsoft 365 Copilot, les sessions d’agent, les étapes de workflow et les comptes de service ne peuvent pas utiliser l’outil.
+Publier avec `panel_app_write` ne vous demande pas de confirmer au préalable. Une session d’agent peut aussi utiliser l’outil lorsque l’[**Accès de l'agent**](/fr/integrations/ai-architecture/llm-providers/#accès-de-lagent) de sa connexion LLM est **Lecture et écriture** ou **Complet**. Elle agit en tant que la personne pour laquelle elle s’exécute : cette personne a donc besoin des mêmes portées et du même accès en modification, et les fichiers sont validés sous son nom. Weave, Microsoft 365 Copilot, les étapes de workflow, le code d’une fonction définie par l’utilisateur ou d’une autre tâche qu’exécute une étape, et les comptes de service ne peuvent pas utiliser l’outil.
 
 ## État de la génération et erreurs
 
