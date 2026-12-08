@@ -7,7 +7,7 @@ sidebar:
 
 ## Why an Allocation Step Will Not Save
 
-PlaidCloud checks an allocation step's column mapping when you save it. A mapping that cannot run is refused at that point, with a **Cannot save** notification listing what to fix, and the form switches to the tab holding the problem. Previously such a step saved without complaint and then stopped the workflow part-way through a run — often minutes later, and with a message that named a count rather than a field.
+PlaidCloud checks an allocation step's column mapping when you save it. A mapping that cannot run is refused at that point: the strip above the **Save** buttons lists what to fix, and the form switches to the tab holding the first problem (see [When Save Refuses the Step](/guides/ai-assistant/check-while-you-edit/#when-save-refuses-the-step)). Previously such a step saved without complaint and then stopped the workflow part-way through a run — often minutes later, and with a message that named a count rather than a field.
 
 Nothing is checked until you have chosen both the **Values To Allocate Table** and the **Driver Data Table**. The column mapping is built from those two tables, so until both are set the step only asks for the tables themselves.
 

@@ -8,7 +8,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## Dlaczego nie można zapisać kroku alokacji
 
-PlaidCloud sprawdza mapowanie kolumn kroku alokacji podczas jego zapisywania. Mapowanie, którego nie można uruchomić, jest w tym momencie odrzucane, z powiadomieniem **Nie można zapisać** zawierającym listę rzeczy do poprawienia, a formularz przełącza się na kartę z problemem. Wcześniej taki krok zapisywał się bez żadnych uwag, a następnie zatrzymywał przepływ pracy w trakcie uruchomienia — często po kilku minutach i z komunikatem wskazującym liczbę, a nie pole.
+PlaidCloud sprawdza mapowanie kolumn kroku alokacji podczas jego zapisywania. Mapowanie, którego nie można uruchomić, jest w tym momencie odrzucane: pasek nad przyciskami **Zapisz** wymienia, co trzeba poprawić, a formularz przełącza się na kartę z pierwszym problemem (zobacz [Gdy zapis odrzuca krok](/pl/guides/ai-assistant/check-while-you-edit/#gdy-zapis-odrzuca-krok)). Wcześniej taki krok zapisywał się bez żadnych uwag, a następnie zatrzymywał przepływ pracy w trakcie uruchomienia — często po kilku minutach i z komunikatem wskazującym liczbę, a nie pole.
 
 Nic nie jest sprawdzane, dopóki nie wybierzesz zarówno **Tabela wartości do alokacji**, jak i **Tabela danych sterujących**. Mapowanie kolumn jest budowane na podstawie tych dwóch tabel, więc dopóki obie nie zostaną ustawione, krok prosi jedynie o same tabele.
 

@@ -8,7 +8,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## Warum ein Umlageschritt nicht gespeichert wird
 
-PlaidCloud prüft die Spaltenzuordnung eines Umlageschritts beim Speichern. Eine Zuordnung, die nicht ausgeführt werden kann, wird an dieser Stelle abgelehnt, und zwar mit einer Benachrichtigung **Speichern nicht möglich**, die auflistet, was zu beheben ist; das Formular wechselt zu der Registerkarte, die das Problem enthält. Früher wurde ein solcher Schritt ohne Beanstandung gespeichert und stoppte den Workflow dann mitten in einer Ausführung — oft erst nach Minuten und mit einer Meldung, die eine Anzahl statt eines Felds nannte.
+PlaidCloud prüft die Spaltenzuordnung eines Umlageschritts beim Speichern. Eine Zuordnung, die nicht ausgeführt werden kann, wird an dieser Stelle abgelehnt: Der Streifen über den Schaltflächen **Speichern** listet auf, was zu beheben ist, und das Formular wechselt zu der Registerkarte, die das erste Problem enthält (siehe [Wenn Speichern den Schritt ablehnt](/de/guides/ai-assistant/check-while-you-edit/#wenn-speichern-den-schritt-ablehnt)). Früher wurde ein solcher Schritt ohne Beanstandung gespeichert und stoppte den Workflow dann mitten in einer Ausführung — oft erst nach Minuten und mit einer Meldung, die eine Anzahl statt eines Felds nannte.
 
 Geprüft wird erst, wenn Sie sowohl die **Tabelle der zu verteilenden Werte** als auch die **Treiberdatentabelle** gewählt haben. Die Spaltenzuordnung wird aus diesen beiden Tabellen aufgebaut; solange nicht beide festgelegt sind, fragt der Schritt nur nach den Tabellen selbst.
 

@@ -8,7 +8,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## Porque é que um passo de alocação não é guardado
 
-O PlaidCloud verifica o mapeamento de colunas de um passo de alocação quando o guarda. Um mapeamento que não possa ser executado é recusado nesse momento, com uma notificação **Não é possível guardar** que lista o que deve corrigir, e o formulário passa para o separador que contém o problema. Anteriormente, um passo destes era guardado sem reclamação e depois interrompia o fluxo de trabalho a meio de uma execução — muitas vezes minutos depois, e com uma mensagem que indicava uma contagem em vez de um campo.
+O PlaidCloud verifica o mapeamento de colunas de um passo de alocação quando o guarda. Um mapeamento que não possa ser executado é recusado nesse momento: a faixa acima dos botões **Guardar** lista o que deve corrigir, e o formulário passa para o separador que contém o primeiro problema (consulte [Quando o Guardar recusa o passo](/pt-pt/guides/ai-assistant/check-while-you-edit/#quando-o-guardar-recusa-o-passo)). Anteriormente, um passo destes era guardado sem reclamação e depois interrompia o fluxo de trabalho a meio de uma execução — muitas vezes minutos depois, e com uma mensagem que indicava uma contagem em vez de um campo.
 
 Nada é verificado até ter escolhido a **Tabela de valores a alocar** e a **Tabela de dados de driver**. O mapeamento de colunas é construído a partir dessas duas tabelas, pelo que, enquanto ambas não estiverem definidas, o passo pede apenas as próprias tabelas.
 
