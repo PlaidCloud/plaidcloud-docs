@@ -43,6 +43,11 @@ Szablon nie może uruchamiać kodu, zapisywać plików ani odczytywać zewnętrz
 Usuń je z szablonu, aby usunąć ostrzeżenie.
 
 
+## Gdy uruchomienie zatrzyma się przed zakończeniem
+
+Gdy uruchomienie kroku zatrzyma się przed zakończeniem, na przykład z powodu braku pamięci, błąd podaje przyczynę, tak jak w [Reports Batch](/pl/reference/workflow-steps/reports/reports-batch/#gdy-wiersz-się-nie-powiedzie).
+
+
 ## Przykłady
 
 Brak przykładów...

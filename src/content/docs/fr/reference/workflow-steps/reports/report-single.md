@@ -42,6 +42,11 @@ Un modèle ne peut pas exécuter de code, écrire un fichier ni lire une entité
 Retirez-les du modèle pour faire disparaître l'avertissement.
 
 
+## Quand l'exécution s'arrête avant la fin
+
+Lorsque l'exécution de l'étape s'arrête avant la fin, par exemple parce qu'elle a manqué de mémoire, l'erreur en donne la raison, comme pour [Reports Batch](/fr/reference/workflow-steps/reports/reports-batch/#quand-une-ligne-échoue) (étape).
+
+
 ## Exemples
 
 Aucun exemple pour le moment...
