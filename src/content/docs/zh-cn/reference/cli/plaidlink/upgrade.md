@@ -41,3 +41,5 @@ C:\Users\<Username here>\src\plaidlink
 在 Windows 搜索栏中输入 **`Services`**，打开服务管理器。在服务列表中找到 **`PlaidCloud Agent`**。
 
 右键单击该服务并选择 **`Start`** 以启动代理。当代理显示为 **`Running`** 状态时，代理即已在新版本上恢复运行。
+
+由旧版本安装的代理会保留手动启动的服务，因此重启后仍处于离线状态。要将其切换为自动启动，请在新文件夹中运行 `install_windows_service.bat` 或 `.\PlaidLink.exe install`。服务已存在时，安装会将其切换为自动启动并重新启动它。

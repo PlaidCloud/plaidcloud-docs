@@ -41,3 +41,5 @@ Revenez à la fenêtre *Services*.  Effectuez un clic droit sur le service **`Pl
 Saisissez **`Services`** dans la barre de recherche de Windows et ouvrez le gestionnaire de services. Dans la liste des services, repérez **`PlaidCloud Agent`**.
 
 Effectuez un clic droit sur le service et sélectionnez **`Start`**.  Lorsque l'agent passe à l'état **`Running`**, il est de nouveau opérationnel sur la nouvelle version.
+
+Un agent installé par une version plus ancienne conserve son service à démarrage manuel et reste donc hors ligne après un redémarrage. Pour le passer en démarrage automatique, exécutez `install_windows_service.bat` ou `.\PlaidLink.exe install` depuis le nouveau dossier. Lorsque le service existe déjà, l'installation le passe en démarrage automatique et le redémarre.

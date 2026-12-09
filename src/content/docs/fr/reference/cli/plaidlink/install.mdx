@@ -10,7 +10,7 @@ import { Aside } from '@astrojs/starlight/components';
 
 ## Télécharger l'agent
 
-Téléchargez l'agent Windows depuis `https://storage.googleapis.com/plaidcloud-cdn/agent/PlaidLink-win-<version>.zip`, en remplaçant `<version>` par la version qu'on vous a demandé d'installer, par exemple `1.2.37`. Le fichier du même nom avec `.sha256` ajouté contient la somme de contrôle SHA-256 de l'archive. Les versions antérieures à la 1.2.37 peuvent ne pas en avoir.
+Téléchargez l'agent Windows depuis `https://storage.googleapis.com/plaidcloud-cdn/agent/PlaidLink-win-<version>.zip`, en remplaçant `<version>` par la version qu'on vous a demandé d'installer, par exemple `1.2.38`. Le fichier du même nom avec `.sha256` ajouté contient la somme de contrôle SHA-256 de l'archive. Les versions antérieures à la 1.2.37 peuvent ne pas en avoir.
 
 ## Extraire l'agent
 
@@ -22,13 +22,13 @@ C:\Users\<Username here>\src\plaidlink
 
 ## Enregistrer l'agent depuis un lien de configuration
 
-Lorsqu'un utilisateur PlaidCloud vous envoie un [lien de configuration](/fr/guides/projects/data-foundation/#sur-le-lien-de-configuration) de Data Foundation, enregistrez l'agent plutôt que de créer à la main le fichier de configuration. L'enregistrement nécessite PlaidLink 1.2.37 ou une version ultérieure. Sur la page de configuration, cliquez sur **Afficher le code d'enregistrement**. Ensuite, dans le répertoire d'installation de l'agent, depuis une invite de commandes d'administrateur, exécutez la commande Windows que la page affiche :
+Lorsqu'un utilisateur PlaidCloud vous envoie un [lien de configuration](/fr/guides/projects/data-foundation/#sur-le-lien-de-configuration) de Data Foundation, enregistrez l'agent plutôt que de créer à la main le fichier de configuration. Sous Windows, l'enregistrement nécessite PlaidLink 1.2.38 ou une version ultérieure : la commande `enrol` de la 1.2.37 s'arrête avec une demande d'exécution en tant qu'administrateur, même si vous l'êtes. Sur la page de configuration, cliquez sur **Afficher le code d'enregistrement**. Ensuite, dans le répertoire d'installation de l'agent, depuis une invite de commandes d'administrateur, exécutez la commande Windows que la page affiche :
 
 ```bash
 PlaidLink.exe enrol <host>
 ```
 
-`<host>` est le nom d'hôte qu'affiche la page de configuration, sans `https://` ni chemin. La commande demande le code d'enregistrement et ne l'affiche pas pendant la saisie. Elle écrit l'environnement de l'agent dans `%ProgramData%\plaidcloud\config.yaml` et conserve tout autre environnement déjà présent. Installez ensuite le service de l'agent, ou redémarrez-le s'il s'exécute.
+`<host>` est le nom d'hôte qu'affiche la page de configuration, sans `https://` ni chemin. La commande demande le code d'enregistrement et ne l'affiche pas pendant la saisie. Elle écrit l'environnement de l'agent dans `%ProgramData%\plaidcloud\config.yaml` et conserve tout autre environnement déjà présent. Elle redémarre ensuite le service `PlaidCloud Agent`, afin que l'agent démarre avec la nouvelle configuration. Si le service n'est pas encore installé, la commande indique d'exécuter `PlaidLink.exe install`, et l'installation démarre le service. Si la commande ne peut pas démarrer le service, elle indique de le démarrer dans le gestionnaire de services. Vous pouvez vous enregistrer avant ou après l'[installation du service](#installer-le-service-de-lagent).
 
 Un code ne fonctionne qu'une fois. Si la commande ne peut pas lire ou écrire `config.yaml`, elle s'arrête avant d'utiliser le code. Si elle indique que le code n'est pas valide ou a expiré, affichez un nouveau code sur la page de configuration et exécutez de nouveau la commande. Une fois l'agent enregistré, la page ne donne pas de nouveau code : pour un autre serveur, demandez un nouveau lien.
 
@@ -36,13 +36,15 @@ Un code ne fonctionne qu'une fois. Si la commande ne peut pas lire ou écrire `c
 
 <Aside>Si vous effectuez une mise à niveau depuis une version antérieure de l'agent, ou si vous l'avez enregistré depuis un lien de configuration, le fichier de configuration est déjà en place et vous pouvez ignorer cette étape.</Aside>
 
-Copiez le fichier `config-dist.yaml` du répertoire de l'agent dans `%ProgramData\plaidcloud\`, puis renommez cette copie en `config.yaml`.
+Copiez le fichier `config-dist.yaml` du dossier `_internal` du répertoire d'installation de l'agent dans `%ProgramData%\plaidcloud\`, puis renommez cette copie en `config.yaml`.
 
 *(Modifiez cette configuration avec les valeurs récupérées depuis PlaidCloud.)*
 
+Enregistrez `config.yaml` en UTF-8, avec ou sans marque d'ordre d'octets, ou dans la page de codes Windows. Si l'agent ne peut pas lire le fichier, son erreur nomme le fichier et, pour un YAML non valide, la ligne et la colonne. Le service ne lit `config.yaml` qu'à son démarrage : redémarrez donc le service après l'avoir modifié.
+
 ## Installer le service de l'agent
 
-Exécutez le fichier `install_windows_service.bat` dans le répertoire d'installation de l'agent OU
+Exécutez le fichier `install_windows_service.bat` dans le répertoire d'installation de l'agent, à côté de `PlaidLink.exe`. Si l'invite de commandes n'est pas élevée, il demande l'autorisation de l'administrateur et indique à la fin si le service a été enregistré. OU
 
 depuis une invite de commandes d'administrateur, accédez au répertoire d'installation de l'agent et exécutez :
 
@@ -50,13 +52,17 @@ depuis une invite de commandes d'administrateur, accédez au répertoire d'insta
 .\PlaidLink.exe install
 ```
 
+L'installation enregistre le service `PlaidCloud Agent` pour un démarrage automatique différé, de sorte qu'il redémarre après un redémarrage de l'ordinateur. Pour choisir un autre type de démarrage, placez `--startup` avant `install`, par exemple `.\PlaidLink.exe --startup manual install`. L'installation n'exige ni `config.yaml` valide ni PlaidCloud joignable.
+
+Si `config.yaml` contient déjà un environnement activé, par exemple parce que vous vous êtes d'abord enregistré, l'installation démarre le service. Sinon, l'installation indique d'exécuter `PlaidLink.exe enrol <host>` depuis la page de configuration, et l'enregistrement démarre le service.
+
 ## Exécuter l'agent
 
 <Aside>Pour installer un service Windows, il faut disposer des privilèges d'administrateur.</Aside>
 
 Saisissez **`Services`** dans la barre de recherche de Windows et ouvrez le gestionnaire de services. Dans la liste des services, repérez **`PlaidCloud Agent`**.
 
-Effectuez un clic droit sur le service et sélectionnez **« Start »** pour démarrer l'agent.
+Une fois l'agent enregistré et installé avec le type de démarrage par défaut, le service s'exécute et redémarre après un redémarrage de l'ordinateur, avec un démarrage différé. Si PlaidCloud est injoignable au démarrage, le service s'arrête ; démarrez-le de nouveau une fois le réseau disponible. S'il ne s'exécute pas, effectuez un clic droit sur le service et sélectionnez **« Start »** pour le démarrer. Si le service s'arrête, l'Observateur d'événements > Journaux Windows > Application en donne la raison.
 
 ## Suspendre les mises à jour
 

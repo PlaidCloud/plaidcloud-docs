@@ -40,3 +40,5 @@ Return to the *Services* window.  Right click on the **`PlaidCloud Agent`** serv
 Type **`Services`** into Windows' search bar and open the service manager. In the list of services, find **`PlaidCloud Agent`**.
 
 Right-click the service and select **`Start`** to start the agent.  Once the agent shows in the **`Running`** state, the agent is now operational again on the new version.
+
+An agent installed by an older version keeps its manual-start service, so it stays offline after a reboot. To switch it to automatic start, run `install_windows_service.bat` or `.\PlaidLink.exe install` from the new folder. When the service already exists, the install switches it to automatic start and restarts it.

@@ -10,7 +10,7 @@ import { Aside } from '@astrojs/starlight/components';
 
 ## Pobieranie agenta
 
-Pobierz agenta dla Windows z `https://storage.googleapis.com/plaidcloud-cdn/agent/PlaidLink-win-<version>.zip`, podając w miejsce `<version>` wersję, którą masz zainstalować, na przykład `1.2.37`. Plik o tej samej nazwie z dopisanym `.sha256` zawiera sumę kontrolną SHA-256 archiwum. Wydania przed 1.2.37 mogą jej nie mieć.
+Pobierz agenta dla Windows z `https://storage.googleapis.com/plaidcloud-cdn/agent/PlaidLink-win-<version>.zip`, podając w miejsce `<version>` wersję, którą masz zainstalować, na przykład `1.2.38`. Plik o tej samej nazwie z dopisanym `.sha256` zawiera sumę kontrolną SHA-256 archiwum. Wydania przed 1.2.37 mogą jej nie mieć.
 
 ## Rozpakowanie agenta
 
@@ -22,13 +22,13 @@ C:\Users\<Username here>\src\plaidlink
 
 ## Rejestracja z linku konfiguracyjnego
 
-Gdy użytkownik PlaidCloud wyśle Ci [link konfiguracyjny](/pl/guides/projects/data-foundation/#na-linku-konfiguracyjnym) Data Foundation, zarejestruj agenta zamiast tworzyć plik konfiguracyjny ręcznie. Rejestracja wymaga PlaidLink 1.2.37 lub nowszego. Na stronie konfiguracji kliknij **Pokaż kod rejestracji**. Następnie w katalogu instalacyjnym agenta, z wiersza polecenia administratora uruchom polecenie dla Windows, które pokazuje strona:
+Gdy użytkownik PlaidCloud wyśle Ci [link konfiguracyjny](/pl/guides/projects/data-foundation/#na-linku-konfiguracyjnym) Data Foundation, zarejestruj agenta zamiast tworzyć plik konfiguracyjny ręcznie. W systemie Windows rejestracja wymaga PlaidLink 1.2.38 lub nowszego: polecenie `enrol` w wersji 1.2.37 zatrzymuje się z prośbą o uruchomienie jako administrator, nawet gdy nim jesteś. Na stronie konfiguracji kliknij **Pokaż kod rejestracji**. Następnie w katalogu instalacyjnym agenta, z wiersza polecenia administratora uruchom polecenie dla Windows, które pokazuje strona:
 
 ```bash
 PlaidLink.exe enrol <host>
 ```
 
-`<host>` to nazwa hosta pokazana na stronie konfiguracji, bez `https://` i ścieżki. Polecenie prosi o kod rejestracji i nie pokazuje go podczas wpisywania. Zapisuje środowisko agenta w `%ProgramData%\plaidcloud\config.yaml` i zachowuje każde inne środowisko, które już tam jest. Następnie zainstaluj usługę agenta albo uruchom ją ponownie, jeśli działa.
+`<host>` to nazwa hosta pokazana na stronie konfiguracji, bez `https://` i ścieżki. Polecenie prosi o kod rejestracji i nie pokazuje go podczas wpisywania. Zapisuje środowisko agenta w `%ProgramData%\plaidcloud\config.yaml` i zachowuje każde inne środowisko, które już tam jest. Następnie restartuje usługę `PlaidCloud Agent`, aby agent uruchomił się z nową konfiguracją. Jeśli usługa nie jest jeszcze zainstalowana, polecenie podaje, że należy uruchomić `PlaidLink.exe install`, a instalacja uruchamia usługę. Jeśli polecenie nie może uruchomić usługi, podaje, że należy ją uruchomić w menedżerze usług. Rejestrację możesz wykonać przed [instalacją usługi](#instalacja-usługi-agenta) lub po niej.
 
 Kod działa jednorazowo. Jeśli polecenie nie może odczytać lub zapisać `config.yaml`, zatrzymuje się przed użyciem kodu. Jeśli podaje, że kod jest nieprawidłowy lub wygasł, pokaż nowy kod na stronie konfiguracji i uruchom polecenie ponownie. Po zarejestrowaniu agenta strona nie podaje nowego kodu: dla innego serwera poproś o nowy link.
 
@@ -36,13 +36,15 @@ Kod działa jednorazowo. Jeśli polecenie nie może odczytać lub zapisać `conf
 
 <Aside>Jeśli uaktualniasz starszą wersję agenta lub zarejestrowano go z linku konfiguracyjnego, plik konfiguracyjny jest już na miejscu i ten krok można pominąć.</Aside>
 
-Skopiuj plik `config-dist.yaml` z katalogu agenta do `%ProgramData\plaidcloud\`, a następnie zmień nazwę tej kopii na `config.yaml`.
+Skopiuj plik `config-dist.yaml` z folderu `_internal` w katalogu instalacyjnym agenta do `%ProgramData%\plaidcloud\`, a następnie zmień nazwę tej kopii na `config.yaml`.
 
 *(Zmodyfikuj tę konfigurację, wpisując wartości pobrane z PlaidCloud.)*
 
+Zapisz `config.yaml` w kodowaniu UTF-8, z oznaczeniem kolejności bajtów lub bez niego, albo w stronie kodowej Windows. Jeśli agent nie może odczytać pliku, jego błąd wskazuje plik, a w przypadku nieprawidłowego YAML także wiersz i kolumnę. Usługa odczytuje `config.yaml` tylko podczas uruchamiania, więc po jego zmianie uruchom usługę ponownie.
+
 ## Instalacja usługi agenta
 
-Uruchom plik `install_windows_service.bat` w katalogu instalacyjnym agenta LUB
+Uruchom plik `install_windows_service.bat` w katalogu instalacyjnym agenta, obok `PlaidLink.exe`. Jeśli wiersz polecenia nie jest uruchomiony z podwyższonymi uprawnieniami, prosi o uprawnienia administratora, a na końcu podaje, czy usługa została zarejestrowana. LUB
 
 w wierszu polecenia uruchomionym jako administrator przejdź do katalogu instalacyjnego agenta i uruchom:
 
@@ -50,13 +52,17 @@ w wierszu polecenia uruchomionym jako administrator przejdź do katalogu instala
 .\PlaidLink.exe install
 ```
 
+Instalacja rejestruje usługę `PlaidCloud Agent` do automatycznego startu z opóźnieniem, dzięki czemu uruchamia się ponownie po restarcie komputera. Aby wybrać inny typ uruchamiania, wpisz `--startup` przed `install`, na przykład `.\PlaidLink.exe --startup manual install`. Instalacja nie wymaga ani działającego `config.yaml`, ani osiągalnego PlaidCloud.
+
+Jeśli `config.yaml` ma już włączone środowisko, na przykład dlatego, że najpierw wykonano rejestrację, instalacja uruchamia usługę. Jeśli nie, instalacja podaje, że należy uruchomić `PlaidLink.exe enrol <host>` ze strony konfiguracji, a rejestracja uruchamia usługę.
+
 ## Uruchamianie agenta
 
 <Aside>Zainstalowanie usługi systemu Windows wymaga uprawnień administratora.</Aside>
 
 Wpisz **`Services`** w polu wyszukiwania systemu Windows i otwórz menedżera usług. Na liście usług znajdź **`PlaidCloud Agent`**.
 
-Kliknij usługę prawym przyciskiem myszy i wybierz **„Start"**, aby uruchomić agenta.
+Gdy agent jest zarejestrowany i zainstalowany z domyślnym typem uruchamiania, usługa działa i uruchamia się ponownie po restarcie komputera, z opóźnieniem. Jeśli podczas uruchamiania nie można połączyć się z PlaidCloud, usługa się zatrzymuje; uruchom ją ponownie, gdy sieć będzie dostępna. Jeśli nie działa, kliknij ją prawym przyciskiem myszy i wybierz **„Start"**, aby ją uruchomić. Jeśli usługa się zatrzymuje, przyczynę podaje Podgląd zdarzeń > Dzienniki systemu Windows > Aplikacja.
 
 ## Wstrzymanie aktualizacji
 
