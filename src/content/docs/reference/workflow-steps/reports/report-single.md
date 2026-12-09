@@ -42,6 +42,11 @@ A template can't run code, write a file or read an external entity. When a templ
 Remove them from the template to clear the warning.
 
 
+## When the Run Stops Early
+
+When the step's run stops before it finishes, for example because it ran out of memory, the error gives the reason, as for [Reports Batch](/reference/workflow-steps/reports/reports-batch/#when-a-row-fails).
+
+
 ## Examples
 
 No examples yet...
