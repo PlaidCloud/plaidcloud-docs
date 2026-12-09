@@ -12,13 +12,13 @@ Aplikacje Dash są widoczne na tym samym ekranie **Aplikacje** co aplikacje Pane
 
 Kolumna **Stan** aplikacji Dash śledzi jej budowanie, a lista odświeża się samoczynnie, dopóki budowanie trwa:
 
-- **Budowanie…** — PlaidCloud buduje kontener z Twojego repozytorium. Aplikacja nie ma jeszcze adresu URL.
-- **Gotowe** — budowanie zakończyło się powodzeniem. Adres URL aplikacji działa, a w jej wierszu pojawia się ikona **Otwórz**.
-- **Niepowodzenie** — budowanie nie zostało ukończone. Sprawdź punkt wejścia i gałąź, a następnie edytuj aplikację, aby opublikować ją ponownie.
+- **Budowanie…** — PlaidCloud buduje kontener z Twojego repozytorium. Aplikacja, która już działa, nadal udostępnia swoją bieżącą wersję i nadal można ją otworzyć, dopóki nowe budowanie nie zostanie uruchomione. Nową aplikację można otworzyć, gdy jej pierwsze budowanie zostanie uruchomione.
+- **Gotowe** — budowanie zakończyło się powodzeniem, a adres URL aplikacji działa.
+- **Niepowodzenie** — budowanie nie zostało ukończone. Aplikacja, która już działała, nadal udostępnia wersję z ostatniego udanego budowania; nowa aplikacja otwiera się na komunikacie *This app failed to build.* Sprawdź punkt wejścia i gałąź, a następnie edytuj aplikację, aby opublikować ją ponownie.
 
 ## Ponowne budowanie aplikacji Dash
 
-Kliknij ikonę **Zbuduj ponownie** w wierszu aplikacji Dash, aby ponownie ją zbudować i wdrożyć bez zmieniania jej ustawień. Stan aplikacji wraca do **Budowanie…**, gdy PlaidCloud ponownie buduje tę samą gałąź i ten sam punkt wejścia, a po uruchomieniu nowej wersji zmienia się z powrotem na **Gotowe**.
+Kliknij ikonę **Zbuduj ponownie** w wierszu aplikacji Dash, aby ponownie ją zbudować i wdrożyć bez zmieniania jej ustawień. Stan aplikacji wraca do **Budowanie…**, gdy PlaidCloud ponownie buduje tę samą gałąź i ten sam punkt wejścia, a po uruchomieniu nowej wersji zmienia się z powrotem na **Gotowe**. Jeśli aplikacja już działała, do tego czasu nadal udostępnia swoją bieżącą wersję i można ją otworzyć, a jeśli ponowne budowanie się nie powiedzie, zachowuje tę wersję.
 
 Użyj opcji **Zbuduj ponownie** po zmianie zależności, aktualizacji obrazu bazowego lub po przejściowym niepowodzeniu budowania. Edycja i zapisanie aplikacji Dash również powodują jej ponowne zbudowanie, ale ponowne budowanie nie wymaga otwierania formularza edycji.
 
@@ -34,7 +34,7 @@ Kliknij ikonę ponownie, aby odblokować aplikację. Ikona pokazuje bieżący st
 
 ## Otwieranie aplikacji Dash
 
-Kliknij ikonę **Otwórz** na początku wiersza gotowej aplikacji, aby uruchomić ją na nowej karcie pod adresem `https://<your-tenant-host>/serve/<slug>/`. Ikona pojawia się dopiero wtedy, gdy aplikacja ma stan **Gotowe**.
+Kliknij ikonę **Otwórz** na początku wiersza aplikacji, aby uruchomić ją na nowej karcie pod adresem `https://<your-tenant-host>/serve/<slug>/`. Ikona pojawia się, gdy pierwsze budowanie aplikacji zostanie uruchomione, pozostaje widoczna podczas ponownego budowania, a także pojawia się, gdy budowanie się nie powiodło. Zobacz [Stan budowania](#stan-budowania).
 
 Bezczynna aplikacja Dash jest skalowana do zera, aby oszczędzać zasoby, więc pierwsze otwarcie po okresie bezczynności wymaga jej uruchomienia. W tym czasie zamiast pustej karty widać **ekran ładowania PlaidCloud**, który pokazuje postęp aplikacji przez etapy **Uruchamianie**, **Przygotowywanie** i **Ładowanie aplikacji**, a aplikacja pojawia się samoczynnie, gdy będzie gotowa. Jeśli aplikacji nie można uruchomić, ekran ładowania zmienia się w komunikat, że aplikacja się nie uruchomiła, wraz z informacją, na którym etapie się zatrzymała, oraz przyciskiem **Spróbuj ponownie**. Jeśli sytuacja się powtarza, edytuj aplikację, sprawdź jej punkt wejścia i gałąź, a następnie opublikuj ją ponownie.
 

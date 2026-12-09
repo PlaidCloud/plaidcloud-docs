@@ -12,15 +12,15 @@ Todo aplicativo publicado aparece na tela **Aplicativos** com seu **Tempo de exe
 
 A coluna **Status** de um aplicativo de servidor acompanha sua compilação, e a lista é atualizada sozinha enquanto uma compilação está em andamento:
 
-- **Compilando…** — o PlaidCloud está compilando seu repositório em um contêiner. O aplicativo ainda não tem URL.
-- **Pronto** — a compilação foi concluída com sucesso. A URL do aplicativo está ativa e o ícone **Abrir** aparece na linha dele.
-- **Falhou** — a compilação não foi concluída. Verifique o ponto de entrada e o branch e, em seguida, edite o aplicativo para publicá-lo novamente.
+- **Compilando…** — o PlaidCloud está compilando seu repositório em um contêiner. Um aplicativo que já está em execução continua servindo a versão atual, e ainda pode ser aberto, até que a nova compilação esteja ativa. Um aplicativo novo pode ser aberto assim que a primeira compilação estiver ativa.
+- **Pronto** — a compilação foi concluída com sucesso e a URL do aplicativo está ativa.
+- **Falhou** — a compilação não foi concluída. Um aplicativo que já estava em execução continua servindo a versão da última compilação bem-sucedida; um aplicativo novo abre em *This app failed to build.* Verifique o ponto de entrada e o branch e, em seguida, edite o aplicativo para publicá-lo novamente.
 
 Os aplicativos WASM não têm etapa de compilação e ficam disponíveis assim que são publicados.
 
 ## Como recompilar um aplicativo de servidor
 
-Clique no ícone **Recompilar** na linha de um aplicativo de servidor para recompilá-lo e reimplantá-lo sem alterar suas configurações. O status do aplicativo volta para **Compilando…** enquanto o PlaidCloud compila novamente o mesmo branch e ponto de entrada e, depois, muda de volta para **Pronto** quando a nova compilação estiver ativa.
+Clique no ícone **Recompilar** na linha de um aplicativo de servidor para recompilá-lo e reimplantá-lo sem alterar suas configurações. O status do aplicativo volta para **Compilando…** enquanto o PlaidCloud compila novamente o mesmo branch e ponto de entrada e, depois, muda de volta para **Pronto** quando a nova compilação estiver ativa. Se o aplicativo já estava em execução, ele continua servindo a versão atual e ainda pode ser aberto até lá e, se a recompilação falhar, ele mantém essa versão.
 
 Use **Recompilar** após alterações de dependências, atualizações da imagem base ou uma falha transitória de compilação. Editar e salvar um aplicativo de servidor também o recompila, mas a recompilação não exige abrir o formulário de edição.
 
@@ -42,10 +42,10 @@ O bloqueio é uma proteção contra acidentes — uma edição equivocada, uma e
 
 ## Como abrir um aplicativo
 
-Clique no ícone **Abrir** no início da linha de um aplicativo pronto para iniciá-lo em uma nova guia. **Abrir** também é o primeiro item do menu **⋯** da linha. Consulte [O menu de ações da linha](/pt-br/guides/dashboards/using-dashboards/#o-menu-de-ações-da-linha).
+Clique no ícone **Abrir** no início da linha de um aplicativo para iniciá-lo em uma nova guia. **Abrir** também é o primeiro item do menu **⋯** da linha. Consulte [O menu de ações da linha](/pt-br/guides/dashboards/using-dashboards/#o-menu-de-ações-da-linha).
 
 - Um aplicativo de servidor é disponibilizado em `https://<your-tenant-host>/serve/<slug>/`.
-- O ícone **Abrir** só aparece quando um aplicativo de servidor está **Pronto**.
+- O ícone **Abrir** aparece na linha de um aplicativo de servidor assim que a primeira compilação estiver ativa, permanece enquanto o aplicativo é recompilado e também aparece quando a compilação falhou. Consulte [Status da compilação](#status-da-compilação-aplicativos-de-servidor).
 
 Um aplicativo de servidor é reduzido a zero quando ocioso para economizar recursos, então a primeira abertura após um período de inatividade precisa iniciá-lo. Enquanto isso acontece, você vê uma **tela de carregamento do PlaidCloud** em vez de uma guia em branco: o nome do seu aplicativo, o progresso dele pelas etapas **Iniciando**, **Preparando** e **Carregando aplicativo**, e o ID do seu espaço de trabalho, no seu tema claro ou escuro. O aplicativo aparece sozinho assim que estiver pronto (geralmente em alguns segundos, até cerca de um minuto em uma inicialização a frio) e, depois, responde normalmente até ficar ocioso novamente.
 

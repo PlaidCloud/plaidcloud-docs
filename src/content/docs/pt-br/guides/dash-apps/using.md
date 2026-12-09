@@ -12,13 +12,13 @@ Os aplicativos Dash aparecem na mesma tela **Aplicativos** que seus aplicativos 
 
 A coluna **Status** de um aplicativo Dash acompanha sua compilação, e a lista é atualizada sozinha enquanto uma compilação está em andamento:
 
-- **Compilando…** — o PlaidCloud está compilando seu repositório em um contêiner. O aplicativo ainda não tem URL.
-- **Pronto** — a compilação foi concluída com sucesso. A URL do aplicativo está ativa e o ícone **Abrir** aparece na linha dele.
-- **Falhou** — a compilação não foi concluída. Verifique o ponto de entrada e o branch e, em seguida, edite o aplicativo para publicá-lo novamente.
+- **Compilando…** — o PlaidCloud está compilando seu repositório em um contêiner. Um aplicativo que já está em execução continua servindo a versão atual, e ainda pode ser aberto, até que a nova compilação esteja ativa. Um aplicativo novo pode ser aberto assim que a primeira compilação estiver ativa.
+- **Pronto** — a compilação foi concluída com sucesso e a URL do aplicativo está ativa.
+- **Falhou** — a compilação não foi concluída. Um aplicativo que já estava em execução continua servindo a versão da última compilação bem-sucedida; um aplicativo novo abre em *This app failed to build.* Verifique o ponto de entrada e o branch e, em seguida, edite o aplicativo para publicá-lo novamente.
 
 ## Como recompilar um aplicativo Dash
 
-Clique no ícone **Recompilar** na linha de um aplicativo Dash para recompilá-lo e reimplantá-lo sem alterar suas configurações. O status do aplicativo volta para **Compilando…** enquanto o PlaidCloud compila novamente o mesmo branch e ponto de entrada e, depois, muda de volta para **Pronto** quando a nova compilação estiver ativa.
+Clique no ícone **Recompilar** na linha de um aplicativo Dash para recompilá-lo e reimplantá-lo sem alterar suas configurações. O status do aplicativo volta para **Compilando…** enquanto o PlaidCloud compila novamente o mesmo branch e ponto de entrada e, depois, muda de volta para **Pronto** quando a nova compilação estiver ativa. Se o aplicativo já estava em execução, ele continua servindo a versão atual e ainda pode ser aberto até lá e, se a recompilação falhar, ele mantém essa versão.
 
 Use **Recompilar** após alterações de dependências, atualizações da imagem base ou uma falha transitória de compilação. Editar e salvar um aplicativo Dash também o recompila, mas a recompilação não exige abrir o formulário de edição.
 
@@ -34,7 +34,7 @@ Clique no ícone novamente para desbloquear. O ícone mostra o estado atual do a
 
 ## Como abrir um aplicativo Dash
 
-Clique no ícone **Abrir** no início da linha de um aplicativo pronto para iniciá-lo em uma nova guia, em `https://<your-tenant-host>/serve/<slug>/`. O ícone só aparece quando o aplicativo está **Pronto**.
+Clique no ícone **Abrir** no início da linha de um aplicativo para iniciá-lo em uma nova guia, em `https://<your-tenant-host>/serve/<slug>/`. O ícone aparece assim que a primeira compilação do aplicativo estiver ativa, permanece enquanto o aplicativo é recompilado e também aparece quando a compilação falhou. Consulte [Status da compilação](#status-da-compilação).
 
 Um aplicativo Dash é reduzido a zero quando ocioso para economizar recursos, então a primeira abertura após um período de inatividade precisa iniciá-lo. Enquanto isso acontece, você vê uma **tela de carregamento do PlaidCloud** em vez de uma guia em branco, mostrando o progresso do aplicativo pelas etapas **Iniciando**, **Preparando** e **Carregando aplicativo**, e o aplicativo aparece sozinho assim que estiver pronto. Se um aplicativo não conseguir iniciar, a tela de carregamento passa a exibir uma mensagem informando que o aplicativo não foi iniciado e em qual etapa ele parou, com um botão **Tentar novamente**; se isso continuar acontecendo, edite o aplicativo para verificar o ponto de entrada e o branch e publique-o novamente.
 

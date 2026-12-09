@@ -12,15 +12,15 @@ Cada aplicación publicada aparece en la pantalla **Aplicaciones** con su **Tiem
 
 La columna **Estado** de una aplicación de servidor muestra el progreso de su compilación, y la lista se actualiza sola mientras hay una compilación en curso:
 
-- **Compilando…**: PlaidCloud está compilando su repositorio en un contenedor. La aplicación todavía no tiene URL.
-- **Lista**: la compilación se completó correctamente. La URL de la aplicación ya está activa y aparece el icono **Abrir** en su fila.
-- **Error**: la compilación no se completó. Compruebe el punto de entrada y la rama y, a continuación, edite la aplicación para volver a publicarla.
+- **Compilando…**: PlaidCloud está compilando su repositorio en un contenedor. Una aplicación que ya está en ejecución sigue sirviendo su versión actual y se puede seguir abriendo hasta que la nueva compilación esté activa. Una aplicación nueva se puede abrir cuando su primera compilación está activa.
+- **Lista**: la compilación se completó correctamente y la URL de la aplicación está activa.
+- **Error**: la compilación no se completó. Una aplicación que ya estaba en ejecución sigue sirviendo la versión de su última compilación correcta; una aplicación nueva se abre con *This app failed to build.* Compruebe el punto de entrada y la rama y, a continuación, edite la aplicación para volver a publicarla.
 
 Las aplicaciones WASM no tienen fase de compilación y están disponibles en cuanto se publican.
 
 ## Recompilar una aplicación de servidor
 
-Haga clic en el icono **Recompilar** de la fila de una aplicación de servidor para recompilarla y volver a implementarla sin cambiar su configuración. El estado de la aplicación vuelve a **Compilando…** mientras PlaidCloud compila de nuevo la misma rama y el mismo punto de entrada, y cambia otra vez a **Lista** cuando la nueva compilación está activa.
+Haga clic en el icono **Recompilar** de la fila de una aplicación de servidor para recompilarla y volver a implementarla sin cambiar su configuración. El estado de la aplicación vuelve a **Compilando…** mientras PlaidCloud compila de nuevo la misma rama y el mismo punto de entrada, y cambia otra vez a **Lista** cuando la nueva compilación está activa. Si la aplicación ya estaba en ejecución, sigue sirviendo su versión actual y se puede abrir hasta entonces, y si la recompilación falla, conserva esa versión.
 
 Use **Recompilar** después de cambiar dependencias, de actualizar la imagen base o tras un error de compilación transitorio. Editar y guardar una aplicación de servidor también la recompila, pero para recompilarla no hace falta abrir el formulario de edición.
 
@@ -42,10 +42,10 @@ El bloqueo es una protección frente a accidentes (una edición errónea, una el
 
 ## Abrir una aplicación
 
-Haga clic en el icono **Abrir** al principio de la fila de una aplicación lista para iniciarla en una pestaña nueva. **Abrir** también es la primera opción del menú **⋯** de la fila. Consulte [El menú de acciones de la fila](/es/guides/dashboards/using-dashboards/#el-menú-de-acciones-de-fila).
+Haga clic en el icono **Abrir** al principio de la fila de una aplicación para iniciarla en una pestaña nueva. **Abrir** también es la primera opción del menú **⋯** de la fila. Consulte [El menú de acciones de la fila](/es/guides/dashboards/using-dashboards/#el-menú-de-acciones-de-fila).
 
 - Una aplicación de servidor se publica en `https://<your-tenant-host>/serve/<slug>/`.
-- El icono **Abrir** solo aparece cuando una aplicación de servidor está **Lista**.
+- El icono **Abrir** aparece en la fila de una aplicación de servidor cuando su primera compilación está activa, permanece mientras la aplicación se recompila y también aparece cuando su compilación falló. Consulte [Estado de compilación](#estado-de-compilación-aplicaciones-de-servidor).
 
 Una aplicación de servidor escala a cero cuando está inactiva para ahorrar recursos, por lo que la primera vez que se abre tras un período de inactividad tiene que arrancar. Mientras tanto, verá una **pantalla de carga de PlaidCloud** en lugar de una pestaña en blanco: el nombre de su aplicación, su progreso por las fases **Iniciando**, **Preparando** y **Cargando aplicación**, y el ID de su espacio de trabajo, con su tema claro u oscuro. La aplicación aparece sola en cuanto está lista (normalmente en unos segundos y hasta aproximadamente un minuto en un arranque en frío) y, a partir de ahí, responde con normalidad hasta que vuelve a quedar inactiva.
 
