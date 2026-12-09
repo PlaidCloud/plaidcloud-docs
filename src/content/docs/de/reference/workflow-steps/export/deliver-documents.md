@@ -10,7 +10,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## Konfiguration
 
-Die Registerkarte **Allgemein** hat vier Abschnitte.
+Die Registerkarte **Einstellungen** hat vier Abschnitte.
 
 - **Was zu tun ist** — die **Aktion**: **Dokumente zustellen** oder **Unklare Dokumente abschließen**.
 - **Dokumente** — die **Tabelle**, die die Dokumente nennt, eine Zeile pro Zustellung. **▸ Spaltennamen (nur wenn abweichend)** öffnet ein Feld für jede Spalte, für eine Tabelle, deren Spalten andere Namen haben.
@@ -26,7 +26,7 @@ Die Registerkarte **Allgemein** hat vier Abschnitte.
 | `channel` | `email` oder `account`. Leer entspricht `email`. |
 | `target` | Bei `email` die Adresse, an die gesendet wird. Bei `account` das Dokumentenkonto, in das kopiert wird. |
 | `target_path` | Bei `account` der Ordner im Zielkonto. Eine Zeile ohne Ordner stellt in den obersten Ordner des Kontos zu, und die Warnung des Schritts nennt das Konto. |
-| Schlüssel | Optional: der eigene Schlüssel der Zustellung, aus der Spalte, die Sie unter **Schlüsselspalte** in **▸ Spaltennamen (nur wenn abweichend)** angeben. Bei der Zustellung wird keine Spalte als Schlüssel gelesen, solange Sie sie dort nicht angeben. |
+| Schlüssel | Optional: der eigene Schlüssel der Zustellung, aus der Spalte, die Sie unter **Schlüsselspalte** in **▸ Spaltennamen (nur wenn abweichend)** angeben. Bei der Zustellung wird keine Spalte als Schlüssel gelesen, solange Sie sie dort nicht angeben, und das Feld zeigt *(keine)*, bis Sie es tun. Beim Abschließen zeigt es `key`, die Spalte, die gelesen wird, solange Sie keine andere angeben. |
 
 Um in ein Dokumentenkonto zuzustellen, benötigen Sie Schreibzugriff darauf.
 

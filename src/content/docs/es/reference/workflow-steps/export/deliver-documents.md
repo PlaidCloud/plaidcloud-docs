@@ -10,7 +10,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## Configuración
 
-La pestaña **General** tiene cuatro secciones.
+La pestaña **Configuración** tiene cuatro secciones.
 
 - **Qué hacer**: la **Acción**: **Entregar documentos** o **Resolver documentos en duda**.
 - **Documentos**: la **Tabla** que nombra los documentos, una fila por entrega. **▸ Nombres de columna (solo si son distintos)** abre un campo para cada columna, para una tabla cuyas columnas tienen otros nombres.
@@ -26,7 +26,7 @@ La pestaña **General** tiene cuatro secciones.
 | `channel` | `email` o `account`. En blanco equivale a `email`. |
 | `target` | Para `email`, la dirección a la que se envía. Para `account`, la cuenta de documentos en la que se copia. |
 | `target_path` | Para `account`, la carpeta de la cuenta de destino. Una fila sin carpeta entrega en la carpeta superior de la cuenta, y la advertencia del paso nombra la cuenta. |
-| Clave | Opcional: la clave propia de la entrega, tomada de la columna que indique en **Columna de clave** dentro de **▸ Nombres de columna (solo si son distintos)**. Al entregar, ninguna columna se lee como clave si no la indica ahí. |
+| Clave | Opcional: la clave propia de la entrega, tomada de la columna que indique en **Columna de clave** dentro de **▸ Nombres de columna (solo si son distintos)**. Al entregar, ninguna columna se lee como clave si no la indica ahí, y el campo muestra *(ninguno)* hasta que lo haga. Al resolver, muestra `key`, la columna que se lee si no indica otra. |
 
 Para entregar a una cuenta de documentos, necesita acceso de escritura a ella.
 

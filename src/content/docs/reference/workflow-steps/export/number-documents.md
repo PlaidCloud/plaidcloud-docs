@@ -15,7 +15,7 @@ A series is identified by its key across the whole workspace, so key each series
 
 ## Configuration
 
-The **General** tab has four sections.
+The **Settings** tab has four sections.
 
 - **What to do** — the **Action**: **Issue numbers**, **Release numbers of failed documents** or **Roll a series back**.
 - **Documents** — the **Table** of documents, its **Series column** (`series_key` when left blank) and its **Document column** (`document_key` when left blank). A document key identifies the document across runs: rows that share one get one number. Rows with no series or no document key are left out, with a warning that counts them.

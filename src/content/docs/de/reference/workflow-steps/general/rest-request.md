@@ -24,7 +24,7 @@ Während Sie bearbeiten, speichert der Browser einen lokalen Entwurf für den Sc
 * **Endpunkt** — Pfad (mit einer Verbindung) oder vollständige URL. Eine vollständige URL, die nicht der eigene Host der Verbindung ist, muss eine öffentliche Adresse erreichen; siehe [Adressen, die eine Verbindung nicht erreichen kann](/de/guides/connections/create-connection/#adressen-die-eine-verbindung-nicht-erreichen-kann).
 * **Header** / **Abfrageparameter** — Name-Wert-Zeilen mit einem Ein/Aus-Schalter.
 * **Body** — Anfrage-Payload (JSON, Formular oder Rohdaten).
-* **Testanfrage senden** / **Als curl kopieren** / **Aus curl importieren** — senden die Anfrage und zeigen die Antwort direkt an, kopieren einen äquivalenten curl-Befehl (Geheimnisse maskiert) oder füllen Methode, URL, Header und Body aus einem eingefügten curl-Befehl.
+* **Testanfrage senden** / **Als curl kopieren** / **Aus curl importieren** — senden die Anfrage und zeigen die Antwort direkt an, zeigen einen äquivalenten curl-Befehl an und kopieren ihn (Geheimnisse maskiert) oder füllen Methode, URL, Header und Body aus einem eingefügten curl-Befehl.
 * **Senden** — `One request` (Standard) oder `One request per table row`, um die Anfrage über eine Treibertabelle aufzufächern.
 
 Das Speichern von Änderungen an ausgehenden Anfragen vor einer erfolgreichen **Testanfrage senden** fordert zur Bestätigung auf. Im Auffächerungsmodus ist **Zeile 1 testen** der erfolgreiche Test, der die Warnung aufhebt.

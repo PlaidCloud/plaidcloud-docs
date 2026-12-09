@@ -10,7 +10,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## Konfiguracja
 
-Karta **Ogólne** ma cztery sekcje.
+Karta **Ustawienia** ma cztery sekcje.
 
 - **Co zrobić** — **Akcja**: **Dostarcz dokumenty** lub **Rozstrzygnij dokumenty w niepewnym stanie**.
 - **Dokumenty** — **Tabela**, która wskazuje dokumenty, jeden wiersz na dostarczenie. **▸ Nazwy kolumn (tylko jeśli inne)** otwiera pole dla każdej kolumny, dla tabeli, której kolumny mają inne nazwy.
@@ -26,7 +26,7 @@ Karta **Ogólne** ma cztery sekcje.
 | `channel` | `email` lub `account`. Puste oznacza `email`. |
 | `target` | Dla `email` adres, na który wysłać. Dla `account` konto dokumentów, do którego skopiować. |
 | `target_path` | Dla `account` folder na koncie docelowym. Wiersz bez folderu dostarcza do folderu głównego konta, a ostrzeżenie kroku wskazuje to konto. |
-| Klucz | Opcjonalnie: własny klucz dostarczenia, z kolumny wskazanej w polu **Kolumna klucza** w sekcji **▸ Nazwy kolumn (tylko jeśli inne)**. Przy dostarczaniu żadna kolumna nie jest odczytywana jako klucz, jeśli nie wskażesz jej tam. |
+| Klucz | Opcjonalnie: własny klucz dostarczenia, z kolumny wskazanej w polu **Kolumna klucza** w sekcji **▸ Nazwy kolumn (tylko jeśli inne)**. Przy dostarczaniu żadna kolumna nie jest odczytywana jako klucz, jeśli nie wskażesz jej tam, a pole pokazuje *(brak)*, dopóki tego nie zrobisz. Przy rozstrzyganiu pokazuje `key`, kolumnę odczytywaną, jeśli nie wskażesz innej. |
 
 Aby dostarczać na konto dokumentów, potrzebujesz dostępu do zapisu na tym koncie.
 

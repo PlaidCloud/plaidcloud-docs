@@ -24,7 +24,7 @@ Pendant la modification, le navigateur conserve un brouillon local de l'étape. 
 * **Point de terminaison** — chemin (avec une connexion) ou URL complète. Une URL complète qui n'est pas l'hôte propre à la connexion doit atteindre une adresse publique ; consultez [Adresses qu'une connexion ne peut pas atteindre](/fr/guides/connections/create-connection/#adresses-quune-connexion-ne-peut-pas-atteindre).
 * **En-têtes** / **Paramètres de requête** — lignes nom/valeur avec un interrupteur activé/désactivé.
 * **Corps** — charge utile de la requête (JSON, formulaire ou brut).
-* **Envoyer une requête de test** / **Copier en curl** / **Importer depuis curl** — envoient la requête et permettent d'inspecter la réponse sur place ; copient une commande curl équivalente (secrets masqués) ; ou collent une commande curl pour renseigner la méthode, l'URL, les en-têtes et le corps.
+* **Envoyer une requête de test** / **Copier en curl** / **Importer depuis curl** — envoient la requête et permettent d'inspecter la réponse sur place ; affichent et copient une commande curl équivalente (secrets masqués) ; ou collent une commande curl pour renseigner la méthode, l'URL, les en-têtes et le corps.
 * **Envoyer** — `One request` (par défaut), ou `One request per table row` pour répartir la requête sur une table d'inducteurs.
 
 L'enregistrement de modifications de la requête sortante avant un **Envoyer une requête de test** réussi demande une confirmation. En mode de répartition, **Tester la ligne 1** est le test réussi qui supprime l'avertissement.

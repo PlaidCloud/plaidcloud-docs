@@ -16,7 +16,7 @@ Una serie se identifica por su clave en todo el espacio de trabajo, así que asi
 
 ## Configuración
 
-La pestaña **General** tiene cuatro secciones.
+La pestaña **Configuración** tiene cuatro secciones.
 
 - **Qué hacer**: la **Acción**: **Emitir números**, **Liberar los números de documentos fallidos** o **Revertir una serie**.
 - **Documentos**: la **Tabla** de documentos, su **Columna de serie** (`series_key` si se deja en blanco) y su **Columna de documento** (`document_key` si se deja en blanco). Una clave de documento identifica el documento entre ejecuciones: las filas que comparten una reciben un solo número. Las filas sin serie o sin clave de documento se excluyen, con una advertencia que las cuenta.

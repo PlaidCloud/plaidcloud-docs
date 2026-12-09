@@ -23,7 +23,7 @@ While you edit, the browser keeps a local draft for the step. If you close or re
 * **Endpoint** — path (with a connection) or full URL. A full URL that isn't the connection's own host must reach a public address; see [Addresses a Connection Can't Reach](/guides/connections/create-connection/#addresses-a-connection-cant-reach).
 * **Headers** / **Query Parameters** — name/value rows with an on/off toggle.
 * **Body** — request payload (JSON, form, or raw).
-* **Send Test Request** / **Copy as curl** / **Import from curl** — fire the request and inspect the response inline; copy an equivalent curl command (secrets masked); or paste a curl command to fill the method, URL, headers, and body.
+* **Send Test Request** / **Copy as curl** / **Import from curl** — fire the request and inspect the response inline; show and copy an equivalent curl command (secrets masked); or paste a curl command to fill the method, URL, headers, and body.
 * **Send** — `One request` (default), or `One request per table row` to fan the request out over a driver table.
 
 Saving outbound request changes before a successful **Send Test Request** asks for confirmation. In fan-out mode, **Test Row 1** is the successful test that clears the warning.

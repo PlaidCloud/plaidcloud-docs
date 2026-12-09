@@ -10,7 +10,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## Configuração
 
-A guia **Geral** tem quatro seções.
+A guia **Configurações** tem quatro seções.
 
 - **O que fazer** — a **Ação**: **Entregar documentos** ou **Resolver documentos em dúvida**.
 - **Documentos** — a **Tabela** que nomeia os documentos, uma linha por entrega. **▸ Nomes das colunas (somente se forem diferentes)** abre um campo para cada coluna, para uma tabela cujas colunas têm outros nomes.
@@ -26,7 +26,7 @@ A guia **Geral** tem quatro seções.
 | `channel` | `email` ou `account`. Em branco, é `email`. |
 | `target` | Para `email`, o endereço para o qual enviar. Para `account`, a conta de documentos para a qual copiar. |
 | `target_path` | Para `account`, a pasta na conta de destino. Uma linha sem pasta entrega na pasta de nível superior da conta, e o aviso da etapa nomeia a conta. |
-| Chave | Opcional: a chave própria da entrega, da coluna que você nomeia em **Coluna de chave** em **▸ Nomes das colunas (somente se forem diferentes)**. Ao entregar, nenhuma coluna é lida como chave a menos que você a nomeie ali. |
+| Chave | Opcional: a chave própria da entrega, da coluna que você nomeia em **Coluna de chave** em **▸ Nomes das colunas (somente se forem diferentes)**. Ao entregar, nenhuma coluna é lida como chave a menos que você a nomeie ali, e o campo mostra *(nenhum)* até então. Ao resolver, ele mostra `key`, a coluna lida a menos que você nomeie outra. |
 
 Para entregar em uma conta de documentos, você precisa de acesso de gravação a ela.
 

@@ -9,7 +9,7 @@ description: Send the documents a table names by email, or copy them to a docume
 
 ## Configuration
 
-The **General** tab has four sections.
+The **Settings** tab has four sections.
 
 - **What to do** — the **Action**: **Deliver documents** or **Settle documents left in doubt**.
 - **Documents** — the **Table** that names the documents, one row per delivery. **▸ Column names (only if different)** opens a field for each column, for a table whose columns have other names.
@@ -25,7 +25,7 @@ The **General** tab has four sections.
 | `channel` | `email` or `account`. Blank is `email`. |
 | `target` | For `email`, the address to send to. For `account`, the document account to copy into. |
 | `target_path` | For `account`, the folder in the target account. A row with none delivers into the account's top folder, and the step's warning names the account. |
-| Key | Optional: the delivery's own key, from the column you name in **Key column** under **▸ Column names (only if different)**. When delivering, no column is read as the key unless you name it there. |
+| Key | Optional: the delivery's own key, from the column you name in **Key column** under **▸ Column names (only if different)**. When delivering, no column is read as the key unless you name it there, and the field shows *(none)* until you do. When settling, it shows `key`, the column read unless you name another. |
 
 To deliver to a document account, you need write access to it.
 

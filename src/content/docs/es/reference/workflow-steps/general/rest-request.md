@@ -24,7 +24,7 @@ Mientras edita, el navegador conserva un borrador local del paso. Si cierra o re
 * **Punto de conexión**: la ruta (con una conexión) o la URL completa. Una URL completa que no sea el host propio de la conexión debe llegar a una dirección pública; consulte [Direcciones a las que una conexión no puede acceder](/es/guides/connections/create-connection/#direcciones-a-las-que-una-conexión-no-puede-acceder).
 * **Encabezados** / **Parámetros de consulta**: filas de nombre/valor con un conmutador de activado/desactivado.
 * **Cuerpo**: la carga de la solicitud (JSON, formulario o sin formato).
-* **Enviar solicitud de prueba** / **Copiar como curl** / **Importar desde curl**: envían la solicitud y permiten inspeccionar la respuesta en el mismo lugar; copian un comando curl equivalente (con los secretos enmascarados); o permiten pegar un comando curl para rellenar el método, la URL, los encabezados y el cuerpo.
+* **Enviar solicitud de prueba** / **Copiar como curl** / **Importar desde curl**: envían la solicitud y permiten inspeccionar la respuesta en el mismo lugar; muestran y copian un comando curl equivalente (con los secretos enmascarados); o permiten pegar un comando curl para rellenar el método, la URL, los encabezados y el cuerpo.
 * **Enviar**: `One request` (predeterminado) o `One request per table row` para repartir la solicitud sobre una tabla de inductores.
 
 Guardar cambios de la solicitud saliente antes de una **Enviar solicitud de prueba** correcta pide confirmación. En el modo de reparto, **Probar fila 1** es la prueba correcta que elimina la advertencia.

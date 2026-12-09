@@ -16,7 +16,7 @@ Une série est identifiée par sa clé dans tout l'espace de travail ; donnez 
 
 ## Configuration
 
-L'onglet **Général** comporte quatre sections.
+L'onglet **Paramètres** comporte quatre sections.
 
 - **Que faire** : l'**Action** : **Attribuer des numéros**, **Libérer les numéros des documents en échec** ou **Revenir en arrière sur une série**.
 - **Documents** : la **Table** des documents, sa **Colonne de série** (`series_key` si vous la laissez vide) et sa **Colonne de document** (`document_key` si vous la laissez vide). Une clé de document identifie le document d'une exécution à l'autre : les lignes qui en partagent une reçoivent un seul numéro. Les lignes sans série ou sans clé de document sont écartées, avec un avertissement qui les compte.

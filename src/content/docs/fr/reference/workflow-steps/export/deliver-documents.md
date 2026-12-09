@@ -10,7 +10,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## Configuration
 
-L'onglet **Général** comporte quatre sections.
+L'onglet **Paramètres** comporte quatre sections.
 
 - **Que faire** : l'**Action** : **Livrer des documents** ou **Régler les documents en suspens**.
 - **Documents** : la **Table** qui nomme les documents, une ligne par livraison. **▸ Noms de colonnes (seulement s'ils diffèrent)** ouvre un champ pour chaque colonne, pour une table dont les colonnes portent d'autres noms.
@@ -26,7 +26,7 @@ L'onglet **Général** comporte quatre sections.
 | `channel` | `email` ou `account`. Vide équivaut à `email`. |
 | `target` | Pour `email`, l'adresse à laquelle envoyer. Pour `account`, le compte de documents dans lequel copier. |
 | `target_path` | Pour `account`, le dossier du compte cible. Une ligne sans dossier livre dans le dossier racine du compte, et l'avertissement de l'étape nomme le compte. |
-| Clé | Facultatif : la clé propre à la livraison, tirée de la colonne que vous indiquez dans **Colonne de clé** sous **▸ Noms de colonnes (seulement s'ils diffèrent)**. À la livraison, aucune colonne n'est lue comme clé tant que vous ne l'indiquez pas là. |
+| Clé | Facultatif : la clé propre à la livraison, tirée de la colonne que vous indiquez dans **Colonne de clé** sous **▸ Noms de colonnes (seulement s'ils diffèrent)**. À la livraison, aucune colonne n'est lue comme clé tant que vous ne l'indiquez pas là, et le champ affiche *(aucun)* jusqu'à ce que vous le fassiez. Lors du réglage, il affiche `key`, la colonne lue tant que vous n'en indiquez pas une autre. |
 
 Pour livrer vers un compte de documents, vous devez y avoir un accès en écriture.
 

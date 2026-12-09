@@ -10,7 +10,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## Configuração
 
-O separador **Geral** tem quatro secções.
+O separador **Definições** tem quatro secções.
 
 - **O que fazer** — a **Ação**: **Entregar documentos** ou **Resolver documentos em dúvida**.
 - **Documentos** — a **Tabela** que indica os documentos, uma linha por entrega. **▸ Nomes das colunas (só se forem diferentes)** abre um campo para cada coluna, para uma tabela cujas colunas têm outros nomes.
@@ -26,7 +26,7 @@ O separador **Geral** tem quatro secções.
 | `channel` | `email` ou `account`. Em branco equivale a `email`. |
 | `target` | Em `email`, o endereço para onde enviar. Em `account`, a conta de documentos para onde copiar. |
 | `target_path` | Em `account`, a pasta na conta de destino. Uma linha sem pasta entrega na pasta de topo da conta, e o aviso do passo indica a conta. |
-| Chave | Opcional: a chave própria da entrega, a partir da coluna que indicar em **Coluna da chave** em **▸ Nomes das colunas (só se forem diferentes)**. Ao entregar, nenhuma coluna é lida como chave, a menos que a indique aí. |
+| Chave | Opcional: a chave própria da entrega, a partir da coluna que indicar em **Coluna da chave** em **▸ Nomes das colunas (só se forem diferentes)**. Ao entregar, nenhuma coluna é lida como chave, a menos que a indique aí, e o campo mostra *(nenhum)* até lá. Ao resolver, mostra `key`, a coluna lida a menos que indique outra. |
 
 Para entregar numa conta de documentos, é necessário ter acesso de escrita a essa conta.
 

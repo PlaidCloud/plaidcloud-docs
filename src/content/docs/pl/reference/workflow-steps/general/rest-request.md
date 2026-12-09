@@ -24,7 +24,7 @@ Podczas edycji przeglądarka przechowuje lokalny szkic kroku. Jeśli zamkniesz l
 * **Punkt końcowy** — ścieżka (z połączeniem) lub pełny adres URL. Pełny adres URL, który nie jest hostem samego połączenia, musi trafiać na adres publiczny; zobacz [Adresy, do których połączenie nie może się odwoływać](/pl/guides/connections/create-connection/#adresy-do-których-połączenie-nie-może-się-odwoływać).
 * **Nagłówki** / **Parametry zapytania** — wiersze nazwa/wartość z przełącznikiem włącz/wyłącz.
 * **Treść żądania** — ładunek żądania (JSON, formularz lub surowy).
-* **Wyślij żądanie testowe** / **Kopiuj jako curl** / **Importuj z curl** — wyślij żądanie i sprawdź odpowiedź w miejscu; skopiuj równoważne polecenie curl (sekrety zamaskowane); albo wklej polecenie curl, aby wypełnić metodę, adres URL, nagłówki i treść.
+* **Wyślij żądanie testowe** / **Kopiuj jako curl** / **Importuj z curl** — wyślij żądanie i sprawdź odpowiedź w miejscu; pokaż i skopiuj równoważne polecenie curl (sekrety zamaskowane); albo wklej polecenie curl, aby wypełnić metodę, adres URL, nagłówki i treść.
 * **Wyślij** — `One request` (domyślnie) lub `One request per table row`, aby rozdzielić żądanie na wiersze tabeli sterującej.
 
 Zapisanie zmian żądania wychodzącego przed pomyślnym wykonaniem **Wyślij żądanie testowe** wymaga potwierdzenia. W trybie rozdzielania na wiersze **Testuj wiersz 1** jest udanym testem, który usuwa to ostrzeżenie.

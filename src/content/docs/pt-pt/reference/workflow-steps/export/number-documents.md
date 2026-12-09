@@ -16,7 +16,7 @@ Uma série é identificada pela sua chave em toda a área de trabalho, pelo que 
 
 ## Configuração
 
-O separador **Geral** tem quatro secções.
+O separador **Definições** tem quatro secções.
 
 - **O que fazer** — a **Ação**: **Emitir números**, **Libertar os números de documentos falhados** ou **Reverter uma série**.
 - **Documentos** — a **Tabela** de documentos, a respetiva **Coluna da série** (`series_key` quando fica em branco) e a respetiva **Coluna de documento** (`document_key` quando fica em branco). A chave de documento identifica o documento entre execuções: as linhas que partilham uma recebem um único número. As linhas sem série ou sem chave de documento ficam de fora, com um aviso que as conta.
