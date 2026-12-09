@@ -12,15 +12,15 @@ Jede veröffentlichte App erscheint auf dem Bildschirm **Apps** mit ihrer **Lauf
 
 Die Spalte **Status** einer Server-App verfolgt ihren Build, und die Liste aktualisiert sich selbstständig, solange ein Build läuft:
 
-- **Wird erstellt…** – PlaidCloud erstellt aus Ihrem Repository einen Container. Die App hat noch keine URL.
-- **Bereit** – der Build war erfolgreich. Die URL der App ist aktiv, und das Symbol **Öffnen** erscheint in ihrer Zeile.
-- **Fehlgeschlagen** – der Build wurde nicht abgeschlossen. Prüfen Sie den Einstiegspunkt und den Branch und bearbeiten Sie dann die App, um sie erneut zu veröffentlichen.
+- **Wird erstellt…** – PlaidCloud erstellt aus Ihrem Repository einen Container. Eine App, die bereits läuft, stellt weiterhin ihre aktuelle Version bereit und kann weiterhin geöffnet werden, bis der neue Build aktiv ist. Eine neue App kann geöffnet werden, sobald ihr erster Build aktiv ist.
+- **Bereit** – der Build war erfolgreich, und die URL der App ist aktiv.
+- **Fehlgeschlagen** – der Build wurde nicht abgeschlossen. Eine App, die bereits lief, stellt weiterhin die Version ihres letzten erfolgreichen Builds bereit; eine neue App öffnet sich mit *This app failed to build.* Prüfen Sie den Einstiegspunkt und den Branch und bearbeiten Sie dann die App, um sie erneut zu veröffentlichen.
 
 WASM-Apps haben keinen Build-Schritt und sind verfügbar, sobald sie veröffentlicht sind.
 
 ## Eine Server-App neu erstellen
 
-Klicken Sie in der Zeile einer Server-App auf das Symbol **Neu erstellen**, um sie ohne Änderung ihrer Einstellungen neu zu erstellen und erneut bereitzustellen. Der Status der App wechselt zurück zu **Wird erstellt…**, während PlaidCloud denselben Branch und Einstiegspunkt erneut erstellt, und dann wieder zu **Bereit**, sobald der neue Build aktiv ist.
+Klicken Sie in der Zeile einer Server-App auf das Symbol **Neu erstellen**, um sie ohne Änderung ihrer Einstellungen neu zu erstellen und erneut bereitzustellen. Der Status der App wechselt zurück zu **Wird erstellt…**, während PlaidCloud denselben Branch und Einstiegspunkt erneut erstellt, und dann wieder zu **Bereit**, sobald der neue Build aktiv ist. Wenn die App bereits lief, stellt sie bis dahin weiterhin ihre aktuelle Version bereit und lässt sich weiterhin öffnen; schlägt das Neuerstellen fehl, behält sie diese Version.
 
 Verwenden Sie **Neu erstellen** nach Änderungen an Abhängigkeiten, Aktualisierungen des Basis-Images oder einem vorübergehend fehlgeschlagenen Build. Auch das Bearbeiten und Speichern einer Server-App erstellt sie neu, ein Neuerstellen erfordert aber nicht das Öffnen des Bearbeitungsformulars.
 
@@ -42,10 +42,10 @@ Die Sperre schützt vor Versehen – einer irrtümlichen Bearbeitung, einem unbe
 
 ## Eine App öffnen
 
-Klicken Sie am Anfang der Zeile einer bereiten App auf das Symbol **Öffnen**, um sie in einer neuen Registerkarte zu starten. **Öffnen** ist auch der erste Eintrag im Menü **⋯** der Zeile. Siehe [Das Zeilenaktionsmenü](/de/guides/dashboards/using-dashboards/#das-menü-mit-den-zeilenaktionen).
+Klicken Sie am Anfang der Zeile einer App auf das Symbol **Öffnen**, um sie in einer neuen Registerkarte zu starten. **Öffnen** ist auch der erste Eintrag im Menü **⋯** der Zeile. Siehe [Das Zeilenaktionsmenü](/de/guides/dashboards/using-dashboards/#das-menü-mit-den-zeilenaktionen).
 
 - Eine Server-App wird unter `https://<your-tenant-host>/serve/<slug>/` bereitgestellt.
-- Das Symbol **Öffnen** erscheint erst, wenn eine Server-App **Bereit** ist.
+- Das Symbol **Öffnen** erscheint in der Zeile einer Server-App, sobald ihr erster Build aktiv ist, bleibt während eines Neuerstellens erhalten und erscheint auch, wenn ihr Build fehlgeschlagen ist. Siehe [Build-Status](#build-status-server-apps).
 
 Eine Server-App skaliert im Leerlauf auf null, um Ressourcen zu sparen, daher muss das erste Öffnen nach einer Leerlaufzeit sie erst hochfahren. Währenddessen sehen Sie statt eines leeren Tabs einen **PlaidCloud-Ladebildschirm**: den Namen Ihrer App, ihren Fortschritt durch **Wird gestartet**, **Wird vorbereitet** und **App wird geladen** sowie Ihre Workspace-ID, in Ihrem hellen oder dunklen Theme. Die App erscheint von selbst, sobald sie bereit ist (meist nach wenigen Sekunden, bei einem Kaltstart bis zu etwa einer Minute), und reagiert dann normal, bis sie wieder in den Leerlauf geht.
 

@@ -12,15 +12,15 @@ Cada aplicação publicada aparece no ecrã **Aplicações** com o respetivo **T
 
 A coluna **Estado** de uma aplicação de servidor acompanha a respetiva compilação, e a lista atualiza-se automaticamente enquanto uma compilação está em curso:
 
-- **A compilar…** — o PlaidCloud está a compilar o repositório num contentor. A aplicação ainda não tem URL.
-- **Pronta** — a compilação foi bem-sucedida. O URL da aplicação está ativo e o ícone **Abrir** aparece na respetiva linha.
-- **Falhou** — a compilação não foi concluída. Verifique o ponto de entrada e o ramo e, em seguida, edite a aplicação para a voltar a publicar.
+- **A compilar…** — o PlaidCloud está a compilar o repositório num contentor. Uma aplicação que já está em execução continua a servir a versão atual, e ainda pode ser aberta, até a nova compilação estar ativa. Uma aplicação nova pode ser aberta assim que a primeira compilação estiver ativa.
+- **Pronta** — a compilação foi bem-sucedida e o URL da aplicação está ativo.
+- **Falhou** — a compilação não foi concluída. Uma aplicação que já estava em execução continua a servir a versão da última compilação bem-sucedida; uma aplicação nova abre em *This app failed to build.* Verifique o ponto de entrada e o ramo e, em seguida, edite a aplicação para a voltar a publicar.
 
 As aplicações WASM não têm fase de compilação e ficam disponíveis assim que são publicadas.
 
 ## Recompilar uma aplicação de servidor
 
-Clique no ícone **Recompilar** na linha de uma aplicação de servidor para a recompilar e voltar a implementar sem alterar as respetivas definições. O estado da aplicação volta a **A compilar…** enquanto o PlaidCloud compila novamente o mesmo ramo e ponto de entrada, e passa de novo a **Pronta** quando a nova compilação estiver ativa.
+Clique no ícone **Recompilar** na linha de uma aplicação de servidor para a recompilar e voltar a implementar sem alterar as respetivas definições. O estado da aplicação volta a **A compilar…** enquanto o PlaidCloud compila novamente o mesmo ramo e ponto de entrada, e passa de novo a **Pronta** quando a nova compilação estiver ativa. Se a aplicação já estava em execução, continua a servir a versão atual e ainda pode ser aberta até lá e, se a recompilação falhar, mantém essa versão.
 
 Utilize **Recompilar** após alterações de dependências, atualizações da imagem base ou uma falha de compilação transitória. Editar e guardar uma aplicação de servidor também a recompila, mas uma recompilação não exige abrir o formulário de edição.
 
@@ -42,10 +42,10 @@ O bloqueio é uma proteção contra acidentes — uma edição por engano, uma e
 
 ## Abrir uma aplicação
 
-Clique no ícone **Abrir** no início da linha de uma aplicação pronta para a iniciar num novo separador. **Abrir** é também o primeiro item do menu **⋯** da linha. Consulte [O menu de ações da linha](/pt-pt/guides/dashboards/using-dashboards/#o-menu-de-ações-da-linha).
+Clique no ícone **Abrir** no início da linha de uma aplicação para a iniciar num novo separador. **Abrir** é também o primeiro item do menu **⋯** da linha. Consulte [O menu de ações da linha](/pt-pt/guides/dashboards/using-dashboards/#o-menu-de-ações-da-linha).
 
 - Uma aplicação de servidor é disponibilizada em `https://<your-tenant-host>/serve/<slug>/`.
-- O ícone **Abrir** só aparece quando uma aplicação de servidor está **Pronta**.
+- O ícone **Abrir** aparece na linha de uma aplicação de servidor quando a primeira compilação está ativa, mantém-se enquanto a aplicação é recompilada e também aparece quando a compilação falhou. Consulte [Estado da compilação](#estado-da-compilação-aplicações-de-servidor).
 
 Uma aplicação de servidor é reduzida a zero quando está inativa para poupar recursos, pelo que a primeira abertura após um período de inatividade tem de a iniciar. Enquanto isso acontece, é apresentado um **ecrã de carregamento do PlaidCloud** em vez de um separador em branco: o nome da aplicação, o respetivo progresso pelas fases **A iniciar**, **A preparar** e **A carregar a aplicação**, e o ID da área de trabalho, no tema claro ou escuro. A aplicação aparece automaticamente assim que estiver pronta (normalmente em poucos segundos, até cerca de um minuto num arranque a frio) e, a partir daí, responde normalmente até voltar a ficar inativa.
 

@@ -12,15 +12,15 @@ Każda opublikowana aplikacja jest widoczna na ekranie **Aplikacje** wraz z wart
 
 Kolumna **Stan** aplikacji serwerowej śledzi jej budowanie, a lista odświeża się samoczynnie, dopóki budowanie trwa:
 
-- **Budowanie…** — PlaidCloud buduje kontener z Twojego repozytorium. Aplikacja nie ma jeszcze adresu URL.
-- **Gotowe** — budowanie zakończyło się powodzeniem. Adres URL aplikacji działa, a w jej wierszu pojawia się ikona **Otwórz**.
-- **Niepowodzenie** — budowanie nie zostało ukończone. Sprawdź punkt wejścia i gałąź, a następnie edytuj aplikację, aby opublikować ją ponownie.
+- **Budowanie…** — PlaidCloud buduje kontener z Twojego repozytorium. Aplikacja, która już działa, nadal udostępnia swoją bieżącą wersję i nadal można ją otworzyć, dopóki nowe budowanie nie zostanie uruchomione. Nową aplikację można otworzyć, gdy jej pierwsze budowanie zostanie uruchomione.
+- **Gotowe** — budowanie zakończyło się powodzeniem, a adres URL aplikacji działa.
+- **Niepowodzenie** — budowanie nie zostało ukończone. Aplikacja, która już działała, nadal udostępnia wersję z ostatniego udanego budowania; nowa aplikacja otwiera się na komunikacie *This app failed to build.* Sprawdź punkt wejścia i gałąź, a następnie edytuj aplikację, aby opublikować ją ponownie.
 
 Aplikacje WASM nie mają etapu budowania i są dostępne od razu po opublikowaniu.
 
 ## Ponowne budowanie aplikacji serwerowej
 
-Kliknij ikonę **Zbuduj ponownie** w wierszu aplikacji serwerowej, aby ponownie ją zbudować i wdrożyć bez zmieniania jej ustawień. Stan aplikacji wraca do **Budowanie…**, gdy PlaidCloud ponownie buduje tę samą gałąź i ten sam punkt wejścia, a po uruchomieniu nowej wersji zmienia się z powrotem na **Gotowe**.
+Kliknij ikonę **Zbuduj ponownie** w wierszu aplikacji serwerowej, aby ponownie ją zbudować i wdrożyć bez zmieniania jej ustawień. Stan aplikacji wraca do **Budowanie…**, gdy PlaidCloud ponownie buduje tę samą gałąź i ten sam punkt wejścia, a po uruchomieniu nowej wersji zmienia się z powrotem na **Gotowe**. Jeśli aplikacja już działała, do tego czasu nadal udostępnia swoją bieżącą wersję i można ją otworzyć, a jeśli ponowne budowanie się nie powiedzie, zachowuje tę wersję.
 
 Użyj opcji **Zbuduj ponownie** po zmianie zależności, aktualizacji obrazu bazowego lub po przejściowym niepowodzeniu budowania. Edycja i zapisanie aplikacji serwerowej również powodują jej ponowne zbudowanie, ale ponowne budowanie nie wymaga otwierania formularza edycji.
 
@@ -42,10 +42,10 @@ Blokada chroni przed pomyłkami — błędną edycją, niezamierzonym usunięcie
 
 ## Otwieranie aplikacji
 
-Kliknij ikonę **Otwórz** na początku wiersza gotowej aplikacji, aby uruchomić ją na nowej karcie. Opcja **Otwórz** jest też pierwszą pozycją w menu **⋯** wiersza. Zobacz [Menu akcji wiersza](/pl/guides/dashboards/using-dashboards/#menu-akcji-wiersza).
+Kliknij ikonę **Otwórz** na początku wiersza aplikacji, aby uruchomić ją na nowej karcie. Opcja **Otwórz** jest też pierwszą pozycją w menu **⋯** wiersza. Zobacz [Menu akcji wiersza](/pl/guides/dashboards/using-dashboards/#menu-akcji-wiersza).
 
 - Aplikacja serwerowa jest udostępniana pod adresem `https://<your-tenant-host>/serve/<slug>/`.
-- Ikona **Otwórz** pojawia się dopiero wtedy, gdy aplikacja serwerowa ma stan **Gotowe**.
+- Ikona **Otwórz** pojawia się w wierszu aplikacji serwerowej, gdy jej pierwsze budowanie zostanie uruchomione, pozostaje widoczna podczas ponownego budowania, a także pojawia się, gdy budowanie się nie powiodło. Zobacz [Stan budowania](#stan-budowania-aplikacje-serwerowe).
 
 Bezczynna aplikacja serwerowa jest skalowana do zera, aby oszczędzać zasoby, więc pierwsze otwarcie po okresie bezczynności wymaga jej uruchomienia. W tym czasie zamiast pustej karty widać **ekran ładowania PlaidCloud**: nazwę aplikacji, jej postęp przez etapy **Uruchamianie**, **Przygotowywanie** i **Ładowanie aplikacji** oraz identyfikator obszaru roboczego — w jasnym lub ciemnym motywie, zgodnie z Twoim ustawieniem. Aplikacja pojawia się samoczynnie, gdy tylko będzie gotowa (zwykle po kilku sekundach, a przy zimnym starcie po maksymalnie około minucie), a następnie odpowiada normalnie, dopóki ponownie nie przejdzie w stan bezczynności.
 

@@ -12,13 +12,13 @@ Les applications Dash apparaissent dans le même écran **Applications** que vos
 
 La colonne **Statut** d'une application Dash suit sa génération, et la liste s'actualise d'elle-même tant qu'une génération est en cours :
 
-- **Génération en cours…** — PlaidCloud génère votre dépôt dans un conteneur. L'application n'a pas encore d'URL.
-- **Prêt** — la génération a réussi. L'URL de l'application est active et l'icône **Ouvrir** apparaît sur sa ligne.
-- **Échec** — la génération ne s'est pas terminée. Vérifiez le point d'entrée et la branche, puis modifiez l'application pour la republier.
+- **Génération en cours…** — PlaidCloud génère votre dépôt dans un conteneur. Une application déjà en cours d'exécution continue de servir sa version actuelle, et peut toujours être ouverte, jusqu'à ce que la nouvelle génération soit en ligne. Une nouvelle application peut être ouverte une fois sa première génération en ligne.
+- **Prêt** — la génération a réussi et l'URL de l'application est active.
+- **Échec** — la génération ne s'est pas terminée. Une application déjà en cours d'exécution continue de servir la version de sa dernière génération réussie ; une nouvelle application s'ouvre sur *This app failed to build.* Vérifiez le point d'entrée et la branche, puis modifiez l'application pour la republier.
 
 ## Régénérer une application Dash
 
-Cliquez sur l'icône **Régénérer** de la ligne d'une application Dash pour la régénérer et la redéployer sans modifier ses paramètres. Le statut de l'application repasse à **Génération en cours…** pendant que PlaidCloud génère à nouveau la même branche et le même point d'entrée, puis revient à **Prêt** lorsque la nouvelle génération est en ligne.
+Cliquez sur l'icône **Régénérer** de la ligne d'une application Dash pour la régénérer et la redéployer sans modifier ses paramètres. Le statut de l'application repasse à **Génération en cours…** pendant que PlaidCloud génère à nouveau la même branche et le même point d'entrée, puis revient à **Prêt** lorsque la nouvelle génération est en ligne. Si l'application était déjà en cours d'exécution, elle continue de servir sa version actuelle et peut toujours être ouverte d'ici là, et si la régénération échoue, elle conserve cette version.
 
 Utilisez **Régénérer** après des modifications de dépendances, des mises à jour de l'image de base ou une génération en échec transitoire. Modifier puis enregistrer une application Dash la régénère aussi, mais une régénération ne nécessite pas d'ouvrir le formulaire de modification.
 
@@ -34,7 +34,7 @@ Cliquez à nouveau sur l'icône pour déverrouiller. L'icône indique l'état ac
 
 ## Ouvrir une application Dash
 
-Cliquez sur l'icône **Ouvrir** au début de la ligne d'une application prête pour la lancer dans un nouvel onglet, à l'adresse `https://<your-tenant-host>/serve/<slug>/`. L'icône n'apparaît que lorsque l'application a le statut **Prêt**.
+Cliquez sur l'icône **Ouvrir** au début de la ligne d'une application pour la lancer dans un nouvel onglet, à l'adresse `https://<your-tenant-host>/serve/<slug>/`. L'icône apparaît une fois la première génération de l'application en ligne, reste affichée pendant que l'application se régénère, et apparaît aussi lorsque sa génération a échoué. Consultez [Statut de génération](#statut-de-génération).
 
 Une application Dash est ramenée à zéro lorsqu'elle est inactive afin d'économiser des ressources ; la première ouverture après une période d'inactivité doit donc la redémarrer. Pendant ce temps, vous voyez un **écran de chargement PlaidCloud** au lieu d'un onglet vide, qui affiche la progression de l'application à travers les étapes **Démarrage**, **Préparation** et **Chargement de l'application**, et l'application s'affiche d'elle-même dès qu'elle est prête. Si une application ne peut pas démarrer, l'écran de chargement se transforme en un message indiquant que l'application n'a pas démarré et à quelle étape elle s'est arrêtée, accompagné d'un bouton **Réessayer** ; si cela se reproduit, modifiez l'application pour vérifier son point d'entrée et sa branche, puis republiez-la.
 

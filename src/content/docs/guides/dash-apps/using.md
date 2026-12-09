@@ -11,13 +11,13 @@ Dash apps appear in the same **Apps** screen as your WASM and server Panel apps,
 
 A Dash app's **Status** column tracks its build, and the list refreshes on its own while a build is in progress:
 
-- **Building…** — PlaidCloud is building your repository into a container. The app has no URL yet.
-- **Ready** — the build succeeded. The app's URL is live and the **Open** icon appears on its row.
-- **Failed** — the build did not complete. Check the entry point and branch, then edit the app to republish.
+- **Building…** — PlaidCloud is building your repository into a container. An app that is already running keeps serving its current version, and can still be opened, until the new build is live. A new app can be opened once its first build is live.
+- **Ready** — the build succeeded and the app's URL is live.
+- **Failed** — the build did not complete. An app that was already running keeps serving the version from its last successful build; a new app opens to *This app failed to build.* Check the entry point and branch, then edit the app to republish.
 
 ## Rebuilding a Dash App
 
-Click the **Rebuild** icon on a Dash app's row to rebuild and redeploy it without changing its settings. The app's status returns to **Building…** while PlaidCloud builds the same branch and entry point again, then switches back to **Ready** when the new build is live.
+Click the **Rebuild** icon on a Dash app's row to rebuild and redeploy it without changing its settings. The app's status returns to **Building…** while PlaidCloud builds the same branch and entry point again, then switches back to **Ready** when the new build is live. If the app was already running, it keeps serving its current version and can still be opened until then, and if the rebuild fails it keeps that version.
 
 Use **Rebuild** after dependency changes, base-image updates, or a transient failed build. Editing and saving a Dash app also rebuilds it, but a rebuild does not require opening the edit form.
 
@@ -33,7 +33,7 @@ Click the icon again to unlock. The icon shows the app's current state: closed w
 
 ## Opening a Dash App
 
-Click the **Open** icon at the start of a ready app's row to launch it in a new tab, at `https://<your-tenant-host>/serve/<slug>/`. The icon appears only once the app is **Ready**.
+Click the **Open** icon at the start of an app's row to launch it in a new tab, at `https://<your-tenant-host>/serve/<slug>/`. The icon appears once the app's first build is live, stays while the app rebuilds, and also appears when its build failed. See [Build Status](#build-status).
 
 A Dash app scales to zero when idle to save resources, so the first open after an idle period has to spin it up. While that happens you see a **PlaidCloud loading screen** instead of a blank tab, showing the app's progress through **Starting**, **Preparing** and **Loading app**, and the app appears on its own once it's ready. If an app can't start, the loading screen turns into a message that the app didn't start and which step it stopped at, with a **Try again** button; if that keeps happening, edit the app to check its entry point and branch and republish.
 
