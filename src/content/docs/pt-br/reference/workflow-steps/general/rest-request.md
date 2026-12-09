@@ -24,7 +24,7 @@ Enquanto você edita, o navegador mantém um rascunho local da etapa. Se você f
 * **Endpoint** — caminho (com uma conexão) ou URL completa. Uma URL completa que não é o host da própria conexão precisa alcançar um endereço público; consulte [Endereços que uma conexão não pode alcançar](/pt-br/guides/connections/create-connection/#endereços-que-uma-conexão-não-pode-alcançar).
 * **Cabeçalhos** / **Parâmetros de consulta** — linhas de nome/valor com uma chave de ativar/desativar.
 * **Corpo** — carga da solicitação (JSON, formulário ou bruto).
-* **Enviar solicitação de teste** / **Copiar como curl** / **Importar de curl** — dispara a solicitação e inspeciona a resposta na própria tela; copia um comando curl equivalente (segredos mascarados); ou cola um comando curl para preencher o método, a URL, os cabeçalhos e o corpo.
+* **Enviar solicitação de teste** / **Copiar como curl** / **Importar de curl** — dispara a solicitação e inspeciona a resposta na própria tela; mostra e copia um comando curl equivalente (segredos mascarados); ou cola um comando curl para preencher o método, a URL, os cabeçalhos e o corpo.
 * **Enviar** — `One request` (padrão) ou `One request per table row` para distribuir a solicitação por uma tabela de direcionadores.
 
 Salvar alterações na solicitação de saída antes de um **Enviar solicitação de teste** bem-sucedido pede confirmação. No modo de distribuição, **Testar linha 1** é o teste bem-sucedido que limpa o aviso.

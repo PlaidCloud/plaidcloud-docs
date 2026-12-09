@@ -16,7 +16,7 @@ Eine Serie wird durch ihren Schlüssel im gesamten Workspace identifiziert, verg
 
 ## Konfiguration
 
-Die Registerkarte **Allgemein** hat vier Abschnitte.
+Die Registerkarte **Einstellungen** hat vier Abschnitte.
 
 - **Was zu tun ist** — die **Aktion**: **Nummern vergeben**, **Nummern fehlgeschlagener Belege freigeben** oder **Serie zurücksetzen**.
 - **Dokumente** — die **Tabelle** der Belege, ihre **Serienspalte** (`series_key`, wenn leer gelassen) und ihre **Dokumentspalte** (`document_key`, wenn leer gelassen). Ein Dokumentschlüssel identifiziert den Beleg über Ausführungen hinweg: Zeilen, die einen teilen, erhalten eine Nummer. Zeilen ohne Serie oder ohne Dokumentschlüssel werden weggelassen, mit einer Warnung, die sie zählt.

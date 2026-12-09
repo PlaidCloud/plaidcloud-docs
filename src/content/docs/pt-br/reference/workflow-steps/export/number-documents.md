@@ -16,7 +16,7 @@ Uma série é identificada pela sua chave em todo o espaço de trabalho, então 
 
 ## Configuração
 
-A guia **Geral** tem quatro seções.
+A guia **Configurações** tem quatro seções.
 
 - **O que fazer** — a **Ação**: **Emitir números**, **Liberar os números de documentos com falha** ou **Reverter uma série**.
 - **Documentos** — a **Tabela** de documentos, a sua **Coluna da série** (`series_key` quando deixada em branco) e a sua **Coluna de documento** (`document_key` quando deixada em branco). Uma chave de documento identifica o documento entre execuções: as linhas que compartilham uma recebem um único número. As linhas sem série ou sem chave de documento ficam de fora, com um aviso que as conta.

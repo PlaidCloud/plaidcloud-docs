@@ -16,7 +16,7 @@ Seria jest identyfikowana przez swój klucz w całym obszarze roboczym, więc na
 
 ## Konfiguracja
 
-Karta **Ogólne** ma cztery sekcje.
+Karta **Ustawienia** ma cztery sekcje.
 
 - **Co zrobić** — **Akcja**: **Nadaj numery**, **Zwolnij numery dokumentów, które się nie powiodły** lub **Cofnij serię**.
 - **Dokumenty** — **Tabela** dokumentów, jej **Kolumna serii** (`series_key`, gdy pozostawiona pusta) i **Kolumna dokumentu** (`document_key`, gdy pozostawiona pusta). Klucz dokumentu identyfikuje dokument między uruchomieniami: wiersze, które go współdzielą, dostają jeden numer. Wiersze bez serii lub bez klucza dokumentu są pomijane, z ostrzeżeniem, które je zlicza.

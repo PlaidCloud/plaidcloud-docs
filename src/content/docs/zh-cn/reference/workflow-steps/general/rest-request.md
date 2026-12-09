@@ -24,7 +24,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 * **端点**——路径（有连接时）或完整 URL。不属于该连接自身主机的完整 URL 必须到达公共地址；请参阅[连接无法访问的地址](/zh-cn/guides/connections/create-connection/#连接无法访问的地址)。
 * **标头** / **查询参数**——带开关的名称/值行。
 * **正文**——请求负载（JSON、表单或原始内容）。
-* **发送测试请求** / **复制为 curl** / **从 curl 导入**——发出请求并在页面内查看响应；复制等效的 curl 命令（机密已隐藏）；或粘贴 curl 命令来填充方法、URL、标头和正文。
+* **发送测试请求** / **复制为 curl** / **从 curl 导入**——发出请求并在页面内查看响应；显示并复制等效的 curl 命令（机密已隐藏）；或粘贴 curl 命令来填充方法、URL、标头和正文。
 * **发送**——`One request`（默认），或 `One request per table row`，即针对驱动因素表逐行展开请求。
 
 在成功执行**发送测试请求**之前保存出站请求的更改，会要求确认。在逐行展开模式下，**测试第 1 行**是消除该警告的成功测试。
