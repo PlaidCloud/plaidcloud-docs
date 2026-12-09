@@ -416,6 +416,25 @@ Pour fournir des hiérarchies de segments à partir d'un fichier, choisissez le 
 | `segment_value_name` | Son nom. |
 | `parent_segment_value` | Son parent au sein du même segment. |
 
+### Ordre, affectation et référence
+
+Certains systèmes attribuent à chaque ligne du grand livre un ordre, une affectation ou une référence. Data Foundation les place dans des emplacements de segment nommés d'après leur contenu, à côté de vos autres catégories supplémentaires, sous forme de texte tel que le système le conserve.
+
+| Système | Placé dans les emplacements de segment | Également placé |
+|---|---|---|
+| SAP S/4HANA | **Internal order**, **Assignment** et **Référence** | L'élément OTP, dans `project` |
+| SAP ECC | **Internal order**, **Assignment** et **Référence** | L'élément OTP, dans `project` |
+| S/4HANA Cloud | **Segment** et **Référence** | |
+| QuickBooks Online | **Référence** | |
+| Sage 100 | **Référence** | |
+
+- Ce ne sont pas des codes : Data Foundation ne les met donc jamais en correspondance entre les sources, et un même texte dans deux systèmes n'est pas un conflit.
+- Un projet qui possède déjà l'un de ces systèmes reçoit les nouveaux emplacements lorsque l'opération **Charger** ou **Appliquer les modifications** qui met à jour ses workflows générés s'exécute. Consultez [Charger vos données](#charger-vos-données).
+- Seuls les mois qu'un chargement lit les renseignent. Les mois clôturés déjà chargés ne sont pas relus et restent donc vides : il n'y a pas de rattrapage. Les périodes ouvertes, la dernière période clôturée et les mois que vous ajoutez en augmentant **Mois d'historique** sont bien renseignés.
+- Si votre système SAP ne possède pas l'une de ces colonnes, le chargement se termine quand même. Ce champ est vide, la lecture émet un avertissement, et les contrôles de préparation affichent une mise en garde orange qui nomme chaque colonne manquante, comme `ACDOCA-AUFNR`, jusqu'à ce que SAP la possède. Les lignes du grand livre sont toujours chargées.
+- Si SAP n'indique pas quelles colonnes possède une table, ou si l'agent PlaidLink ne peut pas les lister, ces colonnes sont vides pour ce chargement et la mise en garde le précise. Lorsque SAP n'a donné aucune réponse, la lecture est répétée lors du prochain **Charger**, qui les renseigne. Lorsque l'agent ne peut pas lister les colonnes, mettez à jour l'agent et son package SAP.
+- La référence dans SAP S/4HANA est lue depuis `BKPF`, qui est facultative : si SAP la refuse, la **Référence** est vide et le chargement émet un avertissement. Consultez [Accès SAP S/4HANA pour Data Foundation](/fr/guides/connections/sap-s4hana-access-for-data-foundation/#ce-que-ladministrateur-sap-configure).
+
 ## Contrôles de préparation
 
 Ces contrôles constituent le détail sous les cinq garanties de **Résumé** ; consultez [Peut-on se fier aux chiffres ?](/fr/guides/projects/data-foundation-proof/).
@@ -790,6 +809,7 @@ Un fichier de balance générale peut comporter des colonnes de débit et de cr�
 | **Every account known** échoue | Ajoutez les comptes manquants au plan comptable dans l'ERP ou dans votre fichier, puis exécutez de nouveau **Charger**. |
 | **Every amount has a rate** échoue | La devise d'une entité n'a pas de taux vers la devise de reporting pour cette période, ou aucune devise de reporting unique n'a été trouvée. Ajoutez les taux dans un fichier **Taux de change**, vérifiez que la connexion peut lire les taux de change de l'ERP, ou définissez la variable de projet `reporting_currency`. Exécutez ensuite de nouveau **Charger**. |
 | **Every amount has a rate** fait l'objet d'une mise en garde | Des lignes de bilan, de stock ou de budget n'ont pas de taux de clôture, historique ou prévisionnel pour la période. Le compte de résultat n'est pas affecté. Ajoutez les taux, y compris des taux prévisionnels pour les mois budgétaires, puis exécutez de nouveau **Charger**. |
+| Une mise en garde orange indique que SAP n'a fourni aucune colonne, comme `ACDOCA-AUFNR` | Votre système SAP ne possède pas une colonne qui renseigne **Internal order**, **Assignment** ou **Référence**, ou SAP n'a pas répondu. Le chargement s'est terminé avec ce champ vide. Les mois clôturés ne sont pas renseignés plus tard. Consultez [Ordre, affectation et référence](#ordre-affectation-et-référence). |
 | **Codes mapped** échoue | Ouvrez **Questions** et répondez à chaque question. Les réponses s'appliquent lors de la prochaine opération **Charger** ou **Appliquer les modifications**. |
 | **One source for each key** échoue | Sous **Couverture des sources** sur **Résumé**, choisissez le mois et la source, cliquez sur **Enregistrer le choix**, puis sur **Appliquer les modifications**. |
 | Le contrôle intragroupe est rouge ou orange | Vérifiez les paires dans **Paires intragroupe**. Comptabilisez la partie manquante, ajoutez le partenaire commercial aux lignes, ou ajoutez le taux manquant. |

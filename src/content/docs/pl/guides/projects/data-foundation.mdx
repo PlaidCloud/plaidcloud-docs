@@ -416,6 +416,25 @@ Aby dostarczyć hierarchie segmentów z pliku, wybierz zbiór danych **Wartości
 | `segment_value_name` | Jej nazwa. |
 | `parent_segment_value` | Jej wartość nadrzędna w tym samym segmencie. |
 
+### Zlecenie, Przypisanie i Odwołanie
+
+Niektóre systemy nadają każdemu wierszowi księgi głównej zlecenie, przypisanie lub odwołanie. Data Foundation zapisuje je w miejscach segmentów nazwanych według tego, co zawierają, obok Twoich innych dodatkowych kategorii, jako tekst w takiej postaci, w jakiej przechowuje go system.
+
+| System | Trafia do miejsc segmentów | Trafia również |
+|---|---|---|
+| SAP S/4HANA | **Internal order**, **Assignment** i **Odwołanie** | Element WBS, w `project` |
+| SAP ECC | **Internal order**, **Assignment** i **Odwołanie** | Element WBS, w `project` |
+| S/4HANA Cloud | **Segment** i **Odwołanie** | |
+| QuickBooks Online | **Odwołanie** | |
+| Sage 100 | **Odwołanie** | |
+
+- To nie są kody, więc Data Foundation nigdy nie mapuje ich między źródłami: ten sam tekst w dwóch systemach nie jest konfliktem.
+- Projekt, który ma już jeden z tych systemów, dostaje nowe miejsca, gdy uruchomi się **Załaduj** lub **Zastosuj zmiany**, które aktualizuje jego wygenerowane przepływy pracy. Zobacz [Ładowanie danych](#ładowanie-danych).
+- Wypełniają je tylko miesiące odczytywane przez ładowanie. Zamknięte miesiące, które już załadowano, nie są odczytywane ponownie, więc pozostają puste: nie ma uzupełniania wstecz. Otwarte okresy, ostatni zamknięty okres i miesiące dodane przez zwiększenie **Miesiące historii** są wypełniane.
+- Jeśli w Twoim systemie SAP brakuje jednej z tych kolumn, ładowanie nadal się kończy. To pole jest puste, odczyt ostrzega, a sprawdzenia gotowości pokazują bursztynowe ostrzeżenie z nazwą każdej brakującej kolumny, na przykład `ACDOCA-AUFNR`, dopóki SAP jej nie ma. Wiersze księgi głównej są zawsze ładowane.
+- Jeśli SAP nie podaje, jakie kolumny ma tabela, lub agent PlaidLink nie może ich wylistować, te kolumny są puste w tym ładowaniu, a ostrzeżenie o tym informuje. Gdy SAP nie odpowiedział, odczyt jest powtarzany przy następnym **Załaduj**, które je wypełnia. Gdy agent nie może wylistować kolumn, zaktualizuj agenta i jego pakiet SAP.
+- Odwołanie w SAP S/4HANA jest odczytywane z `BKPF`, który jest opcjonalny: jeśli SAP go odrzuca, **Odwołanie** jest puste, a ładowanie ostrzega. Zobacz [Dostęp do SAP S/4HANA dla Data Foundation](/pl/guides/connections/sap-s4hana-access-for-data-foundation/#co-konfiguruje-administrator-sap).
+
 ## Sprawdzenia gotowości
 
 Te sprawdzenia stanowią szczegóły pod pięcioma gwarancjami na stronie **Podsumowanie**; zobacz [Czy liczbom można ufać?](/pl/guides/projects/data-foundation-proof/).
@@ -790,6 +809,7 @@ Plik zestawienia obrotów i sald może zawierać kolumny Wn i Ma, kolumnę salda
 | **Every account known** nie spełnia warunku | Dodaj brakujące konta do planu kont w systemie ERP lub w pliku i ponownie uruchom **Załaduj**. |
 | **Every amount has a rate** nie spełnia warunku | Waluta jednostki nie ma kursu do waluty raportowania dla tego okresu lub nie znaleziono jednej waluty raportowania. Dodaj kursy do pliku **Kursy walut**, sprawdź, czy połączenie może odczytywać kursy walutowe z systemu ERP, lub ustaw zmienną projektu `reporting_currency`. Następnie ponownie uruchom **Załaduj**. |
 | **Every amount has a rate** to ostrzeżenie | Wiersze bilansu, zapasów lub budżetu nie mają kursu zamknięcia, historycznego ani planowanego dla okresu. Nie ma to wpływu na rachunek zysków i strat. Dodaj kursy, w tym kursy planowane dla miesięcy budżetowych, i ponownie uruchom **Załaduj**. |
+| Bursztynowe ostrzeżenie mówi, że SAP nie podał kolumn, na przykład `ACDOCA-AUFNR` | W Twoim systemie SAP brakuje kolumny, która wypełnia **Internal order**, **Assignment** lub **Odwołanie**, albo SAP nie odpowiedział. Ładowanie zakończyło się z tym polem pustym. Zamknięte miesiące nie są wypełniane później. Zobacz [Zlecenie, Przypisanie i Odwołanie](#zlecenie-przypisanie-i-odwołanie). |
 | **Codes mapped** nie spełnia warunku | Otwórz **Pytania** i odpowiedz na każde pytanie. Odpowiedzi są stosowane przy następnym **Załaduj** lub **Zastosuj zmiany**. |
 | **One source for each key** nie spełnia warunku | W sekcji **Pokrycie źródeł** na stronie **Podsumowanie** wybierz miesiąc i źródło, kliknij **Zapisz wybór** i kliknij **Zastosuj zmiany**. |
 | Sprawdzenie rozliczeń wewnątrzgrupowych jest czerwone lub bursztynowe | Sprawdź pary w tabeli **Intercompany pairs**. Zaksięguj brakującą stronę, dodaj partnera handlowego do pozycji lub dodaj brakujący kurs. |
