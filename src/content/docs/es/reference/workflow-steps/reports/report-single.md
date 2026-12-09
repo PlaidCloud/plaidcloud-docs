@@ -42,6 +42,10 @@ Una plantilla no puede ejecutar código, escribir un archivo ni leer una entidad
 
 Quítelos de la plantilla para eliminar la advertencia.
 
+## Cuando la ejecución se detiene antes de tiempo
+
+Cuando la ejecución del paso se detiene antes de terminar y vuelve a detenerse al reintentarla, por ejemplo porque se quedó sin memoria, el error indica el motivo, como en [Reports Batch](/es/reference/workflow-steps/reports/reports-batch/#cuando-falla-una-fila).
+
 
 ## Ejemplos
 

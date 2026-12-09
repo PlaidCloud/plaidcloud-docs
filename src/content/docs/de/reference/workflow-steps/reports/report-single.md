@@ -43,6 +43,11 @@ Eine Vorlage kann weder Code ausführen noch eine Datei schreiben noch eine exte
 Entfernen Sie sie aus der Vorlage, um die Warnung zu beseitigen.
 
 
+## Wenn die Ausführung vorzeitig endet
+
+Endet die Ausführung des Schritts, bevor sie abgeschlossen ist, und endet auch beim erneuten Versuch vorzeitig, etwa weil der Arbeitsspeicher nicht ausreichte, nennt der Fehler den Grund, wie bei [Reports Batch](/de/reference/workflow-steps/reports/reports-batch/#wenn-eine-zeile-fehlschlägt).
+
+
 ## Beispiele
 
 Noch keine Beispiele ...

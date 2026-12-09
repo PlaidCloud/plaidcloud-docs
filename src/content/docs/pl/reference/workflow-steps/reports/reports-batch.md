@@ -37,6 +37,13 @@ Szablon nie może uruchamiać kodu, zapisywać plików ani odczytywać zewnętrz
 Gdy tabela źródłowa partii nie ma wierszy, krok kończy się powodzeniem z ostrzeżeniem wskazującym tabelę partii, a żadne raporty nie są tworzone.
 
 
+## Gdy wiersz się nie powiedzie
+
+Wiersz, którego raport się nie powiedzie, nie przerywa renderowania plików PDF przez pozostałe wiersze. Krok kończy się wtedy błędem, który wymienia każdy wiersz, który się nie powiódł, podając jego numer, nazwę pliku, jeśli można ją zbudować, i przyczynę, jak w *1 report rows not rendered: row 3 (…): …; 2 report rows not rendered: row 14 (…): …; row 39 (…): …*. Krok renderuje partię w częściach, a każda liczba w błędzie dotyczy jednej części, a nie całej partii. Wiersze są numerowane od 0, w kolejności, w jakiej krok odczytuje tabelę partii. Długi błąd może zostać skrócony, więc nie musi wymieniać każdego wiersza, który się nie powiódł.
+
+Gdy część uruchomienia zatrzyma się przed zakończeniem i zatrzyma się ponownie przy ponownej próbie, na przykład z powodu braku pamięci lub niemożności uruchomienia, błąd podaje tę przyczynę, a przy braku pamięci także limit pamięci. Podaje też, ile wierszy ta część uruchomienia renderowała, oraz do trzech pierwszych z ich numerów. Niektóre z tych wierszy mogą już mieć swój plik PDF.
+
+
 ## Przykłady
 
 Brak przykładów...

@@ -42,6 +42,10 @@ Um modelo não pode executar código, gravar um arquivo nem ler uma entidade ext
 
 Remova-os do modelo para eliminar o aviso.
 
+## Quando a Execução É Interrompida Antes do Fim
+
+Quando a execução da etapa é interrompida antes de terminar e é interrompida de novo quando é repetida, por exemplo porque ficou sem memória, o erro informa o motivo, como em [Reports Batch](/pt-br/reference/workflow-steps/reports/reports-batch/#quando-uma-linha-falha).
+
 
 ## Exemplos
 
