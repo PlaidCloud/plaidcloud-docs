@@ -44,7 +44,7 @@ Retirez-les du modèle pour faire disparaître l'avertissement.
 
 ## Quand l'exécution s'arrête avant la fin
 
-Lorsque l'exécution de l'étape s'arrête avant la fin, par exemple parce qu'elle a manqué de mémoire, l'erreur en donne la raison, comme pour [Reports Batch](/fr/reference/workflow-steps/reports/reports-batch/#quand-une-ligne-échoue) (étape).
+Lorsque l'exécution de l'étape s'arrête avant la fin et s'arrête de nouveau lors d'une nouvelle tentative, par exemple parce qu'elle a manqué de mémoire, l'erreur en donne la raison, comme pour [Reports Batch](/fr/reference/workflow-steps/reports/reports-batch/#quand-une-ligne-échoue) (étape).
 
 
 ## Exemples

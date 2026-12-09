@@ -44,7 +44,7 @@ RML 템플릿은 레이아웃(페이지 크기, 글꼴, 고정 텍스트, 테이
 
 ## 실행이 일찍 중단될 때
 
-메모리 부족 등으로 단계의 실행이 끝나기 전에 중단되면, [Reports Batch](/ko/reference/workflow-steps/reports/reports-batch/#행이-실패할-때)와 마찬가지로 오류가 그 사유를 알려 줍니다.
+단계의 실행이 끝나기 전에 중단되고 다시 시도해도 다시 중단되면(예: 메모리 부족), [Reports Batch](/ko/reference/workflow-steps/reports/reports-batch/#행이-실패할-때)와 마찬가지로 오류가 그 사유를 알려 줍니다.
 
 
 ## 예제

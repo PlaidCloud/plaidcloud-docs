@@ -44,7 +44,7 @@ RML 模板定义布局（页面大小、字体、固定文本、表的位置）�
 
 ## 运行提前停止时
 
-当步骤的运行在完成前停止时，例如内存不足，错误会给出原因，与 [Reports Batch 步骤](/zh-cn/reference/workflow-steps/reports/reports-batch/#行失败时)相同。
+当步骤的运行在完成前停止，且重试后再次停止时，例如内存不足，错误会给出原因，与 [Reports Batch 步骤](/zh-cn/reference/workflow-steps/reports/reports-batch/#行失败时)相同。
 
 
 ## 示例
