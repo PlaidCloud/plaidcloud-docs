@@ -37,6 +37,13 @@ Um modelo não pode executar código, gravar um arquivo nem ler uma entidade ext
 Quando a tabela de origem do lote não tem linhas, a etapa termina com sucesso, com um aviso que nomeia a tabela do lote, e nenhum relatório é produzido.
 
 
+## Quando uma Linha Falha
+
+Uma linha cujo relatório falha não impede que as outras linhas renderizem seus PDFs. A etapa então termina com um erro que começa informando quantas linhas não foram renderizadas e nomeia cada linha com falha pelo número da linha, pelo nome do arquivo e pelo motivo, como em *2 report rows not rendered: row 14 (…): …*. As linhas são numeradas a partir de 0, na ordem em que a etapa lê a tabela do lote. Um erro longo pode ser cortado, então talvez ele não nomeie todas as linhas com falha.
+
+Quando parte da execução é interrompida antes de terminar, por exemplo porque ficou sem memória, foi removida ou não conseguiu iniciar, o erro informa esse motivo, com o limite de memória quando ficou sem memória. Ele também diz quantas linhas essa parte da execução estava renderizando e informa o primeiro número dessas linhas. Algumas dessas linhas podem já ter o PDF.
+
+
 ## Exemplos
 
 Ainda não há exemplos...

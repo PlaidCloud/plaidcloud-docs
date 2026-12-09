@@ -36,6 +36,12 @@ Una plantilla no puede ejecutar código, escribir un archivo ni leer una entidad
 
 Cuando la tabla de origen del lote no tiene filas, el paso finaliza correctamente con una advertencia que nombra la tabla del lote, y no se produce ningún informe.
 
+## Cuando falla una fila
+
+Una fila cuyo informe falla no impide que las demás filas generen sus PDF. Después, el paso finaliza con un error que empieza indicando cuántas filas no se generaron y nombra cada fila fallida por su número de fila, su nombre de archivo y el motivo, como en *2 report rows not rendered: row 14 (…): …*. Las filas se numeran desde 0, en el orden en que el paso lee la tabla del lote. Un error largo puede cortarse, por lo que es posible que no nombre todas las filas fallidas.
+
+Cuando una parte de la ejecución se detiene antes de terminar, por ejemplo porque se quedó sin memoria, fue expulsada o no pudo iniciarse, el error indica ese motivo, junto con el límite de memoria cuando se quedó sin memoria. También indica cuántas filas estaba generando esa parte de la ejecución y da el primero de sus números de fila. Es posible que algunas de esas filas ya tengan su PDF.
+
 
 ## Ejemplos
 

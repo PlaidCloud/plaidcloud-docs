@@ -37,6 +37,13 @@ Eine Vorlage kann weder Code ausführen noch eine Datei schreiben noch eine exte
 Hat die Stapelquelltabelle keine Zeilen, wird der Schritt erfolgreich mit einer Warnung beendet, die die Stapeltabelle nennt, und es werden keine Berichte erzeugt.
 
 
+## Wenn eine Zeile fehlschlägt
+
+Schlägt der Bericht einer Zeile fehl, hindert das die übrigen Zeilen nicht daran, ihre PDFs zu rendern. Der Schritt endet dann mit einem Fehler, der damit beginnt, wie viele Zeilen nicht gerendert wurden, und jede fehlgeschlagene Zeile mit ihrer Zeilennummer, ihrem Dateinamen und dem Grund nennt, etwa so: *2 report rows not rendered: row 14 (…): …*. Die Zeilen sind ab 0 nummeriert, in der Reihenfolge, in der der Schritt die Stapeltabelle liest. Ein langer Fehler kann gekürzt werden und nennt dann möglicherweise nicht jede fehlgeschlagene Zeile.
+
+Endet ein Teil der Ausführung, bevor er abgeschlossen ist, etwa weil der Arbeitsspeicher nicht ausreichte, der Teil verdrängt wurde oder nicht starten konnte, nennt der Fehler diesen Grund, bei zu wenig Arbeitsspeicher mit dem Speicherlimit. Er sagt außerdem, wie viele Zeilen dieser Teil der Ausführung gerade renderte, und nennt die Nummer der ersten davon. Für einige dieser Zeilen kann das PDF bereits vorliegen.
+
+
 ## Beispiele
 
 Noch keine Beispiele ...

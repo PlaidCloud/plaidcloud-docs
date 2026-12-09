@@ -36,6 +36,12 @@ Um modelo não consegue executar código, escrever um ficheiro nem ler uma entid
 
 Quando a tabela de origem do lote não tem linhas, o passo termina com êxito com um aviso que indica a tabela do lote, e não é produzido nenhum relatório.
 
+## Quando uma linha falha
+
+Uma linha cujo relatório falha não impede as outras linhas de gerarem os respetivos PDF. O passo termina então com um erro que começa por indicar quantas linhas não foram geradas e identifica cada linha falhada pelo número da linha, pelo nome do ficheiro e pelo motivo, como em *2 report rows not rendered: row 14 (…): …*. As linhas são numeradas a partir de 0, pela ordem em que o passo lê a tabela do lote. Um erro longo pode ser truncado, pelo que pode não identificar todas as linhas falhadas.
+
+Quando parte da execução para antes de terminar, por exemplo por ficar sem memória, ser removida ou não conseguir iniciar-se, o erro indica esse motivo, com o limite de memória quando ficou sem memória. Indica também quantas linhas essa parte da execução estava a gerar e o primeiro dos respetivos números de linha. Algumas dessas linhas podem já ter o respetivo PDF.
+
 
 ## Exemplos
 

@@ -35,6 +35,12 @@ Un modèle ne peut pas exécuter de code, écrire un fichier ni lire une entité
 
 Lorsque la table source du lot ne contient aucune ligne, l'étape se termine avec succès et affiche un avertissement qui nomme la table du lot ; aucun rapport n'est produit.
 
+## Quand une ligne échoue
+
+Une ligne dont le rapport échoue n'empêche pas les autres lignes de produire leur PDF. L'étape se termine ensuite par une erreur qui commence par le nombre de lignes non produites et nomme chaque ligne en échec par son numéro de ligne, son nom de fichier et la raison, comme dans *2 report rows not rendered: row 14 (…): …*. Les lignes sont numérotées à partir de 0, dans l'ordre où l'étape lit la table du lot. Une erreur longue peut être tronquée : elle ne nomme alors pas forcément toutes les lignes en échec.
+
+Lorsqu'une partie de l'exécution s'arrête avant la fin, par exemple parce qu'elle a manqué de mémoire, a été évincée ou n'a pas pu démarrer, l'erreur en donne la raison, avec la limite de mémoire en cas de manque de mémoire. Elle indique aussi combien de lignes cette partie de l'exécution produisait et donne le premier de leurs numéros de ligne. Certaines de ces lignes peuvent déjà avoir leur PDF.
+
 
 ## Exemples
 
