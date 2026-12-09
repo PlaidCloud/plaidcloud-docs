@@ -43,7 +43,7 @@ Um modelo não consegue executar código, escrever um ficheiro nem ler uma entid
 Remova-os do modelo para eliminar o aviso.
 
 
-## Quando a Execução Para Antes de Terminar
+## Quando a execução para antes de terminar
 
 Quando a execução do passo para antes de terminar e volta a parar quando é repetida, por exemplo por ficar sem memória, o erro indica o motivo, tal como em [Reports Batch](/pt-pt/reference/workflow-steps/reports/reports-batch/#quando-uma-linha-falha).
 
