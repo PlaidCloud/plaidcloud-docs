@@ -44,7 +44,7 @@ Remove them from the template to clear the warning.
 
 ## When the Run Stops Early
 
-When the step's run stops before it finishes, for example because it ran out of memory, the error gives the reason, as for [Reports Batch](/reference/workflow-steps/reports/reports-batch/#when-a-row-fails).
+When the step's run stops before it finishes and stops again when it's retried, for example because it ran out of memory, the error gives the reason, as for [Reports Batch](/reference/workflow-steps/reports/reports-batch/#when-a-row-fails).
 
 
 ## Examples

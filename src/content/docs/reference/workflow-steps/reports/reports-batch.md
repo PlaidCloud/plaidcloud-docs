@@ -38,9 +38,9 @@ When the batch source table has no rows, the step finishes successfully with a w
 
 ## When a Row Fails
 
-A row whose report fails doesn't stop the other rows from rendering their PDFs. The step then finishes with an error that names each failed row by its row number, its filename and the reason, as in *2 report rows not rendered: row 14 (…): …; 1 report rows not rendered: row 3 (…): …*. The step renders the batch in parts, and each count in the error covers one part, not the whole batch. Rows are numbered from 0, in the order the step reads the batch table. A long error can be cut short, so it may not name every failed row.
+A row whose report fails doesn't stop the other rows from rendering their PDFs. The step then finishes with an error that names each failed row by its row number, its filename where it can be built, and the reason, as in *1 report rows not rendered: row 3 (…): …; 2 report rows not rendered: row 14 (…): …; row 39 (…): …*. The step renders the batch in parts, and each count in the error covers one part, not the whole batch. Rows are numbered from 0, in the order the step reads the batch table. A long error can be cut short, so it may not name every failed row.
 
-When part of the run stops before it finishes, for example because it ran out of memory, was evicted or couldn't start, the error gives that reason, with the memory limit when it ran out of memory. It also says how many rows that part of the run was rendering and gives up to the first three of their row numbers. Some of those rows may already have their PDF.
+When part of the run stops before it finishes and stops again when it's retried, for example because it ran out of memory or couldn't start, the error gives that reason, with the memory limit when it ran out of memory. It also says how many rows that part of the run was rendering and gives up to the first three of their row numbers. Some of those rows may already have their PDF.
 
 
 ## Examples
