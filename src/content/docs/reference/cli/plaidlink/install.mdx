@@ -9,7 +9,7 @@ import { Aside } from '@astrojs/starlight/components';
 
 ## Download the Agent
 
-Download the Windows agent from `https://storage.googleapis.com/plaidcloud-cdn/agent/PlaidLink-win-<version>.zip`, with the version you've been asked to install in place of `<version>`, for example `1.2.37`. The file of the same name with `.sha256` added holds the archive's SHA-256 checksum. Releases before 1.2.37 may have none.
+Download the Windows agent from `https://storage.googleapis.com/plaidcloud-cdn/agent/PlaidLink-win-<version>.zip`, with the version you've been asked to install in place of `<version>`, for example `1.2.38`. The file of the same name with `.sha256` added holds the archive's SHA-256 checksum. Releases before 1.2.37 may have none.
 
 ## Extract the Agent
 
@@ -21,13 +21,13 @@ C:\Users\<Username here>\src\plaidlink
 
 ## Enrol From a Setup Link
 
-When a PlaidCloud user sends you a Data Foundation [setup link](/guides/projects/data-foundation/#on-the-setup-link), enrol the agent instead of creating the configuration file by hand. Enrolling needs PlaidLink 1.2.37 or later. On the setup page, click **Show enrolment code**. Then, in the agent's install directory, from an administrator command prompt, run the Windows command the page shows:
+When a PlaidCloud user sends you a Data Foundation [setup link](/guides/projects/data-foundation/#on-the-setup-link), enrol the agent instead of creating the configuration file by hand. On Windows, enrolling needs PlaidLink 1.2.38 or later: the `enrol` command of 1.2.37 stops with a request to run as administrator even when you are. On the setup page, click **Show enrolment code**. Then, in the agent's install directory, from an administrator command prompt, run the Windows command the page shows:
 
 ```bash
 PlaidLink.exe enrol <host>
 ```
 
-`<host>` is the host name the setup page shows, without `https://` or a path. The command asks for the enrolment code and doesn't show it as you type. It writes the agent's environment to `%ProgramData%\plaidcloud\config.yaml` and keeps any other environment already there. Then install the agent's service, or restart it if it's running.
+`<host>` is the host name the setup page shows, without `https://` or a path. The command asks for the enrolment code and doesn't show it as you type. It writes the agent's environment to `%ProgramData%\plaidcloud\config.yaml` and keeps any other environment already there. Then it restarts the `PlaidCloud Agent` service, so the agent starts with the new configuration. If the service isn't installed yet, the command says to run `PlaidLink.exe install`, and the install starts the service. If the command can't start the service, it says to start it in the service manager. You can enrol before or after you [install the service](#install-the-agents-service).
 
 A code works once. If the command can't read or write `config.yaml`, it stops before using the code. If it says the code isn't valid or has expired, show a new code on the setup page and run the command again. Once the agent is enrolled, the page gives no new code: for another server, ask for a new link.
 
@@ -35,19 +35,25 @@ A code works once. If the command can't read or write `config.yaml`, it stops be
 
 <Aside>If you are upgrading from a past version of the agent, or you enrolled it from a setup link, the configuration file is already in place, and this step can be skipped</Aside>
 
-Copy the `config-dist.yaml` file in the agent's directory to `%ProgramData\plaidcloud\`, and rename this copy `config.yaml`
+Copy the `config-dist.yaml` file from the `_internal` folder in the agent's install directory to `%ProgramData%\plaidcloud\`, and rename this copy `config.yaml`
 
 *(Edit this configuration with the values retrieved from PlaidCloud)*
 
+Save `config.yaml` as UTF-8, with or without a byte order mark, or in the Windows code page. If the agent can't read the file, its error names the file, and for invalid YAML the line and column. The service reads `config.yaml` only when it starts, so restart the service after you change it.
+
 ## Install the Agent's Service
 
-Run the `install_windows_service.bat` file in the agent's install directory OR
+Run the `install_windows_service.bat` file in the agent's install directory, next to `PlaidLink.exe`. If the prompt isn't elevated, it asks for administrator permission, and ends by saying whether the service was registered.
 
-From an administrator command prompt, navigate to the agent's install directory and run:
+Or, from an administrator command prompt, navigate to the agent's install directory and run:
 
 ```bash
 .\PlaidLink.exe install
 ```
+
+Installing registers the `PlaidCloud Agent` service to start automatically, with a delayed start, so it starts again after a reboot. To choose another start type, put `--startup` before `install`, for example `.\PlaidLink.exe --startup manual install`. Installing needs neither a working `config.yaml` nor a reachable PlaidCloud.
+
+If `config.yaml` already has an enabled environment, for example because you enrolled first, the install starts the service. If it doesn't, the install says to run `PlaidLink.exe enrol <host>` from the setup page, and enrolling starts the service.
 
 ## Running the Agent
 
@@ -55,7 +61,7 @@ From an administrator command prompt, navigate to the agent's install directory 
 
 Type **`Services`** into Windows' search bar and open the service manager. In the list of services, find **`PlaidCloud Agent`**.
 
-Right-click the service and select **"Start"** to start the agent.
+Once the agent is enrolled and installed with the default start type, the service is running and starts again after a reboot, with a delayed start. If PlaidCloud can't be reached when it starts, the service stops; start it again once the network is up. If it isn't running, right-click the service and select **"Start"** to start it. If the service stops, Event Viewer > Windows Logs > Application says why.
 
 ## Freezing Updates
 
