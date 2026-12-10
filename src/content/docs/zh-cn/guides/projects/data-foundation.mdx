@@ -300,7 +300,7 @@ ERP 通过其 PlaidCloud 连接接入，因此总账、试算平衡表、主数�
 
 ## 跨源映射代码
 
-两个系统可能用相同的代码表示不同的事物，也可能用不同的代码表示同一事物。当您添加的系统与已连接的系统存在代码重叠时，Data Foundation 会按主题各询问一个问题，而不是按代码逐一询问，例如 **Does SAP ECC use the same account codes as NetSuite?** 它会针对科目、部门、利润中心、站点、产品、客户以及每个额外类别提出此类问题。
+两个系统可能用相同的代码表示不同的事物，也可能用不同的代码表示同一事物。当您添加的系统与已连接的系统存在代码重叠时，Data Foundation 会按主题各询问一个问题，而不是按代码逐一询问，例如 **Does SAP ECC use the same account codes as NetSuite?** 它会针对科目、部门、利润中心、站点、产品、客户以及订单、分配或参考号以外的每个额外类别提出此类问题。
 
 每个问题都会在**问题**页面上等待，附有 Weave 的建议答案及其依据（例如共用代码中有多少个名称相同），并说明在您回答之前有多少行被暂扣。回答 **Same codes as** 另一个系统，或 **Different codes from** 该系统。
 
@@ -415,6 +415,25 @@ ERP 通过其 PlaidCloud 连接接入，因此总账、试算平衡表、主数�
 | `segment_value` | 该值，与总账、销售和预算明细行所带的值一致。 |
 | `segment_value_name` | 其名称。 |
 | `parent_segment_value` | 同一分部内的父级值。 |
+
+### 订单、分配与参考号
+
+部分系统会为每条总账明细行提供订单、分配或参考号。Data Foundation 将它们放入以其内容命名的分部槽位，与您的其他额外类别并列，并按系统保存的原样作为文本。如果没有空闲的额外类别，则该字段会被省略。
+
+| 系统 | 放入的分部槽位 | 另外放入 |
+|---|---|---|
+| SAP S/4HANA | **Internal order**、**Assignment** 和**Reference** | WBS 元素的内部编号，放在 `project` 中 |
+| SAP ECC | **Internal order**、**Assignment** 和**Reference** | WBS 元素的内部编号，放在 `project` 中 |
+| SAP S/4HANA Cloud | **Reference** | |
+| QuickBooks Online | **Reference** | |
+| Sage 100 | **Reference** | |
+
+- 它们不是代码，因此 Data Foundation 从不在各源之间映射它们：两个系统中相同的文本不算冲突。
+- 已有其中某个系统的项目，会在更新其生成的工作流的**加载**或**应用更改**运行时获得新的槽位。请参阅[加载您的数据](#加载您的数据)。
+- 只有加载读取的月份才会填充它们。已加载的已结账月份不会再次读取，因此保持为空：不会回填。未结账期间、最近一个已结账期间以及通过提高**历史月数**而添加的月份会被填充。
+- 如果您的 SAP 系统缺少其中某一列，加载仍会完成。该字段为空，读取会给出警告，就绪状态检查会显示一条琥珀色提醒，指明每个缺失的列（例如 `ACDOCA-AUFNR`），直到 SAP 提供该列。总账明细行始终会加载。
+- 如果 SAP 没有说明某个表有哪些列，或 PlaidLink 代理无法列出这些列，则这些列在该次加载中为空，提醒中会注明这一点，并在 SAP 没有给出答复时将该列标记为 *(unanswered)*。该读取会在下一次**加载**时重复，一旦 SAP 给出答复，就会填充这些列。当代理无法列出列时，请更新代理及其 SAP 包。
+- SAP S/4HANA 中的参考号读取自 `BKPF`，该表是可选的：如果 SAP 拒绝读取，**Reference**为空，加载会给出警告。请参阅 [Data Foundation 的 SAP S/4HANA 访问设置](/zh-cn/guides/connections/sap-s4hana-access-for-data-foundation/#sap-管理员需要设置的内容)。
 
 ## 就绪状态检查
 
@@ -790,6 +809,7 @@ Foundation 项目自带[项目元素](/zh-cn/guides/projects/data-model/)，用�
 | **Every account known** 未通过 | 将缺失的科目添加到 ERP 或您文件中的会计科目表，然后再次运行**加载**。 |
 | **Every amount has a rate** 未通过 | 某个实体的货币在该期间没有折算为报告货币的汇率，或未找到唯一的报告货币。请将汇率添加到**汇率**文件中，检查连接能否读取 ERP 的汇率，或设置项目变量 `reporting_currency`。然后再次运行**加载**。 |
 | **Every amount has a rate** 为提醒 | 资产负债表、库存或预算行在该期间没有期末、历史或计划汇率。损益表不受影响。请添加汇率（包括预算月份的计划汇率），然后再次运行**加载**。 |
+| 琥珀色提醒显示为 *SAP gave no `ACDOCA-AUFNR`…, so those columns land blank* | 您的 SAP 系统缺少该列，SAP 没有答复，或 PlaidLink 代理无法列出该表的列。加载已完成，该字段为空。如果 SAP 没有答复，下一次**加载**会重复读取，并在 SAP 给出答复后填充它。如果代理无法列出列，请更新代理及其 SAP 包。请参阅[订单、分配与参考号](#订单分配与参考号)。 |
 | **Codes mapped** 未通过 | 打开**问题**并回答每个问题。回答在下一次**加载**或**应用更改**时生效。 |
 | **One source for each key** 未通过 | 在**摘要**上的**数据源覆盖范围**下，选择月份和源，点击**保存选择**，然后点击**应用更改**。 |
 | 集团内部往来检查为红色或琥珀色 | 检查 **Intercompany pairs** 中的各对交易。记录缺失的一方，为明细行添加交易伙伴，或补充缺失的汇率。 |

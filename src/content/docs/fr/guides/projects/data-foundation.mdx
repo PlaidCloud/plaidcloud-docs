@@ -300,7 +300,7 @@ Le contrôle **Every entity known** signale toute ligne dont l'entité ne figure
 
 ## Mettre en correspondance les codes entre les sources
 
-Deux systèmes peuvent utiliser le même code pour des choses différentes, ou des codes différents pour la même chose. Lorsque vous ajoutez un système dont les codes recoupent ceux d'un système déjà connecté, Data Foundation pose une question par sujet plutôt qu'une par code, par exemple **Does SAP ECC use the same account codes as NetSuite?** Il pose cette question pour les comptes, les départements, les centres de profit, les sites, les produits, les clients et chaque catégorie supplémentaire.
+Deux systèmes peuvent utiliser le même code pour des choses différentes, ou des codes différents pour la même chose. Lorsque vous ajoutez un système dont les codes recoupent ceux d'un système déjà connecté, Data Foundation pose une question par sujet plutôt qu'une par code, par exemple **Does SAP ECC use the same account codes as NetSuite?** Il pose cette question pour les comptes, les départements, les centres de profit, les sites, les produits, les clients et chaque catégorie supplémentaire autre qu'un ordre, une affectation ou une référence.
 
 Chaque question attend sur la page **Questions** avec la réponse suggérée par Weave et les éléments qui la justifient, comme le nombre de codes partagés qui portent le même nom, et indique combien de lignes sont retenues jusqu'à votre réponse. Répondez **Same codes as** l'autre système ou **Different codes from** celui-ci.
 
@@ -415,6 +415,25 @@ Pour fournir des hiérarchies de segments à partir d'un fichier, choisissez le 
 | `segment_value` | La valeur, telle que la portent les lignes du grand livre, des ventes et du budget. |
 | `segment_value_name` | Son nom. |
 | `parent_segment_value` | Son parent au sein du même segment. |
+
+### Ordre, affectation et référence
+
+Certains systèmes attribuent à chaque ligne du grand livre un ordre, une affectation ou une référence. Data Foundation les place dans des emplacements de segment nommés d'après leur contenu, à côté de vos autres catégories supplémentaires, sous forme de texte tel que le système le conserve. Si aucune catégorie supplémentaire n'est libre, un champ est omis.
+
+| Système | Placé dans les emplacements de segment | Également placé |
+|---|---|---|
+| SAP S/4HANA | **Internal order**, **Assignment** et **Reference** | Le numéro interne de l'élément OTP, dans `project` |
+| SAP ECC | **Internal order**, **Assignment** et **Reference** | Le numéro interne de l'élément OTP, dans `project` |
+| SAP S/4HANA Cloud | **Reference** | |
+| QuickBooks Online | **Reference** | |
+| Sage 100 | **Reference** | |
+
+- Ce ne sont pas des codes : Data Foundation ne les met donc jamais en correspondance entre les sources, et un même texte dans deux systèmes n'est pas un conflit.
+- Un projet qui possède déjà l'un de ces systèmes reçoit les nouveaux emplacements lorsque l'opération **Charger** ou **Appliquer les modifications** qui met à jour ses workflows générés s'exécute. Consultez [Charger vos données](#charger-vos-données).
+- Seuls les mois qu'un chargement lit les renseignent. Les mois clôturés déjà chargés ne sont pas relus et restent donc vides : il n'y a pas de rattrapage. Les périodes ouvertes, la dernière période clôturée et les mois que vous ajoutez en augmentant **Mois d'historique** sont bien renseignés.
+- Si votre système SAP ne possède pas l'une de ces colonnes, le chargement se termine quand même. Ce champ est vide, la lecture émet un avertissement, et les contrôles de préparation affichent une mise en garde orange qui nomme chaque colonne manquante, comme `ACDOCA-AUFNR`, jusqu'à ce que SAP la possède. Les lignes du grand livre sont toujours chargées.
+- Si SAP n'indique pas quelles colonnes possède une table, ou si l'agent PlaidLink ne peut pas les lister, ces colonnes sont vides pour ce chargement et la mise en garde le précise, en marquant une colonne *(unanswered)* lorsque SAP n'a donné aucune réponse. Cette lecture est répétée lors du prochain **Charger**, qui renseigne les colonnes une fois que SAP a répondu. Lorsque l'agent ne peut pas lister les colonnes, mettez à jour l'agent et son package SAP.
+- La référence dans SAP S/4HANA est lue depuis `BKPF`, qui est facultative : si SAP la refuse, la **Reference** est vide et le chargement émet un avertissement. Consultez [Accès à SAP S/4HANA pour Data Foundation](/fr/guides/connections/sap-s4hana-access-for-data-foundation/#ce-que-ladministrateur-sap-configure).
 
 ## Contrôles de préparation
 
@@ -790,6 +809,7 @@ Un fichier de balance générale peut comporter des colonnes de débit et de cr�
 | **Every account known** échoue | Ajoutez les comptes manquants au plan comptable dans l'ERP ou dans votre fichier, puis exécutez de nouveau **Charger**. |
 | **Every amount has a rate** échoue | La devise d'une entité n'a pas de taux vers la devise de reporting pour cette période, ou aucune devise de reporting unique n'a été trouvée. Ajoutez les taux dans un fichier **Taux de change**, vérifiez que la connexion peut lire les taux de change de l'ERP, ou définissez la variable de projet `reporting_currency`. Exécutez ensuite de nouveau **Charger**. |
 | **Every amount has a rate** fait l'objet d'une mise en garde | Des lignes de bilan, de stock ou de budget n'ont pas de taux de clôture, historique ou prévisionnel pour la période. Le compte de résultat n'est pas affecté. Ajoutez les taux, y compris des taux prévisionnels pour les mois budgétaires, puis exécutez de nouveau **Charger**. |
+| Une mise en garde orange indique *SAP gave no `ACDOCA-AUFNR`…, so those columns land blank* | Votre système SAP ne possède pas la colonne, SAP n'a pas répondu, ou l'agent PlaidLink ne peut pas lister les colonnes de la table. Le chargement s'est terminé avec ce champ vide. Si SAP n'a pas répondu, le prochain **Charger** relit la table et la renseigne une fois que SAP a répondu. Si l'agent ne peut pas lister les colonnes, mettez à jour l'agent et son package SAP. Consultez [Ordre, affectation et référence](#ordre-affectation-et-référence). |
 | **Codes mapped** échoue | Ouvrez **Questions** et répondez à chaque question. Les réponses s'appliquent lors de la prochaine opération **Charger** ou **Appliquer les modifications**. |
 | **One source for each key** échoue | Sous **Couverture des sources** sur **Résumé**, choisissez le mois et la source, cliquez sur **Enregistrer le choix**, puis sur **Appliquer les modifications**. |
 | Le contrôle intragroupe est rouge ou orange | Vérifiez les paires dans **Paires intragroupe**. Comptabilisez la partie manquante, ajoutez le partenaire commercial aux lignes, ou ajoutez le taux manquant. |

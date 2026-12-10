@@ -300,7 +300,7 @@ A verificação **Every entity known** sinaliza qualquer linha cuja entidade nã
 
 ## Mapear códigos entre origens
 
-Dois sistemas podem usar o mesmo código para coisas diferentes, ou códigos diferentes para a mesma coisa. Quando você adiciona um sistema cujos códigos se sobrepõem aos de um sistema já conectado, o Data Foundation faz uma pergunta por assunto em vez de uma por código, por exemplo **Does SAP ECC use the same account codes as NetSuite?** Ele pergunta isso para contas, departamentos, centros de lucro, locais, produtos, clientes e cada categoria adicional.
+Dois sistemas podem usar o mesmo código para coisas diferentes, ou códigos diferentes para a mesma coisa. Quando você adiciona um sistema cujos códigos se sobrepõem aos de um sistema já conectado, o Data Foundation faz uma pergunta por assunto em vez de uma por código, por exemplo **Does SAP ECC use the same account codes as NetSuite?** Ele pergunta isso para contas, departamentos, centros de lucro, locais, produtos, clientes e cada categoria adicional que não seja um pedido, uma atribuição ou uma referência.
 
 Cada pergunta fica aguardando na página **Perguntas** com a resposta sugerida pelo Weave e as evidências que a sustentam, como quantos dos códigos compartilhados têm o mesmo nome, e informa quantas linhas ficam retidas até você responder. Responda **Same codes as** o outro sistema ou **Different codes from** ele.
 
@@ -415,6 +415,25 @@ Para fornecer hierarquias de segmento a partir de um arquivo, escolha o dataset 
 | `segment_value` | O valor, como as linhas de razão geral, vendas e orçamento o registram. |
 | `segment_value_name` | O nome dele. |
 | `parent_segment_value` | O pai dele dentro do mesmo segmento. |
+
+### Pedido, Atribuição e Referência
+
+Alguns sistemas dão a cada linha do razão geral um pedido, uma atribuição ou uma referência. O Data Foundation os grava em posições de segmento nomeadas conforme o que contêm, ao lado das suas outras categorias adicionais, como texto, do jeito que o sistema o mantém. Se nenhuma categoria adicional estiver livre, um campo fica de fora.
+
+| Sistema | Gravado em posições de segmento | Também grava |
+|---|---|---|
+| SAP S/4HANA | **Internal order**, **Assignment** e **Reference** | O número interno do elemento WBS, em `project` |
+| SAP ECC | **Internal order**, **Assignment** e **Reference** | O número interno do elemento WBS, em `project` |
+| SAP S/4HANA Cloud | **Reference** | |
+| QuickBooks Online | **Reference** | |
+| Sage 100 | **Reference** | |
+
+- Eles não são códigos, então o Data Foundation nunca os mapeia entre origens: o mesmo texto em dois sistemas não é um conflito.
+- Um projeto que já tem um desses sistemas recebe as novas posições quando o **Carregar** ou **Aplicar alterações** que atualiza os fluxos de trabalho gerados dele é executado. Consulte [Carregar seus dados](#carregar-seus-dados).
+- Só os meses que uma carga lê os preenchem. Os meses fechados já carregados não são lidos de novo, então continuam em branco: não há preenchimento retroativo. Os períodos abertos, o último período fechado e os meses que você adiciona ao aumentar **Meses de histórico** são preenchidos.
+- Se o seu sistema SAP não tiver uma dessas colunas, a carga ainda é concluída. Esse campo fica em branco, a leitura emite um aviso e as verificações de prontidão mostram um alerta âmbar que nomeia cada coluna ausente, como `ACDOCA-AUFNR`, até o SAP tê-la. As linhas do razão sempre são carregadas.
+- Se o SAP não informar quais colunas uma tabela tem, ou o agente PlaidLink não conseguir listá-las, essas colunas ficam em branco naquela carga e o alerta diz isso, marcando uma coluna como *(unanswered)* quando o SAP não deu resposta. Essa leitura é repetida no próximo **Carregar**, que preenche as colunas quando o SAP responder. Quando o agente não consegue listar as colunas, atualize o agente e o pacote SAP dele.
+- No SAP S/4HANA, a Referência é lida do `BKPF`, que é opcional: se o SAP o recusar, a **Reference** fica em branco e a carga emite um aviso. Consulte [Acesso ao SAP S/4HANA para o Data Foundation](/pt-br/guides/connections/sap-s4hana-access-for-data-foundation/#o-que-o-administrador-do-sap-configura).
 
 ## Verificações de prontidão
 
@@ -790,6 +809,7 @@ Um arquivo de balancete pode ter colunas de débito e crédito, uma coluna de sa
 | **Every account known** falha | Adicione as contas que faltam ao plano de contas no ERP ou no seu arquivo e execute **Carregar** novamente. |
 | **Every amount has a rate** falha | A moeda de uma entidade não tem taxa para a moeda de relatório naquele período, ou não foi encontrada uma única moeda de relatório. Adicione as taxas a um arquivo de **Taxas de câmbio**, verifique se a conexão consegue ler as taxas de câmbio do ERP ou defina a variável de projeto `reporting_currency`. Depois, execute **Carregar** novamente. |
 | **Every amount has a rate** é um alerta | Linhas patrimoniais, de estoque ou de orçamento não têm taxa de fechamento, histórica ou planejada para o período. A demonstração do resultado não é afetada. Adicione as taxas, incluindo taxas planejadas para os meses do orçamento, e execute **Carregar** novamente. |
+| Um alerta âmbar diz *SAP gave no `ACDOCA-AUFNR`…, so those columns land blank* | O seu sistema SAP não tem a coluna, o SAP não respondeu, ou o agente PlaidLink não consegue listar as colunas da tabela. A carga foi concluída com esse campo em branco. Se o SAP não respondeu, o próximo **Carregar** o lê de novo e o preenche quando o SAP responder. Se o agente não consegue listar as colunas, atualize o agente e o pacote SAP dele. Consulte [Pedido, Atribuição e Referência](#pedido-atribuição-e-referência). |
 | **Codes mapped** falha | Abra **Perguntas** e responda a cada pergunta. As respostas são aplicadas no próximo **Carregar** ou **Aplicar alterações**. |
 | **One source for each key** falha | Em **Cobertura de fontes**, em **Resumo**, escolha o mês e a origem, clique em **Salvar escolha** e clique em **Aplicar alterações**. |
 | A verificação intercompanhia está vermelha ou âmbar | Verifique os pares em **Pares intercompanhia**. Lance o lado que falta, adicione o parceiro comercial às linhas ou adicione a taxa que falta. |
