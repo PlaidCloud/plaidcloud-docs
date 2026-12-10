@@ -42,4 +42,4 @@ Digite **`Services`** na barra de pesquisa do Windows e abra o gerenciador de se
 
 Clique com o botão direito do mouse no serviço e selecione **`Start`** para iniciar o agente. Quando o agente aparecer no estado **`Running`**, ele estará operacional novamente na nova versão.
 
-Um agente instalado por uma versão anterior mantém o serviço de início manual, então continua offline após uma reinicialização. Para mudar para início automático, execute `install_windows_service.bat` ou `.\PlaidLink.exe install` a partir da nova pasta. Quando o serviço já existe, a instalação o muda para início automático e o reinicia.
+Um agente instalado por uma versão anterior mantém o serviço de início manual, então continua offline após uma reinicialização. Para mudar para início automático, execute `install_windows_service.bat` ou `.\PlaidLink.exe install` a partir da nova pasta. Quando o serviço já existe, a instalação o muda para início automático e o reinicia quando o agente está registrado.
