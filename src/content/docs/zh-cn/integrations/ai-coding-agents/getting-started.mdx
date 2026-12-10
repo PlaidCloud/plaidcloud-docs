@@ -54,23 +54,35 @@ https://<your-workspace>.plaid.cloud/mcp
 AI 客户端在一次回复中只能接收有限的内容，因此返回数据行的工具会分页发送大型结果，而不是丢弃放不下的部分：
 
 - **`query_run`** 在 `sql` 和 `config` 模式下每页最多返回 `max_rows` 行，默认 1,000 行。后面还有更多行时，结果会在 `truncated` 中列出 `rows` 并设置 `next_cursor`：使用相同参数并加上 `cursor=next_cursor` 再次调用 `query_run`，即可获取下一页。游标只能与返回它的那组参数配合使用。一次查询最多读取 10,000 行，因此 `truncated` 但没有 `next_cursor` 表示查询已在此处停止：请缩小查询范围，或使用 `query_export_file` 导出完整结果。只有当查询对唯一键或对其选择的每一列使用了 `ORDER BY` 时，各页才能可靠地前后衔接；否则，某一页可能出现重复行或遗漏行。
+- **`query_run` 会在发出请求的客户端离开时停止。** 当 `query_run` 所用的连接关闭时，其查询会在仓库中被停止，而不是一直运行到结束。仍在运行超过 20 分钟的 `query_run` 会以 `timeout` 错误停止，`retryable` 为 true，其提示会建议缩小查询范围，或使用 `query_export_file` 保存完整结果。对于 `mcp_batch` 或配方内的 `query_run`，上述两点同样成立。
 - **`query_data_read`** 以同样的方式分页返回其 `aggregate` 分组和 `column_values` 行，并将 `next_cursor` 作为 `cursor` 传回。
-- **对一次回复来说过大的页会被截短。** 结果保留开头的行，在 `truncated` 中列出该列表。带游标的工具会将 `next_cursor` 设置为其余部分，并说明获取其余部分大约还需调用几次（总数未知时则说明至少几次）。被截短的表预览没有 `next_cursor`：它会提示用 `query_run` 读取其余部分，或在可以使用的情况下用 `query_export_file` 导出。`mcp_batch` 内的调用共用一次回复，因此每个调用的页更小；如果某个调用的第一行放不进它所分得的份额，则不返回任何行，并提示在批处理之外调用该工具。
+- **对一次回复来说过大的页会被截短。** 结果保留开头的行，在 `truncated` 中列出该列表。带游标的工具会将 `next_cursor` 设置为其余部分，并说明获取其余部分大约还需调用几次（总数未知时则说明至少几次）。被截短的表预览没有 `next_cursor`：它会提示用 `query_run` 读取其余部分，或在可以使用的情况下用 `query_export_file` 导出。被截短的 `table_describe`、`project_describe`、`metric_run` 或 `allocation_model_find` 结果会说明如何获取其余部分，例如每次调用描述更少的表。`mcp_batch` 内的调用共用一次回复，因此每个调用的页更小；如果某个调用的第一行放不进它所分得的份额，则不返回任何行，并提示在批处理之外调用该工具。
 - **`query_data_read(action='table')` 是预览，没有游标。** 它最多返回 `limit` 行，上限为 500，表中还有更多行时 `truncated` 为 true。请使用 `query_run` 读取其余部分，或将其导出。
 - **数字不丢失任何位数。** 十进制值在 JSON 数字能够精确表示时以 JSON 数字返回，否则以文本返回，例如 `"28650564.3715950179"`。
 
 ### 将查询结果导出到文件
 
-`query_export_file` 将只读 SQL 查询的完整结果保存为一个文件，并返回下载链接：
+`query_export_file` 将只读 SQL 查询的完整结果保存为一个文件，或将多个查询的结果保存为一个 Excel 工作簿，并返回下载链接：
 
 - **格式。** `fmt` 为 `xlsx`（Excel，默认）或 `csv`。两者都有标题行，CSV 文件为 UTF-8 编码，Excel 会按 UTF-8 打开。一个 Excel 工作表最多容纳 1,048,576 行（含标题行），因此更大的结果会被拒绝：请改为导出 CSV。
+- **每个查询一个选项卡的工作簿。** 传入 `sheets`（`{name, sql}` 的列表）来代替 `sql`，并将 `fmt` 设为 `xlsx`，文件就是一个工作簿，每个查询对应一个选项卡，以 `name` 命名。最多 100 个选项卡。每个选项卡的 SQL 都要带架构名来指明其表，与单个查询一样接受检查，并限于您有权读取的行，每个选项卡最多容纳 1,048,576 行。选项卡名称必须是 Excel 原样接受的名称：长度为 1 到 31 个字符（基本多文种平面之外的字符，例如表情符号，按两个字符计算），不含 `/ \ : [ ] ? *`、控制字符或 XML 无法容纳的字符，首尾不能是撇号，不能是 `History`，也不能与其他选项卡的名称相同（不区分大小写）。违反这些规则的名称会在任何查询运行之前被拒绝。当某个选项卡的查询失败时，导出失败且不提供链接。
 - **行。** 文件仅包含您有权读取的行。您的[行访问](/zh-cn/administration/access/managing-security-groups-and-assignments/#管理行访问)权限会生效，当其缩小了查询范围时，结果会显示*Rows limited by your access.*
 - **保存位置。** 文件保存在您自己的 **Personal Temp Drive** 中，这是只有您能打开的文档账户，约一天后删除。文件名为您传入的 `file_name`，或 `export`，后接日期时间和一个简短的随机后缀，因此导出不会替换其他文件。从您传入的名称中，会先去掉任何文件夹部分和最后一个扩展名，因此 `Q3 report.xlsx` 会变成 `Q3 report`。然后，每一段由任何文字系统的字母、数字、空格、`_` 和 `-` 以外的字符组成的连续字符都会变成 `_`，名称两端的空格和下划线会被去除，去除后为空的名称会变成 `export`。
-- **链接。** 结果中的 `download_url` 24 小时内有效，`show_user` 是可直接提供给提出请求者的现成链接。
+- **链接。** 结果中的 `download_url` 是一个 24 小时内有效的短链接，`show_user` 是可直接提供给提出请求者的现成链接。该链接无需登录 PlaidCloud，因此在此期间任何拿到它的人都可以下载该文件：请像分享文件本身一样分享它。结果中的 `bytes` 是文件大小（在可读取时）。
 - **谁可以使用。** 它需要与 `query_run` 相同的读取权限，因此只读的 [Microsoft 365 Copilot](/zh-cn/integrations/microsoft-365-copilot/) 用户或 Weave 聊天可以使用；在 **代理访问** 为 **只读（推荐）** 或 **读取和写入** 的连接上，LLM 步骤则不能。除您的 Personal Temp Drive 中的文件外，它不会写入任何内容。
 - 当您没有可用的 Personal Temp Drive 时，导出会被拒绝，提示信息会建议对较小的结果使用 `query_run`。
 
 对所有人而言，`query_run` 和 `query_export_file` 只运行读取数据的 SQL。调用会运行以文本形式传给它的 SQL 的函数（例如 `query_to_xml`），或超出查询范围的函数（例如 Snowflake 上的 `RESULT_SCAN` 或 StarRocks 上的 `SLEEP`）的查询会被拒绝，项目架构师的查询也不例外。请参阅[行访问和您自己编写的查询](/zh-cn/administration/access/managing-security-groups-and-assignments/#行访问和您自己编写的查询)。
+
+### 查询失败时
+
+在 Databend、Snowflake 和 Databricks 上，仓库拒绝查询时的大多数错误会返回根据仓库自身错误代码得出的 `error.code`，因此代理能够判断是应修正 SQL 还是重试：
+
+- **`invalid_argument`** 且 `retryable` 为 false：SQL 或其中的某个值无效，例如列名拼写错误或值的类型不对，相同的 SQL 再次运行仍会以同样的方式失败。提示会说明在哪里查找正确的列名、表名和函数名。在 Databend 上，找不到某个小写名称的列时，提示还会说明：含大写字母的名称要放在双引号中，拼写与 `table_describe` 的拼写一致。
+- **`timeout`** 且 `retryable` 为 true：仓库在其时间限制处停止了查询。提示会建议缩小查询范围，或使用 `query_export_file` 保存完整结果。
+- **`permission_denied`**：仓库拒绝了 SQL 所指名对象上的某项权限。
+
+只读检查无法读取的 SQL 同样是 `invalid_argument`，且不会运行任何内容：请更简单地改写，使用普通的 `SELECT` 或 `WITH`。
 
 ### 未知字段会被拒绝
 
