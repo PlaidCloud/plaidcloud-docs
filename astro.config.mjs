@@ -446,6 +446,8 @@ export default defineConfig({
 								'guides/projects/archive-a-project',
 								'guides/projects/viewing-the-project-log',
 								'guides/projects/compare-and-merge-projects',
+								'guides/projects/app-catalog',
+								'guides/projects/publish-an-app',
 								'guides/projects/export-to-portable-format',
 								'guides/projects/organizing-with-labels',
 								'guides/projects/data-foundation-getting-started',
