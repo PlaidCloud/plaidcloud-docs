@@ -52,6 +52,35 @@ pena distinguir os dois casos: conclua um passo não verificado e o Weave
 avalia-o; um passo para o qual não tem regra continua por avaliar, por mais que
 o altere.
 
+## Quão grave é uma constatação
+
+Cada problema que o Weave comunica tem um nível, para que veja o que corrigir primeiro. Uma
+constatação que o Weave não conseguiu verificar não tem nível.
+
+| Nível | O que é |
+| --- | --- |
+| **Crítica** | Uma última execução falhada que um evento agendado ou um sensor iniciou, e um evento agendado que não pode disparar tal como está: **Calendário do evento agendado inválido** e **Evento agendado dessincronizado do cluster**. |
+| **Alta** | Uma última execução falhada que alguém iniciou manualmente; **Mapeamento de colunas de alocação**, **Expressões dos passos** e **Algo listado duas vezes num fluxo de trabalho**; numa revisão, **Tabelas e colunas de indutores de alocação** e **Colunas em falta na tabela de destino**; uma execução ou um passo, pelo menos 10 minutos e 25% mais lento do que o habitual; e um passo cujas tabelas de destino costumam conter, pelo menos, 100 linhas e foram deixadas vazias. |
+| **Média** | Todos os outros problemas. |
+| **Baixa** | **As execuções tornaram-se mais lentas**, **O evento agendado chegou à hora prevista durante uma execução** e **Run by hand on a pattern**, e uma última execução falhada de um fluxo de trabalho sem nenhum evento agendado ativado que não foi executado nos últimos 30 dias. |
+
+Uma tabela que cresce nunca é mais do que **Média**, por mais depressa que cresça: uma tabela
+que continua a acrescentar as linhas de um ano duplica por conceção.
+
+As verificações de execução do Weave só comunicam uma alteração quando é suficientemente grande para importar, e não apenas
+invulgar para esse fluxo de trabalho: uma execução que passou de 3 segundos para 5 não é comunicada.
+O que cada verificação considera suficientemente grande está em
+[O que o Weave verifica atualmente](#o-que-o-weave-verifica-atualmente).
+
+O nível é a forma como o [separador Weave](/pt-pt/guides/ai-assistant/weave-tab/#filtrar-as-constatações)
+ordena e filtra as constatações, e como escolhe os problemas sobre os quais o Weave o avisa; consulte
+[Escolher quando o Weave o avisa](#escolher-quando-o-weave-o-avisa). Através da API da plataforma,
+cada constatação traz o seu `level` — `critical`, `high`, `medium` ou `low`, ou nenhum para uma
+que o Weave não conseguiu verificar — e
+`GET /rest/v1/analyze/weave/inbox` e `GET /rest/v1/analyze/weave/scan` aceitam
+`min_level` para deixar de fora os problemas abaixo dele. O que o Weave não conseguiu verificar é sempre
+devolvido.
+
 ## Como é um relatório
 
 Um relatório abre com um resumo que indica o seu próprio denominador, para que
@@ -192,15 +221,23 @@ histórico do próprio fluxo de trabalho, nunca com o de outro fluxo de trabalho
 - **Execução mais lenta do que o habitual.** Uma execução que terminou, mas cujos
   passos demoraram mais tempo no seu conjunto do que as execuções terminadas
   anteriores do fluxo de trabalho permitem — mais de dois desvios-padrão acima da
-  respetiva média e, no mínimo, 5% acima dela (nunca menos de um segundo, para
-  que um fluxo de trabalho rápido não seja comunicado por alguns
-  milissegundos). O
+  respetiva média e, no mínimo, 5% acima dela (nunca menos de um segundo). O
   tempo é a soma dos tempos dos passos, pelo que, num fluxo de trabalho que
-  executa passos em paralelo, é superior ao que o relógio mostrou. Uma execução
+  executa passos em paralelo, é superior ao que o relógio mostrou. Isso, por si só, não chega: a execução
+  tem também de ter terminado mais tarde, medida desde o início do seu primeiro passo até ao fim do seu último
+  passo, em pelo menos 30 segundos mais do que as suas execuções terminadas anteriores demoraram em média, e em 25% ou 10 minutos.
+  Assim, os passos que demoraram mais lado a lado sem atrasar o fim da execução não são comunicados. Uma execução pelo menos 10
+  minutos e 25% mais tarde é **Alta**. Uma execução
   que terminou mais depressa não é comunicada.
 - **Passo mais lento do que o habitual.** Um passo que demorou mais tempo na sua
   última execução concluída do que nas execuções concluídas anteriores nesse fluxo
-  de trabalho, segundo a mesma medida aplicada a uma execução lenta. É assim que o
+  de trabalho, segundo a mesma medida aplicada a uma execução lenta: o passo demorou, pelo menos, 30 segundos mais do que a sua
+  média, e 25% ou 10 minutos mais, e a execução em que estava terminou, pelo menos, 30
+  segundos mais tarde do que as execuções anteriores em média, medida desde o primeiro passo até ao
+  último. Um passo que abrandou ao lado de um ramo mais longo, sem atrasar a execução,
+  não é comunicado. O Weave guia-se por quando a execução terminou, e não pelos passos que a
+  atrasaram, pelo que um passo que abrandou ao lado do que atrasou também pode ser comunicado. Um
+  passo pelo menos 10 minutos e 25% mais lento é **Alta**. É assim que o
   Weave identifica o passo responsável por uma execução lenta. Um passo presente
   em vários fluxos de trabalho é avaliado separadamente em cada um. O tempo vai do
   início ao fim do passo: o Weave não separa o trabalho do próprio passo do tempo
@@ -226,8 +263,11 @@ histórico do próprio fluxo de trabalho, nunca com o de outro fluxo de trabalho
 - **Linhas de destino diferentes das execuções anteriores.** Um passo cujas
   tabelas de saída continham muitas mais ou muitas menos linhas após a última
   execução do que após as execuções anteriores nesse fluxo de trabalho, segundo a
-  mesma medida (e com uma diferença de, pelo menos, uma linha). A contagem é o que as tabelas contêm, pelo que um passo
-  que acrescenta linhas é avaliado pelo total crescente. Um passo presente em vários
+  mesma medida (e com uma diferença de, pelo menos, uma linha), e em, pelo menos, 25% da sua média. Uma contagem que cresceu
+  também tem de ter crescido, pelo menos, 100 linhas.
+  A contagem é o que as tabelas contêm, pelo que um passo
+  que acrescenta linhas é avaliado pelo total crescente. As tabelas que costumam conter, pelo menos, 100
+  linhas e foram deixadas vazias são **Alta**; qualquer outra alteração é **Média**. Um passo presente em vários
   fluxos de trabalho é avaliado separadamente em cada um.
 - **A junção duplicou mais linhas do que o habitual.** Uma junção interna, à
   esquerda ou à direita que escreveu mais linhas por cada linha da sua tabela
@@ -240,7 +280,8 @@ histórico do próprio fluxo de trabalho, nunca com o de outro fluxo de trabalho
   mais do que uma vez. O Weave só comunica um valor superior a 1,00, e apenas
   quando está acima do nível habitual da junção, pelo que uma junção que, por
   conceção, escreve várias linhas por linha só é comunicada se esse número
-  aumentar. Numa junção interna, só são detetadas as chaves que se repetem na
+  aumentar. Também tem de ter escrito, pelo menos, 100 linhas a mais do que o valor habitual da junção
+  teria produzido. Numa junção interna, só são detetadas as chaves que se repetem na
   Table B. Uma junção com menos de quatro execuções anteriores que tenham
   registado as linhas da sua tabela principal é comunicada como não verificada.
 
@@ -260,7 +301,8 @@ histórico do próprio fluxo de trabalho, nunca com o de outro fluxo de trabalho
   muito menor do que após as execuções anteriores do passo — mais de dois
   desvios-padrão em relação à proporção habitual e, no mínimo, a cinco pontos
   percentuais dela. Cada tabela que um passo escreve é avaliada em relação às
-  suas próprias linhas.
+  suas próprias linhas, e só quando continha, pelo menos, 100 linhas depois da última execução
+  e da anterior.
 - **A importação não encontrou ficheiros.** Um passo de importação cuja execução
   concluída mais recente não encontrou ficheiros no caminho a partir do qual lê. O
   passo termina com um aviso em vez de falhar, e cria a tabela de destino vazia ou
@@ -313,7 +355,8 @@ precisa de um histórico de execuções anteriores.
   cujos valores se distribuem ao longo do seu intervalo de forma muito diferente
   depois da execução em relação a antes. A constatação apresenta uma pontuação de
   desvio: 0 significa que a distribuição não mudou, e 0,25 ou mais é uma alteração
-  grande, que é quando o Weave a comunica. Só são comparadas colunas com números
+  grande, que é quando o Weave a comunica, numa tabela que continha, pelo menos,
+  100 linhas antes e depois da execução. Só são comparadas colunas com números
   decimais. As colunas de números inteiros são normalmente códigos, períodos ou
   indicadores binários, como um número de conta ou um mês, e a sua distribuição
   muda sempre que são carregados novos períodos. Os valores vazios não fazem parte
@@ -345,7 +388,8 @@ convertido, como `N/A` numa coluna de inteiros, é guardado vazio, e a execuçã
 termina sem erro. Depois de um passo Extract ser executado no StarRocks,
 o Weave conta, para cada coluna cuja conversão possa perder valores, os valores
 de entrada que não estavam já vazios e quantos deles ficaram vazios, e comunica
-cada coluna em que isso aconteceu. A constatação apresenta a contagem e o tipo da
+cada coluna em que estes corresponderam a, pelo menos, 5% das linhas que a respetiva
+tabela de destino continha depois da execução. A constatação apresenta a contagem e o tipo da
 coluna. Avalia a última execução concluída do passo em cada fluxo de trabalho,
 pelo que não precisa de execuções anteriores.
 
@@ -558,7 +602,12 @@ Estes casos não contam como escrita entretanto:
   dessa execução a ler, como uma tabela de preparação, a menos que a escrita tenha
   sido feita por um passo Tabela: Acrescentar ou Tabela: Upsert, ou por um passo
   Tabela: Eliminação no local com um filtro, que mantêm as restantes linhas da
-  tabela; e
+  tabela;
+- uma escrita que deixou a tabela como estava: o Weave comparou a tabela antes e
+  depois dela, como faz para **Distribuição de valores diferente da anterior à última execução**, e
+  encontrou o mesmo número de linhas e nenhuma coluna numérica com distribuição diferente. Uma escrita que
+  alterou apenas texto ou datas, ou uma numa tabela que o Weave não conseguiu comparar, continua a
+  contar; e
 - uma escrita feita antes da última gravação do passo que a fez, uma vez que o
   passo pode ter escrito numa tabela diferente nessa altura.
 
@@ -801,7 +850,7 @@ mostra, por esta ordem:
 
 - as linhas de abertura da revisão;
 - **Resumo (escrito por IA)**, quando a revisão tem um resumo;
-- os **Problemas** da revisão e, depois, o que **Não foi possível verificar**. Um
+- os **Problemas** da revisão, cada um com o seu nível, e, depois, o que **Não foi possível verificar**. Um
   problema para o qual o resumo aponta é marcado com **No resumo**, e **Ir para**
   junto à constatação de um passo seleciona esse passo onde escolheu **Verificar**;
 - **O que esta verificação não abrange**, sempre em último lugar.
@@ -833,11 +882,14 @@ trabalho e avisa o responsável de cada problema — consulte [Atribuir um respo
 — sobre os problemas que regista contra esse fluxo de trabalho, as suas execuções
 e a configuração guardada dos seus passos, sem distinção, que ainda não leu no
 [separador Weave](/pt-pt/guides/ai-assistant/weave-tab/) do projeto, através de uma
-mensagem na aplicação. Um problema
+mensagem na aplicação — os que estão ao nível sobre o qual é avisado, ou acima; consulte
+[Escolher quando o Weave o avisa](#escolher-quando-o-weave-o-avisa). Um problema
 sem responsável, ou cujo responsável já não o consegue ver, vai para a pessoa a
 quem a execução pertence: a pessoa que a iniciou ou, no caso de uma execução
 agendada, a pessoa que guardou o agendamento pela última vez. Cada problema é
-mencionado uma vez. Enquanto não o tiver lido no separador Weave, as execuções
+mencionado uma vez. Uma mensagem que conta vários problemas cita primeiro o mais grave, e as
+constatações de uma verificação sobre várias colunas de uma tabela contam como uma só, como
+*O Weave reparou no passo "Load Sales": 12 colunas da tabela "Sales" mudaram de distribuição na sua última execução.* Enquanto não o tiver lido no separador Weave, as execuções
 seguintes não o voltam a mencionar, pelo que um Workflow Loop que executa muitos
 fluxos de trabalho não lhe enche o ecrã de repetições. A contagem no botão
 **Weave** mantém-no até o ler.
@@ -880,7 +932,8 @@ Ser avisado não é o mesmo que ter lido: um alerta não marca a constatação c
 lida no separador Weave, e seguir a ligação **Abrir Weave** também não.
 
 Cada problema sobre o qual uma mensagem o avisa é adicionado à contagem no botão
-**Weave** do cabeçalho do painel lateral do Weave. Consulte
+**Weave** do cabeçalho do painel lateral do Weave. Um problema abaixo do seu nível também é registado para a
+contagem, mas só conta quando o seu nível o alcança. Consulte
 [O botão Weave](/pt-pt/guides/ai-assistant/weave-tab/#o-botão-weave).
 
 ## Ser avisado entre execuções
@@ -895,7 +948,7 @@ falhada não terminou. Nenhum fim de execução o pode avisar sobre estes, pelo 
 uma vez por hora, o Weave verifica cada projeto à procura deles e avisa o
 responsável de cada problema — consulte
 [Atribuir um responsável a uma constatação](/pt-pt/guides/ai-assistant/weave-tab/#atribuir-um-responsável-a-uma-constatação)
-— através de uma mensagem na aplicação.
+— através de uma mensagem na aplicação, quando está ao nível sobre o qual é avisado, ou acima.
 
 A verificação horária avisa-o sobre cada um destes problemas uma vez, por mais
 verificações que o encontrem, e a sua primeira verificação de um projeto avisa-o
@@ -906,7 +959,8 @@ iniciada. Um problema de agendamento faz também parte das verificações do pr�
 fluxo de trabalho, mas, depois de a verificação horária o ter avisado sobre ele, a
 mensagem quando a próxima execução do fluxo de trabalho terminar não o repete até
 o ter lido — consulte [Ser avisado quando uma execução termina](#ser-avisado-quando-uma-execução-termina). Vários problemas
-num projeto chegam numa única mensagem, que os conta e cita o primeiro:
+num projeto chegam numa única mensagem, que os conta e cita o mais
+grave:
 
 > O Weave detetou 3 problemas no projeto "Finance Close", a começar pela tabela
 > "Sales Daily": o passo "Load Sales" escreveu-a pela última vez a 14 Oct 06:00 UTC, e o
@@ -929,6 +983,47 @@ da mensagem dizem respeito ao mesmo. Uma mensagem só é mostrada enquanto tiver
 sessão iniciada, mas cada problema sobre o qual avisa é adicionado à contagem no
 botão **Weave** do cabeçalho do painel lateral do Weave, pelo que um que não tenha visto continua a ser
 contado aí. Ser avisado não marca uma constatação como lida.
+
+## Escolher quando o Weave o avisa
+
+O Weave só o avisa de um problema quando está ao nível que escolher, ou acima. Clique no botão **Weave** no
+cabeçalho do painel lateral do Weave, escolha **Avisar-me a partir de** e selecione **Crítica**, **Alta**,
+**Média** ou **Baixa**. Começa em **Alta** e é só seu. Consulte
+[Quão grave é uma constatação](#quão-grave-é-uma-constatação) para saber o que cada nível contém.
+
+O seu nível decide:
+
+- sobre que problemas o avisam as mensagens no fim de uma execução e da verificação horária;
+- sobre que problemas o Weave lhe envia um alerta por e-mail, se ativou os alertas; consulte
+  [E-mail do Weave](/pt-pt/guides/ai-assistant/weave-email/); e
+- o que a contagem no botão **Weave** conta; consulte
+  [O que a contagem conta](/pt-pt/guides/ai-assistant/weave-tab/#o-que-a-contagem-conta).
+
+Não altera o que o separador Weave lista, que tem o seu próprio filtro **Nível**; consulte
+[Filtrar as constatações](/pt-pt/guides/ai-assistant/weave-tab/#filtrar-as-constatações).
+O e-mail diário e o resumo diário da aplicação móvel contam os problemas de nível **Média** e acima,
+seja qual for o nível que escolher. A mensagem que lhe indica que alguém lhe atribuiu um problema chega
+seja qual for o seu nível.
+
+Um problema abaixo do seu nível continua a ser registado para si, sem uma mensagem. Quando baixa o seu nível,
+a contagem no botão **Weave** passa a incluí-lo de imediato, e o Weave avisa-o sobre ele na próxima vez que o
+encontrar: quando terminar a próxima execução do respetivo fluxo de trabalho, ou, para um problema sobre o qual o
+Weave avisa entre execuções, na verificação horária. O mesmo acontece quando um problema sobe até ao seu nível,
+como as execuções de um fluxo de trabalho passarem de 8 minutos mais lentas do que o habitual para 15, num fluxo de trabalho que normalmente demora meia hora.
+
+### Deixar de ser avisado sobre uma constatação
+
+Abra a constatação no separador Weave e, em **Valeu a pena avisá-lo sobre isto?**, escolha o polegar para baixo e,
+depois, **Não voltar a avisar-me sobre isto**. A linha passa então a indicar **O Weave não voltará a avisá-lo sobre isto.**
+
+A partir daí, o Weave deixa de o avisar sobre essa verificação nesse passo, fluxo de trabalho ou tabela:
+nenhuma mensagem, nenhum e-mail de alerta e nada na contagem do botão **Weave**, no e-mail diário ou no
+resumo diário da aplicação móvel. O separador Weave só a lista quando **Nível** é **Tudo**, ou depois de clicar em **Mostrar**
+junto a uma linha como **2 descobertas sobre as quais o Weave não o avisará** por baixo da lista.
+É só sua: todas as outras pessoas continuam a ser avisadas.
+
+O separador Weave não tem forma de anular isto. O Weave guarda até 200 destas para si; acima disso,
+a mais antiga é descartada e o Weave volta a avisá-lo sobre ela.
 
 ## Marcar uma constatação como lida
 
@@ -959,6 +1054,8 @@ falhou".
 Um resumo periódico é o mesmo relatório reduzido ao que ainda não leu, na mesma
 voz. Pode pedir um a qualquer momento e pode recebê-lo como notificação na
 aplicação, com uma ligação **Abrir Weave** para o separador Weave do projeto.
+A sua contagem de problemas abrange o nível **Média** e acima, e deixa de fora uma constatação sobre a qual pediu ao
+Weave que não o avisasse.
 
 As constatações que o Weave não conseguiu verificar fazem parte de um resumo
 periódico como quaisquer outras. Um resumo periódico que as omitisse

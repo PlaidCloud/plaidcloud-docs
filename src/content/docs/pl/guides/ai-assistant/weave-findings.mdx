@@ -53,6 +53,37 @@ werdyktu, więc warto odróżniać te dwa przypadki: po dokończeniu niesprawdzo
 kroku Weave go oceni; krok, dla którego nie ma reguły, pozostaje nieoceniony
 niezależnie od wprowadzonych zmian.
 
+## Jak poważne jest ustalenie
+
+Każdy problem zgłaszany przez Weave ma poziom, dzięki czemu widać, co naprawić
+w pierwszej kolejności. Ustalenie, którego Weave nie mógł sprawdzić, poziomu nie ma.
+
+| Poziom | Co obejmuje |
+| --- | --- |
+| **Krytyczna** | Nieudane ostatnie uruchomienie rozpoczęte przez zaplanowane zdarzenie lub czujnik oraz zaplanowane zdarzenie, które nie może zostać wyzwolone w obecnej postaci: **Nieprawidłowy harmonogram zaplanowanego zdarzenia** i **Zaplanowane zdarzenie niezgodne z klastrem**. |
+| **Wysoka** | Nieudane ostatnie uruchomienie rozpoczęte ręcznie; **Mapowanie kolumn alokacji**, **Wyrażenia kroków** i **Element wymieniony dwukrotnie w przepływie pracy**; w przeglądzie **Tabele sterujące i kolumny alokacji** oraz **Kolumny brakujące w tabeli docelowej**; uruchomienie lub krok wolniejszy niż zwykle o co najmniej 10 minut i 25%; oraz krok, którego tabele docelowe zwykle zawierają co najmniej 100 wierszy, a zostały pozostawione puste. |
+| **Średnia** | Każdy inny problem. |
+| **Niska** | **Uruchomienia stały się wolniejsze**, **Termin zaplanowanego zdarzenia przypadł w trakcie uruchomienia** i **Run by hand on a pattern** oraz nieudane ostatnie uruchomienie przepływu pracy bez włączonego zaplanowanego zdarzenia, które nie było uruchamiane w ciągu ostatnich 30 dni. |
+
+Rosnąca tabela nigdy nie ma poziomu wyższego niż **Średnia**, niezależnie od
+tempa wzrostu: tabela, do której co rok dodawane są wiersze za cały rok,
+z założenia się podwaja.
+
+Sprawdzenia uruchomień Weave zgłaszają zmianę tylko wtedy, gdy jest wystarczająco duża, aby miała
+znaczenie, a nie jedynie nietypowa dla danego przepływu pracy: uruchomienie,
+które trwało 5 sekund zamiast 3, nie jest zgłaszane. To, co każde sprawdzenie
+uznaje za wystarczająco duże, opisano w sekcji
+[Co Weave sprawdza dzisiaj](#co-weave-sprawdza-dzisiaj).
+
+Poziom decyduje o tym, jak [karta Weave](/pl/guides/ai-assistant/weave-tab/#filtrowanie-ustaleń)
+porządkuje i filtruje ustalenia oraz o których problemach Weave Cię powiadamia;
+zobacz [Wybierz, kiedy Weave Cię powiadamia](#wybierz-kiedy-weave-cię-powiadamia).
+W API platformy każde ustalenie ma pole `level` — `critical`, `high`, `medium`
+lub `low`, albo brak dla ustalenia, którego Weave nie mógł sprawdzić — a
+`GET /rest/v1/analyze/weave/inbox` i `GET /rest/v1/analyze/weave/scan`
+przyjmują `min_level`, aby pominąć problemy poniżej tego poziomu. To, czego
+Weave nie mógł sprawdzić, jest zawsze zwracane.
+
 ## Jak wygląda raport
 
 Raport zaczyna się od podsumowania, które podaje własny mianownik, dzięki czemu
@@ -195,15 +226,29 @@ historii przepływu pracy, nigdy historii innego przepływu pracy.
 - **Uruchomienie wolniejsze niż zwykle.** Uruchomienie, które się zakończyło, ale
   którego kroki trwały łącznie dłużej, niż pozwalają na to poprzednie zakończone
   uruchomienia przepływu pracy — o ponad dwa odchylenia standardowe powyżej ich
-  średniej i co najmniej o 5% więcej od niej (nigdy mniej niż o sekundę, aby
-  szybki przepływ pracy nie był zgłaszany z powodu kilku milisekund). Czas jest
+  średniej i co najmniej o 5% więcej od niej (nigdy mniej niż o sekundę). Czas jest
   sumą czasów kroków, więc w przepływie pracy, który uruchamia kroki
-  równolegle, jest dłuższy niż czas zmierzony zegarem. Uruchomienie, które
-  zakończyło się szybciej, nie jest zgłaszane.
+  równolegle, jest dłuższy niż czas zmierzony zegarem. To samo w sobie nie
+  wystarcza: uruchomienie musi się też zakończyć później, licząc od rozpoczęcia
+  pierwszego kroku do zakończenia ostatniego, o co najmniej 30 sekund więcej niż
+  jego wcześniejsze zakończone uruchomienia średnio, oraz o 25% albo o 10
+  minut. Dlatego kroki, które trwały dłużej równolegle, nie opóźniając końca
+  uruchomienia, nie są zgłaszane. Uruchomienie opóźnione o co najmniej 10 minut
+  i 25% ma poziom **Wysoka**. Uruchomienie, które zakończyło się szybciej, nie
+  jest zgłaszane.
 - **Krok wolniejszy niż zwykle.** Krok, który w ostatnim zakończonym
   uruchomieniu trwał dłużej niż we wcześniejszych zakończonych uruchomieniach w
-  tym przepływie pracy, według tej samej miary co wolne uruchomienie. W ten
-  sposób Weave wskazuje krok odpowiedzialny za wolne uruchomienie. Krok należący
+  tym przepływie pracy, według tej samej miary co wolne uruchomienie: krok
+  trwał co najmniej o 30 sekund dłużej niż jego średnia oraz o 25% albo o 10
+  minut dłużej, a uruchomienie, w którym się znajdował, zakończyło się co
+  najmniej o 30 sekund później niż wcześniejsze uruchomienia średnio, licząc od
+  pierwszego do ostatniego kroku. Krok, który zwolnił obok dłuższej gałęzi, nie
+  opóźniając uruchomienia, nie jest zgłaszany. Weave kieruje się tym, kiedy
+  uruchomienie się zakończyło, a nie tym, które kroki je opóźniły, więc może
+  zostać zgłoszony także krok, który zwolnił obok kroku, który opóźnił
+  uruchomienie. Krok wolniejszy o co najmniej 10 minut i 25% ma poziom
+  **Wysoka**. W ten sposób Weave wskazuje krok odpowiedzialny za wolne
+  uruchomienie. Krok należący
   do kilku przepływów pracy jest oceniany osobno w każdym z nich. Czas jest
   liczony od rozpoczęcia do zakończenia kroku: Weave nie oddziela pracy samego
   kroku od czasu oczekiwania, na przykład na obciążoną hurtownię danych.
@@ -228,8 +273,12 @@ historii przepływu pracy, nigdy historii innego przepływu pracy.
   po każdym uruchomieniu.
 - **Liczba wierszy docelowych inna niż w poprzednich uruchomieniach.** Krok,
   którego tabele wyjściowe zawierały po ostatnim uruchomieniu znacznie więcej
-  lub znacznie mniej wierszy niż po poprzednich uruchomieniach w tym przepływie pracy, według tej samej miary (i co najmniej o jeden wiersz). Liczona jest zawartość tabel, więc krok,
-  który dołącza wiersze, jest oceniany na podstawie rosnącej sumy. Krok należący
+  lub znacznie mniej wierszy niż po poprzednich uruchomieniach w tym przepływie pracy, według tej samej miary (i co najmniej o jeden wiersz) oraz co najmniej o 25%
+  ich średniej. Liczba, która wzrosła, musi też wzrosnąć o co najmniej 100
+  wierszy. Liczona jest zawartość tabel, więc krok,
+  który dołącza wiersze, jest oceniany na podstawie rosnącej sumy. Tabele, które
+  zwykle zawierają co najmniej 100 wierszy, a zostały pozostawione puste, mają
+  poziom **Wysoka**; każda inna zmiana ma poziom **Średnia**. Krok należący
   do kilku przepływów pracy jest oceniany osobno w każdym z nich.
 - **Złączenie zduplikowało więcej wierszy niż zwykle.** Złączenie wewnętrzne,
   lewe lub prawe, które zapisało więcej wierszy na każdy wiersz tabeli głównej
@@ -241,7 +290,9 @@ historii przepływu pracy, nigdy historii innego przepływu pracy.
   drugiej tabeli, więc wiersze, które je zawierają, zostały zapisane więcej niż
   raz. Weave zgłasza tylko wartość powyżej 1,00 i tylko wtedy, gdy przekracza
   ona zwykły poziom złączenia, więc złączenie, które z założenia zapisuje kilka
-  wierszy na wiersz, jest zgłaszane tylko wtedy, gdy ta liczba wzrośnie. W
+  wierszy na wiersz, jest zgłaszane tylko wtedy, gdy ta liczba wzrośnie. Musi też
+  zapisać co najmniej o 100 wierszy więcej, niż wynosiłaby zwykła wartość dla
+  tego złączenia. W
   przypadku złączenia wewnętrznego widoczne są tylko klucze powtarzające się w
   Tabeli B. Złączenie, które ma mniej niż cztery wcześniejsze uruchomienia z
   zarejestrowaną liczbą wierszy tabeli głównej, jest zgłaszane jako
@@ -263,7 +314,8 @@ historii przepływu pracy, nigdy historii innego przepływu pracy.
   wierszy niż po poprzednich uruchomieniach kroku — o ponad dwa odchylenia
   standardowe od zwykłego udziału i co najmniej o pięć punktów procentowych.
   Każda tabela zapisywana przez krok jest oceniana na podstawie własnych
-  wierszy.
+  wierszy, i to tylko wtedy, gdy zawierała co najmniej 100 wierszy zarówno po
+  ostatnim uruchomieniu, jak i po poprzednim.
 - **Import nie znalazł plików.** Krok importu, którego najnowsze zakończone
   uruchomienie nie znalazło żadnych plików w ścieżce, z której odczytuje dane.
   Krok kończy się ostrzeżeniem, a nie niepowodzeniem, i tworzy pustą tabelę
@@ -318,8 +370,9 @@ więc nie potrzebuje historii wcześniejszych uruchomień.
 - **Rozkład wartości inny niż przed ostatnim uruchomieniem.** Kolumna, której
   wartości po uruchomieniu rozkładają się w swoim zakresie zupełnie inaczej niż
   przed nim. Ustalenie podaje wskaźnik przesunięcia: 0 oznacza, że rozkład się
-  nie zmienił, a 0,25 lub więcej to duża zmiana i wtedy Weave ją zgłasza.
-  Porównywane są tylko kolumny zawierające liczby dziesiętne. Kolumny liczb
+  nie zmienił, a 0,25 lub więcej to duża zmiana i wtedy Weave ją zgłasza, w
+  tabeli, która zawierała co najmniej 100 wierszy zarówno przed uruchomieniem,
+  jak i po nim. Porównywane są tylko kolumny zawierające liczby dziesiętne. Kolumny liczb
   całkowitych to zwykle kody, okresy lub flagi, na przykład numer konta lub
   miesiąc, a ich rozkład zmienia się przy każdym załadowaniu nowych okresów.
   Puste wartości nie są częścią rozkładu; obejmuje je opisane wyżej sprawdzenie
@@ -352,7 +405,8 @@ można przekonwertować, na przykład `N/A` trafiająca do kolumny liczb
 całkowitych, jest zapisywana jako pusta, a uruchomienie kończy się bez błędu. Po uruchomieniu kroku Extract w StarRocks
 Weave liczy dla każdej kolumny, której konwersja może spowodować utratę
 wartości, wartości wejściowe, które nie były wcześniej puste, oraz ile z nich
-stało się pustych, i zgłasza każdą kolumnę, w której tak się stało. Ustalenie
+stało się pustych, i zgłasza każdą kolumnę, w której te wartości stanowiły co
+najmniej 5% wierszy jej tabeli docelowej po uruchomieniu. Ustalenie
 podaje tę liczbę i typ kolumny. Ocenia najnowsze zakończone uruchomienie kroku w
 każdym przepływie pracy, więc nie potrzebuje wcześniejszych uruchomień.
 
@@ -565,7 +619,12 @@ Za zapis od ostatniego odczytu nie są uznawane:
 - tabela, którą przepływ pracy zapisuje w uruchomieniu, zanim odczyta ją
   jakikolwiek krok tego uruchomienia, na przykład tabela przejściowa, chyba że
   zapisu dokonał krok Tabela: dołącz lub Tabela: upsert albo krok Tabela: usuń w
-  miejscu z filtrem, które zachowują pozostałe wiersze tabeli; oraz
+  miejscu z filtrem, które zachowują pozostałe wiersze tabeli;
+- zapis, który pozostawił tabelę bez zmian: Weave porównał tabelę sprzed i po
+  zapisie, tak jak w przypadku sprawdzenia **Rozkład wartości inny niż przed
+  ostatnim uruchomieniem**, i znalazł tyle samo wierszy oraz żadnej kolumny
+  liczbowej o innym rozkładzie. Zapis, który zmienił tylko tekst lub daty, albo
+  zapis do tabeli, której Weave nie mógł porównać, nadal jest liczony; oraz
 - zapis wykonany przed ostatnim zapisaniem kroku, który go dokonał, ponieważ
   krok mógł wtedy zapisywać do innej tabeli.
 
@@ -816,7 +875,7 @@ kolejno:
 
 - początkowe wiersze przeglądu;
 - **Podsumowanie (napisane przez AI)**, jeśli przegląd ma podsumowanie;
-- **Problemy** wykryte w przeglądzie, a następnie to, czego **Nie można sprawdzić**.
+- **Problemy** wykryte w przeglądzie, każdy z poziomem, a następnie to, czego **Nie można sprawdzić**.
   Problem, na który wskazuje podsumowanie, jest oznaczony etykietą **W podsumowaniu**,
   a przycisk **Przejdź do** obok ustalenia dotyczącego kroku zaznacza ten krok w
   miejscu, w którym wybrano **Sprawdź**;
@@ -849,10 +908,16 @@ informuje właściciela każdego problemu — zobacz [Przypisywanie właściciel
 — o problemach dotyczących tego przepływu pracy, jego uruchomień i zapisanej
 konfiguracji jego kroków, których właściciel jeszcze nie przeczytał na
 [karcie Weave](/pl/guides/ai-assistant/weave-tab/) projektu, za pomocą komunikatu w
-aplikacji. Problem bez właściciela lub taki, którego właściciel nie może już
+aplikacji — tych na poziomie, od którego są powiadamiani, lub wyższym; zobacz
+[Wybierz, kiedy Weave Cię powiadamia](#wybierz-kiedy-weave-cię-powiadamia). Problem
+bez właściciela lub taki, którego właściciel nie może już
 zobaczyć, trafia do osoby, do której należy uruchomienie: osoby, która je
 rozpoczęła, a w przypadku zaplanowanego uruchomienia — osoby, która ostatnio
-zapisała harmonogram. Każdy problem jest wspominany raz. Dopóki nie przeczytasz
+zapisała harmonogram. Każdy problem jest wspominany raz. Komunikat, który
+zlicza kilka problemów, cytuje najpoważniejszy z nich jako pierwszy, a
+ustalenia jednego sprawdzenia dotyczące kilku kolumn tabeli liczą się jako
+jedno, na przykład *Weave zauważył krok „Load Sales”: 12 kolumn tabeli „Sales”
+zmieniło rozkład w ostatnim uruchomieniu.* Dopóki nie przeczytasz
 go na karcie Weave, kolejne uruchomienia go nie powtarzają, więc krok Workflow Loop,
 który uruchamia wiele przepływów pracy, nie zasypuje ekranu powtórzeniami.
 Licznik na przycisku **Weave** uwzględnia go do czasu przeczytania.
@@ -897,7 +962,9 @@ ustalenia jako przeczytanego na karcie Weave, podobnie jak kliknięcie jego łą
 **Otwórz Weave**.
 
 Każdy problem, o którym informuje komunikat, jest dodawany do licznika na
-przycisku **Weave** w nagłówku panelu Weave. Zobacz
+przycisku **Weave** w nagłówku panelu Weave. Problem poniżej Twojego poziomu
+również jest odnotowywany do licznika, ale liczy się dopiero wtedy, gdy Twój
+poziom go obejmie. Zobacz
 [Przycisk Weave](/pl/guides/ai-assistant/weave-tab/#przycisk-weave).
 
 ## Powiadamianie między uruchomieniami
@@ -911,7 +978,8 @@ pulpit oparty na tabeli, której nieudane uruchomienie nie dokończyło. Zakońc
 uruchomienia nie może o nich poinformować, więc co godzinę Weave sprawdza każdy
 projekt pod ich kątem i informuje właściciela każdego problemu — zobacz
 [Przypisywanie właściciela ustaleniu](/pl/guides/ai-assistant/weave-tab/#przypisywanie-właściciela-ustalenia)
-— za pomocą komunikatu w aplikacji.
+— za pomocą komunikatu w aplikacji, gdy problem ma poziom, od którego są
+powiadamiani, lub wyższy.
 
 Cogodzinne sprawdzenie informuje o każdym z tych problemów raz, niezależnie od
 tego, ile sprawdzeń go wykryje, a pierwsze sprawdzenie projektu informuje o
@@ -924,7 +992,7 @@ poinformowało, komunikat po zakończeniu następnego uruchomienia przepływu pr
 nie powtarza go, dopóki go nie przeczytasz — zobacz
 [Powiadamianie po zakończeniu uruchomienia](#powiadamianie-po-zakończeniu-uruchomienia). Kilka problemów
 w jednym projekcie trafia w jednym komunikacie, który podaje ich liczbę i cytuje
-pierwszy z nich:
+najpoważniejszy z nich:
 
 > Weave zauważył 3 problemy w projekcie „Finance Close”, począwszy od tabeli
 > „Sales Daily”: krok „Load Sales” ostatnio zapisał ją 14 paź 06:00 UTC, a
@@ -949,6 +1017,58 @@ trwa Twoja sesja, ale każdy problem, o którym informuje, jest dodawany do
 licznika na przycisku **Weave** w nagłówku panelu Weave, więc pominięty komunikat nadal jest
 tam uwzględniony. Otrzymanie powiadomienia nie oznacza ustalenia jako
 przeczytanego.
+
+## Wybierz, kiedy Weave Cię powiadamia
+
+Weave powiadamia Cię o problemie tylko wtedy, gdy ma on poziom wybrany przez
+Ciebie lub wyższy. Kliknij przycisk **Weave** w nagłówku panelu Weave, wybierz
+**Powiadomienia od poziomu** i wskaż **Krytyczna**, **Wysoka**, **Średnia** lub
+**Niska**. Domyślnie jest to **Wysoka** i dotyczy tylko Ciebie. Co obejmuje
+każdy poziom, opisano w sekcji
+[Jak poważne jest ustalenie](#jak-poważne-jest-ustalenie).
+
+Twój poziom decyduje o tym:
+
+- o których problemach informują Cię komunikaty po zakończeniu uruchomienia i
+  z cogodzinnego sprawdzenia;
+- o których problemach Weave wysyła Ci alert e-mailem, jeśli włączono alerty;
+  zobacz [E-mail Weave](/pl/guides/ai-assistant/weave-email/); oraz
+- co zlicza licznik na przycisku **Weave**; zobacz
+  [Co zlicza licznik](/pl/guides/ai-assistant/weave-tab/#co-zlicza-licznik).
+
+Nie zmienia tego, co wyświetla karta Weave, która ma własny filtr **Poziom**;
+zobacz [Filtrowanie ustaleń](/pl/guides/ai-assistant/weave-tab/#filtrowanie-ustaleń).
+Codzienny e-mail i codzienne zestawienie w aplikacji mobilnej zliczają problemy
+na poziomie **Średnia** i wyższym, niezależnie od wybranego poziomu.
+Komunikat informujący, że ktoś przypisał Ci problem, przychodzi niezależnie od
+jego poziomu.
+
+Problem poniżej Twojego poziomu jest nadal odnotowywany dla Ciebie, ale bez
+komunikatu. Gdy obniżysz swój poziom, licznik na przycisku **Weave** od razu go
+uwzględnia, a Weave poinformuje Cię o nim przy następnym znalezieniu: gdy
+zakończy się kolejne uruchomienie jego przepływu pracy albo, w przypadku
+problemu, o którym Weave informuje między uruchomieniami, podczas
+cogodzinnego sprawdzenia. To samo dzieje się, gdy problem wzrośnie do Twojego
+poziomu, na przykład gdy uruchomienia przepływu pracy są wolniejsze niż zwykle
+nie o 8 minut, lecz o 15, w przepływie pracy, który zwykle trwa pół godziny.
+
+### Przestań otrzymywać powiadomienia o jednym ustaleniu
+
+Otwórz ustalenie na karcie Weave i pod **Czy warto było to zgłosić?** wybierz
+kciuk w dół, a następnie **Nie informować mnie o tym ponownie**. Wiersz pokazuje
+wtedy **Weave nie będzie już o tym informować.**
+
+Od tej chwili Weave nie informuje Cię o tym sprawdzeniu dla tego kroku,
+przepływu pracy lub tabeli: nie wysyła komunikatu ani alertu e-mailem, a licznik
+na przycisku **Weave**, codzienny e-mail i codzienne zestawienie w aplikacji
+mobilnej tego nie uwzględniają. Karta Weave wyświetla je tylko wtedy, gdy
+**Poziom** ma wartość **Wszystko**, albo po kliknięciu **Pokaż** obok wiersza
+takiego jak **Ustalenia, o których Weave nie będzie informować: 2** pod listą. Dotyczy to tylko
+Ciebie: pozostałe osoby nadal są informowane.
+
+Karta Weave nie ma sposobu na cofnięcie tej zmiany. Weave przechowuje dla Ciebie
+do 200 takich ustawień; po przekroczeniu tego limitu najstarsze jest usuwane, a
+Weave znowu zaczyna Cię o tym informować.
 
 ## Oznaczanie ustalenia jako przeczytanego
 
@@ -979,7 +1099,8 @@ swój tytuł, na przykład „Ostatnie uruchomienie zakończyło się niepowodze
 Zestawienie to ten sam raport ograniczony do tego, czego jeszcze nie
 przeczytano, w tym samym stylu. Można o nie poprosić w dowolnym momencie i
 otrzymywać je jako powiadomienie w aplikacji z łączem **Otwórz Weave** do karty
-Weave projektu.
+Weave projektu. Liczba problemów obejmuje poziom **Średnia** i wyższy i pomija
+ustalenie, o którym kazano Weave nie informować.
 
 Ustalenia, których Weave nie mógł sprawdzić, są częścią zestawienia jak każde
 inne. Zestawienie, które po cichu by je pomijało, byłoby właśnie tym
