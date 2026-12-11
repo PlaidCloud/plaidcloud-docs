@@ -10,7 +10,7 @@ Si un workflow rencontre une erreur pendant son traitement, un indicateur d'erre
 
 
 
-Une étape dont le serveur est perdu en cours d'exécution est traitée séparément des nouvelles tentatives : une étape qui peut être répétée sans risque est réexécutée automatiquement, et une étape qui ne le peut pas échoue une seule fois avec un message **interrompu**. Consultez [Étapes interrompues](/fr/guides/workflows/run-a-workflow/#étapes-interrompues).
+Une étape dont le serveur est perdu en cours d'exécution est traitée séparément des nouvelles tentatives : une étape qui peut être répétée sans risque est réexécutée automatiquement, et une étape qui ne le peut pas échoue une seule fois avec un message **interrompu**. Une étape Table Append ou une étape Allocation Split avec ajout sur un entrepôt de données Databend ou Snowflake est généralement réexécutée à la place. Consultez [Étapes interrompues](/fr/guides/workflows/run-a-workflow/#étapes-interrompues).
 
 Lorsque PlaidCloud refuse une étape pour une raison que vous pouvez corriger, comme une autorisation manquante ou un paramètre non valide, le journal de l'étape affiche ce message en langage clair plutôt qu'une erreur de serveur avec une trace de pile. Pour une étape Model Loop, Model Run ou Macro Run dont le workflow enfant échoue, le journal affiche le message d'erreur propre à l'enfant, sous la forme « Child workflow run failed: » suivie du message.
 

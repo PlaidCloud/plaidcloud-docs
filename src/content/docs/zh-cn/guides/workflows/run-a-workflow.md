@@ -95,6 +95,8 @@ SAP 过账、SAP 附件和通用 SAP RFC 步骤不支持试运行。在模拟或
 
 无法安全重复的步骤不会被重新运行。它会失败一次，并给出**已中断**消息，因为再次运行可能会重复第一次尝试已写入的内容。输出名称或路径中包含 `{date}` 或 `{date_iso}` 的步骤被视为不能安全重复，因为重新运行时日期可能不同。要恢复，请检查步骤的目标中第一次尝试写入了什么，必要时进行清理，然后[重新运行该步骤](/zh-cn/guides/workflows/running-one-step-in-a-workflow/)或**恢复**运行。
 
+在 Databend 或 Snowflake 仓库上，追加是例外：即 [Table Append](/zh-cn/reference/workflow-steps/tables/table-append/) 步骤，或选中**将结果追加到目标表**的 [Allocation Split](/zh-cn/reference/workflow-steps/allocation/allocation-split/) 步骤。PlaidCloud 会先确认丢失的那次尝试的追加操作已不再运行，然后重新运行该步骤，行只会写入一次：丢失的尝试已追加的行不会被再次追加。在 Snowflake 上，如果这些行已经存在，步骤的日志警告会说明正在重新运行该步骤，且不会重复追加。在 StarRocks 或 Databricks 仓库上、在通过[登录](/zh-cn/guides/connections/external-lakehouse/#使用-snowflake-或-databricks-登录)连接的 Snowflake 仓库上，以及 PlaidCloud 无法判断行是否已追加时，该步骤仍会失败一次，并给出**已中断**消息。因服务器正常重启（例如平台更新）而停止的步骤，同样仍会失败，并给出**已中断**消息。
+
 ### 永远无法启动的步骤
 
 步骤在等待工作进程时，其状态消息显示“Waiting for a worker… N min. No import worker has picked this step up yet.”（工作进程的类型与步骤相对应，例如导入或导出）。工作开始后，该消息会清除。

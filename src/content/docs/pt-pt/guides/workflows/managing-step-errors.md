@@ -10,7 +10,7 @@ Se um fluxo de trabalho tiver um erro durante o processamento, é apresentado um
 
 
 
-Um passo cujo servidor é perdido a meio da execução é tratado separadamente das repetições: um passo que pode ser repetido em segurança é executado novamente de forma automática, e um que não pode falha uma só vez com uma mensagem de **interrompido**. Consulte [Passos interrompidos](/pt-pt/guides/workflows/run-a-workflow/#passos-interrompidos).
+Um passo cujo servidor é perdido a meio da execução é tratado separadamente das repetições: um passo que pode ser repetido em segurança é executado novamente de forma automática, e um que não pode falha uma só vez com uma mensagem de **interrompido**. Um passo Table Append ou um passo Allocation Split que acrescenta resultados num data warehouse Databend ou Snowflake geralmente é executado novamente. Consulte [Passos interrompidos](/pt-pt/guides/workflows/run-a-workflow/#passos-interrompidos).
 
 Quando o PlaidCloud recusa um passo por um motivo que pode corrigir, como uma permissão em falta ou uma definição que não é válida, o registo do passo mostra essa mensagem em linguagem simples, em vez de um erro de servidor com um rastreio de pilha. Num passo Model Loop, Model Run ou Macro Run cujo fluxo de trabalho subordinado falha, é apresentada a mensagem de erro do próprio fluxo subordinado, como "Child workflow run failed:" seguida da mensagem.
 
