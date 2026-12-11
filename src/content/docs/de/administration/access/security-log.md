@@ -56,7 +56,14 @@ Die Chips, **Suchen**, **Mitglied** und **Aktion** grenzen die bereits geladenen
 
 ## Die Liste lesen
 
-Die Liste hat die Spalten **Zeit**, **Mitglied**, **Aktion**, **Was** und **Details**. Jeder Tag beginnt mit seinem Datum, wo es zutrifft mit *Heute* oder *Gestern*, und der Anzahl seiner Ereignisse. Der Tag, an dem das Laden aufgehört hat, zählt seine Ereignisse *bisher*. Ein Mitglied, das PlaidCloud nicht finden kann, erscheint als *Unbekanntes Mitglied*.
+Die Liste hat die Spalten **Zeit**, **Mitglied**, **Aktion**, **Was** und **Details**. Jeder Tag beginnt mit seinem Datum, wo es zutrifft mit *Heute* oder *Gestern*, und der Anzahl seiner Ereignisse. Der Tag, an dem das Laden aufgehört hat, zählt seine Ereignisse *bisher*. Ein Ereignis, das ein Dienstkonto ausgeführt hat, nennt es nach dem, wofür es handelt:
+
+- Das Dienstkonto eines Projekts erscheint als Name des Projekts und der englische Text *(project service account)*, etwa *Budget (project service account)*. Es verwendet den aktuellen Namen des Projekts.
+- Das Dienstkonto eines Agents erscheint als der Name, den der Agent bei seiner Erstellung hatte, und der englische Text *(agent service account)*.
+- Der API-Client eines Mitglieds erscheint als Name des Clients und das Mitglied, dem er gehört, etwa *Reporting (API client of Ada Lovelace)*.
+- Jedes andere Dienstkonto erscheint als Name des Clients und der englische Text *(service account)*.
+
+Die CSV-Datei benennt Dienstkonten genauso. Ein Mitglied oder Dienstkonto, das PlaidCloud nicht finden kann, etwa das Dienstkonto eines Projekts, nachdem das Projekt endgültig gelöscht wurde, erscheint als *Unbekanntes Mitglied* und in der CSV-Datei als `User "<id>" - Not Found`.
 
 Führt ein Mitglied innerhalb derselben Minute dieselbe Aktion an vielen Elementen einer Art aus, bilden sie eine Zeile, etwa *104 Tabellen gelöscht*. **Alle 104 anzeigen** listet sie darunter auf, und **Ausblenden** klappt sie wieder zusammen.
 
@@ -69,7 +76,7 @@ Wählen Sie eine Zeile aus, um **Ereignisdetails** zu öffnen. Wählen Sie bei e
 **Ereignisdetails** zeigt:
 
 - **Wann**: Datum und Uhrzeit in Ihrer Zeitzone, mit der Uhrzeit in UTC.
-- **Mitglied**: wer es getan hat, mit der E-Mail-Adresse. Bei einem Mitglied, das PlaidCloud nicht finden kann, wird stattdessen seine ID angezeigt.
+- **Mitglied**: wer es getan hat, mit der E-Mail-Adresse, falls es eine hat. Bei einem Mitglied, das PlaidCloud nicht finden kann, wird stattdessen seine ID angezeigt.
 - **Aktion**: die Aktion und das, worauf sie angewendet wurde.
 - **Details**: die Meldung des Ereignisses. Eine strukturierte Meldung wird mit einem Wert pro Zeile dargestellt.
 

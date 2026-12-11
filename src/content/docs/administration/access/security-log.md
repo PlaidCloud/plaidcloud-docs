@@ -55,7 +55,14 @@ The chips, **Search**, **Member** and **Action** narrow the events already loade
 
 ## Read the List
 
-The list has the columns **Time**, **Member**, **Action**, **What** and **Detail**. Each day starts with its date, with *Today* or *Yesterday* where it applies, and its number of events. The day where loading stopped counts its events *so far*. A member PlaidCloud can't find shows as *Unknown member*.
+The list has the columns **Time**, **Member**, **Action**, **What** and **Detail**. Each day starts with its date, with *Today* or *Yesterday* where it applies, and its number of events. The day where loading stopped counts its events *so far*. An event that a service account did names it for what it acts for:
+
+- A project's service account shows as its project's name and *(project service account)*, such as *Budget (project service account)*. It uses the project's current name.
+- An agent's shows as the name the agent had when it was created and *(agent service account)*.
+- A member's API client shows as the client's name and the member who owns it, such as *Reporting (API client of Ada Lovelace)*.
+- Any other service account shows as the client's name and *(service account)*.
+
+The CSV file names service accounts the same way. A member or service account PlaidCloud can't find, such as a project's service account after the project is deleted for good, shows as *Unknown member*, and in the CSV file as `User "<id>" - Not Found`.
 
 When one member does the same action to many items of one kind within the same minute, they are one row, such as *104 tables deleted*. **Show all 104** lists them under it, and **Hide** folds them again.
 
@@ -68,7 +75,7 @@ Select a row to open **Event detail**. For a row that stands for many events, se
 **Event detail** shows:
 
 - **When**: the date and time in your time zone, with the time in UTC.
-- **Member**: who did it, with their email. For a member PlaidCloud can't find, their id is shown instead.
+- **Member**: who did it, with their email if they have one. For a member PlaidCloud can't find, their id is shown instead.
 - **Action**: the action and what it was done to.
 - **Detail**: the event's message. A structured message is laid out one value per line.
 

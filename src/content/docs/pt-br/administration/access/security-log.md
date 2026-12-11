@@ -56,7 +56,14 @@ Os chips, **Pesquisar**, **Membro** e **Ação** filtram os eventos já carregad
 
 ## Ler a lista
 
-A lista tem as colunas **Hora**, **Membro**, **Ação**, **O quê** e **Detalhe**. Cada dia começa com sua data, com *Hoje* ou *Ontem* quando se aplica, e o número de eventos dele. O dia em que o carregamento parou conta seus eventos *até agora*. Um membro que o PlaidCloud não encontra aparece como *Membro desconhecido*.
+A lista tem as colunas **Hora**, **Membro**, **Ação**, **O quê** e **Detalhe**. Cada dia começa com sua data, com *Hoje* ou *Ontem* quando se aplica, e o número de eventos dele. O dia em que o carregamento parou conta seus eventos *até agora*. Um evento feito por uma conta de serviço mostra o nome daquilo em nome de quem ela age:
+
+- A conta de serviço de um projeto aparece como o nome do projeto seguido de *(project service account)*, como *Budget (project service account)*. Ela usa o nome atual do projeto.
+- A de um agente aparece como o nome que o agente tinha quando foi criado seguido de *(agent service account)*.
+- O cliente de API de um membro aparece como o nome do cliente e o membro que o possui, como *Reporting (API client of Ada Lovelace)*.
+- Qualquer outra conta de serviço aparece como o nome do cliente seguido de *(service account)*.
+
+O arquivo CSV nomeia as contas de serviço da mesma forma. Um membro ou conta de serviço que o PlaidCloud não encontra, como a conta de serviço de um projeto depois que o projeto é excluído de vez, aparece como *Membro desconhecido* e, no arquivo CSV, como `User "<id>" - Not Found`.
 
 Quando um membro faz a mesma ação em muitos itens de um mesmo tipo dentro do mesmo minuto, eles formam uma só linha, como *104 tabelas excluídas*. **Mostrar todos os 104** os lista abaixo dela, e **Ocultar** os recolhe novamente.
 
@@ -69,7 +76,7 @@ Selecione uma linha para abrir o **Detalhe do evento**. Para uma linha que repre
 O **Detalhe do evento** mostra:
 
 - **Quando**: a data e a hora no seu fuso horário, com a hora em UTC.
-- **Membro**: quem fez, com o e-mail. Para um membro que o PlaidCloud não encontra, o id dele é mostrado no lugar.
+- **Membro**: quem fez, com o e-mail, se tiver um. Para um membro que o PlaidCloud não encontra, o id dele é mostrado no lugar.
 - **Ação**: a ação e o que foi afetado por ela.
 - **Detalhe**: a mensagem do evento. Uma mensagem estruturada é exibida com um valor por linha.
 

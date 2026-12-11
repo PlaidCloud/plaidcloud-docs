@@ -56,7 +56,14 @@ Chipy, **Szukaj**, **Członek** i **Akcja** zawężają zdarzenia już załadowa
 
 ## Czytanie listy
 
-Lista ma kolumny **Czas**, **Członek**, **Akcja**, **Co** i **Szczegóły**. Każdy dzień zaczyna się od swojej daty, z oznaczeniem *Dziś* lub *Wczoraj*, gdy ma zastosowanie, oraz liczbą zdarzeń. Dzień, w którym zatrzymało się ładowanie, liczy swoje zdarzenia *dotychczas*. Członek, którego PlaidCloud nie może znaleźć, jest pokazany jako *Nieznany członek*.
+Lista ma kolumny **Czas**, **Członek**, **Akcja**, **Co** i **Szczegóły**. Każdy dzień zaczyna się od swojej daty, z oznaczeniem *Dziś* lub *Wczoraj*, gdy ma zastosowanie, oraz liczbą zdarzeń. Dzień, w którym zatrzymało się ładowanie, liczy swoje zdarzenia *dotychczas*. Zdarzenie wykonane przez konto usługi wymienia je z nazwą tego, w czyim imieniu działa:
+
+- Konto usługi projektu jest pokazane jako nazwa jego projektu i angielskiego oznaczenia *(project service account)*, na przykład *Budget (project service account)*. Używa bieżącej nazwy projektu.
+- Konto usługi agenta jest pokazane jako nazwa, jaką agent miał w chwili utworzenia, i angielskie oznaczenie *(agent service account)*.
+- Klient API członka jest pokazany jako nazwa klienta i angielskie oznaczenie z członkiem, który jest jego właścicielem, na przykład *Reporting (API client of Ada Lovelace)*.
+- Każde inne konto usługi jest pokazane jako nazwa klienta i angielskie oznaczenie *(service account)*.
+
+Plik CSV nazywa konta usługi w ten sam sposób. Członek lub konto usługi, którego PlaidCloud nie może znaleźć, na przykład konto usługi projektu po trwałym usunięciu projektu, jest pokazany jako *Nieznany członek*, a w pliku CSV jako `User "<id>" - Not Found`.
 
 Gdy jeden członek wykonuje tę samą akcję na wielu elementach jednego rodzaju w ciągu tej samej minuty, są one jednym wierszem, na przykład *Usunięto – tabele: 104*. **Pokaż wszystkie (104)** wyświetla je pod nim, a **Ukryj** składa je z powrotem.
 
@@ -69,7 +76,7 @@ Wybierz wiersz, aby otworzyć **Szczegóły zdarzenia**. W przypadku wiersza, kt
 **Szczegóły zdarzenia** pokazują:
 
 - **Kiedy**: data i godzina w Twojej strefie czasowej, z godziną w UTC.
-- **Członek**: kto to zrobił, wraz z adresem e-mail. W przypadku członka, którego PlaidCloud nie może znaleźć, pokazywany jest jego identyfikator.
+- **Członek**: kto to zrobił, wraz z adresem e-mail, jeśli go ma. W przypadku członka, którego PlaidCloud nie może znaleźć, pokazywany jest jego identyfikator.
 - **Akcja**: akcja i to, na czym ją wykonano.
 - **Szczegóły**: komunikat zdarzenia. Komunikat ustrukturyzowany jest rozłożony po jednej wartości w wierszu.
 

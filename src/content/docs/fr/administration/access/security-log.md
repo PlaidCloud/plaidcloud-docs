@@ -56,7 +56,14 @@ Les pastilles, **Rechercher**, **Membre** et **Action** filtrent les événement
 
 ## Lire la liste
 
-La liste comporte les colonnes **Heure**, **Membre**, **Action**, **Quoi** et **Détail**. Chaque jour commence par sa date, avec *Aujourd'hui* ou *Hier* le cas échéant, et son nombre d'événements. Le jour où le chargement s'est arrêté compte ses événements *jusqu'ici*. Un membre que PlaidCloud ne trouve pas apparaît comme *Membre inconnu*.
+La liste comporte les colonnes **Heure**, **Membre**, **Action**, **Quoi** et **Détail**. Chaque jour commence par sa date, avec *Aujourd'hui* ou *Hier* le cas échéant, et son nombre d'événements. Le jour où le chargement s'est arrêté compte ses événements *jusqu'ici*. Un événement effectué par un compte de service le nomme d'après ce pour quoi il agit :
+
+- Le compte de service d'un projet apparaît sous le nom de son projet suivi de *(project service account)*, par exemple *Budget (project service account)*. Il utilise le nom actuel du projet.
+- Celui d'un agent apparaît sous le nom qu'avait l'agent à sa création suivi de *(agent service account)*.
+- Le client API d'un membre apparaît sous le nom du client et le membre qui en est propriétaire, par exemple *Reporting (API client of Ada Lovelace)*.
+- Tout autre compte de service apparaît sous le nom du client suivi de *(service account)*.
+
+Le fichier CSV nomme les comptes de service de la même façon. Un membre ou un compte de service que PlaidCloud ne trouve pas, comme le compte de service d'un projet après sa suppression définitive, apparaît comme *Membre inconnu*, et dans le fichier CSV comme `User "<id>" - Not Found`.
 
 Lorsqu'un membre effectue la même action sur de nombreux éléments d'un même type dans la même minute, ils forment une seule ligne, par exemple *Suppression de 104 tables*. **Tout afficher (104)** les liste en dessous, et **Masquer** les replie.
 
@@ -69,7 +76,7 @@ Sélectionnez une ligne pour ouvrir **Détail de l'événement**. Pour une ligne
 **Détail de l'événement** affiche :
 
 - **Quand** : la date et l'heure dans votre fuseau horaire, avec l'heure en UTC.
-- **Membre** : qui l'a fait, avec son e-mail. Pour un membre que PlaidCloud ne trouve pas, son identifiant s'affiche à la place.
+- **Membre** : qui l'a fait, avec son e-mail s'il en a un. Pour un membre que PlaidCloud ne trouve pas, son identifiant s'affiche à la place.
 - **Action** : l'action et ce sur quoi elle a porté.
 - **Détail** : le message de l'événement. Un message structuré est présenté à raison d'une valeur par ligne.
 
