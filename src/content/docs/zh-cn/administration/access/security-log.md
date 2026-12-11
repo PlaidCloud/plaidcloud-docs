@@ -58,12 +58,12 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 列表包含以下列：**时间**、**成员**、**操作**、**内容**和**详情**。每一天以其日期开头，适用时标注*今天*或*昨天*，并显示其事件数。加载停止的那一天，其事件数标注为*目前*。由服务账户执行的事件，会按其所代表的对象来命名：
 
-- 项目的服务账户显示为其项目名称加后缀 *(project service account)*，例如 *Budget (project service account)*。它使用项目的当前名称；项目已不存在时，使用创建该服务账户时项目的名称。
-- 代理的服务账户显示为代理名称加后缀 *(agent service account)*。
+- 项目的服务账户显示为其项目名称加后缀 *(project service account)*，例如 *Budget (project service account)*。它使用项目的当前名称。
+- 代理的服务账户显示为创建该代理时的名称加后缀 *(agent service account)*。
 - 成员的 API 客户端显示为客户端名称加拥有它的成员，例如 *Reporting (API client of Ada Lovelace)*。
 - 任何其他服务账户显示为客户端名称加后缀 *(service account)*。
 
-PlaidCloud 找不到的成员或服务账户显示为*未知成员*。CSV 文件以相同方式命名它们。
+CSV 文件以相同方式命名服务账户。PlaidCloud 找不到的成员或服务账户（例如项目被永久删除后该项目的服务账户）显示为*未知成员*，在 CSV 文件中显示为 `User "<id>" - Not Found`。
 
 当一位成员在同一分钟内对同一类型的许多项目执行同一操作时，它们合并为一行，例如*已删除 104 个表*。**显示全部 104**会在其下列出它们，**隐藏**会再次折叠。
 
@@ -76,7 +76,7 @@ PlaidCloud 找不到的成员或服务账户显示为*未知成员*。CSV 文件
 **事件详情**显示：
 
 - **时间**：按您所在时区显示的日期和时间，以及 UTC 时间。
-- **成员**：执行者，附带其电子邮件。对于 PlaidCloud 找不到的成员，则显示其 ID。
+- **成员**：执行者，如有电子邮件则附带其电子邮件。对于 PlaidCloud 找不到的成员，则显示其 ID。
 - **操作**：该操作及其作用的对象。
 - **详情**：事件的消息。结构化消息每行显示一个值。
 
