@@ -54,6 +54,36 @@ Urteil, daher lohnt es sich, beides auseinanderzuhalten: Stellen Sie einen nicht
 geprüften Schritt fertig, beurteilt Weave ihn; ein Schritt, für den es keine Regel
 hat, bleibt unbeurteilt, egal wie sehr Sie ihn ändern.
 
+## Wie schwerwiegend ein Befund ist
+
+Jedes Problem, das Weave meldet, hat eine Ebene, damit Sie sehen, was zuerst zu
+beheben ist. Ein Befund, den Weave nicht prüfen konnte, hat keine.
+
+| Ebene | Was sie umfasst |
+| --- | --- |
+| **Kritisch** | Eine fehlgeschlagene letzte Ausführung, die ein geplantes Ereignis oder ein Sensor gestartet hat, und ein geplantes Ereignis, das so nicht ausgelöst werden kann: **Zeitplan des geplanten Ereignisses ungültig** und **Geplantes Ereignis nicht synchron mit dem Cluster**. |
+| **Hoch** | Eine fehlgeschlagene letzte Ausführung, die jemand von Hand gestartet hat; **Spaltenzuordnung von Umlagen**, **Ausdrücke in Schritten** und **Etwas ist in einem Workflow doppelt aufgeführt**; in einer Überprüfung **Treibertabellen und -spalten von Umlagen** und **Spalten, die in der Zieltabelle fehlen**; eine Ausführung oder ein Schritt, die mindestens 10 Minuten und 25 % langsamer sind als üblich; und ein Schritt, dessen Zieltabellen üblicherweise mindestens 100 Zeilen enthalten und leer geblieben sind. |
+| **Mittel** | Jedes andere Problem. |
+| **Niedrig** | **Ausführungen sind langsamer geworden**, **Geplantes Ereignis während einer Ausführung fällig** und **Von Hand nach einem Muster ausgeführt**, sowie eine fehlgeschlagene letzte Ausführung eines Workflows ohne aktiviertes geplantes Ereignis, der in den letzten 30 Tagen nicht ausgeführt wurde. |
+
+Eine Tabelle, die wächst, ist nie mehr als **Mittel**, egal wie schnell: Eine
+Tabelle, die laufend die Zeilen eines Jahres hinzufügt, verdoppelt sich
+planmäßig.
+
+Die Ausführungsprüfungen von Weave melden eine Änderung nur, wenn sie groß genug ist, um relevant zu sein, und
+nicht bloß für diesen Workflow ungewöhnlich: Eine Ausführung, die von 3 auf 5
+Sekunden gestiegen ist, wird nicht gemeldet. Was jede Prüfung als groß genug
+zählt, steht unter [Was Weave derzeit prüft](#was-weave-derzeit-prüft).
+
+Die Ebene bestimmt, wie die [Registerkarte Weave](/de/guides/ai-assistant/weave-tab/#die-befunde-filtern)
+Befunde ordnet und filtert und wie Sie wählen, über welche Probleme Weave Sie
+informiert; siehe [Wählen, wann Weave Sie informiert](#wählen-wann-weave-sie-informiert).
+Über die Plattform-API trägt jeder Befund seine `level` — `critical`, `high`,
+`medium` oder `low`, oder keine bei einem, den Weave nicht prüfen konnte — und
+`GET /rest/v1/analyze/weave/inbox` und `GET /rest/v1/analyze/weave/scan` nehmen
+`min_level` entgegen, um Probleme darunter wegzulassen. Was Weave nicht prüfen
+konnte, wird immer zurückgegeben.
+
 ## So sieht ein Bericht aus
 
 Ein Bericht beginnt mit einer Zusammenfassung, die ihre eigene Bezugsgröße nennt,
@@ -201,15 +231,30 @@ Verlauf des Workflows, nie mit dem eines anderen Workflows.
   deren Schritte zusammen aber länger gedauert haben, als es die vorherigen
   abgeschlossenen Ausführungen des Workflows zulassen — mehr als zwei
   Standardabweichungen über deren Durchschnitt und mindestens 5 % darüber (nie
-  weniger als eine Sekunde, damit ein schneller Workflow nicht wegen einiger
-  Millisekunden gemeldet wird). Die
+  weniger als eine Sekunde). Die
   Zeit ist die Summe der Schritte; bei einem Workflow, der Schritte parallel
-  ausführt, ist sie also größer als die tatsächlich verstrichene Zeit. Eine
-  Ausführung, die schneller abgeschlossen wurde, wird nicht gemeldet.
+  ausführt, ist sie also größer als die tatsächlich verstrichene Zeit. Das allein
+  genügt nicht: Die Ausführung muss außerdem später beendet worden sein, gemessen
+  vom Start ihres ersten bis zum Ende ihres letzten Schritts, und zwar mindestens
+  30 Sekunden mehr, als ihre früheren abgeschlossenen Ausführungen im Durchschnitt
+  gedauert haben, sowie um entweder 25 % oder 10 Minuten. Schritte, die
+  nebeneinander länger gedauert haben, ohne das Ende der Ausführung
+  hinauszuzögern, werden also nicht gemeldet. Eine Ausführung, die mindestens 10
+  Minuten und 25 % später beendet wurde, ist **Hoch**. Eine Ausführung, die
+  schneller abgeschlossen wurde, wird nicht gemeldet.
 - **Schritt langsamer als üblich.** Ein Schritt, der in seiner letzten
   abgeschlossenen Ausführung länger gedauert hat als in seinen früheren
   abgeschlossenen Ausführungen in diesem Workflow, nach demselben Maßstab wie bei
-  einer langsamen Ausführung. So benennt Weave den Schritt hinter einer langsamen
+  einer langsamen Ausführung: Der Schritt hat mindestens 30 Sekunden länger
+  gedauert als sein Durchschnitt und entweder 25 % oder 10 Minuten länger, und
+  die Ausführung, in der er lief, wurde mindestens 30 Sekunden später beendet als
+  die früheren Ausführungen im Durchschnitt, gemessen vom ersten bis zum letzten
+  Schritt. Ein Schritt, der neben einem längeren Zweig langsamer wurde, ohne die
+  Ausführung aufzuhalten, wird nicht gemeldet. Weave richtet sich danach, wann die
+  Ausführung beendet wurde, nicht danach, welche Schritte sie aufgehalten haben;
+  ein Schritt, der neben dem aufhaltenden langsamer wurde, kann also ebenfalls
+  gemeldet werden. Ein Schritt, der mindestens 10 Minuten und 25 % langsamer ist,
+  ist **Hoch**. So benennt Weave den Schritt hinter einer langsamen
   Ausführung. Ein Schritt in mehreren Workflows wird in jedem gesondert beurteilt.
   Die Zeit reicht vom Start bis zum Ende des Schritts: Weave trennt die eigentliche
   Arbeit des Schritts nicht von Wartezeit, etwa auf ein ausgelastetes Warehouse.
@@ -235,8 +280,12 @@ Verlauf des Workflows, nie mit dem eines anderen Workflows.
 - **Zielzeilen anders als bei früheren Ausführungen.** Ein Schritt, dessen
   Ausgabetabellen nach seiner letzten Ausführung weit mehr oder weit weniger Zeilen
   enthielten als nach seinen vorherigen Ausführungen in diesem Workflow, nach
-  demselben Maßstab (und um mindestens eine Zeile). Gezählt wird, was die Tabellen enthalten; ein Schritt,
-  der anfügt, wird also anhand der wachsenden Gesamtzahl beurteilt. Ein Schritt in
+  demselben Maßstab (und um mindestens eine Zeile) sowie um mindestens 25 % ihres
+  Durchschnitts. Eine gewachsene Zahl muss außerdem um mindestens 100 Zeilen
+  gewachsen sein. Gezählt wird, was die Tabellen enthalten; ein Schritt,
+  der anfügt, wird also anhand der wachsenden Gesamtzahl beurteilt. Tabellen, die
+  üblicherweise mindestens 100 Zeilen enthalten und leer geblieben sind, sind
+  **Hoch**; jede andere Änderung ist **Mittel**. Ein Schritt in
   mehreren Workflows wird in jedem gesondert beurteilt.
 - **Join hat mehr Zeilen dupliziert als üblich.** Ein Inner, Left oder Right Join,
   der je Zeile seiner Haupttabelle mehr Zeilen geschrieben hat als nach seinen
@@ -248,7 +297,9 @@ Verlauf des Workflows, nie mit dem eines anderen Workflows.
   Zeilen mit diesen Schlüsseln mehr als einmal geschrieben wurden. Weave meldet nur
   einen Wert über 1,00, und nur wenn er über dem üblichen Niveau des Joins liegt;
   ein Join, der bewusst mehrere Zeilen je Zeile schreibt, wird also nur gemeldet,
-  wenn diese Zahl steigt. Bei einem Inner Join werden nur Schlüssel erkannt, die
+  wenn diese Zahl steigt. Er muss außerdem mindestens 100 Zeilen mehr
+  geschrieben haben, als es beim üblichen Wert des Joins der Fall gewesen wäre.
+  Bei einem Inner Join werden nur Schlüssel erkannt, die
   sich in Table B wiederholen. Ein Join mit weniger als vier früheren Ausführungen,
   bei denen die Zeilen seiner Haupttabelle aufgezeichnet wurden, wird als nicht
   geprüft gemeldet.
@@ -269,7 +320,8 @@ Verlauf des Workflows, nie mit dem eines anderen Workflows.
   ihrer Zeilen leer war als nach den vorherigen Ausführungen des Schritts — mehr als
   zwei Standardabweichungen vom üblichen Anteil entfernt und mindestens fünf
   Prozentpunkte davon abweichend. Jede Tabelle, die ein Schritt schreibt, wird
-  anhand ihrer eigenen Zeilen beurteilt.
+  anhand ihrer eigenen Zeilen beurteilt, und nur, wenn sie sowohl nach der
+  letzten Ausführung als auch nach der davor mindestens 100 Zeilen enthielt.
 - **Import hat keine Dateien gefunden.** Ein Importschritt, dessen jüngste
   abgeschlossene Ausführung unter dem Pfad, aus dem er liest, keine Dateien gefunden
   hat. Der Schritt endet mit einer Warnung statt mit einem Fehler und erstellt seine
@@ -320,7 +372,8 @@ Ausführung war; es benötigt also keinen Verlauf früherer Ausführungen.
   Werte sich nach der Ausführung ganz anders über ihren Wertebereich verteilen als
   davor. Der Befund nennt einen Verschiebungswert: 0 bedeutet, dass sich die
   Verteilung nicht geändert hat, und 0,25 oder mehr ist eine große Änderung, ab der
-  Weave sie meldet. Verglichen werden nur Spalten mit Dezimalzahlen. Spalten mit
+  Weave sie meldet, in einer Tabelle, die vor und nach der Ausführung mindestens
+  100 Zeilen enthielt. Verglichen werden nur Spalten mit Dezimalzahlen. Spalten mit
   ganzen Zahlen sind meist Codes, Perioden oder Kennzeichen, etwa eine Kontonummer
   oder ein Monat, und ihre Verteilung ändert sich jedes Mal, wenn neue Perioden
   geladen werden. Leere Werte gehören nicht zur Verteilung; die oben beschriebene
@@ -353,7 +406,8 @@ Wert, der nicht konvertiert werden kann, etwa `N/A` in einer Ganzzahlspalte, lee
 gespeichert, und die Ausführung endet ohne Fehler. Nachdem ein Extract-Schritt in StarRocks ausgeführt wurde,
 zählt Weave für jede Spalte, deren Konvertierung Werte verlieren könnte, die
 eingehenden Werte, die nicht bereits leer waren, und wie viele davon leer
-herauskamen, und meldet jede Spalte, bei der das der Fall war. Der Befund nennt die
+herauskamen, und meldet jede Spalte, bei der diese mindestens 5 % der Zeilen
+ausmachten, die ihre Zieltabelle nach der Ausführung enthielt. Der Befund nennt die
 Anzahl und den Typ der Spalte. Er beurteilt die jüngste abgeschlossene Ausführung
 des Schritts in jedem Workflow und benötigt daher keine früheren Ausführungen.
 
@@ -575,7 +629,13 @@ Folgendes zählt nicht als seitdem beschrieben:
   dieser Ausführung sie liest, etwa eine Staging-Tabelle, es sei denn, der
   Schreibvorgang erfolgte durch einen Schritt vom Typ Tabelle: Anfügen oder Tabelle:
   Upsert oder durch einen Schritt vom Typ Tabelle: Direkt löschen mit Filter, die die
-  übrigen Zeilen der Tabelle beibehalten; und
+  übrigen Zeilen der Tabelle beibehalten;
+- ein Schreibvorgang, der die Tabelle unverändert gelassen hat: Weave hat die
+  Tabelle davor und danach verglichen, wie bei **Werteverteilung anders als vor
+  der letzten Ausführung**, und gleich viele Zeilen sowie keine anders verteilte
+  Zahlenspalte gefunden. Ein Schreibvorgang, der nur Text oder Datumswerte
+  geändert hat, oder einer in eine Tabelle, die Weave nicht vergleichen konnte,
+  zählt weiterhin; und
 - ein Schreibvorgang, der erfolgte, bevor der Schritt, der ihn vorgenommen hat,
   zuletzt gespeichert wurde, da der Schritt damals in eine andere Tabelle
   geschrieben haben könnte.
@@ -827,7 +887,7 @@ können. Das Fenster **Weave-Prüfung** zeigt der Reihe nach:
 
 - die Eröffnungszeilen der Überprüfung;
 - **Zusammenfassung (von KI verfasst)**, wenn die Überprüfung eine Zusammenfassung hat;
-- die **Probleme** der Überprüfung und dann, was **Nicht prüfbar** war. Ein Problem,
+- die **Probleme** der Überprüfung, jedes mit seiner Ebene, und dann, was **Nicht prüfbar** war. Ein Problem,
   auf das die Zusammenfassung verweist, ist mit **In der Zusammenfassung**
   gekennzeichnet, und **Gehe zu** neben dem Befund eines Schritts wählt diesen
   Schritt an der Stelle aus, an der Sie **Prüfen** gewählt haben;
@@ -860,7 +920,9 @@ Zusammenfassung; der Assistent liest die Befunde selbst.
 
 Wenn die Ausführung eines Workflows endet, betrachtet Weave diesen Workflow und
 informiert den Eigentümer jedes Problems — siehe [Einem Befund einen Eigentümer zuweisen](/de/guides/ai-assistant/weave-tab/#einem-befund-eine-zuständige-person-zuweisen)
-— per In-App-Nachricht über die Probleme, die es zu diesem Workflow, seinen
+— per In-App-Nachricht über die Probleme auf oder über der Ebene, ab der sie
+benachrichtigt werden, siehe [Wählen, wann Weave Sie informiert](#wählen-wann-weave-sie-informiert),
+die es zu diesem Workflow, seinen
 Ausführungen und der gespeicherten Konfiguration seiner Schritte gleichermaßen
 festhält und die er auf der
 [Weave-Registerkarte](/de/guides/ai-assistant/weave-tab/) des Projekts noch nicht
@@ -868,7 +930,10 @@ gelesen hat. Ein Problem
 ohne Eigentümer oder dessen Eigentümer es nicht mehr sehen kann, geht an die Person,
 der die Ausführung gehört: die Person, die sie gestartet hat, oder bei einer
 geplanten Ausführung die Person, die den Zeitplan zuletzt gespeichert hat. Jedes
-Problem wird einmal erwähnt. Solange Sie es auf der Weave-Registerkarte nicht
+Problem wird einmal erwähnt. Eine Nachricht, die mehrere Probleme zählt, zitiert
+das schwerwiegendste zuerst, und die Befunde einer Prüfung zu mehreren Spalten
+einer Tabelle zählen als einer, etwa *Weave noticed the step "Load Sales": 12
+columns of table "Sales" changed spread in its last run.* Solange Sie es auf der Weave-Registerkarte nicht
 gelesen haben, erwähnen spätere Ausführungen es nicht erneut, sodass ein Workflow
 Loop, der viele Workflows ausführt, Ihren Bildschirm nicht mit Wiederholungen füllt.
 Der Zähler auf der Schaltfläche **Weave** behält es, bis Sie es lesen.
@@ -912,7 +977,9 @@ markiert den Befund auf der Weave-Registerkarte nicht als gelesen, und das Folge
 Links **Weave öffnen** ebenfalls nicht.
 
 Jedes Problem, über das eine Nachricht Sie informiert, wird zum Zähler auf der
-Schaltfläche **Weave** in der Kopfzeile des Weave-Docks hinzugefügt. Siehe
+Schaltfläche **Weave** in der Kopfzeile des Weave-Docks hinzugefügt. Ein Problem
+unter Ihrer Ebene wird ebenfalls für den Zähler vermerkt, zählt aber erst, wenn
+Ihre Ebene es erreicht. Siehe
 [Die Schaltfläche Weave](/de/guides/ai-assistant/weave-tab/#die-schaltfläche-weave).
 
 ## Benachrichtigung zwischen Ausführungen
@@ -927,7 +994,8 @@ fehlgeschlagene Ausführung nicht fertiggestellt hat. Kein Ausführungsende kann
 darüber informieren, daher prüft Weave jedes Projekt einmal pro Stunde darauf und
 informiert den Eigentümer jedes Problems — siehe
 [Einem Befund einen Eigentümer zuweisen](/de/guides/ai-assistant/weave-tab/#einem-befund-eine-zuständige-person-zuweisen)
-— per In-App-Nachricht.
+— per In-App-Nachricht, wenn es auf oder über der Ebene liegt, ab der sie
+benachrichtigt werden.
 
 Die stündliche Prüfung informiert Sie über jedes dieser Probleme einmal, egal wie
 viele Prüfungen es finden, und ihre erste Prüfung eines Projekts informiert Sie über
@@ -939,7 +1007,8 @@ den eigenen Prüfungen eines Workflows; sobald die stündliche Prüfung Sie dar�
 informiert hat, wiederholt die Nachricht am Ende der nächsten Ausführung des
 Workflows es nicht, bis Sie es gelesen haben
 — siehe [Benachrichtigung am Ende einer Ausführung](#benachrichtigung-am-ende-einer-ausführung). Mehrere Probleme
-in einem Projekt kommen als eine Nachricht, die sie zählt und das erste zitiert:
+in einem Projekt kommen als eine Nachricht, die sie zählt und das
+schwerwiegendste zitiert:
 
 > Weave hat 3 Probleme im Projekt „Finance Close“ bemerkt, beginnend mit der Tabelle
 > „Sales Daily“: Der Schritt „Load Sales“ hat sie zuletzt am 14. Okt. 06:00 UTC
@@ -963,6 +1032,56 @@ während Sie angemeldet sind, aber jedes Problem, über das sie Sie informiert, 
 zum Zähler auf der Schaltfläche **Weave** in der Kopfzeile des Weave-Docks hinzugefügt, sodass eines,
 das Sie verpasst haben, dort trotzdem gezählt wird. Benachrichtigt zu werden markiert
 einen Befund nicht als gelesen.
+
+## Wählen, wann Weave Sie informiert
+
+Weave informiert Sie nur über ein Problem, das auf oder über der Ebene liegt, die
+Sie wählen. Klicken Sie im Kopf des Weave-Docks auf die Schaltfläche **Weave**,
+wählen Sie **Benachrichtigen ab** und dann **Kritisch**, **Hoch**, **Mittel** oder
+**Niedrig**. Sie beginnt bei **Hoch** und gilt nur für Sie. Was jede Ebene
+umfasst, steht unter [Wie schwerwiegend ein Befund ist](#wie-schwerwiegend-ein-befund-ist).
+
+Ihre Ebene bestimmt:
+
+- über welche Probleme Sie die Nachrichten am Ende einer Ausführung und aus der
+  stündlichen Prüfung informieren;
+- über welche Probleme Weave Ihnen eine Benachrichtigung per E-Mail sendet, wenn
+  Sie Benachrichtigungen eingeschaltet haben; siehe
+  [Weave-E-Mail](/de/guides/ai-assistant/weave-email/); und
+- was der Zähler auf der Schaltfläche **Weave** zählt; siehe
+  [Was der Zähler zählt](/de/guides/ai-assistant/weave-tab/#was-die-zählung-zählt).
+
+Sie ändert nicht, was die Registerkarte Weave auflistet; diese hat einen eigenen
+Filter **Ebene**, siehe [Die Befunde filtern](/de/guides/ai-assistant/weave-tab/#die-befunde-filtern).
+Die tägliche E-Mail und der tägliche Digest der mobilen App zählen Probleme ab
+**Mittel**, unabhängig von der gewählten Ebene. Die Nachricht, die Ihnen mitteilt,
+dass Ihnen jemand ein Problem zugewiesen hat, kommt unabhängig von dessen Ebene.
+
+Ein Problem unter Ihrer Ebene wird weiterhin für Sie vermerkt, ohne Nachricht.
+Wenn Sie Ihre Ebene senken, enthält der Zähler auf der Schaltfläche **Weave** es
+sofort, und Weave informiert Sie beim nächsten Mal darüber, wenn es es findet: wenn
+die nächste Ausführung seines Workflows endet oder, bei einem Problem, über das Weave
+zwischen den Ausführungen informiert, bei der stündlichen Prüfung.
+Dasselbe geschieht, wenn ein Problem Ihre Ebene erreicht, etwa wenn die Ausführungen
+eines Workflows statt 8 Minuten nun 15 Minuten langsamer sind als üblich, bei einem Workflow, der
+normalerweise eine halbe Stunde dauert.
+
+### Nicht mehr über einen Befund informiert werden
+
+Öffnen Sie den Befund auf der Registerkarte Weave, wählen Sie unter **War das
+mitteilenswert?** den Daumen nach unten und dann **Darüber nicht mehr
+informieren**. Die Zeile lautet dann **Weave informiert Sie darüber nicht mehr.**
+
+Von da an informiert Weave Sie nicht mehr über diese Prüfung bei diesem Schritt,
+Workflow oder dieser Tabelle: keine Nachricht, keine E-Mail-Benachrichtigung und
+nichts im Zähler auf der Schaltfläche **Weave**, in der täglichen E-Mail oder im
+täglichen Digest der mobilen App. Die Registerkarte Weave listet ihn nur auf, wenn
+**Ebene** auf **Alles** steht oder nachdem Sie neben einer Zeile wie **2 Befunde, über die Weave Sie nicht informiert** unter der Liste auf **Anzeigen** geklickt
+haben. Das gilt nur für Sie: Alle anderen werden weiterhin informiert.
+
+Die Registerkarte Weave bietet keine Möglichkeit, dies rückgängig zu machen. Weave
+behält bis zu 200 davon für Sie; darüber hinaus wird der älteste verworfen, und
+Weave informiert Sie wieder darüber.
 
 ## Einen Befund als gelesen markieren
 
@@ -995,6 +1114,8 @@ Ein Digest ist derselbe Bericht, reduziert auf das, was Sie noch nicht gelesen h
 in derselben Sprache. Sie können jederzeit einen anfordern und ihn sich als
 In-App-Benachrichtigung zustellen lassen, mit einem Link **Weave öffnen** zur
 Weave-Registerkarte des Projekts.
+Seine Zahl der Probleme umfasst **Mittel** und höher und lässt einen Befund aus,
+über den Weave Sie nicht mehr informieren soll.
 
 Befunde, die Weave nicht prüfen konnte, gehören wie alle anderen zu einem Digest.
 Ein Digest, der sie stillschweigend wegließe, wäre genau das beruhigende Schweigen,

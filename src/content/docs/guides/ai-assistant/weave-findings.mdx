@@ -48,6 +48,35 @@ step will produce a verdict, so the two are worth telling apart: finish an
 unchecked step and Weave will judge it; a step it has no rule for stays unjudged
 however much you change it.
 
+## How Serious a Finding Is
+
+Every problem Weave reports has a level, so you can see what to fix first. A
+finding Weave couldn't check has none.
+
+| Level | What it is |
+| --- | --- |
+| **Critical** | A failed last run that a scheduled event or a sensor started, and a scheduled event that can't fire as it is: **Scheduled event timetable not valid** and **Scheduled event out of step with the cluster**. |
+| **High** | A failed last run that someone started by hand; **Allocation column mapping**, **Step expressions** and **Something listed twice in a workflow**; in a review, **Allocation driver table and columns** and **Columns missing from the target table**; a run or step at least 10 minutes and 25% slower than usual; and a step whose target tables usually hold at least 100 rows and were left empty. |
+| **Medium** | Every other problem. |
+| **Low** | **Runs have gotten slower**, **Scheduled event came due during a run** and **Run by hand on a pattern**, and a failed last run of a workflow with no enabled scheduled event that hasn't run in the last 30 days. |
+
+A table that grows is never more than **Medium**, however fast: a table that
+keeps adding a year's rows doubles by design.
+
+Weave's run checks report a change only when it is big enough to matter, not
+merely unusual for that workflow: a run that went from 3 seconds to 5 isn't reported.
+What each check counts as big enough is under
+[What Weave checks today](#what-weave-checks-today).
+
+The level is how the [Weave tab](/guides/ai-assistant/weave-tab/#filter-the-findings)
+orders and filters findings, and how you choose which problems Weave tells you
+about; see [Choose When Weave Tells You](#choose-when-weave-tells-you). Through
+the platform API, each finding carries its `level` — `critical`, `high`,
+`medium` or `low`, or none for one Weave couldn't check — and
+`GET /rest/v1/analyze/weave/inbox` and `GET /rest/v1/analyze/weave/scan` take
+`min_level` to leave out problems below it. What Weave couldn't check is always
+returned.
+
 ## What a report looks like
 
 A report opens with a summary that names its own denominator, so you can see how
@@ -173,14 +202,25 @@ history, never against another workflow's.
 - **Run slower than usual.** A run that finished, but whose steps took longer
   between them than the workflow's previous finished runs allow for — more than
   two standard deviations above their average, and at least 5% over it (never
-  less than a second, so a fast workflow is not reported for a few
-  milliseconds). The
+  less than a second). The
   time is the steps' added together, so on a workflow that runs steps in
-  parallel it is more than the clock showed. A run that finished faster is not
+  parallel it is more than the clock showed. That alone isn't enough: the run
+  must also have finished later, timed from its first step starting to its last
+  step ending, by at least 30 seconds more than its earlier finished runs took
+  on average, and by either 25% or 10 minutes. So steps that took longer side by
+  side without holding up the run's end aren't reported. A run at least 10
+  minutes and 25% later is **High**. A run that finished faster is not
   reported.
 - **Step slower than usual.** A step that took longer in its latest completed
   run than in its earlier completed runs in that workflow, by the same measure
-  as a slow run. This is how Weave names the step behind a slow run. A step in
+  as a slow run: the step took at least 30 seconds longer than its average, and
+  either 25% or 10 minutes longer, and the run it was in finished at least 30
+  seconds later than the earlier runs did on average, timed from first step to
+  last. A step that slowed beside a longer branch, without holding up the run,
+  isn't reported. Weave goes by when the run finished, not by which steps held
+  it up, so a step that slowed beside the one that did can be reported too. A
+  step at least 10 minutes and 25% slower is **High**. This is how Weave names
+  the step behind a slow run. A step in
   several workflows is judged separately in each. The time runs from the step's
   start to its finish: Weave doesn't separate the step's own work from time
   spent waiting, such as on a busy warehouse.
@@ -201,8 +241,12 @@ history, never against another workflow's.
   the slowdown lasts, so you aren't told again after every run.
 - **Target rows unlike previous runs.** A step whose output tables held far more
   or far fewer rows after its last run than after its previous runs in that
-  workflow, by the same measure (and by at least a row). The count is what the tables hold, so a step
-  that appends is judged on the growing total. A step in several workflows is
+  workflow, by the same measure (and by at least a row), and by at least 25% of
+  their average. A count that grew must also have grown by at least 100 rows.
+  The count is what the tables hold, so a step
+  that appends is judged on the growing total. Tables that usually hold at
+  least 100 rows and were left empty are **High**; any other change is
+  **Medium**. A step in several workflows is
   judged separately in each.
 - **Join duplicated more rows than usual.** An inner, left or right join that
   wrote more rows for each row of its main table than after its earlier runs in
@@ -213,6 +257,8 @@ history, never against another workflow's.
   rows that carry them were written more than once. Weave reports only a figure
   above 1.00, and only when it is above the join's usual level, so a join that
   writes several rows per row by design is reported only if that number rises.
+  It must also have written at least 100 more rows than the join's usual figure
+  would have.
   For an inner join, only keys that repeat in Table B are seen. A join with
   fewer than four earlier runs that recorded its main table's rows is reported as
   unchecked.
@@ -230,7 +276,8 @@ history, never against another workflow's.
   came out empty in a much larger or smaller share of its rows than after the
   step's previous runs — more than two standard deviations from the usual share,
   and at least five percentage points away from it. Each table a step writes is
-  judged over its own rows.
+  judged over its own rows, and only when it held at least 100 rows after both
+  the latest run and the one before it.
 - **Import found no files.** An import step whose most recent completed run found
   no files at the path it reads from. The step ends with a warning rather than
   failing, and creates its target table empty or loads nothing, so the steps after
@@ -274,7 +321,8 @@ run started, so it needs no history of earlier runs.
 - **Values spread unlike before the last run.** A column whose values spread
   across their range very differently after the run than before it. The finding
   gives a shift score: 0 means the spread did not change, and 0.25 or more is a
-  large change, which is when Weave reports it. Only columns holding decimal
+  large change, which is when Weave reports it, in a table that held at least
+  100 rows both before and after the run. Only columns holding decimal
   numbers are compared. Whole-number columns are usually codes, periods or flags,
   such as an account number or a month, and their spread changes every time new
   periods load. Empty values are not part of the spread; the empty-values check
@@ -304,7 +352,8 @@ it. On a StarRocks lakehouse, a value that can't be converted, such as `N/A` goi
 into an integer column, is stored empty, and the run finishes without an error. After an Extract step runs on StarRocks,
 Weave counts, for each column whose conversion could lose values, the values
 going in that weren't already empty and how many of them came out empty, and
-reports each column where any did. The finding gives the count and the column's
+reports each column where those came to at least 5% of the rows its target
+table held after the run. The finding gives the count and the column's
 type. It judges the step's latest completed run in each workflow, so it needs no
 earlier runs.
 
@@ -494,7 +543,12 @@ These aren't counted as written to since:
 - a table the workflow writes in a run before any step in that run reads it,
   such as a staging table, unless the write was by a Table: Append or Table:
   Upsert step, or by a Table: In-Place Delete step with a filter, which keep the
-  table's other rows; and
+  table's other rows;
+- a write that left the table as it was: Weave compared the table before and
+  after it, as it does for **Values spread unlike before the last run**, and
+  found as many rows and no number column spread differently. A write that
+  changed only text or dates, or one to a table Weave couldn't compare, still
+  counts; and
 - a write made before the step that made it was last saved, since the step may
   have written to a different table then.
 
@@ -713,7 +767,7 @@ project's tables. The **Weave Check** window shows, in order:
 
 - the review's opening lines;
 - **Summary (written by AI)**, when the review has a summary;
-- the review's **Problems**, then what it **Couldn't check**. A problem the
+- the review's **Problems**, each with its level, then what it **Couldn't check**. A problem the
   summary points to is marked **In the summary**, and **Go To** beside a step's
   finding selects that step where you chose **Check**;
 - **What this check doesn't cover**, always last.
@@ -743,10 +797,15 @@ When a workflow run ends, Weave looks at that workflow and tells each problem's
 owner — see [Give a Finding an Owner](/guides/ai-assistant/weave-tab/#give-a-finding-an-owner)
 — about the problems it holds against that workflow, its runs and its steps'
 saved configuration alike, that they have not yet read in the project's
-[Weave tab](/guides/ai-assistant/weave-tab/), as an in-app message. A problem
+[Weave tab](/guides/ai-assistant/weave-tab/), as an in-app message — those at
+or above the level they are notified at; see
+[Choose When Weave Tells You](#choose-when-weave-tells-you). A problem
 with no owner, or whose owner can no longer see it, goes to the person the run
 belongs to: the person who started it, or for a scheduled run the person who
-last saved the schedule. Each problem is mentioned once. While you haven't read
+last saved the schedule. Each problem is mentioned once. A message that counts
+several problems quotes the most serious first, and one check's findings on
+several columns of a table count as one, such as *Weave noticed the step "Load
+Sales": 12 columns of table "Sales" changed spread in its last run.* While you haven't read
 it in the Weave tab, later runs don't mention it again, so a Workflow Loop that
 runs many workflows doesn't fill your screen with repeats. The count on the
 **Weave** button keeps it until you read it.
@@ -784,7 +843,8 @@ Being told is not the same as having read: an alert does not mark the finding
 read in the Weave tab, and neither does following its **Open Weave** link.
 
 Each problem a message tells you about is added to the count on the **Weave**
-button in the Weave dock's header. See
+button in the Weave dock's header. A problem below your level is noted for the
+count too, but counts only once your level reaches it. See
 [The Weave Button](/guides/ai-assistant/weave-tab/#the-weave-button).
 
 ## Being told between runs
@@ -797,7 +857,7 @@ workflow or dashboard that rests on a table a failed run didn't finish. No run's
 end can tell you about these, so once an hour Weave checks each project for them
 and tells each problem's owner — see
 [Give a Finding an Owner](/guides/ai-assistant/weave-tab/#give-a-finding-an-owner)
-— as an in-app message.
+— as an in-app message, when it is at or above the level they are notified at.
 
 The hourly check tells you about each of these problems once, however many checks
 find it, and its first check of a project tells you about those already there,
@@ -807,7 +867,8 @@ later scheduled run that didn't start either. A schedule problem is also among a
 workflow's own checks, but once the hourly check has told you about it, the
 message when the workflow's next run ends doesn't repeat it until you have read
 it — see [Being told when a run ends](#being-told-when-a-run-ends). Several problems
-in one project come as one message, which counts them and quotes the first:
+in one project come as one message, which counts them and quotes the most
+serious:
 
 > Weave noticed 3 problems in the project "Finance Close", starting with the table
 > "Sales Daily": the step "Load Sales" last wrote it on 14 Oct 06:00 UTC, and the
@@ -828,6 +889,53 @@ is about the same one. A message is only shown while you are signed in, but each
 problem it tells you about is added to the count on the **Weave** button in the
 Weave dock's header, so one you missed is still counted there. Being told doesn't mark a
 finding read.
+
+## Choose When Weave Tells You
+
+Weave tells you about a problem only when it is at or above the level you
+choose. Click the **Weave** button in the Weave dock's header, choose
+**Notify me at**, and pick **Critical**, **High**, **Medium** or **Low**. It
+starts at **High**, and it is yours alone. See
+[How Serious a Finding Is](#how-serious-a-finding-is) for what each level holds.
+
+Your level decides:
+
+- which problems the messages at a run's end and from the hourly check tell you
+  about;
+- which problems Weave emails you an alert about, if you turned alerts on; see
+  [Weave Email](/guides/ai-assistant/weave-email/); and
+- what the count on the **Weave** button counts; see
+  [What the Count Counts](/guides/ai-assistant/weave-tab/#what-the-count-counts).
+
+It doesn't change what the Weave tab lists, which has a **Level** filter of its
+own; see [Filter the Findings](/guides/ai-assistant/weave-tab/#filter-the-findings).
+The daily email and the mobile app's daily digest count problems at **Medium**
+and above, whatever level you choose. The message telling you that someone
+assigned you a problem comes whatever its level.
+
+A problem below your level is still noted for you, without a message. When you
+lower your level, the count on the **Weave** button includes it at once, and
+Weave tells you about it the next time it finds it: when its workflow's next
+run ends, or, for a problem that Weave tells between runs, at the hourly check.
+The same happens when a problem rises to your level, such as a workflow's runs
+going from 8 minutes slower than usual to 15, on a workflow that usually
+takes half an hour.
+
+### Stop Being Told About One Finding
+
+Open the finding in the Weave tab and, under **Was this worth telling you?**,
+choose the thumbs-down, then **Don't tell me about this again**. The line then
+says **Weave won't tell you about this again.**
+
+From then on, Weave doesn't tell you about that check on that step, workflow or
+table: no message, no alert email, and nothing on the count on the **Weave**
+button, in the daily email or in the mobile app's daily digest. The Weave tab
+lists it only when **Level** is **Everything**, or after you click **Show**
+beside a line such as **2 findings Weave won't tell you about** under the list.
+It is yours alone: everyone else is still told.
+
+The Weave tab has no way to undo this. Weave keeps up to 200 of these for you;
+past that, the oldest is dropped and Weave tells you about it again.
 
 ## Marking a finding as read
 
@@ -854,6 +962,8 @@ failed".
 A digest is the same report reduced to what you have not already read, in the
 same voice. You can ask for one at any time, and you can have it delivered as an
 in-app notification, with an **Open Weave** link to the project's Weave tab.
+Its count of problems covers **Medium** and above, and it leaves out a finding
+you asked Weave not to tell you about.
 
 Findings Weave could not check are part of a digest like any other. A digest
 that quietly dropped them would be exactly the reassuring silence the third
