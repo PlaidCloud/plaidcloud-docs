@@ -56,7 +56,14 @@ Los chips, **Buscar**, **Miembro** y **Acción** reducen los eventos ya cargados
 
 ## Leer la Lista
 
-La lista tiene las columnas **Hora**, **Miembro**, **Acción**, **Qué** y **Detalle**. Cada día empieza con su fecha, con *Hoy* o *Ayer* donde corresponde, y su número de eventos. El día en que se detuvo la carga cuenta sus eventos *hasta ahora*. Un miembro que PlaidCloud no encuentra se muestra como *Miembro desconocido*.
+La lista tiene las columnas **Hora**, **Miembro**, **Acción**, **Qué** y **Detalle**. Cada día empieza con su fecha, con *Hoy* o *Ayer* donde corresponde, y su número de eventos. El día en que se detuvo la carga cuenta sus eventos *hasta ahora*. Un evento que realizó una cuenta de servicio la nombra por aquello en cuyo nombre actúa:
+
+- La cuenta de servicio de un proyecto se muestra como el nombre de su proyecto y *(project service account)*, como *Budget (project service account)*. Usa el nombre actual del proyecto, o el nombre que tenía cuando se creó la cuenta de servicio si el proyecto ya no existe.
+- La de un agente se muestra como el nombre del agente y *(agent service account)*.
+- El cliente de API de un miembro se muestra como el nombre del cliente y el miembro que lo posee, como *Reporting (API client of Ada Lovelace)*.
+- Cualquier otra cuenta de servicio se muestra como el nombre del cliente y *(service account)*.
+
+Un miembro o una cuenta de servicio que PlaidCloud no encuentra se muestra como *Miembro desconocido*. El archivo CSV los nombra del mismo modo.
 
 Cuando un miembro hace la misma acción sobre muchos elementos de una clase dentro del mismo minuto, son una sola fila, como *Se eliminaron 104 tablas*. **Mostrar todos: 104** las enumera debajo, y **Ocultar** las pliega de nuevo.
 

@@ -56,7 +56,14 @@ Les pastilles, **Rechercher**, **Membre** et **Action** filtrent les événement
 
 ## Lire la liste
 
-La liste comporte les colonnes **Heure**, **Membre**, **Action**, **Quoi** et **Détail**. Chaque jour commence par sa date, avec *Aujourd'hui* ou *Hier* le cas échéant, et son nombre d'événements. Le jour où le chargement s'est arrêté compte ses événements *jusqu'ici*. Un membre que PlaidCloud ne trouve pas apparaît comme *Membre inconnu*.
+La liste comporte les colonnes **Heure**, **Membre**, **Action**, **Quoi** et **Détail**. Chaque jour commence par sa date, avec *Aujourd'hui* ou *Hier* le cas échéant, et son nombre d'événements. Le jour où le chargement s'est arrêté compte ses événements *jusqu'ici*. Un événement effectué par un compte de service le nomme d'après ce pour quoi il agit :
+
+- Le compte de service d'un projet apparaît sous le nom de son projet suivi de *(project service account)*, par exemple *Budget (project service account)*. Il utilise le nom actuel du projet, ou le nom qu'il avait à la création du compte de service une fois le projet supprimé.
+- Celui d'un agent apparaît sous le nom de l'agent suivi de *(agent service account)*.
+- Le client API d'un membre apparaît sous le nom du client et le membre qui en est propriétaire, par exemple *Reporting (API client of Ada Lovelace)*.
+- Tout autre compte de service apparaît sous le nom du client suivi de *(service account)*.
+
+Un membre ou un compte de service que PlaidCloud ne trouve pas apparaît comme *Membre inconnu*. Le fichier CSV les nomme de la même façon.
 
 Lorsqu'un membre effectue la même action sur de nombreux éléments d'un même type dans la même minute, ils forment une seule ligne, par exemple *Suppression de 104 tables*. **Tout afficher (104)** les liste en dessous, et **Masquer** les replie.
 

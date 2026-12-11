@@ -56,7 +56,14 @@ Chipy, **Szukaj**, **Członek** i **Akcja** zawężają zdarzenia już załadowa
 
 ## Czytanie listy
 
-Lista ma kolumny **Czas**, **Członek**, **Akcja**, **Co** i **Szczegóły**. Każdy dzień zaczyna się od swojej daty, z oznaczeniem *Dziś* lub *Wczoraj*, gdy ma zastosowanie, oraz liczbą zdarzeń. Dzień, w którym zatrzymało się ładowanie, liczy swoje zdarzenia *dotychczas*. Członek, którego PlaidCloud nie może znaleźć, jest pokazany jako *Nieznany członek*.
+Lista ma kolumny **Czas**, **Członek**, **Akcja**, **Co** i **Szczegóły**. Każdy dzień zaczyna się od swojej daty, z oznaczeniem *Dziś* lub *Wczoraj*, gdy ma zastosowanie, oraz liczbą zdarzeń. Dzień, w którym zatrzymało się ładowanie, liczy swoje zdarzenia *dotychczas*. Zdarzenie wykonane przez konto usługi wymienia je z nazwą tego, w czyim imieniu działa:
+
+- Konto usługi projektu jest pokazane jako nazwa jego projektu i angielskiego oznaczenia *(project service account)*, na przykład *Budget (project service account)*. Używa bieżącej nazwy projektu, a gdy projekt już nie istnieje, nazwy, jaką miał w chwili utworzenia konta usługi.
+- Konto usługi agenta jest pokazane jako nazwa agenta i angielskie oznaczenie *(agent service account)*.
+- Klient API członka jest pokazany jako nazwa klienta i angielskie oznaczenie z członkiem, który jest jego właścicielem, na przykład *Reporting (API client of Ada Lovelace)*.
+- Każde inne konto usługi jest pokazane jako nazwa klienta i angielskie oznaczenie *(service account)*.
+
+Członek lub konto usługi, którego PlaidCloud nie może znaleźć, jest pokazany jako *Nieznany członek*. Plik CSV nazywa je w ten sam sposób.
 
 Gdy jeden członek wykonuje tę samą akcję na wielu elementach jednego rodzaju w ciągu tej samej minuty, są one jednym wierszem, na przykład *Usunięto – tabele: 104*. **Pokaż wszystkie (104)** wyświetla je pod nim, a **Ukryj** składa je z powrotem.
 

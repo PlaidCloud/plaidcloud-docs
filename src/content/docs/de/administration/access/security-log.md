@@ -56,7 +56,14 @@ Die Chips, **Suchen**, **Mitglied** und **Aktion** grenzen die bereits geladenen
 
 ## Die Liste lesen
 
-Die Liste hat die Spalten **Zeit**, **Mitglied**, **Aktion**, **Was** und **Details**. Jeder Tag beginnt mit seinem Datum, wo es zutrifft mit *Heute* oder *Gestern*, und der Anzahl seiner Ereignisse. Der Tag, an dem das Laden aufgehört hat, zählt seine Ereignisse *bisher*. Ein Mitglied, das PlaidCloud nicht finden kann, erscheint als *Unbekanntes Mitglied*.
+Die Liste hat die Spalten **Zeit**, **Mitglied**, **Aktion**, **Was** und **Details**. Jeder Tag beginnt mit seinem Datum, wo es zutrifft mit *Heute* oder *Gestern*, und der Anzahl seiner Ereignisse. Der Tag, an dem das Laden aufgehört hat, zählt seine Ereignisse *bisher*. Ein Ereignis, das ein Dienstkonto ausgeführt hat, nennt es nach dem, wofür es handelt:
+
+- Das Dienstkonto eines Projekts erscheint als Name des Projekts und der englische Text *(project service account)*, etwa *Budget (project service account)*. Es verwendet den aktuellen Namen des Projekts oder, wenn das Projekt nicht mehr existiert, den Namen, den es bei der Erstellung des Dienstkontos hatte.
+- Das Dienstkonto eines Agents erscheint als Name des Agents und der englische Text *(agent service account)*.
+- Der API-Client eines Mitglieds erscheint als Name des Clients und das Mitglied, dem er gehört, etwa *Reporting (API client of Ada Lovelace)*.
+- Jedes andere Dienstkonto erscheint als Name des Clients und der englische Text *(service account)*.
+
+Ein Mitglied oder Dienstkonto, das PlaidCloud nicht finden kann, erscheint als *Unbekanntes Mitglied*. Die CSV-Datei benennt sie genauso.
 
 Führt ein Mitglied innerhalb derselben Minute dieselbe Aktion an vielen Elementen einer Art aus, bilden sie eine Zeile, etwa *104 Tabellen gelöscht*. **Alle 104 anzeigen** listet sie darunter auf, und **Ausblenden** klappt sie wieder zusammen.
 
