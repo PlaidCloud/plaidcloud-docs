@@ -55,7 +55,14 @@ The chips, **Search**, **Member** and **Action** narrow the events already loade
 
 ## Read the List
 
-The list has the columns **Time**, **Member**, **Action**, **What** and **Detail**. Each day starts with its date, with *Today* or *Yesterday* where it applies, and its number of events. The day where loading stopped counts its events *so far*. A member PlaidCloud can't find shows as *Unknown member*.
+The list has the columns **Time**, **Member**, **Action**, **What** and **Detail**. Each day starts with its date, with *Today* or *Yesterday* where it applies, and its number of events. The day where loading stopped counts its events *so far*. An event that a service account did names it for what it acts for:
+
+- A project's service account shows as its project's name and *(project service account)*, such as *Budget (project service account)*. It uses the project's current name, or the name it had when the service account was made once the project is gone.
+- An agent's shows as the agent's name and *(agent service account)*.
+- A member's API client shows as the client's name and the member who owns it, such as *Reporting (API client of Ada Lovelace)*.
+- Any other service account shows as the client's name and *(service account)*.
+
+A member or service account PlaidCloud can't find shows as *Unknown member*. The CSV file names them the same way.
 
 When one member does the same action to many items of one kind within the same minute, they are one row, such as *104 tables deleted*. **Show all 104** lists them under it, and **Hide** folds them again.
 
