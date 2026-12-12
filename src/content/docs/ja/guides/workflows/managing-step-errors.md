@@ -10,7 +10,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 
 
-実行中にサーバーが失われたステップは、再試行とは別に扱われます。繰り返しても安全なステップは自動的に再実行され、そうでないステップは**中断**メッセージとともに一度だけ失敗します。[中断されたステップ](/ja/guides/workflows/run-a-workflow/#中断されたステップ)を参照してください。
+実行中にサーバーが失われたステップは、再試行とは別に扱われます。繰り返しても安全なステップは自動的に再実行され、そうでないステップは**中断**メッセージとともに一度だけ失敗します。DatabendまたはSnowflakeのウェアハウス上の、Table Appendステップまたは追加を行うAllocation Splitステップは、通常は代わりに再実行されます。[中断されたステップ](/ja/guides/workflows/run-a-workflow/#中断されたステップ)を参照してください。
 
 権限の不足や無効な設定など、修正可能な理由でPlaidCloudがステップを拒否した場合、ステップログには、スタックトレース付きのサーバーエラーではなく、わかりやすい言葉でそのメッセージが表示されます。子ワークフローが失敗したModel Loop、Model Run、またはMacro Runステップには、子ワークフロー自身のエラーメッセージが、「Child workflow run failed:」に続けて表示されます。
 

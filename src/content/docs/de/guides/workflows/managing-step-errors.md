@@ -10,7 +10,7 @@ Tritt bei der Verarbeitung eines Workflows ein Fehler auf, wird sowohl am Workfl
 
 
 
-Ein Schritt, dessen Server mitten in der Ausführung verloren geht, wird getrennt von Wiederholungen behandelt: Ein Schritt, der sich gefahrlos wiederholen lässt, wird automatisch erneut ausgeführt, und ein Schritt, bei dem das nicht der Fall ist, schlägt einmalig mit der Meldung **Unterbrochen** fehl. Siehe [Unterbrochene Schritte](/de/guides/workflows/run-a-workflow/#unterbrochene-schritte).
+Ein Schritt, dessen Server mitten in der Ausführung verloren geht, wird getrennt von Wiederholungen behandelt: Ein Schritt, der sich gefahrlos wiederholen lässt, wird automatisch erneut ausgeführt, und ein Schritt, bei dem das nicht der Fall ist, schlägt einmalig mit der Meldung **Unterbrochen** fehl. Ein Schritt Table Append oder ein anhängender Schritt Allocation Split in einem Databend- oder Snowflake-Warehouse wird in der Regel stattdessen erneut ausgeführt. Siehe [Unterbrochene Schritte](/de/guides/workflows/run-a-workflow/#unterbrochene-schritte).
 
 Lehnt PlaidCloud einen Schritt aus einem Grund ab, den Sie beheben können, etwa wegen einer fehlenden Berechtigung oder einer ungültigen Einstellung, zeigt das Schrittprotokoll diese Meldung in verständlichen Worten an statt eines Serverfehlers mit Stacktrace. Schlägt bei einem Schritt Model Loop, Model Run oder Macro Run der untergeordnete Workflow fehl, zeigt der Schritt die eigene Fehlermeldung des untergeordneten Workflows an, und zwar als „Child workflow run failed:“, gefolgt von der Meldung.
 

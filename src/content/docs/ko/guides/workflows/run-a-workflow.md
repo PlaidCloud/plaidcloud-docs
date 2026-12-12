@@ -95,6 +95,8 @@ SAP에서 데이터를 절대 변경하지 않는 함수만 나열하십시오. 
 
 안전하게 반복할 수 없는 단계는 다시 실행되지 않습니다. 두 번째 실행이 첫 번째 시도에서 이미 기록한 내용을 중복시킬 수 있으므로, **interrupted** 메시지와 함께 한 번 실패합니다. 이름이나 경로에 `{date}` 또는 `{date_iso}`가 있는 출력을 쓰는 단계는 다시 실행하면 다른 날짜에 기록될 수 있으므로 안전하게 반복할 수 없는 것으로 간주됩니다. 복구하려면 단계의 대상에서 첫 번째 시도가 기록한 내용을 확인하고 필요하면 정리한 다음, [단계를 다시 실행](/ko/guides/workflows/running-one-step-in-a-workflow/)하거나 실행을 **재개**하십시오.
 
+Databend 또는 Snowflake 웨어하우스에서는 추가가 예외입니다. [Table Append](/ko/reference/workflow-steps/tables/table-append/) 단계, 또는 **결과를 대상 테이블에 추가**를 선택한 [Allocation Split](/ko/reference/workflow-steps/allocation/allocation-split/) 단계가 해당합니다. PlaidCloud는 먼저 사라진 시도의 추가 작업이 더 이상 실행 중이 아닌지 확인한 다음 단계를 다시 실행하며, 행은 정확히 한 번만 기록됩니다. 사라진 시도가 이미 추가한 행은 두 번 추가되지 않습니다. Snowflake에서 행이 이미 있었던 경우 단계의 로그 경고에 행을 두 번 추가하지 않고 단계를 다시 실행 중이라고 표시됩니다. StarRocks 또는 Databricks 웨어하우스, [로그인](/ko/guides/connections/external-lakehouse/#snowflake-또는-databricks로-로그인)으로 연결한 Snowflake 웨어하우스, 그리고 PlaidCloud가 행이 추가되었는지 알 수 없는 모든 경우에는 단계가 여전히 **interrupted** 메시지와 함께 한 번 실패합니다. 플랫폼 업데이트와 같은 정상적인 서버 재시작으로 중지된 단계도 여전히 **interrupted** 메시지와 함께 실패합니다.
+
 ### 시작되지 않는 단계
 
 단계가 워커를 기다리는 동안 상태 메시지에 "Waiting for a worker… N min. No import worker has picked this step up yet."가 표시됩니다(워커의 종류는 가져오기나 내보내기 등 단계에 따라 다릅니다). 작업이 시작되면 메시지가 사라집니다.
