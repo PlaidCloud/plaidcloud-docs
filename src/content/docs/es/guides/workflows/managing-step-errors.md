@@ -10,7 +10,7 @@ Si un flujo de trabajo experimenta un error durante el procesamiento, se muestra
 
 
 
-Un paso cuyo servidor se pierde a mitad de la ejecución se trata de forma independiente de los reintentos: un paso que es seguro repetir se vuelve a ejecutar automáticamente, y uno que no lo es falla una sola vez con un mensaje de **interrumpido**. Consulte [Pasos interrumpidos](/es/guides/workflows/run-a-workflow/#pasos-interrumpidos).
+Un paso cuyo servidor se pierde a mitad de la ejecución se trata de forma independiente de los reintentos: un paso que es seguro repetir se vuelve a ejecutar automáticamente, y uno que no lo es falla una sola vez con un mensaje de **interrumpido**. Un paso Table Append o un paso Allocation Split que anexa filas en un almacén de datos Databend o Snowflake normalmente se vuelve a ejecutar en su lugar. Consulte [Pasos interrumpidos](/es/guides/workflows/run-a-workflow/#pasos-interrumpidos).
 
 Cuando PlaidCloud rechaza un paso por un motivo que usted puede corregir, como un permiso faltante o una configuración no válida, el registro del paso muestra ese mensaje en palabras sencillas en lugar de un error del servidor con un seguimiento de pila. Un paso Model Loop, Model Run o Macro Run cuyo flujo de trabajo secundario falla muestra el mensaje de error propio del flujo secundario, como “Child workflow run failed:” seguido del mensaje.
 

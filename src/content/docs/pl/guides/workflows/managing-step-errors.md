@@ -10,7 +10,7 @@ Jeśli podczas przetwarzania przepływu pracy wystąpi błąd, wskaźnik błędu
 
 
 
-Krok, którego serwer zostanie utracony w trakcie uruchomienia, jest obsługiwany osobno, poza ponawianiem: krok, który można bezpiecznie powtórzyć, uruchamia się automatycznie ponownie, a taki, którego nie można, kończy się jednorazowo komunikatem **Przerwano**. Zobacz [Przerwane kroki](/pl/guides/workflows/run-a-workflow/#przerwane-kroki).
+Krok, którego serwer zostanie utracony w trakcie uruchomienia, jest obsługiwany osobno, poza ponawianiem: krok, który można bezpiecznie powtórzyć, uruchamia się automatycznie ponownie, a taki, którego nie można, kończy się jednorazowo komunikatem **Przerwano**. Krok Table Append lub krok Allocation Split dołączający wyniki w hurtowni danych Databend lub Snowflake zwykle zamiast tego uruchamia się ponownie. Zobacz [Przerwane kroki](/pl/guides/workflows/run-a-workflow/#przerwane-kroki).
 
 Gdy PlaidCloud odrzuca krok z przyczyny, którą można naprawić, na przykład z powodu brakującego uprawnienia lub nieprawidłowego ustawienia, dziennik kroku pokazuje ten komunikat zwykłymi słowami, a nie błąd serwera ze śladem stosu. Krok Model Loop, Model Run lub Macro Run, którego podrzędny przepływ pracy kończy się niepowodzeniem, pokazuje własny komunikat o błędzie przepływu podrzędnego, w postaci „Child workflow run failed:", po którym następuje treść komunikatu.
 

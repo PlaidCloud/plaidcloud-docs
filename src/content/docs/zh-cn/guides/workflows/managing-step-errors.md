@@ -10,7 +10,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 
 
-服务器在运行中途丢失的步骤与重试分开处理：可安全重复执行的步骤会自动重新运行，不可重复执行的步骤则只失败一次，并显示 **已中断** 消息。请参阅[已中断的步骤](/zh-cn/guides/workflows/run-a-workflow/#已中断的步骤)。
+服务器在运行中途丢失的步骤与重试分开处理：可安全重复执行的步骤会自动重新运行，不可重复执行的步骤则只失败一次，并显示 **已中断** 消息。Databend 或 Snowflake 仓库上的 Table Append 步骤或执行追加的 Allocation Split 步骤通常会改为重新运行。请参阅[已中断的步骤](/zh-cn/guides/workflows/run-a-workflow/#已中断的步骤)。
 
 当 PlaidCloud 因您可以自行修复的原因（例如缺少权限或设置无效）拒绝某个步骤时，步骤日志会用通俗的语言显示该消息，而不是带堆栈跟踪的服务器错误。如果 Model Loop、Model Run 或 Macro Run 步骤的子工作流失败，则会显示子工作流自己的错误消息，格式为“Child workflow run failed:”后跟该消息。
 
