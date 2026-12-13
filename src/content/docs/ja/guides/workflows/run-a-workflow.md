@@ -95,6 +95,8 @@ SAP でデータを変更しない関数のみを一覧にしてください。�
 
 安全に繰り返せないステップは再実行されません。そのステップは、**interrupted**（中断）メッセージとともに1回だけ失敗します。2回目を実行すると、1回目がすでに書き込んだものが重複するおそれがあるためです。名前やパスに `{date}` または `{date_iso}` を含む出力を書き込むステップは、再実行すると別の日付に書き込まれる可能性があるため、安全に繰り返せないものとして扱われます。復旧するには、ステップのターゲットで1回目に書き込まれた内容を確認し、必要に応じてクリーンアップしてから、[ステップを再実行](/ja/guides/workflows/running-one-step-in-a-workflow/)するか、実行を**再開**します。
 
+追加はDatabendまたはSnowflakeのウェアハウスでは例外です。対象は、[Table Append](/ja/reference/workflow-steps/tables/table-append/)ステップ、および**結果をターゲットテーブルに追加**をオンにした[Allocation Split](/ja/reference/workflow-steps/allocation/allocation-split/)ステップです。PlaidCloudはまず、失われた試行の追加がすでに実行されていないことを確認してからステップを再実行し、行は1回だけ書き込まれます。失われた試行がすでに追加した行は、2回目に追加されません。Snowflakeで行がすでに存在していた場合、ステップのログの警告に、行を二重に追加せずにステップを再実行していることが表示されます。StarRocksまたはDatabricksのウェアハウス、[サインイン](/ja/guides/connections/external-lakehouse/#snowflake-または-databricks-でサインインする)で接続したSnowflakeのウェアハウス、および行が追加されたかどうかをPlaidCloudが判断できない場合は、ステップは引き続き**interrupted**（中断）メッセージとともに1回だけ失敗します。プラットフォームの更新など、サーバーの正常な再起動によって停止されたステップも、引き続き**interrupted**（中断）として失敗します。
+
 ### 開始されないステップ
 
 ステップがワーカーを待っている間、そのステータスメッセージには「Waiting for a worker… N min. No import worker has picked this step up yet.」と表示されます（ワーカーの種類はステップに対応し、インポートやエクスポートなどになります）。作業が始まると、このメッセージは消えます。

@@ -10,7 +10,7 @@ Se um fluxo de trabalho tiver um erro durante o processamento, um indicador de e
 
 
 
-Uma etapa cujo servidor é perdido durante a execução é tratada separadamente das novas tentativas: uma etapa que pode ser repetida com segurança é executada novamente de forma automática, e uma que não pode falha uma única vez com uma mensagem de **interrompida**. Consulte [Etapas interrompidas](/pt-br/guides/workflows/run-a-workflow/#etapas-interrompidas).
+Uma etapa cujo servidor é perdido durante a execução é tratada separadamente das novas tentativas: uma etapa que pode ser repetida com segurança é executada novamente de forma automática, e uma que não pode falha uma única vez com uma mensagem de **interrompida**. Uma etapa Table Append ou uma etapa Allocation Split que anexa resultados em um data warehouse Databend ou Snowflake geralmente é executada novamente. Consulte [Etapas interrompidas](/pt-br/guides/workflows/run-a-workflow/#etapas-interrompidas).
 
 Quando o PlaidCloud recusa uma etapa por um motivo que você pode corrigir, como uma permissão ausente ou uma configuração inválida, o log da etapa mostra essa mensagem em linguagem clara, em vez de um erro de servidor com um rastreamento de pilha. Em uma etapa Model Loop, Model Run ou Macro Run cujo fluxo de trabalho filho falha, é exibida a própria mensagem de erro do filho, como “Child workflow run failed:” seguida da mensagem.
 
