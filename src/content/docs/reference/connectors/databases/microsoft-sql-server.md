@@ -36,13 +36,13 @@ These fields appear when creating or editing this connection. Required vs option
 
 | Field | Type | Description |
 |---|---|---|
-| Use Basic Auth | Toggle | Sign in with **User** and **Password** as a SQL Server login. On by default. |
+| Use Basic Auth | Toggle | Enables **User** and **Password**, to sign in with a SQL Server login. On by default. |
 | User | Text | The SQL Server login. |
 | Password | Password | The login's password. |
 
 ### Windows Domain Accounts
 
-**Use Basic Auth** sends **User** to SQL Server as a SQL Server login, so it can't sign in with a Windows domain account, such as `CORP\svc_plaid`: a domain account signs in only through Windows authentication. A connection that names no user signs in with Windows authentication, as the account the [PlaidLink agent](/reference/cli/plaidlink/) runs as. To connect as a domain account, run the agent as that account, clear **User**, and then uncheck **Use Basic Auth**. Clear **User** first: unchecking greys it out, but a user name left in it is still saved and used.
+A connection that names a user signs in to SQL Server with **User** and **Password** as a SQL Server login, so a Windows domain account, such as `CORP\svc_plaid`, can't sign in that way: a domain account signs in only through Windows authentication. A connection that names no user signs in with Windows authentication, as the account the [PlaidLink agent](/reference/cli/plaidlink/) runs as. To connect as a domain account, run the agent as that account, clear **User**, and then uncheck **Use Basic Auth**. Clear **User** first: unchecking greys it out, but a user name left in it is still saved and used.
 
 While **Use Basic Auth** is checked and **User** holds a backslash, a warning under **User** names the account as you type, such as *'CORP\svc_plaid' looks like a Windows domain account. Basic Auth can't sign in with one. Uncheck Use Basic Auth and run the Agent as that account.* It is only a warning: you can still save and test the connection.
 
