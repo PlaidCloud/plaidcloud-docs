@@ -11,7 +11,7 @@ sidebar:
 
 1. Go to [grok.com/connectors](https://grok.com/connectors) and click **New Connector → Custom**.
 2. Paste the MCP server URL: `https://<your-workspace>.plaid.cloud/mcp`.
-3. When Grok redirects you to PlaidCloud, you'll see an **Application Access Request** page naming the requesting application and the redirect URI it will send credentials to — check both match Grok before approving, then complete sign-in.
+3. When Grok redirects you to PlaidCloud, you'll see an **Application Access Request** page naming the requesting application and the redirect URI it will send credentials to — check both match Grok before you click **Allow Access**, then complete sign-in.
 
 ## Company Plans
 

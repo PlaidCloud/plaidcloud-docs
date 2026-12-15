@@ -24,13 +24,13 @@ Hasta que se complete la nueva implementación, el flujo de OAuth (sin encabezad
 
 ## La página “application Access Request”
 
-Síntoma: al iniciar una autorización de OAuth con PlaidCloud, antes de la página de inicio de sesión, llega a una página titulada **Application Access Request** que nombra una aplicación y un URI de redirección, y debe hacer clic en Aprobar para que el flujo continúe.
+Síntoma: al iniciar una autorización de OAuth con PlaidCloud, antes de la página de inicio de sesión, llega a una página titulada **Application Access Request** que nombra una aplicación y un URI de redirección, y debe hacer clic en **Allow Access** para que el flujo continúe.
 
 Causa: es el comportamiento esperado. Cada autorización de OAuth a través del servidor MCP de PlaidCloud muestra esta página para que usted confirme a qué se está conectando antes de que reciba un token: indica la aplicación solicitante y el URI de redirección al que enviará las credenciales. Compruebe que ambos corresponden al cliente con el que realmente se está conectando y no apruebe una solicitud que usted no haya iniciado.
 
 Un cliente que ya está conectado no vuelve a ver esta página al renovar el token; solo una autorización nueva (la primera conexión, o después de que el token de renovación caduque o se revoque) vuelve a mostrarla.
 
-Solución: no hay nada que corregir; apruebe la página para continuar. Si inició la autorización en un navegador (o perfil) y la página se muestra en otro, no se completará: el consentimiento está vinculado al navegador que inició el flujo. Reinicie la autorización desde el mismo navegador en el que tiene la sesión iniciada en PlaidCloud.
+Solución: no hay nada que corregir; haga clic en **Allow Access** para continuar. Si inició la autorización en un navegador (o perfil) y la página se muestra en otro, no se completará: el consentimiento está vinculado al navegador que inició el flujo. Reinicie la autorización desde el mismo navegador en el que tiene la sesión iniciada en PlaidCloud.
 
 ## “oauth Flow is Not in Progress” durante el inicio de sesión en Claude Code
 

@@ -24,13 +24,13 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## “application Access Request” 页面
 
-现象：与 PlaidCloud 开始 OAuth 授权时，在登录页面之前，会进入一个标题为 **Application Access Request** 的页面，页面列出了应用程序和重定向 URI，需要点击“批准”后流程才会继续。
+现象：与 PlaidCloud 开始 OAuth 授权时，在登录页面之前，会进入一个标题为 **Application Access Request** 的页面，页面列出了应用程序和重定向 URI，需要点击 **Allow Access** 后流程才会继续。
 
 原因：这是正常现象。通过 PlaidCloud 的 MCP 服务器进行的每次 OAuth 授权都会显示此页面，以便在获取令牌之前确认所连接的对象，页面会列出请求方应用程序以及凭据将被发送到的重定向 URI。请检查两者是否与您实际要连接的客户端一致，不要批准不是由您发起的请求。
 
 已连接的客户端在刷新令牌时不会再次看到此页面，只有全新的授权（首次连接，或刷新令牌过期或被撤销之后）才会再次出现。
 
-解决办法：无需处理，批准该页面即可继续。如果授权是在一个浏览器（或配置文件）中发起的，而页面显示在另一个浏览器中，则无法完成：同意操作绑定到发起流程的浏览器。请在已登录 PlaidCloud 的同一浏览器中重新发起授权。
+解决办法：无需处理，点击 **Allow Access** 即可继续。如果授权是在一个浏览器（或配置文件）中发起的，而页面显示在另一个浏览器中，则无法完成：同意操作绑定到发起流程的浏览器。请在已登录 PlaidCloud 的同一浏览器中重新发起授权。
 
 ## Claude Code 登录时出现 “oauth Flow is Not in Progress”
 

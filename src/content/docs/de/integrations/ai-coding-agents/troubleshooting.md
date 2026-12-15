@@ -24,13 +24,13 @@ Bis die erneute Bereitstellung erfolgt ist, funktioniert der OAuth-Ablauf (ohne 
 
 ## Die Seite „Application Access Request“
 
-Symptom: Wenn Sie eine OAuth-Autorisierung mit PlaidCloud starten, landen Sie vor der Anmeldeseite auf einer Seite mit dem Titel **Application Access Request**, die eine Anwendung und einen Redirect-URI nennt, und müssen auf „Approve“ klicken, bevor der Ablauf fortgesetzt wird.
+Symptom: Wenn Sie eine OAuth-Autorisierung mit PlaidCloud starten, landen Sie vor der Anmeldeseite auf einer Seite mit dem Titel **Application Access Request**, die eine Anwendung und einen Redirect-URI nennt, und müssen auf **Allow Access** klicken, bevor der Ablauf fortgesetzt wird.
 
 Ursache: Das ist erwartetes Verhalten. Jede OAuth-Autorisierung über den MCP-Server von PlaidCloud zeigt diese Seite an, damit Sie bestätigen können, womit Sie sich verbinden, bevor ein Token ausgestellt wird. Sie nennt die anfragende Anwendung und den Redirect-URI, an den die Anmeldedaten gesendet werden. Prüfen Sie, ob beide zu dem Client passen, mit dem Sie sich tatsächlich verbinden, und genehmigen Sie keine Anfrage, die Sie nicht selbst gestartet haben.
 
 Ein bereits verbundener Client sieht diese Seite bei der Token-Erneuerung nicht erneut – nur eine neue Autorisierung (erste Verbindung oder nach Ablauf oder Widerruf des Refresh-Tokens) führt wieder dorthin.
 
-Lösung: Es gibt nichts zu beheben – genehmigen Sie die Seite, um fortzufahren. Wenn Sie die Autorisierung in einem Browser (oder Profil) gestartet haben und die Seite in einem anderen angezeigt wird, kann sie nicht abgeschlossen werden: Die Zustimmung ist an den Browser gebunden, der den Ablauf gestartet hat. Starten Sie die Autorisierung erneut in dem Browser, in dem Sie bei PlaidCloud angemeldet sind.
+Lösung: Es gibt nichts zu beheben – klicken Sie auf **Allow Access**, um fortzufahren. Wenn Sie die Autorisierung in einem Browser (oder Profil) gestartet haben und die Seite in einem anderen angezeigt wird, kann sie nicht abgeschlossen werden: Die Zustimmung ist an den Browser gebunden, der den Ablauf gestartet hat. Starten Sie die Autorisierung erneut in dem Browser, in dem Sie bei PlaidCloud angemeldet sind.
 
 ## „OAuth Flow Is Not in Progress“ bei der Anmeldung in Claude Code
 

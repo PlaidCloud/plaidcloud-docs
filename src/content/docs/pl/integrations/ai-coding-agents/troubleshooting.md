@@ -24,13 +24,13 @@ Do czasu ponownego wdrożenia przepływ OAuth (bez statycznych nagłówków `Aut
 
 ## Strona „application Access Request"
 
-Objaw: gdy rozpoczynasz autoryzację OAuth w PlaidCloud, przed stroną logowania trafiasz na stronę zatytułowaną **Application Access Request**, która wskazuje aplikację i identyfikator URI przekierowania, i musisz kliknąć Approve, aby przepływ był kontynuowany.
+Objaw: gdy rozpoczynasz autoryzację OAuth w PlaidCloud, przed stroną logowania trafiasz na stronę zatytułowaną **Application Access Request**, która wskazuje aplikację i identyfikator URI przekierowania, i musisz kliknąć **Allow Access**, aby przepływ był kontynuowany.
 
 Przyczyna: to zachowanie oczekiwane. Każda autoryzacja OAuth przez serwer MCP PlaidCloud wyświetla tę stronę, aby przed wydaniem tokenu można było potwierdzić, z czym się łączysz. Strona wskazuje aplikację wysyłającą żądanie oraz identyfikator URI przekierowania, na który zostaną przesłane poświadczenia. Sprawdź, czy oba pasują do klienta, z którym faktycznie się łączysz, i nie zatwierdzaj żądania, którego nie zainicjowano.
 
 Połączony już klient nie widzi tej strony ponownie podczas odświeżania tokenu. Wraca ona tylko przy nowej autoryzacji (pierwsze połączenie albo po wygaśnięciu lub unieważnieniu tokenu odświeżania).
 
-Rozwiązanie: nie ma nic do naprawy. Zatwierdź stronę, aby kontynuować. Jeśli autoryzację rozpoczęto w jednej przeglądarce (lub profilu), a strona wyświetla się w innej, nie zostanie ona ukończona: zgoda jest powiązana z przeglądarką, która rozpoczęła przepływ. Rozpocznij autoryzację od nowa w tej samej przeglądarce, w której jesteś zalogowany do PlaidCloud.
+Rozwiązanie: nie ma nic do naprawy — kliknij **Allow Access**, aby kontynuować. Jeśli autoryzację rozpoczęto w jednej przeglądarce (lub profilu), a strona wyświetla się w innej, nie zostanie ona ukończona: zgoda jest powiązana z przeglądarką, która rozpoczęła przepływ. Rozpocznij autoryzację od nowa w tej samej przeglądarce, w której jesteś zalogowany do PlaidCloud.
 
 ## „oauth Flow is Not in Progress" podczas logowania w Claude Code
 

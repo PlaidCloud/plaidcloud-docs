@@ -24,13 +24,13 @@ Até que a reimplantação seja concluída, o fluxo OAuth (sem cabeçalhos `Auth
 
 ## A página "application Access Request"
 
-Sintoma: quando você inicia uma autorização OAuth com o PlaidCloud, antes da página de login, você chega a uma página intitulada **Application Access Request** que cita um aplicativo e um URI de redirecionamento, e precisa clicar em Approve para que o fluxo continue.
+Sintoma: quando você inicia uma autorização OAuth com o PlaidCloud, antes da página de login, você chega a uma página intitulada **Application Access Request** que cita um aplicativo e um URI de redirecionamento, e precisa clicar em **Allow Access** para que o fluxo continue.
 
 Causa: isso é esperado. Toda autorização OAuth pelo servidor MCP do PlaidCloud mostra essa página para que você confirme a que está se conectando antes de receber um token. Ela informa o aplicativo solicitante e o URI de redirecionamento para o qual as credenciais serão enviadas. Verifique se ambos correspondem ao cliente que você realmente está conectando e não aprove uma solicitação que você não iniciou.
 
 Um cliente já conectado não vê essa página novamente na renovação do token. Somente uma nova autorização (primeira conexão, ou depois que o token de atualização expira ou é revogado) volta a exibi-la.
 
-Solução: não há nada a corrigir. Aprove a página para continuar. Se você iniciou a autorização em um navegador (ou perfil) e a página está sendo exibida em outro, ela não será concluída: o consentimento está vinculado ao navegador que iniciou o fluxo. Reinicie a autorização no mesmo navegador em que você está conectado ao PlaidCloud.
+Solução: não há nada a corrigir. Clique em **Allow Access** para continuar. Se você iniciou a autorização em um navegador (ou perfil) e a página está sendo exibida em outro, ela não será concluída: o consentimento está vinculado ao navegador que iniciou o fluxo. Reinicie a autorização no mesmo navegador em que você está conectado ao PlaidCloud.
 
 ## "oauth Flow is Not in Progress" durante o login no Claude Code
 
