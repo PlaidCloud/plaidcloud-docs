@@ -5,11 +5,15 @@ sidebar:
   order: 14
 ---
 
-PlaidCloud allows variables at both the project scope and workflow scope. This allows for setting project wide variables or being able to pass information easily between workflows. The variables and values are viewed by clicking on the variables icon in the **Workflows** hierarchy.
+PlaidCloud allows variables at both the project scope and workflow scope. This allows for setting project wide variables or being able to pass information easily between workflows. A workflow's variables and their values are on the **Variables** tab of its window: select the workflow on the project's **Workflows** tab and choose **Actions** → **Open Workflow**. A project's are on the **Variables** page of [project home](/guides/projects/project-home/#variables).
 
 
 
 From the variables table you can view the variables, the current values, and edit the values. You can also add new variables or delete existing ones.
+
+## Variables That Override a Project Variable
+
+A workflow variable with the same name as a project variable overrides it: the workflow's runs use the workflow variable's value. On the workflow's **Variables** tab, an exclamation-mark icon marks each such variable, and its tooltip, like the tooltip of the icon's column header, reads *Overrides the project variable of the same name*. If you can't read the project's variables, the tab lists the workflow's variables without the icons.
 
 ## Built-in Variables
 
