@@ -6,11 +6,15 @@ sidebar:
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/workflows/manage-workflow-variables.md
 ---
 
-PlaidCloud umożliwia stosowanie zmiennych zarówno w zakresie projektu, jak i przepływu pracy. Pozwala to ustawiać zmienne obowiązujące w całym projekcie lub łatwo przekazywać informacje między przepływami pracy. Zmienne i ich wartości wyświetla się, klikając ikonę zmiennych w hierarchii **Przepływy pracy**.
+PlaidCloud umożliwia stosowanie zmiennych zarówno w zakresie projektu, jak i przepływu pracy. Pozwala to ustawiać zmienne obowiązujące w całym projekcie lub łatwo przekazywać informacje między przepływami pracy. Zmienne przepływu pracy i ich wartości znajdują się na karcie **Zmienne** jego okna: zaznacz przepływ pracy na karcie **Przepływy pracy** projektu i wybierz **Akcje** → **Otwórz przepływ pracy**. Zmienne projektu znajdują się na stronie **Zmienne** [strony głównej projektu](/pl/guides/projects/project-home/#zmienne).
 
 
 
 W tabeli zmiennych możesz przeglądać zmienne i ich bieżące wartości oraz edytować te wartości. Możesz też dodawać nowe zmienne lub usuwać istniejące.
+
+## Zmienne zastępujące zmienną projektu
+
+Zmienna przepływu pracy o tej samej nazwie co zmienna projektu zastępuje ją: uruchomienia przepływu pracy używają wartości zmiennej przepływu pracy. Na karcie **Zmienne** przepływu pracy ikona wykrzyknika oznacza każdą taką zmienną, a jej podpowiedź, podobnie jak podpowiedź nagłówka kolumny ikony, brzmi *Zastępuje zmienną projektu o tej samej nazwie*. Jeśli nie można odczytać zmiennych projektu, karta wyświetla zmienne przepływu pracy bez ikon.
 
 ## Zmienne wbudowane
 

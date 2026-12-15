@@ -37,8 +37,15 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 | 字段 | 类型 | 说明 |
 |---|---|---|
-| 数据库用户 | 文本 | 用于数据库身份验证的用户名。 |
-| 数据库密码 | 密码 | 用于数据库身份验证的密码。 |
+| 使用基本身份验证 | 开关 | 使用**用户**和**密码**作为 SQL Server 登录名登录。默认开启。 |
+| 用户 | 文本 | SQL Server 登录名。 |
+| 密码 | 密码 | 该登录名的密码。 |
+
+### Windows 域账户
+
+**使用基本身份验证**会将**用户**作为 SQL Server 登录名发送给 SQL Server，因此无法使用 Windows 域账户（例如 `CORP\svc_plaid`）登录：域账户只能通过 Windows 身份验证登录。未指定用户的连接会以运行 [PlaidLink 代理](/zh-cn/reference/cli/plaidlink/)的账户，通过 Windows 身份验证登录。要以域账户连接，请以该账户运行代理，清空**用户**，然后取消勾选**使用基本身份验证**。请先清空**用户**：取消勾选后该字段会变灰，但其中留下的用户名仍会被保存并使用。
+
+当**使用基本身份验证**处于勾选状态且**用户**中包含反斜杠时，**用户**下方会随输入显示一条指明该账户的警告，例如 *'CORP\svc_plaid' 看起来是 Windows 域账户。基本身份验证无法使用此账户登录。请取消勾选“使用基本身份验证”，并以该账户运行代理。* 这只是警告：仍可保存并测试该连接。
 
 ### SSL / TLS
 
@@ -70,4 +77,3 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 |---|---|---|
 | 信任证书 | 开关 | — |
 | 驱动类型 | 选择 | — |
-| 用户身份验证 | 开关 | — |

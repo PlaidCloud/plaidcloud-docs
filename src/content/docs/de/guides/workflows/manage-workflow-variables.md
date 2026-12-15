@@ -6,11 +6,15 @@ sidebar:
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/workflows/manage-workflow-variables.md
 ---
 
-PlaidCloud unterstützt Variablen sowohl im Projektbereich als auch im Workflow-Bereich. So können Sie projektweite Variablen festlegen oder Informationen einfach zwischen Workflows weitergeben. Die Variablen und ihre Werte zeigen Sie an, indem Sie in der Hierarchie **Workflows** auf das Variablensymbol klicken.
+PlaidCloud unterstützt Variablen sowohl im Projektbereich als auch im Workflow-Bereich. So können Sie projektweite Variablen festlegen oder Informationen einfach zwischen Workflows weitergeben. Die Variablen eines Workflows und ihre Werte finden Sie auf der Registerkarte **Variablen** seines Fensters: Markieren Sie den Workflow auf der Registerkarte **Workflows** des Projekts und wählen Sie **Aktionen** → **Workflow öffnen**. Die Variablen eines Projekts finden Sie auf der Seite **Variablen** der [Projekt-Startseite](/de/guides/projects/project-home/#variablen).
 
 
 
 In der Variablentabelle können Sie die Variablen und ihre aktuellen Werte einsehen und die Werte bearbeiten. Außerdem können Sie neue Variablen hinzufügen oder vorhandene löschen.
+
+## Variablen, die eine Projektvariable überschreiben
+
+Eine Workflow-Variable mit demselben Namen wie eine Projektvariable überschreibt diese: Die Läufe des Workflows verwenden den Wert der Workflow-Variablen. Auf der Registerkarte **Variablen** des Workflows kennzeichnet ein Ausrufezeichensymbol jede solche Variable. Sein Tooltip lautet, wie der Tooltip der Spaltenüberschrift des Symbols, *Überschreibt die gleichnamige Projektvariable*. Wenn Sie die Variablen des Projekts nicht lesen können, listet die Registerkarte die Variablen des Workflows ohne die Symbole auf.
 
 ## Integrierte Variablen
 

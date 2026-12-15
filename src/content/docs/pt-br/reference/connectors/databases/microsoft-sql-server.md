@@ -37,8 +37,15 @@ Estes campos aparecem ao criar ou editar esta conexão. Quais são obrigatórios
 
 | Campo | Tipo | Descrição |
 |---|---|---|
-| Usuário do banco de dados | Texto | Nome de usuário para autenticação no banco de dados. |
-| Senha do banco de dados | Senha | Senha para autenticação no banco de dados. |
+| Usar autenticação básica | Alternância | Entra com **Usuário** e **Senha** como um logon do SQL Server. Ativada por padrão. |
+| Usuário | Texto | O logon do SQL Server. |
+| Senha | Senha | A senha do logon. |
+
+### Contas de domínio do Windows
+
+**Usar autenticação básica** envia **Usuário** ao SQL Server como um logon do SQL Server, então não consegue entrar com uma conta de domínio do Windows, como `CORP\svc_plaid`: uma conta de domínio só entra pela autenticação do Windows. Uma conexão que não informa nenhum usuário entra com a autenticação do Windows, com a conta em que o [agente PlaidLink](/pt-br/reference/cli/plaidlink/) é executado. Para se conectar com uma conta de domínio, execute o agente com essa conta, limpe **Usuário** e depois desmarque **Usar autenticação básica**. Limpe **Usuário** primeiro: desmarcar a opção deixa o campo esmaecido, mas um nome de usuário que fique nele ainda é salvo e usado.
+
+Enquanto **Usar autenticação básica** está marcada e **Usuário** contém uma barra invertida, um aviso abaixo de **Usuário** nomeia a conta enquanto você digita, por exemplo *'CORP\svc_plaid' parece ser uma conta de domínio do Windows. A autenticação básica não consegue fazer login com ela. Desmarque "Usar autenticação básica" e execute o agente com essa conta.* É apenas um aviso: você ainda pode salvar e testar a conexão.
 
 ### SSL / TLS
 
@@ -70,4 +77,3 @@ Estes campos aparecem ao criar ou editar esta conexão. Quais são obrigatórios
 |---|---|---|
 | Confiar nos certificados | Alternância | — |
 | Tipo de driver | Seleção | — |
-| Autenticação de usuário | Alternância | — |
