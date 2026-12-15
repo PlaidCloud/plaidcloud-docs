@@ -37,13 +37,13 @@ Estos campos aparecen al crear o editar esta conexión. Que sean obligatorios u 
 
 | Campo | Tipo | Descripción |
 |---|---|---|
-| Usar autenticación básica | Interruptor | Usa **Usuario** y **Contraseña** como un inicio de sesión de SQL Server. Activado de forma predeterminada. |
+| Usar autenticación básica | Interruptor | Habilita **Usuario** y **Contraseña** para iniciar sesión con un inicio de sesión de SQL Server. Activado de forma predeterminada. |
 | Usuario | Texto | El inicio de sesión de SQL Server. |
 | Contraseña | Contraseña | La contraseña del inicio de sesión. |
 
 ### Cuentas de dominio de Windows
 
-**Usar autenticación básica** envía **Usuario** a SQL Server como un inicio de sesión de SQL Server, por lo que no puede iniciar sesión con una cuenta de dominio de Windows, como `CORP\svc_plaid`: una cuenta de dominio solo inicia sesión mediante la autenticación de Windows. Una conexión que no indica ningún usuario inicia sesión con la autenticación de Windows, con la cuenta con la que se ejecuta el [agente de PlaidLink](/es/reference/cli/plaidlink/). Para conectarse con una cuenta de dominio, ejecute el agente con esa cuenta, borre **Usuario** y, después, desmarque **Usar autenticación básica**. Borre **Usuario** primero: al desmarcar la opción, el campo queda atenuado, pero un nombre de usuario que quede en él se sigue guardando y usando.
+Una conexión que indica un usuario inicia sesión en SQL Server con **Usuario** y **Contraseña** como un inicio de sesión de SQL Server, por lo que una cuenta de dominio de Windows, como `CORP\svc_plaid`, no puede iniciar sesión así: una cuenta de dominio solo inicia sesión mediante la autenticación de Windows. Una conexión que no indica ningún usuario inicia sesión con la autenticación de Windows, con la cuenta con la que se ejecuta el [agente de PlaidLink](/es/reference/cli/plaidlink/). Para conectarse con una cuenta de dominio, ejecute el agente con esa cuenta, borre **Usuario** y, después, desmarque **Usar autenticación básica**. Borre **Usuario** primero: al desmarcar la opción, el campo queda atenuado, pero un nombre de usuario que quede en él se sigue guardando y usando.
 
 Mientras **Usar autenticación básica** está marcada y **Usuario** contiene una barra invertida, una advertencia bajo **Usuario** nombra la cuenta a medida que escribe, por ejemplo *'CORP\svc_plaid' parece una cuenta de dominio de Windows. La autenticación básica no puede iniciar sesión con ella. Desmarque 'Usar autenticación básica' y ejecute el agente con esa cuenta.* Es solo una advertencia: puede guardar y probar la conexión igualmente.
 

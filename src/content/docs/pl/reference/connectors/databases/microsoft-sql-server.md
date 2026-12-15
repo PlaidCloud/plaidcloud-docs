@@ -37,13 +37,13 @@ Te pola są widoczne podczas tworzenia lub edycji tego połączenia. To, które 
 
 | Pole | Typ | Opis |
 |---|---|---|
-| Użyj uwierzytelniania podstawowego | Przełącznik | Loguje się przy użyciu pól **Użytkownik** i **Hasło** jako login SQL Server. Domyślnie włączone. |
+| Użyj uwierzytelniania podstawowego | Przełącznik | Włącza pola **Użytkownik** i **Hasło**, aby logować się loginem SQL Server. Domyślnie włączone. |
 | Użytkownik | Tekst | Login SQL Server. |
 | Hasło | Hasło | Hasło loginu. |
 
 ### Konta domeny Windows
 
-**Użyj uwierzytelniania podstawowego** wysyła wartość pola **Użytkownik** do SQL Server jako login SQL Server, dlatego w ten sposób nie można zalogować się kontem domeny Windows, takim jak `CORP\svc_plaid`: konto domeny loguje się tylko przez uwierzytelnianie Windows. Połączenie, które nie podaje użytkownika, loguje się za pomocą uwierzytelniania Windows na konto, na którym działa [agent PlaidLink](/pl/reference/cli/plaidlink/). Aby połączyć się kontem domeny, uruchom agenta na tym koncie, wyczyść pole **Użytkownik**, a następnie odznacz **Użyj uwierzytelniania podstawowego**. Najpierw wyczyść pole **Użytkownik**: po odznaczeniu pole staje się wyszarzone, ale pozostawiona w nim nazwa użytkownika nadal jest zapisywana i używana.
+Połączenie, które podaje użytkownika, loguje się do SQL Server przy użyciu pól **Użytkownik** i **Hasło** jako login SQL Server, dlatego w ten sposób nie można zalogować się kontem domeny Windows, takim jak `CORP\svc_plaid`: konto domeny loguje się tylko przez uwierzytelnianie Windows. Połączenie, które nie podaje użytkownika, loguje się za pomocą uwierzytelniania Windows na konto, na którym działa [agent PlaidLink](/pl/reference/cli/plaidlink/). Aby połączyć się kontem domeny, uruchom agenta na tym koncie, wyczyść pole **Użytkownik**, a następnie odznacz **Użyj uwierzytelniania podstawowego**. Najpierw wyczyść pole **Użytkownik**: po odznaczeniu pole staje się wyszarzone, ale pozostawiona w nim nazwa użytkownika nadal jest zapisywana i używana.
 
 Gdy opcja **Użyj uwierzytelniania podstawowego** jest zaznaczona, a pole **Użytkownik** zawiera ukośnik odwrotny, pod polem **Użytkownik** pojawia się ostrzeżenie, które już podczas wpisywania podaje nazwę konta, na przykład *'CORP\svc_plaid' wygląda na konto domeny Windows. Uwierzytelnianie podstawowe nie pozwala zalogować się tym kontem. Odznacz „Użyj uwierzytelniania podstawowego” i uruchom agenta na tym koncie.* To tylko ostrzeżenie: nadal można zapisać i przetestować połączenie.
 
