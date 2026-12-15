@@ -12,7 +12,7 @@ O [Grok](https://grok.com) oferece suporte a servidores MCP por meio de conector
 
 1. Acesse [grok.com/connectors](https://grok.com/connectors) e clique em **New Connector → Custom**.
 2. Cole a URL do servidor MCP: `https://<your-workspace>.plaid.cloud/mcp`.
-3. Conclua o login quando o Grok redirecionar você ao PlaidCloud. Você verá uma página **Application Access Request** com o nome do aplicativo solicitante e o URI de redirecionamento para o qual ele enviará as credenciais. Confirme que ambos correspondem ao Grok antes de aprovar.
+3. Quando o Grok redirecionar você ao PlaidCloud, você verá uma página **Application Access Request** com o nome do aplicativo solicitante e o URI de redirecionamento para o qual ele enviará as credenciais. Confirme que ambos correspondem ao Grok antes de aprovar e, em seguida, conclua o login.
 
 ## Planos Empresariais
 

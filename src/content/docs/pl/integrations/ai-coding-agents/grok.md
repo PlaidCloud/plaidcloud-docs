@@ -12,7 +12,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 1. Przejdź do [grok.com/connectors](https://grok.com/connectors) i kliknij **New Connector → Custom**.
 2. Wklej adres URL serwera MCP: `https://<your-workspace>.plaid.cloud/mcp`.
-3. Dokończ logowanie, gdy Grok przekieruje Cię do PlaidCloud. Zobaczysz stronę **Application Access Request** z nazwą aplikacji żądającej dostępu i adresem przekierowania, na który zostaną wysłane poświadczenia — przed zatwierdzeniem sprawdź, czy oba zgadzają się z Grok.
+3. Gdy Grok przekieruje Cię do PlaidCloud, zobaczysz stronę **Application Access Request** z nazwą aplikacji żądającej dostępu i adresem przekierowania, na który zostaną wysłane poświadczenia — przed zatwierdzeniem sprawdź, czy oba zgadzają się z Grok, a następnie dokończ logowanie.
 
 ## Plany firmowe
 

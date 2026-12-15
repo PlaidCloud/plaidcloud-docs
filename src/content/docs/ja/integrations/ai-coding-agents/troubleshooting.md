@@ -24,7 +24,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## 「application Access Request」ページ
 
-症状：OAuth認可中にPlaidCloudへサインインすると、アプリケーションとリダイレクトURIが表示される**Application Access Request**というタイトルのページが表示され、フローを続行するには承認をクリックする必要があります。
+症状：PlaidCloudとのOAuth認可を開始すると、サインインページの前に、アプリケーションとリダイレクトURIが表示される**Application Access Request**というタイトルのページが表示され、フローを続行するには承認をクリックする必要があります。
 
 原因：これは想定どおりの動作です。PlaidCloudのMCPサーバー経由のすべてのOAuth認可で、このページが表示されます。トークンが発行される前に、接続しようとしているものを確認できるようにするためです。このページには、要求元のアプリケーションと、認証情報の送信先となるリダイレクトURIが表示されます。どちらも実際に接続しようとしているクライアントと一致することを確認し、自分で開始していないリクエストは承認しないでください。
 

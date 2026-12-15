@@ -24,7 +24,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## "application Access Request" 페이지
 
-증상: OAuth 인증 중에 PlaidCloud에 로그인한 뒤 애플리케이션과 리디렉션 URI가 표시된 **Application Access Request** 페이지로 이동하며, 흐름을 계속하려면 승인을 클릭해야 합니다.
+증상: PlaidCloud와 OAuth 인증을 시작하면 로그인 페이지가 나오기 전에 애플리케이션과 리디렉션 URI가 표시된 **Application Access Request** 페이지로 이동하며, 흐름을 계속하려면 승인을 클릭해야 합니다.
 
 원인: 정상적인 동작입니다. PlaidCloud의 MCP 서버를 통한 모든 OAuth 인증에서 이 페이지가 표시되므로, 토큰이 발급되기 전에 연결하려는 대상을 확인할 수 있습니다. 이 페이지에는 요청한 애플리케이션과 자격 증명을 보낼 리디렉션 URI가 표시됩니다. 둘 다 실제로 연결하려는 클라이언트와 일치하는지 확인하고, 직접 시작하지 않은 요청은 승인하지 마십시오.
 

@@ -6,7 +6,7 @@ sidebar:
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/integrations/ai-coding-agents/claude-code.mdx
 ---
 
-import { Aside } from '@astrojs/starlight/components';
+import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 
 [Claude Code](https://claude.com/claude-code) 是 Anthropic 的编码代理。它以 CLI、VSCode 扩展和 JetBrains 插件的形式提供，三者共用相同的 MCP 配置。
 
@@ -33,7 +33,7 @@ OAuth 是维护成本最低的方式。Claude Code 的 MCP 桥接会自动处理
     }
     ```
 
-2. 重启 Claude Code。第一次请求它使用 `plaidcloud_` 工具时，桥接会弹出一个授权 URL。打开该 URL 并登录 PlaidCloud，您将看到 **Application Access Request** 页面，列出发出请求的应用程序以及将向其发送凭据的重定向 URI。批准之前，请检查这些信息是否与 Claude Code 一致。批准后，粘贴 Claude Code 要求的回调 URL。令牌会缓存在本地并自动刷新；在刷新令牌过期或被撤销之前，您不会再次看到此页面。
+2. 重启 Claude Code。第一次请求它使用 `plaidcloud_` 工具时，桥接会弹出一个授权 URL。打开该 URL，您将看到 **Application Access Request** 页面，列出发出请求的应用程序以及将向其发送凭据的重定向 URI。批准之前，请检查这些信息是否与 Claude Code 一致。批准后，登录 PlaidCloud，然后粘贴 Claude Code 要求的回调 URL。令牌会缓存在本地并自动刷新；在刷新令牌过期或被撤销之前，您不会再次看到此页面。
 
 3. 使用 `claude mcp list`（CLI）或 `/mcp`（会话中）进行验证。服务器应显示为已连接。
 
@@ -78,6 +78,85 @@ OAuth 是维护成本最低的方式。Claude Code 的 MCP 桥接会自动处理
 3. 重启 Claude Code。`claude mcp list` 应显示服务器已连接。
 
 令牌过期后，重新加载 `/mcp/setup/token` URL 并替换 `Authorization` 的值。
+
+## 在您自己的云中运行模型
+
+Claude Code 可以通过贵公司的 Amazon Bedrock、Google Vertex AI 或 Microsoft Foundry 账户运行 Claude，而无需 Anthropic 账户。只有模型发生迁移。Claude Code 仍会连接到工作区的 MCP 服务器，并像选项 A 或选项 B 中那样让您登录 PlaidCloud，PlaidCloud 无需为此进行任何设置。
+
+### 将 Claude Code 指向您的云
+
+请按所示将设置放入 `~/.claude/settings.json`，这样每个会话都会使用它们。`env` 块中的变量也可以改为在 shell 中导出。
+
+<Tabs>
+<TabItem label="Amazon Bedrock">
+
+开始之前，请在 Amazon Bedrock 控制台的模型目录中申请访问 Anthropic 模型（每个 AWS 账户只需一次），并确保您的 AWS 身份有权调用这些模型。
+
+```json
+{
+  "awsAuthRefresh": "aws sso login --profile my-profile",
+  "env": {
+    "CLAUDE_CODE_USE_BEDROCK": "1",
+    "AWS_REGION": "us-east-1",
+    "AWS_PROFILE": "my-profile"
+  }
+}
+```
+
+Claude Code 使用您常用的 AWS 凭据。如果贵公司通过 Microsoft Entra ID 和 IAM Identity Center 登录 AWS，请先运行 `aws sso login --profile my-profile`；凭据过期时，`awsAuthRefresh` 会再次运行该命令。
+
+</TabItem>
+<TabItem label="Google Vertex AI">
+
+开始之前，请在 Google Cloud 项目中启用 Vertex AI API，在 Model Garden 中申请访问 Claude 模型（审批可能需要一两天），并为您的账户授予 Vertex AI User 角色。
+
+```json
+{
+  "gcpAuthRefresh": "gcloud auth application-default login",
+  "env": {
+    "CLAUDE_CODE_USE_VERTEX": "1",
+    "CLOUD_ML_REGION": "global",
+    "ANTHROPIC_VERTEX_PROJECT_ID": "your-project-id"
+  }
+}
+```
+
+Claude Code 使用您的 Google Cloud 应用默认凭据。请先运行 `gcloud auth application-default login`；凭据过期时，`gcpAuthRefresh` 会再次运行该命令。
+
+</TabItem>
+<TabItem label="Microsoft Foundry">
+
+开始之前，请创建 Foundry 资源，部署将要使用的 Claude 模型，并为您的 Microsoft Entra ID 账户授予该资源上的 Foundry User 或 Cognitive Services User 角色。
+
+```json
+{
+  "env": {
+    "CLAUDE_CODE_USE_FOUNDRY": "1",
+    "ANTHROPIC_FOUNDRY_RESOURCE": "your-resource-name"
+  }
+}
+```
+
+请先运行 `az login`。未设置 API 密钥时，Claude Code 会使用您的 Microsoft Entra ID 账户登录 Foundry。将 `ANTHROPIC_DEFAULT_OPUS_MODEL`、`ANTHROPIC_DEFAULT_SONNET_MODEL` 和 `ANTHROPIC_DEFAULT_HAIKU_MODEL` 设置为您的 Claude 部署名称。
+
+</TabItem>
+</Tabs>
+
+在 Amazon Bedrock 和 Google Vertex AI 上，设置同样的三个变量即可选择所有人使用的模型版本。Anthropic 的 [Amazon Bedrock](https://code.claude.com/docs/en/amazon-bedrock)、[Google Vertex AI](https://code.claude.com/docs/en/google-vertex-ai) 和 [Microsoft Foundry](https://code.claude.com/docs/en/microsoft-foundry) 指南列出了所有设置。
+
+### 连接到 PlaidCloud
+
+1. 按[选项 A](#选项-aoauth推荐) 添加 PlaidCloud 服务器：
+
+    ```bash
+    claude mcp add --transport http plaidcloud https://<your-workspace>.plaid.cloud/mcp
+    ```
+
+2. 启动 Claude Code 并运行 `/mcp`。批准 **Application Access Request** 页面，然后在工作区常用的登录页面登录；如果工作区使用 Entra ID 单点登录，该页面会将您转到 Microsoft Entra ID。
+
+<Aside>
+您会登录两次，用途各不相同。您的云凭据用于运行模型，代理从 PlaidCloud 读取的内容会发送到您云账户中的模型。您的 PlaidCloud 登录则决定代理能看到和更改什么：绝不会超出您的权限。[MCP 工具参考](../tool-reference/)列出了每个工具及其所需的访问权限。
+</Aside>
 
 ## 多租户设置
 

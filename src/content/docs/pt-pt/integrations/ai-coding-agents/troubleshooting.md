@@ -24,7 +24,7 @@ Até a reimplementação ser concluída, o fluxo OAuth (sem cabeçalhos `Authori
 
 ## A página «Application Access Request»
 
-Sintoma: depois de iniciar sessão no PlaidCloud durante uma autorização OAuth, chega a uma página intitulada **Application Access Request** que indica uma aplicação e um URI de redirecionamento, e tem de clicar em Approve para o fluxo continuar.
+Sintoma: quando inicia uma autorização OAuth com o PlaidCloud, antes da página de início de sessão, chega a uma página intitulada **Application Access Request** que indica uma aplicação e um URI de redirecionamento, e tem de clicar em Approve para o fluxo continuar.
 
 Causa: é o comportamento esperado. Todas as autorizações OAuth através do servidor MCP do PlaidCloud apresentam esta página, para que possa confirmar a que se está a ligar antes de ser emitido um token: indica a aplicação requerente e o URI de redirecionamento para onde as credenciais serão enviadas. Verifique se ambos correspondem ao cliente a que se está realmente a ligar e não aprove um pedido que não iniciou.
 

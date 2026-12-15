@@ -24,7 +24,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## “application Access Request” 页面
 
-现象：在 OAuth 授权过程中登录 PlaidCloud 后，会进入一个标题为 **Application Access Request** 的页面，页面列出了应用程序和重定向 URI，需要点击“批准”后流程才会继续。
+现象：与 PlaidCloud 开始 OAuth 授权时，在登录页面之前，会进入一个标题为 **Application Access Request** 的页面，页面列出了应用程序和重定向 URI，需要点击“批准”后流程才会继续。
 
 原因：这是正常现象。通过 PlaidCloud 的 MCP 服务器进行的每次 OAuth 授权都会显示此页面，以便在获取令牌之前确认所连接的对象，页面会列出请求方应用程序以及凭据将被发送到的重定向 URI。请检查两者是否与您实际要连接的客户端一致，不要批准不是由您发起的请求。
 

@@ -24,7 +24,7 @@ Bis die erneute Bereitstellung erfolgt ist, funktioniert der OAuth-Ablauf (ohne 
 
 ## Die Seite „Application Access Request“
 
-Symptom: Nach der Anmeldung bei PlaidCloud während einer OAuth-Autorisierung landen Sie auf einer Seite mit dem Titel **Application Access Request**, die eine Anwendung und einen Redirect-URI nennt, und müssen auf „Approve“ klicken, bevor der Ablauf fortgesetzt wird.
+Symptom: Wenn Sie eine OAuth-Autorisierung mit PlaidCloud starten, landen Sie vor der Anmeldeseite auf einer Seite mit dem Titel **Application Access Request**, die eine Anwendung und einen Redirect-URI nennt, und müssen auf „Approve“ klicken, bevor der Ablauf fortgesetzt wird.
 
 Ursache: Das ist erwartetes Verhalten. Jede OAuth-Autorisierung über den MCP-Server von PlaidCloud zeigt diese Seite an, damit Sie bestätigen können, womit Sie sich verbinden, bevor ein Token ausgestellt wird. Sie nennt die anfragende Anwendung und den Redirect-URI, an den die Anmeldedaten gesendet werden. Prüfen Sie, ob beide zu dem Client passen, mit dem Sie sich tatsächlich verbinden, und genehmigen Sie keine Anfrage, die Sie nicht selbst gestartet haben.
 

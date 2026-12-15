@@ -12,7 +12,7 @@ O [Grok](https://grok.com) suporta servidores MCP através de conectores persona
 
 1. Aceda a [grok.com/connectors](https://grok.com/connectors) e clique em **New Connector → Custom**.
 2. Cole o URL do servidor MCP: `https://<your-workspace>.plaid.cloud/mcp`.
-3. Conclua o início de sessão quando o Grok o redirecionar para o PlaidCloud. Verá uma página **Application Access Request** que indica a aplicação requerente e o URI de redirecionamento para onde enviará as credenciais — verifique se ambos correspondem ao Grok antes de aprovar.
+3. Quando o Grok o redirecionar para o PlaidCloud, verá uma página **Application Access Request** que indica a aplicação requerente e o URI de redirecionamento para onde enviará as credenciais — verifique se ambos correspondem ao Grok antes de aprovar e, em seguida, conclua o início de sessão.
 
 ## Planos empresariais
 

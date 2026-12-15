@@ -24,7 +24,7 @@ Do czasu ponownego wdrożenia przepływ OAuth (bez statycznych nagłówków `Aut
 
 ## Strona „application Access Request"
 
-Objaw: po zalogowaniu do PlaidCloud podczas autoryzacji OAuth trafiasz na stronę zatytułowaną **Application Access Request**, która wskazuje aplikację i identyfikator URI przekierowania, i musisz kliknąć Approve, aby przepływ był kontynuowany.
+Objaw: gdy rozpoczynasz autoryzację OAuth w PlaidCloud, przed stroną logowania trafiasz na stronę zatytułowaną **Application Access Request**, która wskazuje aplikację i identyfikator URI przekierowania, i musisz kliknąć Approve, aby przepływ był kontynuowany.
 
 Przyczyna: to zachowanie oczekiwane. Każda autoryzacja OAuth przez serwer MCP PlaidCloud wyświetla tę stronę, aby przed wydaniem tokenu można było potwierdzić, z czym się łączysz. Strona wskazuje aplikację wysyłającą żądanie oraz identyfikator URI przekierowania, na który zostaną przesłane poświadczenia. Sprawdź, czy oba pasują do klienta, z którym faktycznie się łączysz, i nie zatwierdzaj żądania, którego nie zainicjowano.
 
