@@ -6,11 +6,15 @@ sidebar:
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/workflows/manage-workflow-variables.md
 ---
 
-O PlaidCloud permite variáveis tanto no âmbito do projeto como no âmbito do fluxo de trabalho. Isto permite definir variáveis para todo o projeto ou transmitir facilmente informação entre fluxos de trabalho. As variáveis e os valores são visualizados ao clicar no ícone de variáveis na hierarquia de **Fluxos de trabalho**.
+O PlaidCloud permite variáveis tanto no âmbito do projeto como no âmbito do fluxo de trabalho. Isto permite definir variáveis para todo o projeto ou transmitir facilmente informação entre fluxos de trabalho. As variáveis de um fluxo de trabalho e os respetivos valores encontram-se no separador **Variáveis** da respetiva janela: selecione o fluxo de trabalho no separador **Fluxos de trabalho** do projeto e escolha **Ações** → **Abrir fluxo de trabalho**. As de um projeto encontram-se na página **Variáveis** da [página inicial do projeto](/pt-pt/guides/projects/project-home/#variáveis).
 
 
 
 A partir da tabela de variáveis pode ver as variáveis, os valores atuais e editar os valores. Também pode adicionar novas variáveis ou eliminar as existentes.
+
+## Variáveis que substituem uma variável de projeto
+
+Uma variável de fluxo de trabalho com o mesmo nome de uma variável de projeto substitui-a: as execuções do fluxo de trabalho utilizam o valor da variável do fluxo de trabalho. No separador **Variáveis** do fluxo de trabalho, um ícone de ponto de exclamação assinala cada uma dessas variáveis, e a respetiva dica, tal como a do cabeçalho da coluna do ícone, indica *Substitui a variável de projeto com o mesmo nome*. Se não puder ler as variáveis do projeto, o separador lista as variáveis do fluxo de trabalho sem os ícones.
 
 ## Variáveis incorporadas
 

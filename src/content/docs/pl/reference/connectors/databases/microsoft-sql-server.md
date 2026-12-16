@@ -37,8 +37,15 @@ Te pola są widoczne podczas tworzenia lub edycji tego połączenia. To, które 
 
 | Pole | Typ | Opis |
 |---|---|---|
-| Użytkownik bazy danych | Tekst | Nazwa użytkownika do uwierzytelniania w bazie danych. |
-| Hasło bazy danych | Hasło | Hasło do uwierzytelniania w bazie danych. |
+| Użyj uwierzytelniania podstawowego | Przełącznik | Włącza pola **Użytkownik** i **Hasło**, aby logować się loginem SQL Server. Po odznaczeniu połączenie jest zapisywane bez użytkownika. Domyślnie włączone. |
+| Użytkownik | Tekst | Login SQL Server. |
+| Hasło | Hasło | Hasło loginu. |
+
+### Konta domeny Windows
+
+Połączenie, które podaje użytkownika, loguje się do SQL Server przy użyciu pól **Użytkownik** i **Hasło** jako login SQL Server, dlatego w ten sposób nie można zalogować się kontem domeny Windows, takim jak `CORP\svc_plaid`: konto domeny loguje się tylko przez uwierzytelnianie Windows. Połączenie, które nie podaje użytkownika, loguje się za pomocą uwierzytelniania Windows na konto, na którym działa [agent PlaidLink](/pl/reference/cli/plaidlink/). Aby połączyć się kontem domeny, uruchom agenta na tym koncie i odznacz **Użyj uwierzytelniania podstawowego**: połączenie zostanie wtedy zapisane bez użytkownika. Ponowne zaznaczenie opcji przed zapisaniem przywraca zawartość pól **Użytkownik** i **Hasło**. Starsze połączenie zapisane z odznaczoną opcją może nadal zawierać użytkownika, dopóki nie zapiszesz go ponownie.
+
+Gdy opcja **Użyj uwierzytelniania podstawowego** jest zaznaczona, a pole **Użytkownik** zawiera ukośnik odwrotny, pod polem **Użytkownik** pojawia się ostrzeżenie, które już podczas wpisywania podaje nazwę konta, na przykład *'CORP\svc_plaid' wygląda na konto domeny Windows. Uwierzytelnianie podstawowe nie pozwala zalogować się tym kontem. Odznacz „Użyj uwierzytelniania podstawowego” i uruchom agenta na tym koncie.* To tylko ostrzeżenie: nadal można zapisać i przetestować połączenie.
 
 ### SSL / TLS
 
@@ -70,4 +77,3 @@ Te pola są widoczne podczas tworzenia lub edycji tego połączenia. To, które 
 |---|---|---|
 | Ufaj certyfikatom | Przełącznik | — |
 | Typ sterownika | Lista wyboru | — |
-| Uwierzytelnianie użytkownika | Przełącznik | — |

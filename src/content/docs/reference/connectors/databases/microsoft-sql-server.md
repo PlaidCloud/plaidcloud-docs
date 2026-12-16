@@ -36,8 +36,15 @@ These fields appear when creating or editing this connection. Required vs option
 
 | Field | Type | Description |
 |---|---|---|
-| Db user | Text | Username for database authentication. |
-| Db password | Password | Password for database authentication. |
+| Use Basic Auth | Toggle | Enables **User** and **Password**, to sign in with a SQL Server login. Unchecked, the connection is saved with no user. On by default. |
+| User | Text | The SQL Server login. |
+| Password | Password | The login's password. |
+
+### Windows Domain Accounts
+
+A connection that names a user signs in to SQL Server with **User** and **Password** as a SQL Server login, so a Windows domain account, such as `CORP\svc_plaid`, can't sign in that way: a domain account signs in only through Windows authentication. A connection that names no user signs in with Windows authentication, as the account the [PlaidLink agent](/reference/cli/plaidlink/) runs as. To connect as a domain account, run the agent as that account and uncheck **Use Basic Auth**: the connection is then saved with no user. Checking it again before you save brings back what **User** and **Password** held. An older connection saved unchecked can still hold a user until you save it again.
+
+While **Use Basic Auth** is checked and **User** holds a backslash, a warning under **User** names the account as you type, such as *'CORP\svc_plaid' looks like a Windows domain account. Basic Auth can't sign in with one. Uncheck Use Basic Auth and run the Agent as that account.* It is only a warning: you can still save and test the connection.
 
 ### SSL / TLS
 
@@ -69,4 +76,3 @@ These fields appear when creating or editing this connection. Required vs option
 |---|---|---|
 | Trust certs | Toggle | — |
 | Driver type | Select | — |
-| User auth | Toggle | — |
