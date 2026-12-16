@@ -12,6 +12,7 @@ PlaidCloud의 데이터 계층은 **테이블**(행과 열로 구성된 정형 �
 
 - [테이블과 뷰](/ko/guides/data/tables-views/) — 각각이 무엇인지, 언제 무엇을 사용하는지, 서로 어떻게 연동되는지
 - [테이블 탐색기](/ko/guides/data/table-explorer/) — 프로젝트의 테이블 탐색 및 검사
+- [SQL 탐색기](/ko/guides/data/sql-explorer/) — 프로젝트의 테이블을 이름으로 지정해 SQL을 작성하고 실행하며, 본인의 행 액세스가 적용됨
 - [Currency 데이터 유형](/ko/guides/data/currency-data-type/) — 금액 값에 사용하는 정확한 반각 열 유형과 Numeric 대신 선택해야 하는 경우
 - [Vector 데이터 유형](/ko/guides/data/vector-data-type/) — 미리 계산한 임베딩을 프로젝트 테이블에 저장하고, 예상 너비를 선언하고, 가장 가까운 행 검색
 - [테이블 스냅샷](/ko/guides/data/table-snapshots/) — 스냅샷 기록 탐색, 과거 스냅샷 시점의 데이터 보기, 테이블 되돌리기 및 복원
