@@ -1,0 +1,209 @@
+---
+title: SQL Explorer
+description: Write and run SQL against a project's tables by their names, under your own row access, and save, compare, export or promote what you write.
+sidebar:
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+The SQL Explorer is where you write SQL against a project's tables and views and run it. Tables go by their names in the project, and every statement runs under your own access: you see only the rows your Row Access allows. Each tab works in one project, keeps a history of what you ran, and can save its query for others in the project to open.
+
+## Open the SQL Explorer
+
+- In Analyze, select **SQL Explorer** on the toolbar, beside **Lakehouse**.
+- On a project's **Tables** tab, right-click a table and choose **Query this table**. A tab for the project opens with `SELECT * FROM` the table in the editor.
+- Open a link to a saved query. It opens the query in its own tab.
+
+There is one SQL Explorer window. The tabs you leave open are kept for you and reopen the next time you open it, each with its SQL and the results it still keeps. Closing a tab forgets it.
+
+You need permission to run queries (`analyze.query.read`). A workspace gets the SQL Explorer when it is upgraded to a release that has it; until then the window says *The SQL Explorer isn't available yet*.
+
+## Tabs and Projects
+
+Choose a project on the toolbar and select **New tab**. Every statement in a tab runs in that project. The tab is named after the project, or after its saved query, and the toolbar shows the SQL dialect the project runs, such as Databend or Snowflake.
+
+The **Tables and views** browser on the left lists the tab's project's tables and views, and the tables of each project that shares its data into it. SQL names a shared table with its project's name, `"Project"."table"`. When two projects of the same name share data into the project, neither can be queried by name, and the browser says so.
+
+## Write SQL
+
+As you type, the editor completes:
+
+- the project's table and view names, and those shared into it;
+- a table's columns after its alias;
+- `{name}` project variables;
+- the columns to join on, and, when you join, the tables the project's analysis paths start from first;
+- the dialect's keywords and functions.
+
+Hovering a table name shows its columns, and hovering a column shows its type and description. This works for tables shared into the project too.
+
+Snippets expand when you type their name and press Tab: `sel`, `selw`, `cnt`, `grp`, `join`, `cte`, `case`, `win`, `ins`, `upd` and `del`.
+
+- **Format** lays the SQL out one clause to a line.
+- **Keys** switches the editor's key bindings between **Standard**, **Vim** and **Emacs**. Your choice is kept for you.
+- In a new tab with an empty editor, **Start from a table** lists the project's tables. Pick one to put `SELECT * FROM` it, with `LIMIT 100`, in the editor.
+- From the browser, double-click a table or drag it into the editor to insert its name.
+
+### Parameters
+
+Write `{name}` in a statement, and a field for it appears above the editor. When the project has a variable of that name, the field starts with its value. When the statement runs, each `{name}` with a value is replaced by it; one left empty stays as written.
+
+## Run Statements
+
+- **Run**, or Ctrl+Enter (⌘+Enter on a Mac), runs the statement at the cursor, or the selection.
+- **Run all**, or Ctrl+Shift+Enter (⌘+Shift+Enter on a Mac), runs every statement in order and stops at the first that fails.
+
+Each statement gets a result tab of its own, **Result 1**, **Result 2** and so on. While a statement runs, the toolbar shows how long it has taken, and afterward how long the last one took. A result shows at most the first 5,000 rows; when there are more, it says so, and you add a `LIMIT` or a filter to see the rest.
+
+**Cancel** stops the running statement and the statements after it. When the cancel can't reach the server, the toolbar shows *Cancel requested…* while the statement goes on, and you can select **Cancel** again. A statement that finished first says *The statement finished before it could be cancelled. No later statement runs.*
+
+### When a Statement Fails
+
+The failed statement's result tab shows the error, and the statements after it don't run.
+
+- When the warehouse's error names a position, the editor marks it. Databend, Snowflake and Databricks name one; StarRocks doesn't.
+- SQL that PlaidCloud can't read fails as a mistake in your SQL, and nothing runs. Its message starts *Nothing was run:* and says where reading stopped.
+- When a name in the statement is close to a table's name, the error offers **Use** with that name, which puts it in the editor in place of yours.
+
+### Explain and Physical IDs
+
+**Explain** shows the plan of the statement at the cursor without running it: a tree of operators with their details, and what the statement is expected to scan. An engine that gives no estimate says *No estimate for this engine*.
+
+**Physical IDs** shows each statement as it ran, with the warehouse's own table names, above its result.
+
+## Write Mode
+
+A statement can only read unless you turn on **Write mode**. Only members with permission to change data with SQL (`analyze.query.write`) see it, and even in write mode a project's Explorers, and everyone in a locked project, can only read.
+
+In write mode, before statements that change or remove data or tables run, **Run in write mode?** lists the first line of each of them. Confirm with **Run the statement**, or with **Run 3 statements** when the run has three statements. Each statement runs and commits on its own: when one fails, the statements before it stay committed.
+
+## Work With a Result
+
+Above each result's rows:
+
+| Control | What it does |
+|---|---|
+| **Filter rows** | Shows only the rows with the text in any cell. It filters the rows the run returned and doesn't change the statement. The status line then shows how many of the rows match and how long the statement took. |
+| **Copy** | **Copy as TSV**, **Copy as Markdown**, or **Copy column as IN (…) list** for the focused column. |
+| **Export** | **CSV file** downloads the whole result. **To a Document account…**, **Excel to a Document account…** and **Parquet to a Document account…** write it to a file in a document account and folder you choose. |
+| **Column statistics** | The minimum, maximum and mean of each number column, and the distinct and commonest values of the others, over the whole result. |
+| **Chart** | Opens the rows as a **Bar**, **Line** or **Pie** chart beside the result. |
+
+Click a column header to sort, and select cells in a column to see their sum. Double-click a cell, or right-click it and choose **Inspect value**, to see a long value whole. The right-click menu also has **Copy value**, **Filter by this value**, **Copy column as IN (…) list**, **Group by this column** and **Count distinct values**. **Filter by this value**, **Group by this column** and **Count distinct values** add a statement built on the result's statement to the end of the editor.
+
+Exporting and **Column statistics** run the statement again, so they aren't offered for a statement that changed data. Writing to a document account needs permission to write documents.
+
+### Kept Results
+
+A result is kept for 24 hours, for you alone, so a tab that reopens shows its results without running again. It is kept only while your access to the project and its row access stay as they were. After that the result says *This result is no longer kept*, with **Run again**.
+
+## Compare Results
+
+**Compare results** shows the rows added, removed or changed between two results.
+
+1. Choose **Before** and **After**. Each lists the tab's result tabs and your recent successful runs in the project.
+2. Choose the **Key columns** rows are matched on. With none chosen, a row matches only an identical row.
+3. Select **Compare**.
+
+The rows show as **Added**, **Removed** or **Changed**, with the columns both results have in the order the result has them, and a count of each. Two results with no difference say *The results are the same.*
+
+## History
+
+**History** on the toolbar shows the statements you ran in the tab's project, newest first, with when each ran, its status, its SQL, its rows, how long it took and who ran it. **Search SQL or table** finds the runs whose SQL holds the text or that read a table of that name, the status list narrows them to **Succeeded**, **Failed**, **Refused**, **Cancelled**, **Running** or **Lost**, and **Older** shows the next page.
+
+A project Architect also chooses whose runs to see: **My runs**, **Everyone's**, or one member's.
+
+An entry's **Open in a new tab** opens its SQL in a new tab, **Run again** runs what it ran in a new tab, and **Show the kept result** shows your own run's result without running it, while it is still kept.
+
+## Saved Queries
+
+**Save** saves the tab's query in the project. The first time, enter a **Name**, choose a **Folder** (`/Saved Queries` unless you choose another) and add a **Memo** if you like. After that, **Save** saves your changes to it. The menu beside **Save** has:
+
+- **Save as…** saves the tab's query as a new saved query;
+- **Copy link** copies a link that opens the saved query;
+- **Versions…** lists its earlier versions. Restoring one shows the restored query in the tab.
+
+When someone else saved the query since you opened it, **Saved query changed** offers **Reload theirs** or **Overwrite with mine**.
+
+### Who Sees and Changes a Saved Query
+
+Everyone in the project sees a query you save from the SQL Explorer, and whoever opens it runs it under their own row access. A link to it grants nothing: it opens the query only for someone who can already see it.
+
+Only the query's owner or a project Architect can change, move or delete it, and nobody can while the project is locked. When you can't change a query, **Save** asks for a name and saves a new query of your own, and its row's **Edit details…**, **Move to folder…** and **Delete** are grayed out. A locked project's saved queries open and run, but no query can be saved in it.
+
+A saved query keeps each table by its ID, so it still runs after a table is renamed.
+
+### The Saved Queries List
+
+**Saved queries** on the toolbar lists the tab's project's saved queries with their **Name**, **Folder**, **Memo** and **Last updated**. Double-click one, or choose **Open**, to open it in a tab. A row also has **Copy link**, **Versions…**, **Edit details…** for its memo and labels, **Move to folder…** and **Delete**. A deleted query's versions are kept, so it can be restored.
+
+- **New folder…** adds a folder for saved queries.
+- **Rename folder…**, in the **Actions** menu, renames or moves a folder with what is in it.
+- **Delete folder…**, in the **Actions** menu, deletes a folder and the folders in it, and keeps their saved queries.
+- **Deleted items…**, in the **Actions** menu, lists the saved queries you deleted, or every deleted one for a project Architect, and restores one.
+
+Only someone who can change every saved query in a folder can rename or delete it.
+
+## View As Another Member or Group
+
+A project Architect or a workspace admin who can read the workspace's members or groups sees **View as…**. It shows results with another member's or group's row access instead of your own.
+
+1. Select **View as…**.
+2. Choose **Member** or **Group**, then choose who.
+3. Select **View as**.
+
+A banner names who you are viewing as, and each result says it holds only the rows their access allows. Statements only read while you view as someone else: **Write mode** turns off, and **Explain**, **Column statistics** and writing to a document account aren't offered. **Stop viewing as** goes back to your own access.
+
+Every run as someone else is recorded in the history. When it can't be recorded, it doesn't run.
+
+## Assist and Translate
+
+**Assist** opens an AI assistant beside the editor. It shows when the workspace's **SQL from a description** [AI feature](/guides/ai-assistant/weave-ai-features/) is on.
+
+- **Generate** writes SQL from a description, for **Insert into editor**.
+- **Explain** explains the statement at the cursor, or the selection.
+- **Fix** suggests a correction for the statement that failed.
+- **Optimize** suggests how to make the statement at the cursor faster.
+
+A suggestion of a change to a statement waits for **Replace the statement**. The assistant never runs anything.
+
+**Translate from…** rewrites the editor's SQL from the dialect you choose, such as `postgres`, `snowflake` or `tsql`, into the project's own. Nothing runs: read the suggestion, and select **Replace editor text** to use it.
+
+## Promote a Query
+
+**Promote** turns the query behind the result you're looking at into a **Step**, a **View**, a **Metric** or a **Dashboard chart**. Name it, add a description if you like, and select **Create**. Each target needs permission to create what it makes, and **Metric** is for project Architects.
+
+- A step writes what the query returns into a new table, in a new Advanced workflow of its own.
+- A view, a step's table and its workflow go in the project's `/SQL Explorer` folder.
+- A dashboard chart is built on a new view of the query. Choose its **Chart type**, **Metrics**, **X axis**, **Time grain** and **Group by**.
+
+When the query can't be expressed as a native step, a metric or a chart, the dialog says what stopped it and offers **Create a view instead**, and for a step also **Create as SQL step**, a step that runs the SQL as written. When it's made, **Open** opens it.
+
+## The Object Browser
+
+Select a table or view in **Tables and views** to see what it is, its rows, size and when it was last updated, and its **Columns** and **Lineage**: the step that makes it and the steps downstream. **Search tables and views** narrows the list, and **Favorites** at the top holds the tables you add to it.
+
+Right-click a table or view for:
+
+- **Query in a new tab**, which opens a tab with `SELECT * FROM` it;
+- **Preview**, which opens that tab and runs it;
+- **Insert name**;
+- **Browse versions…**, to preview one of the table's snapshots or branches;
+- **Add to favorites** or **Remove from favorites**.
+
+When you can't read a table's columns or lineage, the browser says what access that takes instead of showing them.
+
+## Over the REST API
+
+The SQL Explorer's routes are under `/rest/v1/analyze/sql-explorer/`.
+
+- `POST /rest/v1/analyze/sql-explorer/runs` runs one statement, recorded in your history. Each run names its own `run_id`; a `run_id` that was already used is refused with `409`.
+- `POST /rest/v1/analyze/sql-explorer/runs/{run_id}/cancel` stops your own running run.
+- `GET /rest/v1/analyze/sql-explorer/saved-queries` lists a project's saved queries. Each carries `may_change`, which is false in a locked project and for a query you may not change.
+- `GET /rest/v1/analyze/table/table-meta` takes `data_share_project_id`, to read the columns of a table shared into that project.
+
+SQL that PlaidCloud can't read is answered with `422`, as a mistake in your SQL.
+
+<Aside type="note">
+AI agents connected over MCP list and read saved queries with `saved_query_find`. See the [tool reference](/integrations/ai-coding-agents/tool-reference/).
+</Aside>

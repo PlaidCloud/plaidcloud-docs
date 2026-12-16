@@ -11,6 +11,7 @@ PlaidCloud's data layer is built around **tables** (structured row-and-column da
 
 - [Tables and views](/guides/data/tables-views/) — what each is, when to use which, and how they interact
 - [Table explorer](/guides/data/table-explorer/) — browse and inspect tables in your project
+- [SQL Explorer](/guides/data/sql-explorer/) — write and run SQL against a project's tables by their names, under your own row access
 - [Currency data type](/guides/data/currency-data-type/) — an exact, half-width column type for money values, and when to choose it over Numeric
 - [Vector data type](/guides/data/vector-data-type/) — store pre-computed embeddings in a project table, declare the width you expect, and search for the nearest rows
 - [Table snapshots](/guides/data/table-snapshots/) — browse snapshot history, view data as of a past snapshot, and revert or restore a table

@@ -467,6 +467,7 @@ export default defineConfig({
 								'guides/data',
 								'guides/data/tables-views',
 								'guides/data/table-explorer',
+								'guides/data/sql-explorer',
 								'guides/projects/managing-tables-and-views',
 								'guides/projects/managing-data-editors',
 								'guides/data/publish',
