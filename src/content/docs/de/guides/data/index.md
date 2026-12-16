@@ -12,6 +12,7 @@ Die Datenschicht von PlaidCloud basiert auf **Tabellen** (strukturierte Daten in
 
 - [Tabellen und Ansichten](/de/guides/data/tables-views/) – was sie jeweils sind, wann Sie welche verwenden und wie sie zusammenwirken
 - [Tabellen-Explorer](/de/guides/data/table-explorer/) – Tabellen in Ihrem Projekt durchsuchen und untersuchen
+- [SQL-Explorer](/de/guides/data/sql-explorer/) – SQL für die Tabellen eines Projekts über deren Namen schreiben und ausführen, mit Ihrem eigenen Zeilenzugriff
 - [Datentyp Currency](/de/guides/data/currency-data-type/) – ein exakter Spaltentyp mit halber Breite für Geldbeträge und wann Sie ihn statt Numeric wählen sollten
 - [Datentyp Vector](/de/guides/data/vector-data-type/) – vorberechnete Embeddings in einer Projekttabelle speichern, die erwartete Breite deklarieren und nach den nächstgelegenen Zeilen suchen
 - [Tabellen-Snapshots](/de/guides/data/table-snapshots/) – den Snapshot-Verlauf durchsuchen, Daten zum Stand eines früheren Snapshots anzeigen und eine Tabelle zurücksetzen oder wiederherstellen

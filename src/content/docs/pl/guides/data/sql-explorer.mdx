@@ -1,0 +1,220 @@
+---
+title: Eksplorator SQL
+description: Pisz i uruchamiaj SQL na tabelach projektu według ich nazw, z własnym dostępem do wierszy, a napisane zapytania zapisuj, porównuj, eksportuj lub promuj.
+sidebar:
+  order: 3
+editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/data/sql-explorer.mdx
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Eksplorator SQL to miejsce, w którym piszesz i uruchamiasz SQL na tabelach i widokach projektu. Tabele występują pod swoimi nazwami w projekcie, a każda instrukcja jest wykonywana z Twoimi uprawnieniami, a Dostęp do wierszy projektu ogranicza to, co możesz uruchomić. Każda karta działa w jednym projekcie, przechowuje historię uruchomionych instrukcji i może zapisać swoje zapytanie, aby inni w projekcie mogli je otworzyć.
+
+## Otwieranie Eksploratora SQL
+
+- W Analyze wybierz **Eksplorator SQL** na pasku narzędzi, obok **Lakehouse**.
+- Na karcie **Tabele** projektu kliknij tabelę prawym przyciskiem myszy i wybierz **Zapytaj tę tabelę**. Otworzy się karta dla projektu z `SELECT * FROM` tej tabeli w edytorze.
+- Otwórz łącze do zapisanego zapytania. Zapytanie otworzy się we własnej karcie.
+
+Jest jedno okno Eksploratora SQL. Karty, które zostawisz otwarte, są dla Ciebie zachowywane i otwierają się ponownie przy kolejnym otwarciu okna, każda ze swoim SQL i wynikami, które nadal są przechowywane. Zamknięcie karty ją usuwa.
+
+Potrzebujesz uprawnienia do uruchamiania zapytań (`analyze.query.read`). Obszar roboczy otrzymuje Eksplorator SQL po uaktualnieniu do wydania, które go zawiera; do tego czasu okno pokazuje komunikat *SQL Explorer nie jest jeszcze dostępny*.
+
+<Aside type="caution">
+W projekcie z Dostępem do wierszy członek, który nie jest Architektem projektu, może uruchomić mniej:
+
+- W Snowflake i Databricks nie jest uruchamiany żaden jego SQL.
+- W StarRocks i Databend uruchamiane jest tylko pojedyncze SELECT na własnych tabelach projektu, więc nie może on odczytywać tabel udostępnionych do projektu ani zmieniać danych.
+
+W projekcie publicznym rola Architekta, którą ma tam każdy członek, nie liczy się w tym przypadku. Gdy używasz **Wyświetlanie jako…** z członkiem lub grupą, którzy nie są Architektem projektu, obowiązują te same ograniczenia.
+</Aside>
+
+## Karty i projekty
+
+Wybierz projekt na pasku narzędzi i wybierz **Nowa karta**. Każda instrukcja w karcie jest wykonywana w tym projekcie. Karta nosi nazwę projektu lub swojego zapisanego zapytania, a pasek narzędzi pokazuje dialekt SQL, którego używa projekt, na przykład Databend lub Snowflake.
+
+Przeglądarka **Tabele i widoki** po lewej stronie wyświetla tabele i widoki projektu karty oraz tabele każdego projektu, który udostępnia do niego swoje dane. W SQL tabelę udostępnioną nazywa się nazwą jej projektu, `"Project"."table"`. Gdy do projektu udostępniają dane dwa projekty o tej samej nazwie, żadnego z nich nie można zapytać po nazwie, o czym informuje przeglądarka.
+
+## Pisanie SQL
+
+Podczas pisania edytor uzupełnia:
+
+- nazwy tabel i widoków projektu oraz tych udostępnionych do niego;
+- kolumny tabeli po jej aliasie;
+- zmienne projektu `{name}`;
+- kolumny do złączenia oraz, przy złączeniu, najpierw tabele, od których zaczynają się ścieżki analizy projektu;
+- słowa kluczowe i funkcje dialektu.
+
+Po najechaniu na nazwę tabeli widać jej kolumny, a po najechaniu na kolumnę — jej typ i opis. Działa to także dla tabel udostępnionych do projektu.
+
+Fragmenty rozwijają się, gdy wpiszesz ich nazwę i naciśniesz Tab: `sel`, `selw`, `cnt`, `grp`, `join`, `cte`, `case`, `win`, `ins`, `upd` i `del`.
+
+- **Format** układa SQL po jednej klauzuli w wierszu.
+- **Klawisze** przełączają powiązania klawiszy edytora między **Standardowy**, **Vim** i **Emacs**. Twój wybór jest dla Ciebie zachowywany.
+- W nowej karcie z pustym edytorem **Zacznij od tabeli** wyświetla tabele projektu. Wybierz jedną, aby wstawić do edytora `SELECT * FROM` tej tabeli z `LIMIT 100`.
+- W przeglądarce kliknij tabelę dwukrotnie lub przeciągnij ją do edytora, aby wstawić jej nazwę.
+
+### Parametry
+
+Wpisz `{name}` w instrukcji, a nad edytorem pojawi się dla niego pole. Gdy projekt ma zmienną o tej nazwie, pole zaczyna od jej wartości. Gdy instrukcja jest uruchamiana, każde `{name}` z wartością jest nią zastępowane; to, które zostało puste, pozostaje bez zmian.
+
+## Uruchamianie instrukcji
+
+- **Uruchomienie** lub Ctrl+Enter (⌘+Enter na komputerze Mac) uruchamia instrukcję w miejscu kursora albo zaznaczenie.
+- **Wykonaj wszystko** lub Ctrl+Shift+Enter (⌘+Shift+Enter na komputerze Mac) uruchamia kolejno każdą instrukcję i zatrzymuje się na pierwszej, która się nie powiedzie.
+
+Każda instrukcja otrzymuje własną kartę wyniku: **Wynik 1**, **Wynik 2** i tak dalej. Gdy instrukcja jest uruchomiona, pasek narzędzi pokazuje, jak długo trwa, a po zakończeniu — jak długo trwała ostatnia. Wynik pokazuje co najwyżej pierwsze 5000 wierszy; gdy jest ich więcej, informuje o tym, a aby zobaczyć resztę, dodaj `LIMIT` lub filtr.
+
+**Anuluj** zatrzymuje uruchomioną instrukcję i instrukcje po niej. Gdy serwer nie potwierdzi anulowania, pasek narzędzi pokazuje *Zażądano anulowania…*, a instrukcja trwa nadal i może się jeszcze zakończyć lub zostać zatwierdzona; można wtedy ponownie wybrać **Anuluj**. Gdy instrukcja zakończyła się, zanim dotarło do niej anulowanie, informuje o tym komunikat i żadna kolejna instrukcja nie jest uruchamiana.
+
+### Gdy instrukcja się nie powiedzie
+
+Karta wyniku nieudanej instrukcji pokazuje błąd, a instrukcje po niej nie są uruchamiane.
+
+- Gdy błąd hurtowni wskazuje pozycję, edytor ją zaznacza. Pozycję wskazują Databend, Snowflake i Databricks; StarRocks nie.
+- SQL, którego PlaidCloud nie potrafi odczytać, kończy się niepowodzeniem jako błąd w Twoim SQL i nic nie jest uruchamiane. Jego komunikat zaczyna się od *Nic nie zostało uruchomione:* i wskazuje, gdzie zakończył się odczyt.
+- Gdy tekst w edytorze lub uruchamiane zaznaczenie ma więcej niż 65 536 znaków, wliczając komentarze i białe znaki, nic nie jest uruchamiane; nie jest też uruchamiana instrukcja, która przekracza ten rozmiar po wstawieniu parametrów. Nie jest uruchamiana również instrukcja, która sięga do tabel innego projektu, gdy żadne udostępnienie danych nie pozwala na to temu projektowi z poziomu SQL, ani taka, która odczytuje lub zapisuje udostępniony projekt z Dostępem do wierszy. Każdy komunikat wyjaśnia przyczynę.
+- Gdy nazwa w instrukcji jest bliska nazwie tabeli, błąd proponuje przycisk z tą nazwą, który zastępuje w edytorze Twoją.
+
+### Wyjaśnienie i identyfikatory fizyczne
+
+**Wyjaśnij** pokazuje plan instrukcji w miejscu kursora bez jej uruchamiania: drzewo operatorów wraz ze szczegółami oraz to, co instrukcja ma przeskanować. Silnik, który nie podaje szacunku, wyświetla *Brak szacunku dla tego silnika*.
+
+**Identyfikatory fizyczne** pokazują każdą instrukcję tak, jak została uruchomiona, z nazwami tabel używanymi przez samą hurtownię, nad jej wynikiem.
+
+## Tryb zapisu
+
+Instrukcja może tylko odczytywać dane, dopóki nie włączysz **Tryb zapisu**. Widzą go tylko członkowie z uprawnieniem do zmiany danych za pomocą SQL (`analyze.query.write`), a nawet w trybie zapisu Eksploratorzy projektu, oraz wszyscy w zablokowanym projekcie, mogą tylko odczytywać.
+
+W trybie zapisu, zanim zostaną uruchomione instrukcje zmieniające lub usuwające dane albo tabele, okno **Wykonać w trybie zapisu?** wyświetla pierwszy wiersz każdej z nich. Potwierdź przyciskiem **Wykonaj instrukcję** lub **Wykonaj instrukcje (3)**, gdy uruchomienie obejmuje trzy instrukcje. Każda instrukcja jest wykonywana i zatwierdzana osobno: gdy jedna się nie powiedzie, poprzednie instrukcje pozostają zatwierdzone.
+
+## Praca z wynikiem
+
+Nad wierszami każdego wyniku:
+
+| Element sterujący | Co robi |
+|---|---|
+| **Filtruj wiersze** | Pokazuje tylko wiersze z tekstem w dowolnej komórce. Filtruje wiersze zwrócone przez uruchomienie i nie zmienia instrukcji. Wiersz stanu pokazuje wtedy, ile wierszy pasuje i jak długo trwała instrukcja. |
+| **Kopiuj** | **Kopiuj jako TSV**, **Kopiuj jako Markdown** lub **Kopiuj kolumnę jako listę IN (…)** dla kolumny z fokusem. |
+| **Eksportuj** | **Plik CSV** pobiera cały wynik. **Do konta dokumentów…**, **Excel do konta dokumentów…** i **Parquet do konta dokumentów…** zapisują go do pliku na wybranym koncie dokumentów i w wybranym folderze. |
+| **Statystyki kolumn** | Minimum, maksimum i średnia każdej kolumny liczbowej oraz liczba wartości unikatowych i najczęstsze wartości pozostałych kolumn, w całym wyniku. |
+| **Wykres** | Otwiera wiersze jako wykres **Słupkowy**, **Wiersz** lub **Kołowy** obok wyniku. |
+
+Kliknij nagłówek kolumny, aby posortować, i zaznacz komórki w kolumnie, aby zobaczyć ich sumę. Kliknij komórkę dwukrotnie lub kliknij ją prawym przyciskiem myszy i wybierz **Sprawdź wartość**, aby zobaczyć długą wartość w całości. Menu prawego przycisku zawiera także **Kopiuj wartość**, **Filtruj według tej wartości**, **Kopiuj kolumnę jako listę IN (…)**, **Grupuj według tej kolumny** i **Policz unikalne wartości**. **Filtruj według tej wartości**, **Grupuj według tej kolumny** i **Policz unikalne wartości** dodają na końcu edytora instrukcję zbudowaną na instrukcji wyniku i nie są oferowane dla instrukcji, która zmieniła dane.
+
+Eksport i **Statystyki kolumn** uruchamiają instrukcję ponownie, więc są wyszarzone dla instrukcji, która zmieniła dane. Zapis na koncie dokumentów wymaga uprawnienia do zapisu dokumentów.
+
+### Przechowywane wyniki
+
+Wynik jest przechowywany przez 24 godziny, tylko dla Ciebie, dzięki czemu ponownie otwarta karta pokazuje swoje wyniki bez ponownego uruchamiania. Jest przechowywany tylko dopóki Twój dostęp do projektu i jego dostęp do wierszy pozostają bez zmian. Potem wynik informuje *Ten wynik nie jest już przechowywany* i oferuje **Uruchom ponownie**.
+
+## Porównywanie wyników
+
+**Porównaj wyniki** pokazuje wiersze dodane, usunięte lub zmienione między dwoma wynikami.
+
+1. Wybierz **Przed** i **Po**. Każde z nich wyświetla karty wyników danej karty oraz Twoje ostatnie udane uruchomienia w projekcie.
+2. Wybierz **Kolumny kluczowe**, według których dopasowywane są wiersze. Gdy żadna nie jest wybrana, wiersz pasuje tylko do identycznego wiersza.
+3. Wybierz **Porównaj**.
+
+Wiersze są pokazywane jako **Dodano**, **Usunięto** lub **Zmieniono**, z kolumnami, które mają oba wyniki, w kolejności z wyniku **Przed**, oraz z liczbą każdego rodzaju. Dwa wyniki bez różnic informują *Wyniki są takie same.*
+
+## Historia
+
+**Historia** na pasku narzędzi pokazuje instrukcje uruchomione w projekcie karty, od najnowszych, z czasem każdego uruchomienia, jego stanem, SQL, liczbą wierszy i czasem trwania oraz, gdy przeglądasz uruchomienia innego członka lub wszystkich, osobą, która każde z nich uruchomiła. **Szukaj SQL lub tabeli** znajduje uruchomienia, których SQL zawiera dany tekst lub które odczytywały tabelę o tej nazwie, lista stanów zawęża je do jednego stanu, na przykład **Zakończone powodzeniem** lub **Niepowodzenie**, a **Starsze** pokazuje następną stronę.
+
+Architekt projektu wybiera też, czyje uruchomienia zobaczyć: **Moje uruchomienia**, **Wszystkich** lub jednego członka.
+
+**Otwórz w nowej karcie** przy wpisie otwiera jego SQL w nowej karcie, **Uruchom ponownie** uruchamia to, co uruchomił, w nowej karcie, a **Pokaż zachowany wynik** pokazuje wynik Twojego własnego uruchomienia bez jego ponownego wykonywania, dopóki jest jeszcze przechowywany.
+
+## Zapisane zapytania
+
+**Zapisz** zapisuje zapytanie karty w projekcie. Za pierwszym razem wpisz **Nazwa**, wybierz **Folder** (`/Saved Queries`, chyba że wybierzesz inny) i w razie potrzeby dodaj **Notatka**. Później **Zapisz** zapisuje Twoje zmiany. Menu obok **Zapisz** zawiera:
+
+- **Zapisz jako…** zapisuje zapytanie karty jako nowe zapisane zapytanie;
+- **Kopiuj link** kopiuje łącze, które otwiera zapisane zapytanie;
+- **Wersje…** wyświetla jego wcześniejsze wersje. Przywrócenie jednej pokazuje przywrócone zapytanie w karcie.
+
+Gdy ktoś inny zapisał zapytanie po jego otwarciu przez Ciebie, **Zapisane zapytanie zostało zmienione** oferuje **Wczytaj tamtą wersję** lub **Zastąp moją wersją**.
+
+### Kto widzi i zmienia zapisane zapytanie
+
+Każdy w projekcie widzi zapytanie zapisane z Eksploratora SQL, a kto je otworzy, uruchamia je z własnym dostępem do wierszy. Łącze do niego niczego nie przyznaje: otwiera zapytanie tylko komuś, kto już może je zobaczyć.
+
+Zapytanie może zmienić, przenieść lub usunąć tylko jego właściciel albo Architekt projektu, a gdy projekt jest zablokowany, nikt. Gdy nie możesz zmienić zapytania, **Zapisz** prosi o nazwę i zapisuje nowe, Twoje własne zapytanie, a **Edytuj szczegóły…**, **Przenieś do folderu…** i **Usuń** w jego wierszu są wyszarzone. Zapisane zapytania zablokowanego projektu można otwierać i uruchamiać, ale nie można w nim zapisać żadnego zapytania.
+
+Zapisane zapytanie przechowuje każdą tabelę według jej identyfikatora, więc nadal działa po zmianie nazwy tabeli.
+
+### Lista zapisanych zapytań
+
+**Zapisane zapytania** na pasku narzędzi wyświetlają zapisane zapytania projektu karty wraz z ich **Nazwa**, **Folder**, **Notatka** i **Ostatnia aktualizacja**. Kliknij jedno dwukrotnie lub wybierz **Otwórz**, aby otworzyć je w karcie. Wiersz ma także **Kopiuj link**, **Wersje…**, **Edytuj szczegóły…** dla notatki i etykiet zapytania, **Przenieś do folderu…** i **Usuń**. Wersje usuniętego zapytania są zachowywane, więc można je przywrócić.
+
+- **Nowy folder…** dodaje folder na zapisane zapytania.
+- **Zmień nazwę folderu…** w menu **Akcje** zmienia nazwę folderu lub przenosi go wraz z zawartością.
+- **Usuń folder…** w menu **Akcje** usuwa folder i foldery w nim, a ich zapisane zapytania zachowuje.
+- **Usunięte elementy…** w menu **Akcje** wyświetla usunięte przez Ciebie zapisane zapytania, a dla Architekta projektu — wszystkie usunięte, i przywraca jedno z nich.
+
+Folder może zmienić lub usunąć tylko ten, kto może zmienić każde zapisane zapytanie w nim.
+
+## Wyświetlanie jako inny członek lub grupa
+
+Architekt projektu albo administrator obszaru roboczego, który może odczytywać członków lub grupy obszaru roboczego, widzi **Wyświetlanie jako…**. Pokazuje ono wyniki z dostępem do wierszy innego członka lub grupy zamiast Twojego.
+
+1. Wybierz **Wyświetlanie jako…**.
+2. Wybierz **Członek** lub **Grupa**, a następnie wybierz, kto.
+3. Wybierz **Wyświetlanie jako**.
+
+Baner wskazuje, jako kto wyświetlasz, a każdy wynik informuje, że zawiera tylko wiersze dozwolone przez jego dostęp. Gdy wyświetlasz jako ktoś inny, instrukcje tylko odczytują dane: **Tryb zapisu** się wyłącza, a **Wyjaśnij**, **Statystyki kolumn** i zapis na koncie dokumentów nie są oferowane. **Zakończenie wyświetlania jako** wraca do Twojego własnego dostępu.
+
+Każde uruchomienie jako ktoś inny jest zapisywane w historii. Gdy nie można go zapisać, nie jest uruchamiane.
+
+## Asystent i tłumaczenie
+
+**Asystent** otwiera asystenta AI obok edytora. Jest widoczny, gdy w obszarze roboczym włączona jest [funkcja AI](/pl/guides/ai-assistant/weave-ai-features/) **SQL na podstawie opisu**.
+
+- **Generowanie** pisze SQL na podstawie opisu, do **Wstawienie do edytora**.
+- **Wyjaśnij** wyjaśnia instrukcję w miejscu kursora albo zaznaczenie.
+- **Napraw** proponuje poprawkę dla instrukcji, która się nie powiodła.
+- **Optymalizacja** proponuje, jak przyspieszyć instrukcję w miejscu kursora.
+
+Propozycja zmiany instrukcji czeka na **Zastąpienie instrukcji**. Asystent niczego nie uruchamia.
+
+**Przetłumacz z…** przepisuje SQL z edytora z wybranego dialektu, takiego jak `postgres`, `snowflake` lub `tsql`, na dialekt projektu. Nic nie jest uruchamiane: przeczytaj propozycję i wybierz **Zastąp tekst edytora**, aby jej użyć.
+
+## Promowanie zapytania
+
+**Awans** zamienia zapytanie stojące za oglądanym wynikiem w **Krok**, **Widok**, **Metryka** lub **Wykres pulpitu**. Nadaj mu nazwę, w razie potrzeby dodaj opis i wybierz **Utwórz**. Każdy cel wymaga uprawnienia do tworzenia tego, co powstaje, a **Metryka** jest dla Architektów projektu.
+
+- Krok zapisuje to, co zwraca zapytanie, w nowej tabeli, w nowym, własnym zaawansowanym przepływie pracy.
+- Widok, tabela kroku i jej przepływ pracy trafiają do folderu projektu `/SQL Explorer`.
+- Wykres pulpitu jest budowany na nowym widoku zapytania. Wybierz jego **Typ wykresu**, **Metryki**, **Oś X**, **Ziarnistość czasu** i **Grupuj według**.
+
+Gdy zapytania nie da się wyrazić jako natywnego kroku, metryki ani wykresu, okno informuje, co to uniemożliwiło, i oferuje **Utworzenie widoku zamiast tego**, a dla kroku także **Utworzenie jako kroku SQL**, czyli krok, który uruchamia SQL w niezmienionej postaci. Po utworzeniu **Otwórz** otwiera go.
+
+## Przeglądarka obiektów
+
+Wybierz tabelę lub widok w **Tabele i widoki**, aby zobaczyć, czym jest, jej wiersze, rozmiar i czas ostatniej aktualizacji oraz jej **Kolumny** i **Pochodzenie danych**: krok, który ją tworzy, i kroki podrzędne. **Szukaj tabel i widoków** zawęża listę, a **Ulubione** na górze zawierają tabele, które do nich dodasz.
+
+Kliknij tabelę lub widok prawym przyciskiem myszy, aby zobaczyć:
+
+- **Zapytanie w nowej karcie**, które otwiera kartę z `SELECT * FROM` tego obiektu;
+- **Podgląd**, który otwiera tę kartę i ją uruchamia;
+- **Wstaw nazwę**;
+- **Przeglądaj wersje…**, aby wyświetlić podgląd jednej z migawek lub gałęzi tabeli;
+- **Dodaj do ulubionych** lub **Usuń z ulubionych**.
+
+Gdy nie możesz odczytać kolumn ani pochodzenia danych tabeli, przeglądarka zamiast ich pokazania informuje, jakiego dostępu to wymaga.
+
+## Przez REST API
+
+Trasy Eksploratora SQL znajdują się pod `/rest/v1/analyze/sql-explorer/`.
+
+- `POST /rest/v1/analyze/sql-explorer/runs` uruchamia jedną instrukcję, zapisywaną w Twojej historii. Każde uruchomienie nadaje własny `run_id`; użyty już `run_id` jest odrzucany z kodem `409`.
+- `POST /rest/v1/analyze/sql-explorer/runs/{run_id}/cancel` zatrzymuje Twoje własne uruchomione zapytanie.
+- `GET /rest/v1/analyze/sql-explorer/saved-queries` wyświetla zapisane zapytania projektu. Każde zawiera `may_change`, które jest fałszem w zablokowanym projekcie i dla zapytania, którego nie możesz zmienić.
+- `GET /rest/v1/analyze/table/table-meta` przyjmuje `data_share_project_id`, aby odczytać kolumny tabeli udostępnionej do tego projektu.
+
+SQL, którego PlaidCloud nie potrafi odczytać, jest odrzucany kodem `422`, jako błąd w Twoim SQL.
+
+<Aside type="note">
+Agenci AI połączeni przez MCP wyświetlają i odczytują zapisane zapytania za pomocą `saved_query_find`. Zobacz [dokumentację narzędzi](/pl/integrations/ai-coding-agents/tool-reference/).
+</Aside>
