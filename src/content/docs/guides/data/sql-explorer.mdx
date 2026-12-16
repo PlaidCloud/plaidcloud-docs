@@ -7,7 +7,7 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-The SQL Explorer is where you write SQL against a project's tables and views and run it. Tables go by their names in the project, and every statement runs under your own access: you see only the rows your Row Access allows. Each tab works in one project, keeps a history of what you ran, and can save its query for others in the project to open.
+The SQL Explorer is where you write SQL against a project's tables and views and run it. Tables go by their names in the project, and every statement runs under your own access, where a project's Row Access limits what you can run. Each tab works in one project, keeps a history of what you ran, and can save its query for others in the project to open.
 
 ## Open the SQL Explorer
 
@@ -18,6 +18,15 @@ The SQL Explorer is where you write SQL against a project's tables and views and
 There is one SQL Explorer window. The tabs you leave open are kept for you and reopen the next time you open it, each with its SQL and the results it still keeps. Closing a tab forgets it.
 
 You need permission to run queries (`analyze.query.read`). A workspace gets the SQL Explorer when it is upgraded to a release that has it; until then the window says *The SQL Explorer isn't available yet*.
+
+<Aside type="caution">
+On a project with Row Access, a member who isn't a project Architect can run less:
+
+- On Snowflake and Databricks, none of their SQL runs.
+- On StarRocks and Databend, only a single SELECT over the project's own tables runs, so they can't read tables shared into the project or change data.
+
+On a public project, the Architect role every member has doesn't count for this. When you use **View as…** with a member or group who isn't a project Architect, the same limits apply.
+</Aside>
 
 ## Tabs and Projects
 
@@ -55,7 +64,7 @@ Write `{name}` in a statement, and a field for it appears above the editor. When
 
 Each statement gets a result tab of its own, **Result 1**, **Result 2** and so on. While a statement runs, the toolbar shows how long it has taken, and afterward how long the last one took. A result shows at most the first 5,000 rows; when there are more, it says so, and you add a `LIMIT` or a filter to see the rest.
 
-**Cancel** stops the running statement and the statements after it. When the cancel can't reach the server, the toolbar shows *Cancel requested…* while the statement goes on, and you can select **Cancel** again. When the statement finished before the cancel reached it, a notice says so, and no later statement runs.
+**Cancel** stops the running statement and the statements after it. When the server doesn't confirm the cancel, the toolbar shows *Cancel requested…* while the statement goes on and may still finish or commit, and you can select **Cancel** again. When the statement finished before the cancel reached it, a notice says so, and no later statement runs.
 
 ### When a Statement Fails
 
@@ -63,6 +72,7 @@ The failed statement's result tab shows the error, and the statements after it d
 
 - When the warehouse's error names a position, the editor marks it. Databend, Snowflake and Databricks name one; StarRocks doesn't.
 - SQL that PlaidCloud can't read fails as a mistake in your SQL, and nothing runs. Its message starts *Nothing was run:* and says where reading stopped.
+- When the editor's text, or the selection you run, is longer than 65,536 characters, comments and whitespace included, nothing runs; neither does a statement that grows past that with its parameters filled in. A statement that reaches another project's tables where no data share lets this project do so from SQL, or that reads or writes a shared project that has Row Access, doesn't run either. Each message says why.
 - When a name in the statement is close to a table's name, the error offers a button with that name, which puts it in the editor in place of yours.
 
 ### Explain and Physical IDs
@@ -89,7 +99,7 @@ Above each result's rows:
 | **Column statistics** | The minimum, maximum and mean of each number column, and the distinct and commonest values of the others, over the whole result. |
 | **Chart** | Opens the rows as a **Bar**, **Line** or **Pie** chart beside the result. |
 
-Click a column header to sort, and select cells in a column to see their sum. Double-click a cell, or right-click it and choose **Inspect value**, to see a long value whole. The right-click menu also has **Copy value**, **Filter by this value**, **Copy column as IN (…) list**, **Group by this column** and **Count distinct values**. **Filter by this value**, **Group by this column** and **Count distinct values** add a statement built on the result's statement to the end of the editor.
+Click a column header to sort, and select cells in a column to see their sum. Double-click a cell, or right-click it and choose **Inspect value**, to see a long value whole. The right-click menu also has **Copy value**, **Filter by this value**, **Copy column as IN (…) list**, **Group by this column** and **Count distinct values**. **Filter by this value**, **Group by this column** and **Count distinct values** add a statement built on the result's statement to the end of the editor, and aren't offered for a statement that changed data.
 
 Exporting and **Column statistics** run the statement again, so they're grayed out for a statement that changed data. Writing to a document account needs permission to write documents.
 
@@ -105,7 +115,7 @@ A result is kept for 24 hours, for you alone, so a tab that reopens shows its re
 2. Choose the **Key columns** rows are matched on. With none chosen, a row matches only an identical row.
 3. Select **Compare**.
 
-The rows show as **Added**, **Removed** or **Changed**, with the columns both results have in the order the result has them, and a count of each. Two results with no difference say *The results are the same.*
+The rows show as **Added**, **Removed** or **Changed**, with the columns both results have, in the **Before** result's order, and a count of each. Two results with no difference say *The results are the same.*
 
 ## History
 

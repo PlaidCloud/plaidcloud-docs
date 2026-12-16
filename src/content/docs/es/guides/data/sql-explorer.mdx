@@ -8,7 +8,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 import { Aside } from '@astrojs/starlight/components';
 
-El Explorador de SQL es donde usted escribe y ejecuta SQL sobre las tablas y vistas de un proyecto. Las tablas se usan por su nombre en el proyecto, y cada instrucción se ejecuta con su propio acceso: solo ve las filas que permite su Acceso a filas. Cada pestaña trabaja en un solo proyecto, conserva un historial de lo que ejecutó y puede guardar su consulta para que otros miembros del proyecto la abran.
+El Explorador de SQL es donde usted escribe y ejecuta SQL sobre las tablas y vistas de un proyecto. Las tablas se usan por su nombre en el proyecto, y cada instrucción se ejecuta con su propio acceso, y el Acceso a filas de un proyecto limita lo que puede ejecutar. Cada pestaña trabaja en un solo proyecto, conserva un historial de lo que ejecutó y puede guardar su consulta para que otros miembros del proyecto la abran.
 
 ## Abrir el Explorador de SQL
 
@@ -19,6 +19,15 @@ El Explorador de SQL es donde usted escribe y ejecuta SQL sobre las tablas y vis
 Hay una sola ventana del Explorador de SQL. Las pestañas que deja abiertas se conservan para usted y se reabren la próxima vez que lo abra, cada una con su SQL y los resultados que aún conserva. Al cerrar una pestaña, esta se olvida.
 
 Necesita permiso para ejecutar consultas (`analyze.query.read`). Un espacio de trabajo obtiene el Explorador de SQL cuando se actualiza a una versión que lo incluye; hasta entonces, la ventana indica *El SQL Explorer aún no está disponible*.
+
+<Aside type="caution">
+En un proyecto con Acceso a filas, un miembro que no es Arquitecto del proyecto puede ejecutar menos:
+
+- En Snowflake y Databricks, no se ejecuta nada de su SQL.
+- En StarRocks y Databend, solo se ejecuta un único SELECT sobre las tablas propias del proyecto, por lo que no puede leer tablas compartidas con el proyecto ni cambiar datos.
+
+En un proyecto público, el rol de Arquitecto que tiene cada miembro no cuenta para esto. Cuando usa **Ver como…** con un miembro o grupo que no es Arquitecto del proyecto, se aplican los mismos límites.
+</Aside>
 
 ## Pestañas y proyectos
 
@@ -56,7 +65,7 @@ Escriba `{name}` en una instrucción y aparece un campo para él sobre el editor
 
 Cada instrucción obtiene una pestaña de resultado propia, **Resultado 1**, **Resultado 2** y así sucesivamente. Mientras se ejecuta una instrucción, la barra de herramientas muestra cuánto lleva, y después cuánto tardó la última. Un resultado muestra como máximo las primeras 5,000 filas; cuando hay más, lo indica, y usted agrega un `LIMIT` o un filtro para ver el resto.
 
-**Cancelar** detiene la instrucción en ejecución y las instrucciones que le siguen. Cuando la cancelación no llega al servidor, la barra de herramientas muestra *Cancelación solicitada…* mientras la instrucción continúa, y puede seleccionar **Cancelar** de nuevo. Cuando la instrucción terminó antes de que la cancelación llegara, un aviso lo indica y no se ejecuta ninguna instrucción posterior.
+**Cancelar** detiene la instrucción en ejecución y las instrucciones que le siguen. Cuando el servidor no confirma la cancelación, la barra de herramientas muestra *Cancelación solicitada…* mientras la instrucción continúa y aún puede terminar o confirmarse, y puede seleccionar **Cancelar** de nuevo. Cuando la instrucción terminó antes de que la cancelación llegara, un aviso lo indica y no se ejecuta ninguna instrucción posterior.
 
 ### Cuando una instrucción falla
 
@@ -64,6 +73,7 @@ La pestaña de resultado de la instrucción que falló muestra el error, y las i
 
 - Cuando el error del almacén indica una posición, el editor la marca. Databend, Snowflake y Databricks indican una; StarRocks no.
 - El SQL que PlaidCloud no puede leer falla como un error en su SQL, y no se ejecuta nada. Su mensaje comienza con *No se ejecutó nada:* e indica dónde se detuvo la lectura.
+- Cuando el texto del editor, o la selección que ejecuta, tiene más de 65,536 caracteres, incluidos comentarios y espacios en blanco, no se ejecuta nada; tampoco una instrucción que supera ese tamaño con sus parámetros completados. Una instrucción que llega a tablas de otro proyecto cuando ningún recurso compartido de datos permite a este proyecto hacerlo desde SQL, o que lee o escribe un proyecto compartido que tiene Acceso a filas, tampoco se ejecuta. Cada mensaje indica por qué.
 - Cuando un nombre de la instrucción se parece al nombre de una tabla, el error ofrece un botón con ese nombre, que lo pone en el editor en lugar del suyo.
 
 ### Explicar e ID físicos
@@ -90,7 +100,7 @@ Sobre las filas de cada resultado:
 | **Estadísticas de columnas** | El mínimo, el máximo y la media de cada columna numérica, y los valores distintos y más frecuentes de las demás, sobre todo el resultado. |
 | **Gráfico** | Abre las filas como un gráfico de **Barras**, **Línea** o **Circular** junto al resultado. |
 
-Haga clic en el encabezado de una columna para ordenar y seleccione celdas de una columna para ver su suma. Haga doble clic en una celda, o haga clic con el botón derecho y elija **Inspeccionar valor**, para ver un valor largo completo. El menú contextual también tiene **Copiar valor**, **Filtrar por este valor**, **Copiar columna como lista IN (…)**, **Agrupar por esta columna** y **Contar valores distintos**. **Filtrar por este valor**, **Agrupar por esta columna** y **Contar valores distintos** agregan al final del editor una instrucción basada en la instrucción del resultado.
+Haga clic en el encabezado de una columna para ordenar y seleccione celdas de una columna para ver su suma. Haga doble clic en una celda, o haga clic con el botón derecho y elija **Inspeccionar valor**, para ver un valor largo completo. El menú contextual también tiene **Copiar valor**, **Filtrar por este valor**, **Copiar columna como lista IN (…)**, **Agrupar por esta columna** y **Contar valores distintos**. **Filtrar por este valor**, **Agrupar por esta columna** y **Contar valores distintos** agregan al final del editor una instrucción basada en la instrucción del resultado, y no se ofrecen para una instrucción que cambió datos.
 
 Exportar y **Estadísticas de columnas** vuelven a ejecutar la instrucción, por lo que aparecen atenuados para una instrucción que cambió datos. Escribir en una cuenta de documentos requiere permiso para escribir documentos.
 
@@ -106,7 +116,7 @@ Un resultado se conserva durante 24 horas, solo para usted, de modo que una pest
 2. Elija las **Columnas clave** por las que se emparejan las filas. Si no elige ninguna, una fila solo coincide con una fila idéntica.
 3. Seleccione **Comparar**.
 
-Las filas se muestran como **Agregado**, **Eliminada** o **Modificado**, con las columnas que tienen ambos resultados en el orden en que las tiene el resultado, y un recuento de cada una. Dos resultados sin diferencias indican *Los resultados son iguales.*
+Las filas se muestran como **Agregado**, **Eliminada** o **Modificado**, con las columnas que tienen ambos resultados, en el orden del resultado **Antes de**, y un recuento de cada una. Dos resultados sin diferencias indican *Los resultados son iguales.*
 
 ## Historial
 
