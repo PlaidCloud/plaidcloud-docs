@@ -1,0 +1,464 @@
+---
+title: Referência de ferramentas MCP
+description: Todas as ferramentas que o servidor MCP do PlaidCloud oferece a agentes de IA, agrupadas por área, com o acesso de que cada uma precisa.
+sidebar:
+  label: Referência de ferramentas
+  order: 2
+editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/integrations/ai-coding-agents/tool-reference.mdx
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+O servidor MCP do PlaidCloud oferece o mesmo conjunto de ferramentas a todos os clientes que se conectam a ele por MCP, seja o Claude Code, o Claude Desktop, o Cursor ou outro cliente. Esta página as lista por área, com o que cada uma faz e o acesso de que precisa.
+
+A lista cresce a cada versão. Para ver as ferramentas que o seu espaço de trabalho oferece agora, com todos os parâmetros, peça ao seu agente que chame `mcp_introspect`.
+
+## Quem pode usar quais ferramentas
+
+O agente de cada membro vê a mesma lista de ferramentas. Cada chamada é verificada quando é executada, com base nas permissões da pessoa que fez login, então um agente nunca faz mais do que essa pessoa pode fazer no PlaidCloud, exceto pela leitura extra que o Microsoft 365 Copilot permite (veja a observação abaixo):
+
+- **Permissões do espaço de trabalho.** Seus grupos de segurança decidem o que você pode ler e alterar em cada área. Os construtores pertencem ao grupo **Analyze Read and Write**, que permite alterar projetos, tabelas, fluxos de trabalho e o restante do conteúdo de um projeto; os Visualizadores não estão nesse grupo. Documentos, painéis e algumas outras áreas têm grupos de segurança próprios. Consulte [Gerenciamento de grupos de segurança](/pt-br/administration/access/managing-security-groups-and-assignments/).
+- **Funções no projeto.** Dentro de um projeto, um Explorador pode ler e executar fluxos de trabalho, mas não alterar nada; um Gerente ou um Arquiteto pode alterá-lo. Em um projeto que restringe linhas, somente os Arquitetos dele e os administradores do espaço de trabalho podem alterar fluxos de trabalho, etapas e outras automações; consulte [Quem pode alterar um projeto que restringe linhas](/pt-br/administration/access/managing-security-groups-and-assignments/#quem-pode-alterar-um-projeto-que-restringe-linhas). Um projeto bloqueado recusa alterações até ser desbloqueado.
+- **Acesso a linhas.** As ferramentas que leem dados de tabelas retornam somente as linhas que o seu acesso a linhas permite ver.
+
+Uma chamada que você não tem permissão para fazer é recusada com um erro que explica o que falta, geralmente `permission_denied`. `mcp_batch` e as ferramentas de receita verificam cada chamada interna da mesma forma.
+
+A coluna **Acesso** abaixo usa estes termos:
+
+| Acesso | O que você precisa |
+|---|---|
+| **Leitura** | Permissão de leitura para a área e acesso ao projeto. |
+| **Alterar** | Permissão de alteração para a área. A maioria das alterações no conteúdo de um projeto também exige a função de Gerente ou Arquiteto nele; um Explorador ainda pode executar fluxos de trabalho. |
+| **Leitura; algumas ações alteram** | Leitura para as ações que apenas consultam, Alterar para as demais. |
+| **Com login** | Apenas um login no PlaidCloud. A maioria dessas ferramentas descreve o servidor, a documentação ou o catálogo de etapas; `mcp_lookup`, `mcp_batch` e `mcp_recipe_run` chamam outras ferramentas, que verificam o próprio acesso. |
+| **Somente pessoas** | Recusada à própria IA do PlaidCloud (Weave, sessões de agente, etapas de LLM em fluxos de trabalho e Microsoft 365 Copilot), a funções definidas pelo usuário, a tarefas de fluxos de trabalho e a contas de serviço, em qualquer configuração de Acesso do agente. O Claude Code, o Claude Desktop, o Cursor e outros clientes em que você faz login por conta própria agem como você, então podem usar essas ferramentas. |
+| **Somente pessoas e sessões de agente** | Como Somente pessoas, exceto que uma sessão de agente cujo Acesso do agente permite gravar também pode usar a ferramenta. |
+
+Algumas ferramentas trazem uma condição extra depois do termo de acesso, como somente Arquitetos ou somente pessoas.
+
+<Aside>
+O Claude Code, o Claude Desktop, o Cursor e os demais clientes não têm um nível de acesso de IA separado: o agente tem as suas permissões. Dois lugares são diferentes. O [Microsoft 365 Copilot](/pt-br/integrations/microsoft-365-copilot/#níveis-de-acesso) dá a cada pessoa um nível de acesso atribuído por um administrador; o nível limita o que o Copilot pode fazer e também permite que ele leia os projetos e as tabelas a que você tem acesso, mesmo quando os seus grupos de segurança não dão nenhuma permissão de leitura do Analyze. Os recursos de IA do próprio PlaidCloud funcionam dentro da configuração de [Acesso do agente](/pt-br/integrations/ai-architecture/llm-providers/#acesso-do-agente) da respectiva conexão de LLM.
+</Aside>
+
+## Descoberta e ajuda
+
+Encontre o caminho pelo servidor, pela documentação e pelo catálogo de etapas. Os agentes geralmente começam aqui.
+
+| Ferramenta | O que faz | Acesso |
+|---|---|---|
+| `describe_step_operation` | Mostra as configurações, os padrões e os campos obrigatórios de uma operação de etapa. | Com login |
+| `doc_describe` | Escreve a página de documentação de uma tabela, etapa ou fluxo de trabalho a partir das configurações salvas. | Leitura |
+| `docs_fetch` | Lê uma página da documentação, ou uma seção dela. | Com login |
+| `docs_search` | Pesquisa a documentação do PlaidCloud e retorna os artigos que melhor correspondem. | Com login |
+| `expression_validate` | Verifica uma expressão de coluna antes de você salvá-la em um Data Mapper ou em um filtro de etapa. | Com login — Leitura no projeto quando você cita um |
+| `mcp_batch` | Executa muitas chamadas de ferramentas em uma só solicitação, em paralelo quando todas são leituras. | Com login |
+| `mcp_enum` | Lista os valores válidos de uma opção quando você monta uma especificação. | Com login |
+| `mcp_introspect` | Procura ferramentas por nome, área ou palavra-chave e mostra os detalhes delas. | Com login |
+| `mcp_lookup` | Identifica a que tipo de objeto um ID desconhecido se refere. | Com login |
+| `mcp_recipe_plan` | Expande uma receita na sequência de chamadas de ferramentas, sem executá-las. | Com login |
+| `mcp_recipe_run` | Executa uma receita pronta, como depurar uma execução com falha, em uma única chamada. | Com login |
+| `mcp_recipes` | Lista receitas prontas de várias etapas e mostra o que cada uma faz. | Com login — Leitura no projeto quando você cita um, para incluir as receitas salvas dele |
+| `step_operations` | Lista as operações de etapa compatíveis com o sistema, por categoria ou palavra-chave. | Com login |
+| `system_info` | Lê informações públicas do sistema, como a versão do servidor. | Com login |
+| `tenant_status` | Lê o banner de status público do espaço de trabalho. | Com login |
+
+## Projetos
+
+Encontre, crie e organize projetos, suas variáveis, seu acesso e suas versões salvas.
+
+| Ferramenta | O que faz | Acesso |
+|---|---|---|
+| `element_delete` | Exclui um elemento; as colunas que o usavam mantêm as configurações armazenadas. | Alterar |
+| `element_find` | Lista os elementos de um projeto, as definições de coluna compartilhadas entre tabelas, com sugestões de novos. | Leitura |
+| `element_upsert` | Cria, substitui ou renomeia um elemento que descreve uma coluna compartilhada por várias tabelas. | Alterar |
+| `project_acl_manage` | Gerencia o acesso ao projeto de membros, grupos e feeds de BI, atribuindo a função de Arquiteto, Gerente ou Explorador. | Alterar — Somente pessoas; alterar o acesso: um Arquiteto do projeto ou administrador do espaço de trabalho, em um projeto desbloqueado; o proprietário de um feed de BI também pode remover o próprio feed |
+| `project_copy` | Copia um projeto somente com a estrutura, com dados de exemplo ou com todos os dados, com visualização prévia e nova tentativa em caso de falha. | Alterar |
+| `project_data_shares` | Lista, adiciona, remove e substitui os compartilhamentos de dados que dão a outros projetos acesso de leitura ou de gravação. | Leitura; algumas ações alteram — alterações: um Arquiteto do projeto ou administrador do espaço de trabalho, em um projeto desbloqueado |
+| `project_describe` | Mostra um ou mais projetos com membros, variáveis, rótulos, pastas, acesso e detalhes do Data Foundation opcionais. | Leitura; algumas ações alteram |
+| `project_find` | Encontra projetos por nome, pasta ou rótulo. | Leitura |
+| `project_introspect` | Mostra a estrutura de um projeto, os detalhes do arquivo, a sua função e as credenciais do banco de dados dele, com as senhas ocultas. | Leitura — Usuário do banco de dados: somente Arquitetos |
+| `project_organize` | Move, copia, envia para a lixeira, restaura e exclui projetos e organiza pastas de projetos. | Alterar |
+| `project_shift` | Move um projeto para cima, para baixo, para dentro ou para fora na árvore de projetos do espaço de trabalho. | Alterar |
+| `project_upsert` | Cria ou atualiza um projeto, inclusive restaurando a partir de um arquivo ou iniciando um modelo do Data Foundation. | Alterar — somente pessoas para o ambiente, a conta de documentos padrão, o lançamento no ERP, as funções SAP somente leitura e o público padrão do painel; em um projeto que restringe linhas, alterar o ambiente, a conta de documentos padrão, o lançamento no ERP ou as funções SAP somente leitura: Arquitetos ou administradores do espaço de trabalho; alterar o tipo de acesso: Arquitetos (em um projeto que restringe linhas, Arquitetos e administradores do espaço de trabalho); alterar o público padrão do painel: Arquitetos ou administradores do espaço de trabalho |
+| `project_variables` | Lista, lê, define e limpa variáveis de projeto e aplica a substituição de variáveis no projeto. | Leitura; algumas ações alteram |
+| `project_versions` | Lista, compara, restaura e retém versões de um projeto, e restaura seções individuais ou o projeto inteiro. | Alterar — Restaurar uma versão ou o projeto inteiro: Arquitetos, somente pessoas; restaurar o acesso a linhas: Arquitetos |
+| `storage_usage` | Mostra o armazenamento do espaço de trabalho por projeto, ou as tabelas de um projeto e a tendência de 90 dias. | Leitura — Valores de custo: administradores do espaço de trabalho |
+
+## Tabelas e visões
+
+Crie e altere tabelas e visões, carregue e exporte os dados delas e restaure versões anteriores.
+
+| Ferramenta | O que faz | Acesso |
+|---|---|---|
+| `table_branches` | Lista, cria, alterna, mescla e exclui branches dos dados de uma tabela. | Leitura; algumas ações alteram |
+| `table_bundle_cancel` | Solicita o cancelamento de uma tarefa de pacote de tabelas em execução. | Alterar |
+| `table_bundle_export` | Exporta várias tabelas como um pacote, com um arquivo Parquet por tabela e um manifesto. | Alterar |
+| `table_bundle_import` | Importa um pacote de tabelas, permitindo escolher por tabela entre criar, substituir ou ignorar. | Alterar |
+| `table_bundle_inspect` | Inspeciona um pacote de tabelas antes da importação, verificando o conteúdo, conflitos de nome, dependências e tipos de coluna. | Leitura |
+| `table_bundle_status` | Mostra o status de uma tarefa de exportação ou importação de pacote de tabelas. | Leitura |
+| `table_columns` | Adiciona, renomeia, exclui e configura colunas de uma tabela existente. | Alterar |
+| `table_data_export` | Exporta tabelas para arquivos, arquivos compactados ou outro projeto em formatos como CSV, Parquet, Avro e XML. | Leitura; algumas ações alteram — para arquivos e arquivos compactados: Leitura nas tabelas e acesso de gravação à conta de documentos; para outro projeto: Alterar e um compartilhamento de dados desse projeto que dê a este acesso de gravação |
+| `table_data_import` | Importa dados para uma tabela a partir de um arquivo, de um banco de dados, de uma conexão REST ou de outro projeto. A maioria das importações substitui os dados existentes da tabela; uma importação de uma conexão REST ou de outro projeto pode anexar em vez disso. Um arquivo importado por caminho, ou um banco de dados Access, cria novas tabelas, e uma importação de XML carrega cada tag na tabela que você indicar para ela. | Alterar |
+| `table_describe` | Mostra uma ou mais tabelas com colunas, contagens de linhas, referências, instantâneos e rótulos. | Leitura |
+| `table_find` | Encontra tabelas por nome, pasta, rótulo ou coluna em um projeto. | Leitura |
+| `table_optimize` | Reconstrói tabelas, divide uma em várias por colunas e cria tabelas vazias, substituindo os dados existentes por padrão; em projetos Databend, também as otimiza e reorganiza e encontra tabelas que vale a pena otimizar. | Alterar |
+| `table_organize` | Exclui, move e copia tabelas, clona esquemas de tabelas e organiza pastas de tabelas. | Alterar |
+| `table_profile` | Cria o perfil das colunas de uma tabela e executa verificações de qualidade de dados, como valores distintos, nulos, valores atípicos e chaves duplicadas. | Leitura |
+| `table_snapshots` | Lista, cria, restaura, retém, libera e expira instantâneos de uma tabela em pontos no tempo. | Leitura; algumas ações alteram |
+| `table_upsert` | Cria ou atualiza uma tabela, inclusive suas colunas, rótulos e expectativa de atualização. | Alterar |
+| `table_value_search` | Encontra quais colunas de texto de quais tabelas contêm um valor, lendo somente as linhas que você pode abrir. | Leitura |
+| `table_versions` | Lista, restaura e retém versões anteriores de uma tabela, inclusive em uma nova tabela, e compara o histórico da descrição, das descrições de colunas, do nome publicado e do público dela. | Alterar |
+| `view_describe` | Mostra visões por ID ou nome exato. | Leitura |
+| `view_find` | Encontra visões por nome, pasta ou rótulo. | Leitura |
+| `view_organize` | Exclui, renomeia, duplica e arquiva visões em pastas. | Alterar |
+| `view_upsert` | Cria ou atualiza uma visão a partir de SQL, inclusive seus parâmetros e rótulos. | Alterar |
+| `view_versions` | Lista, compara, restaura e retém versões salvas do registro de uma visão, inclusive as excluídas. | Leitura; algumas ações alteram |
+
+## Consultas
+
+Leia dados com SQL ou consultas estruturadas e exporte os resultados.
+
+| Ferramenta | O que faz | Acesso |
+|---|---|---|
+| `log_search` | Pesquisa o log de consultas de um projeto, explica consultas lentas ou as analisa com IA. | Leitura |
+| `query_data_read` | Visualiza, agrega e explora os dados de uma tabela sem escrever SQL. | Leitura |
+| `query_export_file` | Salva o resultado completo de uma consulta como arquivo Excel ou CSV e retorna um link de download. | Leitura |
+| `query_export_remote` | Exporta resultados de consultas para uma tabela de um banco de dados externo por meio de uma conexão. | Alterar |
+| `query_run` | Executa uma consulta somente leitura em um projeto, visualiza a configuração de uma etapa, resume colunas ou explica um plano de consulta. | Leitura |
+| `query_transform` | Executa uma transformação de alocação, melt, pivot ou upsert que grava os resultados em uma tabela. | Alterar — uma execução de teste só precisa de Leitura |
+| `saved_query_find` | Lista as consultas salvas do Explorador SQL que você pode ver em um projeto, ou mostra uma delas com o SQL. | Leitura |
+
+## Fluxos de trabalho e etapas
+
+Crie, execute, agende e solucione problemas de fluxos de trabalho, suas etapas e funções definidas pelo usuário.
+
+| Ferramenta | O que faz | Acesso |
+|---|---|---|
+| `step_copy` | Copia etapas para um fluxo de trabalho de outro projeto do mesmo espaço de trabalho. | Alterar |
+| `step_describe` | Mostra uma ou mais etapas com configuração, entradas, saídas, rótulos e a última execução. | Leitura |
+| `step_downstream_graph` | Lista todas as etapas que dependem, direta ou indiretamente, das tabelas de saída de uma etapa. | Leitura |
+| `step_find` | Encontra etapas em um projeto por consulta, rótulo ou pasta. | Leitura |
+| `step_organize` | Exclui etapas, gerencia pastas de etapas, vincula etapas a fluxos de trabalho e remove etapas não utilizadas. | Alterar |
+| `step_paste_subgraph` | Cola um grupo de etapas, com suas conexões e o layout da tela, em outro fluxo de trabalho avançado. | Alterar |
+| `step_upsert` | Cria ou atualiza uma etapa a partir de uma especificação, substituindo toda a configuração dela. | Alterar |
+| `step_versions` | Lista, compara e restaura versões anteriores de uma etapa, inclusive as excluídas. | Alterar |
+| `udf_describe` | Mostra uma ou mais funções definidas pelo usuário, opcionalmente com o código do Git. | Leitura |
+| `udf_find` | Encontra funções definidas pelo usuário por nome, pasta ou rótulo. | Leitura |
+| `udf_organize` | Exclui funções definidas pelo usuário e organiza as pastas delas. | Alterar |
+| `udf_upsert` | Cria, atualiza ou copia uma função definida pelo usuário e seu código. | Alterar — Somente pessoas |
+| `udf_versions` | Lista, compara e restaura versões anteriores de uma função definida pelo usuário, inclusive as excluídas. | Alterar |
+| `workflow_bundle_export` | Exporta um fluxo de trabalho, com suas etapas, estrutura e variáveis, como um pacote portátil. | Leitura — exportar para uma pasta de conta de documentos: Alterar nos fluxos de trabalho e acesso de gravação a essa conta |
+| `workflow_bundle_import` | Recria os fluxos de trabalho e as etapas de um pacote de fluxos de trabalho em um projeto, com novos IDs. | Alterar |
+| `workflow_describe` | Mostra um fluxo de trabalho com etapas, estrutura, variáveis, agendamento, histórico de execuções e status por etapa opcionais. | Leitura |
+| `workflow_find` | Encontra fluxos de trabalho em um projeto por nome, pasta ou rótulo, opcionalmente com estado, bloqueio e agendamento. | Leitura |
+| `workflow_job_track` | Lê e atualiza detalhes de tarefas em segundo plano que agendadores e iniciadores de UDF usam para coordenar execuções em vários lotes. | Alterar — ler a especificação de uma tarefa: somente Arquitetos |
+| `workflow_logs` | Lê, acrescenta e limpa logs de execução de fluxos de trabalho. | Leitura; algumas ações alteram |
+| `workflow_optimize` | Planeja, aplica, acompanha e desfaz otimizações de um fluxo de trabalho avançado. | Leitura; algumas ações alteram |
+| `workflow_organize` | Exclui, move e copia fluxos de trabalho e organiza pastas de fluxos de trabalho. | Alterar |
+| `workflow_review` | Revisa um fluxo de trabalho antes de você confiar nele, encontrando problemas baseados em regras, como alocações quebradas e lacunas no acesso a linhas. | Leitura |
+| `workflow_run` | Inicia, para, pausa, retoma, reinicia ou enfileira a execução de um fluxo de trabalho, opcionalmente para um subconjunto ou intervalo de etapas. | Alterar |
+| `workflow_run_status` | Verifica o status de uma execução de fluxo de trabalho que você iniciou, com um resultado opcional de concluída, com falha ou interrompida. | Leitura |
+| `workflow_schedule` | Lista, cria, atualiza, ativa, desativa, duplica e exclui os agendamentos de um fluxo de trabalho e restaura versões anteriores. | Leitura; algumas ações alteram |
+| `workflow_stop_all` | Interrompe todos os fluxos de trabalho em execução em um projeto. | Alterar |
+| `workflow_upsert` | Cria ou atualiza um fluxo de trabalho a partir de uma especificação, inclusive configurações de execução Standard ou Advanced. | Alterar |
+| `workflow_versions` | Lista, compara e restaura versões anteriores de um fluxo de trabalho, ou reverte todos os fluxos de trabalho de um projeto. | Alterar |
+
+## Dimensões
+
+Mantenha hierarquias, aliases, propriedades e valores de dimensões.
+
+| Ferramenta | O que faz | Acesso |
+|---|---|---|
+| `dimension_aliases` | Lista, define, renomeia e exclui nomes alternativos em nós de dimensão. | Leitura; algumas ações alteram |
+| `dimension_alt_hierarchies` | Lista, adiciona, limpa, renomeia, ordena e exclui hierarquias alternativas de uma dimensão. | Leitura; algumas ações alteram |
+| `dimension_describe` | Mostra uma dimensão com sua hierarquia, nós, aliases, propriedades e valores. | Leitura |
+| `dimension_find` | Encontra dimensões em um projeto por nome, pasta ou rótulo. | Leitura |
+| `dimension_nodes_manage` | Adiciona, remove, move, clona, renomeia e reordena nós na hierarquia de uma dimensão, um a um ou em massa. | Alterar |
+| `dimension_organize` | Exclui dimensões, inclusive todas as dimensões de uma pasta quando você exclui a pasta, e copia dimensões e organiza as pastas delas. | Alterar |
+| `dimension_properties` | Lista, define e exclui valores de propriedades de nós, e define como as propriedades são editadas e usadas. | Leitura; algumas ações alteram |
+| `dimension_upsert` | Cria ou atualiza uma dimensão e seus rótulos. | Alterar |
+| `dimension_values` | Lista, define, renomeia e exclui valores numéricos associados a nós de dimensão. | Leitura; algumas ações alteram |
+| `dimension_versions` | Lista, faz backup, restaura, retém e libera versões de uma dimensão, reverte todas as dimensões de um projeto e revisa ou reverte as alterações registradas de uma dimensão. | Alterar |
+
+## Alocações, métricas e caminhos de análise
+
+Explique resultados alocados, execute definições de métricas acordadas e configure caminhos de análise.
+
+| Ferramenta | O que faz | Acesso |
+|---|---|---|
+| `allocation_describe` | Descreve as tabelas de entrada, de direcionadores e de destino de uma etapa de alocação e a função de cada coluna. | Leitura |
+| `allocation_driver_scenario` | Estima como os resultados de uma alocação mudam se os pesos dos direcionadores mudarem, sem executar o modelo de novo. | Leitura |
+| `allocation_driver_usage` | Encontra todas as etapas de alocação que usam uma tabela e se a tabela é a de entrada ou a de direcionadores. | Leitura |
+| `allocation_forward_impact` | Estima como uma alteração hipotética nos valores de entrada se propaga pela cadeia de alocação até cada resultado afetado. | Leitura |
+| `allocation_lineage` | Rastreia as origens a montante ou os consumidores a jusante de uma tabela ou etapa, indicando quais etapas são alocações. | Leitura |
+| `allocation_model_find` | Descobre os modelos de alocação de um projeto, como cadeias conectadas de etapas de alocação, com suas tabelas de saída finais. | Leitura |
+| `allocation_report_verify` | Verifica se uma narrativa de rastreamento de custos em linguagem simples corresponde aos números, ao nível de confiança e às ressalvas dos resultados subjacentes. | Leitura |
+| `allocation_root_cause` | Explica por que o resultado de uma alocação mudou entre dois períodos, dividindo a mudança em fatores contribuintes. | Leitura |
+| `analysis_path_delete` | Exclui um caminho de análise; o último estado dele pode ser restaurado a partir das versões. | Alterar |
+| `analysis_path_describe` | Mostra um caminho de análise, inclusive a orientação do proprietário para assistentes de IA. | Leitura |
+| `analysis_path_find` | Lista os caminhos de análise nomeados nos projetos e tabelas que você pode abrir. | Leitura |
+| `analysis_path_setup` | Esboça o que falta a um caminho de análise, como métricas, sinônimos, memorandos, elementos e aliases, sem salvar nada. | Leitura |
+| `analysis_path_upsert` | Cria ou atualiza um caminho de análise nomeado, inclusive qual caminho é o padrão do espaço de trabalho. | Alterar |
+| `analysis_path_versions` | Lista, compara e restaura versões anteriores de um caminho de análise, inclusive os excluídos. | Leitura; algumas ações alteram |
+| `metric_find` | Lista as definições de métricas de um projeto, classificando primeiro as que correspondem a um nome ou sinônimo. | Leitura |
+| `metric_review` | Aposenta uma definição de métrica para que os leitores não a vejam nem a executem mais. | Alterar — Somente Arquitetos |
+| `metric_run` | Executa uma métrica armazenada com o seu acesso a linhas, com agrupamento, filtros, variação em relação a um cenário e participação no total opcionais. | Leitura |
+| `metric_upsert` | Cria, edita ou copia uma definição de métrica; cada gravação vira uma nova versão ativa. | Alterar — Somente Arquitetos |
+| `metric_values` | Associa as palavras que uma pessoa usa aos valores reais da coluna de detalhamento de uma métrica, oferecendo candidatos quando não está claro. | Leitura |
+| `metric_versions` | Lista, compara, restaura e retém versões salvas de uma definição de métrica, inclusive as aposentadas. | Leitura; algumas ações alteram — Somente Arquitetos |
+
+## Fechamento e reconciliação
+
+Defina e execute reconciliações e listas de verificação de prontidão do fechamento.
+
+| Ferramenta | O que faz | Acesso |
+|---|---|---|
+| `readiness_upsert` | Cria, substitui ou copia uma lista de verificação de prontidão do fechamento sobre os fluxos de trabalho dos quais um fechamento ou prazo depende. | Alterar — Somente Arquitetos; somente pessoas |
+| `readiness_versions` | Lista, compara, restaura e retém versões salvas de um conjunto de prontidão do fechamento, inclusive as excluídas. | Leitura; algumas ações alteram — Somente Arquitetos; somente pessoas |
+| `reconciliation_find` | Lista as reconciliações de um projeto com o estado delas. | Leitura |
+| `reconciliation_run` | Executa uma reconciliação e informa se os dois lados batem, divergem ou não puderam ser verificados. | Leitura — Execuções de rascunho: somente Arquitetos |
+| `reconciliation_upsert` | Cria, substitui ou copia uma reconciliação como um rascunho que outro Arquiteto precisa aprovar. | Alterar — Somente Arquitetos; somente pessoas |
+| `reconciliation_versions` | Lista, compara, restaura e retém versões salvas de uma reconciliação, inclusive as excluídas. | Leitura; algumas ações alteram — Somente Arquitetos; somente pessoas |
+
+## Lançamento no ERP e extrações
+
+Conecte sistemas ERP, lance documentos, revise e liquide lançamentos e veja o histórico de extrações.
+
+### Sistemas e roteamento
+
+| Ferramenta | O que faz | Acesso |
+|---|---|---|
+| `erp_go_live` | Coloca sistemas ERP como Ao vivo em um projeto, depois de uma visualização prévia do que entraria em produção. | Alterar — Somente pessoas; Arquitetos com acesso de gravação à conexão |
+| `erp_hold_find` | Mostra as regras de retenção de um sistema ERP, ou a retenção de uma etapa. | Leitura |
+| `erp_hold_upsert` | Cria ou altera uma regra de retenção em um sistema ERP ou em uma etapa; as aprovações continuam com as pessoas. | Alterar — Regras de sistema: administradores do registro; retenções de etapa: Gerentes ou Arquitetos |
+| `erp_routing` | Mostra qual entidade lança em qual sistema ERP e substitui a grade de roteamento depois de uma verificação. | Leitura; algumas ações alteram — Substituir o roteamento: administradores do espaço de trabalho |
+| `erp_system_describe` | Mostra um sistema ERP com suas configurações, correspondências e funções. | Leitura |
+| `erp_system_find` | Lista os sistemas ERP de um ambiente, mostrando se podem lançar, se o agente deles está online e se estão Ao vivo em um projeto. | Leitura |
+| `erp_system_lists` | Mostra as contas, empresas ou períodos de um sistema como foram lidos pela última vez, e pode lê-los de novo antes. | Leitura |
+| `erp_system_upsert` | Altera as configurações de um sistema ERP ou o aposenta. | Alterar — Administradores do espaço de trabalho |
+| `erp_write_authorizations` | Mostra em quais conexões e ambientes ERP um projeto está autorizado a lançar. | Leitura — Arquitetos, ou administradores do espaço de trabalho com acesso ao projeto |
+| `erp_write_authorize` | Autoriza ou revoga a permissão de um projeto para lançar em uma conexão e um ambiente ERP. | Alterar — Somente pessoas; Arquitetos com o próprio acesso de gravação à conexão |
+
+### Lançamento
+
+| Ferramenta | O que faz | Acesso |
+|---|---|---|
+| `erp_clear_simulated_postings` | Limpa os lançamentos simulados de um projeto, sem tocar nos lançamentos reais. | Alterar |
+| `erp_convert_step` | Converte uma antiga etapa de lançamento do SAP em uma etapa Post documents, com visualização prévia do resultado antes. | Alterar — Salvar a conversão: somente pessoas |
+| `erp_file_post` | Inicia uma execução Simular a partir de um arquivo de lançamento CSV ou Excel; nada é enviado a nenhum sistema. | Alterar |
+| `erp_file_post_again` | Lança de novo os documentos de um arquivo com uma nova data, como uma execução Simular, a menos que você escolha ao vivo. | Alterar — Somente pessoas |
+| `erp_post_documents` | Lança documentos de uma tabela ou de uma lista no sistema ERP para o qual cada entidade é roteada. | Alterar — Lançamento ao vivo: somente pessoas |
+| `erp_post_preview` | Mostra o primeiro documento de uma tabela como o sistema ERP o receberia, sem lançar nada. | Alterar |
+| `erp_run_post` | Lança os documentos de uma execução que estão marcados como Seria lançado. | Alterar — Somente pessoas; Gerentes ou Arquitetos |
+| `erp_run_stop` | Interrompe uma execução de lançamento; somente os documentos com certeza não enviados passam a Não lançado. | Alterar |
+
+### Revisão de lançamentos
+
+| Ferramenta | O que faz | Acesso |
+|---|---|---|
+| `erp_ask_answer` | Responde aos prompts Ask de documentos que mudaram depois do lançamento, corrigindo-os com a nova versão ou mantendo o que foi lançado. | Alterar — Corrigir: somente pessoas |
+| `erp_attention_find` | Lista os lançamentos que precisam de uma pessoa, como os que aguardam uma aprovação ou uma resposta, com o motivo. | Leitura |
+| `erp_books_evidence` | Gera o arquivo de evidências de um período, com resultados, o que foi enviado, aprovações, alterações de regras e de lógica e acessos. | Alterar |
+| `erp_check_in_system` | Pergunta a cada sistema ERP se os documentos de uma execução, ou lançamentos nomeados, realmente estão lá. | Alterar |
+| `erp_posting_describe` | Mostra um lançamento com suas linhas, histórico, links para estornos ou versões e de onde veio. | Leitura |
+| `erp_posting_find` | Encontra os lançamentos que você pode ver por referência, documento do sistema, valor, estado, entidade, sistema, projeto ou execução. | Leitura |
+| `erp_run_describe` | Mostra uma execução de lançamento com suas verificações, totais por sistema, ações disponíveis e, opcionalmente, seus documentos. | Leitura |
+| `erp_run_find` | Lista execuções de lançamento com quem as iniciou, modo, período, contagens e o que precisa de atenção. | Leitura |
+
+### Estornos e novas tentativas
+
+| Ferramenta | O que faz | Acesso |
+|---|---|---|
+| `erp_posting_settle` | Registra se um lançamento Não confirmado foi concluído. | Alterar — Somente pessoas; o seu próprio acesso de gravação à conexão e a participação no grupo Posting Register Operator ou acima; um lançamento registrado no registro de lançamentos exige Posting Register Approver ou Posting Register Admin |
+| `erp_retry` | Envia de novo os documentos armazenados que não foram lançados, depois de uma visualização prévia do que seria repetido. | Alterar — Novas tentativas reais: somente pessoas, com acesso de gravação à conexão |
+| `erp_reverse` | Estorna, credita ou corrige lançamentos, depois de uma visualização prévia do que aconteceria e do que não pode ser feito. | Alterar — Estornos reais: somente pessoas, com acesso de gravação à conexão |
+| `erp_sap_settle` | Liquida lançamentos Não confirmados do SAP para Lançado a partir do relatório de execução do próprio SAP, depois de uma visualização prévia. | Alterar — Liquidação real: somente pessoas, com acesso de gravação à conexão |
+
+### Extrações e histórico
+
+| Ferramenta | O que faz | Acesso |
+|---|---|---|
+| `erp_extract_history` | Mostra o histórico de auditoria das extrações de dados de um projeto: quem iniciou cada uma, o que foi obtido e onde foi parar. | Leitura |
+| `erp_post_history` | Mostra o histórico de lançamentos no ERP de um projeto, do mais recente ao mais antigo, com o estado, o número do documento e os carimbos de data e hora de cada tentativa. | Leitura |
+
+## Acesso a linhas
+
+Restrinja quais linhas cada grupo de segurança pode ver e verifique o que um membro pode ver. Ler o acesso a linhas de um projeto exige a função de Arquiteto nele ou ser administrador do espaço de trabalho; alterá-lo exige a função de Arquiteto em um projeto desbloqueado, e alterar ou excluir um modelo de restrição exige um administrador do espaço de trabalho.
+
+### Restrições e concessões
+
+| Ferramenta | O que faz | Acesso |
+|---|---|---|
+| `rls_attribute_declare` | Declara uma coluna como controladora do acesso a linhas, com a origem dos valores permitidos e o padrão para grupos sem concessão. | Alterar |
+| `rls_attribute_undeclare` | Deixa de controlar uma coluna e remove todas as concessões feitas sobre ela. | Alterar |
+| `rls_attribute_values` | Lista os valores que podem ser concedidos para uma coluna controlada. | Leitura |
+| `rls_attributes` | Lista as colunas que um projeto controla para o acesso a linhas. | Leitura |
+| `rls_column_values` | Lista os valores distintos de uma coluna que ainda não é controlada e se ela contém campos em branco. | Leitura |
+| `rls_derive_grants` | Define as concessões de uma coluna exatamente como diz a tabela de concessões vinculada a ela, substituindo as concessões existentes. | Alterar |
+| `rls_govern` | Declara uma coluna controlada e define concessões para grupos escolhidos em uma só etapa, sem tocar nas concessões de outros grupos. | Alterar |
+| `rls_grant_add` | Adiciona valores à concessão existente de um grupo de segurança em uma coluna controlada. | Alterar |
+| `rls_grant_remove` | Remove valores da concessão existente de um grupo de segurança em uma coluna controlada. | Alterar |
+| `rls_grants` | Lista as concessões de acesso a linhas de um projeto por grupo de segurança e coluna controlada. | Leitura |
+| `rls_grants_replace_all` | Substitui todas as concessões de acesso a linhas de um projeto pelo conjunto completo que você fornecer; o que for omitido é revogado. | Alterar |
+| `rls_tables_for_column` | Mostra quais tabelas de um projeto têm uma coluna com um determinado nome. | Leitura |
+| `rls_unbind_grants_source` | Desvincula uma coluna da tabela de concessões para que as concessões dela possam ser editadas manualmente de novo. | Alterar |
+
+### Modelos
+
+| Ferramenta | O que faz | Acesso |
+|---|---|---|
+| `rls_template_apply` | Aplica a restrição de um modelo a uma coluna em um projeto, sem concessões. | Alterar |
+| `rls_template_delete` | Exclui um modelo de restrição; os projetos que já o aplicaram mantêm a própria cópia. | Alterar — Administradores do espaço de trabalho |
+| `rls_template_save_as` | Salva o formato de uma restrição, sem concessões, como um modelo reutilizável do espaço de trabalho. | Alterar |
+| `rls_template_update` | Atualiza o nome ou o formato de um modelo de restrição sem alterar os projetos que já o usaram. | Alterar — Administradores do espaço de trabalho |
+| `rls_templates` | Lista os modelos de restrição salvos do espaço de trabalho. | Leitura |
+
+### Verificação de acesso
+
+| Ferramenta | O que faz | Acesso |
+|---|---|---|
+| `rls_effective` | Mostra o direito efetivo de acesso a linhas de um membro para cada coluna controlada. | Leitura |
+| `rls_governance_coverage` | Encontra tabelas que têm uma coluna controlada, mas nenhuma aplicação do acesso a linhas. | Leitura |
+| `rls_preview` | Mostra as linhas de uma tabela que um grupo de segurança veria com as próprias concessões. | Leitura |
+| `rls_ungrouped_members` | Lista os membros do projeto que não pertencem a nenhum grupo de segurança com concessão de acesso a linhas. | Leitura |
+
+### Manutenção do acesso a linhas em sincronia
+
+| Ferramenta | O que faz | Acesso |
+|---|---|---|
+| `rls_reconcile` | Alinha as regras e funções de acesso a linhas do Superset de um projeto com as concessões dele, ou visualiza as alterações. | Leitura; algumas ações alteram — Visualização prévia: Arquitetos ou administradores do espaço de trabalho; aplicação: somente Arquitetos |
+| `rls_sync_status` | Mostra se as regras de acesso a linhas de um projeto estão em sincronia com o Superset, com verificação opcional no próprio Superset. | Leitura |
+
+## Editores de dados
+
+Crie e mantenha editores de dados para tabelas mantidas manualmente.
+
+| Ferramenta | O que faz | Acesso |
+|---|---|---|
+| `editor_describe` | Mostra um ou mais editores de dados. | Leitura |
+| `editor_find` | Encontra editores de dados por nome, pasta ou rótulo. | Leitura |
+| `editor_organize` | Copia, exclui e move editores de dados e organiza as pastas deles. | Alterar |
+| `editor_upsert` | Cria ou atualiza um editor de dados, inclusive seus dados e rótulos. | Alterar |
+| `editor_versions` | Lista, compara e restaura versões anteriores de um editor de dados, inclusive os excluídos. | Alterar |
+
+## Painéis, aplicativos e notebooks
+
+Crie painéis e gráficos e gerencie aplicativos, aplicativos Panel, notebooks e publicações.
+
+| Ferramenta | O que faz | Acesso |
+|---|---|---|
+| `app_describe` | Mostra um aplicativo do catálogo com suas versões e se este espaço de trabalho atende aos requisitos dele. | Leitura |
+| `app_find` | Pesquisa o Catálogo de aplicativos, ou lista os aplicativos instalados no espaço de trabalho. | Leitura |
+| `app_install` | Instala um aplicativo do catálogo como um novo projeto, ou adiciona uma solução do Data Foundation a um projeto existente. | Alterar — Somente pessoas e sessões de agente; adicionar a um projeto existente: somente Arquitetos |
+| `app_publish` | Verifica, empacota e publica um projeto no Catálogo de aplicativos e gerencia quem pode ver o aplicativo. | Alterar — Somente pessoas e sessões de agente; somente Arquitetos |
+| `app_upgrade` | Visualiza, aplica ou adota uma atualização de um projeto de aplicativo instalado para uma nova versão. Aplicar uma versão do aplicativo interrompe os fluxos de trabalho do projeto antes de gravar; já uma atualização de modelo do Data Foundation falha enquanto uma execução estiver em andamento. | Alterar — Somente pessoas e sessões de agente; somente Arquitetos |
+| `chart_upsert` | Cria ou edita um gráfico sobre uma tabela ou visão publicada e retorna o link dele com uma amostra dos dados. | Alterar — Somente pessoas |
+| `dashboard_audience_manage` | Mostra e altera quem pode ver um painel, visualiza o efeito de uma alteração e trata solicitações de acesso. | Leitura; algumas ações alteram — Proprietários do painel ou administradores do espaço de trabalho (para alterar) |
+| `dashboard_describe` | Lista painéis, ou converte a exportação em PDF de um painel em um documento. | Leitura; algumas ações alteram |
+| `dashboard_upsert` | Cria um painel a partir de gráficos de um projeto, ou adiciona gráficos a um painel que você possui. | Alterar — Somente pessoas |
+| `jupyterlite_deployment_manage` | Lista, publica, atualiza e cancela a publicação de implantações do JupyterLite a partir do espaço de trabalho. | Leitura; algumas ações alteram — Somente pessoas |
+| `panel_app` | Lê o código-fonte de um aplicativo Panel, os arquivos iniciais ou o status da compilação antes de você alterá-lo. | Leitura |
+| `panel_app_write` | Cria um aplicativo Panel, salva alterações nos arquivos de código-fonte dele ou publica o rascunho. | Alterar — Somente pessoas e sessões de agente; permissão de administração do Git e acesso de edição ao projeto |
+| `panel_deployment_manage` | Lista, publica, atualiza, recompila, bloqueia e desbloqueia implantações de aplicativos Panel, move-as para um projeto e lê os logs delas. | Leitura; algumas ações alteram — Somente pessoas; mover aplicativos para um projeto: Gerente ou Arquiteto nesse projeto e no projeto atual de cada aplicativo |
+| `publication_manage` | Publica um item no menu de aplicativos à esquerda, cancela a publicação dele e gerencia seu rótulo, público, ordem, versões e cópias. | Leitura; algumas ações alteram — Somente pessoas; cancelar a publicação: quem pode publicar o item, ou administradores do espaço de trabalho; reordenar: administradores do espaço de trabalho |
+| `publish_manage` | Publica, atualiza ou cancela a publicação de uma tabela ou visão para usuários somente de visualização. | Alterar — Somente pessoas |
+
+## Documentos e arquivos
+
+Navegue por contas de documentos e envie, baixe e organize arquivos.
+
+| Ferramenta | O que faz | Acesso |
+|---|---|---|
+| `document_account_acl` | Gerencia os proprietários, membros, grupos e agentes que podem usar uma conta de documentos e o histórico de acesso dela. | Alterar — Somente pessoas |
+| `document_account_describe` | Mostra uma conta de documentos, suas listas de acesso e as etapas e os padrões de projeto que a usam, com as chaves ocultas. | Leitura |
+| `document_account_find` | Lista as contas de documentos a que você tem acesso, com filtros como propriedade. | Leitura |
+| `document_account_repoint` | Move etapas, condições e padrões de projeto de uma conta de documentos para outra, com visualização prévia antes. | Alterar — Somente pessoas |
+| `document_account_upsert` | Cria, atualiza ou clona uma conta de documentos; as chaves podem ser gravadas, mas nunca lidas de volta. | Alterar — Somente pessoas |
+| `document_browse` | Navega por pastas e arquivos em uma conta de documentos, encontra arquivos por idade e inspeciona arquivos Parquet e Avro. | Leitura |
+| `document_download` | Baixa um documento, ou retorna um link para ele. | Leitura |
+| `document_manage` | Cria, copia, move, renomeia e exclui pastas e arquivos em uma conta de documentos. | Alterar |
+| `document_upload` | Envia um documento para uma conta de documentos, de uma só vez ou em partes. | Alterar |
+
+## Conexões, warehouses e Lakehouse
+
+Gerencie conexões com outros sistemas, warehouses de computação e o Lakehouse.
+
+| Ferramenta | O que faz | Acesso |
+|---|---|---|
+| `connection_describe` | Mostra uma ou mais conexões com as configurações de cada ambiente, com os segredos ocultos. | Leitura |
+| `connection_directory` | Consulta drives do SharePoint, configurações de autenticação REST e coleções do Postman em provedores externos. | Leitura |
+| `connection_environments` | Lista, cria, atualiza, exclui e pesquisa ambientes de conexão do espaço de trabalho, como desenvolvimento, homologação e produção. | Leitura; algumas ações alteram |
+| `connection_find` | Encontra conexões, lista os tipos de conexão compatíveis ou mostra quais conexões um projeto ou fluxo de trabalho usa. | Leitura |
+| `connection_organize` | Exclui, clona, move e organiza conexões em pastas e gerencia seus proprietários e listas de acesso. | Alterar — Alterações de proprietário e de lista de acesso: somente pessoas |
+| `connection_test` | Testa uma conexão e executa nela sondagens REST ou Git, como listar branches e arquivos. | Leitura; algumas ações alteram |
+| `connection_upsert` | Cria ou atualiza uma conexão e suas configurações por ambiente, mantendo os segredos armazenados que você não alterar. | Alterar — Somente pessoas |
+| `connection_versions` | Lista, compara, restaura e retém versões salvas de uma conexão ou de um ambiente de conexão. | Leitura; algumas ações alteram — Para uma conexão: seus proprietários, ou administradores do espaço de trabalho quando ninguém a possui; restaurar: somente pessoas |
+| `lakehouse_find` | Lista as opções de Lakehouse habilitadas no espaço de trabalho, com o mecanismo de cada uma e qual é a padrão. | Leitura |
+| `lakehouse_migration_abort` | Interrompe uma cópia de migração em andamento e libera a vaga dela. | Alterar — Somente pessoas; somente Arquitetos |
+| `lakehouse_migration_eligible` | Lista os projetos a que você tem acesso que ainda armazenam dados no Databend e podem ser migrados. | Leitura |
+| `lakehouse_migration_preflight` | Verifica um projeto, ou todos os projetos elegíveis, em busca de problemas de compatibilidade antes de uma migração para o Lakehouse. | Leitura |
+| `lakehouse_migration_revert` | Desfaz uma migração concluída para o Lakehouse dentro do prazo de sete dias, restaurando os dados originais reservados na troca e excluindo a nova cópia, de modo que tudo o que foi gravado após a troca é perdido. Você precisa digitar o nome do projeto para confirmar. | Alterar — Somente pessoas; somente Arquitetos |
+| `lakehouse_migration_start` | Inicia uma migração para o Lakehouse de um projeto, recusando com motivos nomeados quando a verificação de compatibilidade encontra impedimentos. | Alterar — Somente pessoas; somente Arquitetos; o projeto precisa estar desbloqueado |
+| `lakehouse_migration_status` | Mostra o progresso e o relatório do que mudou de uma execução de migração, ou lista as execuções de um projeto. | Leitura |
+| `singer_discover` | Descobre os fluxos que uma conexão Singer oferece. | Leitura |
+| `warehouse_describe` | Mostra um warehouse com suas configurações de acesso. | Leitura |
+| `warehouse_estimate` | Lista os provedores e as regiões disponíveis para posicionar um warehouse. | Leitura |
+| `warehouse_find` | Encontra warehouses por nome, pasta ou rótulo. | Leitura |
+| `warehouse_run` | Inicia, para, arquiva ou exclui um warehouse. | Alterar |
+| `warehouse_upsert` | Cria ou atualiza um warehouse e seus rótulos. | Alterar |
+
+## Migração de outras ferramentas
+
+Converta fluxos de trabalho de outras ferramentas em fluxos de trabalho do PlaidCloud.
+
+| Ferramenta | O que faz | Acesso |
+|---|---|---|
+| `alteryx_convert` | Converte um arquivo de fluxo de trabalho do Alteryx em um fluxo de trabalho do PlaidCloud e informa o que precisa de atenção. | Alterar — em um projeto que restringe linhas, Arquitetos e administradores do espaço de trabalho |
+| `knime_convert` | Converte um arquivo do KNIME em fluxos de trabalho avançados, informando como avisos as entradas ausentes ou não vinculadas; o projeto precisa de uma conta de documentos padrão. | Alterar — Gerentes ou Arquitetos; em um projeto que restringe linhas, Arquitetos e administradores do espaço de trabalho |
+| `prophecy_convert` | Converte um projeto do Prophecy em fluxos de trabalho do PlaidCloud, um para cada pipeline Spark e um para o projeto SQL. | Alterar — em um projeto que restringe linhas, Arquitetos e administradores do espaço de trabalho |
+| `savant_convert` | Converte uma exportação do Savant em um fluxo de trabalho do PlaidCloud, vinculando suas origens e destinos aos seus dados; pelo MCP, nunca cria conexões, substitui tabelas nem envia e-mails. | Alterar — em um projeto que restringe linhas, Arquitetos e administradores do espaço de trabalho |
+
+## Agentes e Weave
+
+Gerencie instalações do Agente PlaidCloud e faça perguntas ao Weave.
+
+| Ferramenta | O que faz | Acesso |
+|---|---|---|
+| `agent_describe` | Mostra o registro de um agente de execução, opcionalmente com o acesso dele a projetos. | Leitura |
+| `agent_find` | Lista os agentes de execução do espaço de trabalho. | Leitura |
+| `agent_payload` | Salva, recupera e verifica payloads de agente armazenados e enfileira um payload para ser executado em um agente escolhido. | Alterar |
+| `agent_run` | Verifica se um agente está respondendo, ou o habilita, desabilita ou exclui. | Alterar |
+| `agent_self` | Lê a própria configuração do Agente PlaidCloud que faz a chamada, ou faz o check-in dele. | Leitura; algumas ações alteram — Não pode ser usada por MCP: agentes e pessoas são ambos recusados |
+| `agent_versions` | Lista, compara e restaura versões anteriores da configuração de um agente, inclusive de agentes excluídos. | Leitura; algumas ações alteram |
+| `weave_answer` | Dá as respostas integradas do Weave sobre seus dados e seu trabalho, como por que um número mudou ou onde algo é usado. | Leitura |
+
+## Membros, grupos e segurança
+
+Gerencie membros, grupos, listas de distribuição e suas próprias configurações, e pesquise o log de segurança.
+
+| Ferramenta | O que faz | Acesso |
+|---|---|---|
+| `identity_distro_describe` | Encontra listas de distribuição, ou mostra uma com seus membros. | Leitura |
+| `identity_distro_manage` | Cria, atualiza e exclui listas de distribuição, gerencia seus membros e endereços externos e restaura versões anteriores. | Alterar — Somente pessoas |
+| `identity_group_describe` | Lista grupos, ou mostra um com seus membros e permissões. | Leitura |
+| `identity_group_manage` | Cria, atualiza e exclui grupos, define as permissões deles e adiciona ou remove seus membros. | Alterar — Somente pessoas; você concede somente as permissões que possui (administradores do espaço de trabalho: qualquer uma), e adicionar ou remover um administrador exige um administrador do espaço de trabalho |
+| `identity_log_search` | Pesquisa o log de segurança de identidade por intervalo de datas, ou acrescenta uma entrada a ele. | Leitura; algumas ações alteram |
+| `identity_me_access_tokens` | Lista ou revoga seus tokens de acesso pessoal. | Leitura; algumas ações alteram |
+| `identity_me_flashback` | Lista, compara, restaura e retém versões anteriores dos seus layouts de tabela. | Leitura; algumas ações alteram |
+| `identity_me_info` | Mostra seu próprio perfil e as informações do seu espaço de trabalho. | Leitura |
+| `identity_me_layouts` | Lista, salva, compartilha, transfere e exclui seus layouts de tabela e define seu layout padrão. | Leitura; algumas ações alteram |
+| `identity_me_options` | Obtém e define suas preferências pessoais. | Leitura; algumas ações alteram |
+| `identity_me_password_reset` | Redefine a sua própria senha. | Alterar — Somente pessoas |
+| `identity_member_describe` | Mostra um membro com grupos, permissões, histórico de logins e acesso ao Git opcionais. | Leitura |
+| `identity_member_find` | Lista os membros do espaço de trabalho, inclusive um relatório dos membros isentos da autenticação multifator. | Leitura |
+| `identity_member_sessions` | Lista ou encerra sessões de membros, desabilita ou habilita membros, remove o acesso de um membro mantendo a conta, apaga membros, redefine senhas e define o status de administrador. | Alterar — Somente pessoas; apagar um membro, alterar o status de administrador ou agir sobre um administrador: administradores do espaço de trabalho |
+| `identity_member_upsert` | Cria um membro do espaço de trabalho ou atualiza o nome, o e-mail, o estado ativo, o status de administrador e a isenção da autenticação multifator de um membro. | Alterar — Somente pessoas; definir ou remover uma isenção da autenticação multifator, alterar o status de administrador ou alterar um administrador existente: administradores do espaço de trabalho |
+
+## E-mail
+
+Envie e-mails e mensagens de texto e gerencie modelos de e-mail.
+
+| Ferramenta | O que faz | Acesso |
+|---|---|---|
+| `email_send` | Envia um e-mail, ou uma mensagem de texto para membros que optaram por recebê-la. | Alterar |
+| `email_template_manage` | Lista, cria, atualiza e exclui modelos de e-mail. | Leitura; algumas ações alteram |

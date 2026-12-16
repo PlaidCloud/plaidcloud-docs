@@ -466,13 +466,21 @@ export default defineConfig({
 							items: [
 								'guides/data',
 								'guides/data/tables-views',
-								'guides/data/table-explorer',
+								{
+									label: 'Query & Explore',
+									translations: { de: 'Abfragen & erkunden', es: 'Consultar y explorar', fr: 'Interroger et explorer', 'pt-BR': 'Consultar e explorar', 'pt-PT': 'Consultar e explorar', pl: 'Zapytania i eksploracja', ja: 'クエリと探索', ko: '쿼리 및 탐색', 'zh-CN': '查询与探索' },
+									collapsed: true,
+									items: [
+										'guides/data/table-explorer',
+										'guides/data/sql-explorer',
+										'guides/data/lakehouse-window',
+										'guides/data/selecting-latest-record-in-large-history-table',
+									],
+								},
 								'guides/projects/managing-tables-and-views',
 								'guides/projects/managing-data-editors',
 								'guides/data/publish',
 								'guides/data/table-snapshots',
-								'guides/data/lakehouse-window',
-								'guides/data/selecting-latest-record-in-large-history-table',
 								'guides/data/currency-data-type',
 								'guides/data/vector-data-type',
 								'guides/data/migrate-project-lakehouse',
@@ -766,6 +774,7 @@ export default defineConfig({
 							items: [
 								'integrations/ai-coding-agents',
 								'integrations/ai-coding-agents/getting-started',
+								'integrations/ai-coding-agents/tool-reference',
 								{
 									label: 'Clients',
 									translations: { de: 'Clients', es: 'Clientes', fr: 'Clients', 'pt-BR': 'Clientes', 'pt-PT': 'Clientes', pl: 'Klienci', ja: 'クライアント', ko: '클라이언트', 'zh-CN': '客户端' },

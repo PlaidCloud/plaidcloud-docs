@@ -78,11 +78,11 @@ Un client IA n’accepte qu’une quantité limitée dans une seule réponse ;
 
 Sur Databend, Snowflake et Databricks, la plupart des erreurs avec lesquelles l’entrepôt refuse une requête reviennent avec un `error.code` lu à partir du code d’erreur propre à l’entrepôt, afin que votre agent sache s’il doit corriger le SQL ou réessayer :
 
-- **`invalid_argument`**, avec `retryable` false : le SQL ou une valeur qu’il contient est invalide, comme une colonne mal orthographiée ou une valeur du mauvais type, et le même SQL échoue de la même façon à nouveau. L’indication précise où chercher les bons noms de colonnes, de tables et de fonctions. Sur Databend, l’indication pour une colonne introuvable sous un nom en minuscules précise aussi de mettre entre guillemets doubles un nom comportant des majuscules, orthographié comme `table_describe` l’orthographie.
+- **`invalid_argument`**, avec `retryable` false : le SQL ou une valeur qu’il contient est invalide, comme une colonne mal orthographiée ou une valeur du mauvais type, et le même SQL échoue de la même façon à nouveau. Sur Snowflake et Databricks, c’est aussi le cas d’une sous-requête qui renvoie plus d’une ligne là où une seule valeur est attendue, ou d’une valeur qui enfreint une contrainte. L’indication précise où chercher les bons noms de colonnes, de tables et de fonctions. Sur Databend, l’indication pour une colonne introuvable sous un nom en minuscules précise aussi de mettre entre guillemets doubles un nom comportant des majuscules, orthographié comme `table_describe` l’orthographie.
 - **`timeout`**, avec `retryable` true : l’entrepôt a arrêté la requête à sa limite de temps. L’indication précise d’affiner la requête ou d’enregistrer le résultat complet avec `query_export_file`.
 - **`permission_denied`** : l’entrepôt a refusé un privilège sur un élément que nomme le SQL.
 
-Un SQL que le contrôle de lecture seule ne peut pas lire est aussi `invalid_argument`, et rien n’a été exécuté : réécrivez-le plus simplement, sous la forme d’un simple `SELECT` ou `WITH`.
+Un SQL que les contrôles de PlaidCloud ne peuvent pas lire est aussi `invalid_argument`, et rien n’a été exécuté. Cela couvre le contrôle qui vérifie que le SQL ne fait que lire, le contrôle des projets dont il atteint les tables et l’Accès aux lignes, qui le limite à vos lignes. Réécrivez-le plus simplement, sous la forme d’un simple `SELECT` ou `WITH`.
 
 ### Les champs inconnus sont refusés
 
@@ -188,7 +188,7 @@ Un nom de fichier seul est recherché sur tous les types de comptes, et sans dos
 
 Le serveur MCP de PlaidCloud accepte deux modes d’authentification :
 
-1. **OAuth 2.1 + PKCE via l’enregistrement dynamique de client (DCR).** C’est ce qu’utilise l’interface de connecteur personnalisé de Claude.ai, et c’est aussi le mode par défaut du pont MCP de Claude Code. Le client s’enregistre lui-même et vous redirige vers la connexion Keycloak de PlaidCloud. Après votre connexion, PlaidCloud affiche une page **Application Access Request** qui nomme l’application et l’URI de redirection vers laquelle elle enverra les identifiants ; approuvez-la une fois par autorisation pour obtenir votre jeton. Il s’agit d’un contrôle de sécurité, non d’une formalité : vérifiez que le nom de l’application et l’URI de redirection correspondent au client auquel vous vous connectez réellement, et n’approuvez pas une demande que vous n’avez pas lancée.
+1. **OAuth 2.1 + PKCE via l’enregistrement dynamique de client (DCR).** C’est ce qu’utilise l’interface de connecteur personnalisé de Claude.ai, et c’est aussi le mode par défaut du pont MCP de Claude Code. Le client s’enregistre lui-même et vous redirige vers PlaidCloud, qui affiche d’abord une page **Application Access Request** nommant l’application et l’URI de redirection vers laquelle elle enverra les identifiants. Cliquez sur **Allow Access**, puis connectez-vous à la connexion Keycloak de PlaidCloud pour obtenir votre jeton ; la page s’affiche une fois par autorisation. Il s’agit d’un contrôle de sécurité, non d’une formalité : vérifiez que le nom de l’application et l’URI de redirection correspondent au client auquel vous vous connectez réellement, et n’approuvez pas une demande que vous n’avez pas lancée.
 2. **Jeton Bearer statique dans un en-tête `Authorization`.** Pour les environnements d’exécution d’agents qui n’ont pas de redirection de navigateur utilisable ou qui veulent un jeton de longue durée dans un fichier de configuration. PlaidCloud expose une page d’aide pour en générer un à votre place (voir ci-dessous).
 
 ### Obtenir un jeton Bearer statique
@@ -204,6 +204,18 @@ La page renvoie un extrait JSON prêt à coller dans la configuration MCP de vot
 La durée de vie du jeton est régie par la politique de durée de vie des jetons d’accès de votre realm Keycloak (généralement de quelques heures à une journée). Pour l’actualiser, rechargez la même URL : votre session de navigateur génère à nouveau le jeton automatiquement.
 
 <Aside>Ce flux est destiné à la prise en main et aux clients qui ne peuvent pas effectuer une redirection OAuth. Pour un accès d’agent de longue durée en production (comptes de service, exécuteurs CI, tâches planifiées), utilisez OAuth lorsque le client le prend en charge. Les jetons d’accès personnels sont prévus mais pas encore généralement disponibles.</Aside>
+
+### Enregistrer votre propre client OAuth
+
+Une passerelle MCP, comme Amazon Bedrock AgentCore Gateway, se connecte à PlaidCloud pour le compte de chaque personne, au lieu que l’agent de chaque personne se connecte directement. Vous enregistrez vous-même le client OAuth de la passerelle par enregistrement dynamique de client et vous communiquez à la passerelle l’ID client renvoyé par cet enregistrement ; vous n’avez donc pas besoin d’un client fourni par PlaidCloud.
+
+- **Métadonnées :** `https://<your-workspace>.plaid.cloud/.well-known/oauth-authorization-server/mcp` répertorie les points de terminaison d’autorisation, de jeton et d’enregistrement.
+- **Enregistrement :** envoyez une demande d’enregistrement (RFC 7591) à `https://<your-workspace>.plaid.cloud/mcp/register` en indiquant l’URL de rappel de la passerelle dans `redirect_uris`. Vous pouvez en indiquer plusieurs.
+- **Connexion :** code d’autorisation avec PKCE (S256), plus des jetons d’actualisation. Il n’existe pas d’octroi par identifiants client, car chaque appel s’exécute en tant que la personne connectée ; configurez donc la passerelle pour une connexion de l’utilisateur, et non pour un accès de machine à machine.
+
+La première fois que chaque personne se connecte, elle voit la page **Application Access Request** décrite ci-dessus, clique sur **Allow Access** et se connecte. La passerelle conserve ensuite son jeton et l’actualise, et chaque appel s’exécute avec les autorisations PlaidCloud de cette personne ; voir [Qui peut utiliser quels outils](../tool-reference/#qui-peut-utiliser-quels-outils).
+
+Une inscription ne peut pas être modifiée par la suite. Pour changer l’URL de rappel, enregistrez un nouveau client avec la nouvelle URL et donnez à la passerelle le nouvel identifiant de client.
 
 ## Choisir un client
 

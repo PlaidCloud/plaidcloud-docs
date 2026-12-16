@@ -78,11 +78,11 @@ AI 客户端在一次回复中只能接收有限的内容，因此返回数据�
 
 在 Databend、Snowflake 和 Databricks 上，仓库拒绝查询时的大多数错误会返回根据仓库自身错误代码得出的 `error.code`，因此代理能够判断是应修正 SQL 还是重试：
 
-- **`invalid_argument`** 且 `retryable` 为 false：SQL 或其中的某个值无效，例如列名拼写错误或值的类型不对，相同的 SQL 再次运行仍会以同样的方式失败。提示会说明在哪里查找正确的列名、表名和函数名。在 Databend 上，找不到某个小写名称的列时，提示还会说明：含大写字母的名称要放在双引号中，拼写与 `table_describe` 的拼写一致。
+- **`invalid_argument`** 且 `retryable` 为 false：SQL 或其中的某个值无效，例如列名拼写错误或值的类型不对，相同的 SQL 再次运行仍会以同样的方式失败。在 Snowflake 和 Databricks 上，子查询在只应返回一个值的位置返回了多行，或某个值违反了约束，也属于此类。提示会说明在哪里查找正确的列名、表名和函数名。在 Databend 上，找不到某个小写名称的列时，提示还会说明：含大写字母的名称要放在双引号中，拼写与 `table_describe` 的拼写一致。
 - **`timeout`** 且 `retryable` 为 true：仓库在其时间限制处停止了查询。提示会建议缩小查询范围，或使用 `query_export_file` 保存完整结果。
 - **`permission_denied`**：仓库拒绝了 SQL 所指名对象上的某项权限。
 
-只读检查无法读取的 SQL 同样是 `invalid_argument`，且不会运行任何内容：请更简单地改写，使用普通的 `SELECT` 或 `WITH`。
+PlaidCloud 的检查无法读取的 SQL 同样是 `invalid_argument`，且不会运行任何内容。这包括检查 SQL 是否只读取数据的检查、检查其访问哪些项目的表的检查，以及将其限制在您的行内的行访问。请更简单地改写，使用普通的 `SELECT` 或 `WITH`。
 
 ### 未知字段会被拒绝
 
@@ -188,7 +188,7 @@ mcp_recipe_run(name='bulk_import_csv', params={
 
 PlaidCloud 的 MCP 服务器接受两种身份验证路径：
 
-1. **通过动态客户端注册（DCR）使用 OAuth 2.1 + PKCE。** 这是 Claude.ai 的自定义连接器 UI 所使用的方式，也是 Claude Code 的 MCP 桥接的默认方式。客户端会自行注册，并将您重定向到 PlaidCloud 的 Keycloak 登录页面。登录后，PlaidCloud 会显示 **Application Access Request** 页面，其中列出应用程序名称以及它将向其发送凭据的重定向 URI；每次授权只需批准一次，即可获取令牌。这是一项安全控制，而不是形式：请检查应用程序名称和重定向 URI 是否与您实际连接的客户端相符，不要批准并非由您发起的请求。
+1. **通过动态客户端注册（DCR）使用 OAuth 2.1 + PKCE。** 这是 Claude.ai 的自定义连接器 UI 所使用的方式，也是 Claude Code 的 MCP 桥接的默认方式。客户端会自行注册，并将您重定向到 PlaidCloud，后者会先显示 **Application Access Request** 页面，其中列出应用程序名称以及它将向其发送凭据的重定向 URI。点击 **Allow Access**，再登录 PlaidCloud 的 Keycloak 登录页面即可获取令牌；每次授权只会出现一次该页面。这是一项安全控制，而不是形式：请检查应用程序名称和重定向 URI 是否与您实际连接的客户端相符，不要批准并非由您发起的请求。
 2. **`Authorization` 标头中的静态持有者令牌。** 适用于没有可用浏览器重定向的代理运行时，或希望在配置文件中使用长期令牌的运行时。PlaidCloud 提供了一个辅助页面，可为您生成令牌（见下文）。
 
 ### 获取静态持有者令牌
@@ -204,6 +204,18 @@ https://<your-workspace>.plaid.cloud/mcp/setup/token
 令牌的有效期由您的 Keycloak 领域的访问令牌有效期策略决定（通常为数小时到一天）。要刷新，请重新加载同一 URL，您的浏览器会话会自动重新生成令牌。
 
 <Aside>此流程适用于入门，以及无法完成 OAuth 重定向的客户端。对于生产环境中的长期代理访问（服务账户、CI 运行器、计划作业），请在客户端支持时使用 OAuth。个人访问令牌已在规划中，但尚未全面推出。</Aside>
+
+### 注册您自己的 OAuth 客户端
+
+MCP 网关（例如 Amazon Bedrock AgentCore Gateway）会代表每个人连接到 PlaidCloud，而不是由每个人的代理直接连接。您需要通过动态客户端注册自行为网关注册 OAuth 客户端，并把注册返回的客户端 ID 提供给网关；无需向 PlaidCloud 申请客户端。
+
+- **元数据：** `https://<your-workspace>.plaid.cloud/.well-known/oauth-authorization-server/mcp` 列出了授权、令牌和注册端点。
+- **注册：** 向 `https://<your-workspace>.plaid.cloud/mcp/register` 发送注册请求（RFC 7591），并在 `redirect_uris` 中填入网关的回调 URL。可以列出多个。
+- **登录：** 授权码流程配合 PKCE（S256），并支持刷新令牌。不支持客户端凭据授权，因为每次调用都以登录者的身份运行，所以应将网关设置为用户登录，而不是机器对机器访问。
+
+每个人首次连接时，会看到上文所述的 **Application Access Request** 页面，点击 **Allow Access** 并登录。之后网关会保存并刷新其令牌，每次调用都以此人在 PlaidCloud 中的权限运行；请参阅[谁可以使用哪些工具](../tool-reference/#谁可以使用哪些工具)。
+
+注册后无法编辑。要更改回调 URL，请使用新的 URL 注册一个新客户端，并将新的客户端 ID 提供给网关。
 
 ## 选择客户端
 

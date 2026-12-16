@@ -24,13 +24,13 @@ En attendant le redéploiement, le flux OAuth (sans en-têtes `Authorization` st
 
 ## La page « application Access Request »
 
-Symptôme : après vous être connecté à PlaidCloud lors d'une autorisation OAuth, vous arrivez sur une page intitulée **Application Access Request** qui indique une application et un URI de redirection, et vous devez cliquer sur Approve pour que le flux continue.
+Symptôme : lorsque vous lancez une autorisation OAuth avec PlaidCloud, avant la page de connexion, vous arrivez sur une page intitulée **Application Access Request** qui indique une application et un URI de redirection, et vous devez cliquer sur **Allow Access** pour que le flux continue.
 
 Cause : c'est le comportement attendu. Chaque autorisation OAuth via le serveur MCP de PlaidCloud affiche cette page afin que vous puissiez confirmer ce que vous connectez avant l'émission d'un jeton. Elle indique l'application demandeuse et l'URI de redirection vers lequel les identifiants seront envoyés. Vérifiez que les deux correspondent bien au client que vous connectez, et n'approuvez pas une demande que vous n'avez pas initiée.
 
 Un client déjà connecté ne revoit pas cette page lors de l'actualisation du jeton : seule une nouvelle autorisation (première connexion, ou après l'expiration ou la révocation du jeton d'actualisation) la fait réapparaître.
 
-Solution : il n'y a rien à corriger, approuvez la page pour continuer. Si vous avez lancé l'autorisation dans un navigateur (ou un profil) et que la page s'affiche dans un autre, elle ne pourra pas aboutir : le consentement est lié au navigateur qui a démarré le flux. Relancez l'autorisation depuis le navigateur dans lequel vous êtes connecté à PlaidCloud.
+Solution : il n'y a rien à corriger, cliquez sur **Allow Access** pour continuer. Si vous avez lancé l'autorisation dans un navigateur (ou un profil) et que la page s'affiche dans un autre, elle ne pourra pas aboutir : le consentement est lié au navigateur qui a démarré le flux. Relancez l'autorisation depuis le navigateur dans lequel vous êtes connecté à PlaidCloud.
 
 ## « oauth Flow is Not in Progress » lors de la connexion à Claude Code
 

@@ -12,6 +12,7 @@ La couche de données de PlaidCloud repose sur les **tables** (données structur
 
 - [Tables et vues](/fr/guides/data/tables-views/) — ce qu'est chacune, quand utiliser l'une ou l'autre et comment elles interagissent
 - [Explorateur de tables](/fr/guides/data/table-explorer/) — parcourez et inspectez les tables de votre projet
+- [Explorateur SQL](/fr/guides/data/sql-explorer/) — écrivez et exécutez du SQL sur les tables d'un projet à partir de leurs noms, avec votre propre accès aux lignes
 - [Type de données Currency](/fr/guides/data/currency-data-type/) — un type de colonne exact, de demi-largeur, pour les montants monétaires, et quand le préférer à Numeric
 - [Type de données Vector](/fr/guides/data/vector-data-type/) — stockez des embeddings précalculés dans une table de projet, déclarez la largeur attendue et recherchez les lignes les plus proches
 - [Instantanés de table](/fr/guides/data/table-snapshots/) — parcourez l'historique des instantanés, affichez les données telles qu'elles étaient lors d'un instantané passé, et rétablissez ou restaurez une table

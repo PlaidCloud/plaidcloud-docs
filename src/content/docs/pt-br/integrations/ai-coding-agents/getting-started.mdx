@@ -78,11 +78,11 @@ Um cliente de IA aceita apenas uma quantidade limitada em uma resposta, então a
 
 No Databend, no Snowflake e no Databricks, a maioria dos erros com que o data warehouse recusa uma consulta volta com um `error.code` lido do código de erro do próprio data warehouse, para que seu agente saiba se deve corrigir o SQL ou tentar de novo:
 
-- **`invalid_argument`**, com `retryable` falso: o SQL ou um valor nele é inválido, como uma coluna com erro de digitação ou um valor do tipo errado, e o mesmo SQL falha da mesma forma outra vez. A dica diz onde consultar os nomes corretos de colunas, tabelas e funções. No Databend, a dica para uma coluna que ele não encontra com um nome em minúsculas também diz para colocar entre aspas duplas um nome com maiúsculas, escrito como `table_describe` o escreve.
+- **`invalid_argument`**, com `retryable` falso: o SQL ou um valor nele é inválido, como uma coluna com erro de digitação ou um valor do tipo errado, e o mesmo SQL falha da mesma forma outra vez. No Snowflake e no Databricks, também é inválida uma subconsulta que retorna mais de uma linha onde se espera um único valor, ou um valor que viola uma restrição. A dica diz onde consultar os nomes corretos de colunas, tabelas e funções. No Databend, a dica para uma coluna que ele não encontra com um nome em minúsculas também diz para colocar entre aspas duplas um nome com maiúsculas, escrito como `table_describe` o escreve.
 - **`timeout`**, com `retryable` verdadeiro: o data warehouse interrompeu a consulta no limite de tempo dele. A dica diz para restringir a consulta ou salvar o resultado completo com `query_export_file`.
 - **`permission_denied`**: o data warehouse recusou um privilégio sobre algo que o SQL nomeia.
 
-Um SQL que a verificação de somente leitura não consegue ler também é `invalid_argument`, e nada foi executado: reescreva-o de forma mais simples, como um `SELECT` ou `WITH` simples.
+Um SQL que as verificações do PlaidCloud não conseguem ler também é `invalid_argument`, e nada foi executado. Isso inclui a verificação de que o SQL apenas lê, a verificação de quais projetos suas tabelas alcançam e o Acesso a linhas, que o limita às suas linhas. Reescreva-o de forma mais simples, como um `SELECT` ou `WITH` simples.
 
 ### Campos desconhecidos são recusados
 
@@ -188,7 +188,7 @@ Um nome de arquivo simples é procurado em todos os tipos de conta e, sem uma pa
 
 O servidor MCP do PlaidCloud aceita dois caminhos de autenticação:
 
-1. **OAuth 2.1 + PKCE por meio de Dynamic Client Registration (DCR).** É o que a interface de conector personalizado do Claude.ai usa, e também o padrão da ponte MCP do Claude Code. O cliente se registra e redireciona você para o login do Keycloak do PlaidCloud. Depois que você entra, o PlaidCloud mostra uma página **Application Access Request** que cita o aplicativo e a URI de redirecionamento para a qual enviará as credenciais — aprove-a uma vez por autorização para obter seu token. Isso é um controle de segurança, não uma formalidade: confira se o nome do aplicativo e a URI de redirecionamento correspondem ao cliente que você realmente está conectando e não aprove uma solicitação que você não iniciou.
+1. **OAuth 2.1 + PKCE por meio de Dynamic Client Registration (DCR).** É o que a interface de conector personalizado do Claude.ai usa, e também o padrão da ponte MCP do Claude Code. O cliente se registra e redireciona você para o PlaidCloud, que primeiro mostra uma página **Application Access Request** que cita o aplicativo e a URI de redirecionamento para a qual enviará as credenciais. Clique em **Allow Access** e, em seguida, entre no login do Keycloak do PlaidCloud para obter seu token; a página aparece uma vez por autorização. Isso é um controle de segurança, não uma formalidade: confira se o nome do aplicativo e a URI de redirecionamento correspondem ao cliente que você realmente está conectando e não aprove uma solicitação que você não iniciou.
 2. **Token de portador estático em um cabeçalho `Authorization`.** Para ambientes de execução de agentes que não têm um redirecionamento de navegador utilizável ou que querem um token de longa duração em um arquivo de configuração. O PlaidCloud expõe uma página auxiliar para gerar um para você (veja abaixo).
 
 ### Obter um token de portador estático
@@ -204,6 +204,18 @@ A página retorna um trecho JSON pronto para colar na configuração MCP do seu 
 A duração do token é regida pela política de duração do token de acesso do seu realm do Keycloak (normalmente de algumas horas a um dia). Para renová-lo, recarregue a mesma URL — a sessão do seu navegador gera o token novamente de forma automática.
 
 <Aside>Este fluxo se destina a quem está começando e a clientes que não conseguem concluir um redirecionamento OAuth. Para acesso de agentes de longa duração em produção — contas de serviço, executores de CI, tarefas agendadas — use OAuth quando o cliente oferecer suporte. Os tokens de acesso pessoal estão planejados, mas ainda não estão disponíveis de forma geral.</Aside>
+
+### Registrar seu próprio cliente OAuth
+
+Um gateway MCP, como o Amazon Bedrock AgentCore Gateway, se conecta ao PlaidCloud em nome de cada pessoa, em vez de o agente de cada pessoa se conectar diretamente. Você mesmo registra o cliente OAuth do gateway por meio de Dynamic Client Registration e informa ao gateway o ID do cliente retornado pelo registro; você não precisa de um cliente fornecido pelo PlaidCloud.
+
+- **Metadados:** `https://<your-workspace>.plaid.cloud/.well-known/oauth-authorization-server/mcp` lista os endpoints de autorização, de token e de registro.
+- **Registro:** envie uma solicitação de registro (RFC 7591) para `https://<your-workspace>.plaid.cloud/mcp/register` com a URL de retorno do gateway em `redirect_uris`. Você pode listar mais de uma.
+- **Login:** código de autorização com PKCE (S256), mais tokens de atualização. Não há concessão de credenciais de cliente, porque cada chamada é executada como a pessoa que fez login; portanto, configure o gateway para login do usuário, não para acesso entre máquinas.
+
+Na primeira vez que cada pessoa se conecta, ela vê a página **Application Access Request** descrita acima, clica em **Allow Access** e faz login. O gateway então guarda e atualiza o token dela, e cada chamada é executada com as permissões dessa pessoa no PlaidCloud; veja [Quem pode usar quais ferramentas](../tool-reference/#quem-pode-usar-quais-ferramentas).
+
+Um registro não pode ser editado depois de criado. Para alterar a URL de retorno, registre um novo cliente com a nova URL e informe ao gateway o novo ID do cliente.
 
 ## Escolher um cliente
 

@@ -12,6 +12,7 @@ A camada de dados do PlaidCloud é construída em torno de **tabelas** (dados es
 
 - [Tabelas e visões](/pt-br/guides/data/tables-views/) — o que cada uma é, quando usar cada uma e como elas interagem
 - [Explorador de tabelas](/pt-br/guides/data/table-explorer/) — navegue e inspecione as tabelas do seu projeto
+- [Explorador SQL](/pt-br/guides/data/sql-explorer/) — escreva e execute SQL nas tabelas de um projeto pelos nomes delas, com o seu próprio acesso a linhas
 - [Tipo de dados Currency](/pt-br/guides/data/currency-data-type/) — um tipo de coluna exato, de meia largura, para valores monetários, e quando escolhê-lo em vez de Numeric
 - [Tipo de dados Vector](/pt-br/guides/data/vector-data-type/) — armazene embeddings pré-calculados em uma tabela de projeto, declare a largura esperada e pesquise as linhas mais próximas
 - [Instantâneos de tabela](/pt-br/guides/data/table-snapshots/) — navegue pelo histórico de instantâneos, veja os dados como estavam em um instantâneo anterior e reverta ou restaure uma tabela

@@ -37,8 +37,15 @@ Estos campos aparecen al crear o editar esta conexión. Que sean obligatorios u 
 
 | Campo | Tipo | Descripción |
 |---|---|---|
-| Usuario de BD | Texto | Nombre de usuario para la autenticación en la base de datos. |
-| Contraseña de BD | Contraseña | Contraseña para la autenticación en la base de datos. |
+| Usar autenticación básica | Interruptor | Habilita **Usuario** y **Contraseña** para iniciar sesión con un inicio de sesión de SQL Server. Si está desmarcada, la conexión se guarda sin usuario. Activado de forma predeterminada. |
+| Usuario | Texto | El inicio de sesión de SQL Server. |
+| Contraseña | Contraseña | La contraseña del inicio de sesión. |
+
+### Cuentas de dominio de Windows
+
+Una conexión que indica un usuario inicia sesión en SQL Server con **Usuario** y **Contraseña** como un inicio de sesión de SQL Server, por lo que una cuenta de dominio de Windows, como `CORP\svc_plaid`, no puede iniciar sesión así: una cuenta de dominio solo inicia sesión mediante la autenticación de Windows. Una conexión que no indica ningún usuario inicia sesión con la autenticación de Windows, con la cuenta con la que se ejecuta el [agente de PlaidLink](/es/reference/cli/plaidlink/). Para conectarse con una cuenta de dominio, ejecute el agente con esa cuenta y desmarque **Usar autenticación básica**: la conexión se guarda entonces sin usuario. Si vuelve a marcarla antes de guardar, **Usuario** y **Contraseña** recuperan lo que contenían. Una conexión anterior guardada con la opción desmarcada puede seguir conteniendo un usuario hasta que la vuelva a guardar.
+
+Mientras **Usar autenticación básica** está marcada y **Usuario** contiene una barra invertida, una advertencia bajo **Usuario** nombra la cuenta a medida que escribe, por ejemplo *'CORP\svc_plaid' parece una cuenta de dominio de Windows. La autenticación básica no puede iniciar sesión con ella. Desmarque 'Usar autenticación básica' y ejecute el agente con esa cuenta.* Es solo una advertencia: puede guardar y probar la conexión igualmente.
 
 ### SSL / TLS
 
@@ -70,4 +77,3 @@ Estos campos aparecen al crear o editar esta conexión. Que sean obligatorios u 
 |---|---|---|
 | Confiar en certificados | Interruptor | — |
 | Tipo de controlador | Selección | — |
-| Autenticación de usuario | Interruptor | — |

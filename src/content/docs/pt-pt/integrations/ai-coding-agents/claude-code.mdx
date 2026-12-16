@@ -6,7 +6,7 @@ sidebar:
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/integrations/ai-coding-agents/claude-code.mdx
 ---
 
-import { Aside } from '@astrojs/starlight/components';
+import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 
 O [Claude Code](https://claude.com/claude-code) é o agente de programação da Anthropic. Está disponível como CLI, extensão do VSCode e plugin do JetBrains — os três partilham a mesma configuração de MCP.
 
@@ -33,7 +33,7 @@ O OAuth é o caminho que exige menos manutenção. A ponte MCP do Claude Code tr
     }
     ```
 
-2. Reinicie o Claude Code. Na primeira vez que lhe pedir para utilizar uma ferramenta `plaidcloud_`, a ponte apresenta um URL de autorização. Abra-o, inicie sessão no PlaidCloud e chegará a uma página de **Pedido de acesso da aplicação** que indica a aplicação requerente e o URI de redirecionamento para o qual enviará as credenciais — verifique se estes correspondem ao Claude Code antes de aprovar. Aprove e cole o URL de retorno que o Claude Code pediu. O token fica em cache localmente e é atualizado automaticamente; não voltará a ver esta página até o token de atualização expirar ou ser revogado.
+2. Reinicie o Claude Code. Na primeira vez que lhe pedir para utilizar uma ferramenta `plaidcloud_`, a ponte apresenta um URL de autorização. Abra-o e chegará a uma página de **Application Access Request** que indica a aplicação requerente e o URI de redirecionamento para o qual enviará as credenciais — verifique se estes correspondem ao Claude Code e, em seguida, clique em **Allow Access**. Inicie sessão no PlaidCloud e cole o URL de retorno que o Claude Code pediu. O token fica em cache localmente e é atualizado automaticamente; não voltará a ver esta página até o token de atualização expirar ou ser revogado.
 
 3. Verifique com `claude mcp list` (CLI) ou `/mcp` (numa sessão). O servidor deve aparecer como ligado.
 
@@ -78,6 +78,85 @@ Quando o OAuth não é prático (sessões remotas, devcontainers, ambientes de e
 3. Reinicie o Claude Code. `claude mcp list` deve mostrar o servidor como ligado.
 
 Quando o token expirar, volte a carregar o URL `/mcp/setup/token` e substitua o valor de `Authorization`.
+
+## Executar o modelo na sua própria cloud
+
+O Claude Code pode executar o Claude através da conta Amazon Bedrock, Google Vertex AI ou Microsoft Foundry da sua empresa, em vez de uma conta Anthropic. Só o modelo muda de sítio. O Claude Code continua a ligar-se ao servidor MCP da sua área de trabalho e a iniciar sessão no PlaidCloud exatamente como na Opção A ou na Opção B, e o PlaidCloud não precisa de qualquer configuração para isso.
+
+### Apontar o Claude Code para a sua cloud
+
+Coloque as definições em `~/.claude/settings.json`, como mostrado, para que todas as sessões as utilizem. As variáveis do bloco `env` também podem ser exportadas na sua shell.
+
+<Tabs>
+<TabItem label="Amazon Bedrock">
+
+Antes de começar, peça acesso aos modelos da Anthropic no catálogo de modelos da consola do Amazon Bedrock, uma vez por conta AWS, e certifique-se de que a sua identidade AWS pode invocá-los.
+
+```json
+{
+  "awsAuthRefresh": "aws sso login --profile my-profile",
+  "env": {
+    "CLAUDE_CODE_USE_BEDROCK": "1",
+    "AWS_REGION": "us-east-1",
+    "AWS_PROFILE": "my-profile"
+  }
+}
+```
+
+O Claude Code utiliza as suas credenciais AWS habituais. Se a sua empresa inicia sessão na AWS através do Microsoft Entra ID com o IAM Identity Center, execute primeiro `aws sso login --profile my-profile`; o `awsAuthRefresh` volta a executá-lo quando as credenciais expiram.
+
+</TabItem>
+<TabItem label="Google Vertex AI">
+
+Antes de começar, ative a API Vertex AI no seu projeto Google Cloud, peça acesso aos modelos Claude no Model Garden (a aprovação pode demorar um ou dois dias) e atribua à sua conta a função Vertex AI User.
+
+```json
+{
+  "gcpAuthRefresh": "gcloud auth application-default login",
+  "env": {
+    "CLAUDE_CODE_USE_VERTEX": "1",
+    "CLOUD_ML_REGION": "global",
+    "ANTHROPIC_VERTEX_PROJECT_ID": "your-project-id"
+  }
+}
+```
+
+O Claude Code utiliza as credenciais predefinidas da aplicação do Google Cloud. Execute primeiro `gcloud auth application-default login`; o `gcpAuthRefresh` volta a executá-lo quando as credenciais expiram.
+
+</TabItem>
+<TabItem label="Microsoft Foundry">
+
+Antes de começar, crie um recurso Foundry, implemente os modelos Claude que vai utilizar e atribua à sua conta Microsoft Entra ID a função Foundry User ou Cognitive Services User no recurso.
+
+```json
+{
+  "env": {
+    "CLAUDE_CODE_USE_FOUNDRY": "1",
+    "ANTHROPIC_FOUNDRY_RESOURCE": "your-resource-name"
+  }
+}
+```
+
+Execute primeiro `az login`. Sem nenhuma chave de API do Foundry nem `ANTHROPIC_FOUNDRY_AUTH_TOKEN` definidos, o Claude Code inicia sessão no Foundry com a sua conta Microsoft Entra ID. Defina `ANTHROPIC_DEFAULT_OPUS_MODEL`, `ANTHROPIC_DEFAULT_SONNET_MODEL` e `ANTHROPIC_DEFAULT_HAIKU_MODEL` com os nomes das suas implementações do Claude.
+
+</TabItem>
+</Tabs>
+
+No Amazon Bedrock e no Google Vertex AI, defina as mesmas três variáveis para escolher as versões do modelo que todos utilizam. Os guias da Anthropic para o [Amazon Bedrock](https://code.claude.com/docs/en/amazon-bedrock), o [Google Vertex AI](https://code.claude.com/docs/en/google-vertex-ai) e o [Microsoft Foundry](https://code.claude.com/docs/en/microsoft-foundry) listam todas as definições.
+
+### Ligar ao PlaidCloud
+
+1. Adicione o servidor PlaidCloud como na [Opção A](#opção-a--oauth-recomendado):
+
+    ```bash
+    claude mcp add --transport http plaidcloud https://<your-workspace>.plaid.cloud/mcp
+    ```
+
+2. Inicie o Claude Code, execute `/mcp`, escolha o servidor `plaidcloud` e escolha **Authenticate**. Na página de **Application Access Request**, clique em **Allow Access** e, em seguida, inicie sessão na página de início de sessão habitual da sua área de trabalho, onde inicia sessão com o Microsoft Entra ID quando a sua área de trabalho utiliza o início de sessão único do Entra ID.
+
+<Aside>
+Inicia sessão duas vezes, para fins diferentes. As suas credenciais da cloud executam o modelo, e tudo o que o agente lê do PlaidCloud segue para o modelo na sua conta de cloud. O seu início de sessão no PlaidCloud determina o que o agente pode ver e alterar: nunca mais do que o utilizador pode. A [Referência de ferramentas MCP](../tool-reference/) lista todas as ferramentas e o acesso de que necessitam.
+</Aside>
 
 ## Configuração com vários inquilinos
 

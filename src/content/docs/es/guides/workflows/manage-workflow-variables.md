@@ -6,11 +6,15 @@ sidebar:
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/workflows/manage-workflow-variables.md
 ---
 
-PlaidCloud permite variables tanto en el ámbito del proyecto como en el del flujo de trabajo. Esto permite definir variables para todo el proyecto o pasar información fácilmente entre flujos de trabajo. Las variables y sus valores se ven al hacer clic en el ícono de variables en la jerarquía de **Flujos de trabajo**.
+PlaidCloud permite variables tanto en el ámbito del proyecto como en el del flujo de trabajo. Esto permite definir variables para todo el proyecto o pasar información fácilmente entre flujos de trabajo. Las variables de un flujo de trabajo y sus valores están en la pestaña **Variables** de su ventana: seleccione el flujo de trabajo en la pestaña **Flujos de trabajo** del proyecto y elija **Acciones** → **Abrir flujo de trabajo**. Las de un proyecto están en la página **Variables** del [inicio del proyecto](/es/guides/projects/project-home/#variables).
 
 
 
 Desde la tabla de variables puede ver las variables y sus valores actuales, y editar los valores. También puede agregar variables nuevas o eliminar las existentes.
+
+## Variables que reemplazan una variable de proyecto
+
+Una variable de flujo de trabajo con el mismo nombre que una variable de proyecto la reemplaza: las ejecuciones del flujo de trabajo usan el valor de la variable de flujo de trabajo. En la pestaña **Variables** del flujo de trabajo, un icono de signo de exclamación marca cada una de estas variables, y su información sobre herramientas, como la del encabezado de columna del icono, dice *Reemplaza la variable de proyecto del mismo nombre*. Si no puede leer las variables del proyecto, la pestaña muestra las variables del flujo de trabajo sin los iconos.
 
 ## Variables integradas
 

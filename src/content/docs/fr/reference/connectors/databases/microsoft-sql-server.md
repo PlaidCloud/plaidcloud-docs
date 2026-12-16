@@ -37,8 +37,15 @@ Ces champs apparaissent lorsque vous créez ou modifiez cette connexion. Le cara
 
 | Champ | Type | Description |
 |---|---|---|
-| Utilisateur de la base | Texte | Nom d'utilisateur pour l'authentification à la base de données. |
-| Mot de passe de la base | Mot de passe | Mot de passe pour l'authentification à la base de données. |
+| Utiliser l'authentification basique | Interrupteur | Activer **Utilisateur** et **Mot de passe** pour se connecter avec une connexion SQL Server. Si la case est décochée, la connexion est enregistrée sans utilisateur. Activé par défaut. |
+| Utilisateur | Texte | La connexion SQL Server. |
+| Mot de passe | Mot de passe | Le mot de passe de la connexion. |
+
+### Comptes de domaine Windows
+
+Une connexion qui indique un utilisateur se connecte à SQL Server avec **Utilisateur** et **Mot de passe** comme connexion SQL Server ; un compte de domaine Windows, tel que `CORP\svc_plaid`, ne peut donc pas se connecter ainsi : un compte de domaine ne se connecte que par l'authentification Windows. Une connexion qui n'indique aucun utilisateur se connecte avec l'authentification Windows, sous le compte avec lequel l'[agent PlaidLink](/fr/reference/cli/plaidlink/) s'exécute. Pour vous connecter avec un compte de domaine, exécutez l'agent sous ce compte et décochez **Utiliser l'authentification basique** : la connexion est alors enregistrée sans utilisateur. Si vous la cochez de nouveau avant d'enregistrer, **Utilisateur** et **Mot de passe** retrouvent leur contenu. Une connexion plus ancienne enregistrée avec la case décochée peut encore contenir un utilisateur jusqu'à ce que vous l'enregistriez de nouveau.
+
+Tant que **Utiliser l'authentification basique** est cochée et que **Utilisateur** contient une barre oblique inverse, un avertissement sous **Utilisateur** nomme le compte au fil de la saisie, par exemple *'CORP\svc_plaid' semble être un compte de domaine Windows. L'authentification basique ne permet pas de se connecter avec ce compte. Décochez « Utiliser l'authentification basique » et exécutez l'agent sous ce compte.* Ce n'est qu'un avertissement : vous pouvez toujours enregistrer et tester la connexion.
 
 ### SSL / TLS
 
@@ -70,4 +77,3 @@ Ces champs apparaissent lorsque vous créez ou modifiez cette connexion. Le cara
 |---|---|---|
 | Approuver les certificats | Interrupteur | — |
 | Type de pilote | Liste de sélection | — |
-| Authentification utilisateur | Interrupteur | — |

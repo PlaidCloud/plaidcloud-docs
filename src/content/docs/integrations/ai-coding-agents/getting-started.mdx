@@ -77,11 +77,11 @@ An AI client accepts only so much in one reply, so the tools that return rows of
 
 On Databend, Snowflake and Databricks, most errors the warehouse refuses a query with come back with an `error.code` read from the warehouse's own error code, so your agent knows whether to fix the SQL or try again:
 
-- **`invalid_argument`**, with `retryable` false: the SQL or a value in it is invalid, such as a misspelled column or a value of the wrong type, and the same SQL fails the same way again. The hint says where to look up the right column, table and function names. On Databend, the hint for a column it can't find under a lower-case name also says to put a name with capitals in double quotes, spelled as `table_describe` spells it.
+- **`invalid_argument`**, with `retryable` false: the SQL or a value in it is invalid, such as a misspelled column or a value of the wrong type, and the same SQL fails the same way again. On Snowflake and Databricks, so is a subquery that returns more than one row where one value is expected, or a value that breaks a constraint. The hint says where to look up the right column, table and function names. On Databend, the hint for a column it can't find under a lower-case name also says to put a name with capitals in double quotes, spelled as `table_describe` spells it.
 - **`timeout`**, with `retryable` true: the warehouse stopped the query at its time limit. The hint says to narrow the query or save the full result with `query_export_file`.
 - **`permission_denied`**: the warehouse refused a privilege on something the SQL names.
 
-SQL that the read-only check can't read is also `invalid_argument`, and nothing ran: rewrite it more plainly, as a plain `SELECT` or `WITH`.
+SQL that PlaidCloud's checks can't read is also `invalid_argument`, and nothing ran. That covers the check that the SQL only reads, the check of which projects' tables it reaches, and Row Access, which limits it to your rows. Rewrite it more plainly, as a plain `SELECT` or `WITH`.
 
 ### Unknown Fields Are Refused
 
@@ -187,7 +187,7 @@ A bare file name is searched for on every account type, and with no folder to na
 
 PlaidCloud's MCP server accepts two authentication paths:
 
-1. **OAuth 2.1 + PKCE via Dynamic Client Registration (DCR).** This is what Claude.ai's custom-connector UI uses, and it's also the default for Claude Code's MCP bridge. The client registers itself and redirects you to PlaidCloud's Keycloak login. After you sign in, PlaidCloud shows an **Application Access Request** page naming the application and the redirect URI it will send credentials to — approve it once per authorization to get your token. This is a security control, not a formality: check that the application name and redirect URI match the client you're actually connecting, and don't approve a request you didn't start.
+1. **OAuth 2.1 + PKCE via Dynamic Client Registration (DCR).** This is what Claude.ai's custom-connector UI uses, and it's also the default for Claude Code's MCP bridge. The client registers itself and redirects you to PlaidCloud, which first shows an **Application Access Request** page naming the application and the redirect URI it will send credentials to. Click **Allow Access**, then sign in to PlaidCloud's Keycloak login to get your token; the page appears once per authorization. This is a security control, not a formality: check that the application name and redirect URI match the client you're actually connecting, and don't approve a request you didn't start.
 2. **Static Bearer token in an `Authorization` header.** For agent runtimes that don't have a usable browser redirect or that want a long-lived token in a config file. PlaidCloud exposes a helper page to mint one for you (see below).
 
 ### Getting a Static Bearer Token
@@ -203,6 +203,18 @@ The page returns a JSON snippet ready to paste into your agent's MCP config. Eac
 The token's lifespan is governed by your Keycloak realm's access-token-lifespan policy (typically a few hours to a day). To refresh, reload the same URL — your browser session re-mints the token automatically.
 
 <Aside>This flow is intended for getting started and for clients that can't complete an OAuth redirect. For long-lived agent access in production — service accounts, CI runners, scheduled jobs — use OAuth where the client supports it. Personal Access Tokens are planned but not yet generally available.</Aside>
+
+### Registering Your Own OAuth Client
+
+An MCP gateway, such as Amazon Bedrock AgentCore Gateway, connects to PlaidCloud on each person's behalf instead of each person's agent connecting directly. You register an OAuth client for the gateway yourself, through Dynamic Client Registration, and give the gateway the client ID that registration returns; you don't need a client from PlaidCloud.
+
+- **Metadata:** `https://<your-workspace>.plaid.cloud/.well-known/oauth-authorization-server/mcp` lists the authorization, token and registration endpoints.
+- **Registration:** send a registration request (RFC 7591) to `https://<your-workspace>.plaid.cloud/mcp/register` with the gateway's callback URL in `redirect_uris`. You can list more than one.
+- **Sign-in:** authorization code with PKCE (S256), plus refresh tokens. There's no client-credentials grant, because every call runs as the person who signed in, so set the gateway up for user sign-in, not machine-to-machine access.
+
+The first time each person connects, they see the **Application Access Request** page described above, click **Allow Access** and sign in. The gateway then keeps and refreshes their token, and every call runs with that person's PlaidCloud permissions; see [Who Can Use Which Tools](../tool-reference/#who-can-use-which-tools).
+
+A registration can't be edited afterwards. To change the callback URL, register a new client with the new URL and give the gateway the new client ID.
 
 ## Pick a Client
 

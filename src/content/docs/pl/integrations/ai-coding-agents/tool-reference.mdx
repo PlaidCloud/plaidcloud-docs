@@ -1,0 +1,464 @@
+---
+title: Opis narzędzi MCP
+description: Wszystkie narzędzia, które serwer MCP PlaidCloud udostępnia agentom AI, pogrupowane według obszarów, wraz z dostępem wymaganym przez każde z nich.
+sidebar:
+  label: Opis narzędzi
+  order: 2
+editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/integrations/ai-coding-agents/tool-reference.mdx
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Serwer MCP PlaidCloud udostępnia ten sam zestaw narzędzi każdemu klientowi, który się z nim łączy przez MCP — czy to Claude Code, Claude Desktop, Cursor, czy inny klient. Ta strona wymienia je według obszarów, wraz z opisem działania każdego narzędzia i wymaganym dostępem.
+
+Lista rośnie z każdym wydaniem. Aby zobaczyć narzędzia, które Twój obszar roboczy oferuje w tej chwili, wraz ze wszystkimi parametrami, poproś agenta o wywołanie `mcp_introspect`.
+
+## Kto może używać których narzędzi
+
+Agent każdego członka widzi tę samą listę narzędzi. Każde wywołanie jest sprawdzane w chwili uruchomienia, na podstawie uprawnień osoby, która się zalogowała, więc agent nigdy nie robi w PlaidCloud więcej niż ta osoba, poza dodatkowym odczytem, na który pozwala Microsoft 365 Copilot (zobacz uwagę poniżej):
+
+- **Uprawnienia obszaru roboczego.** Twoje grupy zabezpieczeń decydują, co możesz odczytywać i zmieniać w każdym obszarze. Twórcy należą do grupy **Analyze Read and Write**, która pozwala zmieniać projekty, tabele, przepływy pracy i pozostałą zawartość projektu; Przeglądający nie należą do tej grupy. Dokumenty, pulpity i niektóre inne obszary mają własne grupy zabezpieczeń. Zobacz [Zarządzanie grupami zabezpieczeń](/pl/administration/access/managing-security-groups-and-assignments/).
+- **Role w projekcie.** W projekcie Eksplorator może odczytywać i uruchamiać przepływy pracy, ale niczego nie zmienia; Menedżer lub Architekt może go zmieniać. W projekcie, który ogranicza wiersze, przepływy pracy, kroki i inną automatyzację mogą zmieniać wyłącznie jego Architekci i administratorzy obszaru roboczego; zobacz [Kto może zmieniać projekt ograniczający wiersze](/pl/administration/access/managing-security-groups-and-assignments/#kto-może-zmieniać-projekt-ograniczający-wiersze). Zablokowany projekt odrzuca zmiany, dopóki nie zostanie odblokowany.
+- **Dostęp do wierszy.** Narzędzia odczytujące dane tabel zwracają tylko te wiersze, które pozwala Ci zobaczyć Twój dostęp do wierszy.
+
+Wywołanie, którego nie możesz wykonać, jest odrzucane z błędem, który wyjaśnia, czego brakuje, zwykle `permission_denied`. `mcp_batch` i narzędzia przepisów sprawdzają w ten sam sposób każde wywołanie, które wykonują wewnątrz.
+
+Kolumna **Dostęp** poniżej używa tych określeń:
+
+| Dostęp | Czego potrzebujesz |
+|---|---|
+| **Odczyt** | Uprawnienia do odczytu w danym obszarze i dostępu do projektu. |
+| **Zmień** | Uprawnienia do zmian w danym obszarze. Większość zmian zawartości projektu wymaga też roli Menedżera lub Architekta w nim; Eksplorator nadal może uruchamiać przepływy pracy. |
+| **Odczyt; niektóre akcje zmieniają** | Odczyt dla akcji, które tylko wyświetlają, Zmiana dla pozostałych. |
+| **Zalogowany** | Wystarczy samo zalogowanie do PlaidCloud. Większość tych narzędzi opisuje serwer, dokumentację lub katalog kroków; `mcp_lookup`, `mcp_batch` i `mcp_recipe_run` wywołują inne narzędzia, które sprawdzają własny dostęp. |
+| **Tylko osoby** | Odrzucane dla własnej AI PlaidCloud (Weave, sesji agenta, kroków przepływów pracy LLM i Microsoft 365 Copilot), dla funkcji zdefiniowanych przez użytkownika, zadań przepływów pracy i kont usługowych, przy każdym ustawieniu Dostępu agenta. Claude Code, Claude Desktop, Cursor i inni klienci, do których logujesz się samodzielnie, działają w Twoim imieniu, więc mogą używać tych narzędzi. |
+| **Tylko osoby i sesje agenta** | Jak Tylko osoby, z tą różnicą, że sesja agenta, której Dostęp agenta pozwala na zapis, także może używać tego narzędzia. |
+
+Niektóre narzędzia mają po określeniu dostępu dodatkowy warunek, taki jak Tylko Architekci lub Tylko osoby.
+
+<Aside>
+Claude Code, Claude Desktop, Cursor i pozostali klienci nie mają osobnego poziomu dostępu AI: agent ma Twoje uprawnienia. Dwa miejsca się różnią. [Microsoft 365 Copilot](/pl/integrations/microsoft-365-copilot/#poziomy-dostępu) nadaje każdej osobie poziom dostępu przypisany przez administratora; poziom ogranicza, co może robić Copilot, a także pozwala mu odczytywać projekty i tabele, do których masz dostęp, nawet gdy Twoje grupy zabezpieczeń nie dają uprawnienia do odczytu w Analyze. Własne funkcje AI PlaidCloud działają w granicach ustawienia [Dostęp agenta](/pl/integrations/ai-architecture/llm-providers/#dostęp-agenta) swojego połączenia LLM.
+</Aside>
+
+## Odnajdywanie i pomoc
+
+Orientuj się w serwerze, dokumentacji i katalogu kroków. Agenci zwykle zaczynają tutaj.
+
+| Narzędzie | Co robi | Dostęp |
+|---|---|---|
+| `describe_step_operation` | Pokazuje ustawienia, wartości domyślne i wymagane pola jednej operacji kroku. | Zalogowany |
+| `doc_describe` | Tworzy stronę dokumentacji tabeli, kroku lub przepływu pracy na podstawie jej zapisanych ustawień. | Odczyt |
+| `docs_fetch` | Odczytuje stronę dokumentacji lub jedną jej sekcję. | Zalogowany |
+| `docs_search` | Przeszukuje dokumentację PlaidCloud i zwraca najlepiej pasujące artykuły. | Zalogowany |
+| `expression_validate` | Sprawdza wyrażenie kolumny przed zapisaniem go w Data Mapper lub filtrze kroku. | Zalogowany — Odczyt w projekcie, gdy go podasz |
+| `mcp_batch` | Uruchamia wiele wywołań narzędzi w jednym żądaniu, równolegle, gdy wszystkie są odczytami. | Zalogowany |
+| `mcp_enum` | Wyświetla prawidłowe wartości opcji podczas tworzenia specyfikacji. | Zalogowany |
+| `mcp_introspect` | Wyszukuje narzędzia według nazwy, obszaru lub słowa kluczowego i pokazuje ich szczegóły. | Zalogowany |
+| `mcp_lookup` | Rozpoznaje, do jakiego rodzaju obiektu odnosi się nieznany identyfikator. | Zalogowany |
+| `mcp_recipe_plan` | Rozwija przepis do sekwencji wywołań narzędzi bez ich uruchamiania. | Zalogowany |
+| `mcp_recipe_run` | Uruchamia gotowy przepis, na przykład debugowanie nieudanego uruchomienia, jednym wywołaniem. | Zalogowany |
+| `mcp_recipes` | Wyświetla gotowe przepisy wieloetapowe i pokazuje, co robi każdy z nich. | Zalogowany — Odczyt w projekcie, gdy go podasz, aby uwzględnić jego zapisane przepisy |
+| `step_operations` | Wyświetla operacje kroków obsługiwane przez system, według kategorii lub słowa kluczowego. | Zalogowany |
+| `system_info` | Odczytuje publiczne informacje o systemie, takie jak wersja serwera. | Zalogowany |
+| `tenant_status` | Odczytuje publiczny baner stanu obszaru roboczego. | Zalogowany |
+
+## Projekty
+
+Wyszukuj, twórz i porządkuj projekty, ich zmienne, dostęp i zapisane wersje.
+
+| Narzędzie | Co robi | Dostęp |
+|---|---|---|
+| `element_delete` | Usuwa element; kolumny, które go używały, zachowują zapisane ustawienia. | Zmień |
+| `element_find` | Wyświetla elementy projektu, czyli definicje kolumn współdzielone między tabelami, wraz z propozycjami nowych. | Odczyt |
+| `element_upsert` | Tworzy, zastępuje lub zmienia nazwę elementu opisującego kolumnę współdzieloną przez kilka tabel. | Zmień |
+| `project_acl_manage` | Zarządza dostępem do projektu dla członków, grup i źródeł BI, przypisując rolę Architekta, Menedżera lub Eksploratora. | Zmień — Tylko osoby; zmiana dostępu: Architekt projektu lub administrator obszaru roboczego, w odblokowanym projekcie; właściciel źródła BI może też usunąć własne źródło |
+| `project_copy` | Kopiuje projekt samą strukturą, przykładowymi wierszami lub pełnymi danymi, z podglądem i ponawianiem w razie błędów. | Zmień |
+| `project_data_shares` | Wyświetla, dodaje, usuwa i zastępuje udostępnienia danych, które dają innym projektom dostęp do odczytu lub zapisu. | Odczyt; niektóre akcje zmieniają — zmiany: Architekt projektu lub administrator obszaru roboczego, w odblokowanym projekcie |
+| `project_describe` | Pokazuje jeden lub więcej projektów z opcjonalnymi członkami, zmiennymi, etykietami, folderami, dostępem i szczegółami Data Foundation. | Odczyt; niektóre akcje zmieniają |
+| `project_find` | Wyszukuje projekty według nazwy, folderu lub etykiety. | Odczyt |
+| `project_introspect` | Pokazuje strukturę projektu, szczegóły archiwum, Twoją rolę oraz dane uwierzytelniające jego bazy danych z ukrytymi hasłami. | Odczyt — Użytkownik bazy danych: tylko Architekci |
+| `project_organize` | Przenosi, kopiuje, przenosi do kosza, przywraca i usuwa projekty oraz porządkuje foldery projektów. | Zmień |
+| `project_shift` | Przesuwa projekt w górę, w dół, do wewnątrz lub na zewnątrz w drzewie projektów obszaru roboczego. | Zmień |
+| `project_upsert` | Tworzy lub aktualizuje projekt, w tym przywraca go z archiwum lub uruchamia szablon Data Foundation. | Zmień — tylko osoby dla środowiska, domyślnego konta dokumentów, księgowania ERP, funkcji SAP tylko do odczytu i domyślnych odbiorców pulpitu; w projekcie ograniczającym wiersze zmiana środowiska, domyślnego konta dokumentów, księgowania ERP lub funkcji SAP tylko do odczytu: Architekci lub administratorzy obszaru roboczego; zmiana typu dostępu: Architekci (w projekcie ograniczającym wiersze Architekci i administratorzy obszaru roboczego); zmiana domyślnych odbiorców pulpitu: Architekci lub administratorzy obszaru roboczego |
+| `project_variables` | Wyświetla, odczytuje, ustawia i czyści zmienne projektu oraz stosuje podstawianie zmiennych w całym projekcie. | Odczyt; niektóre akcje zmieniają |
+| `project_versions` | Wyświetla, porównuje, przywraca i zachowuje wersje projektu oraz przywraca pojedyncze sekcje lub cały projekt. | Zmień — Przywracanie wersji lub całego projektu: Architekci, tylko osoby; przywracanie dostępu do wierszy: Architekci |
+| `storage_usage` | Pokazuje wykorzystanie magazynu obszaru roboczego według projektów albo tabele jednego projektu i 90-dniowy trend. | Odczyt — Wartości kosztów: administratorzy obszaru roboczego |
+
+## Tabele i widoki
+
+Twórz i zmieniaj tabele oraz widoki, ładuj i eksportuj ich dane oraz przywracaj wcześniejsze wersje.
+
+| Narzędzie | Co robi | Dostęp |
+|---|---|---|
+| `table_branches` | Wyświetla, tworzy, przełącza, scala i usuwa gałęzie danych tabeli. | Odczyt; niektóre akcje zmieniają |
+| `table_bundle_cancel` | Żąda anulowania uruchomionego zadania pakietu tabel. | Zmień |
+| `table_bundle_export` | Eksportuje kilka tabel jako pakiet, z jednym plikiem Parquet na tabelę i manifestem. | Zmień |
+| `table_bundle_import` | Importuje pakiet tabel, pozwalając wybrać dla każdej tabeli, czy ją utworzyć, zastąpić, czy pominąć. | Zmień |
+| `table_bundle_inspect` | Sprawdza pakiet tabel przed importem: jego zawartość, kolizje nazw, zależności i typy kolumn. | Odczyt |
+| `table_bundle_status` | Pokazuje stan zadania eksportu lub importu pakietu tabel. | Odczyt |
+| `table_columns` | Dodaje, zmienia nazwy, usuwa i konfiguruje kolumny istniejącej tabeli. | Zmień |
+| `table_data_export` | Eksportuje tabele do plików, archiwów lub innego projektu w formatach takich jak CSV, Parquet, Avro i XML. | Odczyt; niektóre akcje zmieniają — do plików i archiwów: Odczyt tabel i dostęp do zapisu do konta dokumentów; do innego projektu: Zmień oraz udostępnienie danych w projekcie docelowym, które daje temu projektowi dostęp do zapisu |
+| `table_data_import` | Importuje dane do tabeli z pliku, połączenia z bazą danych lub REST albo z innego projektu. Większość importów zastępuje istniejące dane tabeli; import z połączenia REST lub z innego projektu może zamiast tego dołączać dane. Plik zaimportowany według ścieżki lub baza danych Access tworzy nowe tabele, a import XML ładuje każdy znacznik do tabeli, którą dla niego wskażesz. | Zmień |
+| `table_describe` | Pokazuje jedną lub więcej tabel z ich kolumnami, liczbą wierszy, odwołaniami, migawkami i etykietami. | Odczyt |
+| `table_find` | Wyszukuje tabele w projekcie według nazwy, folderu, etykiety lub kolumny. | Odczyt |
+| `table_optimize` | Odbudowuje tabele, dzieli jedną na kilka według kolumn i tworzy puste tabele, domyślnie zastępując istniejące dane; w projektach Databend także je optymalizuje i reorganizuje oraz znajduje tabele warte optymalizacji. | Zmień |
+| `table_organize` | Usuwa, przenosi i kopiuje tabele, klonuje schematy tabel i porządkuje foldery tabel. | Zmień |
+| `table_profile` | Profiluje kolumny tabeli i uruchamia sprawdzenia jakości danych, takie jak wartości unikatowe, puste, wartości odstające i zduplikowane klucze. | Odczyt |
+| `table_snapshots` | Wyświetla, tworzy, przywraca, zachowuje, zwalnia i wygasza migawki tabeli z określonego momentu. | Odczyt; niektóre akcje zmieniają |
+| `table_upsert` | Tworzy lub aktualizuje tabelę, w tym jej kolumny, etykiety i oczekiwaną aktualność. | Zmień |
+| `table_value_search` | Wyszukuje, które kolumny tekstowe których tabel zawierają daną wartość, czytając tylko wiersze, które możesz otworzyć. | Odczyt |
+| `table_versions` | Wyświetla, przywraca i zachowuje wcześniejsze wersje tabeli, także do nowej tabeli, oraz porównuje historię jej opisu, opisów kolumn, opublikowanej nazwy i odbiorców. | Zmień |
+| `view_describe` | Pokazuje widoki według identyfikatora lub dokładnej nazwy. | Odczyt |
+| `view_find` | Wyszukuje widoki według nazwy, folderu lub etykiety. | Odczyt |
+| `view_organize` | Usuwa, zmienia nazwy, duplikuje i umieszcza widoki w folderach. | Zmień |
+| `view_upsert` | Tworzy lub aktualizuje widok na podstawie SQL, w tym jego parametry i etykiety. | Zmień |
+| `view_versions` | Wyświetla, porównuje, przywraca i zachowuje zapisane wersje rekordu widoku, także usuniętych. | Odczyt; niektóre akcje zmieniają |
+
+## Zapytania
+
+Odczytuj dane za pomocą SQL lub zapytań strukturalnych i eksportuj wyniki.
+
+| Narzędzie | Co robi | Dostęp |
+|---|---|---|
+| `log_search` | Przeszukuje dziennik zapytań projektu, wyjaśnia wolne zapytania lub analizuje je za pomocą AI. | Odczyt |
+| `query_data_read` | Wyświetla podgląd, agreguje i eksploruje dane jednej tabeli bez pisania SQL. | Odczyt |
+| `query_export_file` | Zapisuje pełny wynik zapytania jako plik Excel lub CSV i zwraca link do pobrania. | Odczyt |
+| `query_export_remote` | Eksportuje wyniki zapytania do tabeli w zewnętrznej bazie danych przez połączenie. | Zmień |
+| `query_run` | Uruchamia zapytanie tylko do odczytu w projekcie, wyświetla podgląd konfiguracji kroku, podsumowuje kolumny lub wyjaśnia plan zapytania. | Odczyt |
+| `query_transform` | Uruchamia transformację alokacji, melt, pivot lub upsert, która zapisuje wyniki do tabeli. | Zmień — próbne uruchomienie wymaga tylko Odczytu |
+| `saved_query_find` | Wyświetla zapisane zapytania Eksploratora SQL, które widzisz w projekcie, lub pokazuje jedno z nich wraz z jego SQL. | Odczyt |
+
+## Przepływy pracy i kroki
+
+Twórz, uruchamiaj, harmonogramuj i diagnozuj przepływy pracy, ich kroki oraz funkcje zdefiniowane przez użytkownika.
+
+| Narzędzie | Co robi | Dostęp |
+|---|---|---|
+| `step_copy` | Kopiuje kroki do przepływu pracy w innym projekcie tego samego obszaru roboczego. | Zmień |
+| `step_describe` | Pokazuje jeden lub więcej kroków z ich konfiguracją, wejściami, wyjściami, etykietami i ostatnim uruchomieniem. | Odczyt |
+| `step_downstream_graph` | Wyświetla każdy krok, który zależy, bezpośrednio lub pośrednio, od tabel wyjściowych danego kroku. | Odczyt |
+| `step_find` | Wyszukuje kroki w całym projekcie według zapytania, etykiety lub folderu. | Odczyt |
+| `step_organize` | Usuwa kroki, zarządza folderami kroków, łączy kroki z przepływami pracy i usuwa nieużywane kroki. | Zmień |
+| `step_paste_subgraph` | Wkleja grupę kroków wraz z ich połączeniami i układem kanwy do innego zaawansowanego przepływu pracy. | Zmień |
+| `step_upsert` | Tworzy lub aktualizuje krok na podstawie specyfikacji, zastępując całą jego konfigurację. | Zmień |
+| `step_versions` | Wyświetla, porównuje i przywraca wcześniejsze wersje kroku, także usuniętych. | Zmień |
+| `udf_describe` | Pokazuje jedną lub więcej funkcji zdefiniowanych przez użytkownika, opcjonalnie z kodem z Git. | Odczyt |
+| `udf_find` | Wyszukuje funkcje zdefiniowane przez użytkownika według nazwy, folderu lub etykiety. | Odczyt |
+| `udf_organize` | Usuwa funkcje zdefiniowane przez użytkownika i porządkuje ich foldery. | Zmień |
+| `udf_upsert` | Tworzy, aktualizuje lub kopiuje funkcję zdefiniowaną przez użytkownika wraz z jej kodem. | Zmień — Tylko osoby |
+| `udf_versions` | Wyświetla, porównuje i przywraca wcześniejsze wersje funkcji zdefiniowanej przez użytkownika, także usuniętych. | Zmień |
+| `workflow_bundle_export` | Eksportuje przepływ pracy wraz z jego krokami, strukturą i zmiennymi jako przenośny pakiet. | Odczyt — eksport do folderu konta dokumentów: Zmień w przepływach pracy i dostęp do zapisu do tego konta |
+| `workflow_bundle_import` | Odtwarza przepływy pracy i kroki z pakietu przepływu pracy w projekcie z nowymi identyfikatorami. | Zmień |
+| `workflow_describe` | Pokazuje przepływ pracy z opcjonalnymi krokami, strukturą, zmiennymi, harmonogramem, historią uruchomień i stanem poszczególnych kroków. | Odczyt |
+| `workflow_find` | Wyszukuje przepływy pracy w projekcie według nazwy, folderu lub etykiety, opcjonalnie ze stanem, blokadą i harmonogramem. | Odczyt |
+| `workflow_job_track` | Odczytuje i aktualizuje szczegóły zadań w tle, których harmonogramy i programy uruchamiające funkcje zdefiniowane przez użytkownika używają do koordynowania uruchomień wieloczęściowych. | Zmień — odczyt specyfikacji zadania: Tylko Architekci |
+| `workflow_logs` | Odczytuje, uzupełnia i czyści dzienniki wykonywania przepływu pracy. | Odczyt; niektóre akcje zmieniają |
+| `workflow_optimize` | Planuje, stosuje, śledzi i cofa optymalizacje zaawansowanego przepływu pracy. | Odczyt; niektóre akcje zmieniają |
+| `workflow_organize` | Usuwa, przenosi i kopiuje przepływy pracy oraz porządkuje foldery przepływów pracy. | Zmień |
+| `workflow_review` | Sprawdza przepływ pracy, zanim na nim polegasz, wyszukując problemy oparte na regułach, takie jak uszkodzone alokacje i luki w dostępie do wierszy. | Odczyt |
+| `workflow_run` | Uruchamia, zatrzymuje, wstrzymuje, wznawia, restartuje lub kolejkuje uruchomienie przepływu pracy, opcjonalnie dla podzbioru lub zakresu kroków. | Zmień |
+| `workflow_run_status` | Sprawdza stan uruchomienia przepływu pracy, które rozpoczęto, z opcjonalnym wynikiem: zakończone powodzeniem, niepowodzeniem lub zatrzymane. | Odczyt |
+| `workflow_schedule` | Wyświetla, tworzy, aktualizuje, włącza, wyłącza, duplikuje i usuwa harmonogramy przepływu pracy oraz przywraca wcześniejsze wersje. | Odczyt; niektóre akcje zmieniają |
+| `workflow_stop_all` | Zatrzymuje wszystkie uruchomione przepływy pracy w projekcie. | Zmień |
+| `workflow_upsert` | Tworzy lub aktualizuje przepływ pracy na podstawie specyfikacji, w tym ustawienia wykonywania standardowego lub zaawansowanego. | Zmień |
+| `workflow_versions` | Wyświetla, porównuje i przywraca wcześniejsze wersje przepływu pracy lub cofa wszystkie przepływy pracy w projekcie. | Zmień |
+
+## Wymiary
+
+Utrzymuj hierarchie wymiarów, aliasy, właściwości i wartości.
+
+| Narzędzie | Co robi | Dostęp |
+|---|---|---|
+| `dimension_aliases` | Wyświetla, ustawia, zmienia i usuwa alternatywne nazwy węzłów wymiaru. | Odczyt; niektóre akcje zmieniają |
+| `dimension_alt_hierarchies` | Wyświetla, dodaje, czyści, zmienia nazwy, sortuje i usuwa alternatywne hierarchie wymiaru. | Odczyt; niektóre akcje zmieniają |
+| `dimension_describe` | Pokazuje wymiar z jego hierarchią, węzłami, aliasami, właściwościami i wartościami. | Odczyt |
+| `dimension_find` | Wyszukuje wymiary w projekcie według nazwy, folderu lub etykiety. | Odczyt |
+| `dimension_nodes_manage` | Dodaje, usuwa, przenosi, klonuje, zmienia nazwy i zmienia kolejność węzłów w hierarchii wymiaru, pojedynczo lub zbiorczo. | Zmień |
+| `dimension_organize` | Usuwa wymiary, w tym każdy wymiar w folderze, gdy usuwasz folder, oraz kopiuje wymiary i porządkuje ich foldery. | Zmień |
+| `dimension_properties` | Wyświetla, ustawia i usuwa wartości właściwości węzłów oraz określa, jak właściwości są edytowane i używane. | Odczyt; niektóre akcje zmieniają |
+| `dimension_upsert` | Tworzy lub aktualizuje wymiar i jego etykiety. | Zmień |
+| `dimension_values` | Wyświetla, ustawia, zmienia nazwy i usuwa wartości liczbowe przypisane do węzłów wymiaru. | Odczyt; niektóre akcje zmieniają |
+| `dimension_versions` | Wyświetla, tworzy kopie zapasowe, przywraca, zachowuje i zwalnia wersje wymiaru, cofa wszystkie wymiary w projekcie oraz przegląda lub cofa zarejestrowane zmiany wymiaru. | Zmień |
+
+## Alokacje, metryki i ścieżki analizy
+
+Wyjaśniaj wyniki alokacji, uruchamiaj uzgodnione definicje metryk i konfiguruj ścieżki analizy.
+
+| Narzędzie | Co robi | Dostęp |
+|---|---|---|
+| `allocation_describe` | Opisuje tabele wejściową, sterującą i docelową kroku alokacji oraz rolę każdej kolumny. | Odczyt |
+| `allocation_driver_scenario` | Szacuje, jak zmienią się wyniki alokacji, jeśli zmienią się wagi kluczy, bez ponownego uruchamiania modelu. | Odczyt |
+| `allocation_driver_usage` | Wyszukuje każdy krok alokacji, który używa tabeli, oraz czy tabela jest wejściem, czy tabelą sterującą. | Odczyt |
+| `allocation_forward_impact` | Szacuje, jak hipotetyczna zmiana wartości wejściowych przepływa przez łańcuch alokacji do każdego dotkniętego wyniku. | Odczyt |
+| `allocation_lineage` | Śledzi źródła nadrzędne lub odbiorców podrzędnych tabeli albo kroku, oznaczając, które kroki są alokacjami. | Odczyt |
+| `allocation_model_find` | Wykrywa modele alokacji projektu, czyli połączone łańcuchy kroków alokacji, wraz z ich końcowymi tabelami wyjściowymi. | Odczyt |
+| `allocation_report_verify` | Sprawdza, czy opisowa narracja śledzenia kosztów zgadza się z liczbami, poziomem pewności i zastrzeżeniami w wynikach źródłowych. | Odczyt |
+| `allocation_root_cause` | Wyjaśnia, dlaczego wynik alokacji zmienił się między dwoma okresami, rozkładając zmianę na czynniki. | Odczyt |
+| `analysis_path_delete` | Usuwa ścieżkę analizy; jej ostatni stan można przywrócić z jej wersji. | Zmień |
+| `analysis_path_describe` | Pokazuje jedną ścieżkę analizy, w tym wskazówki właściciela dla asystentów AI. | Odczyt |
+| `analysis_path_find` | Wyświetla nazwane ścieżki analizy w projektach i tabelach, które możesz otworzyć. | Odczyt |
+| `analysis_path_setup` | Przygotowuje szkic tego, czego brakuje ścieżce analizy, takiego jak metryki, synonimy, notatki, elementy i aliasy, niczego nie zapisując. | Odczyt |
+| `analysis_path_upsert` | Tworzy lub aktualizuje nazwaną ścieżkę analizy, w tym wskazuje, która ścieżka jest domyślna dla obszaru roboczego. | Zmień |
+| `analysis_path_versions` | Wyświetla, porównuje i przywraca wcześniejsze wersje ścieżki analizy, także usuniętych. | Odczyt; niektóre akcje zmieniają |
+| `metric_find` | Wyświetla definicje metryk projektu, na początku umieszczając te, które pasują do nazwy lub synonimu. | Odczyt |
+| `metric_review` | Wycofuje definicję metryki, aby czytelnicy już jej nie widzieli ani nie uruchamiali. | Zmień — Tylko Architekci |
+| `metric_run` | Uruchamia zapisaną metrykę z uwzględnieniem Twojego dostępu do wierszy, z opcjonalnym grupowaniem, filtrami, odchyleniem względem scenariusza i udziałem w całości. | Odczyt |
+| `metric_upsert` | Tworzy, edytuje lub kopiuje definicję metryki; każdy zapis staje się nową aktywną wersją. | Zmień — Tylko Architekci |
+| `metric_values` | Dopasowuje słowa używane przez osobę do rzeczywistych wartości kolumny podziału metryki, proponując kandydatów, gdy wynik jest niejasny. | Odczyt |
+| `metric_versions` | Wyświetla, porównuje, przywraca i zachowuje zapisane wersje definicji metryki, także wycofanych. | Odczyt; niektóre akcje zmieniają — Tylko Architekci |
+
+## Zamknięcie i uzgodnienie
+
+Definiuj i uruchamiaj uzgodnienia oraz listy kontrolne gotowości do zamknięcia.
+
+| Narzędzie | Co robi | Dostęp |
+|---|---|---|
+| `readiness_upsert` | Tworzy, zastępuje lub kopiuje listę kontrolną gotowości do zamknięcia dla przepływów pracy, od których zależy zamknięcie lub termin. | Zmień — Tylko Architekci; tylko osoby |
+| `readiness_versions` | Wyświetla, porównuje, przywraca i zachowuje zapisane wersje zestawu gotowości do zamknięcia, także usuniętych. | Odczyt; niektóre akcje zmieniają — Tylko Architekci; tylko osoby |
+| `reconciliation_find` | Wyświetla uzgodnienia projektu wraz z ich stanem. | Odczyt |
+| `reconciliation_run` | Uruchamia uzgodnienie i raportuje, czy obie strony się zgadzają, rozbiegają się, czy nie można ich sprawdzić. | Odczyt — Uruchomienia robocze: tylko Architekci |
+| `reconciliation_upsert` | Tworzy, zastępuje lub kopiuje uzgodnienie jako wersję roboczą, którą musi zatwierdzić inny Architekt. | Zmień — Tylko Architekci; tylko osoby |
+| `reconciliation_versions` | Wyświetla, porównuje, przywraca i zachowuje zapisane wersje uzgodnienia, także usuniętych. | Odczyt; niektóre akcje zmieniają — Tylko Architekci; tylko osoby |
+
+## Księgowanie ERP i wyodrębnienia
+
+Łącz systemy ERP, księguj dokumenty, przeglądaj i rozliczaj zapisy księgowe oraz sprawdzaj historię wyodrębnień.
+
+### Systemy i routing
+
+| Narzędzie | Co robi | Dostęp |
+|---|---|---|
+| `erp_go_live` | Przełącza systemy ERP projektu w stan Live, po podglądzie tego, co zostałoby uruchomione produkcyjnie. | Zmień — Tylko osoby; Architekci z dostępem do zapisu do połączenia |
+| `erp_hold_find` | Pokazuje reguły wstrzymania w systemie ERP lub wstrzymanie jednego kroku. | Odczyt |
+| `erp_hold_upsert` | Tworzy lub zmienia regułę wstrzymania w systemie ERP lub kroku; zatwierdzenia pozostają po stronie osób. | Zmień — Reguły systemu: administratorzy rejestru; wstrzymania kroków: Menedżerowie lub Architekci |
+| `erp_routing` | Pokazuje, która jednostka księguje do którego systemu ERP, i po sprawdzeniu zastępuje siatkę routingu. | Odczyt; niektóre akcje zmieniają — Zastępowanie routingu: administratorzy obszaru roboczego |
+| `erp_system_describe` | Pokazuje jeden system ERP z jego ustawieniami, dopasowaniami i funkcjami. | Odczyt |
+| `erp_system_find` | Wyświetla systemy ERP w środowisku, pokazując, czy mogą księgować, czy ich agent jest online i czy są w stanie Live dla projektu. | Odczyt |
+| `erp_system_lists` | Pokazuje konta, firmy lub okresy systemu w ostatnio odczytanym stanie i może najpierw odczytać je ponownie. | Odczyt |
+| `erp_system_upsert` | Zmienia ustawienia systemu ERP lub go wycofuje. | Zmień — Administratorzy obszaru roboczego |
+| `erp_write_authorizations` | Pokazuje, do których połączeń i środowisk ERP projekt ma uprawnienie do księgowania. | Odczyt — Architekci lub administratorzy obszaru roboczego z dostępem do projektu |
+| `erp_write_authorize` | Przyznaje lub odbiera projektowi uprawnienie do księgowania w połączeniu i środowisku ERP. | Zmień — Tylko osoby; Architekci z własnym dostępem do zapisu do połączenia |
+
+### Księgowanie
+
+| Narzędzie | Co robi | Dostęp |
+|---|---|---|
+| `erp_clear_simulated_postings` | Czyści symulowane zapisy księgowe projektu, nie ruszając rzeczywistych. | Zmień |
+| `erp_convert_step` | Konwertuje stary krok księgowania SAP na krok Księgowanie dokumentów, najpierw pokazując podgląd wyniku. | Zmień — Zapisanie konwersji: tylko osoby |
+| `erp_file_post` | Rozpoczyna uruchomienie Simulate z pliku księgowania CSV lub Excel; nic nie jest wysyłane do żadnego systemu. | Zmień |
+| `erp_file_post_again` | Księguje dokumenty z pliku ponownie z nową datą, jako uruchomienie Simulate, chyba że wybierzesz tryb Live. | Zmień — Tylko osoby |
+| `erp_post_documents` | Księguje dokumenty z tabeli lub listy do systemu ERP, do którego kieruje każda jednostka. | Zmień — Księgowanie Live: tylko osoby |
+| `erp_post_preview` | Pokazuje pierwszy dokument tabeli w postaci, w jakiej odebrałby go system ERP, bez księgowania czegokolwiek. | Zmień |
+| `erp_run_post` | Księguje dokumenty uruchomienia oznaczone jako Zostałby zaksięgowany. | Zmień — Tylko osoby; Menedżerowie lub Architekci |
+| `erp_run_stop` | Zatrzymuje uruchomienie księgowania; tylko dokumenty na pewno niewysłane otrzymują stan Niezaksięgowany. | Zmień |
+
+### Przegląd zapisów księgowych
+
+| Narzędzie | Co robi | Dostęp |
+|---|---|---|
+| `erp_ask_answer` | Odpowiada na pytania Ask dotyczące dokumentów zmienionych po zaksięgowaniu, poprawiając je nową wersją albo zachowując to, co zaksięgowano. | Zmień — Poprawianie: tylko osoby |
+| `erp_attention_find` | Wyświetla zapisy księgowe wymagające udziału osoby, takie jak oczekujące na zatwierdzenie lub odpowiedź, wraz z przyczyną. | Odczyt |
+| `erp_books_evidence` | Tworzy plik dowodowy okresu z wynikami, tym, co wysłano, zatwierdzeniami, zmianami reguł i logiki oraz dostępem. | Zmień |
+| `erp_check_in_system` | Pyta każdy system ERP, czy dokumenty uruchomienia lub wskazane zapisy księgowe rzeczywiście w nim są. | Zmień |
+| `erp_posting_describe` | Pokazuje jeden zapis księgowy z jego wierszami, historią, powiązaniami ze storno lub wersjami oraz pochodzeniem. | Odczyt |
+| `erp_posting_find` | Wyszukuje zapisy księgowe, które możesz zobaczyć, według odwołania, dokumentu systemowego, kwoty, stanu, jednostki, systemu, projektu lub uruchomienia. | Odczyt |
+| `erp_run_describe` | Pokazuje jedno uruchomienie księgowania z jego sprawdzeniami, sumami według systemów, dostępnymi akcjami i opcjonalnie dokumentami. | Odczyt |
+| `erp_run_find` | Wyświetla uruchomienia księgowania wraz z informacją, kto je rozpoczął, trybem, okresem, liczbami i tym, co wymaga uwagi. | Odczyt |
+
+### Storna i ponowienia
+
+| Narzędzie | Co robi | Dostęp |
+|---|---|---|
+| `erp_posting_settle` | Zapisuje, czy zapis księgowy w stanie Niepotwierdzony został przyjęty. | Zmień — Tylko osoby; Twój własny dostęp do zapisu do połączenia oraz członkostwo w grupie Posting Register Operator lub wyższej; zapis księgowy odnotowany w rejestrze księgowań wymaga grupy Posting Register Approver lub Posting Register Admin |
+| `erp_retry` | Wysyła ponownie zapisane dokumenty, które nie zostały zaksięgowane, po podglądzie tego, co zostałoby ponowione. | Zmień — Rzeczywiste ponowienia: tylko osoby, z dostępem do zapisu do połączenia |
+| `erp_reverse` | Stornuje, obciąża lub koryguje zapisy księgowe, po podglądzie tego, co się stanie, a czego nie można zrobić. | Zmień — Rzeczywiste storna: tylko osoby, z dostępem do zapisu do połączenia |
+| `erp_sap_settle` | Rozlicza Niepotwierdzone zapisy księgowe SAP do stanu Zaksięgowany na podstawie własnego raportu uruchomienia SAP, po podglądzie. | Zmień — Rzeczywiste rozliczenie: tylko osoby, z dostępem do zapisu do połączenia |
+
+### Wyodrębnienia i historia
+
+| Narzędzie | Co robi | Dostęp |
+|---|---|---|
+| `erp_extract_history` | Pokazuje historię inspekcji wyodrębnień danych projektu: kto każde rozpoczął, co pobrano i gdzie dane trafiły. | Odczyt |
+| `erp_post_history` | Pokazuje historię księgowania ERP projektu, od najnowszych, ze stanem każdej próby, numerem dokumentu i znacznikami czasu. | Odczyt |
+
+## Dostęp do wierszy
+
+Ogranicz, które wiersze może zobaczyć każda grupa zabezpieczeń, i sprawdź, co widzi członek. Odczyt dostępu do wierszy projektu wymaga jego roli Architekta lub administratora obszaru roboczego; zmiana wymaga roli Architekta w odblokowanym projekcie, a zmiana lub usunięcie szablonu ograniczeń wymaga administratora obszaru roboczego.
+
+### Ograniczenia i uprawnienia
+
+| Narzędzie | Co robi | Dostęp |
+|---|---|---|
+| `rls_attribute_declare` | Deklaruje kolumnę jako regulującą dostęp do wierszy, wraz ze źródłem jej dozwolonych wartości i wartością domyślną dla grup bez uprawnienia. | Zmień |
+| `rls_attribute_undeclare` | Przestaje regulować kolumnę i usuwa wszystkie uprawnienia przyznane względem niej. | Zmień |
+| `rls_attribute_values` | Wyświetla wartości, które można przyznać dla regulowanej kolumny. | Odczyt |
+| `rls_attributes` | Wyświetla kolumny, które projekt reguluje pod kątem dostępu do wierszy. | Odczyt |
+| `rls_column_values` | Wyświetla unikatowe wartości kolumny, która nie jest jeszcze regulowana, i informuje, czy zawiera puste wartości. | Odczyt |
+| `rls_derive_grants` | Ustawia uprawnienia kolumny dokładnie według powiązanej z nią tabeli uprawnień, zastępując istniejące uprawnienia. | Zmień |
+| `rls_govern` | Deklaruje regulowaną kolumnę i ustawia uprawnienia wybranych grup w jednym kroku, nie ruszając uprawnień innych grup. | Zmień |
+| `rls_grant_add` | Dodaje wartości do istniejącego uprawnienia grupy zabezpieczeń dla regulowanej kolumny. | Zmień |
+| `rls_grant_remove` | Usuwa wartości z istniejącego uprawnienia grupy zabezpieczeń dla regulowanej kolumny. | Zmień |
+| `rls_grants` | Wyświetla uprawnienia dostępu do wierszy projektu według grupy zabezpieczeń i regulowanej kolumny. | Odczyt |
+| `rls_grants_replace_all` | Zastępuje wszystkie uprawnienia dostępu do wierszy projektu pełnym podanym zestawem; wszystko, co pominięto, zostaje odebrane. | Zmień |
+| `rls_tables_for_column` | Pokazuje, które tabele w projekcie mają kolumnę o danej nazwie. | Odczyt |
+| `rls_unbind_grants_source` | Odłącza kolumnę od jej tabeli uprawnień, aby jej uprawnienia można było znów edytować ręcznie. | Zmień |
+
+### Szablony
+
+| Narzędzie | Co robi | Dostęp |
+|---|---|---|
+| `rls_template_apply` | Stosuje ograniczenie z szablonu do kolumny w projekcie, bez uprawnień. | Zmień |
+| `rls_template_delete` | Usuwa szablon ograniczenia; projekty, które już go zastosowały, zachowują własną kopię. | Zmień — Administratorzy obszaru roboczego |
+| `rls_template_save_as` | Zapisuje kształt ograniczenia, bez uprawnień, jako wielokrotnego użytku szablon obszaru roboczego. | Zmień |
+| `rls_template_update` | Aktualizuje nazwę lub kształt szablonu ograniczenia bez zmiany projektów, które już go użyły. | Zmień — Administratorzy obszaru roboczego |
+| `rls_templates` | Wyświetla zapisane szablony ograniczeń obszaru roboczego. | Odczyt |
+
+### Sprawdzanie dostępu
+
+| Narzędzie | Co robi | Dostęp |
+|---|---|---|
+| `rls_effective` | Pokazuje efektywne uprawnienia członka do dostępu do wierszy dla każdej regulowanej kolumny. | Odczyt |
+| `rls_governance_coverage` | Wyszukuje tabele, które mają regulowaną kolumnę, ale nie mają egzekwowania dostępu do wierszy. | Odczyt |
+| `rls_preview` | Pokazuje wiersze tabeli, które zobaczyłaby grupa zabezpieczeń przy własnych uprawnieniach. | Odczyt |
+| `rls_ungrouped_members` | Wyświetla członków projektu, którzy nie należą do żadnej grupy zabezpieczeń z uprawnieniem do dostępu do wierszy. | Odczyt |
+
+### Synchronizacja dostępu do wierszy
+
+| Narzędzie | Co robi | Dostęp |
+|---|---|---|
+| `rls_reconcile` | Dostosowuje reguły i role dostępu do wierszy projektu w Superset do jego uprawnień lub pokazuje podgląd zmian. | Odczyt; niektóre akcje zmieniają — Podgląd: Architekci lub administratorzy obszaru roboczego; stosowanie: tylko Architekci |
+| `rls_sync_status` | Pokazuje, czy reguły dostępu do wierszy projektu są zsynchronizowane z Superset, opcjonalnie weryfikując to w samym Superset. | Odczyt |
+
+## Edytory danych
+
+Twórz i utrzymuj edytory danych dla tabel prowadzonych ręcznie.
+
+| Narzędzie | Co robi | Dostęp |
+|---|---|---|
+| `editor_describe` | Pokazuje jeden lub więcej edytorów danych. | Odczyt |
+| `editor_find` | Wyszukuje edytory danych według nazwy, folderu lub etykiety. | Odczyt |
+| `editor_organize` | Kopiuje, usuwa i przenosi edytory danych oraz porządkuje ich foldery. | Zmień |
+| `editor_upsert` | Tworzy lub aktualizuje edytor danych, w tym jego dane i etykiety. | Zmień |
+| `editor_versions` | Wyświetla, porównuje i przywraca wcześniejsze wersje edytora danych, także usuniętych. | Zmień |
+
+## Pulpity, aplikacje i notebooki
+
+Twórz pulpity i wykresy oraz zarządzaj aplikacjami, aplikacjami Panel, notebookami i publikacjami.
+
+| Narzędzie | Co robi | Dostęp |
+|---|---|---|
+| `app_describe` | Pokazuje jedną aplikację z katalogu wraz z jej wersjami i informacją, czy ten obszar roboczy spełnia jej wymagania. | Odczyt |
+| `app_find` | Przeszukuje Katalog aplikacji lub wyświetla aplikacje zainstalowane w obszarze roboczym. | Odczyt |
+| `app_install` | Instaluje aplikację z katalogu jako nowy projekt lub dodaje rozwiązanie Data Foundation do istniejącego projektu. | Zmień — Tylko osoby i sesje agenta; dodanie do istniejącego projektu: Tylko Architekci |
+| `app_publish` | Sprawdza, pakuje i publikuje projekt w Katalogu aplikacji oraz zarządza tym, kto widzi aplikację. | Zmień — Tylko osoby i sesje agenta; Tylko Architekci |
+| `app_upgrade` | Pokazuje podgląd, stosuje lub przejmuje uaktualnienie zainstalowanego projektu aplikacji do nowej wersji. Zastosowanie wydania aplikacji zatrzymuje przepływy pracy projektu przed zapisem; aktualizacja szablonu Data Foundation zamiast tego kończy się błędem, gdy trwa uruchomienie. | Zmień — Tylko osoby i sesje agenta; Tylko Architekci |
+| `chart_upsert` | Tworzy lub edytuje wykres na podstawie opublikowanej tabeli lub widoku i zwraca jego link wraz z próbką danych. | Zmień — Tylko osoby |
+| `dashboard_audience_manage` | Pokazuje i zmienia, kto może widzieć pulpit, pokazuje podgląd skutków zmiany i obsługuje prośby o dostęp. | Odczyt; niektóre akcje zmieniają — Właściciele pulpitu lub administratorzy obszaru roboczego (zmiana) |
+| `dashboard_describe` | Wyświetla pulpity lub konwertuje eksport pulpitu do PDF na dokument. | Odczyt; niektóre akcje zmieniają |
+| `dashboard_upsert` | Tworzy pulpit z wykresów jednego projektu lub dodaje wykresy do pulpitu, którego jesteś właścicielem. | Zmień — Tylko osoby |
+| `jupyterlite_deployment_manage` | Wyświetla, publikuje, aktualizuje i cofa publikację wdrożeń JupyterLite z obszaru roboczego. | Odczyt; niektóre akcje zmieniają — Tylko osoby |
+| `panel_app` | Odczytuje kod źródłowy aplikacji Panel, pliki startowe lub stan kompilacji, zanim ją zmienisz. | Odczyt |
+| `panel_app_write` | Tworzy aplikację Panel, zapisuje zmiany w jej plikach źródłowych lub publikuje jej wersję roboczą. | Zmień — Tylko osoby i sesje agenta; Uprawnienie administrowania Git i dostęp do edycji projektu |
+| `panel_deployment_manage` | Wyświetla, publikuje, aktualizuje, przebudowuje, blokuje i odblokowuje wdrożenia aplikacji Panel, przenosi je do projektu oraz odczytuje ich dzienniki. | Odczyt; niektóre akcje zmieniają — Tylko osoby; przeniesienie aplikacji do projektu: Menedżer lub Architekt w tym projekcie i w bieżącym projekcie każdej aplikacji |
+| `publication_manage` | Publikuje element w lewym menu aplikacji, cofa jego publikację i zarządza jego etykietą, odbiorcami, kolejnością, wersjami i kopiami. | Odczyt; niektóre akcje zmieniają — Tylko osoby; cofnięcie publikacji: każdy, kto może opublikować element, lub administratorzy obszaru roboczego; zmiana kolejności: administratorzy obszaru roboczego |
+| `publish_manage` | Publikuje, aktualizuje lub cofa publikację tabeli lub widoku dla użytkowników tylko do wyświetlania. | Zmień — Tylko osoby |
+
+## Dokumenty i pliki
+
+Przeglądaj konta dokumentów oraz przesyłaj, pobieraj i porządkuj pliki.
+
+| Narzędzie | Co robi | Dostęp |
+|---|---|---|
+| `document_account_acl` | Zarządza właścicielami, członkami, grupami i agentami, którzy mogą używać konta dokumentów, oraz historią jego dostępu. | Zmień — Tylko osoby |
+| `document_account_describe` | Pokazuje konto dokumentów, jego listy dostępu oraz kroki i domyślne ustawienia projektów, które go używają, z ukrytymi kluczami. | Odczyt |
+| `document_account_find` | Wyświetla konta dokumentów, do których masz dostęp, z filtrami takimi jak własność. | Odczyt |
+| `document_account_repoint` | Przenosi kroki, warunki i domyślne ustawienia projektów z jednego konta dokumentów na inne, najpierw pokazując podgląd. | Zmień — Tylko osoby |
+| `document_account_upsert` | Tworzy, aktualizuje lub klonuje konto dokumentów; klucze można zapisać, ale nigdy odczytać z powrotem. | Zmień — Tylko osoby |
+| `document_browse` | Przegląda foldery i pliki na koncie dokumentów, wyszukuje pliki według wieku i sprawdza pliki Parquet i Avro. | Odczyt |
+| `document_download` | Pobiera dokument lub zwraca link do niego. | Odczyt |
+| `document_manage` | Tworzy, kopiuje, przenosi, zmienia nazwy i usuwa foldery oraz pliki na koncie dokumentów. | Zmień |
+| `document_upload` | Przesyła dokument na konto dokumentów, w całości lub we fragmentach. | Zmień |
+
+## Połączenia, hurtownie i Lakehouse
+
+Zarządzaj połączeniami z innymi systemami, hurtowniami obliczeniowymi i Lakehouse.
+
+| Narzędzie | Co robi | Dostęp |
+|---|---|---|
+| `connection_describe` | Pokazuje jedno lub więcej połączeń wraz z ich ustawieniami dla każdego środowiska, z ukrytymi sekretami. | Odczyt |
+| `connection_directory` | Wyszukuje dyski SharePoint, ustawienia uwierzytelniania REST i kolekcje Postman od zewnętrznych dostawców. | Odczyt |
+| `connection_environments` | Wyświetla, tworzy, aktualizuje, usuwa i wyszukuje środowiska połączeń obszaru roboczego, takie jak programistyczne, testowe i produkcyjne. | Odczyt; niektóre akcje zmieniają |
+| `connection_find` | Wyszukuje połączenia, wyświetla obsługiwane typy połączeń lub pokazuje, z jakich połączeń korzysta projekt albo przepływ pracy. | Odczyt |
+| `connection_organize` | Usuwa, klonuje, przenosi i porządkuje połączenia w folderach oraz zarządza ich właścicielami i listami dostępu. | Zmień — Zmiany właściciela i list dostępu: tylko osoby |
+| `connection_test` | Testuje połączenie i uruchamia przez nie sondy REST lub Git, takie jak wyświetlanie gałęzi i plików. | Odczyt; niektóre akcje zmieniają |
+| `connection_upsert` | Tworzy lub aktualizuje połączenie i jego ustawienia dla poszczególnych środowisk, zachowując zapisane sekrety, których nie zmieniasz. | Zmień — Tylko osoby |
+| `connection_versions` | Wyświetla, porównuje, przywraca i zachowuje zapisane wersje połączenia lub środowiska połączenia. | Odczyt; niektóre akcje zmieniają — Dla połączenia: jego właściciele lub administratorzy obszaru roboczego, gdy nie ma właściciela; przywracanie: tylko osoby |
+| `lakehouse_find` | Wyświetla opcje Lakehouse włączone w obszarze roboczym, wraz z silnikiem każdej z nich i informacją, która jest domyślna. | Odczyt |
+| `lakehouse_migration_abort` | Zatrzymuje trwające kopiowanie migracji i zwalnia jego miejsce. | Zmień — Tylko osoby; Tylko Architekci |
+| `lakehouse_migration_eligible` | Wyświetla projekty, do których masz dostęp, które nadal przechowują dane w Databend i mogą zostać zmigrowane. | Odczyt |
+| `lakehouse_migration_preflight` | Skanuje jeden projekt lub każdy kwalifikujący się projekt pod kątem problemów ze zgodnością przed migracją do Lakehouse. | Odczyt |
+| `lakehouse_migration_revert` | Cofa zakończoną migrację do Lakehouse w ciągu jej siedmiodniowego okna, przywracając oryginalny zestaw danych odłożony przy przełączeniu i usuwając nową kopię, więc wszystko zapisane po przełączeniu zostaje utracone. Aby potwierdzić, musisz wpisać nazwę projektu. | Zmień — Tylko osoby; Tylko Architekci |
+| `lakehouse_migration_start` | Rozpoczyna migrację jednego projektu do Lakehouse, odmawiając z nazwanymi przyczynami, gdy skan zgodności znajdzie blokady. | Zmień — Tylko osoby; Tylko Architekci; projekt musi być odblokowany |
+| `lakehouse_migration_status` | Pokazuje postęp i raport zmian jednego uruchomienia migracji lub wyświetla uruchomienia projektu. | Odczyt |
+| `singer_discover` | Wykrywa strumienie oferowane przez połączenie Singer. | Odczyt |
+| `warehouse_describe` | Pokazuje hurtownię wraz z jej ustawieniami dostępu. | Odczyt |
+| `warehouse_estimate` | Wyświetla dostawców i regiony dostępne do umieszczenia hurtowni. | Odczyt |
+| `warehouse_find` | Wyszukuje hurtownie według nazwy, folderu lub etykiety. | Odczyt |
+| `warehouse_run` | Uruchamia, zatrzymuje, archiwizuje lub usuwa hurtownię. | Zmień |
+| `warehouse_upsert` | Tworzy lub aktualizuje hurtownię i jej etykiety. | Zmień |
+
+## Migracja z innych narzędzi
+
+Konwertuj przepływy pracy z innych narzędzi na przepływy pracy PlaidCloud.
+
+| Narzędzie | Co robi | Dostęp |
+|---|---|---|
+| `alteryx_convert` | Konwertuje plik przepływu pracy Alteryx na przepływ pracy PlaidCloud i raportuje, co wymaga uwagi. | Zmień — w projekcie ograniczającym wiersze Architekci i administratorzy obszaru roboczego |
+| `knime_convert` | Konwertuje archiwum KNIME na zaawansowane przepływy pracy, zgłaszając brakujące lub niepowiązane wejścia jako ostrzeżenia; projekt musi mieć domyślne konto dokumentów. | Zmień — Menedżerowie lub Architekci; w projekcie ograniczającym wiersze Architekci i administratorzy obszaru roboczego |
+| `prophecy_convert` | Konwertuje projekt Prophecy na przepływy pracy PlaidCloud, po jednym dla każdego potoku Spark i jednym dla projektu SQL. | Zmień — w projekcie ograniczającym wiersze Architekci i administratorzy obszaru roboczego |
+| `savant_convert` | Konwertuje eksport Savant na przepływ pracy PlaidCloud, wiążąc jego źródła i miejsca docelowe z Twoimi danymi; przez MCP nigdy nie tworzy połączeń, nie zastępuje tabel ani nie wysyła e-maili. | Zmień — w projekcie ograniczającym wiersze Architekci i administratorzy obszaru roboczego |
+
+## Agenci i Weave
+
+Zarządzaj instalacjami Agenta PlaidCloud i zadawaj pytania Weave.
+
+| Narzędzie | Co robi | Dostęp |
+|---|---|---|
+| `agent_describe` | Pokazuje rekord agenta wykonawczego, opcjonalnie z jego dostępem do projektów. | Odczyt |
+| `agent_find` | Wyświetla agentów wykonawczych obszaru roboczego. | Odczyt |
+| `agent_payload` | Zapisuje, pobiera i sprawdza zapisane ładunki agenta oraz kolejkuje ładunek do uruchomienia na wybranym agencie. | Zmień |
+| `agent_run` | Sprawdza, czy agent odpowiada, lub go włącza, wyłącza albo usuwa. | Zmień |
+| `agent_self` | Odczytuje własną konfigurację wywołującego Agenta PlaidCloud lub go zgłasza. | Odczyt; niektóre akcje zmieniają — Niedostępne przez MCP: agenci i osoby są odrzucani |
+| `agent_versions` | Wyświetla, porównuje i przywraca wcześniejsze wersje konfiguracji agenta, także usuniętych agentów. | Odczyt; niektóre akcje zmieniają |
+| `weave_answer` | Udziela wbudowanych odpowiedzi Weave o Twoich danych i pracy, na przykład dlaczego zmieniła się liczba lub gdzie coś jest używane. | Odczyt |
+
+## Członkowie, grupy i zabezpieczenia
+
+Zarządzaj członkami, grupami, listami dystrybucyjnymi i własnymi ustawieniami oraz przeszukuj dziennik zabezpieczeń.
+
+| Narzędzie | Co robi | Dostęp |
+|---|---|---|
+| `identity_distro_describe` | Wyszukuje listy dystrybucyjne lub pokazuje jedną z jej członkami. | Odczyt |
+| `identity_distro_manage` | Tworzy, aktualizuje i usuwa listy dystrybucyjne, zarządza ich członkami i adresami zewnętrznymi oraz przywraca wcześniejsze wersje. | Zmień — Tylko osoby |
+| `identity_group_describe` | Wyświetla grupy lub pokazuje jedną z jej członkami i uprawnieniami. | Odczyt |
+| `identity_group_manage` | Tworzy, aktualizuje i usuwa grupy, ustawia ich uprawnienia oraz dodaje lub usuwa ich członków. | Zmień — Tylko osoby; przyznajesz tylko uprawnienia, które posiadasz (administratorzy obszaru roboczego: dowolne), a dodanie lub usunięcie administratora wymaga administratora obszaru roboczego |
+| `identity_log_search` | Przeszukuje dziennik zabezpieczeń tożsamości według zakresu dat lub dodaje do niego wpis. | Odczyt; niektóre akcje zmieniają |
+| `identity_me_access_tokens` | Wyświetla lub unieważnia Twoje osobiste tokeny dostępu. | Odczyt; niektóre akcje zmieniają |
+| `identity_me_flashback` | Wyświetla, porównuje, przywraca i zachowuje wcześniejsze wersje Twoich układów tabel. | Odczyt; niektóre akcje zmieniają |
+| `identity_me_info` | Pokazuje Twój własny profil i informacje o obszarze roboczym. | Odczyt |
+| `identity_me_layouts` | Wyświetla, zapisuje, udostępnia, przekazuje i usuwa Twoje układy tabel oraz ustawia Twój układ domyślny. | Odczyt; niektóre akcje zmieniają |
+| `identity_me_options` | Pobiera i ustawia Twoje osobiste preferencje. | Odczyt; niektóre akcje zmieniają |
+| `identity_me_password_reset` | Resetuje Twoje własne hasło. | Zmień — Tylko osoby |
+| `identity_member_describe` | Pokazuje członka z opcjonalnymi grupami, uprawnieniami, historią logowania i dostępem do Git. | Odczyt |
+| `identity_member_find` | Wyświetla członków obszaru roboczego, w tym raport członków zwolnionych z uwierzytelniania wieloskładnikowego. | Odczyt |
+| `identity_member_sessions` | Wyświetla lub kończy sesje członków, wyłącza lub włącza członków, odbiera członkowi dostęp przy zachowaniu konta, usuwa członków, resetuje hasła i ustawia status administratora. | Zmień — Tylko osoby; usunięcie członka, zmiana statusu administratora lub działanie na administratorze: administratorzy obszaru roboczego |
+| `identity_member_upsert` | Tworzy członka obszaru roboczego lub aktualizuje jego nazwę, adres e-mail, stan aktywności, status administratora i zwolnienie z uwierzytelniania wieloskładnikowego. | Zmień — Tylko osoby; ustawienie lub usunięcie zwolnienia z uwierzytelniania wieloskładnikowego, zmiana statusu administratora lub zmiana istniejącego administratora: administratorzy obszaru roboczego |
+
+## E-mail
+
+Wysyłaj wiadomości e-mail i SMS-y oraz zarządzaj szablonami e-maili.
+
+| Narzędzie | Co robi | Dostęp |
+|---|---|---|
+| `email_send` | Wysyła e-mail lub SMS do członków, którzy wyrazili zgodę. | Zmień |
+| `email_template_manage` | Wyświetla, tworzy, aktualizuje i usuwa szablony e-maili. | Odczyt; niektóre akcje zmieniają |
