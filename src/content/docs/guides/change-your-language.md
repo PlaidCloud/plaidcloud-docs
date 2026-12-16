@@ -36,6 +36,13 @@ PlaidCloud saves your choice to your profile and reloads in the new language. To
 - **Other devices and browsers.** Your choice follows you. Where you sign in to the same workspace on another device or browser, it applies from the next page load.
 - **Per workspace.** The choice belongs to your profile in one workspace. If you use several workspaces, set the language in each.
 
+## In the Control Plane
+
+The [control plane](/administration/control-plane/) has its own **Language** icon button, in its top bar next to the **Appearance** icon button and at the right of its sign-in page's footer, beside **Theme**. Hover over a button to see its name. It lists the same eleven languages, and you choose one the same way, then click **Reload**.
+
+- **Saved in your browser only.** Your choice isn't saved to your profile, so it doesn't follow you to another browser or device, and it's separate from your language in a workspace.
+- **English (US) until you choose.** The control plane doesn't use your browser's language.
+
 ## Numbers and Dates
 
 Numbers and dates display in the format of the language you choose. In German, for example, one thousand two hundred thirty-four and a half displays as `1.234,5`. In Polish, 1234567.89 displays as `1 234 567,89` and 12 October 2026 as `12.10.2026`. Japanese and Chinese show that date as `2026/10/12`, and Korean as `26. 10. 12.`. English (UK) uses British spelling and British formats.
@@ -60,8 +67,9 @@ The text PlaidCloud sends you from the server follows your language too, in ever
 | Where | Language used |
 |---|---|
 | Inside PlaidCloud | The language you chose with the **Language** button. Your sign-in page and emails follow the same choice. |
+| The control plane and its sign-in page | The language you chose with its **Language** button in this browser. English (US) until you choose. The password or single sign-on screen after you click **Sign in** uses your browser's language. |
 | Sign-in and other screens before you sign in | Your browser's language. |
-| Signing up | Your browser's language. PlaidCloud stores it on your organization, and billing and account emails to the organization use it. |
+| Signing up | The language you chose on the control plane in this browser, else English (US). The language stored on your organization, which billing and account emails use, is your browser's. |
 
 If your browser or profile uses a language PlaidCloud doesn't offer, the text appears in English (US). Browsers set to Traditional Chinese (zh-TW or zh-HK) fall back to English (US) for server text.
 
@@ -72,5 +80,6 @@ If your browser or profile uses a language PlaidCloud doesn't offer, the text ap
 - Emails you write yourself, including email templates and emails sent by report steps.
 - The OpenAPI documentation.
 - Error text from the SQL and expression engines.
-- The sign-up screens.
+- The sign-up screens, unless you already chose a language on the control plane in that browser. They have no **Language** button.
+- Error messages from the control plane's server.
 - Content you create, such as the names of projects, tables, and steps.

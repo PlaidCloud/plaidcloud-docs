@@ -37,6 +37,13 @@ PlaidCloud zapisuje Twój wybór w profilu i ładuje się ponownie w nowym języ
 - **Inne urządzenia i przeglądarki.** Twój wybór podąża za Tobą. Jeśli logujesz się do tego samego obszaru roboczego na innym urządzeniu lub w innej przeglądarce, obowiązuje on od następnego załadowania strony.
 - **Osobno dla każdego obszaru roboczego.** Wybór należy do Twojego profilu w jednym obszarze roboczym. Jeśli korzystasz z kilku obszarów roboczych, ustaw język w każdym z nich.
 
+## W control plane
+
+[Control plane](/pl/administration/control-plane/) ma własny przycisk z ikoną **Język**, na górnym pasku obok przycisku z ikoną **Wygląd** oraz po prawej stronie w stopce strony logowania, obok **Motyw**. Najedź kursorem na przycisk, aby zobaczyć jego nazwę. Wyświetla te same jedenaście języków, a wybierasz je w ten sam sposób, a następnie klikasz **Odśwież**.
+
+- **Zapisywany tylko w przeglądarce.** Twój wybór nie jest zapisywany w profilu, więc nie podąża za Tobą do innej przeglądarki ani na inne urządzenie i jest osobny od języka w obszarze roboczym.
+- **English (US), dopóki nie dokonasz wyboru.** Control plane nie używa języka przeglądarki.
+
 ## Liczby i daty
 
 Liczby i daty są wyświetlane w formacie wybranego języka. Na przykład w języku niemieckim tysiąc dwieście trzydzieści cztery i pół jest wyświetlane jako `1.234,5`. W języku polskim 1234567.89 jest wyświetlane jako `1 234 567,89`, a 12 października 2026 jako `12.10.2026`. Japoński i chiński pokazują tę datę jako `2026/10/12`, a koreański jako `26. 10. 12.`. English (UK) używa brytyjskiej pisowni i brytyjskich formatów.
@@ -61,8 +68,9 @@ Tekst, który PlaidCloud wysyła Ci z serwera, również odpowiada Twojemu języ
 | Gdzie | Używany język |
 |---|---|
 | W PlaidCloud | Język wybrany przyciskiem **Język**. Strona logowania i e-maile odpowiadają temu samemu wyborowi. |
+| Control plane i jego strona logowania | Język wybrany jego przyciskiem **Język** w tej przeglądarce. English (US), dopóki nie dokonasz wyboru. Ekran hasła lub logowania jednokrotnego po kliknięciu **Zaloguj się** używa języka przeglądarki. |
 | Logowanie i inne ekrany przed zalogowaniem | Język przeglądarki. |
-| Rejestracja | Język przeglądarki. PlaidCloud zapisuje go w Twojej organizacji, a e-maile dotyczące rozliczeń i konta wysyłane do organizacji go używają. |
+| Rejestracja | Język wybrany w control plane w tej przeglądarce, w przeciwnym razie English (US). Język zapisany w Twojej organizacji, którego używają e-maile dotyczące rozliczeń i konta, to język przeglądarki. |
 
 Jeśli Twoja przeglądarka lub profil używa języka, którego PlaidCloud nie oferuje, tekst jest wyświetlany w języku angielskim (USA). Przeglądarki ustawione na chiński tradycyjny (zh-TW lub zh-HK) w przypadku tekstów z serwera wracają do języka angielskiego (USA).
 
@@ -73,5 +81,6 @@ Jeśli Twoja przeglądarka lub profil używa języka, którego PlaidCloud nie of
 - E-maile, które piszesz samodzielnie, w tym szablony e-maili i e-maile wysyłane przez kroki raportów.
 - Dokumentacja OpenAPI.
 - Tekst błędów z silników SQL i wyrażeń.
-- Ekrany rejestracji.
+- Ekrany rejestracji, chyba że w tej przeglądarce wybrano już język w control plane. Nie mają przycisku **Język**.
+- Komunikaty o błędach z serwera control plane.
 - Treści, które tworzysz, takie jak nazwy projektów, tabel i kroków.

@@ -37,6 +37,13 @@ O PlaidCloud salva sua escolha no seu perfil e recarrega no novo idioma. Para vo
 - **Outros dispositivos e navegadores.** Sua escolha acompanha você. Quando você entra no mesmo espaço de trabalho em outro dispositivo ou navegador, ela vale a partir do próximo carregamento de página.
 - **Por espaço de trabalho.** A escolha pertence ao seu perfil em um espaço de trabalho. Se você usa vários espaços de trabalho, defina o idioma em cada um.
 
+## No control plane
+
+O [control plane](/pt-br/administration/control-plane/) tem o próprio botão de ícone **Idioma**, na barra superior ao lado do botão de ícone **Aparência** e no lado direito do rodapé da página de login, ao lado de **Tema**. Passe o mouse sobre um botão para ver o nome. Ele lista os mesmos onze idiomas, e você escolhe um da mesma forma, depois clica em **Recarregar**.
+
+- **Salva somente no seu navegador.** Sua escolha não é salva no seu perfil, então não acompanha você em outro navegador ou dispositivo, e é independente do seu idioma em um espaço de trabalho.
+- **English (US) até você escolher.** O control plane não usa o idioma do seu navegador.
+
 ## Números e datas
 
 Números e datas são exibidos no formato do idioma escolhido. Em alemão, por exemplo, mil duzentos e trinta e quatro e meio aparece como `1.234,5`. Em polonês, 1234567,89 aparece como `1 234 567,89` e 12 de outubro de 2026 como `12.10.2026`. Japonês e chinês exibem essa data como `2026/10/12`, e coreano como `26. 10. 12.`. O inglês (Reino Unido) usa a ortografia e os formatos britânicos.
@@ -61,8 +68,9 @@ O texto que o PlaidCloud envia a você a partir do servidor também segue o seu 
 | Onde | Idioma usado |
 |---|---|
 | Dentro do PlaidCloud | O idioma que você escolheu com o botão **Idioma**. Sua página de login e seus e-mails seguem a mesma escolha. |
+| O control plane e a página de login | O idioma que você escolheu com o botão **Idioma** dele neste navegador. English (US) até você escolher. A tela de senha ou de login único depois de clicar em **Entrar** usa o idioma do seu navegador. |
 | Login e outras telas antes de você entrar | O idioma do seu navegador. |
-| Cadastro | O idioma do seu navegador. O PlaidCloud o armazena na sua organização, e os e-mails de cobrança e de conta enviados à organização o utilizam. |
+| Cadastro | O idioma que você escolheu no control plane neste navegador; se não, English (US). O idioma armazenado na sua organização, que os e-mails de cobrança e de conta usam, é o do seu navegador. |
 
 Se o seu navegador ou perfil usar um idioma que o PlaidCloud não oferece, o texto aparece em inglês (EUA). Navegadores configurados para chinês tradicional (zh-TW ou zh-HK) usam o inglês (EUA) como alternativa para o texto do servidor.
 
@@ -73,5 +81,6 @@ Se o seu navegador ou perfil usar um idioma que o PlaidCloud não oferece, o tex
 - E-mails que você mesmo escreve, incluindo modelos de e-mail e e-mails enviados por etapas de relatório.
 - A documentação OpenAPI.
 - Texto de erro dos mecanismos de SQL e de expressões.
-- As telas de cadastro.
+- As telas de cadastro, a menos que você já tenha escolhido um idioma no control plane nesse navegador. Elas não têm o botão **Idioma**.
+- As mensagens de erro do servidor do control plane.
 - Conteúdo que você cria, como os nomes de projetos, tabelas e etapas.

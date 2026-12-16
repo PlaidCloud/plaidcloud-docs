@@ -37,6 +37,13 @@ PlaidCloud speichert Ihre Auswahl in Ihrem Profil und lädt in der neuen Sprache
 - **Andere Geräte und Browser.** Ihre Auswahl folgt Ihnen. Wenn Sie sich auf einem anderen Gerät oder in einem anderen Browser beim selben Workspace anmelden, gilt sie ab dem nächsten Laden der Seite.
 - **Pro Workspace.** Die Auswahl gehört zu Ihrem Profil in einem Workspace. Wenn Sie mehrere Workspaces verwenden, legen Sie die Sprache in jedem einzeln fest.
 
+## In der Control Plane
+
+Die [Control Plane](/de/administration/control-plane/) hat eine eigene Symbolschaltfläche **Sprache** in ihrer oberen Leiste neben der Symbolschaltfläche **Darstellung** sowie rechts in der Fußzeile ihrer Anmeldeseite, neben **Theme**. Zeigen Sie mit der Maus auf eine Schaltfläche, um ihren Namen zu sehen. Sie listet dieselben elf Sprachen auf, und Sie wählen eine auf dieselbe Weise aus und klicken dann auf **Neu laden**.
+
+- **Nur in Ihrem Browser gespeichert.** Ihre Auswahl wird nicht in Ihrem Profil gespeichert, folgt Ihnen also nicht in einen anderen Browser oder auf ein anderes Gerät und ist von Ihrer Sprache in einem Workspace getrennt.
+- **Englisch (US), bis Sie wählen.** Die Control Plane verwendet nicht die Sprache Ihres Browsers.
+
 ## Zahlen und Datumsangaben
 
 Zahlen und Datumsangaben werden im Format der gewählten Sprache angezeigt. Auf Deutsch wird zum Beispiel eintausendzweihundertvierunddreißig und ein halbes als `1.234,5` angezeigt. Auf Polnisch wird 1234567.89 als `1 234 567,89` und der 12. Oktober 2026 als `12.10.2026` angezeigt. Japanisch und Chinesisch zeigen dieses Datum als `2026/10/12`, Koreanisch als `26. 10. 12.`. Englisch (UK) verwendet britische Rechtschreibung und britische Formate.
@@ -61,8 +68,9 @@ Auch die Texte, die PlaidCloud Ihnen vom Server sendet, folgen Ihrer Sprache, un
 | Wo | Verwendete Sprache |
 |---|---|
 | In PlaidCloud | Die Sprache, die Sie mit der Schaltfläche **Sprache** gewählt haben. Ihre Anmeldeseite und Ihre E-Mails folgen derselben Auswahl. |
+| Die Control Plane und ihre Anmeldeseite | Die Sprache, die Sie in diesem Browser mit ihrer Schaltfläche **Sprache** gewählt haben. Englisch (US), bis Sie wählen. Der Bildschirm für Passwort oder Single Sign-on nach einem Klick auf **Anmelden** verwendet die Sprache Ihres Browsers. |
 | Anmeldung und andere Bildschirme vor der Anmeldung | Die Sprache Ihres Browsers. |
-| Registrierung | Die Sprache Ihres Browsers. PlaidCloud speichert sie bei Ihrer Organisation, und Abrechnungs- und Konto-E-Mails an die Organisation verwenden sie. |
+| Registrierung | Die Sprache, die Sie in diesem Browser in der Control Plane gewählt haben, sonst Englisch (US). Die bei Ihrer Organisation gespeicherte Sprache, die Abrechnungs- und Konto-E-Mails verwenden, ist die Sprache Ihres Browsers. |
 
 Wenn Ihr Browser oder Profil eine Sprache verwendet, die PlaidCloud nicht anbietet, erscheint der Text auf Englisch (US). Browser, die auf Traditionelles Chinesisch (zh-TW oder zh-HK) eingestellt sind, greifen bei Servertexten auf Englisch (US) zurück.
 
@@ -73,5 +81,6 @@ Wenn Ihr Browser oder Profil eine Sprache verwendet, die PlaidCloud nicht anbiet
 - E-Mails, die Sie selbst verfassen, einschließlich E-Mail-Vorlagen und E-Mails, die von Berichtsschritten gesendet werden.
 - Die OpenAPI-Dokumentation.
 - Fehlertexte der SQL- und Ausdruck-Engines.
-- Die Registrierungsbildschirme.
+- Die Registrierungsbildschirme, es sei denn, Sie haben in diesem Browser bereits eine Sprache in der Control Plane gewählt. Sie haben keine Schaltfläche **Sprache**.
+- Fehlermeldungen vom Server der Control Plane.
 - Inhalte, die Sie erstellen, etwa die Namen von Projekten, Tabellen und Schritten.
