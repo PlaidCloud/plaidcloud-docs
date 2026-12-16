@@ -37,13 +37,13 @@ Diese Felder werden beim Erstellen oder Bearbeiten der Verbindung angezeigt. Wel
 
 | Feld | Typ | Beschreibung |
 |---|---|---|
-| Standardauthentifizierung verwenden | Schalter | Aktiviert **Benutzer** und **Kennwort**, um sich mit einer SQL-Server-Anmeldung anzumelden. Standardmäßig aktiviert. |
+| Standardauthentifizierung verwenden | Schalter | Aktiviert **Benutzer** und **Kennwort**, um sich mit einer SQL-Server-Anmeldung anzumelden. Ist die Option deaktiviert, wird die Verbindung ohne Benutzer gespeichert. Standardmäßig aktiviert. |
 | Benutzer | Text | Die SQL-Server-Anmeldung. |
 | Kennwort | Passwort | Das Kennwort der Anmeldung. |
 
 ### Windows-Domänenkonten
 
-Eine Verbindung, die einen Benutzer nennt, meldet sich bei SQL Server mit **Benutzer** und **Kennwort** als SQL-Server-Anmeldung an, sodass auf diese Weise keine Anmeldung mit einem Windows-Domänenkonto wie `CORP\svc_plaid` möglich ist: Ein Domänenkonto meldet sich nur über die Windows-Authentifizierung an. Eine Verbindung, die keinen Benutzer nennt, meldet sich mit der Windows-Authentifizierung an, und zwar mit dem Konto, unter dem der [PlaidLink-Agent](/de/reference/cli/plaidlink/) läuft. Um sich mit einem Domänenkonto zu verbinden, führen Sie den Agent unter diesem Konto aus, leeren Sie **Benutzer** und deaktivieren Sie dann **Standardauthentifizierung verwenden**. Leeren Sie **Benutzer** zuerst: Durch das Deaktivieren wird das Feld ausgegraut, aber ein darin verbliebener Benutzername wird trotzdem gespeichert und verwendet.
+Eine Verbindung, die einen Benutzer nennt, meldet sich bei SQL Server mit **Benutzer** und **Kennwort** als SQL-Server-Anmeldung an, sodass auf diese Weise keine Anmeldung mit einem Windows-Domänenkonto wie `CORP\svc_plaid` möglich ist: Ein Domänenkonto meldet sich nur über die Windows-Authentifizierung an. Eine Verbindung, die keinen Benutzer nennt, meldet sich mit der Windows-Authentifizierung an, und zwar mit dem Konto, unter dem der [PlaidLink-Agent](/de/reference/cli/plaidlink/) läuft. Um sich mit einem Domänenkonto zu verbinden, führen Sie den Agent unter diesem Konto aus und deaktivieren Sie **Standardauthentifizierung verwenden**: Die Verbindung wird dann ohne Benutzer gespeichert. Wenn Sie die Option vor dem Speichern wieder aktivieren, enthalten **Benutzer** und **Kennwort** wieder ihre vorherigen Werte. Eine ältere Verbindung, die mit deaktivierter Option gespeichert wurde, kann noch einen Benutzer enthalten, bis Sie sie erneut speichern.
 
 Solange **Standardauthentifizierung verwenden** aktiviert ist und **Benutzer** einen umgekehrten Schrägstrich enthält, nennt eine Warnung unter **Benutzer** schon während der Eingabe das Konto, etwa *'CORP\svc_plaid' sieht nach einem Windows-Domänenkonto aus. Mit der Standardauthentifizierung ist damit keine Anmeldung möglich. Deaktivieren Sie „Standardauthentifizierung verwenden“ und führen Sie den Agent unter diesem Konto aus.* Es ist nur eine Warnung: Sie können die Verbindung trotzdem speichern und testen.
 
