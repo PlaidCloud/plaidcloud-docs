@@ -40,6 +40,8 @@ L'option d'ajout à la fin place simplement les étapes à la fin du workflow s�
 
 Si un collage avec **Ajouter à la fin** ou **Insérer après la dernière ligne sélectionnée** ne peut pas se terminer, les étapes déjà ajoutées sont supprimées, de sorte qu'un nouveau collage n'en ajoute aucune deux fois.
 
+**Ajouter à la fin** et **Insérer après la dernière ligne sélectionnée** omettent, sans le signaler, une étape supprimée après sa copie.
+
 
 ## Coller en tant qu'étape liée
 

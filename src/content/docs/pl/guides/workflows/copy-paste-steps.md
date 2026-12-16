@@ -40,6 +40,8 @@ Opcja dołączania po prostu dodaje kroki na końcu wybranego przepływu pracy. 
 
 Jeśli wklejenia za pomocą **Dołącz** lub **Wstaw po ostatnim zaznaczonym wierszu** nie da się dokończyć, dodane już kroki są usuwane, aby ponowne wklejenie nie dodało żadnego z nich dwukrotnie.
 
+**Dołącz** i **Wstaw po ostatnim zaznaczonym wierszu** pomijają krok usunięty po skopiowaniu, bez żadnego komunikatu.
+
 
 ## Wklejanie jako krok powiązany
 

@@ -40,6 +40,8 @@ Die Option „Anfügen“ hängt die Schritte einfach an das Ende des ausgewähl
 
 Kann ein Einfügevorgang mit **Anfügen** oder **Nach der zuletzt ausgewählten Zeile einfügen** nicht abgeschlossen werden, werden die bereits hinzugefügten Schritte wieder entfernt, sodass ein erneutes Einfügen keinen davon doppelt hinzufügt.
 
+**Anfügen** und **Nach der zuletzt ausgewählten Zeile einfügen** lassen einen Schritt, der nach dem Kopieren gelöscht wurde, ohne Hinweis aus.
+
 
 ## Als verknüpften Schritt einfügen
 

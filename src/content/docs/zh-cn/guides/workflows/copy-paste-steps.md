@@ -40,6 +40,8 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 如果使用 **追加** 或 **在最后选中的行之后插入** 的粘贴无法完成，已添加的步骤会被再次移除，因此再次粘贴不会让其中任何一个步骤重复添加。
 
+**追加** 和 **在最后选中的行之后插入** 会略去复制后被删除的步骤，且不会给出提示。
+
 
 ## 粘贴为链接步骤
 

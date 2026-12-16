@@ -40,6 +40,8 @@ La opción de anexar simplemente agrega los pasos al final del flujo de trabajo 
 
 Si un pegado con **Anexar** o **Insertar después de la última fila seleccionada** no puede terminar, los pasos que ya había agregado se eliminan de nuevo, de modo que al pegar otra vez no se agrega ninguno por duplicado.
 
+**Anexar** e **Insertar después de la última fila seleccionada** omiten sin avisar un paso que se eliminó después de copiarlo.
+
 
 ## Pegar como paso vinculado
 

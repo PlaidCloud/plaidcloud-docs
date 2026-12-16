@@ -40,6 +40,8 @@ A opção de anexar simplesmente adiciona as etapas ao final do fluxo de trabalh
 
 Se uma colagem com **Anexar** ou **Inserir após a última linha selecionada** não puder ser concluída, as etapas que já tinham sido adicionadas são removidas novamente, para que colar de novo não adicione nenhuma delas duas vezes.
 
+**Anexar** e **Inserir após a última linha selecionada** deixam de fora, sem avisar, uma etapa que foi excluída depois de você copiá-la.
+
 
 ## Colar como etapa vinculada
 
