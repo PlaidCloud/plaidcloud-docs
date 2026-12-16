@@ -24,13 +24,13 @@ Até a reimplementação ser concluída, o fluxo OAuth (sem cabeçalhos `Authori
 
 ## A página «Application Access Request»
 
-Sintoma: depois de iniciar sessão no PlaidCloud durante uma autorização OAuth, chega a uma página intitulada **Application Access Request** que indica uma aplicação e um URI de redirecionamento, e tem de clicar em Approve para o fluxo continuar.
+Sintoma: quando inicia uma autorização OAuth com o PlaidCloud, antes da página de início de sessão, chega a uma página intitulada **Application Access Request** que indica uma aplicação e um URI de redirecionamento, e tem de clicar em **Allow Access** para o fluxo continuar.
 
 Causa: é o comportamento esperado. Todas as autorizações OAuth através do servidor MCP do PlaidCloud apresentam esta página, para que possa confirmar a que se está a ligar antes de ser emitido um token: indica a aplicação requerente e o URI de redirecionamento para onde as credenciais serão enviadas. Verifique se ambos correspondem ao cliente a que se está realmente a ligar e não aprove um pedido que não iniciou.
 
 Um cliente já ligado não volta a ver esta página quando o token é renovado; apenas uma nova autorização (primeira ligação, ou depois de o token de renovação expirar ou ser revogado) a apresenta de novo.
 
-Correção: não há nada a corrigir; aprove a página para continuar. Se iniciou a autorização num navegador (ou perfil) e a página aparece noutro, não será concluída: o consentimento está associado ao navegador que iniciou o fluxo. Reinicie a autorização a partir do mesmo navegador em que tem a sessão iniciada no PlaidCloud.
+Correção: não há nada a corrigir; clique em **Allow Access** para continuar. Se iniciou a autorização num navegador (ou perfil) e a página aparece noutro, não será concluída: o consentimento está associado ao navegador que iniciou o fluxo. Reinicie a autorização a partir do mesmo navegador em que tem a sessão iniciada no PlaidCloud.
 
 ## «OAuth flow is not in progress» durante o início de sessão no Claude Code
 

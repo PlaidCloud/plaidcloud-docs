@@ -766,6 +766,7 @@ export default defineConfig({
 							items: [
 								'integrations/ai-coding-agents',
 								'integrations/ai-coding-agents/getting-started',
+								'integrations/ai-coding-agents/tool-reference',
 								{
 									label: 'Clients',
 									translations: { de: 'Clients', es: 'Clientes', fr: 'Clients', 'pt-BR': 'Clientes', 'pt-PT': 'Clientes', pl: 'Klienci', ja: 'クライアント', ko: '클라이언트', 'zh-CN': '客户端' },

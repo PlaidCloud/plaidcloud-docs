@@ -6,7 +6,7 @@ sidebar:
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/integrations/ai-coding-agents/claude-code.mdx
 ---
 
-import { Aside } from '@astrojs/starlight/components';
+import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 
 [Claude Code](https://claude.com/claude-code)は、Anthropicのコーディングエージェントです。CLI、VSCode拡張機能、JetBrainsプラグインとして提供されており、3つとも同じMCP設定を共有します。
 
@@ -33,7 +33,7 @@ OAuthは、最も保守の手間がかからない方法です。Claude CodeのM
     }
     ```
 
-2. Claude Codeを再起動します。初めて`plaidcloud_`ツールの使用を依頼すると、ブリッジが認可URLを表示します。そのURLを開いてPlaidCloudにサインインすると、要求元のアプリケーションと認証情報の送信先となるリダイレクトURIが表示される**Application Access Request**ページが開きます。承認する前に、これらがClaude Codeと一致していることを確認してください。承認したら、Claude Codeが求めるコールバックURLを貼り付けます。トークンはローカルにキャッシュされて自動的に更新されます。更新トークンが期限切れになるか、失効するまで、このページが再び表示されることはありません。
+2. Claude Codeを再起動します。初めて`plaidcloud_`ツールの使用を依頼すると、ブリッジが認可URLを表示します。そのURLを開くと、要求元のアプリケーションと認証情報の送信先となるリダイレクトURIが表示される**Application Access Request**ページが開きます。これらがClaude Codeと一致していることを確認してから、**Allow Access**をクリックしてください。PlaidCloudにサインインしたら、Claude Codeが求めるコールバックURLを貼り付けます。トークンはローカルにキャッシュされて自動的に更新されます。更新トークンが期限切れになるか、失効するまで、このページが再び表示されることはありません。
 
 3. `claude mcp list`（CLI）または`/mcp`（セッション内）で確認します。サーバーが接続済みと表示されるはずです。
 
@@ -78,6 +78,85 @@ OAuthが実用的でない場合（リモートセッション、devcontainer、
 3. Claude Codeを再起動します。`claude mcp list`で、サーバーが接続済みと表示されるはずです。
 
 トークンの有効期限が切れたら、`/mcp/setup/token`のURLを再読み込みして、`Authorization`の値を置き換えます。
+
+## 自社クラウドでモデルを実行する
+
+Claude Codeは、Anthropicアカウントの代わりに、会社のAmazon Bedrock、Google Vertex AI、またはMicrosoft FoundryのアカウントからClaudeを実行できます。移るのはモデルだけです。Claude CodeはこれまでどおりワークスペースのMCPサーバーに接続し、オプションAまたはオプションBとまったく同じようにPlaidCloudへサインインします。PlaidCloud側の設定は不要です。
+
+### Claude Codeに自社クラウドを指定する
+
+次のように、設定を`~/.claude/settings.json`に記述すると、すべてのセッションで使用されます。`env`ブロックの変数は、代わりにシェルでエクスポートすることもできます。
+
+<Tabs>
+<TabItem label="Amazon Bedrock">
+
+始める前に、Amazon Bedrockコンソールのモデルカタログで、AWSアカウントごとに1回、Anthropicモデルへのアクセスをリクエストし、お使いのAWS IDがそれらを呼び出せることを確認してください。
+
+```json
+{
+  "awsAuthRefresh": "aws sso login --profile my-profile",
+  "env": {
+    "CLAUDE_CODE_USE_BEDROCK": "1",
+    "AWS_REGION": "us-east-1",
+    "AWS_PROFILE": "my-profile"
+  }
+}
+```
+
+Claude Codeは、通常のAWS認証情報を使用します。会社がIAM Identity Centerを使ってMicrosoft Entra ID経由でAWSにサインインしている場合は、先に`aws sso login --profile my-profile`を実行してください。認証情報の期限が切れると、`awsAuthRefresh`が再度これを実行します。
+
+</TabItem>
+<TabItem label="Google Vertex AI">
+
+始める前に、Google CloudプロジェクトでVertex AI APIを有効にし、Model GardenでClaudeモデルへのアクセスをリクエストし（承認までに1～2日かかることがあります）、アカウントにVertex AIユーザーのロールを付与してください。
+
+```json
+{
+  "gcpAuthRefresh": "gcloud auth application-default login",
+  "env": {
+    "CLAUDE_CODE_USE_VERTEX": "1",
+    "CLOUD_ML_REGION": "global",
+    "ANTHROPIC_VERTEX_PROJECT_ID": "your-project-id"
+  }
+}
+```
+
+Claude Codeは、Google Cloudのアプリケーションのデフォルト認証情報を使用します。先に`gcloud auth application-default login`を実行してください。認証情報の期限が切れると、`gcpAuthRefresh`が再度これを実行します。
+
+</TabItem>
+<TabItem label="Microsoft Foundry">
+
+始める前に、Foundryリソースを作成し、使用するClaudeモデルをデプロイして、Microsoft Entra IDアカウントにそのリソースのFoundryユーザーまたはCognitive Servicesユーザーのロールを付与してください。
+
+```json
+{
+  "env": {
+    "CLAUDE_CODE_USE_FOUNDRY": "1",
+    "ANTHROPIC_FOUNDRY_RESOURCE": "your-resource-name"
+  }
+}
+```
+
+先に`az login`を実行してください。FoundryのAPIキーと`ANTHROPIC_FOUNDRY_AUTH_TOKEN`のどちらも設定していない場合、Claude CodeはMicrosoft Entra IDアカウントでFoundryにサインインします。`ANTHROPIC_DEFAULT_OPUS_MODEL`、`ANTHROPIC_DEFAULT_SONNET_MODEL`、`ANTHROPIC_DEFAULT_HAIKU_MODEL`に、Claudeのデプロイ名を設定してください。
+
+</TabItem>
+</Tabs>
+
+Amazon BedrockとGoogle Vertex AIでは、同じ3つの変数を設定して、全員が使用するモデルバージョンを選択します。すべての設定は、Anthropicのガイド（[Amazon Bedrock](https://code.claude.com/docs/en/amazon-bedrock)、[Google Vertex AI](https://code.claude.com/docs/en/google-vertex-ai)、[Microsoft Foundry](https://code.claude.com/docs/en/microsoft-foundry)）に記載されています。
+
+### PlaidCloudに接続する
+
+1. [オプションA](#オプションaoauth推奨)と同様に、PlaidCloudサーバーを追加します。
+
+    ```bash
+    claude mcp add --transport http plaidcloud https://<your-workspace>.plaid.cloud/mcp
+    ```
+
+2. Claude Codeを起動して`/mcp`を実行し、`plaidcloud`サーバーを選んで**Authenticate**を選択します。**Application Access Request**ページで**Allow Access**をクリックし、ワークスペースの通常のサインインページでサインインします。ワークスペースでEntra IDのシングルサインオンを使用している場合は、そこでMicrosoft Entra IDでサインインします。
+
+<Aside>
+サインインは2回あり、それぞれ目的が異なります。クラウドの認証情報はモデルの実行に使われ、エージェントがPlaidCloudから読み取った内容は、お使いのクラウドアカウント内のモデルに送られます。PlaidCloudのサインインは、エージェントが閲覧・変更できる範囲を決めます。範囲は、あなた自身にできる範囲を超えることはありません。すべてのツールと、それぞれに必要なアクセスは、[MCPツールリファレンス](../tool-reference/)に記載されています。
+</Aside>
 
 ## マルチテナントの設定
 
