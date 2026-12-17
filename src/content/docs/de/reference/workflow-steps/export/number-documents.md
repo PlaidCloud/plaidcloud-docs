@@ -62,7 +62,7 @@ Beenden Sie jede Ausführung, die die Serie verwendet, bevor Sie sie zurücksetz
 
 Das Freigeben und das Zurücksetzen behalten jede Nummer, die möglicherweise gebucht wurde, sodass keine Nummer je zweimal vergeben wird; eine Nummer, die behalten, aber nie gebucht wird, ist eine Lücke. Eine Nummer wurde möglicherweise gebucht, wenn eine Live-Buchung im [Buchungsregister](/de/guides/connections/posting-register/) sie trägt oder wenn nach der Vergabe der Nummer irgendwo im Workspace eine Live-Buchung ohne Nummer, die nicht abgelehnt wurde, geschrieben oder aktualisiert wurde.
 
-Damit beim Freigeben und Zurücksetzen erkannt werden kann, welche Nummern gebucht wurden, behalten Sie die Spalten `series_key` und `number` der **Ergebnistabelle** dieses Schritts in der Tabelle, die der Schritt [Belege buchen](/de/reference/workflow-steps/export/post-documents/) liest. Jede seiner Buchungen trägt dann die Nummer ihres Belegs.
+Damit beim Freigeben und Zurücksetzen erkannt werden kann, welche Nummern gebucht wurden, behalten Sie die Spalten `series_key`, `number` und `document_key` der **Ergebnistabelle** dieses Schritts in der Tabelle, die der Schritt [Belege buchen](/de/reference/workflow-steps/export/post-documents/) liest. Jede seiner Buchungen trägt dann die Nummer ihres Belegs, und eine Live-Buchung wird abgelehnt, wenn diese Nummer dem Beleg nicht vergeben wurde (siehe [Nummerierte Belege](/de/guides/connections/post-documents/#nummerierte-belege)).
 
 ## Buchungsmodus
 

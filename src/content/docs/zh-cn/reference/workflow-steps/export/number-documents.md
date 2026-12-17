@@ -62,7 +62,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 释放和回退会保留每个可能已过账的编号，因此任何编号都不会被给出两次；保留但从未过账的编号是一个间断。当[过账登记簿](/zh-cn/guides/connections/posting-register/)中某条实时过账带有该编号，或者在该编号发放之后，工作区内任何位置做出了一条不带编号且未被拒绝的实时过账被写入或更新时，该编号就可能已过账。
 
-为了让释放和回退能够分辨哪些编号已过账，请在[过账凭证](/zh-cn/reference/workflow-steps/export/post-documents/)步骤读取的表上保留此步骤**结果表**中的 `series_key` 和 `number` 列。这样它的每条过账都会带有其凭证的编号。
+为了让释放和回退能够分辨哪些编号已过账，请在[过账凭证](/zh-cn/reference/workflow-steps/export/post-documents/)步骤读取的表上保留此步骤**结果表**中的 `series_key`、`number` 和 `document_key` 列。这样它的每条过账都会带有其凭证的编号，并且除非该编号已分配给该凭证，否则实时过账会被拒绝（请参阅[编号凭证](/zh-cn/guides/connections/post-documents/#编号凭证)）。
 
 ## 过账模式
 
