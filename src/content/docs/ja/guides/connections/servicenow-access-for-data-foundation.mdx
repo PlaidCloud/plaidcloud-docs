@@ -1,0 +1,89 @@
+---
+title: Data Foundation 向け ServiceNow アクセス
+description: PlaidCloud の Data Foundation が ServiceNow からアプリケーションインベントリ（CMDB）とサービスデスクのチケット件数を読み取れるように、ServiceNow 管理者が設定する内容（読み取り専用の統合ユーザー）と、返送する情報を説明します。
+sidebar:
+  label: Data Foundation 向け ServiceNow アクセス
+editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/connections/servicenow-access-for-data-foundation.mdx
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+[Data Foundation](/ja/guides/projects/data-foundation/) は、接続したすべてのシステムのデータを 1 つの Common Finance Model に集約します。ServiceNow は、Data Foundation が直接読み取るシステムの 1 つです。ServiceNow は元帳ではなく、アプリケーションインベントリ（CMDB）、各アプリケーションの実行基盤、サービスデスクのチケット件数を提供します。Data Foundation はこれらを使って、テクノロジーコストをアプリケーションに紐付けます。このページは、アクセスを設定する ServiceNow 管理者と、その設定を依頼する PlaidCloud ユーザー向けです。
+
+PlaidCloud は ServiceNow の REST Table API を通じてデータを読み取るだけです。チケットの本文、個人名、メールアドレスは読み取りません。パスワードをメールで送らないでください。
+
+## ServiceNow 管理者が設定する内容
+
+<Steps>
+
+1. PlaidCloud 用の**統合ユーザーを作成**し、**Web service access only** にチェックを入れて、パスワードを設定します。PlaidCloud は、そのユーザー名とパスワード（HTTP Basic）でサインインします。
+
+2. 以下のテーブルに対する**読み取りアクセスのみ**をそのユーザーに付与します。各テーブルに読み取り ACL を持つカスタムロール、`cmdb_` テーブル用のロール `cmdb_read`、および、他のロールが許可するあらゆる書き込みをそのユーザーに対して拒否するロール `snc_read_only` を使用します。チケットを書き込めるロールは付与しないでください。
+
+   | テーブル | PlaidCloud が読み取る目的 |
+   |---|---|
+   | `cmdb_ci_business_app` | ビジネスアプリケーション。Application Portfolio Management がないインスタンスには存在せず、その場合 PlaidCloud はサービスのみを使用します。 |
+   | `cmdb_ci_service` と `cmdb_ci_service_auto` | ビジネスサービスとアプリケーションサービス。 |
+   | `cmdb_rel_ci` | どのアプリケーションがどれに属するか、および各アプリケーションの実行基盤。 |
+   | `cmdb_ci`、`cmdb_ci_server`、`cmdb_ci_db_instance`（サブクラスを含む） | 関係の各側のクラス、およびアプリケーションが実行されるサーバー、データベース、クラウドリソースの名前と FQDN。 |
+   | `cmdb_ci_vm_object` | クラウドリソース。クラウド請求との照合に使用します。 |
+   | `incident`、`sc_req_item`、`change_request`、`problem` | チケット。 |
+   | `sys_user`、`sys_user_group`、`cmn_cost_center` | コストセンターコードとグループ名のみの読み取り。各チケットの依頼者のコストセンターと解決グループです。 |
+
+3. **インスタンスがユーザーまたは IP アドレスごとに REST リクエストを制限している場合**は、このユーザーと PlaidCloud のアドレスを許可します。
+
+</Steps>
+
+PlaidCloud が読み取るフィールドは、レコード ID と番号、アプリケーション名とサービス名、アプリケーションが実行されるサーバー、データベース、クラウドリソースの名前、FQDN、クラス（およびクラウドリソースのオブジェクト ID）、割り当てグループ名、ライフサイクル、ステータス、重要度、優先度、インストールタイプのコード、コストセンターコード、チケットの日付、作業時間、インシデントのビジネス解決時間です。
+
+## セットアップリンクで完了する
+
+PlaidCloud ユーザーから送られた[セットアップリンク](/ja/guides/projects/data-foundation/#セットアップリンクでの操作)で、インスタンスホスト、統合ユーザー、そのパスワードをご自身で入力し、**接続をテスト**で確認して、**セットアップを完了**をクリックします。メールで送るものはありません。チケットが属するエンティティを PlaidCloud ユーザーに送ってください。
+
+## 返送する内容
+
+セットアップリンクを使わない場合は、左の列の値を PlaidCloud ユーザーに返信します。ユーザーは、ご自身で開いたセットアップリンクのページで、右の列のラベルの欄にそれらを入力します。
+
+| 管理者が送る内容 | セットアップリンクでの入力先 |
+|---|---|
+| インスタンスホスト（例: `yourcompany.service-now.com`）。ブラウザーから貼り付けたアドレスでも構いません。ホスト以降は無視されます。 | **Instance host (for example acme.service-now.com)** |
+| 統合ユーザーの名前 | **Integration user** |
+| そのパスワード（メールではなくパスワードマネージャー経由） | **Password** |
+
+**オプション**の**会社**には、チケットを集計するエンティティを、お使いのプロジェクトのエンティティ名で入力します。ServiceNow インスタンスにはリストするエンティティがないため、ご自身で入力し、最初に入力した 1 つだけが使用されます。2 つのインスタンスは、2 つのシステムとして追加します。
+
+**履歴の月数**はチケットを制限します。Data Foundation は、履歴の開始以降に起票されたチケットを読み取ります。**システム設定**の **Ticket types** で、インシデント、リクエスト、変更、問題のどれを集計するかを選択します。選択するまでは 4 種類すべてが集計されます。
+
+## アクセスを確認する
+
+セットアップリンク上、またはプロジェクトの**システム**ページの**接続をテスト**は、サインインして `cmdb_ci_service` からサービスレコードを 1 件読み取ります。ServiceNow がそれを拒否すると、セットアップリンクでは結果に**読み取り不可**と表示され、**システム**ページでは**権限が不足しています**と表示され、依頼すべきアクセスとして、CMDB テーブルの読み取りを持つ `cmdb_read` ロールが示されます。サインインが拒否された場合も同じ表示になるため、ユーザー名とパスワードも確認してください。
+
+このテストは、ほかのテーブルを読み取りません。ServiceNow があるテーブルを拒否した場合やインスタンスにそのテーブルがない場合も、ロードは完了します。次のロードの後、**CFM-Accounting - Close and assurance** ダッシュボードの準備状況チェックに、どのテーブルが拒否されたか、何がロードされなかったかが表示されます。
+
+| 拒否された、または存在しないテーブル | ロードされない内容 |
+|---|---|
+| `cmdb_ci_business_app` | ビジネスアプリケーション。アプリケーションはサービスになります。 |
+| `cmdb_ci_service_auto` | アプリケーションサービス。 |
+| `cmdb_ci_service` | ビジネスサービス。 |
+| `cmdb_rel_ci` | 各サービスがどのビジネスアプリケーションに属するか、および各アプリケーションの実行基盤。 |
+| `cmdb_ci_vm_object` | クラウドリソースのオブジェクト ID。ホスト名のみでクラウド請求と照合されます。 |
+| `incident`、`sc_req_item`、`change_request`、`problem` | その種類のチケットは集計されません。 |
+
+管理者に、統合ユーザーへそのテーブルの読み取りを付与してもらい、再度ロードしてください。
+
+準備状況チェックは、別のテーブルを介してのみ読み取られるテーブルへのアクセス拒否を報告しません。対象は `cmdb_ci`、`cmdb_ci_server`、`cmdb_ci_db_instance`、`sys_user`、`sys_user_group`、`cmn_cost_center` です。これらの読み取り権限がない場合、部門、解決グループ、リソース名は注意の表示なしに空欄のまま届きます。
+
+## Data Foundation が読み取る内容
+
+| モデルのテーブル | ServiceNow から保持する内容 |
+|---|---|
+| `cfm_application` | ビジネスアプリケーション、アプリケーションサービス、ビジネスサービス。それぞれに親アプリケーション、部門、ビジネスオーナーと IT オーナーのコストセンター、ライフサイクル、重要度、およびビジネスアプリケーションの場合はインストールタイプが付きます。アプリケーションのコードはその番号で、番号がない場合は `sys_id` です。 |
+| `cfm_application_resource` | アプリケーションが実行されるサーバー、データベースインスタンス、クラウドリソース。クラウドリソースの ID は、AWS ARN や Azure リソースパスなどのクラウドオブジェクト ID で、そのまま保持されます。それ以外のリソースの ID は FQDN または名前です。すべての ID は、クラウド請求のリソース ID と比較できるよう、前後の空白を除いて小文字にします。 |
+| `cfm_ticket_volume` | 起票されたインシデント、リクエスト、変更、問題を、起票月、アプリケーション、依頼者のコストセンター、解決グループ、優先度別に集計し、クローズされた件数と作業時間を付けたもの。作業時間は、記録された作業時間、または作業時間のないインシデントではそのビジネス解決時間です。チケットはそのビジネスサービスに、ない場合は構成アイテムに計上されます。 |
+
+準備状況チェック **Every application of the CMDB known** は、チケットまたはアプリケーションリソースが、インベントリにないアプリケーションを指している場合、またはアプリケーションが、部門リストにない部門を指している場合に注意を出します。[準備状況チェック](/ja/guides/projects/data-foundation/#準備状況チェック)を参照してください。
+
+## 関連項目
+
+- [Data Foundation](/ja/guides/projects/data-foundation/)
+- [Data Foundation 向け Google Cloud 請求アクセス](/ja/guides/connections/google-cloud-billing-access-for-data-foundation/)

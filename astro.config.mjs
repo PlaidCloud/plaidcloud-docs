@@ -333,6 +333,8 @@ export default defineConfig({
 										'guides/connections/xero-access-for-data-foundation',
 										'guides/connections/workday-access-for-data-foundation',
 										'guides/connections/salesforce-access-for-data-foundation',
+										'guides/connections/servicenow-access-for-data-foundation',
+										'guides/connections/google-cloud-billing-access-for-data-foundation',
 									],
 								},
 								{
