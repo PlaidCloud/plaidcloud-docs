@@ -16,6 +16,7 @@ Etapas de fluxo de trabalho para operar em arquivos armazenados em contas de doc
 - [Delete document file](/pt-br/reference/workflow-steps/document/delete-document-file/) · [Delete document directory](/pt-br/reference/workflow-steps/document/delete-document-directory/)
 - [Listagem de diretório](/pt-br/reference/workflow-steps/document/directory-listing/) — grava uma tabela com os arquivos de uma pasta
 - [Update Excel cells](/pt-br/reference/workflow-steps/document/document-excel-update/) — grava valores em células escolhidas de uma pasta de trabalho, ou as formata
+- [Atualizar pasta de trabalho do PlaidXL](/pt-br/reference/workflow-steps/document/refresh-plaidxl-workbook/) — atualiza as tabelas e células de uma pasta de trabalho do PlaidXL em uma cópia, sem abrir o Excel
 - [Fix file extension](/pt-br/reference/workflow-steps/document/fix-file-extension/)
 - [Rename document file](/pt-br/reference/workflow-steps/document/rename-document-file/) · [Rename document directory](/pt-br/reference/workflow-steps/document/rename-document-directory/)
 

@@ -16,6 +16,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 - [Delete Document File 단계](/ko/reference/workflow-steps/document/delete-document-file/) · [Delete Document Directory 단계](/ko/reference/workflow-steps/document/delete-document-directory/)
 - [디렉터리 목록](/ko/reference/workflow-steps/document/directory-listing/) — 폴더에 있는 파일의 테이블을 작성합니다
 - [Update Excel Cells 단계](/ko/reference/workflow-steps/document/document-excel-update/) — 통합 문서의 지정한 셀에 값을 기록하거나 서식을 지정합니다
+- [PlaidXL 통합 문서 새로 고침](/ko/reference/workflow-steps/document/refresh-plaidxl-workbook/) — Excel을 열지 않고 PlaidXL 통합 문서의 테이블과 셀을 사본으로 새로 고칩니다
 - [Fix File Extension 단계](/ko/reference/workflow-steps/document/fix-file-extension/)
 - [Rename Document File 단계](/ko/reference/workflow-steps/document/rename-document-file/) · [Rename Document Directory 단계](/ko/reference/workflow-steps/document/rename-document-directory/)
 

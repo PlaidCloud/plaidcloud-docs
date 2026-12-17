@@ -16,6 +16,7 @@ Workflow-Schritte für die Bearbeitung von Dateien, die in Dokumentenkonten gesp
 - [Delete document file](/de/reference/workflow-steps/document/delete-document-file/) · [Delete document directory](/de/reference/workflow-steps/document/delete-document-directory/)
 - [Verzeichnisliste](/de/reference/workflow-steps/document/directory-listing/) – schreibt eine Tabelle mit den Dateien eines Ordners
 - [Update Excel cells](/de/reference/workflow-steps/document/document-excel-update/) – schreibt Werte in ausgewählte Zellen einer Arbeitsmappe oder formatiert sie
+- [PlaidXL-Arbeitsmappe aktualisieren](/de/reference/workflow-steps/document/refresh-plaidxl-workbook/) – aktualisiert die Tabellen und Zellen einer PlaidXL-Arbeitsmappe in einer Kopie, ohne Excel zu öffnen
 - [Fix file extension](/de/reference/workflow-steps/document/fix-file-extension/)
 - [Rename document file](/de/reference/workflow-steps/document/rename-document-file/) · [Rename document directory](/de/reference/workflow-steps/document/rename-document-directory/)
 

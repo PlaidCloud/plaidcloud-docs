@@ -79,6 +79,18 @@ Durante **Refresh all tables**, quer seja a partir do painel, da faixa de opçõ
 
 **Cancelar** deixa o livro como estava antes da atualização: os dados de uma tabela só são substituídos quando todas as suas linhas tiverem chegado. Interrompe a consulta no PlaidCloud nas tabelas StarRocks, Databend e Snowflake; noutros motores, o PlaidXL deixa de esperar, mas a consulta pode continuar a ser executada no PlaidCloud. O cálculo do Excel fica em pausa enquanto os dados são escritos e é executado uma vez no fim.
 
+Uma tabela cujas linhas editou manualmente e não guardou é ignorada uma vez por uma atualização, com o motivo **tem edições não guardadas no PlaidCloud: guarde-as ou atualize novamente para as substituir**. A atualização seguinte substitui as suas edições.
+
+### As células alteradas ficam amarelas
+
+Depois de **Refresh this sheet**, **Refresh selection** ou de uma atualização em direto recalcular as fórmulas PlaidXL, as células cujo valor mudou ficam sombreadas a amarelo durante cinco segundos, até 500 células, e depois recuperam o seu próprio preenchimento. Uma célula com preenchimento em padrão não é sombreada. **Refresh all tables** não recalcula nenhuma fórmula, pelo que sombreia apenas as células cujas respostas mudam enquanto decorre.
+
+### Atualizações em direto
+
+Enquanto o painel de tarefas está aberto, o PlaidXL deteta quando outra pessoa escreve numa tabela que este livro obteve, nas tabelas cujas alterações o PlaidCloud acompanha, verificadas aproximadamente a cada 30 segundos. As fórmulas PlaidXL que nomeiam essa tabela, como `PLAIDXL.REPR.TABLE_REPR("Sales")`, recalculam-se sozinhas, e uma mensagem indica quantas células foram recalculadas. Uma fórmula que lê o nome da tabela a partir de outra célula não se recalcula sozinha. O recálculo limpa o histórico de anulação do Excel, tal como **Recalculate PlaidXL formulas**. As tabelas obtidas não são atualizadas sozinhas: atualize-as quando quiser as novas linhas.
+
+Para atualizar um livro armazenado sem abrir o Excel, utilize o passo de fluxo de trabalho [Atualizar livro PlaidXL](/pt-pt/reference/workflow-steps/document/refresh-plaidxl-workbook/).
+
 ### O que uma atualização mantém
 
 Uma tabela é atualizada para a mesma Tabela do Excel, onde quer que esteja agora — uma tabela obtida para **Current selection** é atualizada nas suas próprias células, na sua própria folha, mesmo depois de mover ou mudar o nome da Tabela do Excel. A Tabela cresce ou diminui para se ajustar aos novos dados, e as linhas e colunas que sobram de uma obtenção anterior maior são limpas.
@@ -117,9 +129,20 @@ Uma tabela que obteve para o livro pode ser guardada de volta, substituindo as l
 1. Vá para a folha de cálculo que contém a tabela obtida. Em **On this sheet**, o painel de tarefas lista cada tabela obtida para essa folha. Se não houver nenhuma, o painel indica que deve primeiro obter lá uma tabela.
 2. Clique em **Save to PlaidCloud** junto à tabela ou clique em **Save sheet to PlaidCloud...** no grupo **Escrita** da faixa de opções (**Ctrl+Alt+Shift+W** ou **⌘⌥⇧W** no Mac) para guardar todas as tabelas da folha.
 
-A gravação é imediata, sem confirmação. A mensagem indica quantas linhas foram guardadas, assinala o que deve saber e oferece **Anular**.
+A gravação é imediata, sem confirmação, exceto nos dois casos descritos em [A gravação avisa primeiro](#a-gravação-avisa-primeiro). A mensagem indica quantas linhas foram guardadas, assinala o que deve saber e oferece **Anular**.
+
+Enquanto uma gravação decorre, uma mensagem mostra a respetiva fase (a enviar e, depois, a gravar) com um botão **Cancelar**. A folha é enviada por partes e nada é escrito até chegar toda, pelo que, se a ligação cair enquanto a folha está a ser enviada, nada é guardado e a mensagem pede que guarde novamente. Se cair durante a escrita, a mensagem pede que atualize a folha para ver o que foi guardado. **Cancelar** funciona enquanto a folha ainda está a ser enviada; depois de a escrita começar, a mensagem indica que já não pode ser cancelada.
 
 O PlaidXL lê a linha de cabeçalho da tabela e as linhas abaixo dela. O cabeçalho tem de continuar a corresponder às colunas que obteve, e os valores são convertidos para o tipo de dados de cada coluna. Se um valor não puder ser convertido, nada é escrito e são listadas as linhas que falharam. As definições das colunas no PlaidCloud mantêm-se como estão.
+
+### A gravação avisa primeiro
+
+**Guardar no PlaidCloud** não escreve nada, e explica porquê, em dois casos. Clique novamente em **Guardar no PlaidCloud** para guardar mesmo assim.
+
+- A tabela mudou no PlaidCloud desde que a obteve, pelo que outra pessoa pode ter guardado. Guardar novamente substitui essas alterações, e a mensagem indica-o; atualizar mostra-as, mas substitui as suas edições.
+- Células de uma coluna de dimensão contêm valores que não são membros de nível mais baixo da dimensão. A mensagem indica as células e a respetiva dimensão. Corrija-as ou adicione-as à dimensão, ou guarde novamente para as guardar tal como estão. Um valor que guardou apesar do aviso não volta a ser indicado, a menos que mude, e atualizar a tabela, ou uma gravação de outra pessoa, faz com que o aviso volte a indicar todas essas células.
+
+Depois de obter uma tabela, cada coluna associada a uma dimensão recebe uma lista pendente dos membros de nível mais baixo da dimensão, nas versões do Excel que o suportam. Pode continuar a escrever outro valor, e o Excel avisa "Não é um membro de" e o nome da dimensão. Uma coluna com validação de dados própria mantém-na. Uma dimensão muito grande não recebe lista pendente, e a gravação continua a avisar. Um valor que é uma agregação, e não um membro de nível mais baixo, também é avisado.
 
 ### O que é guardado
 
@@ -127,7 +150,7 @@ O PlaidXL lê a linha de cabeçalho da tabela e as linhas abaixo dela. O cabeça
 - Um número escrito com vírgula, como `1,5`, não é lido como 15. Um número inteiro demasiado grande para a coluna é assinalado na respetiva linha, e a data 29 de fevereiro de 1900, que o Excel inventa, é recusada.
 - As linhas vazias dentro das linhas obtidas são ignoradas. Abaixo delas, a tabela termina na primeira linha vazia; as linhas mais abaixo não são guardadas, e a mensagem indica-as.
 - As colunas que não obteve são esvaziadas no PlaidCloud, e a mensagem indica-as.
-- Se a tabela tiver mudado no PlaidCloud depois de a obter, a sua gravação substitui-a e a mensagem indica-o. O ponto de restauro mantém o que lá estava.
+- Se guardou apesar de um aviso de que a tabela mudou no PlaidCloud depois de a obter, a sua gravação substitui-a e a mensagem indica-o. O ponto de restauro mantém o que lá estava.
 - Se guardou uma folha de deteção em profundidade e os membros sob os respetivos nós mudaram desde que a obteve, nada é escrito: a mensagem indica **Retrieve again before saving.** Obter ou atualizar substitui a folha, pelo que deve copiar primeiro as edições que ainda não guardou.
 
 ### Gravações que substituem apenas algumas linhas

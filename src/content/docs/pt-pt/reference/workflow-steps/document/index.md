@@ -16,6 +16,7 @@ Passos de fluxo de trabalho para operar sobre ficheiros guardados em contas de d
 - [Delete document file](/pt-pt/reference/workflow-steps/document/delete-document-file/) · [Delete document directory](/pt-pt/reference/workflow-steps/document/delete-document-directory/)
 - [Listagem de diretório](/pt-pt/reference/workflow-steps/document/directory-listing/) — escreve uma tabela com os ficheiros de uma pasta
 - [Update Excel cells](/pt-pt/reference/workflow-steps/document/document-excel-update/) — escreve valores em células escolhidas de um livro, ou formata-as
+- [Atualizar livro PlaidXL](/pt-pt/reference/workflow-steps/document/refresh-plaidxl-workbook/) — atualiza as tabelas e as células de um livro PlaidXL para uma cópia, sem abrir o Excel
 - [Fix file extension](/pt-pt/reference/workflow-steps/document/fix-file-extension/)
 - [Rename document file](/pt-pt/reference/workflow-steps/document/rename-document-file/) · [Rename document directory](/pt-pt/reference/workflow-steps/document/rename-document-directory/)
 

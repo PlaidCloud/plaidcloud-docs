@@ -1,0 +1,51 @@
+---
+title: Actualiser le classeur PlaidXL
+description: Actualisez les tables et les cellules PlaidXL d'un classeur Excel stocké dans une étape de workflow, sans ouvrir Excel, et écrivez la copie actualisée dans un autre fichier.
+sidebar:
+  order: 19.6
+editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/document/refresh-plaidxl-workbook.mdx
+---
+
+## Description
+
+L'étape **Document : actualiser le classeur PlaidXL** actualise un classeur que [PlaidXL](/fr/reference/cli/plaidxl/) a rempli avec des données PlaidCloud, afin qu'un workflow planifié puisse tenir un rapport à jour sans que personne n'ouvre Excel. Elle actualise les tables récupérées dans le classeur ainsi que ses cellules PlaidXL, et écrit le résultat dans une copie. L'original n'est jamais modifié.
+
+Le formulaire de l'étape comporte un seul groupe, **Classeur** :
+
+- **Classeur** (`source`) — le classeur `.xlsx` ou `.xlsm` stocké à actualiser. Un classeur absent n'est jamais une erreur : l'étape ne fait rien et se termine par un avertissement indiquant le chemin.
+- **Écrire la copie actualisée dans** (`output_file`) — un fichier différent du même type. Rien n'est écrit si l'actualisation d'une table ou d'une cellule échoue.
+- **Un fichier qui existe déjà** (`if_exists`) — **L'écraser** (`overwrite`, la valeur par défaut) remplace une copie déjà présente, et **Faire échouer l'étape sans rien écrire** (`fail`) arrête l'étape.
+
+Un espace de travail qui n'a pas de service PlaidXL propre utilise le service PlaidXL partagé de son environnement PlaidCloud.
+
+L'étape lit PlaidCloud en tant que projet dans lequel elle s'exécute, et les paramètres PlaidXL propres au classeur déterminent les tables de ce projet qu'elle lit. Toute personne qui peut modifier le classeur peut le faire pointer vers une autre table du projet, ou supprimer le filtre d'une table : ne faites donc pointer l'étape que vers un classeur dont les personnes qui le modifient peuvent lire toutes les tables du projet.
+
+## Ce qui interrompt l'exécution
+
+L'étape se termine par une erreur, sans écrire de copie, lorsque :
+
+- L'actualisation d'une table ou d'une cellule échoue. L'erreur nomme les tables et les cellules en échec.
+- L'actualisation ne se termine pas dans les 300 secondes de l'étape, moins 20 secondes réservées à l'écriture de la copie. Relancez-la, ou scindez le classeur.
+- Le classeur dépasse 256 Mo.
+- Le classeur et le fichier de sortie sont le même fichier, ou ils ne sont pas tous deux `.xlsx` ou tous deux `.xlsm`.
+- L'espace de travail n'a pas de service PlaidXL propre et le service partagé est introuvable, le service PlaidXL de l'espace de travail est antérieur à cette étape, ou les identifiants du projet pour l'appeler sont introuvables.
+- PlaidXL refuse l'actualisation, l'appel échoue ou est interrompu, ou il répond autre chose qu'un résultat d'actualisation. L'erreur en donne la raison.
+- **Un fichier qui existe déjà** est **Faire échouer l'étape sans rien écrire** et le fichier de sortie est déjà présent.
+
+## Ce qui est ignoré
+
+La copie est tout de même écrite, et l'étape se termine par un avertissement qui énumère les tables ignorées et compte les cellules et les dimensions ignorées, qui conservent encore leurs anciennes valeurs :
+
+- Une table qui ne peut pas être actualisée de cette façon, par exemple une table avec des colonnes que vous avez ajoutées, ou une table dont la table Excel a été déplacée, renommée ou convertie en plage. Actualisez-la dans Excel.
+- Une table récupérée dans un autre espace de travail, une table dont les paramètres PlaidXL dans le classeur sont endommagés, et une table dont les lignes ne peuvent pas être placées parce que quelque chose d'autre les gêne. Récupérez de nouveau les deux premières dans Excel.
+- Une table récupérée depuis un autre projet, ou filtrée uniquement par un filtre SQL que vous avez saisi, et une table dont le filtre nomme trop de colonnes ou de valeurs.
+- Une cellule PlaidXL qui lit une formule Excel dont l'actualisation modifie les entrées, car seul Excel recalcule cette formule. L'avertissement compte aussi les cellules qui lisent une formule que PlaidXL ne peut pas retracer, comme une formule qui utilise `INDIRECT` ou `OFFSET`, et qui peuvent contenir d'anciennes valeurs jusqu'à ce qu'Excel recalcule la copie.
+- Un appel PlaidXL qui lit plus de cellules que ce qu'un appel autorise, un appel PlaidXL à l'intérieur d'une autre formule, un appel dont les arguments ne sont ni du texte, ni des nombres, ni des références de cellule, ni des appels `REPR`, un appel dans une référence circulaire, et un appel dont le résultat a changé de taille.
+- Les dimensions, et les fonctions PlaidXL qui listent des membres ou des tables, comme `PLAIDXL.DRILL` : les cellules qui les lisent utilisent les membres que le classeur affiche.
+
+Excel recalcule les autres formules à l'ouverture de la copie. Un classeur sans table PlaidXL est copié tel quel, avec un avertissement.
+
+## Voir aussi
+
+- [Étapes Document](/fr/reference/workflow-steps/document/)
+- [Actualiser les tables](/fr/reference/cli/plaidxl/retrieve/#actualiser-toutes-les-tables) — actualiser depuis le volet des tâches

@@ -10,7 +10,7 @@ O PlaidXL é o suplemento do PlaidCloud para o Microsoft Excel. Liga um livro à
 
 Pode trabalhar com o PlaidXL de três formas, e a maioria dos livros utiliza todas:
 
-- **O painel de tarefas** — navegue pelos seus projetos, escolha uma tabela ou dimensão, escolha colunas e filtros e obtenha os dados para uma folha de cálculo. Atualizar mantém-nos atuais, e **Save to PlaidCloud** escreve de volta uma tabela editada. Outros separadores criam uma fórmula ou um relatório completo por si, explicam de onde vem um número e permitem perguntar ao Weave por palavras suas.
+- **O painel de tarefas** — navegue pelos seus projetos, escolha uma tabela ou dimensão, escolha colunas e filtros e obtenha os dados para uma folha de cálculo. Atualizar mantém-nos atuais, e **Guardar no PlaidCloud** escreve de volta uma tabela editada. Outros separadores criam uma fórmula ou um relatório completo por si, explicam de onde vem um número e permitem perguntar ao Weave por palavras suas. O texto do painel segue o idioma de apresentação do Office: inglês, alemão, espanhol, francês, português do Brasil e europeu, polaco, japonês, coreano e chinês. Qualquer outro idioma mostra inglês.
 - **Funções personalizadas** — fórmulas como `=PLAIDXL.TABLE.GET_TABLE("Sales")`, `=PLAIDXL.CELL(...)` e `=PLAIDXL.METRIC("Net Revenue")` que leem dados do PlaidCloud diretamente para as células. Utilize-as para listar tabelas e dimensões, dispor uma hierarquia, calcular valores agregados para um relatório e ler indicadores governados.
 - **A faixa de opções e o menu de contexto** — detalhe uma dimensão a partir de qualquer célula, escolha membros, atualize, explique um número ou mostre as linhas por trás dele, com um atalho de teclado para cada um.
 

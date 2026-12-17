@@ -10,7 +10,7 @@ PlaidXL to dodatek PlaidCloud do programu Microsoft Excel. Łączy skoroszyt z T
 
 Z PlaidXL możesz pracować na trzy sposoby, a większość skoroszytów korzysta ze wszystkich:
 
-- **Okienko zadań** — przeglądaj projekty, wybierz tabelę lub wymiar, wskaż kolumny i filtry oraz pobierz dane do arkusza. Odświeżanie utrzymuje je aktualne, a **Save to PlaidCloud** zapisuje edytowaną tabelę z powrotem. Pozostałe karty budują za Ciebie formułę lub cały raport, wyjaśniają, skąd pochodzi liczba, i pozwalają zadać pytanie Weave zwykłymi słowami.
+- **Okienko zadań** — przeglądaj projekty, wybierz tabelę lub wymiar, wskaż kolumny i filtry oraz pobierz dane do arkusza. Odświeżanie utrzymuje je aktualne, a **Zapisz w PlaidCloud** zapisuje edytowaną tabelę z powrotem. Pozostałe karty budują za Ciebie formułę lub cały raport, wyjaśniają, skąd pochodzi liczba, i pozwalają zadać pytanie Weave zwykłymi słowami. Tekst okienka podąża za językiem wyświetlania pakietu Office: angielski, niemiecki, hiszpański, francuski, portugalski brazylijski i europejski, polski, japoński, koreański i chiński. Każdy inny język wyświetla angielski.
 - **Funkcje niestandardowe** — formuły takie jak `=PLAIDXL.TABLE.GET_TABLE("Sales")`, `=PLAIDXL.CELL(...)` i `=PLAIDXL.METRIC("Net Revenue")` odczytują dane PlaidCloud bezpośrednio do komórek. Używaj ich do wyświetlania list tabel i wymiarów, układania hierarchii, obliczania zagregowanych wartości do raportu i odczytywania zarządzanych metryk.
 - **Wstążka i menu prawego przycisku myszy** — drąż wymiar z dowolnej komórki, wybieraj elementy, odświeżaj, wyjaśniaj liczbę lub pokaż wiersze, na których się opiera, ze skrótem klawiszowym dla każdej z tych czynności.
 

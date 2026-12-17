@@ -9,7 +9,7 @@ PlaidXL is the PlaidCloud add-in for Microsoft Excel. It connects a workbook to 
 
 You can work with PlaidXL in three ways, and most workbooks use all of them:
 
-- **The task pane** — browse your projects, pick a table or dimension, choose columns and filters, and retrieve the data into a worksheet. Refresh keeps it current, and **Save to PlaidCloud** writes an edited table back. Other tabs build a formula or a whole report for you, explain where a number comes from, and let you ask Weave in plain words.
+- **The task pane** — browse your projects, pick a table or dimension, choose columns and filters, and retrieve the data into a worksheet. Refresh keeps it current, and **Save to PlaidCloud** writes an edited table back. Other tabs build a formula or a whole report for you, explain where a number comes from, and let you ask Weave in plain words. The pane's text follows Office's display language: English, German, Spanish, French, Brazilian and European Portuguese, Polish, Japanese, Korean and Chinese. Any other language shows English.
 - **Custom functions** — formulas such as `=PLAIDXL.TABLE.GET_TABLE("Sales")`, `=PLAIDXL.CELL(...)` and `=PLAIDXL.METRIC("Net Revenue")` that read PlaidCloud data straight into cells. Use them to list tables and dimensions, lay out a hierarchy, calculate rolled-up values for a report, and read governed metrics.
 - **The ribbon and the right-click menu** — drill a dimension from any cell, pick members, refresh, explain a number or show the rows behind it, with a keyboard shortcut for each.
 

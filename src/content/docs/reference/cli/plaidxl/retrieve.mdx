@@ -78,6 +78,18 @@ During **Refresh all tables**, whether from the pane, the ribbon or Weave's refr
 
 **Cancel** leaves the workbook as it was before the refresh: a table's data is replaced only once all of its rows have arrived. It stops the query in PlaidCloud on StarRocks, Databend and Snowflake tables; on other engines, PlaidXL stops waiting but the query may go on running in PlaidCloud. Excel's calculation is paused while the data is written, and runs once at the end.
 
+A table whose rows you edited by hand and haven't saved is skipped once by a refresh, with the reason **it has edits not saved to PlaidCloud: save them, or refresh again to replace them**. The next refresh replaces your edits.
+
+### Changed Cells Turn Yellow
+
+After **Refresh this sheet**, **Refresh selection** or a live update recalculates PlaidXL formulas, the cells whose value changed are shaded yellow for five seconds, up to 500 cells, and then get their own fill back. A cell with a patterned fill isn't shaded. **Refresh all tables** recalculates no formulas, so it shades only the cells whose answers change while it runs.
+
+### Live Updates
+
+While the task pane is open, PlaidXL hears when someone else writes to a table this workbook retrieved, for tables whose changes PlaidCloud tracks, checked about every 30 seconds. The PlaidXL formulas that name that table, such as `PLAIDXL.REPR.TABLE_REPR("Sales")`, recalculate on their own, and a message says how many cells were recalculated. A formula that reads the table's name from another cell doesn't recalculate on its own. Recalculating clears Excel's undo history, as **Recalculate PlaidXL formulas** does. Retrieved tables aren't refreshed on their own: refresh them when you want the new rows.
+
+To refresh a stored workbook without opening Excel, use the [Refresh PlaidXL Workbook](/reference/workflow-steps/document/refresh-plaidxl-workbook/) workflow step.
+
 ### What a Refresh Keeps
 
 A table refreshes into the same Excel Table, wherever it is now — a table retrieved to **Current selection** refreshes in its own cells on its own sheet, even after you move or rename the Excel Table. The Table grows or shrinks to fit the new data, and rows and columns left over from a bigger earlier pull are cleared.
@@ -116,9 +128,20 @@ A table you retrieved into the workbook can be saved back, replacing the PlaidCl
 1. Go to the worksheet that holds the retrieved table. Under **On this sheet**, the task pane lists each table retrieved into it. If there's none, the pane says to retrieve a table there first.
 2. Click **Save to PlaidCloud** next to the table, or click **Save sheet to PlaidCloud...** in the **Write** group of the ribbon (**Ctrl+Alt+Shift+W**, or **⌘⌥⇧W** on Mac) to save every table on the sheet.
 
-The save happens straight away, without a confirmation. The message says how many rows were saved, notes anything you should know, and offers **Undo**.
+The save happens straight away, without a confirmation, except in the two cases under [Save Warns First](#save-warns-first). The message says how many rows were saved, notes anything you should know, and offers **Undo**.
+
+While a save runs, a message shows its stage (sending, then writing) with a **Cancel** button. The sheet is sent in pieces, and nothing is written until all of it has arrived, so if the connection drops while the sheet is being sent, nothing is saved and the message asks you to save again. If it drops during the write, the message asks you to refresh the sheet to see what was saved. **Cancel** works while the sheet is still being sent; once the write starts, the message says it can't be canceled now.
 
 PlaidXL reads the table's header row and the rows below it. The header must still match the columns you retrieved, and values are converted to each column's data type. If a value can't be converted, nothing is written and the rows that failed are listed. The column definitions in PlaidCloud stay as they are.
+
+### Save Warns First
+
+**Save to PlaidCloud** writes nothing, and says why, in two cases. Click **Save to PlaidCloud** again to save anyway.
+
+- The table changed in PlaidCloud since you retrieved it, so someone else may have saved. Saving again saves over those changes, and the message says so; refreshing shows them but replaces your edits.
+- Cells in a dimension column hold values that aren't lowest-level members of the dimension. The message names the cells and their dimension. Correct them or add them to the dimension, or save again to save them as they are. A value you saved past isn't named again unless it changes, and refreshing the table, or a save by someone else, makes the warning name every such cell again.
+
+After you retrieve a table, each column bound to a dimension gets a dropdown of the dimension's lowest-level members, in versions of Excel that support it. You can still type another value, and Excel warns "Not a member of" and the dimension's name. A column with data validation of your own keeps it. A very large dimension gets no dropdown, and Save still warns. A value that is a rollup, not a lowest-level member, is warned about too.
 
 ### What Gets Saved
 
@@ -126,7 +149,7 @@ PlaidXL reads the table's header row and the rows below it. The header must stil
 - A number written with a comma, such as `1,5`, isn't read as 15. A whole number too large for the column is reported against its row, and the date 29 February 1900, which Excel invents, is refused.
 - Empty rows inside the retrieved rows are skipped. Below them, the table ends at the first empty row; rows further down aren't saved, and the message names them.
 - Columns you didn't retrieve are emptied in PlaidCloud, and the message names them.
-- If the table changed in PlaidCloud after you retrieved it, your save replaces it and the message says so. The restore point keeps what was there.
+- If you saved past a warning that the table changed in PlaidCloud after you retrieved it, your save replaces it and the message says so. The restore point keeps what was there.
 - If you saved a drill-through sheet and the members under its nodes have changed since you retrieved it, nothing is written: the message says **Retrieve again before saving.** Retrieving or refreshing replaces the sheet, so copy any edits you haven't saved first.
 
 ### Saves That Replace Only Some Rows
