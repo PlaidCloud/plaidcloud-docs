@@ -1,0 +1,89 @@
+---
+title: Dostęp do ServiceNow dla Data Foundation
+description: Co administrator ServiceNow konfiguruje, aby PlaidCloud Data Foundation mogło odczytywać z ServiceNow Twój spis aplikacji (CMDB) i wolumeny zgłoszeń działu obsługi — użytkownik integracji tylko do odczytu — oraz co należy odesłać.
+sidebar:
+  label: Dostęp do ServiceNow dla Data Foundation
+editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/connections/servicenow-access-for-data-foundation.mdx
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+[Data Foundation](/pl/guides/projects/data-foundation/) łączy dane ze wszystkich podłączonych systemów w jeden Common Finance Model. ServiceNow to jeden z systemów, które odczytuje bezpośrednio. ServiceNow nie jest księgą: dostarcza spis aplikacji (CMDB), informacje o tym, na czym działa każda aplikacja, oraz wolumeny zgłoszeń działu obsługi, których Data Foundation używa do przypisania kosztów technologii do aplikacji. Ta strona jest przeznaczona dla administratora ServiceNow, który konfiguruje dostęp, oraz dla użytkownika PlaidCloud, który go o to prosi.
+
+PlaidCloud tylko odczytuje dane, przez interfejs REST Table API ServiceNow. Nie odczytuje treści zgłoszeń, imion i nazwisk osób ani adresów e-mail. Nikt nie wysyła hasła e-mailem.
+
+## Co konfiguruje administrator ServiceNow
+
+<Steps>
+
+1. **Utwórz użytkownika integracji** dla PlaidCloud, zaznacz **Web service access only** i nadaj mu hasło. PlaidCloud loguje się za pomocą tej nazwy użytkownika i hasła (HTTP Basic).
+
+2. **Nadaj temu użytkownikowi dostęp do odczytu, i tylko do odczytu,** do poniższych tabel: rola niestandardowa z listami ACL do odczytu dla każdej tabeli, rola `cmdb_read` dla tabel `cmdb_` oraz rola `snc_read_only`, która odmawia użytkownikowi każdego zapisu, na jaki pozwoliłaby jakakolwiek inna rola. Nie przyznawaj żadnej roli, która może zapisywać zgłoszenia.
+
+   | Tabela | Do czego PlaidCloud ją odczytuje |
+   |---|---|
+   | `cmdb_ci_business_app` | Aplikacje biznesowe. Instancja bez Application Portfolio Management ich nie ma, a PlaidCloud używa wtedy samych usług. |
+   | `cmdb_ci_service` i `cmdb_ci_service_auto` | Usługi biznesowe i usługi aplikacji. |
+   | `cmdb_rel_ci` | Która aplikacja do której należy i na czym każda działa. |
+   | `cmdb_ci`, `cmdb_ci_server` i `cmdb_ci_db_instance`, wraz z podklasami | Klasa każdej strony relacji oraz nazwa i FQDN każdego serwera, bazy danych i zasobu chmury, na którym działa aplikacja. |
+   | `cmdb_ci_vm_object` | Zasoby chmury, aby dopasować je do rachunku za chmurę. |
+   | `incident`, `sc_req_item`, `change_request` i `problem` | Zgłoszenia. |
+   | `sys_user`, `sys_user_group` i `cmn_cost_center` | Odczyt tylko kodu centrum kosztów i nazwy grupy: centrum kosztów osoby zgłaszającej i grupa rozwiązująca każdego zgłoszenia. |
+
+3. **Jeśli Twoja instancja ogranicza żądania REST** według użytkownika lub adresu IP, zezwól temu użytkownikowi i adresom PlaidCloud.
+
+</Steps>
+
+PlaidCloud odczytuje następujące pola: identyfikatory i numery rekordów; nazwy aplikacji i usług; nazwę, FQDN i klasę każdego serwera, bazy danych lub zasobu chmury, na którym działa aplikacja, oraz identyfikator obiektu zasobu chmury; nazwy grup przypisania; kody cyklu życia, stanu, krytyczności, priorytetu i typu instalacji; kody centrów kosztów; a także daty zgłoszeń, przepracowane godziny i biznesowy czas rozwiązania incydentu.
+
+## Zakończenie na linku konfiguracyjnym
+
+Za pomocą [linku konfiguracyjnego](/pl/guides/projects/data-foundation/#na-linku-konfiguracyjnym), który wysyła Ci użytkownik PlaidCloud, samodzielnie wpisujesz host instancji, użytkownika integracji i jego hasło, sprawdzasz je przyciskiem **Testuj połączenie** i klikasz **Zakończ konfigurację**. Nic nie jest wysyłane e-mailem. Użytkownikowi PlaidCloud prześlij jednostkę, do której należą zgłoszenia.
+
+## Co odesłać
+
+Bez linku konfiguracyjnego odpowiedz użytkownikowi PlaidCloud, podając wartości z lewej kolumny. Wprowadza je na stronie linku konfiguracyjnego, który otwiera samodzielnie, pod etykietą z prawej kolumny.
+
+| Administrator przesyła | Wprowadzane na linku konfiguracyjnym jako |
+|---|---|
+| Host instancji, na przykład `yourcompany.service-now.com`. Adres wklejony z przeglądarki jest w porządku: wszystko po hoście jest ignorowane. | **Instance host (for example acme.service-now.com)** |
+| Nazwa użytkownika integracji | **Integration user** |
+| Jego hasło, przez menedżera haseł, nie e-mailem | **Password** |
+
+W sekcji **Opcje**, w polu **Spółki**, wpisz jednostkę, w której liczone są zgłoszenia, tak jak nazywają ją jednostki Twojego projektu. Instancja ServiceNow nie ma jednostek do wylistowania, więc wpisujesz ją samodzielnie, a używana jest tylko pierwsza wpisana. Dwie instancje to dwa systemy.
+
+**Miesiące historii** ograniczają zgłoszenia: Data Foundation odczytuje te otwarte od początku historii. W sekcji **Ustawienia systemu** pole **Ticket types** wybiera, które z incydentów, żądań, zmian i problemów są liczone. Dopóki nie dokonasz wyboru, liczone są wszystkie cztery.
+
+## Sprawdź dostęp
+
+**Testuj połączenie**, na linku konfiguracyjnym lub na stronie projektu **Systemy**, loguje się i odczytuje jeden rekord usługi z `cmdb_ci_service`. Gdy ServiceNow odmawia odczytu, wynik na linku konfiguracyjnym brzmi **Nieczytelny**, a strona **Systemy** pokazuje **Brak uprawnienia** i wskazuje, o jaki dostęp poprosić: rola `cmdb_read` z odczytem tabel CMDB. Odrzucone logowanie jest pokazywane tak samo, więc sprawdź także nazwę użytkownika i hasło.
+
+Test nie odczytuje pozostałych tabel. Jeśli ServiceNow odmówi odczytu którejś z nich lub instancja jej nie ma, ładowanie mimo to się kończy. Po następnym ładowaniu sprawdzenia gotowości na pulpicie **CFM-Accounting - Close and assurance** wskażą, która tabela została odrzucona i czego brakuje:
+
+| Tabela odrzucona lub brakująca | Co nie jest ładowane |
+|---|---|
+| `cmdb_ci_business_app` | Aplikacje biznesowe. Aplikacjami są usługi. |
+| `cmdb_ci_service_auto` | Usługi aplikacji. |
+| `cmdb_ci_service` | Usługi biznesowe. |
+| `cmdb_rel_ci` | Do której aplikacji biznesowej należy każda usługa i na czym działa każda aplikacja. |
+| `cmdb_ci_vm_object` | Identyfikator obiektu zasobów chmury: są one dopasowywane do rachunku za chmurę wyłącznie według nazwy hosta. |
+| `incident`, `sc_req_item`, `change_request` lub `problem` | Zgłoszenia tego rodzaju nie są liczone. |
+
+Poproś administratora o nadanie użytkownikowi integracji odczytu tej tabeli i załaduj ponownie.
+
+Sprawdzenia gotowości nie zgłaszają odmowy dostępu do tabeli, która jest odczytywana tylko przez inną tabelę: `cmdb_ci`, `cmdb_ci_server`, `cmdb_ci_db_instance`, `sys_user`, `sys_user_group` i `cmn_cost_center`. Bez odczytu tych tabel nazwy działów, grup rozwiązujących i zasobów są puste, bez żadnego ostrzeżenia.
+
+## Co odczytuje Data Foundation
+
+| Tabela w modelu | Co zawiera z ServiceNow |
+|---|---|
+| `cfm_application` | Aplikacje biznesowe, usługi aplikacji i usługi biznesowe, każda z aplikacją nadrzędną, działem, centrami kosztów właściciela biznesowego i właściciela IT, cyklem życia, krytycznością oraz, dla aplikacji biznesowej, typem instalacji. Kodem aplikacji jest jej numer lub jej `sys_id`, gdy nie ma numeru. |
+| `cfm_application_resource` | Każdy serwer, instancja bazy danych lub zasób chmury, na którym działa aplikacja. Identyfikatorem zasobu chmury jest identyfikator jego obiektu w chmurze, taki jak ARN AWS lub ścieżka zasobu Azure, zachowany w całości; identyfikatorem każdego innego zasobu jest jego FQDN lub nazwa. Każdy identyfikator jest przycięty i zapisany małymi literami, tak jak porównywany jest identyfikator zasobu z rachunku za chmurę. |
+| `cfm_ticket_volume` | Otwarte incydenty, żądania, zmiany i problemy, według miesiąca otwarcia, aplikacji, centrum kosztów osoby zgłaszającej, grupy rozwiązującej i priorytetu, z liczbą zamkniętych i przepracowanymi godzinami: przepracowanym czasem lub, dla incydentu bez niego, jego biznesowym czasem rozwiązania. Zgłoszenie liczy się względem swojej usługi biznesowej lub, w przeciwnym razie, swojego elementu konfiguracji. |
+
+Sprawdzenie gotowości **Every application of the CMDB known** zgłasza ostrzeżenie, gdy zgłoszenie lub zasób aplikacji wskazuje aplikację, której brakuje w spisie, albo aplikacja wskazuje dział, którego brakuje na liście działów. Zobacz [Sprawdzenia gotowości](/pl/guides/projects/data-foundation/#sprawdzenia-gotowości).
+
+## Powiązane
+
+- [Data Foundation](/pl/guides/projects/data-foundation/)
+- [Dostęp do rozliczeń Google Cloud dla Data Foundation](/pl/guides/connections/google-cloud-billing-access-for-data-foundation/)

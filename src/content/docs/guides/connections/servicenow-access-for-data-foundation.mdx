@@ -1,0 +1,88 @@
+---
+title: ServiceNow Access for Data Foundation
+description: What a ServiceNow administrator sets up so PlaidCloud Data Foundation can read your application inventory (CMDB) and service desk ticket volumes from ServiceNow — a read-only integration user — and what to send back.
+sidebar:
+  label: ServiceNow Access for Data Foundation
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+[Data Foundation](/guides/projects/data-foundation/) brings data from every system you connect into one Common Finance Model. ServiceNow is one of the systems it reads directly. ServiceNow is not a ledger: it supplies the application inventory (the CMDB), what each application runs on, and service desk ticket volumes, which Data Foundation uses to put technology cost against applications. This page is for the ServiceNow administrator who sets up the access, and for the PlaidCloud user who asks them to.
+
+PlaidCloud only reads data, through ServiceNow's REST Table API. It reads no ticket text, no person's name and no email address. Nobody sends a password by email.
+
+## What the ServiceNow Administrator Sets Up
+
+<Steps>
+
+1. **Create an integration user** for PlaidCloud, tick **Web service access only**, and give it a password. PlaidCloud signs in with that user name and password (HTTP Basic).
+
+2. **Give that user read access, and only read access,** to the tables below: a custom role with read ACLs on each table, the role `cmdb_read` for the `cmdb_` tables, and the role `snc_read_only`, which refuses the user every write that any other role would allow. Grant no role that can write tickets.
+
+   | Table | What PlaidCloud reads it for |
+   |---|---|
+   | `cmdb_ci_business_app` | Business applications. An instance without Application Portfolio Management has none, and PlaidCloud then uses the services alone. |
+   | `cmdb_ci_service` and `cmdb_ci_service_auto` | Business services and application services. |
+   | `cmdb_rel_ci` | Which application belongs to which, and what each runs on. |
+   | `cmdb_ci`, `cmdb_ci_server` and `cmdb_ci_db_instance`, with their subclasses | The class of each side of a relationship, and the name and FQDN of each server, database and cloud resource an application runs on. |
+   | `cmdb_ci_vm_object` | Cloud resources, to match them with the cloud bill. |
+   | `incident`, `sc_req_item`, `change_request` and `problem` | The tickets. |
+   | `sys_user`, `sys_user_group` and `cmn_cost_center` | Read on the cost center code and the group name only: the cost center of the requester and the resolver group of each ticket. |
+
+3. **If your instance limits REST requests** by user or by IP address, allow this user and PlaidCloud's addresses.
+
+</Steps>
+
+The fields PlaidCloud reads are record ids and numbers; application and service names; the name, FQDN and class of each server, database or cloud resource an application runs on, and a cloud resource's object id; assignment group names; lifecycle, status, criticality, priority and install type codes; cost center codes; and ticket dates, hours worked and an incident's business resolve time.
+
+## Finish on the Setup Link
+
+With the [setup link](/guides/projects/data-foundation/#on-the-setup-link) the PlaidCloud user sends you, you enter the instance host, the integration user and its password yourself, check them with **Test connection** and click **Finish setup**. Nothing goes by email. Send the PlaidCloud user the entity the tickets belong to.
+
+## What to Send Back
+
+Without the setup link, reply to the PlaidCloud user with the values in the left column. They enter them on the page of a setup link they open themselves, under the label in the right column.
+
+| The administrator sends | Entered on the setup link as |
+|---|---|
+| The instance host, for example `yourcompany.service-now.com`. An address pasted from the browser is fine: anything after the host is ignored. | **Instance host (for example acme.service-now.com)** |
+| The integration user's name | **Integration user** |
+| Its password, through your password manager, not by email | **Password** |
+
+Under **Options**, **Companies**, enter the entity the tickets are counted in, as your project's entities name it. A ServiceNow instance has no entities to list, so you enter it, and only the first one you enter is used. Two instances are added as two systems.
+
+**Months of history** limits the tickets: Data Foundation reads those opened since the start of the history. Under **System settings**, **Ticket types** chooses which of incidents, requests, changes and problems are counted. All four are counted until you choose.
+
+## Check the Access
+
+**Test connection**, on the setup link or on the project's **Systems** page, signs in and reads one service record from `cmdb_ci_service`. When ServiceNow refuses it, the setup link's result reads **Not readable**, and the **Systems** page shows **Missing permission** and names the access to ask for: the `cmdb_read` role, with read on the CMDB tables. A refused sign-in shows the same way, so check the user name and password too.
+
+The test doesn't read the other tables. If ServiceNow refuses one, or the instance doesn't have it, the load still completes. After the next load, the readiness checks, on the **CFM-Accounting - Close and assurance** dashboard, say which table was refused and what is left out:
+
+| Table refused or missing | What isn't loaded |
+|---|---|
+| `cmdb_ci_business_app` | Business applications. The applications are the services. |
+| `cmdb_ci_service_auto` | Application services. |
+| `cmdb_ci_service` | Business services. |
+| `cmdb_rel_ci` | Which business application each service belongs to, and what each application runs on. |
+| `cmdb_ci_vm_object` | The object id of cloud resources: they are matched with the cloud bill by host name alone. |
+| `incident`, `sc_req_item`, `change_request` or `problem` | That kind of ticket isn't counted. |
+
+Ask the administrator to give the integration user read on the table and load again.
+
+The readiness checks don't report a refusal of a table that is only read through another table: `cmdb_ci`, `cmdb_ci_server`, `cmdb_ci_db_instance`, `sys_user`, `sys_user_group` and `cmn_cost_center`. Without read on them, department, resolver group and resource names arrive blank, with no caution.
+
+## What Data Foundation Reads
+
+| Table in the model | What it holds from ServiceNow |
+|---|---|
+| `cfm_application` | Business applications, application services and business services, each with its parent application, department, business and IT owner cost centers, life cycle, criticality and, for a business application, install type. An application's code is its number, or its `sys_id` when it has none. |
+| `cfm_application_resource` | Each server, database instance or cloud resource an application runs on. A cloud resource's id is its cloud object id, such as an AWS ARN or an Azure resource path, kept whole; any other resource's id is its FQDN or name. Every id is trimmed and in lower case, as the cloud bill's resource id is compared. |
+| `cfm_ticket_volume` | Incidents, requests, changes and problems opened, by month opened, application, the cost center of the requester, resolver group and priority, with how many are closed and the hours worked: the time worked, or for an incident without it, its business resolve time. A ticket counts against its business service, or else its configuration item. |
+
+The readiness check **Every application of the CMDB known** raises a caution when a ticket or an application resource names an application that is missing from the inventory, or an application names a department that is missing from the department list. See [Readiness Checks](/guides/projects/data-foundation/#readiness-checks).
+
+## Related
+
+- [Data Foundation](/guides/projects/data-foundation/)
+- [Google Cloud Billing Access for Data Foundation](/guides/connections/google-cloud-billing-access-for-data-foundation/)

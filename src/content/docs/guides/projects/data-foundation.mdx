@@ -162,7 +162,7 @@ Files supplement your ERP connection with data a system doesn't hold, such as cu
 
    For a file that is already in the document account, open **More ways to add files** and, under **Add a file already in the document account**, enter its path, for example `/foundation/budget.csv`, and click **Add file**.
 
-   To read a new file every month, use **Add every matching file in a folder**: enter the folder, choose whether the file names **contains**, **starts with**, **ends with**, **is exactly** or **matches (\* stands for anything)** what you enter, and click **Add files**. Files in folders inside it are not read.
+   To read a new file every month, use **Add every matching file in a folder**: enter the folder, choose whether the file names **contains**, **starts with**, **ends with**, **is exactly** or **matches (\* stands for anything)** what you enter, and click **Add files**. Files in folders inside it are not read, unless the matching files are only in its subfolders and you confirm them as `cfm_cloud_cost_line`, as a cloud export's period folders are.
 
 3. PlaidCloud reads the file and proposes a mapping:
 
@@ -461,6 +461,11 @@ These checks are raised only when they need attention, all under **Nothing lost 
 | **One source for each key** | No two sources provide the same months of a company unless you chose which counts. A fiscal calendar from a source that loads no ledger doesn't count against a ledger source's. |
 | **Hierarchies complete** | Every parent that a dimension names exists, and no member is its own parent or ancestor. A missing parent puts its children at the top of the hierarchy, and a loop stops that hierarchy loading. Totals are unaffected. |
 | **Months placed in the fiscal calendar** | Each entity's fiscal periods are calendar months, and every month of rows can be placed in one fiscal period. It is a caution when an entity's periods are not calendar months (4-4-5, 13 periods), or when a month's rows could be in more than one fiscal period or the fiscal calendar lacks the month. |
+| **Cloud bill agrees with AP** | Each cloud invoice's billed cost against the supplier invoice lines with its number. It is a caution when they differ or no line has the number, and not applicable for rows with no invoice number, such as Google Cloud's, and while no supplier invoice is loaded. |
+| **Every department and application of cloud cost known** | Per entity and month, the share of billed cloud cost that names a department or application missing from its list, with the code costing most. It is a caution. Cost with neither tag, such as tax or support, is only advice. |
+| **Each cloud export read once** | A cloud export read from files has no two runs of one billing account, sub-account and month counted together. It fails when two export runs' parts are both counted: set the export to overwrite its last run. |
+| **Every entity of cloud cost known** | Cloud cost names an entity in the entity master, directly or mapped to one in a **Code map** file. It is a caution, and isn't raised while the entity master is empty. |
+| **Every application of the CMDB known** | Every ticket and application resource names an application in the application inventory, and every application names a department in the department list. It is a caution. |
 
 Two setup checks are raised only when they need attention. One is raised when only one of the project variables `overhead_department` and `overhead_driver` is set, or no allocation driver matches `overhead_driver`, so the overhead allocation would do nothing: set both, or clear both to turn overhead allocation off. The other is raised when budget rows are loaded but none are in the **Budget version** of the project settings (the project variable `budget_version`), so the budget comparison would be empty.
 
@@ -788,6 +793,10 @@ The model also holds the sub-ledgers and their masters, filled by the systems th
 | `cfm_bank_balance` | Bank accounts and their month-end book balances. |
 | `cfm_inventory_movement` | Inventory movements: receipts, issues, production, transfers, adjustments and write-offs. |
 | `cfm_master_status` | Whether each account, customer, supplier, department, profit center and product can take a posting, by entity, and by site for products, as of the last load. `is_postable` is `1` when the source reports nothing that stops a posting to it, and otherwise `reason` says why: `blocked`, `deleted`, `locked`, `expired`, `not_yet_valid` or `inactive`. A master with no row wasn't reported by the source, which doesn't mean it can take a posting. SAP S/4HANA and SAP ECC fill it. |
+| `cfm_application` | Application and service inventory (CMDB): business applications, application services and business services, with parent, department, business and IT owner cost centers, life cycle, criticality and install type. ServiceNow fills it. |
+| `cfm_application_resource` | The servers, databases and cloud resources each application runs on. ServiceNow fills it. |
+| `cfm_cloud_cost_line` | Cloud cost and usage in FOCUS form, one row per FOCUS row, with billed, effective and list cost in the billing currency and in the reporting currency. It is detail of spend the ledger books as technology expense: never add it to the ledger. Google Cloud billing fills it, and a FOCUS export from any cloud can be added as a file. |
+| `cfm_ticket_volume` | Service desk tickets by month opened, ticket type, application, the cost center of the requester, resolver group and priority, with how many are opened and closed and the hours worked. ServiceNow fills it. |
 
 A table kept one copy per month end replaces the open month's copy at each load. The document tables carry a `counts` column: `1` for a row that counts, from the system that counts for its entity and month and from the book the project reports, and `0` for a row kept from another system or book. Reports and metrics read only the rows that count.
 

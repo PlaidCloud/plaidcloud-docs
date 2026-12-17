@@ -1,0 +1,70 @@
+---
+title: Google-Cloud-Billing-Zugriff für Data Foundation
+description: Was ein Google-Cloud-Administrator einrichtet, damit PlaidCloud Data Foundation Ihre Google-Cloud-Ausgaben aus dem FOCUS-Billing-Export in BigQuery lesen kann – ein schreibgeschütztes Dienstkonto – und was zurückzusenden ist.
+sidebar:
+  label: Google-Cloud-Billing-Zugriff für Data Foundation
+editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/connections/google-cloud-billing-access-for-data-foundation.mdx
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+[Data Foundation](/de/guides/projects/data-foundation/) führt die Daten aller Systeme, die Sie verbinden, in einem Common Finance Model zusammen. Google Cloud Billing ist eines der Systeme, die es direkt liest. Es ist kein Hauptbuch: Es liefert die Cloud-Kosten und die Nutzung, die Google in seinem FOCUS-Billing-Export führt, als Detail der Technologieausgaben, die Ihr Hauptbuch bucht. Addieren Sie sie nie zu den Beträgen des Hauptbuchs. Diese Seite richtet sich an den Google-Cloud-Administrator, der den Zugriff einrichtet, und an den PlaidCloud-Benutzer, der ihn darum bittet.
+
+PlaidCloud liest Daten nur, über eine BigQuery-Verbindung. Niemand schickt einen Dienstkonto-Schlüssel per E-Mail: Geben Sie ihn über Ihren Kennwort-Manager weiter.
+
+## Was der Google-Cloud-Administrator einrichtet
+
+<Steps>
+
+1. **Aktivieren Sie den FOCUS-Export.** Öffnen Sie in der Google-Cloud-Konsole **Billing > Billing export** und aktivieren Sie den FOCUS-Export in ein Projekt von Ihnen. Google schreibt Ihre Abrechnungsdaten dann in die Tabelle `gcp_billing_export_focus_<billing account id>` im Dataset `gcp_billing_immutable_<billing account id>_<location>`. Notieren Sie sich das Projekt, das Dataset und die Tabelle oder eine Ansicht von Ihnen darüber.
+
+2. **Erstellen Sie ein Dienstkonto** für PlaidCloud in einem Projekt von Ihnen und erstellen Sie dafür einen Schlüssel (JSON).
+
+3. **Geben Sie dem Dienstkonto Lesezugriff** auf das Projekt, das das Billing-Dataset enthält:
+
+   - **BigQuery Data Viewer** auf dem Billing-Dataset, damit es die FOCUS-Tabelle lesen kann, und auf dem Dataset Ihrer Ansicht, wenn die Ansicht in einem anderen Dataset liegt.
+   - **BigQuery Job User** auf dem Projekt, damit es den Lesevorgang ausführen kann.
+
+</Steps>
+
+## Auf dem Einrichtungslink abschließen
+
+Über den [Einrichtungslink](/de/guides/projects/data-foundation/#auf-dem-einrichtungslink), den der PlaidCloud-Benutzer Ihnen sendet, geben Sie das Projekt, das Dataset und den Dienstkonto-Schlüssel selbst ein, prüfen sie mit **Verbindung testen** und klicken auf **Einrichtung abschließen**. Nichts geht per E-Mail. Senden Sie dem PlaidCloud-Benutzer den Namen der FOCUS-Tabelle oder -Ansicht.
+
+## Was zurückzusenden ist
+
+Ohne den Einrichtungslink antworten Sie dem PlaidCloud-Benutzer mit den Werten in der linken Spalte. Die rechte Spalte nennt, wo er jeden davon eingibt.
+
+| Der Administrator sendet | Eingegeben in PlaidCloud als |
+|---|---|
+| Das Projekt, das das Billing-Dataset enthält | **Projekt**, in der BigQuery-Verbindung |
+| Das Billing-Dataset | **Dataset**, in der BigQuery-Verbindung |
+| Den Namen der FOCUS-Tabelle | **Tabelle**, in der BigQuery-Verbindung |
+| Den Dienstkonto-Schlüssel, über Ihren Kennwort-Manager, nicht per E-Mail | **Dienstkontoschlüssel (JSON)** in der BigQuery-Verbindung, **Service-account key (JSON)** auf dem Einrichtungslink |
+| Die FOCUS-Tabelle oder Ihre Ansicht darüber, als `project.dataset.table` | **FOCUS table or view (project.dataset.table)**, unter **Systemeinstellungen** |
+| Die Projekt-IDs der Google-Cloud-Projekte, deren Ausgaben geladen werden sollen, wenn nicht alle | **Gesellschaften**, unter **Optionen** |
+
+Unter **Optionen** nimmt **Gesellschaften** die Projekt-IDs von Google Cloud auf, die geladen werden sollen, von Hand eingegeben und durch Kommas getrennt: Lassen Sie das Feld leer, um jedes Projekt im Export zu laden. Jedes Projekt ist eine Entität. Eine Projekt-ID, die nicht in der Entitätsliste Ihres Projekts steht, wird daher von einer Bereitschaftsprüfung gemeldet, und Sie ordnen sie in einer Datei **Code-Zuordnung** einer Entität zu. Siehe [Entitätszuordnung](/de/guides/projects/data-foundation/#entitätszuordnung).
+
+**Monate Verlauf** legt fest, wie weit zurück die Abrechnungsperioden geladen werden, einschließlich des aktuellen Monats. Data Foundation liest nur die Spalten und Zeilen, die es braucht, aus der Tabelle oder Ansicht, die Sie nennen.
+
+## Zugriff prüfen
+
+**Verbindung testen**, auf dem Einrichtungslink oder auf der Seite **Systeme** des Projekts, prüft, dass die Verbindung ein Projekt nennt und einen wohlgeformten Dienstkonto-Schlüssel enthält. Es liest die Billing-Tabelle nicht, daher ist der erste Ladevorgang die eigentliche Prüfung: Ein Dienstkonto, das die Tabelle nicht lesen darf, lässt den Ladevorgang mit dem Zugriffsfehler von BigQuery fehlschlagen.
+
+Solange Google den Export nicht geschrieben hat, existieren die Tabelle oder ihr Dataset nicht, und ein falsch geschriebener Tabellenname führt zum selben Ergebnis. Der Ladevorgang endet dann ohne Cloud-Kostenzeilen, und danach melden die Bereitschaftsprüfungen auf dem Dashboard **CFM-Accounting - Close and assurance**, dass Google Cloud Billing keine Zeilen aus der Ansicht gelesen hat. Dasselbe passiert, wenn in den gewählten Verlauf und die gewählten Projekte keine Abrechnung fällt. Ist unter **Systemeinstellungen** keine Tabelle oder Ansicht benannt, weisen die Bereitschaftsprüfungen darauf hin.
+
+## Was Data Foundation liest
+
+Data Foundation lädt für jede Zeile des Exports eine Zeile von `cfm_cloud_cost_line`, in der Abrechnungswährung und, zum Monatsdurchschnittskurs umgerechnet, in der Berichtswährung. Verwenden Sie die Beträge in der Berichtswährung, um über Zeilen hinweg zu summieren.
+
+- **Abteilung und Anwendung** stammen aus den Tags jeder Kostenzeile, in der Spalte `x_Tags` von Google; die `x_Labels` von Google werden nicht gelesen. Der erste der folgenden vorhandenen Tag-Schlüssel gilt, unabhängig von der Groß- und Kleinschreibung. Für die Abteilung: `CostCenter`, `cost-center`, `cost_center` und `user:CostCenter`. Für die Anwendung: `Application`, `app`, `app-id`, `ApplicationId` und `user:Application`. Um andere Schlüssel zu verwenden, setzen Sie die Projektvariable `cfm_cloud_tag_keys`, die Einstellung, die die Bereitschaftsprüfungen `cloud_tag_keys` nennen, auf ein JSON-Objekt mit einer Liste von Schlüsseln für `department` und für `application`. Der nächste **Laden**-Vorgang verwendet sie.
+- **Was der Export von Google nicht enthält**, wird leer geladen: den Rechnungsaussteller und die Rechnungsnummer, den Namen des Abrechnungskontos, die Abrechnungshäufigkeit, die Servicekategorie, den Ressourcentyp sowie die ID und den Typ des Commitment-Rabatts. Ohne Rechnungsnummer ist die Bereitschaftsprüfung **Cloud bill agrees with AP** für Google-Cloud-Zeilen nicht anwendbar.
+- **Kosten ohne Tag** bleiben in den Daten: Manche Kosten, etwa Steuern oder Support, werden nie mit Tags versehen.
+
+Siehe [Bereitschaftsprüfungen](/de/guides/projects/data-foundation/#bereitschaftsprüfungen) für die Cloud-Prüfungen, die auf diesen Daten Warnhinweise auslösen.
+
+## Verwandte Themen
+
+- [Data Foundation](/de/guides/projects/data-foundation/)
+- [ServiceNow-Zugriff für Data Foundation](/de/guides/connections/servicenow-access-for-data-foundation/)
