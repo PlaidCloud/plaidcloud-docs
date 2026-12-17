@@ -26,16 +26,16 @@ import { Aside } from '@astrojs/starlight/components';
 
 | **身份验证** | 字段 | 一切均以此身份连接 |
 |---|---|---|
-| **个人访问令牌** | 在 Databricks 中，为具有下列授权的用户创建令牌。将其粘贴到 **OAuth 密文或令牌**。令牌到期后连接将停止工作，直到您添加新令牌。 | 令牌所属的用户。 |
-| **OAuth M2M 服务主体**（默认） | 在 Databricks 中，创建具有下列授权的服务主体，并为其创建 OAuth 密文。**应用程序 ID** 是服务主体的应用程序（客户端）ID，**OAuth 密文或令牌**是其 OAuth 密文。 | 服务主体。 |
+| **个人访问令牌** | 在 Databricks 中，为具有下列授权的用户创建令牌。将其粘贴到 **OAuth 密文或令牌**。PlaidCloud 不为其请求范围；它拥有创建时所具有的全部访问权限。令牌到期后连接将停止工作，直到您添加新令牌。 | 令牌所属的用户。 |
+| **OAuth M2M 服务主体**（默认） | 在 Databricks 中，创建具有下列授权的服务主体，并为其创建 OAuth 密文。PlaidCloud 在签发令牌时会请求 `sql` 范围，因此该密文无需更多权限。**应用程序 ID** 是服务主体的应用程序（客户端）ID，**OAuth 密文或令牌**是其 OAuth 密文。 | 服务主体。 |
 | **使用 Databricks 登录 (U2M)** | **OAuth 应用客户端 ID**，以及可选的服务主体。请参阅[使用 Databricks 登录](#使用-databricks-登录)。 | 每个人，使用其自己的 Databricks 登录，无人操作时除外。请参阅[谁以谁的身份运行](#谁以谁的身份运行)。 |
 
 ## 使用 Databricks 登录
 
 ### 设置
 
-1. 以 Databricks 账户管理员身份，在账户控制台中打开 **Settings > App connections** 并添加一个 OAuth 应用连接。PlaidCloud 进行的每次 Databricks 登录都使用同一个重定向 URL，工作区管理员可以从**管理数据仓库**中的**添加 Warehouse** 对话框复制它。PlaidCloud 请求 `sql` 范围和 `offline_access`。请将 **Generate a client secret** 保持关闭，因为 PlaidCloud 使用 PKCE 登录，不发送客户端密文。您为[使用您自己的数据仓库](/zh-cn/guides/connections/external-lakehouse/#使用-databricks-登录)创建的 `PlaidCloud` 应用连接也可使用。复制该应用的客户端 ID。
-2. 创建连接，将**身份验证**设置为**使用 Databricks 登录 (U2M)**，填写主机、**HTTP 路径**、数据库和架构，并在 **OAuth 应用客户端 ID** 中输入客户端 ID。保存。保存后编辑器保持打开，以便您登录。
+1. 以 Databricks 账户管理员身份，在账户控制台中打开 **Settings > App connections** 并添加一个 OAuth 应用连接。PlaidCloud 进行的每次 Databricks 登录都使用同一个重定向 URL，工作区管理员可以从**管理数据仓库**中的**添加 Warehouse** 对话框复制它。PlaidCloud 请求 `sql` 范围和 `offline_access`。PlaidCloud 使用 PKCE 登录，因此 **Generate a client secret** 可以保持关闭。如果您将其打开，请同时复制该密文。您为[使用您自己的数据仓库](/zh-cn/guides/connections/external-lakehouse/#使用-databricks-登录)创建的 `PlaidCloud` 应用连接也可使用。复制该应用的客户端 ID。
+2. 创建连接，将**身份验证**设置为**使用 Databricks 登录 (U2M)**，填写主机、**HTTP 路径**、数据库和架构，并在 **OAuth 应用客户端 ID** 中输入客户端 ID。如果该应用生成了客户端密文，请在 **OAuth 应用客户端密钥（可选）** 中输入。保存。保存后编辑器保持打开，以便您登录。
 3. 可选：输入**服务主体客户端 ID（可选）** 和**服务主体密文（可选）**，两者都填或都不填。工作流无论是按计划运行还是手动启动，运行时都无人登录，因此它们以此服务主体的身份连接。请参阅[谁以谁的身份运行](#谁以谁的身份运行)。没有服务主体时，这些运行会被拒绝。
 4. 选择**使用 Databricks 登录**，在 Databricks 登录并批准。编辑器随后会显示 **已登录为** 和您的 Databricks 用户名。
 
@@ -47,7 +47,7 @@ import { Aside } from '@astrojs/starlight/components';
 
 - **第一次登录**会为所有人连接该连接。只有其所有者或工作区管理员可以进行，同时也会让该用户登录。在此之前，其他人会看到 **此连接尚未连通。需要先由其所有者或工作区管理员登录。**
 - **此后**，任何有权使用该连接的人都可以选择**使用 Databricks 登录**，以自己的身份登录。在他们登录之前，编辑器会显示**您尚未登录。请使用 Databricks 登录以使用此连接。**
-- **为所有人重新连接**供所有者或工作区管理员使用。它会请您确认，然后重新登录该连接，替换其登录。所有以个人身份登录的人都必须重新登录。同时输入的服务主体会替换已保存的服务主体。
+- **为所有人重新连接**供所有者或工作区管理员使用。它会请您确认，然后重新登录该连接，替换其登录。所有以个人身份登录的人都必须重新登录。同时输入的服务主体会替换已保存的服务主体。客户端密文仅用于为所有人进行的登录，即第一次登录或**为所有人重新连接**。个人登录会重用已保存的密文。
 
 连接的登录属于某一个环境。没有自己登录的环境会使用默认环境的登录。请参阅[环境](/zh-cn/guides/connections/create-connection/)。
 

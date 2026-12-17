@@ -101,29 +101,30 @@ La vérification liste aussi séparément des autorisations sous **Recommandé �
 
 ## Se connecter avec Snowflake ou Databricks
 
-Au lieu de coller une clé, un secret ou un jeton, un administrateur peut rattacher l'entrepôt en se connectant. Chaque personne se connecte ensuite avec sa propre identité Snowflake ou Databricks, de sorte que les tableaux de bord et les requêtes s'exécutent avec ses propres autorisations dans votre entrepôt.
+Au lieu de coller une clé, un secret ou un jeton, un administrateur peut rattacher l'entrepôt en se connectant. PlaidCloud crée alors sa propre identité de service dans votre compte, et tout ce que PlaidCloud exécute sur l'entrepôt, comme les workflows, les requêtes, les étapes et les outils MCP, s'exécute sous cette identité. La connexion Snowflake ou Databricks d'une personne n'est utilisée que pour les tableaux de bord, qui s'exécutent avec les autorisations de cette personne dans votre entrepôt.
 
 ### Ce qu'un administrateur configure d'abord
 
 Une seule fois, dans votre propre compte, un administrateur de compte enregistre PlaidCloud comme application de connexion. La boîte de dialogue de connexion (**Utiliser votre propre entrepôt de données**, ou **Ajouter un entrepôt de données** lorsqu'elle est ouverte depuis **Gérer les entrepôts de données**) affiche le texte exact à utiliser, y compris l'URL de redirection de PlaidCloud.
 
 - **Snowflake.** Exécutez l'instruction `CREATE SECURITY INTEGRATION` affichée dans la boîte de dialogue, puis copiez `OAUTH_CLIENT_ID` depuis le résultat de l'instruction `SELECT SYSTEM$SHOW_OAUTH_CLIENT_SECRETS`.
-- **Databricks.** Dans la console de compte, sous **Settings > App connections**, ajoutez une application nommée `PlaidCloud`. Donnez-lui l'URL de redirection affichée dans la boîte de dialogue et l'accès à toutes les API, laissez **Generate a client secret** désactivé et copiez son ID client.
+- **Databricks.** Dans la console de compte, sous **Settings > App connections**, ajoutez une application nommée `PlaidCloud`. Donnez-lui l'URL de redirection affichée dans la boîte de dialogue et les étendues d'accès `sql`, `scim` et `authentication` (choisir toutes les API fonctionne aussi), puis copiez son ID client. Si vous activez **Generate a client secret**, copiez aussi le secret.
 
 ### Rattacher l'entrepôt
 
 1. Dans **Le plus rapide : se connecter avec Snowflake** (ou Databricks), saisissez l'**URL du compte** (ou l'**URL de l'espace de travail**) et l'**ID client**.
 2. Sur Snowflake, saisissez la **Base de données** et le **Rôle de données pour PlaidCloud**. **Entrepôt de données** est facultatif et prend par défaut votre valeur. Sur Databricks, saisissez le **Chemin HTTP du SQL warehouse**. **Catalogue** est facultatif et prend par défaut votre valeur.
+   Sur Databricks, **Client secret (facultatif)** ne sert que pour une connexion d'application qui génère un client secret.
 3. Choisissez **Se connecter avec Snowflake** ou **Se connecter avec Databricks**, connectez-vous à votre compte chez le fournisseur et approuvez.
 
-De retour dans PlaidCloud, l'entrepôt est vérifié une dernière fois. Lorsque la vérification réussit, **Vos entrepôts de données** s'ouvre avec le nouvel entrepôt sélectionné. Si quelque chose manque, la fenêtre reste ouverte et liste ce qu'il faut corriger, avec les autorisations manquantes à copier.
+De retour dans PlaidCloud, l'entrepôt est vérifié une dernière fois. Lorsque la vérification réussit, **Vos entrepôts de données** s'ouvre avec le nouvel entrepôt sélectionné. Sur Databricks, PlaidCloud vous renvoie ensuite vers Databricks, pour l'étendue `sql` uniquement, afin que les tableaux de bord que vous ouvrez s'exécutent avec vos propres autorisations. Si quelque chose manque, la fenêtre reste ouverte et liste ce qu'il faut corriger, avec les autorisations manquantes à copier.
 
-PlaidCloud crée sa propre identité de service dans votre compte, dédiée à cet entrepôt. Les workflows, les planifications et tout ce qui n'a aucune personne derrière s'exécutent sous cette identité.
+PlaidCloud crée sa propre identité de service dans votre compte, dédiée à cet entrepôt. Tout ce que PlaidCloud exécute sur l'entrepôt, quel que soit le demandeur, s'exécute sous cette identité, workflows et planifications compris. Seuls les tableaux de bord utilisent la connexion personnelle d'une personne.
 
 - **Snowflake.** PlaidCloud crée un nouvel utilisateur de service avec une paire de clés qui ne détient que le rôle de données que vous nommez. Le rôle doit être un simple rôle de données. PlaidCloud refuse un rôle qui est celui avec lequel vous vous êtes connecté, qui est `ACCOUNTADMIN`, `SECURITYADMIN`, `USERADMIN`, `SYSADMIN` ou `ORGADMIN` ou en hérite, qui détient `CREATE USER`, `CREATE ROLE`, `MANAGE GRANTS`, `CREATE INTEGRATION` ou `CREATE NETWORK POLICY`, ou qui possède un utilisateur. Le rôle peut détenir les autorisations `APPLY ROW ACCESS POLICY`, `APPLY MASKING POLICY`, `APPLY PROJECTION POLICY`, `APPLY AGGREGATION POLICY`, `APPLY JOIN POLICY` et `APPLY TAG` du script de configuration, dont les tables reconstruites ont besoin pour conserver leurs politiques. PlaidCloud refuse également de réutiliser un utilisateur Snowflake existant. Le rôle avec lequel vous vous connectez doit pouvoir créer des utilisateurs et accorder le rôle de données.
-- **Databricks.** PlaidCloud crée un nouveau service principal disposant uniquement de l'accès au SQL warehouse et des privilèges de données du catalogue. Connectez-vous en tant qu'administrateur de l'espace de travail pour que PlaidCloud puisse le créer.
+- **Databricks.** PlaidCloud crée un nouveau service principal disposant uniquement de l'accès au SQL warehouse et des privilèges de données du catalogue. Connectez-vous en tant qu'administrateur de l'espace de travail pour que PlaidCloud puisse le créer. Le secret OAuth du principal ne peut générer que les étendues `sql` et `files`, jamais toutes les API.
 
-Si vous n'avez pas un privilège dont l'identité de service a besoin, l'entrepôt se rattache quand même pour les personnes connectées, avec un avertissement qui le nomme, et les exécutions de workflow sont refusées pour le même motif jusqu'à ce qu'un administrateur se reconnecte.
+Si vous n'avez pas un privilège dont l'identité de service a besoin, l'entrepôt se rattache quand même pour les personnes connectées, avec un avertissement qui le nomme, et les exécutions de workflow sont refusées pour le même motif jusqu'à ce qu'un administrateur se reconnecte. Un entrepôt rattaché sans identité de service se connecte comme la personne qui agit : une personne qui ne s'est pas connectée est refusée, tout comme une exécution sans personne qui agit.
 
 ### Tout le monde se connecte
 
@@ -146,7 +147,7 @@ PlaidCloud accède à Databricks de l'une de trois façons. Chacune est choisie 
 
 | Méthode | À utiliser quand | Renouvellement |
 |---|---|---|
-| Se connecter avec Databricks (OAuth U2M) | Vous voulez que les tableaux de bord et les requêtes de chaque personne s'exécutent avec ses propres autorisations Databricks | PlaidCloud maintient la connexion à jour |
+| Se connecter avec Databricks (OAuth U2M) | Vous voulez que les tableaux de bord de chaque personne s'exécutent avec ses propres autorisations Databricks. Tout le reste s'exécute sous le principal de service que PlaidCloud crée | PlaidCloud maintient la connexion à jour |
 | Secret OAuth d'un service principal (OAuth M2M) | Les workflows et les tableaux de bord doivent s'exécuter sous un seul service principal | PlaidCloud génère un nouveau jeton d'accès avant l'expiration de l'ancien |
 | Jeton d'accès personnel | Vous ne pouvez utiliser aucune des deux méthodes OAuth | Le jeton expire à sa date, et vous en ajoutez un nouveau |
 
@@ -154,11 +155,22 @@ PlaidCloud accède à Databricks de l'une de trois façons. Chacune est choisie 
 
 PlaidCloud se connecte avec le flux OAuth par code d'autorisation et PKCE.
 
-1. En tant qu'administrateur du compte, ouvrez **Account console > Settings > App connections** et ajoutez une application nommée `PlaidCloud`. Donnez-lui l'URL de redirection affichée dans la fenêtre de connexion et l'accès à toutes les API, et laissez **Generate a client secret** désactivé. L'accès à toutes les API est obligatoire : PlaidCloud utilise la connexion de l'administrateur pour créer son service principal, et les personnes qui se connectent ensuite n'obtiennent que la portée `sql`.
+1. En tant qu'administrateur du compte, ouvrez **Account console > Settings > App connections** et ajoutez une application nommée `PlaidCloud`. Donnez-lui l'URL de redirection affichée dans la fenêtre de connexion et les étendues d'accès `sql`, `scim` et `authentication` (choisir toutes les API fonctionne aussi). PlaidCloud utilise la connexion de l'administrateur qui rattache l'entrepôt pour créer son service principal et son secret. La suppression de l'entrepôt demande une nouvelle connexion d'administrateur pour les supprimer. Les personnes qui se connectent ensuite n'obtiennent que la portée `sql`. Si vous activez **Generate a client secret**, copiez aussi le secret.
 2. Copiez l'ID client de l'application.
 3. Dans PlaidCloud, ouvrez votre menu utilisateur, choisissez **Gérer les entrepôts de données**, puis **Ajouter un entrepôt de données**, et choisissez **Databricks**.
 4. Sous **Le plus rapide : se connecter avec Databricks**, saisissez **URL de l'espace de travail**, **ID client** et **Chemin HTTP du SQL warehouse**. **Catalogue** est facultatif.
+   Saisissez **Client secret (facultatif)** uniquement si la connexion d'application en génère un.
 5. Choisissez **Se connecter avec Databricks**, connectez-vous en tant qu'administrateur de l'espace de travail Databricks, et approuvez. PlaidCloud crée son propre service principal pour les workflows. Consultez [Rattacher l'entrepôt](#rattacher-lentrepôt).
+6. Connectez-vous une seconde fois à Databricks lorsque PlaidCloud vous y envoie. Cette connexion ne demande que l'étendue `sql`, afin que les tableaux de bord que vous ouvrez s'exécutent avec vos propres autorisations. PlaidCloud vous y envoie une fois la vérification de l'entrepôt réussie.
+
+#### Remplacer ou supprimer le client secret
+
+PlaidCloud conserve le client secret de l'application avec la connexion et l'envoie à chaque connexion et à chaque actualisation. Un administrateur de l'espace de travail le modifie sans se reconnecter. Ouvrez **Utiliser votre propre entrepôt de données** (**Ajouter un entrepôt de données** depuis **Gérer les entrepôts de données**). Sous **Entrepôts de données Databricks connectés**, chaque entrepôt rattaché par connexion a deux boutons.
+
+- **Remplacer le client secret** affiche **Nouveau client secret**. Saisissez-le et choisissez **Enregistrer**. PlaidCloud indique **Le client secret a été remplacé.** Rien d'autre ne change : il n'y a ni nouveau service principal ni nouvelle connexion.
+- **Supprimer le client secret** demande **Supprimer le client secret ?** et, sur **Supprimer**, supprime le secret que PlaidCloud stocke et indique **Le client secret a été supprimé.** Votre application Databricks n'est pas modifiée. Si l'application exige toujours un secret, Databricks refuse les nouvelles connexions et, en moins d'une heure environ, les actualisations qui maintiennent en fonctionnement les personnes connectées et les workflows, jusqu'à ce que vous rendiez l'application publique ou que vous définissiez de nouveau un secret ici.
+
+Quand Databricks n'accepte pas le secret, le contrôle indique **L'entrepôt de données n'a pas accepté le client secret de PlaidCloud.** Vérifiez le client secret de la connexion d'application `PlaidCloud`, en le laissant vide pour une application publique, puis reconnectez-vous.
 
 ### Secret OAuth d'un service principal
 
@@ -167,7 +179,7 @@ PlaidCloud se connecte avec le flux OAuth par code d'autorisation et PKCE.
 3. Sous **2. Connecter**, saisissez **URL de l'espace de travail**, **Chemin HTTP du SQL warehouse**, **ID d'application** (l'ID d'application du service principal) et **Secret OAuth**.
 4. Choisissez **Tester la connexion**, puis **Utiliser comme mon entrepôt de données**.
 
-PlaidCloud demande la portée `all-apis` lorsqu'il génère un jeton.
+PlaidCloud demande les étendues `sql` et `files` lorsqu'il génère un jeton, de sorte que le secret n'a pas besoin d'accéder à toutes les API. Un secret généré dans la console Databricks sans étendues autorise les deux. **Tester la connexion** ne vérifie que `sql` ; un secret limité à d'autres étendues la réussit donc et échoue à la première importation.
 
 ### Jeton d'accès personnel
 
@@ -177,7 +189,7 @@ PlaidCloud demande la portée `all-apis` lorsqu'il génère un jeton.
 4. Sélectionnez **Avancé : utiliser plutôt un jeton d'accès personnel** et collez le jeton dans **Jeton**. **ID d'application** et **Secret OAuth** ne sont pas nécessaires.
 5. Choisissez **Tester la connexion**, puis **Utiliser comme mon entrepôt de données**.
 
-Un jeton expire à sa date, et PlaidCloud n'accède plus à votre entrepôt de données tant que vous n'en ajoutez pas un nouveau. Consultez [Connecter](#2-se-connecter) pour la bannière de renouvellement.
+PlaidCloud ne demande aucune étendue pour un jeton d'accès personnel ; il dispose de l'accès avec lequel il a été créé. Un jeton expire à sa date, et PlaidCloud n'accède plus à votre entrepôt de données tant que vous n'en ajoutez pas un nouveau. Consultez [Connecter](#2-se-connecter) pour la bannière de renouvellement.
 
 ## Privilèges minimaux Databricks
 
@@ -186,7 +198,7 @@ Accordez-les au service principal, ou à l'utilisateur dans le cas d'un jeton d'
 | Pour | Accorder |
 |---|---|
 | Rattacher l'entrepôt de données | `USE CATALOG`, `CREATE SCHEMA` et `USE SCHEMA` sur le catalogue, et `CAN_USE` sur le SQL warehouse |
-| Interroger et écrire des tables | `USE SCHEMA`, `SELECT`, `MODIFY` et `CREATE TABLE` sur le schéma du projet, et `CAN_USE` sur le SQL warehouse |
+| Interroger et écrire des tables | `CAN_USE` sur le SQL warehouse. Le principal de service ou l'utilisateur qui crée le schéma d'un projet en est propriétaire et n'a donc besoin d'aucun autre privilège sur un schéma qu'il crée, `CREATE VOLUME` du volume d'importation compris. Sur un schéma qui existait déjà, accordez-y `USE SCHEMA`, `SELECT`, `MODIFY` et `CREATE TABLE`. Toute autre personne, comme un administrateur de l'espace de travail qui veut lire le schéma dans Databricks, a besoin de `USE SCHEMA` et `SELECT` dessus |
 | Importer des fichiers et des documents, et charger les données importées depuis d'autres systèmes (le volume `plaid_import` dans le schéma du projet) | `CREATE VOLUME` sur le schéma, ou `READ VOLUME` et `WRITE VOLUME` sur un volume `plaid_import` créé par un administrateur |
 | Pousser une table depuis un workflow vers une connexion Databricks (le volume `plaid_export` dans le schéma cible) | `USE CATALOG` et `USE SCHEMA` sur la cible, `MODIFY` sur la table cible (et `CREATE TABLE` sur le schéma lorsque l'étape la crée), et `CREATE VOLUME` sur le schéma, ou `READ VOLUME` et `WRITE VOLUME` sur un volume `plaid_export` créé par un administrateur |
 
@@ -198,7 +210,7 @@ Un envoi place chaque lot dans un fichier Parquet du volume et le charge avec `C
 - **Une colonne Intervalle de temps est un intervalle Databricks.** Une colonne de type **Intervalle de temps** qu'un chargement, une étape ou une importation de fichier écrit est dans Databricks un intervalle jour-seconde, et elle est relue comme une durée. Une table créée auparavant conserve sa colonne d'horodatage jusqu'à ce qu'un chargement ou une étape remplace ensuite ses lignes. Un intervalle année-mois est lu comme du texte. Une importation de fichier lit une heure telle que `01:30:00`, avec ou sans un nombre de jours devant, et le texte d'intervalle qu'exporte PlaidCloud, et une valeur qu'elle ne peut pas lire est chargée comme vide.
 - **Une brève erreur du stockage de fichiers est retentée.** Lorsque le stockage de fichiers Databricks est brièvement occupé ou indisponible, ou que la connexion est coupée, pendant qu'une importation, un chargement ou une exportation déplace des fichiers, PlaidCloud réessaie deux fois de plus en quelques secondes avant que l'étape n'échoue. Une exportation dont la liste des fichiers de résultat ne peut pas être lue échoue au lieu de livrer une partie du résultat.
 - **Les tableaux de bord se réenregistrent une fois après la mise à niveau.** Chaque connexion de tableau de bord Databricks est enregistrée de nouveau une fois avec le User-Agent PlaidCloud. Vous n'avez rien à faire.
-- **Supprimer un entrepôt de données ne peut pas révoquer la connexion d'une personne chez Databricks.** Databricks n'a aucun moyen de révoquer le jeton de connexion que PlaidCloud détient pour une personne ; PlaidCloud supprime donc ses connexions enregistrées et efface l'identifiant que ses tableaux de bord ont enregistré pour l'entrepôt de données, et le jeton lui-même reste valide chez Databricks. Pour mettre fin aux connexions, supprimez la connexion d'application `PlaidCloud` sous **Account console > Settings > App connections**. PlaidCloud essaie aussi de supprimer le principal de service qu'il a créé. Lorsqu'il détient encore la connexion de l'administrateur qui a configuré l'entrepôt de données, il supprime le principal de service. Sinon, il supprime le secret OAuth du principal lorsque c'est le seul secret actif du principal, et le principal reste : supprimez-le dans Databricks. Un jeton d'accès personnel est supprimé lorsqu'il est le seul jeton de l'utilisateur. Lorsque PlaidCloud ne peut pas aller au bout, l'entrepôt de données est tout de même supprimé, et un avertissement indique quoi faire à la main dans Databricks. Si un autre espace de travail PlaidCloud se connecte au même compte Databricks avec le même principal, PlaidCloud laisse cet accès en place, supprime ses propres connexions enregistrées pour cet espace de travail et indique quel principal de service il a créé.
+- **Supprimer un entrepôt de données ne peut pas révoquer la connexion d'une personne chez Databricks.** Databricks n'a aucun moyen de révoquer le jeton de connexion que PlaidCloud détient pour une personne ; PlaidCloud supprime donc ses connexions enregistrées et efface l'identifiant que ses tableaux de bord ont enregistré pour l'entrepôt de données, et le jeton lui-même reste valide chez Databricks. Pour mettre fin aux connexions, supprimez la connexion d'application `PlaidCloud` sous **Account console > Settings > App connections**. PlaidCloud essaie aussi de supprimer le principal de service qu'il a créé, avec la connexion que vous fournissez lorsque vous choisissez **Supprimer**. Consultez [Supprimer un entrepôt Databricks rattaché par connexion](#supprimer-un-entrepôt-databricks-rattaché-par-connexion). Un jeton d'accès personnel est supprimé lorsqu'il est le seul jeton de l'utilisateur. Lorsque PlaidCloud ne peut pas aller au bout, l'entrepôt de données est tout de même supprimé, et un avertissement indique quoi faire à la main dans Databricks. Si un autre espace de travail PlaidCloud se connecte au même compte Databricks avec le même principal, PlaidCloud laisse cet accès en place, supprime ses propres connexions enregistrées pour cet espace de travail et indique quel principal de service il a créé.
 
 ## Gérer les entrepôts de données
 
@@ -217,7 +229,7 @@ Pour toute autre opération, sélectionnez un entrepôt et choisissez dans le �
 | **Renouveler l'identifiant…** | Pour une paire de clés, un jeton ou un secret OAuth : collez le nouveau. PlaidCloud le vérifie d'abord auprès de votre entrepôt et ne remplace l'actuel que si la vérification réussit. |
 | **Désactiver…** | Suspend l'entrepôt. La confirmation indique combien de projets l'utilisent ; ils sont suspendus jusqu'à sa réactivation et conservent leurs données. L'entrepôt par défaut ne peut pas être désactivé. |
 | **Activer** | Réactive un entrepôt désactivé. |
-| **Supprimer** | Déconnecte l'entrepôt. Fonctionne uniquement lorsque l'entrepôt n'est pas celui par défaut et qu'aucun projet ne l'utilise ; sinon, il vous en indique la raison. |
+| **Supprimer** | Déconnecte l'entrepôt. Fonctionne uniquement lorsque l'entrepôt n'est pas celui par défaut et qu'aucun projet ne l'utilise ; sinon, il vous en indique la raison. Pour un entrepôt Databricks rattaché par connexion, vous vous connectez d'abord à Databricks. Consultez [Supprimer un entrepôt Databricks rattaché par connexion](#supprimer-un-entrepôt-databricks-rattaché-par-connexion). |
 
 **Statut** indique où en est chaque entrepôt.
 
@@ -231,7 +243,19 @@ Pour toute autre opération, sélectionnez un entrepôt et choisissez dans le �
 
 <Aside type="note">Une modification, comme un nouvel entrepôt, un nouvel entrepôt par défaut, un nouveau nom ou la désactivation d'un entrepôt, met quelques minutes à parvenir à votre espace de travail. Chaque espace de travail s'exécute de façon isolée des autres et prend en compte seul les changements de configuration ; tant que la modification n'est pas arrivée, l'entrepôt affiche **Changement en cours…**, et un nouvel entrepôt ne peut pas encore être utilisé par les projets. La liste se vérifie à nouveau toutes les quelques secondes pendant 10 minutes au maximum, puis affiche **Pas encore appliqué – actualisez plus tard.** Si la modification n'est toujours pas arrivée après une heure, contactez l'assistance PlaidCloud.</Aside>
 
-Lorsque vous supprimez un entrepôt, PlaidCloud révoque son identifiant dans votre compte et en supprime sa copie. Sur Snowflake, cela comprend toutes les connexions et l'identité de service. Sur Databricks, cela comprend le principal de service ou son secret, et un jeton d'accès personnel, mais pas les connexions des personnes chez Databricks (voir [Comportements Databricks à connaître](#comportements-databricks-à-connaître)). Vos données restent dans votre entrepôt. Si l'identifiant ne peut pas être révoqué, PlaidCloud vous indique de le révoquer vous-même dans votre compte.
+Lorsque vous supprimez un entrepôt, PlaidCloud révoque son identifiant dans votre compte et en supprime sa copie. Sur Snowflake, cela comprend toutes les connexions et l'identité de service. Sur Databricks, cela comprend le principal de service que PlaidCloud a créé pour un entrepôt rattaché par connexion, et un jeton d'accès personnel, mais pas les connexions des personnes chez Databricks (voir [Comportements Databricks à connaître](#comportements-databricks-à-connaître)). Un secret OAuth que vous avez collé n'est pas supprimé : PlaidCloud vous indique de le supprimer sous l'onglet **Secrets** du principal de service. Vos données restent dans votre entrepôt. Si l'identifiant ne peut pas être révoqué, PlaidCloud vous indique de le révoquer vous-même dans votre compte.
+
+### Supprimer un entrepôt Databricks rattaché par connexion
+
+PlaidCloud supprime le service principal qu'il a créé avec une connexion Databricks récente d'un administrateur ; **Supprimer** sur un entrepôt Databricks rattaché par connexion fonctionne donc ainsi.
+
+1. Choisissez **Supprimer** et confirmez. PlaidCloud vous amène à Databricks pour vous connecter. Connectez-vous en tant qu'administrateur qui a rattaché l'entrepôt : seul cet administrateur peut supprimer les secrets OAuth du principal. La connexion d'un autre administrateur de l'espace de travail supprime quand même le principal de votre espace de travail, et PlaidCloud nomme alors le principal à supprimer au niveau du compte.
+2. De retour dans PlaidCloud, l'entrepôt est supprimé. PlaidCloud supprime les secrets OAuth du principal, puis retire le principal de votre espace de travail Databricks. Une notification indique que l'entrepôt a été supprimé.
+3. PlaidCloud ne peut pas supprimer le service principal au niveau du compte. Un administrateur de compte le supprime sous **Account console > User management > Service principals** dans Databricks, où son nom commence par `PlaidCloud PLAIDCLOUD_`. Si vous n'êtes pas l'administrateur qui l'a rattaché, ou si PlaidCloud n'a pas pu terminer, l'avertissement de suppression indique son ID d'application.
+
+Quand la connexion n'aboutit pas, PlaidCloud demande *Se reconnecter pour le supprimer ?* et propose **Se reconnecter**. Quand la connexion ne peut pas démarrer, ou que la suppression échoue pour une autre raison, ou que vous revenez de Databricks sans avoir terminé, il demande s'il faut supprimer l'entrepôt sans connexion et propose **Supprimer sans se connecter**. Il ne propose rien après un refus parce que vous n'êtes pas administrateur, parce que l'entrepôt est celui par défaut ou qu'un projet l'utilise, ou parce que PlaidCloud n'a pas pu vérifier quels projets l'utilisent. Cela révoque l'accès de PlaidCloud dans votre compte Databricks uniquement si la connexion enregistrée au moment où l'entrepôt a été rattaché fonctionne toujours. Sinon, supprimez vous-même le service principal de PlaidCloud dans Databricks. Quand PlaidCloud supprime l'entrepôt sans pouvoir révoquer son identifiant, la notification le dit et indique quoi faire à la main.
+
+Un entrepôt qui est celui par défaut, ou qu'un projet utilise, n'est pas supprimé, avec ou sans connexion.
 
 ### Exécuter un exemple
 
@@ -308,7 +332,7 @@ Le coût couvre les étapes exécutées par le moteur de PlaidCloud. Une exécut
 
 ## Vos politiques et descriptions sont conservées
 
-Les descriptions de schéma, de table et de colonne définies dans PlaidCloud sont écrites sous forme de commentaires dans le catalogue propre à votre entrepôt. Les politiques d'accès aux lignes, de masquage, de projection, d'agrégation et de jointure sur Snowflake, ainsi que les filtres de lignes et les masques de colonne sur Databricks, restent attachés lorsque PlaidCloud remplace, recrée ou clone une table. Si une politique ne peut pas être conservée, PlaidCloud laisse la table telle quelle et le message nomme la politique et la raison.
+Les descriptions de schéma, de table et de colonne définies dans PlaidCloud sont écrites sous forme de commentaires dans le catalogue propre à votre entrepôt. Les politiques d'accès aux lignes, de masquage, de projection, d'agrégation et de jointure sur Snowflake, ainsi que les filtres de lignes et les masques de colonne sur Databricks, restent attachés lorsque PlaidCloud remplace, recrée ou clone une table. Sur Snowflake, une table que PlaidCloud remplace, reconstruit ou copie conserve aussi sa clé de clustering et sa rétention Time travel, et une table que vous copiez conserve ses politiques d'accès aux lignes et de masquage. Une colonne de clé de clustering que la nouvelle table n'a plus est omise de la clé, et la rétention d'une table Transitoire est d'un jour au maximum, ce qu'une table Standard n'hérite pas. Si une politique ne peut pas être conservée, PlaidCloud laisse la table telle quelle et le message nomme la politique et la raison.
 
 ## Lier un projet à votre entrepôt de données
 
@@ -335,7 +359,7 @@ L'exportation des résultats de requêtes ou de tables depuis un projet lié à 
 
 Les tableaux de bord fonctionnent avec les deux moteurs.
 
-- **Databricks** — les tableaux de bord se connectent via le pilote Databricks, avec les identifiants OAuth du service principal (ou un jeton d'accès personnel). Sur un entrepôt rattaché par [connexion](#se-connecter-avec-snowflake-ou-databricks), le tableau de bord de chaque lecteur s'exécute avec sa propre identité Databricks.
+- **Databricks** — les tableaux de bord se connectent via le pilote Databricks, avec les identifiants OAuth du service principal (ou un jeton d'accès personnel). Sur un entrepôt rattaché par [connexion](#se-connecter-avec-snowflake-ou-databricks), le tableau de bord de chaque lecteur s'exécute avec sa propre identité Databricks. Un tableau de bord qui se connecte comme le service principal ne demande à Databricks que la portée `sql`.
 - **Snowflake** — les tableaux de bord se connectent avec l'utilisateur de service de l'entrepôt et sa paire de clés. Sur un entrepôt rattaché par [connexion](#se-connecter-avec-snowflake-ou-databricks), le tableau de bord de chaque lecteur s'exécute à la place avec sa propre identité Snowflake. Le tableau de bord d'un projet est configuré lors de la création ou de la publication du projet.
 
 Un jeu de données de tableau de bord sur une vue de métriques Unity Catalog lit ses mesures comme des métriques. Voir [Vues de métriques Databricks](/fr/guides/dashboards/example-metrics/#vues-de-métriques-databricks).

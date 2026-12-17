@@ -101,29 +101,30 @@ import { Aside } from '@astrojs/starlight/components';
 
 ## 使用 Snowflake 或 Databricks 登录
 
-管理员无需粘贴密钥、密文或令牌，也可以通过登录来挂接数据仓库。之后每个人都使用自己的 Snowflake 或 Databricks 身份登录，因此仪表板和查询会以其本人在您数据仓库中的权限运行。
+管理员无需粘贴密钥、密文或令牌，也可以通过登录来挂接数据仓库。随后 PlaidCloud 会在您的账户中创建自己的服务身份，PlaidCloud 在该数据仓库上运行的一切，例如工作流、查询、步骤和 MCP 工具，都以该身份运行。个人自己的 Snowflake 或 Databricks 登录仅用于仪表板，仪表板以该用户在您数据仓库中的权限运行。
 
 ### 管理员需要先完成的设置
 
 在您自己的账户中，账户管理员需要一次性将 PlaidCloud 注册为登录应用程序。连接对话框（**使用您自己的数据仓库**，或从**管理数据仓库**打开时的**添加数据仓库**）会显示要使用的确切文本，包括 PlaidCloud 的重定向 URL。
 
 - **Snowflake。** 运行对话框中显示的 `CREATE SECURITY INTEGRATION` 语句，然后从 `SELECT SYSTEM$SHOW_OAUTH_CLIENT_SECRETS` 语句的结果中复制 `OAUTH_CLIENT_ID`。
-- **Databricks。** 在账户控制台的 **Settings > App connections** 下，添加一个名为 `PlaidCloud` 的应用。为其提供对话框中显示的重定向 URL 并授予对所有 API 的访问权限，保持 **Generate a client secret** 关闭，然后复制其客户端 ID。
+- **Databricks。** 在账户控制台的 **Settings > App connections** 下，添加一个名为 `PlaidCloud` 的应用。为其提供对话框中显示的重定向 URL 以及访问范围 `sql`、`scim` 和 `authentication`（选择所有 API 也可以），然后复制其客户端 ID。如果您打开了 **Generate a client secret**，请同时复制该密文。
 
 ### 挂接数据仓库
 
 1. 在 **最快方式：使用 Snowflake 登录**（或 Databricks）中，输入**账户 URL**（或**工作区 URL**）和**客户端 ID**。
 2. 在 Snowflake 上，输入**数据库**和 **PlaidCloud 的数据角色**。**Warehouse** 为可选项，默认使用您自己的。在 Databricks 上，输入 **SQL 仓库 HTTP 路径**。**目录**为可选项，默认使用您自己的。
+   在 Databricks 上，**客户端密钥（可选）** 仅适用于会生成客户端密文的应用连接。
 3. 选择 **使用 Snowflake 登录** 或 **使用 Databricks 登录**，登录您的供应商账户并批准。
 
-返回 PlaidCloud 后，会再次检查数据仓库。检查通过时，**您的数据仓库**会打开，并选中新的数据仓库。发现缺失项时，窗口保持打开，并列出需要修复的内容以及要复制的缺失授权。
+返回 PlaidCloud 后，会再次检查数据仓库。检查通过时，**您的数据仓库**会打开，并选中新的数据仓库。在 Databricks 上，PlaidCloud 随后会再带您前往 Databricks 一次，仅请求 `sql` 范围，这样您打开的仪表板会以您自己的权限运行。发现缺失项时，窗口保持打开，并列出需要修复的内容以及要复制的缺失授权。
 
-PlaidCloud 会在您的账户中创建专用于此数据仓库的服务身份。工作流、计划以及其他没有具体人员参与的操作都以该身份运行。
+PlaidCloud 会在您的账户中创建专用于此数据仓库的服务身份。无论由谁发起，PlaidCloud 在该数据仓库上运行的一切都以该身份运行，包括工作流和计划。只有仪表板使用个人自己的登录。
 
 - **Snowflake。** PlaidCloud 会创建一个新的服务用户，带有密钥对，且仅持有您指定的数据角色。该角色必须是普通数据角色。PlaidCloud 会拒绝以下角色：与您登录所用角色相同的角色，是或继承了 `ACCOUNTADMIN`、`SECURITYADMIN`、`USERADMIN`、`SYSADMIN` 或 `ORGADMIN` 的角色，持有 `CREATE USER`、`CREATE ROLE`、`MANAGE GRANTS`、`CREATE INTEGRATION` 或 `CREATE NETWORK POLICY` 的角色，或拥有某个用户的角色。该角色可以持有设置脚本中的 `APPLY ROW ACCESS POLICY`、`APPLY MASKING POLICY`、`APPLY PROJECTION POLICY`、`APPLY AGGREGATION POLICY`、`APPLY JOIN POLICY` 和 `APPLY TAG` 授权，重建的表需要这些授权来保留其策略。PlaidCloud 也拒绝重用已有的 Snowflake 用户。您登录所用的角色必须能够创建用户并授予该数据角色。
-- **Databricks。** PlaidCloud 会创建一个新的服务主体，仅拥有对 SQL 仓库的访问权限以及目录的数据权限。请以工作区管理员身份登录，以便 PlaidCloud 创建它。
+- **Databricks。** PlaidCloud 会创建一个新的服务主体，仅拥有对 SQL 仓库的访问权限以及目录的数据权限。请以工作区管理员身份登录，以便 PlaidCloud 创建它。该主体的 OAuth 密文只能签发 `sql` 和 `files` 范围，绝不会是所有 API。
 
-如果您缺少服务身份所需的某项权限，数据仓库仍会为已登录的用户挂接，并显示指明该权限的警告，而工作流运行会因同样的原因被拒绝，直到管理员重新登录。
+如果您缺少服务身份所需的某项权限，数据仓库仍会为已登录的用户挂接，并显示指明该权限的警告，而工作流运行会因同样的原因被拒绝，直到管理员重新登录。没有服务身份而挂接的数据仓库会以操作者本人的身份连接，因此未登录的用户会被拒绝，无人操作的运行也会被拒绝。
 
 ### 每个人都要登录
 
@@ -146,7 +147,7 @@ PlaidCloud 通过以下三种方式之一访问 Databricks，在添加数据仓�
 
 | 方式 | 适用情形 | 续期 |
 |---|---|---|
-| 使用 Databricks 登录（OAuth U2M） | 希望每个人的仪表板和查询以其本人的 Databricks 权限运行 | PlaidCloud 会保持登录状态 |
+| 使用 Databricks 登录（OAuth U2M） | 希望每个人的仪表板以其本人的 Databricks 权限运行。其他一切都以 PlaidCloud 创建的服务主体运行 | PlaidCloud 会保持登录状态 |
 | 服务主体的 OAuth 密文（OAuth M2M） | 工作流和仪表板应以同一个服务主体运行 | PlaidCloud 会在旧访问令牌过期前签发新令牌 |
 | 个人访问令牌 | 无法使用上述两种 OAuth 方式 | 令牌在到期日过期，需要您添加新令牌 |
 
@@ -154,11 +155,22 @@ PlaidCloud 通过以下三种方式之一访问 Databricks，在添加数据仓�
 
 PlaidCloud 使用 OAuth 授权码流程和 PKCE 登录。
 
-1. 以账户管理员身份打开 **Account console > Settings > App connections**，添加一个名为 `PlaidCloud` 的应用。为其提供连接对话框中显示的重定向 URL 并授予对所有 API 的访问权限，保持 **Generate a client secret** 关闭。必须授予对所有 API 的访问权限：PlaidCloud 会使用管理员的登录来创建其服务主体，而之后登录的人只会获得 `sql` 范围。
+1. 以账户管理员身份打开 **Account console > Settings > App connections**，添加一个名为 `PlaidCloud` 的应用。为其提供连接对话框中显示的重定向 URL 以及访问范围 `sql`、`scim` 和 `authentication`（选择所有 API 也可以）。PlaidCloud 会使用挂接该数据仓库的管理员的登录来创建其服务主体及其密文。移除数据仓库时会要求管理员重新登录以删除它们。之后登录的人只会获得 `sql` 范围。如果您打开了 **Generate a client secret**，请同时复制该密文。
 2. 复制该应用的客户端 ID。
 3. 在 PlaidCloud 中打开用户菜单，选择**管理数据仓库**，然后选择**添加 Warehouse**，再选择 **Databricks**。
 4. 在 **最快方式：使用 Databricks 登录** 下，输入**工作区 URL**、**客户端 ID** 和 **SQL 仓库 HTTP 路径**。**目录**为可选项。
+   仅当应用连接会生成客户端密文时，才输入**客户端密钥（可选）**。
 5. 选择**使用 Databricks 登录**，以 Databricks 工作区管理员身份登录并批准。PlaidCloud 会为工作流创建其自己的服务主体。请参阅[挂接数据仓库](#挂接数据仓库)。
+6. 当 PlaidCloud 带您前往 Databricks 时，请再登录一次。此次登录仅请求 `sql` 范围，这样您打开的仪表板会以您自己的权限运行。数据仓库的检查通过后，PlaidCloud 才会带您前往。
+
+#### 替换或移除客户端密钥
+
+PlaidCloud 会将应用的客户端密文与登录一起保存，并在每次登录和刷新时发送。工作区管理员无需重新登录即可更改它。打开**使用您自己的数据仓库**（从**管理数据仓库**打开的**添加数据仓库**）。在**已连接的 Databricks 仓库**下，每个通过登录挂接的数据仓库都有两个按钮。
+
+- **替换客户端密钥**会显示**新的客户端密钥**。输入后选择**保存**。PlaidCloud 会提示**客户端密钥已替换。** 其他一切保持不变：不会有新的服务主体，也不会有新的登录。
+- **移除客户端密钥**会询问**移除客户端密钥?**，选择**移除**后，会删除 PlaidCloud 存储的密文，并提示**已移除客户端密钥。** 您的 Databricks 应用不会被更改。如果该应用仍要求密文，Databricks 会拒绝新的登录，并在大约一小时内拒绝让已登录的人员和工作流保持运行的刷新，直到您将应用设为公共应用，或在此处再次设置密文。
+
+当 Databricks 不接受该密文时，检查会提示**仓库未接受 PlaidCloud 的客户端密钥。** 请检查 `PlaidCloud` 应用连接的客户端密文（公共应用请留空），然后重新登录。
 
 ### 服务主体的 OAuth 密文
 
@@ -167,7 +179,7 @@ PlaidCloud 使用 OAuth 授权码流程和 PKCE 登录。
 3. 在 **2. 连接**下，输入**工作区 URL**、**SQL 仓库 HTTP 路径**、**应用程序 ID**（服务主体的应用程序 ID）和 **OAuth 密文**。
 4. 选择**测试连接**，然后选择**用作我的数据仓库**。
 
-PlaidCloud 在签发令牌时会请求 `all-apis` 范围。
+PlaidCloud 在签发令牌时会请求 `sql` 和 `files` 范围，因此该密文无需拥有对所有 API 的访问权限。在 Databricks 控制台中生成且未指定范围的密文允许这两个范围。**测试连接**仅检查 `sql`，因此仅限于其他范围的密文能通过该检查，却会在第一次导入时失败。
 
 ### 个人访问令牌
 
@@ -177,7 +189,7 @@ PlaidCloud 在签发令牌时会请求 `all-apis` 范围。
 4. 选择**高级：改用个人访问令牌**，并将令牌粘贴到**令牌**中。无需**应用程序 ID** 和 **OAuth 密文**。
 5. 选择**测试连接**，然后选择**用作我的数据仓库**。
 
-令牌在到期日过期，之后 PlaidCloud 将无法访问您的数据仓库，直到您添加新令牌。有关续期横幅，请参阅[连接](#2-连接)。
+PlaidCloud 不为个人访问令牌请求范围；它拥有创建时所具有的全部访问权限。令牌在到期日过期，之后 PlaidCloud 将无法访问您的数据仓库，直到您添加新令牌。有关续期横幅，请参阅[连接](#2-连接)。
 
 ## Databricks 最低权限
 
@@ -186,7 +198,7 @@ PlaidCloud 在签发令牌时会请求 `all-apis` 范围。
 | 用途 | 授予 |
 |---|---|
 | 挂接数据仓库 | 目录上的 `USE CATALOG`、`CREATE SCHEMA` 和 `USE SCHEMA`，以及 SQL 仓库上的 `CAN_USE` |
-| 查询和写入表 | 项目架构上的 `USE SCHEMA`、`SELECT`、`MODIFY` 和 `CREATE TABLE`，以及 SQL 仓库上的 `CAN_USE` |
+| 查询和写入表 | SQL 仓库上的 `CAN_USE`。创建项目架构的服务主体或用户拥有该架构，因此对其创建的架构无需再授予其他权限，导入卷的 `CREATE VOLUME` 也包括在内。对于已存在的架构，请授予其上的 `USE SCHEMA`、`SELECT`、`MODIFY` 和 `CREATE TABLE`。其他任何人，例如想在 Databricks 中读取该架构的工作区管理员，需要该架构上的 `USE SCHEMA` 和 `SELECT` |
 | 导入文件和文档，以及加载从其他系统拉入的数据（项目架构中的 `plaid_import` 卷） | 架构上的 `CREATE VOLUME`，或管理员创建的 `plaid_import` 卷上的 `READ VOLUME` 和 `WRITE VOLUME` |
 | 将表从工作流推送到 Databricks 连接（目标架构中的 `plaid_export` 卷） | 目标上的 `USE CATALOG` 和 `USE SCHEMA`，目标表上的 `MODIFY`（步骤创建该表时还需架构上的 `CREATE TABLE`），以及架构上的 `CREATE VOLUME`，或管理员创建的 `plaid_export` 卷上的 `READ VOLUME` 和 `WRITE VOLUME` |
 
@@ -198,7 +210,7 @@ PlaidCloud 在签发令牌时会请求 `all-apis` 范围。
 - **时间间隔列是 Databricks 间隔。** 加载、步骤或文件导入写入的**时间间隔**列是 Databricks 的日到秒间隔，读取时是时长。此前创建的表会保留其时间戳列，直到下一次加载或步骤替换其行。年到月间隔读取为文本。文件导入会读取 `01:30:00` 这样的时间，前面带不带天数均可，也会读取 PlaidCloud 导出的间隔文本，无法读取的值加载为空。
 - **短暂的文件存储错误会重试。** 当导入、加载或导出移动文件时，Databricks 文件存储短暂繁忙或不可用，或连接断开，PlaidCloud 会在几秒内再重试两次，然后才使步骤失败。无法读取结果文件列表的导出会失败，而不是只交付部分结果。
 - **仪表板会在升级后重新注册一次。** 每个 Databricks 仪表板连接会使用 PlaidCloud 的 User-Agent 重新注册一次。您无需执行任何操作。
-- **移除数据仓库无法在 Databricks 撤销某人的登录。** Databricks 无法撤销 PlaidCloud 为某人持有的登录令牌，因此 PlaidCloud 会删除其存储的登录，并清除其仪表板为该数据仓库存储的凭据，而令牌本身在 Databricks 仍然有效。要终止登录，请在 **Account console > Settings > App connections** 下移除 `PlaidCloud` 应用连接。PlaidCloud 还会尝试移除其创建的服务主体。当它仍持有设置该数据仓库的管理员的登录时，会删除该服务主体。否则，当该密文是服务主体仅有的有效密文时，会删除该密文，而服务主体会保留，请在 Databricks 中删除。个人访问令牌是用户唯一的令牌时会被删除。当 PlaidCloud 无法完成时，数据仓库仍会被移除，并会通过警告说明需要在 Databricks 中手动做什么。如果另一个 PlaidCloud 工作区以同一个主体登录同一个 Databricks 账户，PlaidCloud 会保留该访问权限，删除其为此工作区存储的登录，并说明它创建的是哪个服务主体。
+- **移除数据仓库无法在 Databricks 撤销某人的登录。** Databricks 无法撤销 PlaidCloud 为某人持有的登录令牌，因此 PlaidCloud 会删除其存储的登录，并清除其仪表板为该数据仓库存储的凭据，而令牌本身在 Databricks 仍然有效。要终止登录，请在 **Account console > Settings > App connections** 下移除 `PlaidCloud` 应用连接。PlaidCloud 还会尝试移除其创建的服务主体，使用的是您在选择**移除**时提供的登录。请参阅[移除通过登录挂接的 Databricks 数据仓库](#移除通过登录挂接的-databricks-数据仓库)。个人访问令牌是用户唯一的令牌时会被删除。当 PlaidCloud 无法完成时，数据仓库仍会被移除，并会通过警告说明需要在 Databricks 中手动做什么。如果另一个 PlaidCloud 工作区以同一个主体登录同一个 Databricks 账户，PlaidCloud 会保留该访问权限，删除其为此工作区存储的登录，并说明它创建的是哪个服务主体。
 
 ## 管理数据仓库
 
@@ -217,7 +229,7 @@ PlaidCloud 在签发令牌时会请求 `all-apis` 范围。
 | **轮换凭据…** | 对于密钥对、令牌或 OAuth 密文：粘贴新的凭据。PlaidCloud 会先对照您的数据仓库检查它，检查通过后才会替换当前凭据。 |
 | **停用…** | 暂停数据仓库。确认提示会说明有多少项目使用它；这些项目会暂停直到重新启用，并保留其数据。默认数据仓库无法停用。 |
 | **启用** | 重新启用已停用的数据仓库。 |
-| **移除** | 断开数据仓库。仅当该数据仓库不是默认且没有项目使用它时才有效，否则会告知原因。 |
+| **移除** | 断开数据仓库。仅当该数据仓库不是默认且没有项目使用它时才有效，否则会告知原因。对于通过登录挂接的 Databricks 数据仓库，您需要先登录 Databricks。请参阅[移除通过登录挂接的 Databricks 数据仓库](#移除通过登录挂接的-databricks-数据仓库)。 |
 
 **状态**说明每个数据仓库的当前情况。
 
@@ -231,7 +243,19 @@ PlaidCloud 在签发令牌时会请求 `all-apis` 范围。
 
 <Aside type="note">更改（例如新增数据仓库、新的默认值、新名称或停用某个数据仓库）需要几分钟才能到达您的工作区。每个工作区相互隔离运行，并自行获取配置更改，因此在更改到达之前，该数据仓库会显示**正在切换…**，新数据仓库也暂时无法被项目使用。列表会每隔几秒重新检查一次，最长 10 分钟，之后显示**仍在生效中 — 请稍后刷新。** 如果一小时后更改仍未到达，请联系 PlaidCloud 支持人员。</Aside>
 
-移除数据仓库时，PlaidCloud 会撤销其在您账户中的凭据并删除其副本。在 Snowflake 上，这包括所有登录和服务身份。在 Databricks 上，这包括服务主体或其密文以及个人访问令牌，但不包括人员在 Databricks 的登录（请参阅 [Databricks 须知事项](#databricks-须知事项)）。您的数据仍保留在您的数据仓库中。如果无法撤销凭据，PlaidCloud 会告知您自行在账户中撤销。
+移除数据仓库时，PlaidCloud 会撤销其在您账户中的凭据并删除其副本。在 Snowflake 上，这包括所有登录和服务身份。在 Databricks 上，这包括 PlaidCloud 为通过登录挂接的数据仓库创建的服务主体以及个人访问令牌，但不包括人员在 Databricks 的登录（请参阅 [Databricks 须知事项](#databricks-须知事项)）。您粘贴的 OAuth 密文不会被删除：PlaidCloud 会告知您在该服务主体的 **Secrets** 选项卡下删除它。您的数据仍保留在您的数据仓库中。如果无法撤销凭据，PlaidCloud 会告知您自行在账户中撤销。
+
+### 移除通过登录挂接的 Databricks 数据仓库
+
+PlaidCloud 会使用管理员刚刚完成的 Databricks 登录来删除其创建的服务主体，因此对通过登录挂接的 Databricks 数据仓库选择**移除**时，流程如下。
+
+1. 选择**移除**并确认。PlaidCloud 会带您前往 Databricks 登录。请以挂接该数据仓库的管理员身份登录：只有该管理员才能删除该主体的 OAuth 密文。其他工作区管理员的登录仍会将该主体从您的工作区中移除，随后 PlaidCloud 会指明需要在账户级别删除的主体。
+2. 返回 PlaidCloud 后，数据仓库即被移除。PlaidCloud 会删除该主体的 OAuth 密文，然后将该主体从您的 Databricks 工作区中移除。提示会说明数据仓库已被移除。
+3. PlaidCloud 无法删除账户级别的服务主体。账户管理员需要在 Databricks 的 **Account console > User management > Service principals** 下删除它，其名称以 `PlaidCloud PLAIDCLOUD_` 开头。如果您不是挂接它的管理员，或 PlaidCloud 未能完成移除，移除警告中会给出其应用程序 ID。
+
+当登录未完成时，PlaidCloud 会询问 *是否重新登录以移除它？* 并提供**重新登录**。当登录无法开始、移除因其他原因失败，或您从 Databricks 返回时未完成操作时，会询问是否不登录直接移除该数据仓库，并提供**不登录直接移除**。若因您不是管理员、数据仓库是默认数据仓库或有项目在使用它，或 PlaidCloud 无法检查哪些项目在使用它而被拒绝，则不会提供该选项。只有在挂接数据仓库时保存的登录仍然有效时，这才会撤销 PlaidCloud 在您 Databricks 账户中的访问权限。否则，请自行在 Databricks 中删除 PlaidCloud 的服务主体。当 PlaidCloud 移除了数据仓库但无法撤销其凭据时，提示会说明这一点以及需要手动执行的操作。
+
+默认数据仓库，或有项目使用的数据仓库，无论是否登录都不会被移除。
 
 ### 运行示例
 
@@ -308,7 +332,7 @@ PlaidCloud 在签发令牌时会请求 `all-apis` 范围。
 
 ## 您的策略和说明会延续
 
-在 PlaidCloud 中设置的架构、表和列说明会作为注释写入您数据仓库自己的目录。Snowflake 上的行访问、掩码、投影、聚合和联接策略，以及 Databricks 上的行筛选器和列掩码，在 PlaidCloud 替换、重新创建或克隆表时依然保持附加。如果某个策略无法延续，PlaidCloud 会保持表原样，并在消息中指明该策略及原因。
+在 PlaidCloud 中设置的架构、表和列说明会作为注释写入您数据仓库自己的目录。Snowflake 上的行访问、掩码、投影、聚合和联接策略，以及 Databricks 上的行筛选器和列掩码，在 PlaidCloud 替换、重新创建或克隆表时依然保持附加。在 Snowflake 上，PlaidCloud 替换、重建或复制的表还会保留其聚簇键和时间旅行保留期，复制的表会保留其行访问和掩码策略。新表不再具有的聚簇键列会从键中省略，而临时表的保留期最长为一天，标准表不会继承这一点。如果某个策略无法延续，PlaidCloud 会保持表原样，并在消息中指明该策略及原因。
 
 ## 将项目绑定到您的数据仓库
 
@@ -335,7 +359,7 @@ PlaidCloud 在签发令牌时会请求 `all-apis` 范围。
 
 仪表板可在两种引擎上使用。
 
-- **Databricks** — 仪表板通过 Databricks 驱动程序连接，使用服务主体的 OAuth 凭据（或个人访问令牌）。在通过[登录](#使用-snowflake-或-databricks-登录)挂接的数据仓库上，每位查看者的仪表板以其本人的 Databricks 身份运行。
+- **Databricks** — 仪表板通过 Databricks 驱动程序连接，使用服务主体的 OAuth 凭据（或个人访问令牌）。在通过[登录](#使用-snowflake-或-databricks-登录)挂接的数据仓库上，每位查看者的仪表板以其本人的 Databricks 身份运行。以服务主体身份连接的仪表板只会向 Databricks 请求 `sql` 范围。
 - **Snowflake** — 仪表板使用数据仓库的服务用户和密钥对连接。在通过[登录](#使用-snowflake-或-databricks-登录)挂接的数据仓库上，每位查看者的仪表板则改为以其本人的 Snowflake 身份运行。项目的仪表板在创建或发布项目时设置。
 
 基于 Unity Catalog 指标视图的仪表板数据集会将其度量读取为指标。请参阅 [Databricks 指标视图](/zh-cn/guides/dashboards/example-metrics/#databricks-指标视图)。

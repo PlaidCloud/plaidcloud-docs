@@ -100,29 +100,30 @@ The check also lists, separately, grants under **Recommended — enables Last re
 
 ## Sign In With Snowflake or Databricks
 
-Instead of pasting a key, secret, or token, an administrator can attach the warehouse by signing in. Each person then signs in with their own Snowflake or Databricks identity, so dashboards and queries run with their own permissions in your warehouse.
+Instead of pasting a key, secret, or token, an administrator can attach the warehouse by signing in. PlaidCloud then creates its own service identity in your account, and everything PlaidCloud runs on the warehouse, such as workflows, queries, steps, and MCP tools, runs as that identity. A person's own Snowflake or Databricks sign-in is used only for dashboards, which run with that person's permissions in your warehouse.
 
 ### What an Administrator Sets Up First
 
 Once, in your own account, an account administrator registers PlaidCloud as a sign-in application. The connection dialog (**Use your own warehouse**, or **Add a warehouse** when opened from **Manage warehouses**) shows the exact text to use, including PlaidCloud's redirect URL.
 
 - **Snowflake.** Run the `CREATE SECURITY INTEGRATION` statement shown in the dialog, then copy `OAUTH_CLIENT_ID` from the result of the `SELECT SYSTEM$SHOW_OAUTH_CLIENT_SECRETS` statement.
-- **Databricks.** In the account console, under **Settings > App connections**, add an app named `PlaidCloud`. Give it the redirect URL shown in the dialog and access to all APIs, leave **Generate a client secret** off, and copy its client ID.
+- **Databricks.** In the account console, under **Settings > App connections**, add an app named `PlaidCloud`. Give it the redirect URL shown in the dialog and the access scopes `sql`, `scim`, and `authentication` (choosing all APIs also works), and copy its client ID. If you turn on **Generate a client secret**, copy the secret too.
 
 ### Attach the Warehouse
 
 1. In **Quickest: sign in with Snowflake** (or Databricks), enter the **Account URL** (or **Workspace URL**) and the **Client ID**.
 2. On Snowflake, enter the **Database** and the **Data role for PlaidCloud**. **Warehouse** is optional and defaults to yours. On Databricks, enter the **SQL warehouse HTTP path**. **Catalog** is optional and defaults to yours.
+   On Databricks, **Client secret (optional)** is only for an app connection that generates a client secret.
 3. Choose **Sign in with Snowflake** or **Sign in with Databricks**, sign in to your vendor account, and approve.
 
-Back in PlaidCloud, the warehouse is checked once more. When the check passes, **Your warehouses** opens with the new warehouse selected. When it finds something missing, the window stays open and lists what to fix, with the missing grants to copy.
+Back in PlaidCloud, the warehouse is checked once more. When the check passes, **Your warehouses** opens with the new warehouse selected. On Databricks, PlaidCloud then takes you to Databricks once more, for the `sql` scope only, so dashboards you open run with your own permissions. When it finds something missing, the window stays open and lists what to fix, with the missing grants to copy.
 
-PlaidCloud creates its own service identity in your account, dedicated to this warehouse. Workflows, schedules, and anything else with no person behind them run as that identity.
+PlaidCloud creates its own service identity in your account, dedicated to this warehouse. Everything PlaidCloud runs on the warehouse, whoever asks, runs as that identity, workflows and schedules included. Only dashboards use a person's own sign-in.
 
 - **Snowflake.** PlaidCloud creates a new service user with a key pair that holds only the data role you name. The role must be a plain data role. PlaidCloud refuses a role that is the one you signed in with, that is or inherits `ACCOUNTADMIN`, `SECURITYADMIN`, `USERADMIN`, `SYSADMIN`, or `ORGADMIN`, or that holds `CREATE USER`, `CREATE ROLE`, `MANAGE GRANTS`, `CREATE INTEGRATION`, or `CREATE NETWORK POLICY`, or owns a user. The role may hold the `APPLY ROW ACCESS POLICY`, `APPLY MASKING POLICY`, `APPLY PROJECTION POLICY`, `APPLY AGGREGATION POLICY`, `APPLY JOIN POLICY`, and `APPLY TAG` grants from the setup script, which rebuilt tables need to keep their policies. PlaidCloud also refuses to reuse an existing Snowflake user. The role you sign in with must be able to create users and grant the data role.
-- **Databricks.** PlaidCloud creates a new service principal with access to the SQL warehouse and the catalog's data privileges only. Sign in as a workspace admin so PlaidCloud can create it.
+- **Databricks.** PlaidCloud creates a new service principal with access to the SQL warehouse and the catalog's data privileges only. Sign in as a workspace admin so PlaidCloud can create it. The principal's OAuth secret can mint only the `sql` and `files` scopes, never all APIs.
 
-If you lack a privilege the service identity needs, the warehouse still attaches for signed-in people with a warning naming it, and workflow runs are refused with the same reason until an administrator signs in again.
+If you lack a privilege the service identity needs, the warehouse still attaches for signed-in people with a warning naming it, and workflow runs are refused with the same reason until an administrator signs in again. A warehouse attached without a service identity connects as the person acting, so a person who hasn't signed in is refused, and so is a run with nobody acting.
 
 ### Everyone Signs In
 
@@ -145,7 +146,7 @@ PlaidCloud reaches Databricks in one of three ways. Each is chosen when you add 
 
 | Method | Use it when | Renewal |
 |---|---|---|
-| Sign in with Databricks (OAuth U2M) | You want each person's dashboards and queries to run with their own Databricks permissions | PlaidCloud keeps the sign-in refreshed |
+| Sign in with Databricks (OAuth U2M) | You want each person's dashboards to run with their own Databricks permissions. Everything else runs as the service principal PlaidCloud creates | PlaidCloud keeps the sign-in refreshed |
 | OAuth secret for a service principal (OAuth M2M) | Workflows and dashboards should run as one service principal | PlaidCloud mints a new access token before the old one expires |
 | Personal access token | You can't use either OAuth method | The token expires on its date, and you add a new one |
 
@@ -153,11 +154,22 @@ PlaidCloud reaches Databricks in one of three ways. Each is chosen when you add 
 
 PlaidCloud signs in with the OAuth authorization-code flow and PKCE.
 
-1. As an account admin, open **Account console > Settings > App connections** and add an app named `PlaidCloud`. Give it the redirect URL shown in the connection dialog and access to all APIs, and leave **Generate a client secret** off. Access to all APIs is required: PlaidCloud uses the admin's sign-in to create its service principal, and people who sign in later get only the `sql` scope.
+1. As an account admin, open **Account console > Settings > App connections** and add an app named `PlaidCloud`. Give it the redirect URL shown in the connection dialog and the access scopes `sql`, `scim`, and `authentication` (choosing all APIs also works). PlaidCloud uses the sign-in of the admin who attaches the warehouse to create its service principal and its secret. Removing the warehouse asks for a fresh admin sign-in to delete them. People who sign in later get only the `sql` scope. If you turn on **Generate a client secret**, copy the secret too.
 2. Copy the app's client ID.
 3. In PlaidCloud, open your user menu, choose **Manage warehouses**, then **Add warehouse**, and choose **Databricks**.
 4. Under **Quickest: sign in with Databricks**, enter **Workspace URL**, **Client ID**, and **SQL warehouse HTTP path**. **Catalog** is optional.
+   Enter **Client secret (optional)** only if the app connection generates one.
 5. Choose **Sign in with Databricks**, sign in as a Databricks workspace admin, and approve. PlaidCloud creates its own service principal for workflows. See [Attach the Warehouse](#attach-the-warehouse).
+6. Sign in to Databricks a second time when PlaidCloud sends you there. This sign-in asks for only the `sql` scope, so dashboards you open run with your own permissions. PlaidCloud sends you there once the warehouse's check passes.
+
+#### Replace or Remove the Client Secret
+
+PlaidCloud keeps the app's client secret with the sign-in and sends it with every sign-in and refresh. A workspace administrator changes it without signing in again. Open **Use your own warehouse** (**Add a warehouse** from **Manage warehouses**). Under **Attached Databricks warehouses**, each warehouse attached by signing in has two buttons.
+
+- **Replace client secret** shows **New client secret**. Enter it and choose **Save**. PlaidCloud says **The client secret was replaced.** Nothing else changes: there is no new service principal and no new sign-in.
+- **Remove client secret** asks **Remove client secret?** and, on **Remove**, deletes the secret PlaidCloud stores and says **The client secret was removed.** Your Databricks app is not changed. If the app still requires a secret, Databricks refuses new sign-ins and, within about an hour, the refreshes that keep signed-in people and workflows running, until you make the app public or set a secret here again.
+
+When Databricks doesn't accept the secret, the check says **The warehouse didn't accept PlaidCloud's client secret.** Check the client secret of the `PlaidCloud` app connection, leaving it empty for a public app, then sign in again.
 
 ### OAuth Secret for a Service Principal
 
@@ -166,7 +178,7 @@ PlaidCloud signs in with the OAuth authorization-code flow and PKCE.
 3. Under **2. Connect**, enter **Workspace URL**, **SQL warehouse HTTP path**, **Application ID** (the service principal's application ID), and **OAuth secret**.
 4. Choose **Test connection**, then **Use as my warehouse**.
 
-PlaidCloud requests the `all-apis` scope when it mints a token.
+PlaidCloud requests the `sql` and `files` scopes when it mints a token, so the secret doesn't need access to all APIs. A secret generated in the Databricks console without scopes allows both. **Test connection** checks only `sql`, so a secret limited to other scopes passes it and fails at the first import.
 
 ### Personal Access Token
 
@@ -176,7 +188,7 @@ PlaidCloud requests the `all-apis` scope when it mints a token.
 4. Select **Advanced: use a personal access token instead** and paste the token into **Token**. **Application ID** and **OAuth secret** aren't needed.
 5. Choose **Test connection**, then **Use as my warehouse**.
 
-A token expires on its date, and PlaidCloud stops reaching your warehouse until you add a new one. See [Connect](#2-connect) for the renewal banner.
+PlaidCloud asks for no scope for a personal access token; it has whatever access it was created with. A token expires on its date, and PlaidCloud stops reaching your warehouse until you add a new one. See [Connect](#2-connect) for the renewal banner.
 
 ## Databricks Minimum Privileges
 
@@ -185,7 +197,7 @@ Grant these to the service principal, or to the user for a personal access token
 | To | Grant |
 |---|---|
 | Attach the warehouse | `USE CATALOG`, `CREATE SCHEMA`, and `USE SCHEMA` on the catalog, and `CAN_USE` on the SQL warehouse |
-| Query and write tables | `USE SCHEMA`, `SELECT`, `MODIFY`, and `CREATE TABLE` on the project's schema, and `CAN_USE` on the SQL warehouse |
+| Query and write tables | `CAN_USE` on the SQL warehouse. The service principal or user that creates a project's schema owns it, so it needs no other grant on a schema it creates, the import volume's `CREATE VOLUME` included. On a schema that already existed, grant `USE SCHEMA`, `SELECT`, `MODIFY` and `CREATE TABLE` on it. Anyone else, such as a workspace admin who wants to read the schema in Databricks, needs `USE SCHEMA` and `SELECT` on it |
 | Import files and documents, and load data pulled in from other systems (the `plaid_import` volume in the project's schema) | `CREATE VOLUME` on the schema, or `READ VOLUME` and `WRITE VOLUME` on a `plaid_import` volume an admin created |
 | Push a table from a workflow to a Databricks connection (the `plaid_export` volume in the target schema) | `USE CATALOG` and `USE SCHEMA` on the target, `MODIFY` on the target table (and `CREATE TABLE` on the schema when the step creates it), and `CREATE VOLUME` on the schema, or `READ VOLUME` and `WRITE VOLUME` on a `plaid_export` volume an admin created |
 
@@ -197,7 +209,7 @@ A push stages each batch as a Parquet file in the volume and loads it with `COPY
 - **A Time Interval column is a Databricks interval.** A **Time Interval** column that a load, a step or a file import writes is a day-to-second interval in Databricks, and it reads back as a duration. A table created before keeps its timestamp column until a load or a step next replaces its rows. A year-to-month interval reads as text. A file import reads a time such as `01:30:00`, with or without a number of days before it, and the interval text PlaidCloud exports, and a value it can't read loads as empty.
 - **A brief file storage error is tried again.** When Databricks file storage is briefly busy or unavailable, or the connection drops, while an import, a load or an export moves files, PlaidCloud tries twice more over a few seconds before the step fails. An export whose list of result files can't be read fails rather than delivering part of the result.
 - **Dashboards re-register once after the upgrade.** Each Databricks dashboard connection is registered again once with the PlaidCloud User-Agent. You don't need to do anything.
-- **Removing a warehouse can't revoke a person's sign-in at Databricks.** Databricks has no way to revoke the sign-in token PlaidCloud holds for a person, so PlaidCloud deletes its stored sign-ins and clears the credential its dashboards stored for the warehouse, and the token itself stays valid at Databricks. To end sign-ins, remove the `PlaidCloud` app connection under **Account console > Settings > App connections**. PlaidCloud also tries to remove the service principal it created. When it still holds the sign-in of the administrator who set the warehouse up, it deletes the service principal. Otherwise it deletes the principal's OAuth secret when that is the principal's only active secret, and the principal stays, so delete it in Databricks. A personal access token is deleted when it is the user's only token. When PlaidCloud can't finish, the warehouse is still removed, and a warning says what to do by hand in Databricks. If another PlaidCloud workspace signs in to the same Databricks account as the same principal, PlaidCloud leaves that access in place, deletes its own stored sign-ins for this workspace, and says which service principal it created.
+- **Removing a warehouse can't revoke a person's sign-in at Databricks.** Databricks has no way to revoke the sign-in token PlaidCloud holds for a person, so PlaidCloud deletes its stored sign-ins and clears the credential its dashboards stored for the warehouse, and the token itself stays valid at Databricks. To end sign-ins, remove the `PlaidCloud` app connection under **Account console > Settings > App connections**. PlaidCloud also tries to remove the service principal it created, with the sign-in you give when you choose **Remove**. See [Remove a Databricks Warehouse Attached by Sign-In](#remove-a-databricks-warehouse-attached-by-sign-in). A personal access token is deleted when it is the user's only token. When PlaidCloud can't finish, the warehouse is still removed, and a warning says what to do by hand in Databricks. If another PlaidCloud workspace signs in to the same Databricks account as the same principal, PlaidCloud leaves that access in place, deletes its own stored sign-ins for this workspace, and says which service principal it created.
 
 ## Manage Warehouses
 
@@ -216,7 +228,7 @@ For anything else, select a warehouse and choose from the ⋯ at the start of it
 | **Rotate credential…** | For a key pair, a token, or an OAuth secret: paste the new one. PlaidCloud checks it against your warehouse first and replaces the current one only if the check passes. |
 | **Disable…** | Pauses the warehouse. The confirmation says how many projects use it; they pause until it's enabled again and keep their data. The default warehouse can't be disabled. |
 | **Enable** | Turns a disabled warehouse back on. |
-| **Remove** | Disconnects the warehouse. It works only when the warehouse isn't the default and no project uses it; otherwise it tells you why. |
+| **Remove** | Disconnects the warehouse. It works only when the warehouse isn't the default and no project uses it; otherwise it tells you why. For a Databricks warehouse attached by sign-in, you sign in to Databricks first. See [Remove a Databricks Warehouse Attached by Sign-In](#remove-a-databricks-warehouse-attached-by-sign-in). |
 
 **Status** says where each warehouse stands.
 
@@ -230,7 +242,19 @@ For anything else, select a warehouse and choose from the ⋯ at the start of it
 
 <Aside type="note">A change, such as a new warehouse, a new default, a new name, or disabling one, takes a few minutes to reach your workspace. Each workspace runs isolated from the others and picks up configuration changes on its own, so until the change arrives the warehouse shows **Switching…**, and a new warehouse can't be used by projects yet. The list checks again every few seconds for up to 10 minutes, then shows **Still landing — refresh later.** If the change still hasn't arrived after an hour, contact PlaidCloud support.</Aside>
 
-When you remove a warehouse, PlaidCloud revokes its credential in your account and deletes its copy. On Snowflake that includes every sign-in and the service identity. On Databricks it includes the service principal or its secret, and a personal access token, but not people's sign-ins at Databricks (see [Databricks Behaviors to Know](#databricks-behaviors-to-know)). Your data stays in your warehouse. If the credential can't be revoked, PlaidCloud tells you to revoke it in your account yourself.
+When you remove a warehouse, PlaidCloud revokes its credential in your account and deletes its copy. On Snowflake that includes every sign-in and the service identity. On Databricks it includes the service principal PlaidCloud created for a warehouse attached by sign-in, and a personal access token, but not people's sign-ins at Databricks (see [Databricks Behaviors to Know](#databricks-behaviors-to-know)). An OAuth secret you pasted isn't deleted: PlaidCloud tells you to delete it under the service principal's **Secrets** tab. Your data stays in your warehouse. If the credential can't be revoked, PlaidCloud tells you to revoke it in your account yourself.
+
+### Remove a Databricks Warehouse Attached by Sign-In
+
+PlaidCloud deletes the service principal it created with an administrator's fresh Databricks sign-in, so **Remove** on a Databricks warehouse attached by signing in works like this.
+
+1. Choose **Remove** and confirm. PlaidCloud takes you to Databricks to sign in. Sign in as the admin who attached the warehouse: only that admin can delete the principal's OAuth secrets. The sign-in of another workspace admin still removes the principal from your workspace, and PlaidCloud then names the principal to delete at the account.
+2. Back in PlaidCloud, the warehouse is removed. PlaidCloud deletes the principal's OAuth secrets, then removes the principal from your Databricks workspace. A toast says the warehouse was removed.
+3. PlaidCloud can't delete the account-level service principal. An account admin deletes it under **Account console > User management > Service principals** in Databricks, where its name starts with `PlaidCloud PLAIDCLOUD_`. If you weren't the admin who attached it, or PlaidCloud couldn't finish, the removal warning gives its application ID.
+
+When the sign-in doesn't finish, PlaidCloud asks *Sign in again to remove it?* and offers **Sign in again**. When the sign-in can't start, or the removal fails for another reason, or you come back from Databricks without finishing, it asks whether to remove the warehouse without a sign-in and offers **Remove without signing in**. It offers nothing after a refusal because you aren't an admin, because the warehouse is the default or a project uses it, or because PlaidCloud couldn't check which projects use it. That revokes PlaidCloud's access in your Databricks account only if the sign-in saved when the warehouse was attached still works. Otherwise, delete PlaidCloud's service principal in Databricks yourself. When PlaidCloud removes the warehouse but can't revoke its credential, the toast says so and what to do by hand.
+
+A warehouse that is the default, or that a project uses, isn't removed, with or without a sign-in.
 
 ### Run a Sample
 
@@ -307,7 +331,7 @@ The cost covers the steps that PlaidCloud's engine ran. A run partly priced is m
 
 ## Your Policies and Descriptions Carry Over
 
-Schema, table, and column descriptions set in PlaidCloud are written as comments in your warehouse's own catalog. Row access, masking, projection, aggregation, and join policies on Snowflake, and row filters and column masks on Databricks, stay attached when PlaidCloud replaces, recreates, or clones a table. If a policy can't be carried over, PlaidCloud leaves the table as it was and the message names the policy and the reason.
+Schema, table, and column descriptions set in PlaidCloud are written as comments in your warehouse's own catalog. Row access, masking, projection, aggregation, and join policies on Snowflake, and row filters and column masks on Databricks, stay attached when PlaidCloud replaces, recreates, or clones a table. On Snowflake, a table PlaidCloud replaces, rebuilds, or copies also keeps its cluster key and its Time Travel retention, and a table you copy keeps its row access and masking policies. A cluster key column the new table no longer has is left out of the key, and a Transient table's retention is at most one day, which a Standard table doesn't inherit. If a policy can't be carried over, PlaidCloud leaves the table as it was and the message names the policy and the reason.
 
 ## Bind a Project to Your Warehouse
 
@@ -334,7 +358,7 @@ Exporting query or table results from a lakehouse-bound project delivers straigh
 
 Dashboards work over both engines.
 
-- **Databricks** — dashboards connect through the Databricks driver, with the service principal's OAuth credentials (or a personal access token). On a warehouse attached by [sign-in](#sign-in-with-snowflake-or-databricks), each viewer's dashboard runs with their own Databricks identity.
+- **Databricks** — dashboards connect through the Databricks driver, with the service principal's OAuth credentials (or a personal access token). On a warehouse attached by [sign-in](#sign-in-with-snowflake-or-databricks), each viewer's dashboard runs with their own Databricks identity. A dashboard that connects as the service principal asks Databricks for the `sql` scope only.
 - **Snowflake** — dashboards connect with the warehouse's service user and key pair. On a warehouse attached by [sign-in](#sign-in-with-snowflake-or-databricks), each viewer's dashboard runs with their own Snowflake identity instead. A project's dashboard is set up when the project is created or published.
 
 A dashboard dataset on a Unity Catalog metric view reads its measures as metrics. See [Databricks Metric Views](/guides/dashboards/example-metrics/#databricks-metric-views).

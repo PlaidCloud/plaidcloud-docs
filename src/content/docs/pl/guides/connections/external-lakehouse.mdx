@@ -101,29 +101,30 @@ Sprawdzenie osobno wymienia też uprawnienia w sekcji **Zalecane — włącza �
 
 ## Logowanie przez Snowflake lub Databricks
 
-Zamiast wklejać klucz, sekret lub token, administrator może dołączyć hurtownię danych, logując się. Każda osoba loguje się wtedy własną tożsamością Snowflake lub Databricks, więc pulpity i zapytania działają z jej własnymi uprawnieniami w Twojej hurtowni danych.
+Zamiast wklejać klucz, sekret lub token, administrator może dołączyć hurtownię danych, logując się. PlaidCloud tworzy wtedy na Twoim koncie własną tożsamość usługi, a wszystko, co PlaidCloud uruchamia na hurtowni danych, takie jak przepływy pracy, zapytania, kroki i narzędzia MCP, działa jako ta tożsamość. Własne logowanie danej osoby do Snowflake lub Databricks jest używane wyłącznie dla pulpitów, które działają z uprawnieniami tej osoby w Twojej hurtowni danych.
 
 ### Co administrator konfiguruje najpierw
 
 Jednorazowo, na własnym koncie, administrator konta rejestruje PlaidCloud jako aplikację logowania. Okno połączenia (**Użyj własnej hurtowni danych** albo **Dodaj hurtownię danych** po otwarciu z **Zarządzaj hurtowniami danych**) pokazuje dokładny tekst do użycia, w tym adres URL przekierowania PlaidCloud.
 
 - **Snowflake.** Uruchom instrukcję `CREATE SECURITY INTEGRATION` pokazaną w oknie, a następnie skopiuj `OAUTH_CLIENT_ID` z wyniku instrukcji `SELECT SYSTEM$SHOW_OAUTH_CLIENT_SECRETS`.
-- **Databricks.** W konsoli konta, w sekcji **Settings > App connections**, dodaj aplikację o nazwie `PlaidCloud`. Podaj adres URL przekierowania pokazany w oknie i dostęp do wszystkich API, pozostaw wyłączoną opcję **Generate a client secret** i skopiuj jej identyfikator klienta.
+- **Databricks.** W konsoli konta, w sekcji **Settings > App connections**, dodaj aplikację o nazwie `PlaidCloud`. Podaj adres URL przekierowania pokazany w oknie oraz zakresy dostępu `sql`, `scim` i `authentication` (wybór wszystkich API też działa) i skopiuj jej identyfikator klienta. Jeśli włączysz **Generate a client secret**, skopiuj także sekret.
 
 ### Dołącz hurtownię danych
 
 1. W sekcji **Najszybciej: zaloguj się przez Snowflake** (lub Databricks) wprowadź **Adres URL konta** (lub **Adres URL obszaru roboczego**) oraz **Identyfikator klienta**.
 2. W Snowflake wprowadź **Baza danych** i **Rola danych dla PlaidCloud**. Pole **Magazyn** jest opcjonalne i domyślnie przyjmuje Twoją wartość. W Databricks wprowadź **Ścieżka HTTP SQL warehouse**. Pole **Katalog** jest opcjonalne i domyślnie przyjmuje Twoją wartość.
+   W Databricks pole **Client secret (opcjonalnie)** dotyczy wyłącznie połączenia aplikacji, które generuje sekret klienta.
 3. Wybierz **Zaloguj się przez Snowflake** lub **Zaloguj się przez Databricks**, zaloguj się na konto u dostawcy i zatwierdź.
 
-Po powrocie do PlaidCloud hurtownia danych jest sprawdzana jeszcze raz. Gdy sprawdzenie przechodzi, otwiera się okno **Twoje hurtownie danych** z zaznaczoną nową hurtownią. Gdy czegoś brakuje, okno pozostaje otwarte i wymienia, co trzeba naprawić, razem z brakującymi uprawnieniami do skopiowania.
+Po powrocie do PlaidCloud hurtownia danych jest sprawdzana jeszcze raz. Gdy sprawdzenie przechodzi, otwiera się okno **Twoje hurtownie danych** z zaznaczoną nową hurtownią. W Databricks PlaidCloud przenosi Cię następnie jeszcze raz do Databricks, tylko z zakresem `sql`, aby pulpity, które otwierasz, działały z Twoimi własnymi uprawnieniami. Gdy czegoś brakuje, okno pozostaje otwarte i wymienia, co trzeba naprawić, razem z brakującymi uprawnieniami do skopiowania.
 
-PlaidCloud tworzy na Twoim koncie własną tożsamość usługi, przeznaczoną wyłącznie dla tej hurtowni danych. Przepływy pracy, harmonogramy i wszystko inne, za czym nie stoi żadna osoba, działają jako ta tożsamość.
+PlaidCloud tworzy na Twoim koncie własną tożsamość usługi, przeznaczoną wyłącznie dla tej hurtowni danych. Wszystko, co PlaidCloud uruchamia na hurtowni danych, niezależnie od tego, kto o to prosi, działa jako ta tożsamość, w tym przepływy pracy i harmonogramy. Tylko pulpity używają własnego logowania danej osoby.
 
 - **Snowflake.** PlaidCloud tworzy nowego użytkownika usługi z parą kluczy, który ma wyłącznie wskazaną przez Ciebie rolę danych. Rola musi być zwykłą rolą danych. PlaidCloud odrzuca rolę, która jest tą, którą się logujesz, która jest rolą `ACCOUNTADMIN`, `SECURITYADMIN`, `USERADMIN`, `SYSADMIN` lub `ORGADMIN` albo je dziedziczy, która ma uprawnienia `CREATE USER`, `CREATE ROLE`, `MANAGE GRANTS`, `CREATE INTEGRATION` lub `CREATE NETWORK POLICY` albo jest właścicielem użytkownika. Rola może mieć uprawnienia `APPLY ROW ACCESS POLICY`, `APPLY MASKING POLICY`, `APPLY PROJECTION POLICY`, `APPLY AGGREGATION POLICY`, `APPLY JOIN POLICY` i `APPLY TAG` ze skryptu konfiguracyjnego, których potrzebują przebudowane tabele, aby zachować swoje polityki. PlaidCloud odmawia też ponownego użycia istniejącego użytkownika Snowflake. Rola, którą się logujesz, musi mieć możliwość tworzenia użytkowników i nadawania roli danych.
-- **Databricks.** PlaidCloud tworzy nowy service principal z dostępem wyłącznie do SQL warehouse i uprawnień do danych w katalogu. Zaloguj się jako administrator obszaru roboczego, aby PlaidCloud mógł go utworzyć.
+- **Databricks.** PlaidCloud tworzy nowy service principal z dostępem wyłącznie do SQL warehouse i uprawnień do danych w katalogu. Zaloguj się jako administrator obszaru roboczego, aby PlaidCloud mógł go utworzyć. Sekret OAuth tego podmiotu może wygenerować tylko zakresy `sql` i `files`, nigdy wszystkie API.
 
-Jeśli brakuje Ci uprawnienia, którego potrzebuje tożsamość usługi, hurtownia danych nadal zostaje dołączona dla zalogowanych osób wraz z ostrzeżeniem wskazującym to uprawnienie, a uruchomienia przepływów pracy są odrzucane z tym samym powodem, dopóki administrator nie zaloguje się ponownie.
+Jeśli brakuje Ci uprawnienia, którego potrzebuje tożsamość usługi, hurtownia danych nadal zostaje dołączona dla zalogowanych osób wraz z ostrzeżeniem wskazującym to uprawnienie, a uruchomienia przepływów pracy są odrzucane z tym samym powodem, dopóki administrator nie zaloguje się ponownie. Hurtownia danych dołączona bez tożsamości usługi łączy się jako osoba wykonująca działanie, więc osoba, która się nie zalogowała, jest odrzucana, podobnie jak uruchomienie, za którym nie stoi żadna osoba.
 
 ### Każdy się loguje
 
@@ -146,7 +147,7 @@ PlaidCloud łączy się z Databricks na jeden z trzech sposobów. Każdy z nich 
 
 | Metoda | Kiedy jej użyć | Odnawianie |
 |---|---|---|
-| Zaloguj się przez Databricks (OAuth U2M) | Chcesz, aby pulpity i zapytania każdej osoby działały z jej własnymi uprawnieniami Databricks | PlaidCloud utrzymuje odświeżone logowanie |
+| Zaloguj się przez Databricks (OAuth U2M) | Chcesz, aby pulpity każdej osoby działały z jej własnymi uprawnieniami Databricks. Wszystko inne działa jako service principal tworzony przez PlaidCloud | PlaidCloud utrzymuje odświeżone logowanie |
 | Sekret OAuth dla service principal (OAuth M2M) | Przepływy pracy i pulpity mają działać jako jeden service principal | PlaidCloud tworzy nowy token dostępu, zanim stary wygaśnie |
 | Osobisty token dostępu | Nie możesz użyć żadnej z metod OAuth | Token wygasa w swojej dacie i trzeba dodać nowy |
 
@@ -154,11 +155,22 @@ PlaidCloud łączy się z Databricks na jeden z trzech sposobów. Każdy z nich 
 
 PlaidCloud loguje się przez przepływ OAuth z kodem autoryzacji i PKCE.
 
-1. Jako administrator konta otwórz **Account console > Settings > App connections** i dodaj aplikację o nazwie `PlaidCloud`. Podaj adres URL przekierowania widoczny w oknie połączenia, nadaj jej dostęp do wszystkich interfejsów API i pozostaw **Generate a client secret** wyłączone. Dostęp do wszystkich interfejsów API jest wymagany: PlaidCloud używa logowania administratora do utworzenia swojego service principal, a osoby logujące się później otrzymują tylko zakres `sql`.
+1. Jako administrator konta otwórz **Account console > Settings > App connections** i dodaj aplikację o nazwie `PlaidCloud`. Podaj adres URL przekierowania widoczny w oknie połączenia, nadaj jej zakresy dostępu `sql`, `scim` i `authentication` (wybór wszystkich interfejsów API też działa). PlaidCloud używa logowania administratora, który dołącza hurtownię danych, do utworzenia swojego service principal i jego sekretu. Usunięcie hurtowni danych wymaga nowego logowania administratora, aby je usunąć. Osoby logujące się później otrzymują tylko zakres `sql`. Jeśli włączysz **Generate a client secret**, skopiuj także sekret.
 2. Skopiuj identyfikator klienta aplikacji.
 3. W PlaidCloud otwórz menu użytkownika, wybierz **Zarządzaj hurtowniami danych**, a następnie **Dodaj warehouse** i wybierz **Databricks**.
 4. W sekcji **Najszybciej: zaloguj się przez Databricks** wprowadź **Adres URL obszaru roboczego**, **Identyfikator klienta** i **Ścieżka HTTP SQL warehouse**. Pole **Katalog** jest opcjonalne.
+   Wprowadź **Client secret (opcjonalnie)** tylko wtedy, gdy połączenie aplikacji go generuje.
 5. Wybierz **Zaloguj się przez Databricks**, zaloguj się jako administrator obszaru roboczego Databricks i zatwierdź. PlaidCloud tworzy własny service principal dla przepływów pracy. Zobacz [Dołącz hurtownię danych](#dołącz-hurtownię-danych).
+6. Zaloguj się do Databricks po raz drugi, gdy PlaidCloud tam Cię przeniesie. To logowanie prosi tylko o zakres `sql`, aby pulpity, które otwierasz, działały z Twoimi własnymi uprawnieniami. PlaidCloud przenosi Cię tam, gdy sprawdzenie hurtowni danych przejdzie.
+
+#### Zamień lub usuń client secret
+
+PlaidCloud przechowuje client secret aplikacji razem z logowaniem i wysyła go przy każdym logowaniu i odświeżeniu. Administrator obszaru roboczego zmienia go bez ponownego logowania. Otwórz **Użyj własnej hurtowni danych** (**Dodaj hurtownię danych** w sekcji **Zarządzaj hurtowniami danych**). W sekcji **Podłączone magazyny Databricks** każda hurtownia dołączona przez logowanie ma dwa przyciski.
+
+- **Zamień client secret** wyświetla **Nowy client secret**. Wprowadź go i wybierz **Zapisz**. PlaidCloud informuje: **Client secret został zamieniony.** Nic więcej się nie zmienia: nie powstaje nowy service principal ani nowe logowanie.
+- **Usuń client secret** pyta **Usunąć client secret?** i po wybraniu **Usuń** usuwa sekret przechowywany przez PlaidCloud oraz informuje: **Client secret został usunięty.** Twoja aplikacja Databricks nie jest zmieniana. Jeśli aplikacja nadal wymaga sekretu, Databricks odrzuca nowe logowania oraz, w ciągu około godziny, odświeżenia, które utrzymują działanie zalogowanych osób i przepływów pracy, dopóki nie ustawisz aplikacji jako publicznej albo nie ustawisz tutaj sekretu ponownie.
+
+Gdy Databricks nie akceptuje sekretu, sprawdzenie informuje: **Magazyn nie zaakceptował client secret PlaidCloud.** Sprawdź client secret połączenia aplikacji `PlaidCloud`, pozostawiając go pustym dla aplikacji publicznej, a następnie zaloguj się ponownie.
 
 ### Sekret OAuth dla service principal
 
@@ -167,7 +179,7 @@ PlaidCloud loguje się przez przepływ OAuth z kodem autoryzacji i PKCE.
 3. W sekcji **2. Połącz** wprowadź **Adres URL obszaru roboczego**, **Ścieżka HTTP SQL warehouse**, **Identyfikator aplikacji** (identyfikator aplikacji service principal) i **Sekret OAuth**.
 4. Wybierz **Testuj połączenie**, a następnie **Użyj jako mojej hurtowni danych**.
 
-PlaidCloud żąda zakresu `all-apis` podczas tworzenia tokenu.
+PlaidCloud żąda zakresów `sql` i `files` podczas tworzenia tokenu, więc sekret nie musi mieć dostępu do wszystkich interfejsów API. Sekret wygenerowany w konsoli Databricks bez zakresów zezwala na oba. **Testuj połączenie** sprawdza tylko `sql`, więc sekret ograniczony do innych zakresów przechodzi ten test i zawodzi przy pierwszym imporcie.
 
 ### Osobisty token dostępu
 
@@ -177,7 +189,7 @@ PlaidCloud żąda zakresu `all-apis` podczas tworzenia tokenu.
 4. Zaznacz **Zaawansowane: użyj zamiast tego osobistego tokenu dostępu** i wklej token w polu **Token**. **Identyfikator aplikacji** i **Sekret OAuth** nie są potrzebne.
 5. Wybierz **Testuj połączenie**, a następnie **Użyj jako mojej hurtowni danych**.
 
-Token wygasa w swojej dacie, a PlaidCloud przestaje mieć dostęp do Twojej hurtowni danych, dopóki nie dodasz nowego. Baner odnowienia opisano w sekcji [Połącz](#2-połącz).
+PlaidCloud nie prosi o żaden zakres dla osobistego tokenu dostępu; ma on taki dostęp, z jakim został utworzony. Token wygasa w swojej dacie, a PlaidCloud przestaje mieć dostęp do Twojej hurtowni danych, dopóki nie dodasz nowego. Baner odnowienia opisano w sekcji [Połącz](#2-połącz).
 
 ## Minimalne uprawnienia Databricks
 
@@ -186,7 +198,7 @@ Nadaj je service principal albo, w przypadku osobistego tokenu dostępu, użytko
 | Aby | Nadaj |
 |---|---|
 | Dołączyć hurtownię danych | `USE CATALOG`, `CREATE SCHEMA` i `USE SCHEMA` w katalogu oraz `CAN_USE` w SQL warehouse |
-| Wykonywać zapytania i zapisywać tabele | `USE SCHEMA`, `SELECT`, `MODIFY` i `CREATE TABLE` w schemacie projektu oraz `CAN_USE` w SQL warehouse |
+| Wykonywać zapytania i zapisywać tabele | `CAN_USE` w SQL warehouse. Service principal lub użytkownik, który tworzy schemat projektu, jest jego właścicielem, więc nie potrzebuje innych uprawnień w schemacie, który tworzy, w tym `CREATE VOLUME` dla wolumenu importu. W schemacie, który już istniał, nadaj w nim `USE SCHEMA`, `SELECT`, `MODIFY` i `CREATE TABLE`. Każdy inny, na przykład administrator obszaru roboczego, który chce odczytać schemat w Databricks, potrzebuje `USE SCHEMA` i `SELECT` w tym schemacie |
 | Importować pliki i dokumenty oraz ładować dane pobrane z innych systemów (wolumen `plaid_import` w schemacie projektu) | `CREATE VOLUME` w schemacie albo `READ VOLUME` i `WRITE VOLUME` w wolumenie `plaid_import` utworzonym przez administratora |
 | Wypychać tabelę z przepływu pracy do połączenia Databricks (wolumen `plaid_export` w schemacie docelowym) | `USE CATALOG` i `USE SCHEMA` w miejscu docelowym, `MODIFY` w tabeli docelowej (oraz `CREATE TABLE` w schemacie, gdy krok ją tworzy) oraz `CREATE VOLUME` w schemacie albo `READ VOLUME` i `WRITE VOLUME` w wolumenie `plaid_export` utworzonym przez administratora |
 
@@ -198,7 +210,7 @@ Wypychanie przygotowuje każdą partię jako plik Parquet w wolumenie i ładuje 
 - **Kolumna Interwał czasu jest interwałem Databricks.** Kolumna **Interwał czasu**, którą zapisuje ładowanie, krok lub import pliku, jest w Databricks interwałem od dnia do sekundy i jest odczytywana z powrotem jako czas trwania. Tabela utworzona wcześniej zachowuje swoją kolumnę znacznika czasu, dopóki ładowanie lub krok nie zastąpi jej wierszy. Interwał od roku do miesiąca jest odczytywany jako tekst. Import pliku odczytuje czas taki jak `01:30:00`, z liczbą dni przed nim lub bez niej, oraz tekst interwału, który eksportuje PlaidCloud, a wartość, której nie może odczytać, jest ładowana jako pusta.
 - **Krótkotrwały błąd magazynu plików jest ponawiany.** Gdy magazyn plików Databricks jest chwilowo zajęty lub niedostępny albo połączenie zostaje zerwane podczas przenoszenia plików przez import, ładowanie lub eksport, PlaidCloud ponawia próbę jeszcze dwa razy w ciągu kilku sekund, zanim krok zakończy się niepowodzeniem. Eksport, którego listy plików wynikowych nie można odczytać, kończy się niepowodzeniem zamiast dostarczyć część wyniku.
 - **Pulpity rejestrują się ponownie jednorazowo po aktualizacji.** Każde połączenie pulpitu Databricks jest rejestrowane ponownie jednorazowo z User-Agent PlaidCloud. Nie musisz nic robić.
-- **Usunięcie hurtowni danych nie może unieważnić logowania osoby w Databricks.** Databricks nie ma sposobu unieważnienia tokenu logowania, który PlaidCloud przechowuje dla danej osoby, więc PlaidCloud usuwa swoje zapisane logowania i czyści poświadczenie, które jego pulpity zapisały dla hurtowni danych, a sam token pozostaje ważny w Databricks. Aby zakończyć logowania, usuń połączenie aplikacji `PlaidCloud` w **Account console > Settings > App connections**. PlaidCloud próbuje też usunąć utworzony przez siebie service principal. Gdy nadal przechowuje logowanie administratora, który skonfigurował hurtownię danych, usuwa service principal. W przeciwnym razie usuwa sekret OAuth podmiotu, gdy jest to jedyny aktywny sekret podmiotu, a podmiot pozostaje, więc usuń go w Databricks. Osobisty token dostępu jest usuwany, gdy jest jedynym tokenem użytkownika. Gdy PlaidCloud nie może dokończyć, hurtownia danych i tak zostaje usunięta, a ostrzeżenie podpowiada, co zrobić ręcznie w Databricks. Jeśli inny obszar roboczy PlaidCloud loguje się do tego samego konta Databricks jako ten sam podmiot, PlaidCloud pozostawia ten dostęp bez zmian, usuwa własne zapisane logowania dla tego obszaru roboczego i podaje, który service principal utworzył.
+- **Usunięcie hurtowni danych nie może unieważnić logowania osoby w Databricks.** Databricks nie ma sposobu unieważnienia tokenu logowania, który PlaidCloud przechowuje dla danej osoby, więc PlaidCloud usuwa swoje zapisane logowania i czyści poświadczenie, które jego pulpity zapisały dla hurtowni danych, a sam token pozostaje ważny w Databricks. Aby zakończyć logowania, usuń połączenie aplikacji `PlaidCloud` w **Account console > Settings > App connections**. PlaidCloud próbuje też usunąć utworzony przez siebie service principal, używając logowania podanego po wybraniu **Usuń**. Zobacz [Usuwanie hurtowni danych Databricks dołączonej przez logowanie](#usuwanie-hurtowni-danych-databricks-dołączonej-przez-logowanie). Osobisty token dostępu jest usuwany, gdy jest jedynym tokenem użytkownika. Gdy PlaidCloud nie może dokończyć, hurtownia danych i tak zostaje usunięta, a ostrzeżenie podpowiada, co zrobić ręcznie w Databricks. Jeśli inny obszar roboczy PlaidCloud loguje się do tego samego konta Databricks jako ten sam podmiot, PlaidCloud pozostawia ten dostęp bez zmian, usuwa własne zapisane logowania dla tego obszaru roboczego i podaje, który service principal utworzył.
 
 ## Zarządzanie hurtowniami danych
 
@@ -217,7 +229,7 @@ W przypadku wszystkiego innego zaznacz hurtownię i wybierz opcję z ⋯ na pocz
 | **Rotacja poświadczeń…** | Dla pary kluczy, tokenu lub sekretu OAuth: wklej nowy. PlaidCloud najpierw sprawdza go względem Twojej hurtowni danych i zastępuje obecny tylko wtedy, gdy sprawdzenie przechodzi. |
 | **Wyłącz…** | Wstrzymuje hurtownię danych. Potwierdzenie podaje, ile projektów jej używa; są wstrzymane, dopóki hurtownia nie zostanie ponownie włączona, i zachowują swoje dane. Hurtowni domyślnej nie można wyłączyć. |
 | **Włącz** | Ponownie włącza wyłączoną hurtownię danych. |
-| **Usuń** | Odłącza hurtownię danych. Działa tylko wtedy, gdy hurtownia nie jest domyślna i żaden projekt jej nie używa; w przeciwnym razie podaje powód. |
+| **Usuń** | Odłącza hurtownię danych. Działa tylko wtedy, gdy hurtownia nie jest domyślna i żaden projekt jej nie używa; w przeciwnym razie podaje powód. W przypadku hurtowni Databricks dołączonej przez logowanie najpierw logujesz się do Databricks. Zobacz [Usuwanie hurtowni danych Databricks dołączonej przez logowanie](#usuwanie-hurtowni-danych-databricks-dołączonej-przez-logowanie). |
 
 **Stan** mówi, na jakim etapie jest każda hurtownia danych.
 
@@ -231,7 +243,19 @@ W przypadku wszystkiego innego zaznacz hurtownię i wybierz opcję z ⋯ na pocz
 
 <Aside type="note">Zmiana, taka jak nowa hurtownia danych, nowa hurtownia domyślna, nowa nazwa lub wyłączenie hurtowni, dociera do Twojego obszaru roboczego po kilku minutach. Każdy obszar roboczy działa w izolacji od pozostałych i samodzielnie pobiera zmiany konfiguracji, więc dopóki zmiana nie dotrze, hurtownia pokazuje **Przełączanie…**, a nowa hurtownia nie może jeszcze być używana przez projekty. Lista sprawdza ponownie co kilka sekund przez maksymalnie 10 minut, a następnie pokazuje **Zmiana jeszcze nie weszła w życie – odśwież później.** Jeśli zmiana nadal nie dotarła po godzinie, skontaktuj się z pomocą techniczną PlaidCloud.</Aside>
 
-Po usunięciu hurtowni danych PlaidCloud unieważnia jej dane uwierzytelniające na Twoim koncie i usuwa swoją kopię. W Snowflake obejmuje to każde logowanie i tożsamość usługi. W Databricks obejmuje to service principal lub jego sekret oraz osobisty token dostępu, ale nie logowania osób w Databricks (zobacz [Co warto wiedzieć o działaniu Databricks](#co-warto-wiedzieć-o-działaniu-databricks)). Twoje dane pozostają w Twojej hurtowni danych. Jeśli nie można unieważnić danych uwierzytelniających, PlaidCloud prosi o samodzielne ich unieważnienie na Twoim koncie.
+Po usunięciu hurtowni danych PlaidCloud unieważnia jej dane uwierzytelniające na Twoim koncie i usuwa swoją kopię. W Snowflake obejmuje to każde logowanie i tożsamość usługi. W Databricks obejmuje to service principal utworzony przez PlaidCloud dla hurtowni danych dołączonej przez logowanie oraz osobisty token dostępu, ale nie logowania osób w Databricks (zobacz [Co warto wiedzieć o działaniu Databricks](#co-warto-wiedzieć-o-działaniu-databricks)). Wklejony sekret OAuth nie jest usuwany: PlaidCloud prosi o jego usunięcie na karcie **Secrets** service principal. Twoje dane pozostają w Twojej hurtowni danych. Jeśli nie można unieważnić danych uwierzytelniających, PlaidCloud prosi o samodzielne ich unieważnienie na Twoim koncie.
+
+### Usuwanie hurtowni danych Databricks dołączonej przez logowanie
+
+PlaidCloud usuwa utworzony przez siebie service principal za pomocą świeżego logowania administratora do Databricks, więc **Usuń** w hurtowni Databricks dołączonej przez logowanie działa w następujący sposób.
+
+1. Wybierz **Usuń** i potwierdź. PlaidCloud przenosi Cię do Databricks, aby się zalogować. Zaloguj się jako administrator, który dołączył hurtownię danych: tylko ten administrator może usunąć sekrety OAuth tego podmiotu. Logowanie innego administratora obszaru roboczego nadal usuwa podmiot z Twojego obszaru roboczego, a PlaidCloud podaje wtedy podmiot do usunięcia na poziomie konta.
+2. Po powrocie do PlaidCloud hurtownia danych jest usunięta. PlaidCloud usuwa sekrety OAuth tego podmiotu, a następnie usuwa go z Twojego obszaru roboczego Databricks. Komunikat informuje, że hurtownia danych została usunięta.
+3. PlaidCloud nie może usunąć service principal na poziomie konta. Administrator konta usuwa go w Databricks w sekcji **Account console > User management > Service principals**, gdzie jego nazwa zaczyna się od `PlaidCloud PLAIDCLOUD_`. Jeśli nie jesteś administratorem, który go dołączył, lub PlaidCloud nie mógł ukończyć usuwania, ostrzeżenie o usunięciu podaje jego identyfikator aplikacji.
+
+Gdy logowanie się nie powiedzie, PlaidCloud pyta *Zalogować się ponownie, aby ją usunąć?* i oferuje **Zaloguj się ponownie**. Gdy logowanie nie może się rozpocząć, usunięcie nie powiodło się z innego powodu lub wracasz z Databricks bez ukończenia, PlaidCloud pyta, czy usunąć hurtownię danych bez logowania, i oferuje **Usuń bez logowania**. Nie oferuje niczego po odmowie, ponieważ nie jesteś administratorem, hurtownia danych jest domyślna lub korzysta z niej projekt albo PlaidCloud nie mógł sprawdzić, które projekty z niej korzystają. Unieważnia to dostęp PlaidCloud na Twoim koncie Databricks tylko wtedy, gdy logowanie zapisane podczas dołączania hurtowni danych nadal działa. W przeciwnym razie samodzielnie usuń service principal PlaidCloud w Databricks. Gdy PlaidCloud usuwa hurtownię danych, ale nie może unieważnić jej danych uwierzytelniających, komunikat informuje o tym i o tym, co zrobić ręcznie.
+
+Hurtownia danych, która jest domyślna lub której używa projekt, nie jest usuwana, z logowaniem ani bez niego.
 
 ### Uruchom próbkę
 
@@ -308,7 +332,7 @@ Koszt obejmuje kroki wykonane przez silnik PlaidCloud. Uruchomienie wycenione cz
 
 ## Twoje polityki i opisy są zachowywane
 
-Opisy schematów, tabel i kolumn ustawione w PlaidCloud są zapisywane jako komentarze we własnym katalogu Twojej hurtowni danych. Polityki dostępu do wierszy, maskowania, projekcji, agregacji i złączeń w Snowflake oraz filtry wierszy i maski kolumn w Databricks pozostają dołączone, gdy PlaidCloud zastępuje, odtwarza lub klonuje tabelę. Jeśli polityki nie można przenieść, PlaidCloud pozostawia tabelę bez zmian, a komunikat wskazuje politykę i powód.
+Opisy schematów, tabel i kolumn ustawione w PlaidCloud są zapisywane jako komentarze we własnym katalogu Twojej hurtowni danych. Polityki dostępu do wierszy, maskowania, projekcji, agregacji i złączeń w Snowflake oraz filtry wierszy i maski kolumn w Databricks pozostają dołączone, gdy PlaidCloud zastępuje, odtwarza lub klonuje tabelę. W Snowflake tabela, którą PlaidCloud zastępuje, przebudowuje lub kopiuje, zachowuje też swój klucz klastrowania i okres przechowywania Time travel, a kopiowana tabela zachowuje polityki dostępu do wierszy i maskowania. Kolumna klucza klastrowania, której nowa tabela już nie ma, jest pomijana w kluczu, a okres przechowywania tabeli przejściowej wynosi co najwyżej jeden dzień, czego nie dziedziczy tabela standardowa. Jeśli polityki nie można przenieść, PlaidCloud pozostawia tabelę bez zmian, a komunikat wskazuje politykę i powód.
 
 ## Powiąż projekt ze swoją hurtownią danych
 
@@ -335,7 +359,7 @@ Eksport wyników zapytań lub tabel z projektu powiązanego z lakehouse dostarcz
 
 Pulpity działają na obu silnikach.
 
-- **Databricks** — pulpity łączą się przez sterownik Databricks, używając danych uwierzytelniających OAuth service principal (lub osobistego tokenu dostępu). W hurtowni danych dołączonej przez [logowanie](#logowanie-przez-snowflake-lub-databricks) pulpit każdego przeglądającego działa z jego własną tożsamością Databricks.
+- **Databricks** — pulpity łączą się przez sterownik Databricks, używając danych uwierzytelniających OAuth service principal (lub osobistego tokenu dostępu). W hurtowni danych dołączonej przez [logowanie](#logowanie-przez-snowflake-lub-databricks) pulpit każdego przeglądającego działa z jego własną tożsamością Databricks. Pulpit, który łączy się jako service principal, prosi Databricks wyłącznie o zakres `sql`.
 - **Snowflake** — pulpity łączą się za pomocą użytkownika usługi hurtowni danych i pary kluczy. W hurtowni danych dołączonej przez [logowanie](#logowanie-przez-snowflake-lub-databricks) pulpit każdego przeglądającego działa zamiast tego z jego własną tożsamością Snowflake. Pulpit projektu jest konfigurowany podczas tworzenia lub publikowania projektu.
 
 Zbiór danych pulpitu oparty na widoku metryk Unity Catalog odczytuje jego miary jako metryki. Zobacz [Widoki metryk Databricks](/pl/guides/dashboards/example-metrics/#widoki-metryk-databricks).
