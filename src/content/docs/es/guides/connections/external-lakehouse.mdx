@@ -101,29 +101,30 @@ La comprobación también muestra, por separado, concesiones bajo **Recomendado 
 
 ## Iniciar sesión con Snowflake o Databricks
 
-En lugar de pegar una clave, un secreto o un token, un administrador puede asociar el almacén de datos iniciando sesión. Cada persona inicia entonces sesión con su propia identidad de Snowflake o Databricks, de modo que los paneles de control y las consultas se ejecutan con sus propios permisos en su almacén de datos.
+En lugar de pegar una clave, un secreto o un token, un administrador puede asociar el almacén de datos iniciando sesión. PlaidCloud crea entonces su propia identidad de servicio en su cuenta, y todo lo que PlaidCloud ejecuta en el almacén de datos, como flujos de trabajo, consultas, pasos y herramientas MCP, se ejecuta con esa identidad. El inicio de sesión propio de una persona en Snowflake o Databricks se usa solo para los paneles de control, que se ejecutan con los permisos de esa persona en su almacén de datos.
 
 ### Lo que un administrador configura primero
 
 Una sola vez, en su propia cuenta, un administrador de la cuenta registra PlaidCloud como aplicación de inicio de sesión. El cuadro de diálogo de conexión (**Usar su propio almacén de datos**, o **Agregar un almacén de datos** cuando se abre desde **Administrar almacenes de datos**) muestra el texto exacto que debe usar, incluida la URL de redirección de PlaidCloud.
 
 - **Snowflake.** Ejecute la instrucción `CREATE SECURITY INTEGRATION` que se muestra en el cuadro de diálogo y, a continuación, copie `OAUTH_CLIENT_ID` del resultado de la instrucción `SELECT SYSTEM$SHOW_OAUTH_CLIENT_SECRETS`.
-- **Databricks.** En la consola de la cuenta, en **Settings > App connections**, agregue una aplicación llamada `PlaidCloud`. Asígnele la URL de redirección que se muestra en el cuadro de diálogo y acceso a todas las API, deje desactivada la opción **Generate a client secret** y copie su ID de cliente.
+- **Databricks.** En la consola de la cuenta, en **Settings > App connections**, agregue una aplicación llamada `PlaidCloud`. Asígnele la URL de redirección que se muestra en el cuadro de diálogo y los ámbitos de acceso `sql`, `scim` y `authentication` (elegir todas las API también sirve), y copie su ID de cliente. Si activa **Generate a client secret**, copie también el secreto.
 
 ### Asociar el almacén de datos
 
 1. En **Lo más rápido: iniciar sesión con Snowflake** (o Databricks), escriba la **URL de la cuenta** (o **URL del espacio de trabajo**) y el **ID de cliente**.
 2. En Snowflake, escriba la **Base de datos** y el **Rol de datos para PlaidCloud**. **Almacén de datos** es opcional y de forma predeterminada es el suyo. En Databricks, escriba la **Ruta HTTP del SQL warehouse**. **Catálogo** es opcional y de forma predeterminada es el suyo.
+   **Client secret (opcional)** es solo para una conexión de aplicación que genera un client secret.
 3. Elija **Iniciar sesión con Snowflake** o **Iniciar sesión con Databricks**, inicie sesión en su cuenta del proveedor y apruebe.
 
-De vuelta en PlaidCloud, el almacén de datos se comprueba una vez más. Cuando la comprobación se supera, se abre **Sus almacenes de datos** con el nuevo almacén de datos seleccionado. Cuando falta algo, la ventana permanece abierta y enumera lo que hay que corregir, con las concesiones que faltan para copiar.
+De vuelta en PlaidCloud, el almacén de datos se comprueba una vez más. Cuando la comprobación se supera, se abre **Sus almacenes de datos** con el nuevo almacén de datos seleccionado. En Databricks, PlaidCloud le lleva luego a Databricks una vez más, solo para el ámbito `sql`, de modo que los paneles de control que abra se ejecuten con sus propios permisos. Cuando falta algo, la ventana permanece abierta y enumera lo que hay que corregir, con las concesiones que faltan para copiar.
 
-PlaidCloud crea en su cuenta su propia identidad de servicio, dedicada a este almacén de datos. Los flujos de trabajo, las programaciones y cualquier otra ejecución sin una persona detrás se ejecutan con esa identidad.
+PlaidCloud crea en su cuenta su propia identidad de servicio, dedicada a este almacén de datos. Todo lo que PlaidCloud ejecuta en el almacén de datos, lo pida quien lo pida, se ejecuta con esa identidad, incluidos los flujos de trabajo y las programaciones. Solo los paneles de control usan el inicio de sesión propio de una persona.
 
 - **Snowflake.** PlaidCloud crea un nuevo usuario de servicio con un par de claves que tiene únicamente el rol de datos que usted indique. El rol debe ser un rol de datos simple. PlaidCloud rechaza un rol que sea aquel con el que inició sesión, que sea o herede `ACCOUNTADMIN`, `SECURITYADMIN`, `USERADMIN`, `SYSADMIN` u `ORGADMIN`, que tenga `CREATE USER`, `CREATE ROLE`, `MANAGE GRANTS`, `CREATE INTEGRATION` o `CREATE NETWORK POLICY`, o que sea propietario de un usuario. El rol puede tener las concesiones `APPLY ROW ACCESS POLICY`, `APPLY MASKING POLICY`, `APPLY PROJECTION POLICY`, `APPLY AGGREGATION POLICY`, `APPLY JOIN POLICY` y `APPLY TAG` del script de configuración, que las tablas reconstruidas necesitan para conservar sus políticas. PlaidCloud también rechaza reutilizar un usuario de Snowflake existente. El rol con el que inicia sesión debe poder crear usuarios y conceder el rol de datos.
-- **Databricks.** PlaidCloud crea un nuevo service principal con acceso únicamente al SQL warehouse y a los privilegios de datos del catálogo. Inicie sesión como administrador del espacio de trabajo para que PlaidCloud pueda crearlo.
+- **Databricks.** PlaidCloud crea un nuevo service principal con acceso únicamente al SQL warehouse y a los privilegios de datos del catálogo. Inicie sesión como administrador del espacio de trabajo para que PlaidCloud pueda crearlo. El secreto de OAuth del service principal puede generar solo los ámbitos `sql` y `files`, nunca todas las API.
 
-Si le falta un privilegio que necesita la identidad de servicio, el almacén de datos se asocia de todos modos para las personas que inician sesión, con una advertencia que lo nombra, y las ejecuciones de flujos de trabajo se rechazan por el mismo motivo hasta que un administrador vuelva a iniciar sesión.
+Si le falta un privilegio que necesita la identidad de servicio, el almacén de datos se asocia de todos modos para las personas que inician sesión, con una advertencia que lo nombra, y las ejecuciones de flujos de trabajo se rechazan por el mismo motivo hasta que un administrador vuelva a iniciar sesión. Un almacén de datos asociado sin identidad de servicio se conecta como la persona que actúa, así que se rechaza a una persona que no ha iniciado sesión, y también una ejecución sin nadie que actúe.
 
 ### Todos inician sesión
 
@@ -146,7 +147,7 @@ PlaidCloud accede a Databricks de una de tres maneras. Cada una se elige al agre
 
 | Método | Úselo cuando | Renovación |
 |---|---|---|
-| Iniciar sesión con Databricks (OAuth U2M) | Quiere que los paneles de control y las consultas de cada persona se ejecuten con sus propios permisos de Databricks | PlaidCloud mantiene el inicio de sesión actualizado |
+| Iniciar sesión con Databricks (OAuth U2M) | Quiere que los paneles de control de cada persona se ejecuten con sus propios permisos de Databricks. Todo lo demás se ejecuta como el service principal que crea PlaidCloud | PlaidCloud mantiene el inicio de sesión actualizado |
 | Secreto de OAuth para un service principal (OAuth M2M) | Los flujos de trabajo y los paneles de control deben ejecutarse como un único service principal | PlaidCloud genera un nuevo token de acceso antes de que caduque el anterior |
 | Token de acceso personal | No puede usar ninguno de los dos métodos de OAuth | El token caduca en su fecha y usted agrega uno nuevo |
 
@@ -154,11 +155,22 @@ PlaidCloud accede a Databricks de una de tres maneras. Cada una se elige al agre
 
 PlaidCloud inicia sesión con el flujo de código de autorización de OAuth y PKCE.
 
-1. Como administrador de la cuenta, abra **Account console > Settings > App connections** y agregue una aplicación llamada `PlaidCloud`. Asígnele la URL de redirección que se muestra en el cuadro de diálogo de conexión y acceso a todas las API, y deje desactivada la opción **Generate a client secret**. El acceso a todas las API es obligatorio: la API de archivos de Databricks, que usan las importaciones de archivos, PlaidCloud usa el inicio de sesión del administrador para crear su service principal, y las personas que inician sesión después reciben solo el ámbito `sql`.
+1. Como administrador de la cuenta, abra **Account console > Settings > App connections** y agregue una aplicación llamada `PlaidCloud`. Asígnele la URL de redirección que se muestra en el cuadro de diálogo de conexión y los ámbitos de acceso `sql`, `scim` y `authentication` (elegir todas las API también sirve). PlaidCloud usa el inicio de sesión del administrador que asocia el almacén de datos para crear su service principal y su secreto. Quitar el almacén de datos pide un nuevo inicio de sesión de administrador para eliminarlos. Las personas que inician sesión después reciben solo el ámbito `sql`. Si activa **Generate a client secret**, copie también el secreto.
 2. Copie el ID de cliente de la aplicación.
 3. En PlaidCloud, abra el menú de usuario, elija **Administrar almacenes de datos**, luego **Agregar almacén de datos** y elija **Databricks**.
 4. En **Lo más rápido: iniciar sesión con Databricks**, escriba la **URL del espacio de trabajo**, el **ID de cliente** y la **Ruta HTTP del SQL warehouse**. **Catálogo** es opcional.
+   Escriba **Client secret (opcional)** solo si la conexión de aplicación genera uno.
 5. Elija **Iniciar sesión con Databricks**, inicie sesión como administrador del espacio de trabajo de Databricks y apruebe. PlaidCloud crea su propio service principal para los flujos de trabajo. Consulte [Asociar el almacén de datos](#asociar-el-almacén-de-datos).
+6. Inicie sesión de nuevo en Databricks cuando PlaidCloud le envíe allí. Este inicio de sesión solicita solo el ámbito `sql`, de modo que los paneles de control que abra se ejecuten con sus propios permisos. PlaidCloud le envía allí una vez que se supera la comprobación del almacén de datos.
+
+#### Reemplazar o quitar el client secret
+
+PlaidCloud conserva el client secret de la aplicación junto con el inicio de sesión y lo envía en cada inicio de sesión y cada renovación. Un administrador del espacio de trabajo lo cambia sin volver a iniciar sesión. Abra **Usar su propio almacén de datos** (**Agregar un almacén de datos** desde **Administrar almacenes de datos**). En **Warehouses de Databricks conectados**, cada almacén de datos asociado mediante inicio de sesión tiene dos botones.
+
+- **Reemplazar client secret** muestra **Nuevo client secret**. Escríbalo y elija **Guardar**. PlaidCloud indica **Se reemplazó el client secret.** No cambia nada más: no hay un service principal nuevo ni un inicio de sesión nuevo.
+- **Quitar client secret** pregunta **¿Quitar el client secret?** y, con **Quitar**, elimina el secreto que PlaidCloud almacena e indica **Se quitó el client secret.** Su aplicación de Databricks no cambia. Si la aplicación aún exige un secreto, Databricks rechaza los inicios de sesión nuevos y, en aproximadamente una hora, las renovaciones que mantienen en marcha a las personas que iniciaron sesión y a los flujos de trabajo, hasta que haga pública la aplicación o vuelva a establecer un secreto aquí.
+
+Cuando Databricks no acepta el secreto, la comprobación indica **El warehouse no aceptó el client secret de PlaidCloud.** Revise el client secret de la conexión de aplicación `PlaidCloud`, dejándolo vacío para una aplicación pública, y luego inicie sesión de nuevo.
 
 ### Secreto de OAuth para un service principal
 
@@ -167,7 +179,7 @@ PlaidCloud inicia sesión con el flujo de código de autorización de OAuth y PK
 3. En **2. Conectar**, escriba la **URL del espacio de trabajo**, la **Ruta HTTP del SQL warehouse**, el **ID de aplicación** (el ID de aplicación del service principal) y el **Secreto de OAuth**.
 4. Elija **Probar conexión** y luego **Usar como mi almacén de datos**.
 
-PlaidCloud solicita el ámbito `all-apis` cuando genera un token.
+PlaidCloud solicita los ámbitos `sql` y `files` cuando genera un token, así que el secreto no necesita acceso a todas las API. El secreto que genere en Databricks tiene que permitir ambos ámbitos.
 
 ### Token de acceso personal
 
@@ -177,7 +189,7 @@ PlaidCloud solicita el ámbito `all-apis` cuando genera un token.
 4. Seleccione **Avanzado: usar un token de acceso personal en su lugar** y pegue el token en **Token**. No se necesitan el **ID de aplicación** ni el **Secreto de OAuth**.
 5. Elija **Probar conexión** y luego **Usar como mi almacén de datos**.
 
-Un token caduca en su fecha, y PlaidCloud deja de acceder a su almacén de datos hasta que agregue uno nuevo. Consulte [Conectar](#2-conectar) para ver el banner de renovación.
+PlaidCloud no solicita ningún ámbito para un token de acceso personal; tiene el acceso con el que se creó. Un token caduca en su fecha, y PlaidCloud deja de acceder a su almacén de datos hasta que agregue uno nuevo. Consulte [Conectar](#2-conectar) para ver el banner de renovación.
 
 ## Privilegios mínimos de Databricks
 
@@ -186,7 +198,7 @@ Conceda estos al service principal, o al usuario en el caso de un token de acces
 | Para | Concesión |
 |---|---|
 | Asociar el almacén de datos | `USE CATALOG`, `CREATE SCHEMA` y `USE SCHEMA` sobre el catálogo, y `CAN_USE` sobre el SQL warehouse |
-| Consultar y escribir tablas | `USE SCHEMA`, `SELECT`, `MODIFY` y `CREATE TABLE` sobre el esquema del proyecto, y `CAN_USE` sobre el SQL warehouse |
+| Consultar y escribir tablas | `CAN_USE` sobre el SQL warehouse. El service principal o el usuario que crea el esquema de un proyecto es su propietario, así que no necesita ninguna otra concesión sobre un esquema que crea, incluido `CREATE VOLUME` para el volumen de importación. En un esquema que ya existía, conceda lo que enumeran las filas siguientes. Cualquier otra persona, como un administrador del espacio de trabajo que quiera leer el esquema en Databricks, necesita `USE SCHEMA` y `SELECT` sobre él |
 | Importar archivos y documentos, y cargar datos traídos desde otros sistemas (el volumen `plaid_import` del esquema del proyecto) | `CREATE VOLUME` sobre el esquema, o `READ VOLUME` y `WRITE VOLUME` sobre un volumen `plaid_import` que haya creado un administrador |
 | Enviar una tabla desde un flujo de trabajo a una conexión de Databricks (el volumen `plaid_export` del esquema de destino) | `USE CATALOG` y `USE SCHEMA` sobre el destino, `MODIFY` sobre la tabla de destino (y `CREATE TABLE` sobre el esquema cuando el paso la crea), y `CREATE VOLUME` sobre el esquema, o `READ VOLUME` y `WRITE VOLUME` sobre un volumen `plaid_export` que haya creado un administrador |
 
@@ -198,7 +210,7 @@ Un envío prepara cada lote como un archivo Parquet en el volumen y lo carga con
 - **Una columna de Intervalo de tiempo es un intervalo de Databricks.** Una columna de tipo **Intervalo de tiempo** que escribe una carga, un paso o una importación de archivo es en Databricks un intervalo de día a segundo, y se lee de vuelta como una duración. Una tabla creada antes conserva su columna de marca de tiempo hasta que una carga o un paso reemplaza sus filas la próxima vez. Un intervalo de año a mes se lee como texto. Una importación de archivo lee una hora como `01:30:00`, con o sin un número de días antes, y el texto de intervalo que exporta PlaidCloud, y un valor que no puede leer se carga como vacío.
 - **Un error breve del almacenamiento de archivos se reintenta.** Cuando el almacenamiento de archivos de Databricks está brevemente ocupado o no disponible, o se corta la conexión, mientras una importación, una carga o una exportación mueve archivos, PlaidCloud lo intenta dos veces más en unos segundos antes de que el paso falle. Una exportación cuya lista de archivos de resultado no se puede leer falla en lugar de entregar solo una parte del resultado.
 - **Los paneles de control se vuelven a registrar una vez después de la actualización.** Cada conexión de panel de control de Databricks se registra de nuevo una vez con el User-Agent de PlaidCloud. No tiene que hacer nada.
-- **Quitar un almacén de datos no puede revocar el inicio de sesión de una persona en Databricks.** Databricks no tiene ninguna forma de revocar el token de inicio de sesión que PlaidCloud conserva para una persona, así que PlaidCloud elimina los inicios de sesión que tiene almacenados y borra la credencial que sus paneles de control guardaron para el almacén de datos, y el token en sí sigue siendo válido en Databricks. Para poner fin a los inicios de sesión, quite la conexión de aplicación `PlaidCloud` en **Account console > Settings > App connections**. PlaidCloud también intenta quitar el service principal que creó. Cuando aún conserva el inicio de sesión del administrador que configuró el almacén de datos, elimina el service principal. De lo contrario, elimina el secreto de OAuth del service principal cuando es el único secreto activo del service principal, y el service principal permanece, así que elimínelo en Databricks. Un token de acceso personal se elimina cuando es el único token del usuario. Cuando PlaidCloud no puede terminar, el almacén de datos se quita de todos modos y una advertencia indica qué hacer a mano en Databricks. Si otro espacio de trabajo de PlaidCloud inicia sesión en la misma cuenta de Databricks como el mismo service principal, PlaidCloud deja ese acceso como está, elimina sus propios inicios de sesión almacenados para este espacio de trabajo e indica qué service principal creó.
+- **Quitar un almacén de datos no puede revocar el inicio de sesión de una persona en Databricks.** Databricks no tiene ninguna forma de revocar el token de inicio de sesión que PlaidCloud conserva para una persona, así que PlaidCloud elimina los inicios de sesión que tiene almacenados y borra la credencial que sus paneles de control guardaron para el almacén de datos, y el token en sí sigue siendo válido en Databricks. Para poner fin a los inicios de sesión, quite la conexión de aplicación `PlaidCloud` en **Account console > Settings > App connections**. PlaidCloud también intenta quitar el service principal que creó, con el inicio de sesión que usted da al elegir **Quitar**. Consulte [Quitar un almacén de datos de Databricks asociado mediante inicio de sesión](#quitar-un-almacén-de-datos-de-databricks-asociado-mediante-inicio-de-sesión). Un token de acceso personal se elimina cuando es el único token del usuario. Cuando PlaidCloud no puede terminar, el almacén de datos se quita de todos modos y una advertencia indica qué hacer a mano en Databricks. Si otro espacio de trabajo de PlaidCloud inicia sesión en la misma cuenta de Databricks como el mismo service principal, PlaidCloud deja ese acceso como está, elimina sus propios inicios de sesión almacenados para este espacio de trabajo e indica qué service principal creó.
 
 ## Administrar almacenes de datos
 
@@ -217,7 +229,7 @@ Para cualquier otra cosa, seleccione un almacén de datos y elija en el ⋯ al i
 | **Rotar credencial…** | Para un par de claves, un token o un secreto de OAuth: pegue el nuevo. PlaidCloud lo comprueba primero con su almacén de datos y reemplaza el actual solo si la comprobación se supera. |
 | **Desactivar…** | Pone en pausa el almacén de datos. La confirmación indica cuántos proyectos lo usan; quedan en pausa hasta que se habilite de nuevo y conservan sus datos. El almacén de datos predeterminado no se puede desactivar. |
 | **Habilitar** | Vuelve a activar un almacén de datos deshabilitado. |
-| **Quitar** | Desconecta el almacén de datos. Solo funciona cuando el almacén de datos no es el predeterminado y ningún proyecto lo usa; de lo contrario, le indica el motivo. |
+| **Quitar** | Desconecta el almacén de datos. Solo funciona cuando el almacén de datos no es el predeterminado y ningún proyecto lo usa; de lo contrario, le indica el motivo. En un almacén de datos de Databricks asociado mediante inicio de sesión, primero inicia sesión en Databricks. Consulte [Quitar un almacén de datos de Databricks asociado mediante inicio de sesión](#quitar-un-almacén-de-datos-de-databricks-asociado-mediante-inicio-de-sesión). |
 
 El **Estado** indica en qué situación se encuentra cada almacén de datos.
 
@@ -231,7 +243,19 @@ El **Estado** indica en qué situación se encuentra cada almacén de datos.
 
 <Aside type="note">Un cambio, como un almacén de datos nuevo, un nuevo predeterminado, un nombre nuevo o la desactivación de uno, tarda unos minutos en llegar a su espacio de trabajo. Cada espacio de trabajo se ejecuta aislado de los demás y recoge los cambios de configuración por sí mismo, así que hasta que llegue el cambio el almacén de datos muestra **Cambiando…**, y los proyectos aún no pueden usar un almacén de datos nuevo. La lista vuelve a comprobar cada pocos segundos durante un máximo de 10 minutos y luego muestra **Aún se está aplicando: actualice más tarde.** Si el cambio sigue sin llegar después de una hora, comuníquese con el soporte de PlaidCloud.</Aside>
 
-Cuando quita un almacén de datos, PlaidCloud revoca su credencial en su cuenta y elimina su copia. En Snowflake esto incluye todos los inicios de sesión y la identidad de servicio. En Databricks incluye el service principal o su secreto, y un token de acceso personal, pero no los inicios de sesión de las personas en Databricks (consulte [Comportamientos de Databricks que conviene conocer](#comportamientos-de-databricks-que-conviene-conocer)). Sus datos permanecen en su almacén de datos. Si no se puede revocar la credencial, PlaidCloud le indica que la revoque usted mismo en su cuenta.
+Cuando quita un almacén de datos, PlaidCloud revoca su credencial en su cuenta y elimina su copia. En Snowflake esto incluye todos los inicios de sesión y la identidad de servicio. En Databricks incluye el service principal que PlaidCloud creó para un almacén de datos asociado mediante inicio de sesión, y un token de acceso personal, pero no los inicios de sesión de las personas en Databricks (consulte [Comportamientos de Databricks que conviene conocer](#comportamientos-de-databricks-que-conviene-conocer)). Un secreto de OAuth que usted pegó no se elimina: PlaidCloud le indica que lo elimine en la pestaña **Secrets** del service principal. Sus datos permanecen en su almacén de datos. Si no se puede revocar la credencial, PlaidCloud le indica que la revoque usted mismo en su cuenta.
+
+### Quitar un almacén de datos de Databricks asociado mediante inicio de sesión
+
+PlaidCloud elimina el service principal que creó con un inicio de sesión reciente de un administrador en Databricks, así que **Quitar** en un almacén de datos de Databricks asociado mediante inicio de sesión funciona así.
+
+1. Elija **Quitar** y confirme. PlaidCloud lo lleva a Databricks para iniciar sesión. Inicie sesión como el administrador que asoció el almacén de datos: solo ese administrador puede eliminar los secretos de OAuth del service principal. El inicio de sesión de otro administrador del espacio de trabajo también quita el service principal de su espacio de trabajo, y PlaidCloud nombra entonces el service principal que hay que eliminar en la cuenta.
+2. De vuelta en PlaidCloud, el almacén de datos se quita. PlaidCloud elimina los secretos de OAuth del service principal y luego quita el service principal de su espacio de trabajo de Databricks. Un aviso indica que se quitó el almacén de datos.
+3. PlaidCloud no puede eliminar el service principal de nivel de cuenta. Un administrador de la cuenta lo elimina en **Account console > User management > Service principals** en Databricks, donde su nombre empieza por `PlaidCloud PLAIDCLOUD_`. Si usted no fue el administrador que lo asoció, o PlaidCloud no pudo terminar, la advertencia de eliminación indica su ID de aplicación.
+
+Cuando el inicio de sesión no termina, PlaidCloud pregunta *Sign in again to remove it?* y ofrece **Iniciar sesión de nuevo**. Cuando el inicio de sesión no puede comenzar, o la eliminación falla por otro motivo, o usted vuelve de Databricks sin terminar, pregunta si desea quitar el almacén de datos sin un inicio de sesión y ofrece **Quitar sin iniciar sesión**. No ofrece nada después de un rechazo porque usted no es administrador, porque el almacén de datos es el predeterminado o un proyecto lo usa, o porque PlaidCloud no pudo comprobar qué proyectos lo usan. Eso revoca el acceso de PlaidCloud en su cuenta de Databricks solo si el inicio de sesión guardado al asociar el almacén de datos sigue funcionando. De lo contrario, elimine usted mismo el service principal de PlaidCloud en Databricks. Cuando PlaidCloud quita el almacén de datos pero no puede revocar su credencial, el aviso lo indica y señala qué hacer a mano.
+
+Un almacén de datos que es el predeterminado, o que usa un proyecto, no se quita, con o sin inicio de sesión.
 
 ### Ejecutar un ejemplo
 
@@ -308,7 +332,7 @@ El costo abarca los pasos que ejecutó el motor de PlaidCloud. Una ejecución co
 
 ## Sus políticas y descripciones se conservan
 
-Las descripciones de esquemas, tablas y columnas establecidas en PlaidCloud se escriben como comentarios en el catálogo propio de su almacén de datos. Las políticas de acceso a filas, de enmascaramiento, de proyección, de agregación y de combinación en Snowflake, y los filtros de filas y las máscaras de columnas en Databricks, permanecen asociados cuando PlaidCloud reemplaza, recrea o clona una tabla. Si no se puede conservar una política, PlaidCloud deja la tabla como estaba y el mensaje nombra la política y el motivo.
+Las descripciones de esquemas, tablas y columnas establecidas en PlaidCloud se escriben como comentarios en el catálogo propio de su almacén de datos. Las políticas de acceso a filas, de enmascaramiento, de proyección, de agregación y de combinación en Snowflake, y los filtros de filas y las máscaras de columnas en Databricks, permanecen asociados cuando PlaidCloud reemplaza, recrea o clona una tabla. En Snowflake, una tabla que PlaidCloud reemplaza, reconstruye o copia también conserva su clave de clúster y su retención de Time Travel, y una tabla que usted copia conserva sus políticas de acceso a filas y de enmascaramiento. Una columna de la clave de clúster que la tabla nueva ya no tiene se deja fuera de la clave, y la retención de una tabla Transient es de un día como máximo, que una tabla Standard no hereda. Si no se puede conservar una política, PlaidCloud deja la tabla como estaba y el mensaje nombra la política y el motivo.
 
 ## Vincular un proyecto a su almacén de datos
 
@@ -335,7 +359,7 @@ Exportar resultados de consultas o tablas desde un proyecto vinculado a un lakeh
 
 Los paneles de control funcionan con ambos motores.
 
-- **Databricks**: los paneles de control se conectan mediante el controlador de Databricks, con las credenciales de OAuth del service principal (o un token de acceso personal). En un almacén de datos asociado mediante [inicio de sesión](#iniciar-sesión-con-snowflake-o-databricks), el panel de control de cada espectador se ejecuta con su propia identidad de Databricks.
+- **Databricks**: los paneles de control se conectan mediante el controlador de Databricks, con las credenciales de OAuth del service principal (o un token de acceso personal). En un almacén de datos asociado mediante [inicio de sesión](#iniciar-sesión-con-snowflake-o-databricks), el panel de control de cada espectador se ejecuta con su propia identidad de Databricks. Un panel de control que se conecta como el service principal solicita a Databricks solo el ámbito `sql`.
 - **Snowflake**: los paneles de control se conectan con el usuario de servicio del almacén de datos y su par de claves. En un almacén de datos asociado mediante [inicio de sesión](#iniciar-sesión-con-snowflake-o-databricks), el panel de control de cada espectador se ejecuta en cambio con su propia identidad de Snowflake. El panel de control de un proyecto se configura cuando el proyecto se crea o se publica.
 
 Un conjunto de datos de un panel de control sobre una vista de métricas de Unity Catalog lee sus medidas como métricas. Consulte [Vistas de métricas de Databricks](/es/guides/dashboards/example-metrics/#vistas-de-métricas-de-databricks).

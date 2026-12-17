@@ -101,29 +101,30 @@ Die Prüfung listet außerdem separat Berechtigungen unter **Empfohlen — aktiv
 
 ## Anmeldung mit Snowflake oder Databricks
 
-Statt einen Schlüssel, ein Secret oder ein Token einzufügen, kann ein Administrator das Warehouse durch Anmelden anhängen. Jede Person meldet sich dann mit ihrer eigenen Snowflake- oder Databricks-Identität an, sodass Dashboards und Abfragen mit ihren eigenen Berechtigungen in Ihrem Warehouse ausgeführt werden.
+Statt einen Schlüssel, ein Secret oder ein Token einzufügen, kann ein Administrator das Warehouse durch Anmelden anhängen. PlaidCloud erstellt dann in Ihrem Konto eine eigene Dienstidentität, und alles, was PlaidCloud auf dem Warehouse ausführt, etwa Workflows, Abfragen, Schritte und MCP-Tools, läuft unter dieser Identität. Die eigene Snowflake- oder Databricks-Anmeldung einer Person wird nur für Dashboards verwendet, die mit den Berechtigungen dieser Person in Ihrem Warehouse ausgeführt werden.
 
 ### Was ein Administrator zuerst einrichtet
 
 Einmalig registriert ein Kontoadministrator in Ihrem eigenen Konto PlaidCloud als Anmeldeanwendung. Der Verbindungsdialog (**Eigenes Warehouse verwenden** oder **Ein Warehouse hinzufügen**, wenn er über **Warehouses verwalten** geöffnet wird) zeigt den genauen zu verwendenden Text an, einschließlich der Umleitungs-URL von PlaidCloud.
 
 - **Snowflake.** Führen Sie die im Dialog gezeigte Anweisung `CREATE SECURITY INTEGRATION` aus und kopieren Sie dann `OAUTH_CLIENT_ID` aus dem Ergebnis der Anweisung `SELECT SYSTEM$SHOW_OAUTH_CLIENT_SECRETS`.
-- **Databricks.** Fügen Sie in der Account-Konsole unter **Settings > App connections** eine App namens `PlaidCloud` hinzu. Geben Sie ihr die im Dialog gezeigte Umleitungs-URL und Zugriff auf alle APIs, lassen Sie **Generate a client secret** ausgeschaltet und kopieren Sie ihre Client-ID.
+- **Databricks.** Fügen Sie in der Account-Konsole unter **Settings > App connections** eine App namens `PlaidCloud` hinzu. Geben Sie ihr die im Dialog gezeigte Umleitungs-URL und die Zugriffsbereiche `sql`, `scim` und `authentication` (alle APIs zu wählen funktioniert ebenfalls) und kopieren Sie ihre Client-ID. Wenn Sie **Generate a client secret** einschalten, kopieren Sie auch das Secret.
 
 ### Warehouse anhängen
 
 1. Geben Sie unter **Am schnellsten: mit Snowflake anmelden** (oder Databricks) die **Konto-URL** (oder **Workspace-URL**) und die **Client-ID** ein.
 2. Geben Sie in Snowflake die **Datenbank** und die **Datenrolle für PlaidCloud** ein. **Warehouse** ist optional und verwendet standardmäßig Ihres. Geben Sie in Databricks den **HTTP-Pfad des SQL Warehouse** ein. **Katalog** ist optional und verwendet standardmäßig Ihren.
+   **Client-Geheimnis (optional)** ist nur für eine App-Verbindung gedacht, die ein Client-Geheimnis erzeugt.
 3. Wählen Sie **Mit Snowflake anmelden** oder **Mit Databricks anmelden**, melden Sie sich bei Ihrem Konto beim Anbieter an und genehmigen Sie.
 
-Zurück in PlaidCloud wird das Warehouse noch einmal geprüft. Besteht es die Prüfung, öffnet sich **Ihre Warehouses** mit dem neuen Warehouse als ausgewähltem. Fehlt etwas, bleibt das Fenster geöffnet und listet auf, was zu beheben ist, mit den fehlenden Berechtigungen zum Kopieren.
+Zurück in PlaidCloud wird das Warehouse noch einmal geprüft. Besteht es die Prüfung, öffnet sich **Ihre Warehouses** mit dem neuen Warehouse als ausgewähltem. In Databricks leitet PlaidCloud Sie danach noch einmal zu Databricks weiter, nur für den Bereich `sql`, damit Dashboards, die Sie öffnen, mit Ihren eigenen Berechtigungen laufen. Fehlt etwas, bleibt das Fenster geöffnet und listet auf, was zu beheben ist, mit den fehlenden Berechtigungen zum Kopieren.
 
-PlaidCloud erstellt in Ihrem Konto eine eigene Dienstidentität, die diesem Warehouse zugeordnet ist. Workflows, Zeitpläne und alles andere ohne dahinterstehende Person laufen unter dieser Identität.
+PlaidCloud erstellt in Ihrem Konto eine eigene Dienstidentität, die diesem Warehouse zugeordnet ist. Alles, was PlaidCloud auf dem Warehouse ausführt, läuft unabhängig davon, wer es anstößt, unter dieser Identität, Workflows und Zeitpläne eingeschlossen. Nur Dashboards verwenden die eigene Anmeldung einer Person.
 
 - **Snowflake.** PlaidCloud erstellt einen neuen Service-Benutzer mit einem Schlüsselpaar, der nur die von Ihnen benannte Datenrolle besitzt. Die Rolle muss eine reine Datenrolle sein. PlaidCloud lehnt eine Rolle ab, die diejenige ist, mit der Sie angemeldet sind, die `ACCOUNTADMIN`, `SECURITYADMIN`, `USERADMIN`, `SYSADMIN` oder `ORGADMIN` ist oder erbt, die `CREATE USER`, `CREATE ROLE`, `MANAGE GRANTS`, `CREATE INTEGRATION` oder `CREATE NETWORK POLICY` besitzt oder die einen Benutzer besitzt. Die Rolle darf die Berechtigungen `APPLY ROW ACCESS POLICY`, `APPLY MASKING POLICY`, `APPLY PROJECTION POLICY`, `APPLY AGGREGATION POLICY`, `APPLY JOIN POLICY` und `APPLY TAG` aus dem Einrichtungsskript besitzen, die neu aufgebaute Tabellen benötigen, um ihre Richtlinien zu behalten. PlaidCloud lehnt es außerdem ab, einen bestehenden Snowflake-Benutzer wiederzuverwenden. Die Rolle, mit der Sie angemeldet sind, muss Benutzer erstellen und die Datenrolle erteilen können.
-- **Databricks.** PlaidCloud erstellt einen neuen Service Principal, der nur Zugriff auf das SQL Warehouse und die Datenberechtigungen des Katalogs hat. Melden Sie sich als Workspace-Administrator an, damit PlaidCloud ihn erstellen kann.
+- **Databricks.** PlaidCloud erstellt einen neuen Service Principal, der nur Zugriff auf das SQL Warehouse und die Datenberechtigungen des Katalogs hat. Melden Sie sich als Workspace-Administrator an, damit PlaidCloud ihn erstellen kann. Das OAuth-Secret des Principals kann nur die Bereiche `sql` und `files` ausstellen, niemals alle APIs.
 
-Fehlt Ihnen eine Berechtigung, die die Dienstidentität benötigt, wird das Warehouse für angemeldete Personen trotzdem angehängt, mit einer Warnung, die die Berechtigung nennt, und Workflow-Ausführungen werden mit demselben Grund abgelehnt, bis sich ein Administrator erneut anmeldet.
+Fehlt Ihnen eine Berechtigung, die die Dienstidentität benötigt, wird das Warehouse für angemeldete Personen trotzdem angehängt, mit einer Warnung, die die Berechtigung nennt, und Workflow-Ausführungen werden mit demselben Grund abgelehnt, bis sich ein Administrator erneut anmeldet. Ein Warehouse, das ohne Dienstidentität angehängt wurde, verbindet sich als die handelnde Person. Daher wird eine Person, die sich nicht angemeldet hat, abgelehnt, ebenso eine Ausführung, hinter der niemand steht.
 
 ### Alle melden sich an
 
@@ -146,7 +147,7 @@ PlaidCloud erreicht Databricks auf drei Arten. Sie wählen sie beim Hinzufügen 
 
 | Methode | Verwenden, wenn | Erneuerung |
 |---|---|---|
-| Mit Databricks anmelden (OAuth U2M) | Die Dashboards und Abfragen jeder Person mit deren eigenen Databricks-Berechtigungen ausgeführt werden sollen | PlaidCloud hält die Anmeldung aktuell |
+| Mit Databricks anmelden (OAuth U2M) | Die Dashboards jeder Person mit deren eigenen Databricks-Berechtigungen ausgeführt werden sollen. Alles andere läuft unter dem Service Principal, den PlaidCloud erstellt | PlaidCloud hält die Anmeldung aktuell |
 | OAuth-Secret für einen Service Principal (OAuth M2M) | Workflows und Dashboards unter einem einzigen Service Principal laufen sollen | PlaidCloud erzeugt ein neues Zugriffstoken, bevor das alte abläuft |
 | Persönliches Zugriffstoken | Sie keine der beiden OAuth-Methoden verwenden können | Das Token läuft an seinem Datum ab, und Sie fügen ein neues hinzu |
 
@@ -154,11 +155,22 @@ PlaidCloud erreicht Databricks auf drei Arten. Sie wählen sie beim Hinzufügen 
 
 PlaidCloud meldet sich mit dem OAuth-Autorisierungscode-Ablauf und PKCE an.
 
-1. Öffnen Sie als Kontoadministrator **Account console > Settings > App connections** und fügen Sie eine App namens `PlaidCloud` hinzu. Geben Sie ihr die im Verbindungsdialog gezeigte Umleitungs-URL und Zugriff auf alle APIs und lassen Sie **Generate a client secret** ausgeschaltet. Zugriff auf alle APIs ist erforderlich: PlaidCloud verwendet die Anmeldung des Administrators, um seinen Service Principal zu erstellen, und Personen, die sich später anmelden, erhalten nur den Bereich `sql`.
+1. Öffnen Sie als Kontoadministrator **Account console > Settings > App connections** und fügen Sie eine App namens `PlaidCloud` hinzu. Geben Sie ihr die im Verbindungsdialog gezeigte Umleitungs-URL und die Zugriffsbereiche `sql`, `scim` und `authentication` (alle APIs zu wählen funktioniert ebenfalls). PlaidCloud verwendet die Anmeldung des Administrators, der das Warehouse anhängt, um seinen Service Principal und dessen Secret zu erstellen. Beim Entfernen des Warehouse werden Sie für das Löschen beider erneut als Administrator zur Anmeldung aufgefordert. Personen, die sich später anmelden, erhalten nur den Bereich `sql`. Wenn Sie **Generate a client secret** einschalten, kopieren Sie auch das Secret.
 2. Kopieren Sie die Client-ID der App.
 3. Öffnen Sie in PlaidCloud Ihr Benutzermenü, wählen Sie **Warehouses verwalten**, dann **Warehouse hinzufügen** und wählen Sie **Databricks**.
 4. Geben Sie unter **Am schnellsten: mit Databricks anmelden** die **Workspace-URL**, die **Client-ID** und den **HTTP-Pfad des SQL Warehouse** ein. **Katalog** ist optional.
+   Geben Sie **Client-Geheimnis (optional)** nur ein, wenn die App-Verbindung eines erzeugt.
 5. Wählen Sie **Mit Databricks anmelden**, melden Sie sich als Databricks-Workspace-Administrator an und genehmigen Sie. PlaidCloud erstellt für Workflows einen eigenen Service Principal. Siehe [Warehouse anhängen](#warehouse-anhängen).
+6. Melden Sie sich ein zweites Mal bei Databricks an, wenn PlaidCloud Sie dorthin weiterleitet. Diese Anmeldung fordert nur den Bereich `sql` an, damit Dashboards, die Sie öffnen, mit Ihren eigenen Berechtigungen laufen. PlaidCloud leitet Sie dorthin weiter, sobald die Prüfung des Warehouse bestanden ist.
+
+#### Client-Geheimnis ersetzen oder entfernen
+
+PlaidCloud speichert das Client-Geheimnis der App zusammen mit der Anmeldung und sendet es bei jeder Anmeldung und Aktualisierung mit. Ein Workspace-Administrator ändert es, ohne sich erneut anzumelden. Öffnen Sie **Eigenes Warehouse verwenden** (**Ein Warehouse hinzufügen** unter **Warehouses verwalten**). Unter **Angebundene Databricks-Warehouses** hat jedes per Anmeldung angehängte Warehouse zwei Schaltflächen.
+
+- **Client-Geheimnis ersetzen** zeigt **Neues Client-Geheimnis**. Geben Sie es ein und wählen Sie **Speichern**. PlaidCloud meldet **Das Client-Geheimnis wurde ersetzt.** Sonst ändert sich nichts: Es gibt keinen neuen Service Principal und keine neue Anmeldung.
+- **Client-Geheimnis entfernen** fragt **Client-Geheimnis entfernen?** und löscht bei **Entfernen** das von PlaidCloud gespeicherte Geheimnis und meldet **Das Client-Geheimnis wurde entfernt.** Ihre Databricks-App wird nicht geändert. Verlangt die App weiterhin ein Geheimnis, lehnt Databricks neue Anmeldungen ab und innerhalb von etwa einer Stunde auch die Aktualisierungen, die angemeldete Personen und Workflows am Laufen halten, bis Sie die App öffentlich machen oder hier erneut ein Geheimnis festlegen.
+
+Akzeptiert Databricks das Geheimnis nicht, meldet die Prüfung **Das Warehouse hat das Client-Geheimnis von PlaidCloud nicht akzeptiert.** Prüfen Sie das Client-Geheimnis der App-Verbindung `PlaidCloud`, lassen Sie es bei einer öffentlichen App leer, und melden Sie sich dann erneut an.
 
 ### OAuth-Secret für einen Service Principal
 
@@ -167,7 +179,7 @@ PlaidCloud meldet sich mit dem OAuth-Autorisierungscode-Ablauf und PKCE an.
 3. Geben Sie unter **2. Verbinden** die **Workspace-URL**, den **HTTP-Pfad des SQL Warehouse**, die **Anwendungs-ID** (die Anwendungs-ID des Service Principal) und das **OAuth-Secret** ein.
 4. Wählen Sie **Verbindung testen** und dann **Als mein Warehouse verwenden**.
 
-PlaidCloud fordert beim Erzeugen eines Tokens den Bereich `all-apis` an.
+PlaidCloud fordert beim Erzeugen eines Tokens die Bereiche `sql` und `files` an, sodass das Secret keinen Zugriff auf alle APIs benötigt. Das in Databricks erzeugte Secret muss beide Bereiche zulassen.
 
 ### Persönliches Zugriffstoken
 
@@ -177,7 +189,7 @@ PlaidCloud fordert beim Erzeugen eines Tokens den Bereich `all-apis` an.
 4. Wählen Sie **Erweitert: stattdessen ein persönliches Zugriffstoken verwenden** und fügen Sie das Token in **Token** ein. **Anwendungs-ID** und **OAuth-Secret** werden nicht benötigt.
 5. Wählen Sie **Verbindung testen** und dann **Als mein Warehouse verwenden**.
 
-Ein Token läuft an seinem Datum ab, und PlaidCloud erreicht Ihr Warehouse nicht mehr, bis Sie ein neues hinzufügen. Das Banner zur Erneuerung finden Sie unter [Verbinden](#2-verbinden).
+PlaidCloud fordert für ein persönliches Zugriffstoken keinen Bereich an; es hat den Zugriff, mit dem es erstellt wurde. Ein Token läuft an seinem Datum ab, und PlaidCloud erreicht Ihr Warehouse nicht mehr, bis Sie ein neues hinzufügen. Das Banner zur Erneuerung finden Sie unter [Verbinden](#2-verbinden).
 
 ## Minimale Databricks-Berechtigungen
 
@@ -186,7 +198,7 @@ Erteilen Sie diese dem Service Principal oder bei einem persönlichen Zugriffsto
 | Wofür | Berechtigung |
 |---|---|
 | Das Warehouse anhängen | `USE CATALOG`, `CREATE SCHEMA` und `USE SCHEMA` für den Katalog sowie `CAN_USE` für das SQL Warehouse |
-| Tabellen abfragen und schreiben | `USE SCHEMA`, `SELECT`, `MODIFY` und `CREATE TABLE` für das Schema des Projekts sowie `CAN_USE` für das SQL Warehouse |
+| Tabellen abfragen und schreiben | `CAN_USE` für das SQL Warehouse. Der Service Principal oder Benutzer, der das Schema eines Projekts erstellt, besitzt es und braucht für ein Schema, das es erstellt, keine weitere Berechtigung, `CREATE VOLUME` für das Import-Volume eingeschlossen. Für ein Schema, das bereits existierte, vergeben Sie, was die folgenden Zeilen auflisten. Alle anderen, etwa ein Workspace-Administrator, der das Schema in Databricks lesen möchte, brauchen `USE SCHEMA` und `SELECT` dafür |
 | Dateien und Dokumente importieren und von anderen Systemen abgerufene Daten laden (das Volume `plaid_import` im Schema des Projekts) | `CREATE VOLUME` für das Schema oder `READ VOLUME` und `WRITE VOLUME` für ein von einem Administrator erstelltes Volume `plaid_import` |
 | Eine Tabelle aus einem Workflow in eine Databricks-Verbindung übertragen (das Volume `plaid_export` im Zielschema) | `USE CATALOG` und `USE SCHEMA` für das Ziel, `MODIFY` für die Zieltabelle (und `CREATE TABLE` für das Schema, wenn der Schritt sie erstellt) sowie `CREATE VOLUME` für das Schema oder `READ VOLUME` und `WRITE VOLUME` für ein von einem Administrator erstelltes Volume `plaid_export` |
 
@@ -198,7 +210,7 @@ Eine Übertragung legt jeden Batch als Parquet-Datei im Volume ab und lädt ihn 
 - **Eine Zeitintervall-Spalte ist ein Databricks-Intervall.** Eine Spalte vom Typ **Zeitintervall**, die ein Ladevorgang, ein Schritt oder ein Dateiimport schreibt, ist in Databricks ein Intervall von Tag bis Sekunde und wird als Dauer zurückgelesen. Eine zuvor erstellte Tabelle behält ihre Zeitstempelspalte, bis ein Ladevorgang oder ein Schritt ihre Zeilen das nächste Mal ersetzt. Ein Intervall von Jahr bis Monat wird als Text gelesen. Ein Dateiimport liest eine Uhrzeit wie `01:30:00`, mit oder ohne vorangestellte Anzahl von Tagen, sowie den Intervalltext, den PlaidCloud exportiert, und ein Wert, den er nicht lesen kann, wird als leer geladen.
 - **Ein kurzer Fehler im Dateispeicher wird erneut versucht.** Ist der Databricks-Dateispeicher kurzzeitig ausgelastet oder nicht verfügbar oder bricht die Verbindung ab, während ein Import, ein Ladevorgang oder ein Export Dateien verschiebt, versucht PlaidCloud es noch zweimal innerhalb weniger Sekunden, bevor der Schritt fehlschlägt. Ein Export, dessen Liste der Ergebnisdateien sich nicht lesen lässt, schlägt fehl, statt einen Teil des Ergebnisses zu liefern.
 - **Dashboards werden nach dem Upgrade einmal neu registriert.** Jede Databricks-Dashboard-Verbindung wird einmal erneut mit dem PlaidCloud-User-Agent registriert. Sie müssen nichts tun.
-- **Das Entfernen eines Warehouse kann die Anmeldung einer Person bei Databricks nicht widerrufen.** Databricks bietet keine Möglichkeit, das Anmeldetoken zu widerrufen, das PlaidCloud für eine Person hält. Daher löscht PlaidCloud seine gespeicherten Anmeldungen und entfernt die Anmeldedaten, die seine Dashboards für das Warehouse gespeichert haben, und das Token selbst bleibt bei Databricks gültig. Um Anmeldungen zu beenden, entfernen Sie die App-Verbindung `PlaidCloud` unter **Account console > Settings > App connections**. PlaidCloud versucht außerdem, den von ihm erstellten Service Principal zu entfernen. Hält es noch die Anmeldung des Administrators, der das Warehouse eingerichtet hat, löscht es den Service Principal. Andernfalls löscht es das OAuth-Secret des Principals, wenn es das einzige aktive Secret des Principals ist, und der Principal bleibt bestehen, sodass Sie ihn in Databricks löschen müssen. Ein persönliches Zugriffstoken wird gelöscht, wenn es das einzige Token des Benutzers ist. Kann PlaidCloud den Vorgang nicht abschließen, wird das Warehouse dennoch entfernt, und eine Warnung sagt Ihnen, was Sie in Databricks manuell tun müssen. Meldet sich ein anderer PlaidCloud-Workspace beim selben Databricks-Konto als derselbe Principal an, lässt PlaidCloud diesen Zugriff bestehen, löscht seine eigenen gespeicherten Anmeldungen für diesen Workspace und nennt den Service Principal, den es erstellt hat.
+- **Das Entfernen eines Warehouse kann die Anmeldung einer Person bei Databricks nicht widerrufen.** Databricks bietet keine Möglichkeit, das Anmeldetoken zu widerrufen, das PlaidCloud für eine Person hält. Daher löscht PlaidCloud seine gespeicherten Anmeldungen und entfernt die Anmeldedaten, die seine Dashboards für das Warehouse gespeichert haben, und das Token selbst bleibt bei Databricks gültig. Um Anmeldungen zu beenden, entfernen Sie die App-Verbindung `PlaidCloud` unter **Account console > Settings > App connections**. PlaidCloud versucht außerdem, den von ihm erstellten Service Principal zu entfernen, mit der Anmeldung, die Sie bei **Entfernen** angeben. Siehe [Ein per Anmeldung angehängtes Databricks-Warehouse entfernen](#ein-per-anmeldung-angehängtes-databricks-warehouse-entfernen). Ein persönliches Zugriffstoken wird gelöscht, wenn es das einzige Token des Benutzers ist. Kann PlaidCloud den Vorgang nicht abschließen, wird das Warehouse dennoch entfernt, und eine Warnung sagt Ihnen, was Sie in Databricks manuell tun müssen. Meldet sich ein anderer PlaidCloud-Workspace beim selben Databricks-Konto als derselbe Principal an, lässt PlaidCloud diesen Zugriff bestehen, löscht seine eigenen gespeicherten Anmeldungen für diesen Workspace und nennt den Service Principal, den es erstellt hat.
 
 ## Warehouses verwalten
 
@@ -217,7 +229,7 @@ Markieren Sie für alles andere ein Warehouse und wählen Sie über das ⋯ am A
 | **Anmeldedaten rotieren…** | Für ein Schlüsselpaar, ein Token oder ein OAuth-Secret: Fügen Sie das neue ein. PlaidCloud prüft es zuerst gegen Ihr Warehouse und ersetzt das aktuelle nur, wenn die Prüfung besteht. |
 | **Deaktivieren…** | Hält das Warehouse an. Die Bestätigung nennt, wie viele Projekte es verwenden; sie pausieren, bis es wieder aktiviert wird, und behalten ihre Daten. Das Standard-Warehouse kann nicht deaktiviert werden. |
 | **Aktivieren** | Schaltet ein deaktiviertes Warehouse wieder ein. |
-| **Entfernen** | Trennt das Warehouse. Funktioniert nur, wenn das Warehouse nicht der Standard ist und kein Projekt es verwendet; andernfalls nennt es Ihnen den Grund. |
+| **Entfernen** | Trennt das Warehouse. Funktioniert nur, wenn das Warehouse nicht der Standard ist und kein Projekt es verwendet; andernfalls nennt es Ihnen den Grund. Bei einem per Anmeldung angehängten Databricks-Warehouse melden Sie sich zuerst bei Databricks an. Siehe [Ein per Anmeldung angehängtes Databricks-Warehouse entfernen](#ein-per-anmeldung-angehängtes-databricks-warehouse-entfernen). |
 
 **Status** zeigt, wo jedes Warehouse steht.
 
@@ -231,7 +243,19 @@ Markieren Sie für alles andere ein Warehouse und wählen Sie über das ⋯ am A
 
 <Aside type="note">Eine Änderung, etwa ein neues Warehouse, ein neuer Standard, ein neuer Name oder das Deaktivieren eines Warehouse, braucht einige Minuten, bis sie Ihren Workspace erreicht. Jeder Workspace läuft isoliert von den anderen und übernimmt Konfigurationsänderungen selbstständig; bis die Änderung eintrifft, zeigt das Warehouse **Wird gewechselt…**, und ein neues Warehouse kann von Projekten noch nicht verwendet werden. Die Liste prüft bis zu 10 Minuten lang alle paar Sekunden erneut und zeigt dann **Noch nicht übernommen – aktualisieren Sie später.** Ist die Änderung nach einer Stunde immer noch nicht eingetroffen, wenden Sie sich an den PlaidCloud-Support.</Aside>
 
-Wenn Sie ein Warehouse entfernen, widerruft PlaidCloud seine Anmeldedaten in Ihrem Konto und löscht seine Kopie. In Snowflake umfasst das jede Anmeldung und die Dienstidentität. In Databricks umfasst es den Service Principal oder sein Secret und ein persönliches Zugriffstoken, aber nicht die Anmeldungen einzelner Personen bei Databricks (siehe [Databricks-Verhalten, das Sie kennen sollten](#databricks-verhalten-das-sie-kennen-sollten)). Ihre Daten bleiben in Ihrem Warehouse. Lassen sich die Anmeldedaten nicht widerrufen, weist PlaidCloud Sie an, sie selbst in Ihrem Konto zu widerrufen.
+Wenn Sie ein Warehouse entfernen, widerruft PlaidCloud seine Anmeldedaten in Ihrem Konto und löscht seine Kopie. In Snowflake umfasst das jede Anmeldung und die Dienstidentität. In Databricks umfasst es den Service Principal, den PlaidCloud für ein per Anmeldung angehängtes Warehouse erstellt hat, und ein persönliches Zugriffstoken, aber nicht die Anmeldungen einzelner Personen bei Databricks (siehe [Databricks-Verhalten, das Sie kennen sollten](#databricks-verhalten-das-sie-kennen-sollten)). Ein eingefügtes OAuth-Secret wird nicht gelöscht: PlaidCloud weist Sie an, es auf der Registerkarte **Secrets** des Service Principal zu löschen. Ihre Daten bleiben in Ihrem Warehouse. Lassen sich die Anmeldedaten nicht widerrufen, weist PlaidCloud Sie an, sie selbst in Ihrem Konto zu widerrufen.
+
+### Ein per Anmeldung angehängtes Databricks-Warehouse entfernen
+
+PlaidCloud löscht den Service Principal, den es erstellt hat, mit einer frischen Databricks-Anmeldung eines Administrators. **Entfernen** bei einem per Anmeldung angehängten Databricks-Warehouse funktioniert daher so.
+
+1. Wählen Sie **Entfernen** und bestätigen Sie. PlaidCloud führt Sie zur Anmeldung bei Databricks. Melden Sie sich als der Administrator an, der das Warehouse angehängt hat: Nur dieser Administrator kann die OAuth-Secrets des Principals löschen. Die Anmeldung eines anderen Workspace-Administrators entfernt den Principal weiterhin aus Ihrem Workspace, und PlaidCloud nennt Ihnen dann den Principal, der im Konto zu löschen ist.
+2. Zurück in PlaidCloud ist das Warehouse entfernt. PlaidCloud löscht die OAuth-Secrets des Principals und entfernt den Principal dann aus Ihrem Databricks-Workspace. Eine Meldung bestätigt, dass das Warehouse entfernt wurde.
+3. PlaidCloud kann den Service Principal auf Kontoebene nicht löschen. Ein Kontoadministrator löscht ihn in Databricks unter **Account console > User management > Service principals**, wo sein Name mit `PlaidCloud PLAIDCLOUD_` beginnt. Waren Sie nicht der Administrator, der es angehängt hat, oder konnte PlaidCloud den Vorgang nicht abschließen, nennt die Warnung beim Entfernen seine Anwendungs-ID.
+
+Wenn die Anmeldung nicht abgeschlossen wird, fragt PlaidCloud *Zum Entfernen erneut anmelden?* und bietet **Erneut anmelden** an. Kann die Anmeldung nicht starten, schlägt das Entfernen aus einem anderen Grund fehl oder kehren Sie von Databricks zurück, ohne fertig zu werden, fragt es, ob das Warehouse ohne Anmeldung entfernt werden soll, und bietet **Ohne Anmeldung entfernen** an. Nach einer Ablehnung bietet es nichts an, weil Sie kein Administrator sind, weil das Warehouse das Standard-Warehouse ist oder ein Projekt es verwendet oder weil PlaidCloud nicht prüfen konnte, welche Projekte es verwenden. Das widerruft den Zugriff von PlaidCloud in Ihrem Databricks-Konto nur, wenn die beim Anhängen des Warehouse gespeicherte Anmeldung noch funktioniert. Andernfalls löschen Sie den Service Principal von PlaidCloud selbst in Databricks. Entfernt PlaidCloud das Warehouse, kann aber seine Anmeldedaten nicht widerrufen, sagt die Meldung das und was Sie von Hand tun müssen.
+
+Ein Warehouse, das der Standard ist oder das ein Projekt verwendet, wird nicht entfernt, mit oder ohne Anmeldung.
 
 ### Beispiel ausführen
 
@@ -308,7 +332,7 @@ Die Kosten umfassen die Schritte, die die Engine von PlaidCloud ausgeführt hat.
 
 ## Ihre Richtlinien und Beschreibungen bleiben erhalten
 
-In PlaidCloud festgelegte Beschreibungen von Schemas, Tabellen und Spalten werden als Kommentare in den eigenen Katalog Ihres Warehouse geschrieben. Richtlinien für Zeilenzugriff, Maskierung, Projektion, Aggregation und Joins in Snowflake sowie Zeilenfilter und Spaltenmasken in Databricks bleiben angehängt, wenn PlaidCloud eine Tabelle ersetzt, neu erstellt oder klont. Lässt sich eine Richtlinie nicht übernehmen, lässt PlaidCloud die Tabelle unverändert, und die Meldung nennt die Richtlinie und den Grund.
+In PlaidCloud festgelegte Beschreibungen von Schemas, Tabellen und Spalten werden als Kommentare in den eigenen Katalog Ihres Warehouse geschrieben. Richtlinien für Zeilenzugriff, Maskierung, Projektion, Aggregation und Joins in Snowflake sowie Zeilenfilter und Spaltenmasken in Databricks bleiben angehängt, wenn PlaidCloud eine Tabelle ersetzt, neu erstellt oder klont. In Snowflake behält eine Tabelle, die PlaidCloud ersetzt, neu aufbaut oder kopiert, außerdem ihren Clustering-Schlüssel und ihre Time-Travel-Aufbewahrung, und eine kopierte Tabelle behält ihre Richtlinien für Zeilenzugriff und Maskierung. Eine Spalte des Clustering-Schlüssels, die die neue Tabelle nicht mehr hat, wird aus dem Schlüssel ausgelassen, und die Aufbewahrung einer Transient-Tabelle beträgt höchstens einen Tag, was eine Standard-Tabelle nicht erbt. Lässt sich eine Richtlinie nicht übernehmen, lässt PlaidCloud die Tabelle unverändert, und die Meldung nennt die Richtlinie und den Grund.
 
 ## Ein Projekt an Ihr Warehouse binden
 
@@ -335,7 +359,7 @@ Der Export von Abfrage- oder Tabellenergebnissen aus einem an ein Lakehouse gebu
 
 Dashboards funktionieren mit beiden Engines.
 
-- **Databricks** – Dashboards verbinden sich über den Databricks-Treiber, mit den OAuth-Anmeldedaten des Service Principal (oder einem persönlichen Zugriffstoken). Bei einem per [Anmeldung](#anmeldung-mit-snowflake-oder-databricks) angehängten Warehouse läuft das Dashboard jedes Betrachters mit dessen eigener Databricks-Identität.
+- **Databricks** – Dashboards verbinden sich über den Databricks-Treiber, mit den OAuth-Anmeldedaten des Service Principal (oder einem persönlichen Zugriffstoken). Bei einem per [Anmeldung](#anmeldung-mit-snowflake-oder-databricks) angehängten Warehouse läuft das Dashboard jedes Betrachters mit dessen eigener Databricks-Identität. Ein Dashboard, das sich als Service Principal verbindet, fordert bei Databricks nur den Bereich `sql` an.
 - **Snowflake** – Dashboards verbinden sich mit dem Service-Benutzer und dem Schlüsselpaar des Warehouse. Bei einem per [Anmeldung](#anmeldung-mit-snowflake-oder-databricks) angehängten Warehouse läuft das Dashboard jedes Betrachters stattdessen mit dessen eigener Snowflake-Identität. Das Dashboard eines Projekts wird beim Erstellen oder Veröffentlichen des Projekts eingerichtet.
 
 Ein Dashboard-Dataset auf einer Unity-Catalog-Metric-View liest deren Measures als Kennzahlen. Siehe [Databricks Metric Views](/de/guides/dashboards/example-metrics/#databricks-metric-views).
