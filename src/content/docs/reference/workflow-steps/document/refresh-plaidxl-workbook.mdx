@@ -1,0 +1,50 @@
+---
+title: Refresh PlaidXL Workbook
+description: Refresh the PlaidXL tables and cells of a stored Excel workbook in a workflow step, without opening Excel, and write the refreshed copy to a different file.
+sidebar:
+  order: 19.6
+---
+
+## Description
+
+The **Document: Refresh PlaidXL Workbook** step refreshes a workbook that [PlaidXL](/reference/cli/plaidxl/) filled with PlaidCloud data, so a scheduled workflow can keep a report current without anyone opening Excel. It refreshes the tables retrieved into the workbook and its PlaidXL cells, and writes the result to a copy. The original is never changed.
+
+The step form has one group, **Workbook**:
+
+- **Workbook** (`source`) — the stored `.xlsx` or `.xlsm` workbook to refresh. A workbook that isn't there is never an error: the step does nothing and finishes with a warning naming the path.
+- **Write the Refreshed Copy To** (`output_file`) — a different file of the same kind. Nothing is written if a table or cell fails to refresh.
+- **A File That Exists** (`if_exists`) — **Overwrite it** (`overwrite`, the default) replaces a copy that is already there, and **Fail the step, writing nothing** (`fail`) stops the step.
+
+A workspace that has no PlaidXL service of its own uses the shared PlaidXL service of its PlaidCloud environment.
+
+The step reads PlaidCloud as the project it runs in, and the workbook's own PlaidXL settings choose which of that project's tables it reads. Anyone who can edit the workbook can point it at another of the project's tables, or drop a table's filter, so point the step only at a workbook whose editors may read all of the project's tables.
+
+## What Ends the Run
+
+The step ends with an error, and writes no copy, when:
+
+- A table or cell fails to refresh. The error names the failed tables and cells.
+- The refresh doesn't finish within the step's 300 seconds, less 20 seconds kept for writing the copy. Retry it, or split the workbook.
+- The workbook is larger than 256 MB.
+- The workbook and the output file are the same file, or they aren't both `.xlsx` or both `.xlsm`.
+- The workspace has no PlaidXL service of its own and the shared one can't be found, the workspace's PlaidXL predates this step, or the project's credentials for calling it can't be obtained.
+- PlaidXL refuses the refresh, the call to it fails or is cut short, or it answers with something other than a refresh result. The error says why.
+- **A File That Exists** is **Fail the step, writing nothing** and the output file is already there.
+
+## What Is Skipped
+
+The copy is still written, and the step finishes with a warning that lists the skipped tables and counts the skipped cells and dimensions, which still hold their old values:
+
+- A table that can't be refreshed this way, for example a table with columns of your own, or one whose Excel Table was moved, renamed or converted to a range. Refresh it in Excel.
+- A table retrieved in another workspace, one whose PlaidXL settings in the workbook are damaged, and one whose rows can't be placed because something else is in the way. Retrieve the first two again in Excel.
+- A table retrieved from another project, or filtered only by a SQL filter you typed, and a table whose filter names too many columns or values.
+- A PlaidXL cell that reads an Excel formula whose inputs the refresh changes, because only Excel recalculates that formula. The warning also counts the cells that read a formula PlaidXL can't trace, such as one using `INDIRECT` or `OFFSET`, which may hold old values until Excel recalculates the copy.
+- A PlaidXL call that reads more cells than one call allows, a PlaidXL call inside another formula, one whose arguments aren't text, numbers, cell references or `REPR` calls, one in a circular reference, and one whose result changed size.
+- Dimensions, and PlaidXL functions that list members or tables, such as `PLAIDXL.DRILL`: the cells that read them use the members the workbook shows.
+
+Excel recalculates the other formulas when the copy is opened. A workbook with no PlaidXL tables is copied unchanged, with a warning.
+
+## Related
+
+- [Document steps](/reference/workflow-steps/document/)
+- [Refresh Tables](/reference/cli/plaidxl/retrieve/#refresh-all-tables) — refresh from the task pane

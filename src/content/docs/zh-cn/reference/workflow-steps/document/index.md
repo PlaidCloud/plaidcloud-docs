@@ -16,6 +16,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 - [Delete Document File 步骤](/zh-cn/reference/workflow-steps/document/delete-document-file/) · [Delete Document Directory 步骤](/zh-cn/reference/workflow-steps/document/delete-document-directory/)
 - [目录列表](/zh-cn/reference/workflow-steps/document/directory-listing/) — 写入一张文件夹中文件的表
 - [Update Excel Cells 步骤](/zh-cn/reference/workflow-steps/document/document-excel-update/) — 将值写入工作簿的指定单元格，或设置其格式
+- [刷新 PlaidXL 工作簿步骤](/zh-cn/reference/workflow-steps/document/refresh-plaidxl-workbook/) — 将 PlaidXL 工作簿的表和单元格刷新到副本中，无需打开 Excel
 - [Fix File Extension 步骤](/zh-cn/reference/workflow-steps/document/fix-file-extension/)
 - [Rename Document File 步骤](/zh-cn/reference/workflow-steps/document/rename-document-file/) · [Rename Document Directory 步骤](/zh-cn/reference/workflow-steps/document/rename-document-directory/)
 

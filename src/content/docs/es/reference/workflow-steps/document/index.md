@@ -16,6 +16,7 @@ Pasos de flujo de trabajo para operar con archivos almacenados en cuentas de doc
 - [Delete Document File](/es/reference/workflow-steps/document/delete-document-file/) · [Delete Document Directory](/es/reference/workflow-steps/document/delete-document-directory/)
 - [Listado de directorio](/es/reference/workflow-steps/document/directory-listing/): escribe una tabla con los archivos de una carpeta
 - [Update Excel Cells](/es/reference/workflow-steps/document/document-excel-update/): escribe valores en celdas elegidas de un libro, o les da formato
+- [Actualizar libro de PlaidXL](/es/reference/workflow-steps/document/refresh-plaidxl-workbook/): actualiza las tablas y celdas de un libro de PlaidXL en una copia, sin abrir Excel
 - [Fix File Extension](/es/reference/workflow-steps/document/fix-file-extension/)
 - [Rename Document File](/es/reference/workflow-steps/document/rename-document-file/) · [Rename Document Directory](/es/reference/workflow-steps/document/rename-document-directory/)
 

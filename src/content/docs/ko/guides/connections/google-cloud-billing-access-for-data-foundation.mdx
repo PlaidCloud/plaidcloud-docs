@@ -1,0 +1,70 @@
+---
+title: Data Foundation용 Google Cloud 청구 액세스
+description: PlaidCloud Data Foundation이 BigQuery의 FOCUS 청구 내보내기에서 Google Cloud 지출을 읽을 수 있도록 Google Cloud 관리자가 설정하는 항목(읽기 전용 서비스 계정)과 회신할 내용을 설명합니다.
+sidebar:
+  label: Data Foundation용 Google Cloud 청구 액세스
+editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/connections/google-cloud-billing-access-for-data-foundation.mdx
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+[Data Foundation](/ko/guides/projects/data-foundation/)은 연결한 모든 시스템의 데이터를 하나의 Common Finance Model로 가져옵니다. Google Cloud 청구는 Data Foundation이 직접 읽는 시스템 중 하나입니다. 원장이 아니라, 원장이 기술 비용으로 기록하는 지출의 상세 내역으로서 Google이 FOCUS 청구 내보내기에 보관하는 클라우드 비용과 사용량을 제공합니다. 원장 금액에 합산하지 마십시오. 이 페이지는 액세스를 설정하는 Google Cloud 관리자와 관리자에게 요청하는 PlaidCloud 사용자를 위한 것입니다.
+
+PlaidCloud는 BigQuery 연결을 통해 데이터를 읽기만 합니다. 서비스 계정 키를 이메일로 보내지 말고 암호 관리자를 통해 공유하십시오.
+
+## Google Cloud 관리자가 설정하는 항목
+
+<Steps>
+
+1. **FOCUS 내보내기를 켭니다.** Google Cloud 콘솔에서 **Billing > Billing export**를 열고 사용자 프로젝트 중 하나로 FOCUS 내보내기를 켭니다. 그러면 Google이 청구 데이터를 데이터 세트 `gcp_billing_immutable_<billing account id>_<location>`의 테이블 `gcp_billing_export_focus_<billing account id>`에 기록합니다. 프로젝트, 데이터 세트, 테이블(또는 그 위에 만든 뷰)을 메모해 두십시오.
+
+2. PlaidCloud용 **서비스 계정을 만들고**, 사용자 프로젝트 중 하나에서 해당 계정의 키(JSON)를 만듭니다.
+
+3. 청구 데이터 세트가 있는 프로젝트에서 **서비스 계정에 읽기 액세스를 부여합니다.**
+
+   - 청구 데이터 세트에 **BigQuery Data Viewer**를 부여하여 FOCUS 테이블을 읽을 수 있게 합니다. 뷰가 다른 데이터 세트에 있으면 해당 뷰의 데이터 세트에도 부여합니다.
+   - 프로젝트에 **BigQuery Job User**를 부여하여 읽기를 실행할 수 있게 합니다.
+
+</Steps>
+
+## 설정 링크에서 마치기
+
+PlaidCloud 사용자가 보내는 [설정 링크](/ko/guides/projects/data-foundation/#설정-링크에서)에서 프로젝트, 데이터 세트, 서비스 계정 키를 직접 입력하고 **연결 테스트**로 확인한 다음 **설정 완료**를 클릭합니다. 이메일로 보내는 것은 없습니다. FOCUS 테이블 또는 뷰의 이름은 PlaidCloud 사용자에게 알려 주십시오.
+
+## 회신할 내용
+
+설정 링크를 사용하지 않는 경우 왼쪽 열의 값을 PlaidCloud 사용자에게 회신하십시오. 오른쪽 열은 각 값을 입력하는 위치를 알려 줍니다.
+
+| 관리자가 보내는 내용 | PlaidCloud에서 입력하는 위치 |
+|---|---|
+| 청구 데이터 세트가 있는 프로젝트 | BigQuery 연결의 **프로젝트** |
+| 청구 데이터 세트 | BigQuery 연결의 **데이터 세트** |
+| FOCUS 테이블의 이름 | BigQuery 연결의 **테이블** |
+| 이메일이 아닌 암호 관리자를 통해 보내는 서비스 계정 키 | BigQuery 연결의 **서비스 계정 키(JSON)**, 설정 링크의 **Service-account key (JSON)** |
+| `project.dataset.table` 형식의 FOCUS 테이블 또는 그 위에 만든 뷰 | **시스템 설정**의 **FOCUS table or view (project.dataset.table)** |
+| 전체가 아닌 경우, 지출을 로드할 Google Cloud 프로젝트의 프로젝트 ID | **옵션**의 **회사** |
+
+**옵션**의 **회사**에는 로드할 Google Cloud 프로젝트 ID를 쉼표로 구분하여 직접 입력합니다. 비워 두면 내보내기의 모든 프로젝트를 로드합니다. 각 프로젝트는 하나의 엔터티이므로, 프로젝트의 엔터티 목록에 없는 프로젝트 ID는 준비 상태 검사에서 알려 주며, 이를 **코드 매핑** 파일에서 엔터티에 매핑합니다. [엔터티 크로스워크](/ko/guides/projects/data-foundation/#엔터티-매핑표)를 참조하십시오.
+
+**이력 개월 수**는 현재 월을 포함하여 청구 기간을 얼마나 거슬러 올라가 로드할지 정합니다. Data Foundation은 지정한 테이블 또는 뷰에서 필요한 열과 행만 읽습니다.
+
+## 액세스 확인
+
+설정 링크 또는 프로젝트의 **시스템** 페이지에서 **연결 테스트**를 실행하면 연결이 프로젝트를 지정하고 올바른 형식의 서비스 계정 키를 가지고 있는지 확인합니다. 청구 테이블은 읽지 않으므로 첫 로드가 실제 확인입니다. 테이블을 읽을 수 없는 서비스 계정은 BigQuery의 액세스 오류와 함께 로드가 실패합니다.
+
+Google이 내보내기를 기록하기 전에는 테이블이나 해당 데이터 세트가 없으며, 테이블 이름을 잘못 입력해도 같은 결과가 나타납니다. 로드는 완료되지만 클라우드 비용 라인은 로드되지 않으며, 그 후 **CFM-Accounting - Close and assurance** 대시보드의 준비 상태 검사에서 Google Cloud 청구가 뷰에서 행을 읽지 못했다고 알려 줍니다. 선택한 이력과 프로젝트에 해당하는 청구가 없는 경우에도 마찬가지입니다. **시스템 설정**에 테이블이나 뷰를 지정하지 않으면 준비 상태 검사에서 그 사실을 알려 줍니다.
+
+## Data Foundation이 읽는 항목
+
+Data Foundation은 내보내기의 각 행마다 `cfm_cloud_cost_line`의 한 행을 청구 통화로 로드하고, 해당 월의 평균 환율로 환산한 보고 통화로도 로드합니다. 행 전체를 합산할 때는 보고 통화 금액을 사용하십시오.
+
+- **부서와 애플리케이션**은 Google의 `x_Tags` 열에 있는 각 비용 라인의 태그에서 가져오며, Google의 `x_Labels`는 읽지 않습니다. 아래 태그 키 중 먼저 있는 것이 대소문자와 관계없이 적용됩니다. 부서는 `CostCenter`, `cost-center`, `cost_center`, `user:CostCenter`입니다. 애플리케이션은 `Application`, `app`, `app-id`, `ApplicationId`, `user:Application`입니다. 다른 키를 사용하려면 프로젝트 변수 `cfm_cloud_tag_keys`(준비 상태 검사에서는 `cloud_tag_keys`라고 부르는 설정)를 `department`와 `application`의 키 목록이 있는 JSON 개체로 설정하십시오. 다음 **로드**에 적용됩니다.
+- **Google 내보내기에 없는 항목**은 비어 있는 상태로 로드됩니다. 청구서 발행자와 청구서 번호, 청구 계정 이름, 청구 빈도, 서비스 범주, 리소스 유형, 약정 할인 ID와 유형입니다. 청구서 번호가 없으므로 준비 상태 검사 **Cloud bill agrees with AP**는 Google Cloud 행에 적용되지 않습니다.
+- **태그가 없는 비용**은 데이터에 그대로 남습니다. 세금이나 지원 같은 일부 비용에는 태그가 지정되지 않습니다.
+
+이 데이터에서 주의를 표시하는 클라우드 검사는 [준비 상태 검사](/ko/guides/projects/data-foundation/#준비-상태-검사)를 참조하십시오.
+
+## 관련 항목
+
+- [Data Foundation](/ko/guides/projects/data-foundation/)
+- [Data Foundation용 ServiceNow 액세스](/ko/guides/connections/servicenow-access-for-data-foundation/)

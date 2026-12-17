@@ -62,7 +62,7 @@ Detenga todas las ejecuciones que usan la serie antes de revertirla.
 
 Liberar y revertir conservan todos los números que pueden haberse contabilizado, de modo que ningún número se da dos veces; un número que se conserva pero nunca se contabilizó es un hueco. Un número puede haberse contabilizado cuando una contabilización En vivo del [Registro de asientos](/es/guides/connections/posting-register/) lo lleva, o cuando, después de emitirse el número, se escribió o se actualizó en cualquier parte del espacio de trabajo una contabilización En vivo que no lleva número y que no fue rechazada.
 
-Para que la liberación y la reversión puedan saber qué números se contabilizaron, mantenga las columnas `series_key` y `number` de la **Tabla de resultados** de este paso en la tabla que lee el paso [Contabilizar documentos](/es/reference/workflow-steps/export/post-documents/). Cada una de sus contabilizaciones lleva entonces el número de su documento.
+Para que la liberación y la reversión puedan saber qué números se contabilizaron, mantenga las columnas `series_key`, `number` y `document_key` de la **Tabla de resultados** de este paso en la tabla que lee el paso [Contabilizar documentos](/es/reference/workflow-steps/export/post-documents/). Cada una de sus contabilizaciones lleva entonces el número de su documento, y una contabilización En vivo se rechaza a menos que ese número se haya emitido al documento (consulte [Documentos numerados](/es/guides/connections/post-documents/#documentos-numerados)).
 
 ## Modo de contabilización
 

@@ -333,6 +333,8 @@ export default defineConfig({
 										'guides/connections/xero-access-for-data-foundation',
 										'guides/connections/workday-access-for-data-foundation',
 										'guides/connections/salesforce-access-for-data-foundation',
+										'guides/connections/servicenow-access-for-data-foundation',
+										'guides/connections/google-cloud-billing-access-for-data-foundation',
 									],
 								},
 								{
@@ -466,13 +468,21 @@ export default defineConfig({
 							items: [
 								'guides/data',
 								'guides/data/tables-views',
-								'guides/data/table-explorer',
+								{
+									label: 'Query & Explore',
+									translations: { de: 'Abfragen & erkunden', es: 'Consultar y explorar', fr: 'Interroger et explorer', 'pt-BR': 'Consultar e explorar', 'pt-PT': 'Consultar e explorar', pl: 'Zapytania i eksploracja', ja: 'クエリと探索', ko: '쿼리 및 탐색', 'zh-CN': '查询与探索' },
+									collapsed: true,
+									items: [
+										'guides/data/table-explorer',
+										'guides/data/sql-explorer',
+										'guides/data/lakehouse-window',
+										'guides/data/selecting-latest-record-in-large-history-table',
+									],
+								},
 								'guides/projects/managing-tables-and-views',
 								'guides/projects/managing-data-editors',
 								'guides/data/publish',
 								'guides/data/table-snapshots',
-								'guides/data/lakehouse-window',
-								'guides/data/selecting-latest-record-in-large-history-table',
 								'guides/data/currency-data-type',
 								'guides/data/vector-data-type',
 								'guides/data/migrate-project-lakehouse',

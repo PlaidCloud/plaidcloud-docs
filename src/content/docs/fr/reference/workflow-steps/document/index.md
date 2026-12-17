@@ -16,6 +16,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 - [Delete document file](/fr/reference/workflow-steps/document/delete-document-file/) · [Delete document directory](/fr/reference/workflow-steps/document/delete-document-directory/)
 - [Liste du répertoire](/fr/reference/workflow-steps/document/directory-listing/) — écrit une table des fichiers d'un dossier
 - [Update Excel Cells](/fr/reference/workflow-steps/document/document-excel-update/) — écrit des valeurs dans des cellules choisies d'un classeur, ou les met en forme
+- [Actualiser le classeur PlaidXL](/fr/reference/workflow-steps/document/refresh-plaidxl-workbook/) — actualise les tables et les cellules d'un classeur PlaidXL dans une copie, sans ouvrir Excel
 - [Fix file extension](/fr/reference/workflow-steps/document/fix-file-extension/)
 - [Rename document file](/fr/reference/workflow-steps/document/rename-document-file/) · [Rename document directory](/fr/reference/workflow-steps/document/rename-document-directory/)
 

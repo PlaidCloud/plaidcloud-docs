@@ -12,6 +12,7 @@ Warstwa danych PlaidCloud opiera się na **tabelach** (uporządkowanych danych w
 
 - [Tabele i widoki](/pl/guides/data/tables-views/) — czym są, kiedy używać jednych, a kiedy drugich, i jak ze sobą współdziałają
 - [Eksplorator tabel](/pl/guides/data/table-explorer/) — przeglądaj i sprawdzaj tabele w projekcie
+- [Eksplorator SQL](/pl/guides/data/sql-explorer/) — pisz i uruchamiaj SQL na tabelach projektu według ich nazw, z własnym dostępem do wierszy
 - [Typ danych Currency](/pl/guides/data/currency-data-type/) — dokładny typ kolumny o połowie szerokości dla wartości pieniężnych oraz kiedy wybrać go zamiast typu Numeric
 - [Typ danych Vector](/pl/guides/data/vector-data-type/) — przechowuj wstępnie obliczone osadzenia w tabeli projektu, zadeklaruj oczekiwaną szerokość i wyszukuj najbliższe wiersze
 - [Migawki tabel](/pl/guides/data/table-snapshots/) — przeglądaj historię migawek, wyświetlaj dane według dawnej migawki oraz cofaj lub przywracaj tabelę

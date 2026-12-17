@@ -1,0 +1,89 @@
+---
+title: Data Foundation용 ServiceNow 액세스
+description: PlaidCloud Data Foundation이 ServiceNow에서 애플리케이션 인벤토리(CMDB)와 서비스 데스크 티켓 건수를 읽을 수 있도록 ServiceNow 관리자가 설정하는 항목(읽기 전용 통합 사용자)과 회신할 내용을 설명합니다.
+sidebar:
+  label: Data Foundation용 ServiceNow 액세스
+editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/connections/servicenow-access-for-data-foundation.mdx
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+[Data Foundation](/ko/guides/projects/data-foundation/)은 연결한 모든 시스템의 데이터를 하나의 Common Finance Model로 가져옵니다. ServiceNow는 Data Foundation이 직접 읽는 시스템 중 하나입니다. ServiceNow는 원장이 아니라, 애플리케이션 인벤토리(CMDB), 각 애플리케이션이 실행되는 환경, 서비스 데스크 티켓 건수를 제공하며, Data Foundation은 이를 사용하여 기술 비용을 애플리케이션에 대응시킵니다. 이 페이지는 액세스를 설정하는 ServiceNow 관리자와 관리자에게 요청하는 PlaidCloud 사용자를 위한 것입니다.
+
+PlaidCloud는 ServiceNow의 REST Table API를 통해 데이터를 읽기만 합니다. 티켓 텍스트, 사람 이름, 이메일 주소는 읽지 않습니다. 암호는 이메일로 보내지 마십시오.
+
+## ServiceNow 관리자가 설정하는 항목
+
+<Steps>
+
+1. PlaidCloud용 **통합 사용자를 만들고**, **Web service access only**를 선택한 다음 암호를 지정합니다. PlaidCloud는 해당 사용자 이름과 암호(HTTP Basic)로 로그인합니다.
+
+2. **해당 사용자에게 아래 테이블에 대한 읽기 액세스만 부여합니다.** 각 테이블에 대한 읽기 ACL이 있는 사용자 지정 역할, `cmdb_` 테이블용 `cmdb_read` 역할, 그리고 다른 역할이 허용하는 모든 쓰기를 사용자에게 거부하는 `snc_read_only` 역할을 부여합니다. 티켓에 쓸 수 있는 역할은 부여하지 마십시오.
+
+   | 테이블 | PlaidCloud가 읽는 용도 |
+   |---|---|
+   | `cmdb_ci_business_app` | 비즈니스 애플리케이션. Application Portfolio Management가 없는 인스턴스에는 없으며, 이 경우 PlaidCloud는 서비스만 사용합니다. |
+   | `cmdb_ci_service` 및 `cmdb_ci_service_auto` | 비즈니스 서비스와 애플리케이션 서비스. |
+   | `cmdb_rel_ci` | 어느 애플리케이션이 어디에 속하는지, 그리고 각각이 무엇에서 실행되는지. |
+   | `cmdb_ci`, `cmdb_ci_server`, `cmdb_ci_db_instance`와 그 하위 클래스 | 관계 양쪽의 클래스, 그리고 애플리케이션이 실행되는 각 서버, 데이터베이스, 클라우드 리소스의 이름과 FQDN. |
+   | `cmdb_ci_vm_object` | 클라우드 청구와 대응시키기 위한 클라우드 리소스. |
+   | `incident`, `sc_req_item`, `change_request`, `problem` | 티켓. |
+   | `sys_user`, `sys_user_group`, `cmn_cost_center` | 비용 센터 코드와 그룹 이름만 읽습니다. 각 티켓의 요청자 비용 센터와 해결 그룹입니다. |
+
+3. 인스턴스가 사용자 또는 IP 주소별로 **REST 요청을 제한하는 경우** 이 사용자와 PlaidCloud의 주소를 허용하십시오.
+
+</Steps>
+
+PlaidCloud가 읽는 필드는 레코드 ID와 번호, 애플리케이션 및 서비스 이름, 애플리케이션이 실행되는 각 서버, 데이터베이스, 클라우드 리소스의 이름, FQDN, 클래스와 클라우드 리소스의 개체 ID, 할당 그룹 이름, 수명 주기, 상태, 중요도, 우선순위, 설치 유형 코드, 비용 센터 코드, 티켓 날짜, 작업 시간, 인시던트의 업무 해결 시간입니다.
+
+## 설정 링크에서 마치기
+
+PlaidCloud 사용자가 보내는 [설정 링크](/ko/guides/projects/data-foundation/#설정-링크에서)에서 인스턴스 호스트, 통합 사용자, 암호를 직접 입력하고 **연결 테스트**로 확인한 다음 **설정 완료**를 클릭합니다. 이메일로 보내는 것은 없습니다. 티켓이 속하는 엔터티는 PlaidCloud 사용자에게 알려 주십시오.
+
+## 회신할 내용
+
+설정 링크를 사용하지 않는 경우 왼쪽 열의 값을 PlaidCloud 사용자에게 회신하십시오. 사용자가 직접 여는 설정 링크 페이지에서 오른쪽 열의 레이블 아래에 값을 입력합니다.
+
+| 관리자가 보내는 내용 | 설정 링크에서 입력하는 위치 |
+|---|---|
+| 인스턴스 호스트. 예: `yourcompany.service-now.com`. 브라우저에서 붙여 넣은 주소도 괜찮으며 호스트 뒤의 내용은 무시됩니다. | **Instance host (for example acme.service-now.com)** |
+| 통합 사용자의 이름 | **Integration user** |
+| 이메일이 아닌 암호 관리자를 통해 보내는 사용자의 암호 | **Password** |
+
+**옵션**의 **회사**에는 티켓을 집계할 엔터티를 프로젝트의 엔터티 이름 그대로 입력합니다. ServiceNow 인스턴스에는 나열할 엔터티가 없으므로 직접 입력하며, 처음 입력한 것만 사용됩니다. 인스턴스 두 개는 시스템 두 개로 추가합니다.
+
+**이력 개월 수**는 티켓을 제한합니다. Data Foundation은 이력 시작 이후에 열린 티켓을 읽습니다. **시스템 설정**의 **Ticket types**는 인시던트, 요청, 변경, 문제 중 어느 것을 집계할지 선택합니다. 선택하기 전에는 네 가지가 모두 집계됩니다.
+
+## 액세스 확인
+
+설정 링크 또는 프로젝트의 **시스템** 페이지에서 **연결 테스트**를 실행하면 로그인하고 `cmdb_ci_service`에서 서비스 레코드 하나를 읽습니다. ServiceNow가 이를 거부하면 설정 링크의 결과에는 **읽을 수 없음**이 표시되고, **시스템** 페이지에는 **권한 누락**이 표시되며 요청해야 할 액세스를 알려 줍니다. CMDB 테이블에 대한 읽기가 포함된 `cmdb_read` 역할입니다. 로그인이 거부된 경우에도 같은 방식으로 표시되므로 사용자 이름과 암호도 확인하십시오.
+
+테스트는 다른 테이블을 읽지 않습니다. ServiceNow가 테이블 하나를 거부하거나 인스턴스에 해당 테이블이 없어도 로드는 완료됩니다. 다음 로드 후 **CFM-Accounting - Close and assurance** 대시보드의 준비 상태 검사에서 어느 테이블이 거부되었고 무엇이 빠졌는지 알려 줍니다.
+
+| 거부되었거나 없는 테이블 | 로드되지 않는 항목 |
+|---|---|
+| `cmdb_ci_business_app` | 비즈니스 애플리케이션. 서비스가 애플리케이션이 됩니다. |
+| `cmdb_ci_service_auto` | 애플리케이션 서비스. |
+| `cmdb_ci_service` | 비즈니스 서비스. |
+| `cmdb_rel_ci` | 각 서비스가 속한 비즈니스 애플리케이션, 그리고 각 애플리케이션이 실행되는 환경. |
+| `cmdb_ci_vm_object` | 클라우드 리소스의 개체 ID. 클라우드 청구와는 호스트 이름만으로 대응시킵니다. |
+| `incident`, `sc_req_item`, `change_request` 또는 `problem` | 해당 종류의 티켓은 집계되지 않습니다. |
+
+관리자에게 통합 사용자에게 해당 테이블에 대한 읽기 권한을 부여하도록 요청한 다음 다시 로드하십시오.
+
+준비 상태 검사는 다른 테이블을 통해서만 읽는 테이블에 대한 거부는 알려 주지 않습니다. 해당 테이블은 `cmdb_ci`, `cmdb_ci_server`, `cmdb_ci_db_instance`, `sys_user`, `sys_user_group`, `cmn_cost_center`입니다. 이 테이블에 대한 읽기 권한이 없으면 부서, 해결 그룹, 리소스 이름이 경고 없이 비어 있는 상태로 들어옵니다.
+
+## Data Foundation이 읽는 항목
+
+| 모델의 테이블 | ServiceNow에서 가져오는 내용 |
+|---|---|
+| `cfm_application` | 비즈니스 애플리케이션, 애플리케이션 서비스, 비즈니스 서비스. 각각 상위 애플리케이션, 부서, 비즈니스 및 IT 소유자 비용 센터, 수명 주기, 중요도, 그리고 비즈니스 애플리케이션의 경우 설치 유형을 포함합니다. 애플리케이션의 코드는 해당 번호이며, 번호가 없으면 `sys_id`입니다. |
+| `cfm_application_resource` | 애플리케이션이 실행되는 각 서버, 데이터베이스 인스턴스, 클라우드 리소스. 클라우드 리소스의 ID는 AWS ARN이나 Azure 리소스 경로 같은 클라우드 개체 ID이며 그대로 보관되며, 다른 리소스의 ID는 FQDN 또는 이름입니다. 모든 ID는 앞뒤 공백이 제거되고 클라우드 청구의 리소스 ID와 비교되는 방식대로 소문자로 변환됩니다. |
+| `cfm_ticket_volume` | 열린 인시던트, 요청, 변경, 문제를 열린 월, 애플리케이션, 요청자의 비용 센터, 해결 그룹, 우선순위별로 집계하며, 종료된 건수와 작업 시간(작업한 시간, 또는 이 값이 없는 인시던트는 업무 해결 시간)을 포함합니다. 티켓은 해당 비즈니스 서비스에 집계되며, 없으면 구성 항목에 집계됩니다. |
+
+준비 상태 검사 **Every application of the CMDB known**은 티켓이나 애플리케이션 리소스가 인벤토리에 없는 애플리케이션을 지정하거나, 애플리케이션이 부서 목록에 없는 부서를 지정할 때 주의를 표시합니다. [준비 상태 검사](/ko/guides/projects/data-foundation/#준비-상태-검사)를 참조하십시오.
+
+## 관련 항목
+
+- [Data Foundation](/ko/guides/projects/data-foundation/)
+- [Data Foundation용 Google Cloud 청구 액세스](/ko/guides/connections/google-cloud-billing-access-for-data-foundation/)

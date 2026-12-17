@@ -1,0 +1,69 @@
+---
+title: Google Cloud Billing Access for Data Foundation
+description: What a Google Cloud administrator sets up so PlaidCloud Data Foundation can read your Google Cloud spend from the FOCUS billing export in BigQuery — a read-only service account — and what to send back.
+sidebar:
+  label: Google Cloud Billing Access for Data Foundation
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+[Data Foundation](/guides/projects/data-foundation/) brings data from every system you connect into one Common Finance Model. Google Cloud billing is one of the systems it reads directly. It is not a ledger: it supplies the cloud cost and usage Google keeps in its FOCUS billing export, as detail of the technology spend your ledger books. Never add it to the ledger's amounts. This page is for the Google Cloud administrator who sets up the access, and for the PlaidCloud user who asks them to.
+
+PlaidCloud only reads data, through a BigQuery connection. Nobody sends a service-account key by email: share it through your password manager.
+
+## What the Google Cloud Administrator Sets Up
+
+<Steps>
+
+1. **Turn on the FOCUS export.** In the Google Cloud console, open **Billing > Billing export** and turn on the FOCUS export to a project of yours. Google then writes your billing data to the table `gcp_billing_export_focus_<billing account id>` in the dataset `gcp_billing_immutable_<billing account id>_<location>`. Note the project, the dataset and the table, or a view of yours over it.
+
+2. **Create a service account** for PlaidCloud in a project of yours, and create a key for it (JSON).
+
+3. **Give the service account read access** on the project that holds the billing dataset:
+
+   - **BigQuery Data Viewer** on the billing dataset, so it can read the FOCUS table, and on the dataset of your view, if the view is in another dataset.
+   - **BigQuery Job User** on the project, so it can run the read.
+
+</Steps>
+
+## Finish on the Setup Link
+
+With the [setup link](/guides/projects/data-foundation/#on-the-setup-link) the PlaidCloud user sends you, you enter the project, the dataset and the service-account key yourself, check them with **Test connection** and click **Finish setup**. Nothing goes by email. Send the PlaidCloud user the name of the FOCUS table or view.
+
+## What to Send Back
+
+Without the setup link, reply to the PlaidCloud user with the values in the left column. The right column says where they enter each one.
+
+| The administrator sends | Entered in PlaidCloud as |
+|---|---|
+| The project that holds the billing dataset | **Project**, on the BigQuery connection |
+| The billing dataset | **Dataset**, on the BigQuery connection |
+| The FOCUS table's name | **Table**, on the BigQuery connection |
+| The service-account key, through your password manager, not by email | **Service Account Key (JSON)** on the BigQuery connection, **Service-account key (JSON)** on the setup link |
+| The FOCUS table, or your view over it, as `project.dataset.table` | **FOCUS table or view (project.dataset.table)**, under **System settings** |
+| The project ids of the Google Cloud projects whose spend to load, if not all of them | **Companies**, under **Options** |
+
+Under **Options**, **Companies** takes the Google Cloud project ids to load, typed in, separated by commas: leave it empty to load every project in the export. Each project is an entity, so a project id that isn't in your project's entity list is raised by a readiness check, and you map it to an entity in a **Code map** file. See [Entity Crosswalk](/guides/projects/data-foundation/#entity-crosswalk).
+
+**Months of history** sets how far back the billing periods load, counting the current month. Data Foundation reads only the columns and rows it needs from the table or view you name.
+
+## Check the Access
+
+**Test connection**, on the setup link or on the project's **Systems** page, checks that the connection names a project and holds a well-formed service-account key. It doesn't read the billing table, so the first load is the real check: a service account that may not read the table fails the load with BigQuery's access error.
+
+Until Google has written the export, the table or its dataset isn't there, and a mistyped table name gives the same result. The load completes and loads no cloud cost lines, and after it the readiness checks, on the **CFM-Accounting - Close and assurance** dashboard, say that Google Cloud billing read no rows from the view. The same happens when no billing falls in the history and projects you chose. When no table or view is named under **System settings**, the readiness checks say so.
+
+## What Data Foundation Reads
+
+Data Foundation loads one row of `cfm_cloud_cost_line` for each row of the export, in the billing currency and, translated at the month's average rate, the reporting currency. Use the reporting-currency amounts to total across rows.
+
+- **Department and application** come from the tags on each cost line, in Google's `x_Tags` column, and Google's `x_Labels` are not read. The first of these tag keys present wins, in any case. For the department: `CostCenter`, `cost-center`, `cost_center` and `user:CostCenter`. For the application: `Application`, `app`, `app-id`, `ApplicationId` and `user:Application`. To use other keys, set the project variable `cfm_cloud_tag_keys`, the setting the readiness checks call `cloud_tag_keys`, to a JSON object with a list of keys for `department` and for `application`. The next **Load** uses them.
+- **What Google's export doesn't carry** loads blank: the invoice issuer and invoice number, the billing account name, the charge frequency, the service category, the resource type, and the commitment discount id and type. With no invoice number, the readiness check **Cloud bill agrees with AP** is not applicable to Google Cloud rows.
+- **Cost with no tag** stays in the data: some cost, such as tax or support, is never tagged.
+
+See [Readiness Checks](/guides/projects/data-foundation/#readiness-checks) for the cloud checks that raise cautions on this data.
+
+## Related
+
+- [Data Foundation](/guides/projects/data-foundation/)
+- [ServiceNow Access for Data Foundation](/guides/connections/servicenow-access-for-data-foundation/)

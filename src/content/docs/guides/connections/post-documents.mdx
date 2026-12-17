@@ -87,7 +87,7 @@ The table uses the Data Foundation's column names. A journal in the Data Foundat
 | `due_date`, `payment_terms`, `supplier_invoice_number`, `purchase_order_number`, `invoice_no` | Invoice details. |
 | `document_type` | `journal` (when left blank), `customer_invoice`, `supplier_invoice`, `credit_memo`, `debit_memo` or `payment`. What each system takes is on [ERP Systems](/guides/connections/erp-systems/). |
 | `set` | A set name: documents that share one post together or not at all. See [Sets](#sets). |
-| `series_key`, `number` | The series and number an [ERP: Number Documents](/reference/workflow-steps/export/number-documents/) step gave the document, from its result table. Each posting then carries its number, so that releasing or rolling back that series can tell which numbers [may have posted](/reference/workflow-steps/export/number-documents/#numbers-that-may-have-posted). |
+| `series_key`, `number`, `document_key` | The series, number and document key an [ERP: Number Documents](/reference/workflow-steps/export/number-documents/) step gave the document, from its result table. Each posting then carries its number, so that releasing or rolling back that series can tell which numbers [may have posted](/reference/workflow-steps/export/number-documents/#numbers-that-may-have-posted). A Live posting of a document that has a `series_key` is refused unless the number was issued to it: see [Numbered Documents](#numbered-documents). |
 
 These alternative names are matched too, with case ignored: `invoice_number` and `reference` and `journal id` for `doc_number`, `invoice_date` for `posting_date`, `net_amount_local` for `amount_local`, `memo` for `description`, `cost center` for `department`, and `vendor` for `supplier`. A column that is none of these — one of your own dimensions, say — is carried on the document and its lines, for a system format that maps it.
 
@@ -150,6 +150,17 @@ Otherwise the document is checked and recorded as **Would post**, and nothing is
 
 A run in Simulate is how you see exactly what would post. When it looks right, **Post these** on its [run page](#post-these) sends the same frozen documents.
 
+## Numbered Documents
+
+A document from a table with a `series_key` column is a numbered document. A Live run sends it only when its invoice number was issued to that document by an [ERP: Number Documents](/reference/workflow-steps/export/number-documents/) step. Keep the `series_key`, `number` and `document_key` columns of that step's **Result table** on the table you post. A numbered document that is refused is Not posted, and nothing is sent to the system.
+
+- **Before it is sent**: A document going to a Live system needs a `series_key`, a whole `number` above 0 and a `document_key`. One that lacks any of them is Not posted: "Its invoice number was not issued to it: the number is missing, was released, or went to another document. Number it in a Live run, then post it."
+- **When it is claimed**: PlaidCloud checks that the series gave that number to that document key. A number that was never issued, was released, or went to another document is refused with the same reason. A number at or below the series' seed that was not issued here is Not posted: "Its invoice number was issued by the system that numbered invoices before PlaidCloud, so PlaidCloud did not send it. Check whether that system already posted it; if not, post it there." **Next** is blank for it, because running again cannot change who numbered it.
+- **In Simulate**: Simulate keeps no numbers, so a numbered document in a Simulate run is **Would post**, but **Post these** does not send it. It is Not posted: "A Simulate cycle keeps no invoice numbers, so this numbered invoice cannot be sent from it." **Next** reads **Run again in Live**, and the run page reads "Run it again in Live." Run the cycle again in Live, number the documents there, and post them. The other documents of the run go as before. A step converted from an SAP posting step that was set to test postings always runs in Simulate, so it cannot post numbered documents: set `simulate` to `false` in its configuration over REST or MCP first, because the step form does not show that setting.
+- **A system still in Simulate**: A numbered document of a Live run to a system that is still in Simulate is **Would post**, as any document is.
+
+Retry over REST or MCP refuses them too: fix the number at its source and run the step again; for a Simulate run, run the cycle again in Live; for a number from the earlier system, check that system. Every posting that goes through Post Documents makes this check — the step, a file, the REST API and MCP tools, **Post these**, **Retry** and approvals. Post a numbered table with Post Documents. A file run is always Simulate, so a file with a `series_key` column cannot post its documents: post a numbered table with the Post Documents step.
+
 ## The Five Checks
 
 Before anything is sent, every document goes through five checks. The run page shows each one passed, failed, or not checked:
@@ -197,7 +208,7 @@ Below, the **Documents** list puts what needs a person first. Each row has the r
 
 ### Post These
 
-A run with documents in **Would post** offers **Post these** with their count, beside "Post these sends exactly the documents shown." It sends those documents, checked once more as of now: the project must allow Live, the reference must not have posted since the simulated run, and the system's own checks run again. A document on a system that is still in Simulate stays **Would post**. The run becomes Live, and the page tells you how many were sent and how many were checked again and not posted.
+A run with documents in **Would post** offers **Post these** with their count, beside "Post these sends exactly the documents shown." It sends those documents, checked once more as of now: the project must allow Live, the reference must not have posted since the simulated run, and the system's own checks run again. A document on a system that is still in Simulate stays **Would post**. On a run that was Simulate, it does not send a numbered document: see [Numbered Documents](#numbered-documents). The run becomes Live, and the page tells you how many were sent and how many were checked again and not posted.
 
 - When some of the systems are not Live yet, the button reads **Go live and post these** or names the systems it takes Live. It makes them Live for the project first, and if any cannot go Live, nothing is sent. Only someone who can take a system Live sees this; anyone else posts to the systems as they are. See [ERP Systems](/guides/connections/erp-systems/).
 - A document that a hold rule holds is held again for this send. The person who pressed **Post these** and the person who started the run cannot approve it.

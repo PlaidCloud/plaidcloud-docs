@@ -79,6 +79,18 @@ Pendant **Refresh all tables**, que l'action vienne du volet, du ruban ou de l'a
 
 **Annuler** laisse le classeur dans l'état où il était avant l'actualisation : les données d'une table ne sont remplacées qu'une fois toutes ses lignes arrivées. Cela arrête la requête dans PlaidCloud pour les tables StarRocks, Databend et Snowflake ; sur les autres moteurs, PlaidXL cesse d'attendre, mais la requête peut continuer de s'exécuter dans PlaidCloud. Le calcul d'Excel est suspendu pendant l'écriture des données et s'exécute une fois à la fin.
 
+Une table dont vous avez modifié les lignes à la main sans les enregistrer est ignorée une fois par une actualisation, avec la raison **elle contient des modifications non enregistrées dans PlaidCloud : enregistrez-les, ou actualisez à nouveau pour les remplacer**. L'actualisation suivante remplace vos modifications.
+
+### Les cellules modifiées passent en jaune
+
+Après **Refresh this sheet**, **Refresh selection** ou le recalcul des formules PlaidXL par une mise à jour en direct, les cellules dont la valeur a changé sont colorées en jaune pendant cinq secondes, jusqu'à 500 cellules, puis retrouvent leur propre remplissage. Une cellule dont le remplissage est à motif n'est pas colorée. **Refresh all tables** ne recalcule aucune formule : il ne colore donc que les cellules dont les résultats changent pendant son exécution.
+
+### Mises à jour en direct
+
+Tant que le volet des tâches est ouvert, PlaidXL détecte lorsqu'une autre personne écrit dans une table que ce classeur a récupérée, pour les tables dont PlaidCloud suit les modifications, avec une vérification environ toutes les 30 secondes. Les formules PlaidXL qui nomment cette table, comme `PLAIDXL.REPR.TABLE_REPR("Sales")`, se recalculent d'elles-mêmes, et un message indique combien de cellules ont été recalculées. Une formule qui lit le nom de la table dans une autre cellule ne se recalcule pas d'elle-même. Le recalcul efface l'historique d'annulation d'Excel, comme le fait **Recalculate PlaidXL formulas**. Les tables récupérées ne sont pas actualisées d'elles-mêmes : actualisez-les lorsque vous voulez les nouvelles lignes.
+
+Pour actualiser un classeur stocké sans ouvrir Excel, utilisez l'étape de workflow [Actualiser le classeur PlaidXL](/fr/reference/workflow-steps/document/refresh-plaidxl-workbook/).
+
 ### Ce que conserve une actualisation
 
 Une table est actualisée dans le même tableau Excel, où qu'il se trouve désormais — une table récupérée dans **Current selection** est actualisée dans ses propres cellules, sur sa propre feuille, même si vous déplacez ou renommez le tableau Excel. Le tableau s'agrandit ou se réduit pour s'adapter aux nouvelles données, et les lignes et colonnes restantes d'une extraction précédente plus volumineuse sont effacées.
@@ -117,9 +129,20 @@ Une table que vous avez récupérée dans le classeur peut être réenregistrée
 1. Accédez à la feuille de calcul qui contient la table récupérée. Sous **On this sheet**, le volet des tâches répertorie chaque table qui y a été récupérée. S'il n'y en a aucune, le volet indique qu'il faut d'abord y récupérer une table.
 2. Cliquez sur **Save to PlaidCloud** à côté de la table, ou cliquez sur **Save sheet to PlaidCloud...** dans le groupe **Écriture** du ruban (**Ctrl+Alt+Maj+W**, ou **⌘⌥⇧W** sur Mac) pour enregistrer toutes les tables de la feuille.
 
-L'enregistrement s'effectue immédiatement, sans confirmation. Le message indique combien de lignes ont été enregistrées, signale tout ce que vous devez savoir et propose **Défaire**.
+L'enregistrement s'effectue immédiatement, sans confirmation, sauf dans les deux cas décrits sous [L'enregistrement avertit d'abord](#lenregistrement-avertit-dabord). Le message indique combien de lignes ont été enregistrées, signale tout ce que vous devez savoir et propose **Défaire**.
+
+Pendant un enregistrement, un message affiche son étape (envoi, puis écriture) avec un bouton **Annuler**. La feuille est envoyée par morceaux et rien n'est écrit tant qu'elle n'est pas arrivée en entier : si la connexion est interrompue pendant l'envoi de la feuille, rien n'est enregistré et le message vous demande d'enregistrer à nouveau. Si elle est interrompue pendant l'écriture, le message vous demande d'actualiser la feuille pour voir ce qui a été enregistré. **Annuler** fonctionne tant que la feuille est encore en cours d'envoi ; une fois l'écriture commencée, le message indique qu'elle ne peut plus être annulée.
 
 PlaidXL lit la ligne d'en-tête de la table et les lignes situées dessous. L'en-tête doit toujours correspondre aux colonnes que vous avez récupérées, et les valeurs sont converties selon le type de données de chaque colonne. Si une valeur ne peut pas être convertie, rien n'est écrit et les lignes en échec sont répertoriées. Les définitions de colonnes dans PlaidCloud restent inchangées.
+
+### L'enregistrement avertit d'abord
+
+**Enregistrer dans PlaidCloud** n'écrit rien, et en indique la raison, dans deux cas. Cliquez de nouveau sur **Enregistrer dans PlaidCloud** pour enregistrer quand même.
+
+- La table a changé dans PlaidCloud depuis que vous l'avez récupérée : une autre personne a peut-être enregistré. Enregistrer de nouveau écrase ces modifications, et le message l'indique ; l'actualisation les affiche, mais remplace vos modifications.
+- Des cellules d'une colonne de dimension contiennent des valeurs qui ne sont pas des membres de niveau le plus bas de la dimension. Le message nomme les cellules et leur dimension. Corrigez-les ou ajoutez-les à la dimension, ou enregistrez de nouveau pour les enregistrer telles quelles. Une valeur que vous avez déjà acceptée à l'enregistrement n'est plus nommée tant qu'elle ne change pas, et l'actualisation de la table, ou un enregistrement effectué par une autre personne, fait de nouveau nommer chacune de ces cellules par l'avertissement.
+
+Après la récupération d'une table, chaque colonne liée à une dimension reçoit une liste déroulante des membres de niveau le plus bas de la dimension, dans les versions d'Excel qui la prennent en charge. Vous pouvez toujours saisir une autre valeur, et Excel avertit par « N'est pas un membre de » suivi du nom de la dimension. Une colonne dont vous avez défini votre propre validation des données la conserve. Une dimension très volumineuse n'a pas de liste déroulante, et l'enregistrement avertit quand même. Une valeur qui est un cumul, et non un membre de niveau le plus bas, fait aussi l'objet d'un avertissement.
 
 ### Ce qui est enregistré
 
@@ -127,7 +150,7 @@ PlaidXL lit la ligne d'en-tête de la table et les lignes situées dessous. L'en
 - Un nombre écrit avec une virgule, tel que `1,5`, n'est pas lu comme 15. Un nombre entier trop grand pour la colonne est signalé avec sa ligne, et la date du 29 février 1900, qu'Excel invente, est refusée.
 - Les lignes vides situées à l'intérieur des lignes récupérées sont ignorées. Au-delà, la table se termine à la première ligne vide ; les lignes situées plus bas ne sont pas enregistrées, et le message les nomme.
 - Les colonnes que vous n'avez pas récupérées sont vidées dans PlaidCloud, et le message les nomme.
-- Si la table a changé dans PlaidCloud après que vous l'avez récupérée, votre enregistrement la remplace et le message l'indique. Le point de restauration conserve ce qui s'y trouvait.
+- Si vous avez enregistré malgré l'avertissement indiquant que la table a changé dans PlaidCloud après que vous l'avez récupérée, votre enregistrement la remplace et le message l'indique. Le point de restauration conserve ce qui s'y trouvait.
 - Si vous avez enregistré une feuille d'analyse détaillée et que les membres situés sous ses nœuds ont changé depuis que vous l'avez récupérée, rien n'est écrit : le message indique **Retrieve again before saving.** La récupération ou l'actualisation remplace la feuille, donc copiez d'abord les modifications que vous n'avez pas enregistrées.
 
 ### Enregistrements qui ne remplacent qu'une partie des lignes

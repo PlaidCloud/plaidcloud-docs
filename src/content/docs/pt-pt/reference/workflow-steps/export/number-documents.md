@@ -62,7 +62,7 @@ Pare todas as execuções que usam a série antes de a reverter.
 
 Libertar e reverter mantêm todos os números que possam ter sido lançados, pelo que nenhum número é atribuído duas vezes; um número que é mantido mas nunca foi lançado é uma lacuna. Um número pode ter sido lançado quando um lançamento Real no [Registo de lançamentos](/pt-pt/guides/connections/posting-register/) o transporta, ou quando um lançamento Real que não transporta número e não foi rejeitado foi escrito ou atualizado em qualquer parte da área de trabalho depois de o número ter sido emitido.
 
-Para que a libertação e a reversão possam distinguir os números que foram lançados, mantenha as colunas `series_key` e `number` da **Tabela de resultados** deste passo na tabela que o passo [Contabilizar documentos](/pt-pt/reference/workflow-steps/export/post-documents/) lê. Cada um dos seus lançamentos passa então a transportar o número do respetivo documento.
+Para que a libertação e a reversão possam distinguir os números que foram lançados, mantenha as colunas `series_key`, `number` e `document_key` da **Tabela de resultados** deste passo na tabela que o passo [Contabilizar documentos](/pt-pt/reference/workflow-steps/export/post-documents/) lê. Cada um dos seus lançamentos passa então a transportar o número do respetivo documento, e um lançamento Real é recusado, a menos que esse número tenha sido atribuído ao documento (consulte [Documentos numerados](/pt-pt/guides/connections/post-documents/#documentos-numerados)).
 
 ## Modo de lançamento
 

@@ -79,6 +79,18 @@ Durante **Refresh all tables**, seja pelo painel, pela faixa de opções ou pela
 
 **Cancelar** deixa a pasta de trabalho como estava antes da atualização: os dados de uma tabela só são substituídos depois que todas as linhas chegam. Ele interrompe a consulta no PlaidCloud em tabelas StarRocks, Databend e Snowflake; em outros mecanismos, o PlaidXL deixa de aguardar, mas a consulta pode continuar em execução no PlaidCloud. O cálculo do Excel fica em pausa enquanto os dados são gravados e é executado uma vez no final.
 
+Uma tabela cujas linhas você editou à mão e não salvou é ignorada uma vez por uma atualização, com o motivo **ela tem edições não salvas no PlaidCloud: salve-as ou atualize novamente para substituí-las**. A atualização seguinte substitui as suas edições.
+
+### Células alteradas ficam amarelas
+
+Depois que **Refresh this sheet**, **Refresh selection** ou uma atualização em tempo real recalcula as fórmulas do PlaidXL, as células cujo valor mudou ficam sombreadas de amarelo por cinco segundos, até 500 células, e depois recuperam o próprio preenchimento. Uma célula com preenchimento em padrão não é sombreada. **Refresh all tables** não recalcula nenhuma fórmula; por isso, sombreia apenas as células cujas respostas mudam enquanto ele é executado.
+
+### Atualizações em tempo real
+
+Enquanto o painel de tarefas está aberto, o PlaidXL percebe quando outra pessoa grava em uma tabela que esta pasta de trabalho recuperou, para tabelas cujas alterações o PlaidCloud acompanha, verificadas a cada 30 segundos aproximadamente. As fórmulas do PlaidXL que citam essa tabela, como `PLAIDXL.REPR.TABLE_REPR("Sales")`, são recalculadas por conta própria, e uma mensagem informa quantas células foram recalculadas. Uma fórmula que lê o nome da tabela de outra célula não é recalculada por conta própria. Recalcular limpa o histórico de desfazer do Excel, assim como **Recalculate PlaidXL formulas**. As tabelas recuperadas não são atualizadas por conta própria: atualize-as quando quiser as novas linhas.
+
+Para atualizar uma pasta de trabalho armazenada sem abrir o Excel, use a etapa de fluxo de trabalho [Refresh PlaidXL Workbook](/pt-br/reference/workflow-steps/document/refresh-plaidxl-workbook/).
+
 ### O que uma atualização mantém
 
 Uma tabela é atualizada na mesma Tabela do Excel, onde quer que ela esteja agora — uma tabela recuperada em **Current selection** é atualizada nas próprias células, na própria planilha, mesmo depois que você move ou renomeia a Tabela do Excel. A Tabela cresce ou diminui para acomodar os novos dados, e as linhas e colunas que sobram de uma recuperação anterior maior são limpas.
@@ -117,9 +129,20 @@ Uma tabela que você recuperou para a pasta de trabalho pode ser salva de volta,
 1. Vá até a planilha que contém a tabela recuperada. Em **On this sheet**, o painel de tarefas lista cada tabela recuperada nela. Se não houver nenhuma, o painel diz para recuperar uma tabela ali primeiro.
 2. Clique em **Save to PlaidCloud** ao lado da tabela ou clique em **Save sheet to PlaidCloud...** no grupo **Gravação** da faixa de opções (**Ctrl+Alt+Shift+W**, ou **⌘⌥⇧W** no Mac) para salvar todas as tabelas da planilha.
 
-O salvamento acontece imediatamente, sem confirmação. A mensagem informa quantas linhas foram salvas, indica qualquer coisa que você deva saber e oferece **Desfazer**.
+O salvamento acontece imediatamente, sem confirmação, exceto nos dois casos descritos em [O salvamento avisa primeiro](#o-salvamento-avisa-primeiro). A mensagem informa quantas linhas foram salvas, indica qualquer coisa que você deva saber e oferece **Desfazer**.
+
+Enquanto um salvamento é executado, uma mensagem mostra a etapa dele (enviando e depois gravando) com um botão **Cancelar**. A planilha é enviada em partes e nada é gravado até que tudo tenha chegado; assim, se a conexão cair enquanto a planilha está sendo enviada, nada é salvo e a mensagem pede que você salve novamente. Se ela cair durante a gravação, a mensagem pede que você atualize a planilha para ver o que foi salvo. **Cancelar** funciona enquanto a planilha ainda está sendo enviada; quando a gravação começa, a mensagem diz que não é mais possível cancelar.
 
 O PlaidXL lê a linha de cabeçalho da tabela e as linhas abaixo dela. O cabeçalho ainda deve corresponder às colunas que você recuperou, e os valores são convertidos para o tipo de dado de cada coluna. Se um valor não puder ser convertido, nada é gravado e as linhas que falharam são listadas. As definições de coluna no PlaidCloud permanecem como estão.
+
+### O salvamento avisa primeiro
+
+**Salvar no PlaidCloud** não grava nada, e diz por quê, em dois casos. Clique em **Salvar no PlaidCloud** novamente para salvar mesmo assim.
+
+- A tabela mudou no PlaidCloud desde que você a recuperou, então outra pessoa pode ter salvado. Salvar de novo sobrescreve essas alterações, e a mensagem informa isso; atualizar as mostra, mas substitui as suas edições.
+- Células de uma coluna de dimensão contêm valores que não são membros de nível mais baixo da dimensão. A mensagem cita as células e a dimensão delas. Corrija-os ou adicione-os à dimensão, ou salve novamente para salvá-los como estão. Um valor que você salvou apesar do aviso não é citado de novo, a menos que mude, e atualizar a tabela, ou um salvamento feito por outra pessoa, faz o aviso citar todas essas células novamente.
+
+Depois que você recupera uma tabela, cada coluna vinculada a uma dimensão recebe uma lista suspensa com os membros de nível mais baixo da dimensão, nas versões do Excel que oferecem suporte a isso. Você ainda pode digitar outro valor, e o Excel avisa "Não é um membro de" e o nome da dimensão. Uma coluna com validação de dados sua mantém a validação. Uma dimensão muito grande não recebe lista suspensa, e o salvamento ainda avisa. Um valor que é uma consolidação, e não um membro de nível mais baixo, também gera aviso.
 
 ### O que é salvo
 
@@ -127,7 +150,7 @@ O PlaidXL lê a linha de cabeçalho da tabela e as linhas abaixo dela. O cabeça
 - Um número escrito com vírgula, como `1,5`, não é lido como 15. Um número inteiro grande demais para a coluna é informado junto com a linha dele, e a data 29 de fevereiro de 1900, que o Excel inventa, é recusada.
 - As linhas vazias dentro das linhas recuperadas são ignoradas. Abaixo delas, a tabela termina na primeira linha vazia; as linhas mais abaixo não são salvas, e a mensagem as indica.
 - As colunas que você não recuperou são esvaziadas no PlaidCloud, e a mensagem as indica.
-- Se a tabela mudou no PlaidCloud depois que você a recuperou, seu salvamento a substitui e a mensagem informa isso. O ponto de restauração mantém o que havia antes.
+- Se você salvou apesar de um aviso de que a tabela mudou no PlaidCloud depois que você a recuperou, seu salvamento a substitui e a mensagem informa isso. O ponto de restauração mantém o que havia antes.
 - Se você salvou uma planilha de detalhamento e os membros sob os nós dela mudaram desde que você a recuperou, nada é gravado: a mensagem diz **Retrieve again before saving.** Recuperar ou atualizar substitui a planilha, então copie antes as edições que você ainda não salvou.
 
 ### Salvamentos que substituem apenas algumas linhas

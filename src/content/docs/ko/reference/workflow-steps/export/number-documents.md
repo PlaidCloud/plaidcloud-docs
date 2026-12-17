@@ -62,7 +62,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 해제와 되돌리기는 전기되었을 수 있는 모든 번호를 유지하므로 같은 번호가 두 번 부여되는 일은 없으며, 유지되었지만 전기되지 않은 번호는 빈 번호가 됩니다. [전기 등록부](/ko/guides/connections/posting-register/)의 실거래 전기에 그 번호가 있거나, 번호가 발급된 이후 워크스페이스 어디에서든 번호가 없고 거부되지 않은 실거래 전기가 작성되거나 갱신되었다면 그 번호는 전기되었을 수 있습니다.
 
-해제와 되돌리기에서 어떤 번호가 전기되었는지 알 수 있도록, 이 단계의 **결과 테이블**에 있는 `series_key`와 `number` 열을 [문서 전기](/ko/reference/workflow-steps/export/post-documents/) 단계가 읽는 테이블에 유지하십시오. 그러면 각 전기에 해당 문서의 번호가 함께 기록됩니다.
+해제와 되돌리기에서 어떤 번호가 전기되었는지 알 수 있도록, 이 단계의 **결과 테이블**에 있는 `series_key`, `number`, `document_key` 열을 [문서 전기](/ko/reference/workflow-steps/export/post-documents/) 단계가 읽는 테이블에 유지하십시오. 그러면 각 전기에 해당 문서의 번호가 함께 기록되며, 그 번호가 문서에 발급된 것이 아니면 실거래 전기는 거부됩니다([번호가 부여된 문서](/ko/guides/connections/post-documents/#번호가-부여된-문서) 참조).
 
 ## 전기 모드
 

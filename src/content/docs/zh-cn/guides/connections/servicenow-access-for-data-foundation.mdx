@@ -1,0 +1,89 @@
+---
+title: Data Foundation 的 ServiceNow 访问设置
+description: ServiceNow 管理员需要进行哪些设置，才能让 PlaidCloud Data Foundation 从 ServiceNow 读取您的应用清单（CMDB）和服务台工单量：只读集成用户，以及需要回传的内容。
+sidebar:
+  label: Data Foundation 的 ServiceNow 访问设置
+editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/connections/servicenow-access-for-data-foundation.mdx
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+[Data Foundation](/zh-cn/guides/projects/data-foundation/) 将您连接的每个系统的数据汇集到一个 Common Finance Model 中。ServiceNow 是它可以直接读取的系统之一。ServiceNow 不是总账：它提供应用清单（CMDB）、每个应用的运行环境以及服务台工单量，Data Foundation 用这些数据将技术成本归集到各个应用。本页面面向设置访问权限的 ServiceNow 管理员，以及请他们设置的 PlaidCloud 用户。
+
+PlaidCloud 通过 ServiceNow 的 REST Table API 只读取数据。它不读取工单文本、个人姓名和电子邮件地址。切勿通过电子邮件发送密码。
+
+## ServiceNow 管理员需要设置的内容
+
+<Steps>
+
+1. **为 PlaidCloud 创建集成用户**，勾选 **Web service access only**，并为其设置密码。PlaidCloud 使用该用户名和密码登录（HTTP Basic）。
+
+2. **仅为该用户授予下列表的读取权限**：一个对每个表具有读取 ACL 的自定义角色，用于 `cmdb_` 表的角色 `cmdb_read`，以及角色 `snc_read_only`，它会拒绝该用户执行任何其他角色本来允许的写入操作。不要授予任何可以写入工单的角色。
+
+   | 表 | PlaidCloud 读取它的用途 |
+   |---|---|
+   | `cmdb_ci_business_app` | 业务应用。没有 Application Portfolio Management 的实例没有该表，此时 PlaidCloud 只使用服务。 |
+   | `cmdb_ci_service` 和 `cmdb_ci_service_auto` | 业务服务和应用服务。 |
+   | `cmdb_rel_ci` | 哪个应用属于哪个应用，以及每个应用运行在什么之上。 |
+   | `cmdb_ci`、`cmdb_ci_server` 和 `cmdb_ci_db_instance`，包括其子类 | 关系两端各自的类，以及应用所运行的每台服务器、数据库和云资源的名称和 FQDN。 |
+   | `cmdb_ci_vm_object` | 云资源，用于与云账单匹配。 |
+   | `incident`、`sc_req_item`、`change_request` 和 `problem` | 工单。 |
+   | `sys_user`、`sys_user_group` 和 `cmn_cost_center` | 仅读取成本中心代码和分组名称：每个工单请求人所属的成本中心和处理分组。 |
+
+3. **如果您的实例按用户或 IP 地址限制 REST 请求**，请允许该用户和 PlaidCloud 的地址。
+
+</Steps>
+
+PlaidCloud 读取的字段包括：记录 ID 和编号；应用和服务名称；应用所运行的每台服务器、数据库或云资源的名称、FQDN 和类，以及云资源的对象 ID；分配组名称；生命周期、状态、关键性、优先级和安装类型代码；成本中心代码；以及工单日期、工时和事件的业务解决时间。
+
+## 在设置链接页面上完成
+
+借助 PlaidCloud 用户发给您的[设置链接](/zh-cn/guides/projects/data-foundation/#设置链接页面)，您可以自行输入实例主机、集成用户及其密码，用**测试连接**检查后单击**完成设置**。不会通过电子邮件发送任何内容。请将工单所属的实体发给 PlaidCloud 用户。
+
+## 需要回传的内容
+
+不使用设置链接时，请用左列的值回复 PlaidCloud 用户。他们需要在自己打开的设置链接页面上，按右列的标签输入这些值。
+
+| 管理员发送 | 在设置链接上输入为 |
+|---|---|
+| 实例主机，例如 `yourcompany.service-now.com`。从浏览器粘贴的地址也可以：主机之后的任何内容都会被忽略。 | **Instance host (for example acme.service-now.com)** |
+| 集成用户的名称 | **Integration user** |
+| 其密码，通过您的密码管理器发送，而不是通过电子邮件 | **Password** |
+
+在**选项**的**公司**下，输入工单所计入的实体，使用您项目的实体名称。ServiceNow 实例没有可列出的实体，因此需要您自行输入，并且只使用您输入的第一个。两个实例会作为两个系统添加。
+
+**历史月数**限制工单：Data Foundation 读取自历史起点以来创建的工单。在**系统设置**下，**Ticket types** 选择计入事件、请求、变更和问题中的哪些。在您选择之前，四种都会计入。
+
+## 检查访问权限
+
+无论是在设置链接上还是在项目的**系统**页面上，**测试连接**都会登录并从 `cmdb_ci_service` 读取一条服务记录。当 ServiceNow 拒绝该读取时，设置链接上的结果显示为**无法读取**，而**系统**页面会显示**缺少权限**，并指出需要申请的访问权限：`cmdb_read` 角色，以及对 CMDB 表的读取权限。登录被拒绝时显示方式相同，因此也请检查用户名和密码。
+
+测试不会读取其他表。如果 ServiceNow 拒绝其中某个表，或实例没有该表，加载仍会完成。下次加载后，**CFM-Accounting - Close and assurance** 仪表板上的就绪状态检查会指出哪个表被拒绝以及缺少哪些内容：
+
+| 被拒绝或缺失的表 | 未加载的内容 |
+|---|---|
+| `cmdb_ci_business_app` | 业务应用。应用即服务。 |
+| `cmdb_ci_service_auto` | 应用服务。 |
+| `cmdb_ci_service` | 业务服务。 |
+| `cmdb_rel_ci` | 每个服务属于哪个业务应用，以及每个应用运行在什么之上。 |
+| `cmdb_ci_vm_object` | 云资源的对象 ID：它们仅通过主机名与云账单匹配。 |
+| `incident`、`sc_req_item`、`change_request` 或 `problem` | 该类工单不会计入。 |
+
+请管理员为集成用户授予该表的读取权限，然后再次加载。
+
+就绪状态检查不会报告仅通过其他表读取的表被拒绝访问的情况：`cmdb_ci`、`cmdb_ci_server`、`cmdb_ci_db_instance`、`sys_user`、`sys_user_group` 和 `cmn_cost_center`。如果没有这些表的读取权限，部门、处理分组和资源名称会显示为空白，且不会有任何提示。
+
+## Data Foundation 读取的内容
+
+| 模型中的表 | 它保存的 ServiceNow 内容 |
+|---|---|
+| `cfm_application` | 业务应用、应用服务和业务服务，每项都带有其父应用、部门、业务和 IT 负责人成本中心、生命周期、关键性，业务应用还带有安装类型。应用的代码是其编号，没有编号时为其 `sys_id`。 |
+| `cfm_application_resource` | 应用所运行的每台服务器、数据库实例或云资源。云资源的 ID 是其云对象 ID，例如 AWS ARN 或 Azure 资源路径，完整保留；任何其他资源的 ID 是其 FQDN 或名称。每个 ID 都会去除首尾空格并转为小写，与云账单的资源 ID 比较时也是如此。 |
+| `cfm_ticket_volume` | 已创建的事件、请求、变更和问题，按创建月份、应用、请求人所属的成本中心、处理分组和优先级划分，并带有已关闭的数量和工时：即工作时间，对于没有工作时间的事件则为其业务解决时间。工单计入其业务服务，否则计入其配置项。 |
+
+当工单或应用资源指向清单中缺失的应用，或应用指向部门列表中缺失的部门时，就绪状态检查 **Every application of the CMDB known** 会提出提醒。请参阅[就绪状态检查](/zh-cn/guides/projects/data-foundation/#就绪状态检查)。
+
+## 相关内容
+
+- [Data Foundation](/zh-cn/guides/projects/data-foundation/)
+- [Data Foundation 的 Google Cloud 账单访问设置](/zh-cn/guides/connections/google-cloud-billing-access-for-data-foundation/)

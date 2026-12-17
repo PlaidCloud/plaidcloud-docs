@@ -1,0 +1,70 @@
+---
+title: Dostęp do rozliczeń Google Cloud dla Data Foundation
+description: Co administrator Google Cloud konfiguruje, aby PlaidCloud Data Foundation mogło odczytywać Twoje wydatki w Google Cloud z eksportu rozliczeń FOCUS w BigQuery — konto usługi tylko do odczytu — oraz co należy odesłać.
+sidebar:
+  label: Dostęp do rozliczeń Google Cloud dla Data Foundation
+editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/connections/google-cloud-billing-access-for-data-foundation.mdx
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+[Data Foundation](/pl/guides/projects/data-foundation/) łączy dane ze wszystkich podłączonych systemów w jeden Common Finance Model. Rozliczenia Google Cloud to jeden z systemów, które odczytuje bezpośrednio. To nie jest księga: dostarcza koszty i użycie chmury, które Google przechowuje w eksporcie rozliczeń FOCUS, jako szczegóły wydatków na technologię księgowanych w Twojej księdze. Nigdy nie dodawaj ich do kwot księgi. Ta strona jest przeznaczona dla administratora Google Cloud, który konfiguruje dostęp, oraz dla użytkownika PlaidCloud, który go o to prosi.
+
+PlaidCloud tylko odczytuje dane, przez połączenie BigQuery. Nikt nie wysyła klucza konta usługi e-mailem: udostępnij go przez menedżera haseł.
+
+## Co konfiguruje administrator Google Cloud
+
+<Steps>
+
+1. **Włącz eksport FOCUS.** W konsoli Google Cloud otwórz **Billing > Billing export** i włącz eksport FOCUS do swojego projektu. Google zapisuje wtedy Twoje dane rozliczeniowe w tabeli `gcp_billing_export_focus_<billing account id>` w zbiorze danych `gcp_billing_immutable_<billing account id>_<location>`. Zapisz projekt, zbiór danych i tabelę lub swój widok nad nią.
+
+2. **Utwórz konto usługi** dla PlaidCloud w swoim projekcie i utwórz dla niego klucz (JSON).
+
+3. **Nadaj kontu usługi dostęp do odczytu** w projekcie, który zawiera zbiór danych rozliczeń:
+
+   - **BigQuery Data Viewer** na zbiorze danych rozliczeń, aby mogło odczytywać tabelę FOCUS, oraz na zbiorze danych Twojego widoku, jeśli widok jest w innym zbiorze danych.
+   - **BigQuery Job User** w projekcie, aby mogło uruchomić odczyt.
+
+</Steps>
+
+## Zakończenie na linku konfiguracyjnym
+
+Za pomocą [linku konfiguracyjnego](/pl/guides/projects/data-foundation/#na-linku-konfiguracyjnym), który wysyła Ci użytkownik PlaidCloud, samodzielnie wpisujesz projekt, zbiór danych i klucz konta usługi, sprawdzasz je przyciskiem **Testuj połączenie** i klikasz **Zakończ konfigurację**. Nic nie jest wysyłane e-mailem. Użytkownikowi PlaidCloud prześlij nazwę tabeli lub widoku FOCUS.
+
+## Co odesłać
+
+Bez linku konfiguracyjnego odpowiedz użytkownikowi PlaidCloud, podając wartości z lewej kolumny. Prawa kolumna wskazuje, gdzie wprowadza on każdą z nich.
+
+| Administrator przesyła | Wprowadzane w PlaidCloud jako |
+|---|---|
+| Projekt, który zawiera zbiór danych rozliczeń | **Projekt**, w połączeniu BigQuery |
+| Zbiór danych rozliczeń | **Zbiór danych**, w połączeniu BigQuery |
+| Nazwa tabeli FOCUS | **Tabela**, w połączeniu BigQuery |
+| Klucz konta usługi, przez menedżera haseł, nie e-mailem | **Klucz konta usługi (JSON)** w połączeniu BigQuery, **Service-account key (JSON)** na linku konfiguracyjnym |
+| Tabela FOCUS lub Twój widok nad nią, jako `project.dataset.table` | **FOCUS table or view (project.dataset.table)**, w sekcji **Ustawienia systemu** |
+| Identyfikatory projektów Google Cloud, których wydatki należy załadować, jeśli nie wszystkich | **Spółki**, w sekcji **Opcje** |
+
+W sekcji **Opcje** pole **Spółki** przyjmuje wpisane, oddzielone przecinkami identyfikatory projektów Google Cloud do załadowania: pozostaw je puste, aby załadować każdy projekt z eksportu. Każdy projekt jest jednostką, więc identyfikator projektu, którego nie ma na liście jednostek Twojego projektu, jest zgłaszany przez sprawdzenie gotowości, a Ty mapujesz go na jednostkę w pliku **Mapa kodów**. Zobacz [Tabela przypisań jednostek](/pl/guides/projects/data-foundation/#tabela-przypisań-jednostek).
+
+**Miesiące historii** określają, jak daleko wstecz ładowane są okresy rozliczeniowe, licząc bieżący miesiąc. Data Foundation odczytuje z podanej tabeli lub widoku tylko potrzebne kolumny i wiersze.
+
+## Sprawdź dostęp
+
+**Testuj połączenie**, na linku konfiguracyjnym lub na stronie projektu **Systemy**, sprawdza, czy połączenie podaje projekt i zawiera poprawnie zbudowany klucz konta usługi. Nie odczytuje tabeli rozliczeń, więc prawdziwym sprawdzeniem jest pierwsze ładowanie: konto usługi, które nie może odczytać tabeli, powoduje błąd ładowania z komunikatem BigQuery o braku dostępu.
+
+Dopóki Google nie zapisze eksportu, tabeli lub jej zbioru danych nie ma, a błędnie wpisana nazwa tabeli daje ten sam skutek. Ładowanie kończy się i nie ładuje żadnych wierszy kosztów chmury, a po nim sprawdzenia gotowości na pulpicie **CFM-Accounting - Close and assurance** informują, że rozliczenia Google Cloud nie odczytały z widoku żadnych wierszy. To samo zdarza się, gdy w wybranej historii i projektach nie ma żadnych rozliczeń. Gdy w sekcji **Ustawienia systemu** nie podano tabeli ani widoku, informują o tym sprawdzenia gotowości.
+
+## Co odczytuje Data Foundation
+
+Data Foundation ładuje jeden wiersz `cfm_cloud_cost_line` na każdy wiersz eksportu, w walucie rozliczeniowej oraz, przeliczone po średnim kursie miesiąca, w walucie raportowania. Do sumowania wierszy używaj kwot w walucie raportowania.
+
+- **Dział i aplikacja** pochodzą z tagów każdego wiersza kosztów, w kolumnie `x_Tags` Google; `x_Labels` Google nie są odczytywane. Wygrywa pierwszy z poniższych kluczy tagów, który jest obecny, bez względu na wielkość liter. Dla działu: `CostCenter`, `cost-center`, `cost_center` i `user:CostCenter`. Dla aplikacji: `Application`, `app`, `app-id`, `ApplicationId` i `user:Application`. Aby użyć innych kluczy, ustaw zmienną projektu `cfm_cloud_tag_keys`, czyli ustawienie, które sprawdzenia gotowości nazywają `cloud_tag_keys`, na obiekt JSON z listą kluczy dla `department` i dla `application`. Następne **Załaduj** ich używa.
+- **To, czego eksport Google nie zawiera**, jest ładowane jako puste: wystawca faktury i numer faktury, nazwa konta rozliczeniowego, częstotliwość opłaty, kategoria usługi, typ zasobu oraz identyfikator i typ rabatu za zobowiązanie. Bez numeru faktury sprawdzenie gotowości **Cloud bill agrees with AP** nie ma zastosowania do wierszy Google Cloud.
+- **Koszt bez tagu** pozostaje w danych: część kosztów, taka jak podatek lub wsparcie, nigdy nie jest tagowana.
+
+Zobacz [Sprawdzenia gotowości](/pl/guides/projects/data-foundation/#sprawdzenia-gotowości), aby poznać sprawdzenia chmury, które zgłaszają ostrzeżenia dotyczące tych danych.
+
+## Powiązane
+
+- [Data Foundation](/pl/guides/projects/data-foundation/)
+- [Dostęp do ServiceNow dla Data Foundation](/pl/guides/connections/servicenow-access-for-data-foundation/)

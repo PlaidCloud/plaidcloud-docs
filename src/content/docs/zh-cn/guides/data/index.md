@@ -12,6 +12,7 @@ PlaidCloud 的数据层围绕**表**（结构化的行列数据）和**视图**�
 
 - [表和视图](/zh-cn/guides/data/tables-views/) — 各自是什么、何时使用哪一种，以及两者如何交互
 - [表资源管理器](/zh-cn/guides/data/table-explorer/) — 浏览和检查项目中的表
+- [SQL 资源管理器](/zh-cn/guides/data/sql-explorer/) — 按名称对项目的表编写并运行 SQL，并受您自己的行访问权限约束
 - [货币数据类型](/zh-cn/guides/data/currency-data-type/) — 一种用于金额值的精确、半宽列类型，以及何时应选择它而不是 Numeric
 - [向量数据类型](/zh-cn/guides/data/vector-data-type/) — 在项目表中存储预先计算的嵌入，声明预期的宽度，并搜索最近邻的行
 - [表快照](/zh-cn/guides/data/table-snapshots/) — 浏览快照历史记录，查看过去某个快照时的数据，以及还原或恢复表

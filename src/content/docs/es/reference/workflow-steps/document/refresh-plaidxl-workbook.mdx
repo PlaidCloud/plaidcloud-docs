@@ -1,0 +1,51 @@
+---
+title: Actualizar libro de PlaidXL
+description: Actualice las tablas y celdas de PlaidXL de un libro de Excel almacenado en un paso de flujo de trabajo, sin abrir Excel, y escriba la copia actualizada en un archivo distinto.
+sidebar:
+  order: 19.6
+editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/document/refresh-plaidxl-workbook.mdx
+---
+
+## Descripción
+
+El paso **Documento: actualizar libro de PlaidXL** actualiza un libro que [PlaidXL](/es/reference/cli/plaidxl/) rellenó con datos de PlaidCloud, de modo que un flujo de trabajo programado pueda mantener al día un informe sin que nadie abra Excel. Actualiza las tablas recuperadas en el libro y sus celdas de PlaidXL, y escribe el resultado en una copia. El original nunca se modifica.
+
+El formulario del paso tiene un grupo, **Libro**:
+
+- **Libro** (`source`): el libro `.xlsx` o `.xlsm` almacenado que se va a actualizar. Que falte un libro nunca es un error: el paso no hace nada y termina con una advertencia que indica la ruta.
+- **Escribir la copia actualizada en** (`output_file`): un archivo distinto del mismo tipo. No se escribe nada si una tabla o una celda no se puede actualizar.
+- **Un archivo que ya existe** (`if_exists`): **Sobrescribirlo** (`overwrite`, el valor predeterminado) reemplaza una copia que ya existe, y **Hacer fallar el paso sin escribir nada** (`fail`) detiene el paso.
+
+Un espacio de trabajo que no tiene un servicio de PlaidXL propio usa el servicio de PlaidXL compartido de su entorno de PlaidCloud.
+
+El paso lee PlaidCloud como el proyecto en el que se ejecuta, y la propia configuración de PlaidXL del libro elige qué tablas de ese proyecto lee. Cualquier persona que pueda editar el libro puede apuntarlo a otra tabla del proyecto, o quitar el filtro de una tabla, así que use el paso solo con un libro cuyos editores puedan leer todas las tablas del proyecto.
+
+## Qué finaliza la ejecución
+
+El paso termina con un error, y no escribe ninguna copia, cuando:
+
+- Una tabla o una celda no se puede actualizar. El error nombra las tablas y las celdas que fallaron.
+- La actualización no termina dentro de los 300 segundos del paso, menos 20 segundos reservados para escribir la copia. Vuelva a intentarlo o divida el libro.
+- El libro supera los 256 MB.
+- El libro y el archivo de salida son el mismo archivo, o no son ambos `.xlsx` ni ambos `.xlsm`.
+- El espacio de trabajo no tiene un servicio de PlaidXL propio y no se encuentra el compartido, el PlaidXL del espacio de trabajo es anterior a este paso, o no se pueden obtener las credenciales del proyecto para llamarlo.
+- PlaidXL rechaza la actualización, la llamada a PlaidXL falla o se interrumpe, o responde con algo que no es un resultado de actualización. El error indica el motivo.
+- **Un archivo que ya existe** es **Hacer fallar el paso sin escribir nada** y el archivo de salida ya existe.
+
+## Qué se omite
+
+La copia se escribe de todos modos, y el paso termina con una advertencia que enumera las tablas omitidas y cuenta las celdas y dimensiones omitidas, que conservan sus valores anteriores:
+
+- Una tabla que no se puede actualizar de esta manera, por ejemplo una tabla con columnas propias, o una cuya tabla de Excel se movió, se cambió de nombre o se convirtió en un rango. Actualícela en Excel.
+- Una tabla recuperada en otro espacio de trabajo, una cuya configuración de PlaidXL en el libro está dañada, y una cuyas filas no se pueden colocar porque hay algo más en el camino. Recupere de nuevo en Excel las dos primeras.
+- Una tabla recuperada de otro proyecto, o filtrada solo por un filtro SQL que escribió usted, y una tabla cuyo filtro nombra demasiadas columnas o valores.
+- Una celda de PlaidXL que lee una fórmula de Excel cuyas entradas cambia la actualización, porque solo Excel recalcula esa fórmula. La advertencia también cuenta las celdas que leen una fórmula que PlaidXL no puede rastrear, como una que usa `INDIRECT` u `OFFSET`, que pueden conservar valores anteriores hasta que Excel recalcule la copia.
+- Una llamada de PlaidXL que lee más celdas de las que permite una llamada, una llamada de PlaidXL dentro de otra fórmula, una cuyos argumentos no son texto, números, referencias de celda ni llamadas a `REPR`, una en una referencia circular y una cuyo resultado cambió de tamaño.
+- Las dimensiones y las funciones de PlaidXL que enumeran miembros o tablas, como `PLAIDXL.DRILL`: las celdas que las leen usan los miembros que muestra el libro.
+
+Excel recalcula las demás fórmulas cuando se abre la copia. Un libro sin tablas de PlaidXL se copia sin cambios, con una advertencia.
+
+## Relacionado
+
+- [Pasos de documentos](/es/reference/workflow-steps/document/)
+- [Actualizar tablas](/es/reference/cli/plaidxl/retrieve/#actualizar-todas-las-tablas): actualizar desde el panel de tareas

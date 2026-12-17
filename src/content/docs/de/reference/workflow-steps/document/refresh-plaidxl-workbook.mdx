@@ -1,0 +1,51 @@
+---
+title: PlaidXL-Arbeitsmappe aktualisieren
+description: Aktualisieren Sie die PlaidXL-Tabellen und -Zellen einer gespeicherten Excel-Arbeitsmappe in einem Workflow-Schritt, ohne Excel zu öffnen, und schreiben Sie die aktualisierte Kopie in eine andere Datei.
+sidebar:
+  order: 19.6
+editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/document/refresh-plaidxl-workbook.mdx
+---
+
+## Beschreibung
+
+Der Schritt **Dokument: PlaidXL-Arbeitsmappe aktualisieren** aktualisiert eine Arbeitsmappe, die [PlaidXL](/de/reference/cli/plaidxl/) mit PlaidCloud-Daten gefüllt hat, sodass ein geplanter Workflow einen Bericht aktuell halten kann, ohne dass jemand Excel öffnet. Er aktualisiert die in die Arbeitsmappe abgerufenen Tabellen und ihre PlaidXL-Zellen und schreibt das Ergebnis in eine Kopie. Das Original wird nie geändert.
+
+Das Schrittformular hat eine Gruppe, **Arbeitsmappe**:
+
+- **Arbeitsmappe** (`source`) – die gespeicherte `.xlsx`- oder `.xlsm`-Arbeitsmappe, die aktualisiert werden soll. Eine Arbeitsmappe, die nicht vorhanden ist, ist nie ein Fehler: Der Schritt tut nichts und endet mit einer Warnung, die den Pfad nennt.
+- **Aktualisierte Kopie schreiben nach** (`output_file`) – eine andere Datei derselben Art. Es wird nichts geschrieben, wenn eine Tabelle oder Zelle nicht aktualisiert werden kann.
+- **Eine bereits vorhandene Datei** (`if_exists`) – **Überschreiben** (`overwrite`, der Standard) ersetzt eine bereits vorhandene Kopie, und **Den Schritt fehlschlagen lassen, ohne etwas zu schreiben** (`fail`) hält den Schritt an.
+
+Ein Workspace ohne eigenen PlaidXL-Dienst verwendet den gemeinsamen PlaidXL-Dienst seiner PlaidCloud-Umgebung.
+
+Der Schritt liest PlaidCloud als das Projekt, in dem er ausgeführt wird, und die eigenen PlaidXL-Einstellungen der Arbeitsmappe bestimmen, welche Tabellen dieses Projekts er liest. Wer die Arbeitsmappe bearbeiten kann, kann sie auf eine andere Tabelle des Projekts richten oder den Filter einer Tabelle entfernen. Richten Sie den Schritt daher nur auf eine Arbeitsmappe, deren Bearbeiter alle Tabellen des Projekts lesen dürfen.
+
+## Was die Ausführung beendet
+
+Der Schritt endet mit einem Fehler und schreibt keine Kopie, wenn:
+
+- Eine Tabelle oder Zelle nicht aktualisiert werden kann. Der Fehler nennt die fehlgeschlagenen Tabellen und Zellen.
+- Die Aktualisierung nicht innerhalb der 300 Sekunden des Schritts fertig wird, abzüglich 20 Sekunden, die für das Schreiben der Kopie reserviert sind. Versuchen Sie es erneut oder teilen Sie die Arbeitsmappe auf.
+- Die Arbeitsmappe größer als 256 MB ist.
+- Die Arbeitsmappe und die Ausgabedatei dieselbe Datei sind oder nicht beide `.xlsx` bzw. beide `.xlsm` sind.
+- Der Workspace keinen eigenen PlaidXL-Dienst hat und der gemeinsame nicht gefunden werden kann, das PlaidXL des Workspace älter als dieser Schritt ist oder die Zugangsdaten des Projekts für den Aufruf nicht beschafft werden können.
+- PlaidXL die Aktualisierung ablehnt, der Aufruf fehlschlägt oder abgebrochen wird oder PlaidXL mit etwas anderem als einem Aktualisierungsergebnis antwortet. Der Fehler nennt den Grund.
+- **Eine bereits vorhandene Datei** auf **Den Schritt fehlschlagen lassen, ohne etwas zu schreiben** steht und die Ausgabedatei bereits vorhanden ist.
+
+## Was übersprungen wird
+
+Die Kopie wird trotzdem geschrieben, und der Schritt endet mit einer Warnung, die die übersprungenen Tabellen auflistet und die übersprungenen Zellen und Dimensionen zählt, die noch ihre alten Werte haben:
+
+- Eine Tabelle, die sich auf diese Weise nicht aktualisieren lässt, zum Beispiel eine Tabelle mit eigenen Spalten oder eine, deren Excel-Tabelle verschoben, umbenannt oder in einen Bereich umgewandelt wurde. Aktualisieren Sie sie in Excel.
+- Eine Tabelle, die in einem anderen Workspace abgerufen wurde, eine, deren PlaidXL-Einstellungen in der Arbeitsmappe beschädigt sind, und eine, deren Zeilen nicht platziert werden können, weil etwas anderes im Weg ist. Rufen Sie die ersten beiden in Excel erneut ab.
+- Eine Tabelle, die aus einem anderen Projekt abgerufen wurde oder nur durch einen von Ihnen eingegebenen SQL-Filter gefiltert ist, sowie eine Tabelle, deren Filter zu viele Spalten oder Werte nennt.
+- Eine PlaidXL-Zelle, die eine Excel-Formel liest, deren Eingaben die Aktualisierung ändert, weil nur Excel diese Formel neu berechnet. Die Warnung zählt auch die Zellen, die eine Formel lesen, die PlaidXL nicht nachverfolgen kann, etwa eine mit `INDIRECT` oder `OFFSET`; sie können alte Werte enthalten, bis Excel die Kopie neu berechnet.
+- Ein PlaidXL-Aufruf, der mehr Zellen liest, als ein Aufruf zulässt, ein PlaidXL-Aufruf innerhalb einer anderen Formel, einer, dessen Argumente nicht Text, Zahlen, Zellbezüge oder `REPR`-Aufrufe sind, einer in einem Zirkelbezug und einer, dessen Ergebnis seine Größe geändert hat.
+- Dimensionen und PlaidXL-Funktionen, die Mitglieder oder Tabellen auflisten, etwa `PLAIDXL.DRILL`: Die Zellen, die sie lesen, verwenden die Mitglieder, die die Arbeitsmappe anzeigt.
+
+Excel berechnet die anderen Formeln, wenn die Kopie geöffnet wird. Eine Arbeitsmappe ohne PlaidXL-Tabellen wird unverändert kopiert, mit einer Warnung.
+
+## Verwandte Themen
+
+- [Dokumentschritte](/de/reference/workflow-steps/document/)
+- [Tabellen aktualisieren](/de/reference/cli/plaidxl/retrieve/#alle-tabellen-aktualisieren) – Aktualisieren im Aufgabenbereich
