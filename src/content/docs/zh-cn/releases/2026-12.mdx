@@ -54,6 +54,12 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
   - **为工作流的发现项指定负责人。** **分配…** 中的 **以及此工作流以后的发现** 会让某人成为某个工作流上所有发现项从现在起的负责人，排在最后运行它的人之前。项目已锁定时不提供此选项，在限制行的项目中，只有其架构师和工作区管理员可以设置它。请参阅[为工作流的发现项指定负责人](/zh-cn/guides/ai-assistant/weave-tab/#为工作流的发现项指定负责人)。
 - **Data Foundation 会载入每条日记账明细行的订单、分配和参考号。** SAP S/4HANA 和 SAP ECC 会在分部槽位中填充 **Internal order**、**Assignment** 和**Reference**，两者还会在 `project` 中填充 WBS 元素。SAP S/4HANA Cloud、QuickBooks Online 和 Sage 100 填充**Reference**。如果您的 SAP 系统缺少某一列，**加载**仍会完成，该字段为空，并在就绪状态检查中显示一条琥珀色提醒指明该列；如果 SAP 没有答复，下一次**加载**会再次读取，并在 SAP 给出答复后填充它。已结账月份不会再次读取，因此只有**加载**读取的月份才会填充新字段，项目会在更新其工作流的**加载**运行时获得新的槽位。SAP S/4HANA 访问请求现在会要求提供 `BKPF`，它是可选的，承载参考号。请参阅[订单、分配与参考号](/zh-cn/guides/projects/data-foundation/#订单分配与参考号)和 [Data Foundation 的 SAP S/4HANA 访问设置](/zh-cn/guides/connections/sap-s4hana-access-for-data-foundation/#sap-管理员需要设置的内容)。
 - **ERP 管理员无需登录 PlaidCloud，即可通过链接完成 Data Foundation 系统的设置。** 在等待访问权限的系统上，**邀请管理员**会生成一个有效期 7 天的设置链接。管理员在其中输入自己构建的访问内容，用**测试连接**检查后点击**完成设置**。对于 QuickBooks Online 和 Xero，则改为登录并批准访问。对于 SAP S/4HANA、SAP ECC、Oracle E-Business Suite 和 Sage 100，他们首先使用一次性注册码和 `PlaidLink enrol` 命令（PlaidLink 1.2.37 起，Windows 上为 1.2.38，且在 Windows 上注册还会重启代理的服务）在自己的服务器上注册 PlaidLink。管理员完成后您会收到电子邮件，**附加**会添加该系统并开始首次加载。每个系统的访问请求也会链接其设置指南。请参阅[发送设置链接](/zh-cn/guides/projects/data-foundation/#发送设置链接)。
+- **Data Foundation 会读取您的云账单和 ServiceNow 应用清单，将技术成本归集到各个应用。** 请参阅 [Data Foundation 的 Google Cloud 账单访问设置](/zh-cn/guides/connections/google-cloud-billing-access-for-data-foundation/)和 [Data Foundation 的 ServiceNow 访问设置](/zh-cn/guides/connections/servicenow-access-for-data-foundation/)。
+  - **四个新表。** `cfm_application` 保存应用和服务清单（CMDB），`cfm_application_resource` 保存每个应用所运行的服务器、数据库和云资源，`cfm_cloud_cost_line` 保存 FOCUS 格式的云成本和用量（含账单币种和报告货币），`cfm_ticket_volume` 保存按月份、工单类型、应用、请求人所属的成本中心、处理分组和优先级划分的服务台工单。云成本是总账所记支出的明细，因此绝不会加到总账中。
+  - **Google Cloud 账单**通过 BigQuery 连接读取 BigQuery 中的 FOCUS 导出，范围为您选择的项目或全部项目。成本行的部门和应用来自其标签。在 Google 写入导出之前，加载会完成但没有云成本行，就绪状态检查会说明这一点。
+  - **ServiceNow** 通过只读集成用户读取业务应用、应用服务和业务服务、每个应用所运行的环境，以及历史月数内创建的事件、请求、变更和问题。它不读取工单文本、个人或电子邮件地址。如果 ServiceNow 拒绝某个表，或该实例没有该表，加载会完成，就绪状态检查会指出遗漏了什么。
+  - **任何云的 FOCUS 导出**都可以作为文件导入：确认为 `cfm_cloud_cost_line` 后，会读取按期间划分子文件夹的文件夹。
+  - **五项就绪状态检查**位于**无任何丢失**下，涵盖云账单和清单：**Cloud bill agrees with AP**、**Every department and application of cloud cost known**、**Each cloud export read once**、**Every entity of cloud cost known** 和 **Every application of the CMDB known**。
 - **可在 Data Foundation 加载运行期间查看其进行到哪里。** 点击提示**摘要**上的**加载**或**应用更改**已开始的通知上的**查看进度**，或点击**摘要**或**系统**上某个系统的状态，即可打开**加载进度**：加载已运行多久、在较早的运行成功之后大约还剩多久、每个阶段及其已完成的步骤、当前正在运行的步骤，以及每个失败的步骤及其消息和**打开工作流**。没有加载运行时，它会说明上次加载的情况。通过 REST API，`GET /load-progress` 提供相同的内容。请参阅[加载进度](/zh-cn/guides/projects/data-foundation/#加载进度)。
 - **分析路径跟随其项目，过时的编辑会被拒绝。** 复制项目会让副本在其表的副本上拥有自己的分析路径，只复制部分表则只带上这些表上的路径。永久删除项目会删除其分析路径；移入回收站则会保留它们。保存他人在您打开后更改过的分析路径会被拒绝，并提供**重新加载**以便从其更改重新开始。请参阅[历史记录、还原和创建副本](/zh-cn/integrations/ai-coding-agents/analysis-paths/#历史记录还原和创建副本)。
 - **Weave 会拒绝与 PlaidCloud 或您的数据无关的问题。** 在回答您输入或说出的消息之前，在任何 Weave 对话（包括帮助、修复和表达式编辑器中的助手）、PlaidCloud 移动应用或通过 Siri 中，Weave 都会先检查该消息。看起来无关的消息，例如食谱或诗，会得到一条固定回复，请您询问某个具体的表、数字或项目。该回复不会保存到您的对话中，被拒绝的第一条消息不会开始对话。**Weave 如何得知**会说明该问题看起来无关，且 Weave 没有查看您的数据。如果检查无法完成，Weave 会照常回答。请参阅 [Weave 拒绝回答的问题](/zh-cn/guides/ai-assistant/weave-dock/#weave-拒绝回答的问题)。
@@ -124,6 +130,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## 已修复
 
+- **Data Foundation 从 QuickBooks Online 加载以及导入公司偏好设置不再失败。** QuickBooks 拒绝对该单条记录排序，导致读取在财务日历处终止了加载。现在读取公司偏好设置和公司信息时不再使用排序。
 - **维度编辑器中的值单元格不再只保留您键入的文本的开头数字。** 诸如 `12 kg` 或 `1,5` 之类的文本以前会被存储为 12 或 1，现在会被拒绝。
 - **将项目归档还原到其他仓库引擎时会保留其视图。** 视图的 SQL 是为归档来源的引擎（例如 Databend）编写的，在另一种引擎（例如 StarRocks）上会未被创建。现在还原会针对目标引擎翻译每个视图的 SQL，并在需要猜测的地方发出警告。
 - **重命名表的发布名称不再删除基于旧名称构建的视图。** 过去旧的报表视图会连同基于它构建的所有视图一起被删除。现在，当有其他视图基于它构建时，它和这些视图都会保留，与取消发布时一样。

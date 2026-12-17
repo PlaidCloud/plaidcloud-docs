@@ -1,0 +1,89 @@
+---
+title: ServiceNow-Zugriff für Data Foundation
+description: Was ein ServiceNow-Administrator einrichtet, damit PlaidCloud Data Foundation Ihr Anwendungsinventar (CMDB) und die Ticketvolumen des Service Desks aus ServiceNow lesen kann – ein schreibgeschützter Integrationsbenutzer – und was zurückzusenden ist.
+sidebar:
+  label: ServiceNow-Zugriff für Data Foundation
+editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/connections/servicenow-access-for-data-foundation.mdx
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+[Data Foundation](/de/guides/projects/data-foundation/) führt die Daten aller Systeme, die Sie verbinden, in einem Common Finance Model zusammen. ServiceNow ist eines der Systeme, die es direkt liest. ServiceNow ist kein Hauptbuch: Es liefert das Anwendungsinventar (die CMDB), worauf jede Anwendung läuft, und die Ticketvolumen des Service Desks, mit denen Data Foundation Technologiekosten Anwendungen zuordnet. Diese Seite richtet sich an den ServiceNow-Administrator, der den Zugriff einrichtet, und an den PlaidCloud-Benutzer, der ihn darum bittet.
+
+PlaidCloud liest Daten nur, über die REST Table API von ServiceNow. Es liest keinen Tickettext, keinen Namen einer Person und keine E-Mail-Adresse. Niemand schickt ein Kennwort per E-Mail.
+
+## Was der ServiceNow-Administrator einrichtet
+
+<Steps>
+
+1. **Erstellen Sie einen Integrationsbenutzer** für PlaidCloud, aktivieren Sie **Web service access only** und vergeben Sie ein Kennwort. PlaidCloud meldet sich mit diesem Benutzernamen und Kennwort an (HTTP Basic).
+
+2. **Geben Sie diesem Benutzer Lesezugriff, und nur Lesezugriff,** auf die folgenden Tabellen: eine benutzerdefinierte Rolle mit Lese-ACLs für jede Tabelle, die Rolle `cmdb_read` für die `cmdb_`-Tabellen und die Rolle `snc_read_only`, die dem Benutzer jeden Schreibzugriff verweigert, den jede andere Rolle erlauben würde. Vergeben Sie keine Rolle, die Tickets schreiben kann.
+
+   | Tabelle | Wofür PlaidCloud sie liest |
+   |---|---|
+   | `cmdb_ci_business_app` | Business-Anwendungen. Eine Instanz ohne Application Portfolio Management hat keine, und PlaidCloud verwendet dann allein die Services. |
+   | `cmdb_ci_service` und `cmdb_ci_service_auto` | Business-Services und Anwendungsservices. |
+   | `cmdb_rel_ci` | Welche Anwendung zu welcher gehört und worauf jede läuft. |
+   | `cmdb_ci`, `cmdb_ci_server` und `cmdb_ci_db_instance`, mit ihren Unterklassen | Die Klasse jeder Seite einer Beziehung sowie Name und FQDN jedes Servers, jeder Datenbank und jeder Cloud-Ressource, auf der eine Anwendung läuft. |
+   | `cmdb_ci_vm_object` | Cloud-Ressourcen, um sie mit der Cloud-Rechnung abzugleichen. |
+   | `incident`, `sc_req_item`, `change_request` und `problem` | Die Tickets. |
+   | `sys_user`, `sys_user_group` und `cmn_cost_center` | Lesezugriff nur auf den Kostenstellencode und den Gruppennamen: die Kostenstelle des Anfragenden und die Lösergruppe jedes Tickets. |
+
+3. **Wenn Ihre Instanz REST-Anfragen begrenzt**, nach Benutzer oder nach IP-Adresse, erlauben Sie diesen Benutzer und die Adressen von PlaidCloud.
+
+</Steps>
+
+PlaidCloud liest folgende Felder: Datensatz-IDs und -Nummern; Namen von Anwendungen und Services; Name, FQDN und Klasse jedes Servers, jeder Datenbank oder Cloud-Ressource, auf der eine Anwendung läuft, sowie die Objekt-ID einer Cloud-Ressource; Namen von Zuweisungsgruppen; Codes für Lebenszyklus, Status, Kritikalität, Priorität und Installationsart; Kostenstellencodes; sowie Ticketdaten, geleistete Stunden und die Business-Lösungszeit eines Incidents.
+
+## Auf dem Einrichtungslink abschließen
+
+Über den [Einrichtungslink](/de/guides/projects/data-foundation/#auf-dem-einrichtungslink), den der PlaidCloud-Benutzer Ihnen sendet, geben Sie den Instanz-Host, den Integrationsbenutzer und sein Kennwort selbst ein, prüfen sie mit **Verbindung testen** und klicken auf **Einrichtung abschließen**. Nichts geht per E-Mail. Senden Sie dem PlaidCloud-Benutzer die Entität, zu der die Tickets gehören.
+
+## Was zurückzusenden ist
+
+Ohne den Einrichtungslink antworten Sie dem PlaidCloud-Benutzer mit den Werten in der linken Spalte. Er gibt sie auf der Seite eines Einrichtungslinks ein, den er selbst öffnet, unter der Bezeichnung in der rechten Spalte.
+
+| Der Administrator sendet | Eingegeben auf dem Einrichtungslink als |
+|---|---|
+| Den Instanz-Host, zum Beispiel `yourcompany.service-now.com`. Eine aus dem Browser eingefügte Adresse ist in Ordnung: Alles nach dem Host wird ignoriert. | **Instance host (for example acme.service-now.com)** |
+| Den Namen des Integrationsbenutzers | **Integration user** |
+| Sein Kennwort, über Ihren Kennwort-Manager, nicht per E-Mail | **Password** |
+
+Geben Sie unter **Optionen**, **Gesellschaften**, die Entität ein, in der die Tickets gezählt werden, so wie die Entitäten Ihres Projekts sie nennen. Eine ServiceNow-Instanz hat keine Entitäten zum Auflisten, daher geben Sie sie ein, und nur die erste, die Sie eingeben, wird verwendet. Zwei Instanzen werden als zwei Systeme hinzugefügt.
+
+**Monate Verlauf** begrenzt die Tickets: Data Foundation liest die seit Beginn des Verlaufs eröffneten. Unter **Systemeinstellungen** legt **Ticket types** fest, welche von Incidents, Anfragen, Änderungen und Problemen gezählt werden. Alle vier werden gezählt, bis Sie eine Auswahl treffen.
+
+## Zugriff prüfen
+
+**Verbindung testen**, auf dem Einrichtungslink oder auf der Seite **Systeme** des Projekts, meldet sich an und liest einen Service-Datensatz aus `cmdb_ci_service`. Verweigert ServiceNow dies, lautet das Ergebnis auf dem Einrichtungslink **Nicht lesbar**, und die Seite **Systeme** zeigt **Fehlende Berechtigung** und nennt den Zugriff, der anzufordern ist: die Rolle `cmdb_read` mit Lesezugriff auf die CMDB-Tabellen. Eine verweigerte Anmeldung wird genauso angezeigt, prüfen Sie daher auch Benutzername und Kennwort.
+
+Der Test liest die anderen Tabellen nicht. Verweigert ServiceNow eine davon oder hat die Instanz sie nicht, endet der Ladevorgang trotzdem. Nach dem nächsten Ladevorgang nennen die Bereitschaftsprüfungen auf dem Dashboard **CFM-Accounting - Close and assurance**, welche Tabelle verweigert wurde und was fehlt:
+
+| Verweigerte oder fehlende Tabelle | Was nicht geladen wird |
+|---|---|
+| `cmdb_ci_business_app` | Business-Anwendungen. Die Anwendungen sind die Services. |
+| `cmdb_ci_service_auto` | Anwendungsservices. |
+| `cmdb_ci_service` | Business-Services. |
+| `cmdb_rel_ci` | Zu welcher Business-Anwendung jeder Service gehört und worauf jede Anwendung läuft. |
+| `cmdb_ci_vm_object` | Die Objekt-ID von Cloud-Ressourcen: Sie werden allein über den Hostnamen mit der Cloud-Rechnung abgeglichen. |
+| `incident`, `sc_req_item`, `change_request` oder `problem` | Diese Art von Ticket wird nicht gezählt. |
+
+Bitten Sie den Administrator, dem Integrationsbenutzer Lesezugriff auf die Tabelle zu geben, und laden Sie erneut.
+
+Die Bereitschaftsprüfungen melden keine Verweigerung bei einer Tabelle, die nur über eine andere Tabelle gelesen wird: `cmdb_ci`, `cmdb_ci_server`, `cmdb_ci_db_instance`, `sys_user`, `sys_user_group` und `cmn_cost_center`. Ohne Lesezugriff darauf kommen die Namen von Abteilung, Lösergruppe und Ressourcen leer an, ohne Warnhinweis.
+
+## Was Data Foundation liest
+
+| Tabelle im Modell | Was sie aus ServiceNow enthält |
+|---|---|
+| `cfm_application` | Business-Anwendungen, Anwendungsservices und Business-Services, jeweils mit übergeordneter Anwendung, Abteilung, Kostenstellen von Business- und IT-Verantwortlichem, Lebenszyklus, Kritikalität und, bei einer Business-Anwendung, Installationsart. Der Code einer Anwendung ist ihre Nummer oder, wenn sie keine hat, ihre `sys_id`. |
+| `cfm_application_resource` | Jeder Server, jede Datenbankinstanz oder Cloud-Ressource, auf der eine Anwendung läuft. Die ID einer Cloud-Ressource ist ihre Cloud-Objekt-ID, etwa ein AWS-ARN oder ein Azure-Ressourcenpfad, unverändert. Die ID jeder anderen Ressource ist ihr FQDN oder Name. Jede ID ist ohne Leerzeichen am Rand und in Kleinbuchstaben, so wie die Ressourcen-ID der Cloud-Rechnung verglichen wird. |
+| `cfm_ticket_volume` | Eröffnete Incidents, Anfragen, Änderungen und Probleme, nach Monat der Eröffnung, Anwendung, Kostenstelle des Anfragenden, Lösergruppe und Priorität, mit der Anzahl geschlossener Tickets und den geleisteten Stunden: der geleisteten Zeit oder, bei einem Incident ohne sie, seiner Business-Lösungszeit. Ein Ticket zählt zu seinem Business-Service oder andernfalls zu seinem Konfigurationselement. |
+
+Die Bereitschaftsprüfung **Every application of the CMDB known** löst einen Warnhinweis aus, wenn ein Ticket oder eine Anwendungsressource eine Anwendung nennt, die im Inventar fehlt, oder eine Anwendung eine Abteilung nennt, die in der Abteilungsliste fehlt. Siehe [Bereitschaftsprüfungen](/de/guides/projects/data-foundation/#bereitschaftsprüfungen).
+
+## Verwandte Themen
+
+- [Data Foundation](/de/guides/projects/data-foundation/)
+- [Google-Cloud-Billing-Zugriff für Data Foundation](/de/guides/connections/google-cloud-billing-access-for-data-foundation/)

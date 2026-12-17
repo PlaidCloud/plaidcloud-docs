@@ -1,0 +1,89 @@
+---
+title: Acesso ao ServiceNow para o Data Foundation
+description: O que um administrador do ServiceNow configura para que o PlaidCloud Data Foundation possa ler seu inventário de aplicativos (CMDB) e os volumes de chamados do service desk no ServiceNow — um usuário de integração somente leitura — e o que devolver.
+sidebar:
+  label: Acesso ao ServiceNow para o Data Foundation
+editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/connections/servicenow-access-for-data-foundation.mdx
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+O [Data Foundation](/pt-br/guides/projects/data-foundation/) reúne os dados de todos os sistemas que você conecta em um único Common Finance Model. O ServiceNow é um dos sistemas que ele lê diretamente. O ServiceNow não é um razão geral: fornece o inventário de aplicativos (o CMDB), em que cada aplicativo é executado e os volumes de chamados do service desk, que o Data Foundation usa para relacionar o custo de tecnologia aos aplicativos. Esta página é para o administrador do ServiceNow que configura o acesso e para o usuário do PlaidCloud que o solicita a ele.
+
+O PlaidCloud apenas lê dados, pela API de tabelas REST do ServiceNow. Ele não lê texto de chamados, nome de pessoas nem endereços de e-mail. Ninguém envia uma senha por e-mail.
+
+## O que o administrador do ServiceNow configura
+
+<Steps>
+
+1. **Crie um usuário de integração** para o PlaidCloud, marque **Web service access only** e defina uma senha para ele. O PlaidCloud entra com esse nome de usuário e senha (HTTP Basic).
+
+2. **Dê a esse usuário acesso de leitura, e somente de leitura,** às tabelas abaixo: uma função personalizada com ACLs de leitura em cada tabela, a função `cmdb_read` para as tabelas `cmdb_` e a função `snc_read_only`, que nega ao usuário toda gravação que qualquer outra função permitiria. Não conceda nenhuma função que possa gravar chamados.
+
+   | Tabela | Para que o PlaidCloud a lê |
+   |---|---|
+   | `cmdb_ci_business_app` | Aplicativos de negócio. Uma instância sem Application Portfolio Management não os tem, e o PlaidCloud então usa apenas os serviços. |
+   | `cmdb_ci_service` e `cmdb_ci_service_auto` | Serviços de negócio e serviços de aplicativo. |
+   | `cmdb_rel_ci` | Qual aplicativo pertence a qual, e em que cada um é executado. |
+   | `cmdb_ci`, `cmdb_ci_server` e `cmdb_ci_db_instance`, com as subclasses delas | A classe de cada lado de um relacionamento, e o nome e o FQDN de cada servidor, banco de dados e recurso de nuvem em que um aplicativo é executado. |
+   | `cmdb_ci_vm_object` | Recursos de nuvem, para correspondê-los à fatura de nuvem. |
+   | `incident`, `sc_req_item`, `change_request` e `problem` | Os chamados. |
+   | `sys_user`, `sys_user_group` e `cmn_cost_center` | Leitura apenas do código do centro de custo e do nome do grupo: o centro de custo do solicitante e o grupo resolvedor de cada chamado. |
+
+3. **Se a sua instância limita as solicitações REST** por usuário ou por endereço IP, permita esse usuário e os endereços do PlaidCloud.
+
+</Steps>
+
+Os campos que o PlaidCloud lê são IDs e números de registros; nomes de aplicativos e serviços; o nome, o FQDN e a classe de cada servidor, banco de dados ou recurso de nuvem em que um aplicativo é executado, e o ID de objeto de um recurso de nuvem; nomes de grupos de atribuição; códigos de ciclo de vida, status, criticidade, prioridade e tipo de instalação; códigos de centro de custo; e datas dos chamados, horas trabalhadas e o tempo de resolução comercial de um incidente.
+
+## Concluir no link de configuração
+
+Com o [link de configuração](/pt-br/guides/projects/data-foundation/#no-link-de-configuração) que o usuário do PlaidCloud envia a você, você informa por conta própria o host da instância, o usuário de integração e a senha dele, verifica com **Testar conexão** e clica em **Concluir configuração**. Nada vai por e-mail. Envie ao usuário do PlaidCloud a entidade à qual os chamados pertencem.
+
+## O que devolver
+
+Sem o link de configuração, responda ao usuário do PlaidCloud com os valores da coluna da esquerda. Ele os informa na página de um link de configuração que abre por conta própria, sob o rótulo da coluna da direita.
+
+| O administrador envia | Informado no link de configuração como |
+|---|---|
+| O host da instância, por exemplo `yourcompany.service-now.com`. Um endereço colado do navegador serve: tudo o que vem depois do host é ignorado. | **Instance host (for example acme.service-now.com)** |
+| O nome do usuário de integração | **Integration user** |
+| A senha dele, pelo gerenciador de senhas, não por e-mail | **Password** |
+
+Em **Opções**, **Empresas**, informe a entidade em que os chamados são contados, como as entidades do seu projeto a nomeiam. Uma instância do ServiceNow não tem entidades para listar, então você a informa, e apenas a primeira que você informar é usada. Duas instâncias são adicionadas como dois sistemas.
+
+**Meses de histórico** limita os chamados: o Data Foundation lê os abertos desde o início do histórico. Em **Configurações do sistema**, **Ticket types** escolhe quais entre incidentes, solicitações, mudanças e problemas são contados. Os quatro são contados até você escolher.
+
+## Verificar o acesso
+
+**Testar conexão**, no link de configuração ou na página **Sistemas** do projeto, entra e lê um registro de serviço de `cmdb_ci_service`. Quando o ServiceNow o recusa, o resultado no link de configuração diz **Não legível**, e a página **Sistemas** mostra **Permissão ausente** e nomeia o acesso a solicitar: a função `cmdb_read`, com leitura nas tabelas do CMDB. Uma entrada recusada aparece da mesma forma, então verifique também o nome de usuário e a senha.
+
+O teste não lê as demais tabelas. Se o ServiceNow recusar uma, ou a instância não a tiver, a carga ainda é concluída. Depois da próxima carga, as verificações de prontidão, no painel **CFM-Accounting - Close and assurance**, informam qual tabela foi recusada e o que ficou de fora:
+
+| Tabela recusada ou ausente | O que não é carregado |
+|---|---|
+| `cmdb_ci_business_app` | Aplicativos de negócio. Os aplicativos são os serviços. |
+| `cmdb_ci_service_auto` | Serviços de aplicativo. |
+| `cmdb_ci_service` | Serviços de negócio. |
+| `cmdb_rel_ci` | A qual aplicativo de negócio cada serviço pertence, e em que cada aplicativo é executado. |
+| `cmdb_ci_vm_object` | O ID de objeto dos recursos de nuvem: eles são correspondidos à fatura de nuvem apenas pelo nome do host. |
+| `incident`, `sc_req_item`, `change_request` ou `problem` | Esse tipo de chamado não é contado. |
+
+Peça ao administrador que dê ao usuário de integração leitura na tabela e carregue novamente.
+
+As verificações de prontidão não informam a recusa de uma tabela que só é lida por meio de outra tabela: `cmdb_ci`, `cmdb_ci_server`, `cmdb_ci_db_instance`, `sys_user`, `sys_user_group` e `cmn_cost_center`. Sem leitura nelas, os nomes de departamento, grupo resolvedor e recurso chegam em branco, sem nenhum alerta.
+
+## O que o Data Foundation lê
+
+| Tabela no modelo | O que ela guarda do ServiceNow |
+|---|---|
+| `cfm_application` | Aplicativos de negócio, serviços de aplicativo e serviços de negócio, cada um com o aplicativo pai, o departamento, os centros de custo responsáveis de negócio e de TI, o ciclo de vida, a criticidade e, para um aplicativo de negócio, o tipo de instalação. O código de um aplicativo é o número dele, ou o `sys_id` quando não tem número. |
+| `cfm_application_resource` | Cada servidor, instância de banco de dados ou recurso de nuvem em que um aplicativo é executado. O ID de um recurso de nuvem é o ID de objeto dele na nuvem, como um ARN da AWS ou um caminho de recurso do Azure, mantido inteiro; o ID de qualquer outro recurso é o FQDN ou o nome dele. Todo ID é aparado e fica em minúsculas, como o ID de recurso da fatura de nuvem é comparado. |
+| `cfm_ticket_volume` | Incidentes, solicitações, mudanças e problemas abertos, por mês de abertura, aplicativo, centro de custo do solicitante, grupo resolvedor e prioridade, com quantos foram fechados e as horas trabalhadas: o tempo trabalhado ou, para um incidente sem ele, o tempo de resolução comercial. Um chamado conta para o serviço de negócio dele ou, na falta dele, para o item de configuração. |
+
+A verificação de prontidão **Every application of the CMDB known** levanta um alerta quando um chamado ou um recurso de aplicativo cita um aplicativo ausente do inventário, ou quando um aplicativo cita um departamento ausente da lista de departamentos. Consulte [Verificações de prontidão](/pt-br/guides/projects/data-foundation/#verificações-de-prontidão).
+
+## Relacionado
+
+- [Data Foundation](/pt-br/guides/projects/data-foundation/)
+- [Acesso ao faturamento do Google Cloud para o Data Foundation](/pt-br/guides/connections/google-cloud-billing-access-for-data-foundation/)
