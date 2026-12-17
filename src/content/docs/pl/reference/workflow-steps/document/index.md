@@ -16,6 +16,7 @@ Kroki przepływu pracy do operowania na plikach przechowywanych na kontach dokum
 - [Delete Document File (krok)](/pl/reference/workflow-steps/document/delete-document-file/) · [Delete Document Directory (krok)](/pl/reference/workflow-steps/document/delete-document-directory/)
 - [Lista katalogu](/pl/reference/workflow-steps/document/directory-listing/) — zapisz tabelę plików w folderze
 - [Update Excel Cells (krok)](/pl/reference/workflow-steps/document/document-excel-update/) — zapisz wartości w wybranych komórkach skoroszytu lub sformatuj je
+- [Odśwież skoroszyt PlaidXL](/pl/reference/workflow-steps/document/refresh-plaidxl-workbook/) — odśwież tabele i komórki skoroszytu PlaidXL do kopii, bez otwierania Excela
 - [Fix File Extension (krok)](/pl/reference/workflow-steps/document/fix-file-extension/)
 - [Rename Document File (krok)](/pl/reference/workflow-steps/document/rename-document-file/) · [Rename Document Directory (krok)](/pl/reference/workflow-steps/document/rename-document-directory/)
 

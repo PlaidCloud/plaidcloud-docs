@@ -1,0 +1,51 @@
+---
+title: Odśwież skoroszyt PlaidXL
+description: Odśwież tabele i komórki PlaidXL zapisanego skoroszytu Excela w kroku przepływu pracy, bez otwierania Excela, i zapisz odświeżoną kopię do innego pliku.
+sidebar:
+  order: 19.6
+editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/document/refresh-plaidxl-workbook.mdx
+---
+
+## Opis
+
+Krok **Dokument: odśwież skoroszyt PlaidXL** odświeża skoroszyt, który [PlaidXL](/pl/reference/cli/plaidxl/) wypełnił danymi PlaidCloud, dzięki czemu zaplanowany przepływ pracy może utrzymywać raport w aktualnym stanie bez otwierania Excela przez kogokolwiek. Odświeża tabele pobrane do skoroszytu oraz jego komórki PlaidXL i zapisuje wynik do kopii. Oryginał nigdy nie jest zmieniany.
+
+Formularz kroku ma jedną grupę, **Skoroszyt**:
+
+- **Skoroszyt** (`source`) — zapisany skoroszyt `.xlsx` lub `.xlsm` do odświeżenia. Brak skoroszytu nigdy nie jest błędem: krok nic nie robi i kończy się ostrzeżeniem ze wskazaniem ścieżki.
+- **Zapisz odświeżoną kopię w** (`output_file`) — inny plik tego samego rodzaju. Nic nie jest zapisywane, jeśli odświeżenie tabeli lub komórki się nie powiedzie.
+- **Istniejący już plik** (`if_exists`) — **Nadpisz go** (`overwrite`, domyślnie) zastępuje już istniejącą kopię, a **Zakończ krok błędem, nic nie zapisując** (`fail`) zatrzymuje krok.
+
+Obszar roboczy, który nie ma własnej usługi PlaidXL, korzysta ze wspólnej usługi PlaidXL swojego środowiska PlaidCloud.
+
+Krok odczytuje PlaidCloud jako projekt, w którym działa, a własne ustawienia PlaidXL skoroszytu wybierają, które tabele tego projektu odczytuje. Każdy, kto może edytować skoroszyt, może skierować go na inną tabelę projektu lub usunąć filtr tabeli, dlatego kieruj krok tylko na skoroszyt, którego edytorzy mogą odczytywać wszystkie tabele projektu.
+
+## Co kończy uruchomienie
+
+Krok kończy się błędem i nie zapisuje kopii, gdy:
+
+- Tabela lub komórka nie zostanie odświeżona. Błąd wskazuje tabele i komórki, które się nie powiodły.
+- Odświeżanie nie zakończy się w ciągu 300 sekund kroku, pomniejszonych o 20 sekund zachowanych na zapis kopii. Spróbuj ponownie lub podziel skoroszyt.
+- Skoroszyt jest większy niż 256 MB.
+- Skoroszyt i plik wyjściowy to ten sam plik albo nie są oba plikami `.xlsx` lub oba `.xlsm`.
+- Obszar roboczy nie ma własnej usługi PlaidXL i nie można znaleźć wspólnej, PlaidXL obszaru roboczego jest starszy niż ten krok albo nie można uzyskać danych uwierzytelniających projektu do jej wywołania.
+- PlaidXL odrzuca odświeżenie, wywołanie go kończy się niepowodzeniem lub zostaje przerwane albo zwraca odpowiedź inną niż wynik odświeżenia. Błąd podaje powód.
+- Opcja **Istniejący już plik** ma wartość **Zakończ krok błędem, nic nie zapisując**, a plik wyjściowy już istnieje.
+
+## Co jest pomijane
+
+Kopia jest mimo to zapisywana, a krok kończy się ostrzeżeniem, które wymienia pominięte tabele oraz zlicza pominięte komórki i wymiary, zachowujące swoje stare wartości:
+
+- Tabela, której nie można odświeżyć w ten sposób, na przykład tabela z Twoimi własnymi kolumnami lub taka, której tabela Excela została przeniesiona, przemianowana albo zamieniona na zakres. Odśwież ją w Excelu.
+- Tabela pobrana w innym obszarze roboczym, taka, której ustawienia PlaidXL w skoroszycie są uszkodzone, oraz taka, której wierszy nie można umieścić, ponieważ coś innego stoi im na drodze. Pierwsze dwie pobierz ponownie w Excelu.
+- Tabela pobrana z innego projektu lub filtrowana wyłącznie wpisanym przez Ciebie filtrem SQL oraz tabela, której filtr wskazuje zbyt wiele kolumn lub wartości.
+- Komórka PlaidXL, która odczytuje formułę Excela, której dane wejściowe zmienia odświeżenie, ponieważ tylko Excel przelicza taką formułę. Ostrzeżenie zlicza też komórki odczytujące formułę, której PlaidXL nie potrafi prześledzić, na przykład używającą `INDIRECT` lub `OFFSET`, które mogą zawierać stare wartości, dopóki Excel nie przeliczy kopii.
+- Wywołanie PlaidXL, które odczytuje więcej komórek, niż pozwala jedno wywołanie, wywołanie PlaidXL wewnątrz innej formuły, takie, którego argumenty nie są tekstem, liczbami, odwołaniami do komórek ani wywołaniami `REPR`, takie w odwołaniu cyklicznym oraz takie, którego wynik zmienił rozmiar.
+- Wymiary oraz funkcje PlaidXL, które wypisują członków lub tabele, takie jak `PLAIDXL.DRILL`: komórki, które je odczytują, używają członków pokazanych w skoroszycie.
+
+Excel przelicza pozostałe formuły po otwarciu kopii. Skoroszyt bez tabel PlaidXL jest kopiowany bez zmian, z ostrzeżeniem.
+
+## Powiązane
+
+- [Kroki dokumentów](/pl/reference/workflow-steps/document/)
+- [Odświeżanie wszystkich tabel](/pl/reference/cli/plaidxl/retrieve/#odświeżanie-wszystkich-tabel) — odświeżanie z okienka zadań

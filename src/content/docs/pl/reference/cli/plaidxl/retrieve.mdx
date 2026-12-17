@@ -79,6 +79,18 @@ Podczas **Refresh all tables**, niezależnie od tego, czy wywołano je z okienka
 
 **Anuluj** pozostawia skoroszyt takim, jaki był przed odświeżeniem: dane tabeli są zastępowane dopiero po nadejściu wszystkich jej wierszy. Zatrzymuje zapytanie w PlaidCloud dla tabel StarRocks, Databend i Snowflake; w innych silnikach PlaidXL przestaje czekać, ale zapytanie może nadal działać w PlaidCloud. Obliczanie w programie Excel jest wstrzymane na czas zapisu danych i uruchamiane jednokrotnie na końcu.
 
+Tabela, w której wiersze zostały edytowane ręcznie i nie zostały zapisane, jest jednorazowo pomijana przy odświeżeniu z powodem **ma zmiany niezapisane w PlaidCloud: zapisz je lub odśwież ponownie, aby je zastąpić**. Kolejne odświeżenie zastępuje Twoje edycje.
+
+### Zmienione komórki robią się żółte
+
+Po **Refresh this sheet**, **Refresh selection** lub przeliczeniu formuł PlaidXL przez aktualizację na żywo komórki, których wartość się zmieniła, są cieniowane na żółto przez pięć sekund, do 500 komórek, a następnie odzyskują własne wypełnienie. Komórka z wypełnieniem wzorem nie jest cieniowana. **Refresh all tables** nie przelicza żadnych formuł, więc cieniuje tylko komórki, których odpowiedzi zmieniają się w jego trakcie.
+
+### Aktualizacje na żywo
+
+Gdy okienko zadań jest otwarte, PlaidXL dowiaduje się, że ktoś inny zapisał dane do tabeli pobranej przez ten skoroszyt, w przypadku tabel, których zmiany śledzi PlaidCloud, sprawdzając to mniej więcej co 30 sekund. Formuły PlaidXL, które wskazują tę tabelę, takie jak `PLAIDXL.REPR.TABLE_REPR("Sales")`, przeliczają się samodzielnie, a komunikat podaje, ile komórek zostało przeliczonych. Formuła, która odczytuje nazwę tabeli z innej komórki, nie przelicza się samodzielnie. Przeliczenie czyści historię cofania Excela, tak jak **Recalculate PlaidXL formulas**. Pobrane tabele nie są odświeżane samodzielnie: odśwież je, gdy chcesz pobrać nowe wiersze.
+
+Aby odświeżyć zapisany skoroszyt bez otwierania Excela, użyj kroku przepływu pracy [Odśwież skoroszyt PlaidXL](/pl/reference/workflow-steps/document/refresh-plaidxl-workbook/).
+
 ### Co zachowuje odświeżanie
 
 Tabela jest odświeżana do tej samej tabeli programu Excel, gdziekolwiek się obecnie znajduje — tabela pobrana do **Current selection** jest odświeżana we własnych komórkach w swoim arkuszu, nawet po przeniesieniu lub zmianie nazwy tabeli programu Excel. Tabela rośnie lub maleje, aby pasować do nowych danych, a wiersze i kolumny pozostałe po większym wcześniejszym pobraniu są czyszczone.
@@ -117,9 +129,20 @@ Tabelę pobraną do skoroszytu można zapisać z powrotem, zastępując wiersze 
 1. Przejdź do arkusza zawierającego pobraną tabelę. W sekcji **On this sheet** okienko zadań wyświetla każdą tabelę pobraną do tego arkusza. Jeśli nie ma żadnej, okienko zaleca najpierw pobrać tam tabelę.
 2. Kliknij **Save to PlaidCloud** obok tabeli albo kliknij **Save sheet to PlaidCloud...** w grupie **Zapis** na wstążce (**Ctrl+Alt+Shift+W**, a na komputerze Mac **⌘⌥⇧W**), aby zapisać każdą tabelę w arkuszu.
 
-Zapis następuje natychmiast, bez potwierdzenia. Komunikat podaje, ile wierszy zapisano, zwraca uwagę na wszystko, o czym warto wiedzieć, i oferuje **Cofnij**.
+Zapis następuje natychmiast, bez potwierdzenia, z wyjątkiem dwóch przypadków opisanych w sekcji [Zapis najpierw ostrzega](#zapis-najpierw-ostrzega). Komunikat podaje, ile wierszy zapisano, zwraca uwagę na wszystko, o czym warto wiedzieć, i oferuje **Cofnij**.
+
+Gdy trwa zapis, komunikat pokazuje jego etap (wysyłanie, a potem zapisywanie) wraz z przyciskiem **Anuluj**. Arkusz jest wysyłany w częściach i nic nie jest zapisywane, dopóki nie dotrze w całości, więc jeśli połączenie zostanie przerwane podczas wysyłania arkusza, nic nie zostaje zapisane, a komunikat prosi o ponowny zapis. Jeśli zostanie przerwane podczas zapisu, komunikat prosi o odświeżenie arkusza, aby zobaczyć, co zostało zapisane. **Anuluj** działa, dopóki arkusz jest jeszcze wysyłany; gdy zapis się rozpocznie, komunikat informuje, że nie można go już anulować.
 
 PlaidXL odczytuje wiersz nagłówka tabeli i wiersze poniżej. Nagłówek nadal musi odpowiadać pobranym kolumnom, a wartości są konwertowane na typ danych każdej kolumny. Jeśli wartości nie można przekonwertować, nic nie jest zapisywane, a wiersze, które się nie powiodły, są wyświetlane na liście. Definicje kolumn w PlaidCloud pozostają bez zmian.
+
+### Zapis najpierw ostrzega
+
+**Zapisz w PlaidCloud** niczego nie zapisuje i podaje powód w dwóch przypadkach. Kliknij **Zapisz w PlaidCloud** ponownie, aby mimo to zapisać.
+
+- Tabela zmieniła się w PlaidCloud od czasu jej pobrania, więc ktoś inny mógł ją zapisać. Ponowny zapis nadpisuje te zmiany, a komunikat o tym informuje; odświeżenie je pokazuje, ale zastępuje Twoje edycje.
+- Komórki w kolumnie wymiaru zawierają wartości, które nie są członkami najniższego poziomu wymiaru. Komunikat wskazuje komórki i ich wymiar. Popraw je lub dodaj do wymiaru albo zapisz ponownie, aby zapisać je bez zmian. Wartość, którą zapisano mimo ostrzeżenia, nie jest wskazywana ponownie, dopóki się nie zmieni, a odświeżenie tabeli lub zapis wykonany przez kogoś innego sprawia, że ostrzeżenie znów wskazuje każdą taką komórkę.
+
+Po pobraniu tabeli każda kolumna powiązana z wymiarem otrzymuje listę rozwijaną członków najniższego poziomu wymiaru, w wersjach Excela, które to obsługują. Nadal możesz wpisać inną wartość, a Excel ostrzega „To nie jest element wymiaru” oraz podaje nazwę wymiaru. Kolumna z własną walidacją danych ją zachowuje. Bardzo duży wymiar nie otrzymuje listy rozwijanej, a zapis nadal ostrzega. Wartość, która jest sumą zbiorczą, a nie członkiem najniższego poziomu, również wywołuje ostrzeżenie.
 
 ### Co zostaje zapisane
 
@@ -127,7 +150,7 @@ PlaidXL odczytuje wiersz nagłówka tabeli i wiersze poniżej. Nagłówek nadal 
 - Liczba zapisana z przecinkiem, taka jak `1,5`, nie jest odczytywana jako 15. Liczba całkowita zbyt duża dla kolumny jest zgłaszana przy swoim wierszu, a data 29 lutego 1900, którą Excel wymyśla, jest odrzucana.
 - Puste wiersze wewnątrz pobranych wierszy są pomijane. Poniżej nich tabela kończy się na pierwszym pustym wierszu; dalsze wiersze nie są zapisywane, a komunikat je wymienia.
 - Kolumny, których nie pobrano, są opróżniane w PlaidCloud, a komunikat je wymienia.
-- Jeśli tabela zmieniła się w PlaidCloud po jej pobraniu, Twój zapis ją zastępuje, a komunikat o tym informuje. Punkt przywracania zachowuje to, co tam było.
+- Jeśli zapisano mimo ostrzeżenia, że tabela zmieniła się w PlaidCloud po jej pobraniu, Twój zapis ją zastępuje, a komunikat o tym informuje. Punkt przywracania zachowuje to, co tam było.
 - Jeśli zapisano arkusz drążenia, a członkowie pod jego węzłami zmienili się od czasu pobrania, nic nie jest zapisywane: komunikat brzmi **Retrieve again before saving.** Pobranie lub odświeżenie zastępuje arkusz, więc najpierw skopiuj niezapisane zmiany.
 
 ### Zapisy zastępujące tylko niektóre wiersze

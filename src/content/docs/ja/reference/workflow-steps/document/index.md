@@ -16,6 +16,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 - [Delete Document Fileステップ](/ja/reference/workflow-steps/document/delete-document-file/) · [Delete Document Directoryステップ](/ja/reference/workflow-steps/document/delete-document-directory/)
 - [ディレクトリ一覧](/ja/reference/workflow-steps/document/directory-listing/) — フォルダー内のファイルのテーブルを書き込みます
 - [Update Excel Cellsステップ](/ja/reference/workflow-steps/document/document-excel-update/) — ブックの指定したセルに値を書き込む、またはセルの書式を設定します
+- [PlaidXL ブックの更新](/ja/reference/workflow-steps/document/refresh-plaidxl-workbook/) — Excel を開かずに、PlaidXL ブックのテーブルとセルをコピーに更新します
 - [Fix File Extensionステップ](/ja/reference/workflow-steps/document/fix-file-extension/)
 - [Rename Document Fileステップ](/ja/reference/workflow-steps/document/rename-document-file/) · [Rename Document Directoryステップ](/ja/reference/workflow-steps/document/rename-document-directory/)
 

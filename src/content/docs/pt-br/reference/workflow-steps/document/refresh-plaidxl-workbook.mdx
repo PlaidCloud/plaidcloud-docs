@@ -1,0 +1,51 @@
+---
+title: Atualizar pasta de trabalho do PlaidXL
+description: Atualize as tabelas e células do PlaidXL de uma pasta de trabalho do Excel armazenada em uma etapa de fluxo de trabalho, sem abrir o Excel, e grave a cópia atualizada em outro arquivo.
+sidebar:
+  order: 19.6
+editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/document/refresh-plaidxl-workbook.mdx
+---
+
+## Descrição
+
+A etapa **Documento: atualizar pasta de trabalho do PlaidXL** atualiza uma pasta de trabalho que o [PlaidXL](/pt-br/reference/cli/plaidxl/) preencheu com dados do PlaidCloud, de modo que um fluxo de trabalho agendado possa manter um relatório atualizado sem que ninguém abra o Excel. Ela atualiza as tabelas recuperadas para a pasta de trabalho e as células do PlaidXL dela, e grava o resultado em uma cópia. O original nunca é alterado.
+
+O formulário da etapa tem um grupo, **Pasta de trabalho**:
+
+- **Pasta de trabalho** (`source`) — a pasta de trabalho `.xlsx` ou `.xlsm` armazenada a atualizar. Uma pasta de trabalho que não existe nunca é um erro: a etapa não faz nada e termina com um aviso informando o caminho.
+- **Gravar a cópia atualizada em** (`output_file`) — um arquivo diferente do mesmo tipo. Nada é gravado se uma tabela ou célula falhar ao ser atualizada.
+- **Um arquivo que já existe** (`if_exists`) — **Sobrescrevê-lo** (`overwrite`, o padrão) substitui uma cópia que já esteja lá, e **Fazer a etapa falhar sem gravar nada** (`fail`) interrompe a etapa.
+
+Um espaço de trabalho que não tem um serviço PlaidXL próprio usa o serviço PlaidXL compartilhado do ambiente do PlaidCloud dele.
+
+A etapa lê o PlaidCloud como o projeto em que é executada, e as configurações do PlaidXL da própria pasta de trabalho escolhem quais tabelas desse projeto ela lê. Quem pode editar a pasta de trabalho pode apontá-la para outra tabela do projeto ou remover o filtro de uma tabela; por isso, aponte a etapa somente para uma pasta de trabalho cujos editores possam ler todas as tabelas do projeto.
+
+## O que encerra a execução
+
+A etapa termina com um erro, e não grava nenhuma cópia, quando:
+
+- Uma tabela ou célula falha ao ser atualizada. O erro cita as tabelas e células que falharam.
+- A atualização não termina dentro dos 300 segundos da etapa, menos 20 segundos reservados para gravar a cópia. Tente de novo ou divida a pasta de trabalho.
+- A pasta de trabalho é maior que 256 MB.
+- A pasta de trabalho e o arquivo de saída são o mesmo arquivo, ou não são ambos `.xlsx` nem ambos `.xlsm`.
+- O espaço de trabalho não tem um serviço PlaidXL próprio e o compartilhado não foi encontrado, o PlaidXL do espaço de trabalho é anterior a esta etapa, ou não é possível obter as credenciais do projeto para chamá-lo.
+- O PlaidXL recusa a atualização, a chamada a ele falha ou é interrompida, ou ele responde com algo que não é um resultado de atualização. O erro informa o motivo.
+- **Um arquivo que já existe** é **Fazer a etapa falhar sem gravar nada** e o arquivo de saída já existe.
+
+## O que é ignorado
+
+A cópia ainda é gravada, e a etapa termina com um aviso que lista as tabelas ignoradas e conta as células e dimensões ignoradas, que ainda mantêm os valores antigos:
+
+- Uma tabela que não pode ser atualizada dessa forma, por exemplo uma tabela com colunas suas, ou uma cuja Tabela do Excel foi movida, renomeada ou convertida em um intervalo. Atualize-a no Excel.
+- Uma tabela recuperada em outro espaço de trabalho, uma cujas configurações do PlaidXL na pasta de trabalho estão danificadas e uma cujas linhas não podem ser posicionadas porque há outra coisa no caminho. Recupere as duas primeiras novamente no Excel.
+- Uma tabela recuperada de outro projeto, ou filtrada apenas por um filtro SQL que você digitou, e uma tabela cujo filtro cita colunas ou valores demais.
+- Uma célula do PlaidXL que lê uma fórmula do Excel cujas entradas a atualização altera, porque somente o Excel recalcula essa fórmula. O aviso também conta as células que leem uma fórmula que o PlaidXL não consegue rastrear, como uma que usa `INDIRECT` ou `OFFSET`, que podem manter valores antigos até que o Excel recalcule a cópia.
+- Uma chamada do PlaidXL que lê mais células do que uma chamada permite, uma chamada do PlaidXL dentro de outra fórmula, uma cujos argumentos não são texto, números, referências de célula ou chamadas `REPR`, uma em uma referência circular e uma cujo resultado mudou de tamanho.
+- Dimensões e funções do PlaidXL que listam membros ou tabelas, como `PLAIDXL.DRILL`: as células que as leem usam os membros que a pasta de trabalho mostra.
+
+O Excel recalcula as demais fórmulas quando a cópia é aberta. Uma pasta de trabalho sem tabelas do PlaidXL é copiada sem alterações, com um aviso.
+
+## Relacionados
+
+- [Etapas de documento](/pt-br/reference/workflow-steps/document/)
+- [Atualizar tabelas](/pt-br/reference/cli/plaidxl/retrieve/#refresh-all-tables) — atualize pelo painel de tarefas
