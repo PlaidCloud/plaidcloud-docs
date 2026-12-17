@@ -39,6 +39,8 @@ The append option will simply append the steps to the end of the selected workfl
 
 If a paste with **Append** or **Insert after last Selected Row** can't finish, the steps it had already added are removed again, so pasting again doesn't add any of them twice.
 
+**Append** and **Insert after last Selected Row** leave out a step that was deleted after you copied it, without saying so.
+
 
 ## Paste as a Linked Step
 

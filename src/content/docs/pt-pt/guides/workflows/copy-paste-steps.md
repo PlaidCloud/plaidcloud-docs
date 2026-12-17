@@ -40,6 +40,8 @@ A opção de acrescentar limita-se a acrescentar os passos no fim do fluxo de tr
 
 Se uma colagem com **Acrescentar** ou **Inserir após a última linha selecionada** não puder ser concluída, os passos que já tinha adicionado são removidos novamente, pelo que colar de novo não adiciona nenhum deles duas vezes.
 
+**Acrescentar** e **Inserir após a última linha selecionada** omitem, sem o dizer, um passo que foi eliminado depois de o copiar.
+
 
 ## Colar como passo ligado
 
