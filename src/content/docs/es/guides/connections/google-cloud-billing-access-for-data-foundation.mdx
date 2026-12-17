@@ -1,0 +1,70 @@
+---
+title: Acceso a la facturación de Google Cloud para Data Foundation
+description: Qué configura un administrador de Google Cloud para que PlaidCloud Data Foundation pueda leer su gasto de Google Cloud desde la exportación de facturación FOCUS en BigQuery (una cuenta de servicio de solo lectura) y qué debe enviar de vuelta.
+sidebar:
+  label: Acceso a la facturación de Google Cloud para Data Foundation
+editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/connections/google-cloud-billing-access-for-data-foundation.mdx
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+[Data Foundation](/es/guides/projects/data-foundation/) reúne los datos de cada sistema que usted conecta en un único Common Finance Model. La facturación de Google Cloud es uno de los sistemas que lee directamente. No es un libro contable: aporta el costo y el uso de la nube que Google guarda en su exportación de facturación FOCUS, como detalle del gasto en tecnología que registra su libro mayor. Nunca lo sume a los importes del libro mayor. Esta página está dirigida al administrador de Google Cloud que configura el acceso y al usuario de PlaidCloud que se lo solicita.
+
+PlaidCloud solo lee datos, a través de una conexión de BigQuery. Nadie envía por correo electrónico una clave de cuenta de servicio: compártala mediante su administrador de contraseñas.
+
+## Qué configura el administrador de Google Cloud
+
+<Steps>
+
+1. **Active la exportación FOCUS.** En la consola de Google Cloud, abra **Billing > Billing export** y active la exportación FOCUS a un proyecto suyo. Google escribe entonces sus datos de facturación en la tabla `gcp_billing_export_focus_<billing account id>` del conjunto de datos `gcp_billing_immutable_<billing account id>_<location>`. Anote el proyecto, el conjunto de datos y la tabla, o una vista suya sobre ella.
+
+2. **Cree una cuenta de servicio** para PlaidCloud en un proyecto suyo y cree una clave para ella (JSON).
+
+3. **Dé a la cuenta de servicio acceso de lectura** en el proyecto que contiene el conjunto de datos de facturación:
+
+   - **BigQuery Data Viewer** en el conjunto de datos de facturación, para que pueda leer la tabla FOCUS, y en el conjunto de datos de su vista, si la vista está en otro conjunto de datos.
+   - **BigQuery Job User** en el proyecto, para que pueda ejecutar la lectura.
+
+</Steps>
+
+## Terminar en el enlace de configuración
+
+Con el [enlace de configuración](/es/guides/projects/data-foundation/#en-el-enlace-de-configuración) que le envía el usuario de PlaidCloud, usted mismo introduce el proyecto, el conjunto de datos y la clave de la cuenta de servicio, los comprueba con **Probar conexión** y hace clic en **Finalizar configuración**. Nada se envía por correo electrónico. Envíe al usuario de PlaidCloud el nombre de la tabla o la vista FOCUS.
+
+## Qué debe enviar de vuelta
+
+Sin el enlace de configuración, responda al usuario de PlaidCloud con los valores de la columna izquierda. La columna derecha indica dónde introduce cada uno.
+
+| El administrador envía | Se introduce en PlaidCloud como |
+|---|---|
+| El proyecto que contiene el conjunto de datos de facturación | **Proyecto**, en la conexión de BigQuery |
+| El conjunto de datos de facturación | **Conjunto de datos**, en la conexión de BigQuery |
+| El nombre de la tabla FOCUS | **Tabla**, en la conexión de BigQuery |
+| La clave de la cuenta de servicio, mediante su administrador de contraseñas, no por correo electrónico | **Clave de cuenta de servicio (JSON)** en la conexión de BigQuery, **Service-account key (JSON)** en el enlace de configuración |
+| La tabla FOCUS, o su vista sobre ella, como `project.dataset.table` | **FOCUS table or view (project.dataset.table)**, en **Ajustes del sistema** |
+| Los ID de los proyectos de Google Cloud cuyo gasto se debe cargar, si no son todos | **Empresas**, en **Opciones** |
+
+En **Opciones**, **Empresas** recibe los ID de los proyectos de Google Cloud que se cargarán, escritos a mano y separados por comas: déjelo vacío para cargar todos los proyectos de la exportación. Cada proyecto es una entidad, de modo que una comprobación de preparación señala el ID de proyecto que no esté en la lista de entidades de su proyecto, y usted lo hace corresponder con una entidad en un archivo de **Mapa de códigos**. Consulte [Equivalencia de entidades](/es/guides/projects/data-foundation/#equivalencia-de-entidades).
+
+**Meses de historial** establece hasta dónde se remontan los períodos de facturación que se cargan, contando el mes actual. Data Foundation lee solo las columnas y filas que necesita de la tabla o la vista que usted indica.
+
+## Comprobar el acceso
+
+**Probar conexión**, en el enlace de configuración o en la página **Sistemas** del proyecto, comprueba que la conexión indica un proyecto y contiene una clave de cuenta de servicio con formato válido. No lee la tabla de facturación, de modo que la primera carga es la verdadera comprobación: una cuenta de servicio que no puede leer la tabla hace que la carga falle con el error de acceso de BigQuery.
+
+Hasta que Google haya escrito la exportación, la tabla o su conjunto de datos no existen, y un nombre de tabla mal escrito da el mismo resultado. La carga se completa sin cargar líneas de costo de la nube y, después, las comprobaciones de preparación, en el panel de control **CFM-Accounting - Close and assurance**, indican que la facturación de Google Cloud no leyó ninguna fila de la vista. Lo mismo ocurre cuando ninguna facturación entra en el historial y los proyectos que usted eligió. Cuando no se indica ninguna tabla o vista en **Ajustes del sistema**, las comprobaciones de preparación lo indican.
+
+## Qué lee Data Foundation
+
+Data Foundation carga una fila de `cfm_cloud_cost_line` por cada fila de la exportación, en la moneda de facturación y, convertida al tipo de cambio promedio del mes, en la moneda de informe. Use los importes en moneda de informe para totalizar varias filas.
+
+- **El departamento y la aplicación** proceden de las etiquetas de cada línea de costo, en la columna `x_Tags` de Google; las `x_Labels` de Google no se leen. Gana la primera de estas claves de etiqueta que esté presente, sin distinguir mayúsculas de minúsculas. Para el departamento: `CostCenter`, `cost-center`, `cost_center` y `user:CostCenter`. Para la aplicación: `Application`, `app`, `app-id`, `ApplicationId` y `user:Application`. Para usar otras claves, establezca la variable de proyecto `cfm_cloud_tag_keys`, el ajuste que las comprobaciones de preparación llaman `cloud_tag_keys`, con un objeto JSON que tenga una lista de claves para `department` y otra para `application`. La siguiente **Cargar** las usa.
+- **Lo que la exportación de Google no incluye** se carga en blanco: el emisor y el número de la factura, el nombre de la cuenta de facturación, la frecuencia del cargo, la categoría del servicio, el tipo de recurso y el ID y el tipo del descuento por compromiso. Sin número de factura, la comprobación de preparación **Cloud bill agrees with AP** no es aplicable a las filas de Google Cloud.
+- **El costo sin etiqueta** permanece en los datos: algunos costos, como los impuestos o el soporte, nunca se etiquetan.
+
+Consulte [Comprobaciones de preparación](/es/guides/projects/data-foundation/#comprobaciones-de-preparación) para ver las comprobaciones de la nube que generan precauciones sobre estos datos.
+
+## Relacionado
+
+- [Data Foundation](/es/guides/projects/data-foundation/)
+- [Acceso a ServiceNow para Data Foundation](/es/guides/connections/servicenow-access-for-data-foundation/)

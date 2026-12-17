@@ -1,0 +1,220 @@
+---
+title: Explorateur SQL
+description: Écrivez et exécutez du SQL sur les tables d'un projet à partir de leurs noms, avec votre propre accès aux lignes, puis enregistrez, comparez, exportez ou promouvez ce que vous écrivez.
+sidebar:
+  order: 3
+editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/data/sql-explorer.mdx
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+L'Explorateur SQL est l'endroit où vous écrivez et exécutez du SQL sur les tables et les vues d'un projet. Les tables sont désignées par leurs noms dans le projet, et chaque instruction s'exécute avec votre propre accès, et l'Accès aux lignes d'un projet limite ce que vous pouvez exécuter. Chaque onglet travaille dans un seul projet, conserve l'historique de ce que vous avez exécuté et peut enregistrer sa requête pour que d'autres membres du projet l'ouvrent.
+
+## Ouvrir l'Explorateur SQL
+
+- Dans Analyze, sélectionnez **Explorateur SQL** dans la barre d'outils, à côté de **Lakehouse**.
+- Dans l'onglet **Tables** d'un projet, effectuez un clic droit sur une table et choisissez **Interroger cette table**. Un onglet du projet s'ouvre avec `SELECT * FROM` suivi de la table dans l'éditeur.
+- Ouvrez un lien vers une requête enregistrée. Il ouvre la requête dans son propre onglet.
+
+Il n'existe qu'une seule fenêtre Explorateur SQL. Les onglets que vous laissez ouverts sont conservés pour vous et se rouvrent la prochaine fois que vous l'ouvrez, chacun avec son SQL et les résultats qu'il conserve encore. Fermer un onglet l'oublie.
+
+Vous avez besoin de l'autorisation d'exécuter des requêtes (`analyze.query.read`). Un espace de travail obtient l'Explorateur SQL lorsqu'il est mis à niveau vers une version qui l'inclut ; d'ici là, la fenêtre indique *Le SQL Explorer n’est pas encore disponible*.
+
+<Aside type="caution">
+Dans un projet avec Accès aux lignes, un membre qui n'est pas Architecte du projet peut exécuter moins de choses :
+
+- Sur Snowflake et Databricks, aucune de ses instructions SQL ne s'exécute.
+- Sur StarRocks et Databend, seul un SELECT unique sur les tables propres au projet s'exécute : ce membre ne peut donc ni lire les tables partagées avec le projet, ni modifier des données.
+
+Dans un projet public, le rôle d'Architecte qu'y a chaque membre ne compte pas ici. Lorsque vous utilisez **Afficher en tant que…** avec un membre ou un groupe qui n'est pas Architecte du projet, les mêmes limites s'appliquent.
+</Aside>
+
+## Onglets et projets
+
+Choisissez un projet dans la barre d'outils et sélectionnez **Nouvel onglet**. Chaque instruction d'un onglet s'exécute dans ce projet. L'onglet porte le nom du projet, ou celui de sa requête enregistrée, et la barre d'outils affiche le dialecte SQL utilisé par le projet, par exemple Databend ou Snowflake.
+
+Le navigateur **Tables et vues** à gauche liste les tables et les vues du projet de l'onglet, ainsi que les tables de chaque projet qui y partage ses données. Le SQL désigne une table partagée par le nom de son projet, `"Project"."table"`. Lorsque deux projets de même nom partagent des données avec le projet, aucun des deux ne peut être interrogé par son nom, et le navigateur l'indique.
+
+## Écrire du SQL
+
+Pendant que vous saisissez, l'éditeur complète :
+
+- les noms des tables et des vues du projet, et de celles qui y sont partagées ;
+- les colonnes d'une table après son alias ;
+- les variables de projet `{name}` ;
+- les colonnes de jointure et, lorsque vous joignez, d'abord les tables dont partent les chemins d'analyse du projet ;
+- les mots-clés et les fonctions du dialecte.
+
+Survoler le nom d'une table affiche ses colonnes, et survoler une colonne affiche son type et sa description. Cela fonctionne aussi pour les tables partagées dans le projet.
+
+Les extraits se développent lorsque vous tapez leur nom et appuyez sur Tab : `sel`, `selw`, `cnt`, `grp`, `join`, `cte`, `case`, `win`, `ins`, `upd` et `del`.
+
+- **Format** met en forme le SQL à raison d'une clause par ligne.
+- **Touches** fait passer les raccourcis clavier de l'éditeur de **Standard** à **Vim** ou **Emacs**. Votre choix est conservé pour vous.
+- Dans un nouvel onglet dont l'éditeur est vide, **Commencer par une table** liste les tables du projet. Choisissez-en une pour placer dans l'éditeur `SELECT * FROM` suivi de cette table, avec `LIMIT 100`.
+- Depuis le navigateur, double-cliquez sur une table ou faites-la glisser dans l'éditeur pour insérer son nom.
+
+### Paramètres
+
+Écrivez `{name}` dans une instruction, et un champ correspondant apparaît au-dessus de l'éditeur. Lorsque le projet possède une variable de ce nom, le champ démarre avec sa valeur. À l'exécution de l'instruction, chaque `{name}` qui a une valeur est remplacé par celle-ci ; un champ laissé vide reste tel qu'il est écrit.
+
+## Exécuter des instructions
+
+- **Exécution**, ou Ctrl+Entrée (⌘+Entrée sur Mac), exécute l'instruction située au curseur, ou la sélection.
+- **Tout exécuter**, ou Ctrl+Maj+Entrée (⌘+Maj+Entrée sur Mac), exécute toutes les instructions dans l'ordre et s'arrête à la première qui échoue.
+
+Chaque instruction obtient son propre onglet de résultat, **Résultat 1**, **Résultat 2**, etc. Pendant l'exécution d'une instruction, la barre d'outils indique le temps écoulé, puis, ensuite, la durée de la dernière. Un résultat affiche au plus les 5 000 premières lignes ; lorsqu'il y en a davantage, il l'indique, et vous ajoutez un `LIMIT` ou un filtre pour voir le reste.
+
+**Annuler** arrête l'instruction en cours et les instructions suivantes. Pendant l'envoi d'une annulation, **Annuler** est grisé. Lorsque l'annulation ne peut pas être envoyée, la barre d'outils continue d'afficher la durée d'exécution, aucune instruction suivante ne s'exécute, et vous pouvez sélectionner **Annuler** de nouveau. Lorsqu'elle est envoyée mais que le serveur ne la confirme pas, la barre d'outils affiche *Annulation demandée…* pendant que l'instruction se poursuit et peut encore se terminer ou être validée, et vous pouvez sélectionner **Annuler** de nouveau. Lorsque l'instruction s'est terminée avant que l'annulation ne l'atteigne, un avis l'indique, et aucune instruction suivante ne s'exécute.
+
+### Quand une instruction échoue
+
+L'onglet de résultat de l'instruction en échec affiche l'erreur, et les instructions suivantes ne s'exécutent pas.
+
+- Lorsque l'erreur de l'entrepôt désigne une position, l'éditeur la signale. Databend, Snowflake et Databricks en désignent une ; StarRocks non.
+- Un SQL que PlaidCloud ne peut pas lire échoue comme une erreur dans votre SQL, et rien ne s'exécute. Son message commence par *Rien n’a été exécuté :* et indique où la lecture s'est arrêtée.
+- Lorsque le texte de l'éditeur, ou la sélection que vous exécutez, dépasse 65 536 caractères, commentaires et espaces compris, rien ne s'exécute ; pas plus qu'une instruction qui dépasse cette taille une fois ses paramètres renseignés. Une instruction qui atteint les tables d'un autre projet sans qu'un partage de données permette à ce projet de le faire en SQL, ou qui lit ou écrit un projet partagé doté de l'Accès aux lignes, ne s'exécute pas non plus. Chaque message en indique la raison.
+- Lorsqu'un nom de l'instruction est proche du nom d'une table, l'erreur propose un bouton portant ce nom, qui le place dans l'éditeur à la place du vôtre.
+
+### Expliquer et ID physiques
+
+**Expliquer** affiche le plan de l'instruction située au curseur sans l'exécuter : une arborescence d'opérateurs avec leurs détails, et ce que l'instruction doit analyser. Un moteur qui ne fournit aucune estimation indique *Aucune estimation pour ce moteur*.
+
+**ID physiques** affiche chaque instruction telle qu'elle s'est exécutée, avec les noms de tables propres à l'entrepôt, au-dessus de son résultat.
+
+## Mode d'écriture
+
+Une instruction ne peut que lire, sauf si vous activez le **Mode écriture**. Seuls les membres autorisés à modifier des données avec du SQL (`analyze.query.write`) le voient, et même en mode écriture, les Explorateurs d'un projet, et tout le monde dans un projet verrouillé, ne peuvent que lire.
+
+En mode écriture, avant l'exécution des instructions qui modifient ou suppriment des données ou des tables, **Exécuter en mode écriture ?** liste la première ligne de chacune d'elles, après les commentaires qui ouvrent l'instruction. Confirmez avec **Exécuter l'instruction**, ou avec **Exécuter 3 instructions** lorsque l'exécution comporte trois instructions. Chaque instruction s'exécute et est validée séparément : lorsque l'une échoue, les instructions précédentes restent validées.
+
+## Travailler avec un résultat
+
+Au-dessus des lignes de chaque résultat :
+
+| Commande | Ce qu’elle fait |
+|---|---|
+| **Filtrer les lignes** | Affiche uniquement les lignes dont une cellule contient le texte. Il filtre les lignes renvoyées par l'exécution et ne modifie pas l'instruction. La ligne d'état indique alors combien de lignes correspondent et la durée de l'instruction. |
+| **Copier** | **Copier au format TSV**, **Copier au format Markdown** ou **Copier la colonne sous forme de liste IN (…)** pour la colonne active. |
+| **Exporter** | **Fichier CSV** télécharge le résultat complet. **Vers un compte de documents…**, **Excel vers un compte de documents…** et **Parquet vers un compte de documents…** l'écrivent dans un fichier d'un compte de documents et d'un dossier de votre choix. |
+| **Statistiques des colonnes** | Le minimum, le maximum et la moyenne de chaque colonne numérique, ainsi que les valeurs distinctes et les plus fréquentes des autres, sur l'ensemble du résultat. |
+| **Graphique** | Ouvre les lignes sous forme de graphique **Barres**, **Ligne** ou **Secteurs** à côté du résultat. |
+
+Cliquez sur un en-tête de colonne pour trier, et sélectionnez des cellules d'une colonne pour en voir la somme. Double-cliquez sur une cellule, ou effectuez un clic droit dessus et choisissez **Inspecter la valeur**, pour voir une longue valeur en entier. Le menu du clic droit comporte aussi **Copier la valeur**, **Filtrer sur cette valeur**, **Copier la colonne sous forme de liste IN (…)**, **Regrouper par cette colonne** et **Compter les valeurs distinctes**. **Filtrer sur cette valeur**, **Regrouper par cette colonne** et **Compter les valeurs distinctes** ajoutent à la fin de l'éditeur une instruction fondée sur celle du résultat, et ne sont pas proposés pour une instruction qui a modifié des données.
+
+L'exportation et les **Statistiques des colonnes** réexécutent l'instruction, elles sont donc grisées pour une instruction qui a modifié des données. Écrire dans un compte de documents exige l'autorisation d'écrire des documents.
+
+### Résultats conservés
+
+Un résultat est conservé pendant 24 heures, pour vous seul, de sorte qu'un onglet qui se rouvre affiche ses résultats sans réexécution. Il n'est conservé que tant que votre accès au projet et votre accès aux lignes restent inchangés. Ensuite, le résultat indique *Ce résultat n'est plus conservé*, avec **Exécuter à nouveau**.
+
+## Comparer des résultats
+
+**Comparer les résultats** affiche les lignes ajoutées, supprimées ou modifiées entre deux résultats.
+
+1. Choisissez **Avant** et **Après**. Chacun liste les onglets de résultat de l'onglet et vos dernières exécutions réussies dans le projet.
+2. Choisissez les **Colonnes clés** sur lesquelles les lignes sont appariées. Si vous n'en choisissez aucune, une ligne ne correspond qu'à une ligne identique.
+3. Sélectionnez **Comparer**.
+
+Les lignes apparaissent comme **Ajouté**, **Supprimée** ou **Modifié**, avec les colonnes que les deux résultats ont en commun, dans l'ordre du résultat **Avant**, et un décompte de chacune. Deux résultats sans différence indiquent *Les résultats sont identiques.*
+
+## Historique
+
+**Historique** dans la barre d'outils affiche les instructions que vous avez exécutées dans le projet de l'onglet, des plus récentes aux plus anciennes, avec le moment de chaque exécution, son statut, son SQL, ses lignes et sa durée, et, lorsque vous consultez les exécutions d'un autre membre ou celles de tout le monde, la personne qui a exécuté chacune. **Rechercher du SQL ou une table** trouve les exécutions dont le SQL contient le texte ou qui ont lu une table de ce nom, la liste des statuts les restreint à un seul statut, comme **Réussi** ou **Échec**, et **Plus anciennes** affiche la page suivante.
+
+Un Architecte du projet choisit aussi les exécutions à voir : **Mes exécutions**, **De tout le monde**, ou celles d'un membre. Personne d'autre ne se voit proposer ce choix ni ne peut lire les exécutions d'un autre membre. Être administrateur de l'espace de travail ne compte pas. Sur un projet public, le rôle d'Architecte dont dispose chaque membre ne compte pas non plus : personne n'y peut donc lire les exécutions d'un autre membre.
+
+Pour une entrée, **Ouvrir dans un nouvel onglet** ouvre son SQL dans un nouvel onglet, **Exécuter à nouveau** exécute ce qu'elle a exécuté dans un nouvel onglet, et **Afficher le résultat conservé** affiche le résultat de votre propre exécution sans l'exécuter, tant qu'il est encore conservé.
+
+## Requêtes enregistrées
+
+**Enregistrer** enregistre la requête de l'onglet dans le projet. La première fois, saisissez un **Nom**, choisissez un **Dossier** (`/Saved Queries` sauf si vous en choisissez un autre) et ajoutez un **Mémo** si vous le souhaitez. Ensuite, **Enregistrer** enregistre vos modifications. Le menu à côté de **Enregistrer** comporte :
+
+- **Enregistrer sous…** enregistre la requête de l'onglet comme nouvelle requête enregistrée ;
+- **Copier le lien** copie un lien qui ouvre la requête enregistrée ;
+- **Versions…** liste ses versions antérieures. **Restaurer la sélection** en remet une en place et affiche la requête restaurée dans l'onglet. Lorsque l'onglet contient du texte saisi depuis le dernier enregistrement (dans un onglet rouvert d'une session antérieure, tout texte compte), il demande d'abord s'il faut remplacer le texte par la version restaurée : choisissez **Remplacer**, ou refusez pour conserver votre texte dans l'onglet. La requête est restaurée dans les deux cas, et votre prochain **Enregistrer** enregistre votre texte par-dessus. Lorsque vous ne pouvez pas modifier la requête, la liste affiche ses versions et **Restaurer la sélection** n'est pas proposé ; dans un onglet rouvert d'une session antérieure, il l'est, et le serveur le refuse.
+
+Lorsque quelqu'un d'autre a enregistré la requête depuis que vous l'avez ouverte, **Requête enregistrée modifiée** propose **Recharger la sienne** ou **Écraser avec la mienne**.
+
+### Qui voit et modifie une requête enregistrée
+
+Tous les membres du projet voient une requête que vous enregistrez depuis l'Explorateur SQL, et celui qui l'ouvre l'exécute avec son propre accès aux lignes. Un lien vers elle n'accorde rien : il n'ouvre la requête que pour quelqu'un qui peut déjà la voir.
+
+Seul le propriétaire de la requête ou un Architecte du projet peut la modifier, la déplacer ou la supprimer, et personne ne le peut tant que le projet est verrouillé. Sur un projet public, le rôle d'Architecte dont dispose chaque membre ne compte pas : seul le propriétaire le peut. Lorsque vous ne pouvez pas modifier une requête, **Enregistrer** demande un nom et enregistre une nouvelle requête qui vous appartient, et les actions **Modifier les détails…**, **Déplacer vers un dossier…** et **Supprimer** de sa ligne sont grisées. Les requêtes enregistrées d'un projet verrouillé s'ouvrent et s'exécutent, mais aucune requête ne peut y être enregistrée.
+
+Une requête enregistrée conserve chaque table par son ID, elle s'exécute donc encore après le renommage d'une table.
+
+### La liste des requêtes enregistrées
+
+**Requêtes enregistrées** dans la barre d'outils liste les requêtes enregistrées du projet de l'onglet avec leur **Nom**, **Dossier**, **Mémo** et **Dernière mise à jour**. Double-cliquez sur l'une d'elles, ou choisissez **Ouvrir**, pour l'ouvrir dans un onglet. Une ligne comporte aussi **Copier le lien**, **Versions…**, **Modifier les détails…** pour son mémo et ses étiquettes, **Déplacer vers un dossier…** et **Supprimer**. Les versions d'une requête supprimée sont conservées, elle peut donc être restaurée.
+
+- **Nouveau dossier…** ajoute un dossier pour les requêtes enregistrées.
+- **Renommer le dossier…**, dans le menu **Actions**, renomme ou déplace un dossier avec son contenu.
+- **Supprimer le dossier…**, dans le menu **Actions**, supprime un dossier et les dossiers qu'il contient, et conserve leurs requêtes enregistrées.
+- **Éléments supprimés…**, dans le menu **Actions**, liste les requêtes enregistrées que vous avez supprimées, ou toutes celles qui l'ont été pour un Architecte du projet, et en restaure une.
+
+Seule une personne qui peut modifier toutes les requêtes enregistrées d'un dossier peut le renommer ou le supprimer.
+
+## Afficher en tant qu'un autre membre ou groupe
+
+Un Architecte du projet ou un administrateur de l'espace de travail qui peut lire les membres ou les groupes de l'espace de travail voit **Afficher en tant que…**. Cette fonction affiche les résultats avec l'accès aux lignes d'un autre membre ou groupe au lieu du vôtre.
+
+1. Sélectionnez **Afficher en tant que…**.
+2. Choisissez **Membre** ou **Groupe**, puis choisissez qui.
+3. Sélectionnez **Afficher en tant que**.
+
+Une bannière indique en tant que qui vous affichez, et chaque résultat précise qu'il ne contient que les lignes que son accès autorise. Les instructions ne font que lire tant que vous affichez en tant qu'un autre : le **Mode écriture** se désactive, et **Expliquer**, les **Statistiques des colonnes** et l'écriture dans un compte de documents ne sont pas proposés. **Ne plus afficher en tant que** rétablit votre propre accès.
+
+Chaque exécution en tant qu'un autre est consignée dans l'historique. Lorsqu'elle ne peut pas être consignée, elle ne s'exécute pas.
+
+## Assistant et traduction
+
+**Assistant** ouvre un assistant IA à côté de l'éditeur. Il apparaît lorsque la [fonctionnalité IA](/fr/guides/ai-assistant/weave-ai-features/) **SQL à partir d'une description** de l'espace de travail est activée.
+
+- **Générer** écrit du SQL à partir d'une description, pour **Insérer dans l'éditeur**.
+- **Expliquer** explique l'instruction située au curseur, ou la sélection.
+- **Corriger** suggère une correction pour l'instruction qui a échoué.
+- **Optimiser** suggère comment accélérer l'instruction située au curseur.
+
+La suggestion de modification d'une instruction attend **Remplacer l'instruction**. L'assistant n'exécute jamais rien.
+
+**Traduire depuis…** réécrit le SQL de l'éditeur à partir du dialecte que vous choisissez, comme `postgres`, `snowflake` ou `tsql`, vers celui du projet. Rien ne s'exécute : lisez la suggestion, puis sélectionnez **Remplacer le texte de l'éditeur** pour l'utiliser.
+
+## Promouvoir une requête
+
+**Promouvoir** transforme la requête à l'origine du résultat que vous consultez en **Étape**, **Vue**, **Indicateur** ou **Graphique de tableau de bord**. Donnez-lui un nom, ajoutez une description si vous le souhaitez, puis sélectionnez **Créer**. Chaque cible exige l'autorisation de créer ce qu'elle produit, et **Indicateur** est réservé aux Architectes du projet.
+
+- Une étape écrit ce que renvoie la requête dans une nouvelle table, dans un nouveau workflow avancé qui lui est propre.
+- Une vue, la table d'une étape et son workflow vont dans le dossier `/SQL Explorer` du projet.
+- Un graphique de tableau de bord repose sur une nouvelle vue de la requête. Choisissez son **Type de graphique**, ses **Métriques**, son **Axe X**, sa **Granularité temporelle** et son **Regrouper par**.
+
+Lorsque la requête ne peut pas s'exprimer sous forme d'étape native, d'indicateur ou de graphique, la boîte de dialogue indique ce qui l'en empêche et propose **Créer plutôt une vue**, et pour une étape aussi **Créer en tant qu'étape SQL**, une étape qui exécute le SQL tel qu'il est écrit. Une fois l'élément créé, **Ouvrir** l'ouvre.
+
+## Le navigateur d'objets
+
+Sélectionnez une table ou une vue dans **Tables et vues** pour voir ce que c'est, ses lignes, sa taille et sa dernière mise à jour, ainsi que ses **Colonnes** et sa **Lignée** : l'étape qui la produit et les étapes en aval. **Rechercher des tables et des vues** restreint la liste, et **Favoris** en haut contient les tables que vous y ajoutez.
+
+Effectuez un clic droit sur une table ou une vue pour obtenir :
+
+- **Interroger dans un nouvel onglet**, qui ouvre un onglet avec `SELECT * FROM` suivi de cet élément ;
+- **Aperçu**, qui ouvre cet onglet et l'exécute ;
+- **Insérer le nom** ;
+- **Parcourir les versions…**, pour prévisualiser l'un des instantanés ou l'une des branches de la table ;
+- **Ajouter aux favoris** ou **Retirer des favoris**.
+
+Lorsque vous ne pouvez pas lire les colonnes ou la lignée d'une table, le navigateur indique l'accès que cela exige au lieu de les afficher.
+
+## Via l'API REST
+
+Les routes de l'Explorateur SQL se trouvent sous `/rest/v1/analyze/sql-explorer/`.
+
+- `POST /rest/v1/analyze/sql-explorer/runs` exécute une instruction, consignée dans votre historique. Chaque exécution porte son propre `run_id` ; un `run_id` déjà utilisé est refusé avec `409`.
+- `POST /rest/v1/analyze/sql-explorer/runs/{run_id}/cancel` arrête votre propre exécution en cours.
+- `GET /rest/v1/analyze/sql-explorer/saved-queries` liste les requêtes enregistrées d'un projet. Chacune porte `may_change`, qui est faux dans un projet verrouillé et pour une requête que vous ne pouvez pas modifier.
+- `GET /rest/v1/analyze/table/table-meta` accepte `data_share_project_id`, pour lire les colonnes d'une table partagée dans ce projet.
+
+Un SQL que PlaidCloud ne peut pas lire reçoit la réponse `422`, comme une erreur dans votre SQL.
+
+<Aside type="note">
+Les agents IA connectés via MCP listent et lisent les requêtes enregistrées avec `saved_query_find`. Consultez la [référence des outils](/fr/integrations/ai-coding-agents/tool-reference/).
+</Aside>

@@ -12,6 +12,7 @@ PlaidCloud のデータレイヤーは、**テーブル**（行と列からな�
 
 - [テーブルとビュー](/ja/guides/data/tables-views/) — それぞれの概要、使い分け、相互の関係
 - [テーブルエクスプローラー](/ja/guides/data/table-explorer/) — プロジェクト内のテーブルを参照して確認します
+- [SQLエクスプローラー](/ja/guides/data/sql-explorer/) — プロジェクトのテーブルに対して、テーブル名を使ってSQLを書いて実行します。ご自身の行アクセスが適用されます
 - [Currency データ型](/ja/guides/data/currency-data-type/) — 金額の値に使う、正確で半角の列データ型と、Numeric よりもこちらを選ぶべき場面
 - [Vector データ型](/ja/guides/data/vector-data-type/) — 事前に計算した埋め込みをプロジェクトのテーブルに保存し、想定する幅を宣言して、最も近い行を検索します
 - [テーブルのスナップショット](/ja/guides/data/table-snapshots/) — スナップショットの履歴を参照し、過去のスナップショット時点のデータを表示して、テーブルを巻き戻しまたは復元します

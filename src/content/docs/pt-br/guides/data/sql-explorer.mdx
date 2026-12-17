@@ -1,0 +1,220 @@
+---
+title: Explorador SQL
+description: Escreva e execute SQL nas tabelas de um projeto pelos nomes delas, com o seu próprio acesso a linhas, e salve, compare, exporte ou promova o que você escrever.
+sidebar:
+  order: 3
+editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/data/sql-explorer.mdx
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+O Explorador SQL é onde você escreve e executa SQL nas tabelas e visões de um projeto. As tabelas são referenciadas pelos nomes que têm no projeto, e cada instrução é executada com o seu próprio acesso, e o Acesso a linhas de um projeto limita o que você pode executar. Cada guia trabalha em um projeto, mantém um histórico do que você executou e pode salvar a consulta para que outras pessoas do projeto a abram.
+
+## Abrir o Explorador SQL
+
+- No Analyze, selecione **Explorador SQL** na barra de ferramentas, ao lado de **Lakehouse**.
+- Na guia **Tabelas** de um projeto, clique com o botão direito em uma tabela e escolha **Consultar esta tabela**. Uma guia do projeto é aberta com `SELECT * FROM` a tabela no editor.
+- Abra um link para uma consulta salva. Ele abre a consulta em uma guia própria.
+
+Há uma única janela do Explorador SQL. As guias que você deixa abertas são mantidas para você e reabrem na próxima vez que você abrir a janela, cada uma com o seu SQL e os resultados que ela ainda mantém. Fechar uma guia a descarta.
+
+Você precisa de permissão para executar consultas (`analyze.query.read`). Um espaço de trabalho recebe o Explorador SQL quando é atualizado para uma versão que o inclui; até lá, a janela mostra *O SQL Explorer ainda não está disponível*.
+
+<Aside type="caution">
+Em um projeto com Acesso a linhas, um membro que não é Arquiteto do projeto pode executar menos:
+
+- No Snowflake e no Databricks, nenhum SQL desse membro é executado.
+- No StarRocks e no Databend, só é executado um único SELECT sobre as tabelas do próprio projeto, então esse membro não pode ler tabelas compartilhadas com o projeto nem alterar dados.
+
+Em um projeto público, a função de Arquiteto que todo membro tem não conta para isso. Quando você usa **Ver como…** com um membro ou grupo que não é Arquiteto do projeto, os mesmos limites se aplicam.
+</Aside>
+
+## Guias e projetos
+
+Escolha um projeto na barra de ferramentas e selecione **Nova aba**. Todas as instruções de uma guia são executadas nesse projeto. A guia recebe o nome do projeto, ou da consulta salva dela, e a barra de ferramentas mostra o dialeto SQL que o projeto executa, como Databend ou Snowflake.
+
+O navegador **Tabelas e visões** à esquerda lista as tabelas e visões do projeto da guia, e as tabelas de cada projeto que compartilha seus dados com ele. O SQL referencia uma tabela compartilhada com o nome do projeto dela, `"Project"."table"`. Quando dois projetos de mesmo nome compartilham dados com o projeto, nenhum dos dois pode ser consultado pelo nome, e o navegador avisa isso.
+
+## Escrever SQL
+
+Conforme você digita, o editor completa:
+
+- os nomes das tabelas e visões do projeto, e os das que são compartilhadas com ele;
+- as colunas de uma tabela depois do alias dela;
+- as variáveis de projeto `{name}`;
+- as colunas para a junção e, quando você faz uma junção, primeiro as tabelas em que começam os caminhos de análise do projeto;
+- as palavras-chave e funções do dialeto.
+
+Passar o mouse sobre o nome de uma tabela mostra as colunas dela, e passar sobre uma coluna mostra o tipo e a descrição. Isso também vale para as tabelas compartilhadas com o projeto.
+
+Os snippets se expandem quando você digita o nome deles e pressiona Tab: `sel`, `selw`, `cnt`, `grp`, `join`, `cte`, `case`, `win`, `ins`, `upd` e `del`.
+
+- **Formato** organiza o SQL com uma cláusula por linha.
+- **Teclas** alterna as associações de teclas do editor entre **Padrão**, **Vim** e **Emacs**. Sua escolha é mantida para você.
+- Em uma nova guia com o editor vazio, **Começar por uma tabela** lista as tabelas do projeto. Escolha uma para colocar `SELECT * FROM` ela, com `LIMIT 100`, no editor.
+- No navegador, clique duas vezes em uma tabela ou arraste-a para o editor para inserir o nome dela.
+
+### Parâmetros
+
+Escreva `{name}` em uma instrução, e um campo para ele aparece acima do editor. Quando o projeto tem uma variável com esse nome, o campo começa com o valor dela. Quando a instrução é executada, cada `{name}` que tem um valor é substituído por ele; um deixado vazio permanece como foi escrito.
+
+## Executar instruções
+
+- **Execução**, ou Ctrl+Enter (⌘+Enter em um Mac), executa a instrução no cursor, ou a seleção.
+- **Executar tudo**, ou Ctrl+Shift+Enter (⌘+Shift+Enter em um Mac), executa todas as instruções em ordem e para na primeira que falha.
+
+Cada instrução recebe uma guia de resultado própria, **Resultado 1**, **Resultado 2** e assim por diante. Enquanto uma instrução é executada, a barra de ferramentas mostra quanto tempo ela levou até agora e, depois, quanto tempo a última levou. Um resultado mostra no máximo as primeiras 5.000 linhas; quando há mais, ele avisa, e você adiciona um `LIMIT` ou um filtro para ver o restante.
+
+**Cancelar** interrompe a instrução em execução e as instruções seguintes. Enquanto um cancelamento está sendo enviado, **Cancelar** fica esmaecido. Quando o cancelamento não pode ser enviado, a barra de ferramentas continua mostrando o tempo de execução, nenhuma instrução seguinte é executada e você pode selecionar **Cancelar** de novo. Quando ele é enviado, mas o servidor não o confirma, a barra de ferramentas mostra *Cancelamento solicitado…* enquanto a instrução continua e ainda pode terminar ou ser confirmada, e você pode selecionar **Cancelar** de novo. Quando a instrução terminou antes de o cancelamento chegar a ela, um aviso informa isso, e nenhuma instrução seguinte é executada.
+
+### Quando uma instrução falha
+
+A guia de resultado da instrução que falhou mostra o erro, e as instruções seguintes não são executadas.
+
+- Quando o erro do warehouse indica uma posição, o editor a marca. O Databend, o Snowflake e o Databricks indicam uma; o StarRocks não.
+- O SQL que o PlaidCloud não consegue ler falha como um erro no seu SQL, e nada é executado. A mensagem começa com *Nada foi executado:* e diz onde a leitura parou.
+- Quando o texto do editor, ou a seleção que você executa, tem mais de 65.536 caracteres, incluindo comentários e espaços em branco, nada é executado; nem uma instrução que passa desse tamanho com os parâmetros preenchidos. Uma instrução que alcança tabelas de outro projeto quando nenhum compartilhamento de dados permite que este projeto faça isso por SQL, ou que lê ou grava um projeto compartilhado que tem Acesso a linhas, também não é executada. Cada mensagem diz o motivo.
+- Quando um nome na instrução é parecido com o nome de uma tabela, o erro oferece um botão com esse nome, que o coloca no editor no lugar do seu.
+
+### Explicar e IDs físicos
+
+**Explicar** mostra o plano da instrução no cursor sem executá-la: uma árvore de operadores com seus detalhes e o que a instrução deve varrer. Um mecanismo que não fornece estimativa mostra *Sem estimativa para este mecanismo*.
+
+**IDs físicos** mostra cada instrução como foi executada, com os nomes de tabela do próprio warehouse, acima do resultado.
+
+## Modo de escrita
+
+Uma instrução só pode ler, a menos que você ative o **Modo de escrita**. Somente os membros com permissão para alterar dados com SQL (`analyze.query.write`) o veem, e, mesmo no modo de escrita, os Exploradores de um projeto, e todos em um projeto bloqueado, só podem ler.
+
+No modo de escrita, antes de as instruções que alteram ou removem dados ou tabelas serem executadas, **Executar no modo de escrita?** lista a primeira linha de cada uma delas, depois dos comentários que abrem a instrução. Confirme com **Executar a instrução**, ou com **Executar 3 instruções** quando a execução tem três instruções. Cada instrução é executada e confirmada por conta própria: quando uma falha, as instruções anteriores permanecem confirmadas.
+
+## Trabalhar com um resultado
+
+Acima das linhas de cada resultado:
+
+| Controle | O que ele faz |
+|---|---|
+| **Filtrar linhas** | Mostra somente as linhas com o texto em qualquer célula. Ele filtra as linhas que a execução retornou e não altera a instrução. A linha de status mostra então quantas das linhas correspondem e quanto tempo a instrução levou. |
+| **Copiar** | **Copiar como TSV**, **Copiar como Markdown** ou **Copiar coluna como lista IN (…)** para a coluna em foco. |
+| **Exportar** | **Arquivo CSV** baixa o resultado inteiro. **Para uma conta de documentos…**, **Excel para uma conta de documentos…** e **Parquet para uma conta de documentos…** o gravam em um arquivo, em uma conta de documentos e uma pasta que você escolher. |
+| **Estatísticas das colunas** | O mínimo, o máximo e a média de cada coluna numérica, e os valores distintos e mais comuns das demais, em todo o resultado. |
+| **Gráfico** | Abre as linhas como um gráfico de **Barras**, **Linha** ou **Pizza** ao lado do resultado. |
+
+Clique no cabeçalho de uma coluna para ordenar e selecione células em uma coluna para ver a soma delas. Clique duas vezes em uma célula, ou clique com o botão direito nela e escolha **Inspecionar valor**, para ver um valor longo por inteiro. O menu de clique com o botão direito também tem **Copiar valor**, **Filtrar por este valor**, **Copiar coluna como lista IN (…)**, **Agrupar por esta coluna** e **Contar valores distintos**. **Filtrar por este valor**, **Agrupar por esta coluna** e **Contar valores distintos** adicionam ao final do editor uma instrução construída sobre a instrução do resultado, e não são oferecidos para uma instrução que alterou dados.
+
+A exportação e as **Estatísticas das colunas** executam a instrução de novo, então ficam esmaecidas para uma instrução que alterou dados. Gravar em uma conta de documentos exige permissão para gravar documentos.
+
+### Resultados mantidos
+
+Um resultado é mantido por 24 horas, somente para você, de modo que uma guia que reabre mostra os resultados dela sem executar de novo. Ele é mantido apenas enquanto o seu acesso ao projeto e o acesso a linhas continuam como estavam. Depois disso, o resultado mostra *Este resultado não é mais mantido*, com **Executar novamente**.
+
+## Comparar resultados
+
+**Comparar resultados** mostra as linhas adicionadas, removidas ou alteradas entre dois resultados.
+
+1. Escolha **Antes** e **Depois**. Cada um lista as guias de resultado da guia e as suas execuções bem-sucedidas recentes no projeto.
+2. Escolha as **Colunas-chave** pelas quais as linhas são correspondidas. Sem nenhuma escolhida, uma linha só corresponde a uma linha idêntica.
+3. Selecione **Comparar**.
+
+As linhas aparecem como **Adicionado**, **Removida** ou **Alterado**, com as colunas que os dois resultados têm, na ordem do resultado **Antes**, e uma contagem de cada. Dois resultados sem diferença mostram *Os resultados são iguais.*
+
+## Histórico
+
+**Histórico** na barra de ferramentas mostra as instruções que você executou no projeto da guia, das mais recentes para as mais antigas, com quando cada uma foi executada, o status, o SQL, as linhas e quanto tempo levou e, quando você vê as execuções de outro membro ou de todos, quem executou cada uma. **Pesquisar SQL ou tabela** encontra as execuções cujo SQL contém o texto ou que leram uma tabela com esse nome, a lista de status as reduz a um status, como **Com sucesso** ou **Falhou**, e **Anteriores** mostra a página seguinte.
+
+Um Arquiteto do projeto também escolhe de quem ver as execuções: **Minhas execuções**, **De todos** ou as de um membro. Ninguém mais recebe essa escolha nem pode ler as execuções de outro membro. Ser administrador do espaço de trabalho não conta. Em um projeto público, o papel de Arquiteto que todos os membros têm também não conta, então ninguém pode ler as execuções de outro membro ali.
+
+**Abrir em uma nova aba** em uma entrada abre o SQL dela em uma nova guia, **Executar novamente** executa em uma nova guia o que ela executou, e **Mostrar o resultado mantido** mostra o resultado da sua própria execução sem executá-la, enquanto ele ainda é mantido.
+
+## Consultas salvas
+
+**Salvar** salva a consulta da guia no projeto. Na primeira vez, informe um **Nome**, escolha uma **Pasta** (`/Saved Queries`, a menos que você escolha outra) e adicione um **Memorando**, se quiser. Depois disso, **Salvar** salva as suas alterações nela. O menu ao lado de **Salvar** tem:
+
+- **Salvar como…** salva a consulta da guia como uma nova consulta salva;
+- **Copiar link** copia um link que abre a consulta salva;
+- **Versões…** lista as versões anteriores dela. **Restaurar selecionado** coloca uma de volta e mostra a consulta restaurada na guia. Quando a guia contém texto que você digitou desde a última vez que salvou (em uma guia reaberta de uma sessão anterior, qualquer texto conta), ele primeiro pergunta se o texto deve ser substituído pela versão restaurada; escolha **Substituir** ou recuse para manter o seu texto na guia. A consulta é restaurada de qualquer modo, e o seu próximo **Salvar** grava o seu texto por cima dela. Quando você não pode alterar a consulta, a lista mostra as versões dela e **Restaurar selecionado** não é oferecido; em uma guia reaberta de uma sessão anterior ele é oferecido, e o servidor o recusa.
+
+Quando outra pessoa salvou a consulta depois que você a abriu, **Consulta salva alterada** oferece **Recarregar a versão dessa pessoa** ou **Substituir pela minha**.
+
+### Quem vê e altera uma consulta salva
+
+Todos no projeto veem uma consulta que você salva no Explorador SQL, e quem a abre a executa com o próprio acesso a linhas. Um link para ela não concede nada: ele abre a consulta apenas para quem já pode vê-la.
+
+Somente o proprietário da consulta ou um Arquiteto do projeto pode alterá-la, movê-la ou excluí-la, e ninguém pode enquanto o projeto está bloqueado. Em um projeto público, o papel de Arquiteto que todo membro tem não conta, então somente o proprietário pode. Quando você não pode alterar uma consulta, **Salvar** pede um nome e salva uma nova consulta sua, e **Editar detalhes…**, **Mover para pasta…** e **Excluir** na linha dela ficam esmaecidos. As consultas salvas de um projeto bloqueado abrem e são executadas, mas nenhuma consulta pode ser salva nele.
+
+Uma consulta salva mantém cada tabela pelo ID dela, então continua sendo executada depois que uma tabela é renomeada.
+
+### A lista de consultas salvas
+
+**Consultas salvas** na barra de ferramentas lista as consultas salvas do projeto da guia com o **Nome**, a **Pasta**, o **Memorando** e a **Última atualização** delas. Clique duas vezes em uma, ou escolha **Abrir**, para abri-la em uma guia. Uma linha também tem **Copiar link**, **Versões…**, **Editar detalhes…** para o memorando e os rótulos dela, **Mover para pasta…** e **Excluir**. As versões de uma consulta excluída são mantidas, então ela pode ser restaurada.
+
+- **Nova pasta…** adiciona uma pasta para consultas salvas.
+- **Renomear pasta…**, no menu **Ações**, renomeia ou move uma pasta com o que há nela.
+- **Excluir pasta…**, no menu **Ações**, exclui uma pasta e as pastas dentro dela, e mantém as consultas salvas delas.
+- **Itens excluídos…**, no menu **Ações**, lista as consultas salvas que você excluiu, ou todas as excluídas para um Arquiteto do projeto, e restaura uma.
+
+Somente quem pode alterar todas as consultas salvas de uma pasta pode renomeá-la ou excluí-la.
+
+## Ver como outro membro ou grupo
+
+Um Arquiteto do projeto ou um administrador do espaço de trabalho que pode ler os membros ou grupos do espaço de trabalho vê **Ver como…**. Ele mostra os resultados com o acesso a linhas de outro membro ou grupo em vez do seu.
+
+1. Selecione **Ver como…**.
+2. Escolha **Membro** ou **Grupo** e depois escolha quem.
+3. Selecione **Ver como**.
+
+Um banner informa como quem você está vendo, e cada resultado diz que contém apenas as linhas que o acesso dessa pessoa permite. As instruções só leem enquanto você vê como outra pessoa: o **Modo de escrita** é desativado, e **Explicar**, **Estatísticas das colunas** e a gravação em uma conta de documentos não são oferecidos. **Parar de ver como** volta ao seu próprio acesso.
+
+Toda execução como outra pessoa é registrada no histórico. Quando não pode ser registrada, ela não é executada.
+
+## Assistente e tradução
+
+**Assistente** abre um assistente de IA ao lado do editor. Ele aparece quando o [recurso de IA](/pt-br/guides/ai-assistant/weave-ai-features/) **SQL a partir de uma descrição** do espaço de trabalho está ativado.
+
+- **Gerar** escreve SQL a partir de uma descrição, para **Inserir no editor**.
+- **Explicar** explica a instrução no cursor, ou a seleção.
+- **Corrigir** sugere uma correção para a instrução que falhou.
+- **Otimizar** sugere como tornar mais rápida a instrução no cursor.
+
+Uma sugestão de alteração em uma instrução aguarda **Substituir a instrução**. O assistente nunca executa nada.
+
+**Traduzir de…** reescreve o SQL do editor a partir do dialeto que você escolher, como `postgres`, `snowflake` ou `tsql`, para o do próprio projeto. Nada é executado: leia a sugestão e selecione **Substituir o texto do editor** para usá-la.
+
+## Promover uma consulta
+
+**Promover** transforma a consulta por trás do resultado que você está vendo em uma **Etapa**, uma **Visão**, uma **Métrica** ou um **Gráfico do painel**. Dê um nome a ela, adicione uma descrição, se quiser, e selecione **Criar**. Cada destino exige permissão para criar o que ele produz, e **Métrica** é para Arquitetos do projeto.
+
+- Uma etapa grava o que a consulta retorna em uma nova tabela, em um novo fluxo de trabalho avançado próprio.
+- Uma visão, a tabela de uma etapa e o fluxo de trabalho dela ficam na pasta `/SQL Explorer` do projeto.
+- Um gráfico do painel é construído sobre uma nova visão da consulta. Escolha o **Tipo de gráfico**, as **Métricas**, o **Eixo X**, a **Granularidade de tempo** e **Agrupar por**.
+
+Quando a consulta não pode ser expressa como uma etapa nativa, uma métrica ou um gráfico, a caixa de diálogo diz o que a impediu e oferece **Criar uma visão em vez disso** e, para uma etapa, também **Criar como etapa SQL**, uma etapa que executa o SQL como foi escrito. Quando ele é criado, **Abrir** o abre.
+
+## O navegador de objetos
+
+Selecione uma tabela ou visão em **Tabelas e visões** para ver o que ela é, as linhas, o tamanho e quando foi atualizada pela última vez, e as **Colunas** e a **Linhagem** dela: a etapa que a produz e as etapas posteriores. **Pesquisar tabelas e visões** reduz a lista, e **Favoritos** no topo guarda as tabelas que você adiciona a ele.
+
+Clique com o botão direito em uma tabela ou visão para ver:
+
+- **Consultar em uma nova aba**, que abre uma guia com `SELECT * FROM` ela;
+- **Pré-visualização**, que abre essa guia e a executa;
+- **Inserir nome**;
+- **Explorar versões…**, para pré-visualizar um dos instantâneos ou branches da tabela;
+- **Adicionar aos favoritos** ou **Remover dos favoritos**.
+
+Quando você não pode ler as colunas ou a linhagem de uma tabela, o navegador diz que acesso isso exige em vez de mostrá-las.
+
+## Pela API REST
+
+As rotas do Explorador SQL ficam em `/rest/v1/analyze/sql-explorer/`.
+
+- `POST /rest/v1/analyze/sql-explorer/runs` executa uma instrução, registrada no seu histórico. Cada execução informa o próprio `run_id`; um `run_id` que já foi usado é recusado com `409`.
+- `POST /rest/v1/analyze/sql-explorer/runs/{run_id}/cancel` interrompe a sua própria execução em andamento.
+- `GET /rest/v1/analyze/sql-explorer/saved-queries` lista as consultas salvas de um projeto. Cada uma traz `may_change`, que é falso em um projeto bloqueado e para uma consulta que você não pode alterar.
+- `GET /rest/v1/analyze/table/table-meta` aceita `data_share_project_id`, para ler as colunas de uma tabela compartilhada com esse projeto.
+
+O SQL que o PlaidCloud não consegue ler recebe `422` como resposta, como um erro no seu SQL.
+
+<Aside type="note">
+Os agentes de IA conectados por MCP listam e leem consultas salvas com `saved_query_find`. Consulte a [referência de ferramentas](/pt-br/integrations/ai-coding-agents/tool-reference/).
+</Aside>

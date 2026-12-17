@@ -1,0 +1,70 @@
+---
+title: Data Foundation 向け Google Cloud 請求アクセス
+description: PlaidCloud の Data Foundation が BigQuery の FOCUS 請求エクスポートから Google Cloud の支出を読み取れるように、Google Cloud 管理者が設定する内容（読み取り専用のサービスアカウント）と、返送する情報を説明します。
+sidebar:
+  label: Data Foundation 向け Google Cloud 請求アクセス
+editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/connections/google-cloud-billing-access-for-data-foundation.mdx
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+[Data Foundation](/ja/guides/projects/data-foundation/) は、接続したすべてのシステムのデータを 1 つの Common Finance Model に集約します。Google Cloud 請求は、Data Foundation が直接読み取るシステムの 1 つです。元帳ではなく、Google が FOCUS 請求エクスポートに保持しているクラウドのコストと使用量を、元帳が計上するテクノロジー支出の明細として提供します。元帳の金額には決して加算しないでください。このページは、アクセスを設定する Google Cloud 管理者と、その設定を依頼する PlaidCloud ユーザー向けです。
+
+PlaidCloud は BigQuery 接続を通じてデータを読み取るだけです。サービスアカウントキーをメールで送らないでください。パスワードマネージャー経由で共有します。
+
+## Google Cloud 管理者が設定する内容
+
+<Steps>
+
+1. **FOCUS エクスポートを有効にします。** Google Cloud コンソールで **Billing > Billing export** を開き、ご自身のプロジェクトへの FOCUS エクスポートを有効にします。すると Google は、請求データをデータセット `gcp_billing_immutable_<billing account id>_<location>` のテーブル `gcp_billing_export_focus_<billing account id>` に書き込みます。プロジェクト、データセット、テーブル（またはそのテーブルに対するご自身のビュー）を控えておきます。
+
+2. ご自身のプロジェクトに、PlaidCloud 用の**サービスアカウントを作成**し、そのキー（JSON）を作成します。
+
+3. 請求データセットを保持するプロジェクトで、サービスアカウントに**読み取りアクセスを付与**します。
+
+   - 請求データセットに **BigQuery Data Viewer** を付与し、FOCUS テーブルを読み取れるようにします。ビューが別のデータセットにある場合は、そのビューのデータセットにも付与します。
+   - プロジェクトに **BigQuery Job User** を付与し、読み取りを実行できるようにします。
+
+</Steps>
+
+## セットアップリンクで完了する
+
+PlaidCloud ユーザーから送られた[セットアップリンク](/ja/guides/projects/data-foundation/#セットアップリンクでの操作)で、プロジェクト、データセット、サービスアカウントキーをご自身で入力し、**接続をテスト**で確認して、**セットアップを完了**をクリックします。メールで送るものはありません。FOCUS テーブルまたはビューの名前を PlaidCloud ユーザーに送ってください。
+
+## 返送する内容
+
+セットアップリンクを使わない場合は、左の列の値を PlaidCloud ユーザーに返信します。右の列は、それぞれの値の入力先を示します。
+
+| 管理者が送る内容 | PlaidCloud での入力先 |
+|---|---|
+| 請求データセットを保持するプロジェクト | BigQuery 接続の**プロジェクト** |
+| 請求データセット | BigQuery 接続の**データセット** |
+| FOCUS テーブルの名前 | BigQuery 接続の**テーブル** |
+| サービスアカウントキー（メールではなくパスワードマネージャー経由） | BigQuery 接続の**サービスアカウントキー (JSON)**、セットアップリンクの **Service-account key (JSON)** |
+| FOCUS テーブル、またはそのテーブルに対するご自身のビュー（`project.dataset.table` 形式） | **システム設定**の **FOCUS table or view (project.dataset.table)** |
+| すべてではない場合に、支出をロードする Google Cloud プロジェクトのプロジェクト ID | **オプション**の**会社** |
+
+**オプション**の**会社**には、ロードする Google Cloud プロジェクト ID を、カンマで区切って入力します。空のままにすると、エクスポート内のすべてのプロジェクトをロードします。各プロジェクトはエンティティとして扱われるため、お使いのプロジェクトのエンティティリストにないプロジェクト ID は準備状況チェックで指摘されます。その場合は**コードマップ** ファイルでエンティティに対応付けます。[エンティティのクロスウォーク](/ja/guides/projects/data-foundation/#エンティティ対応表)を参照してください。
+
+**履歴の月数**は、請求期間をどこまでさかのぼってロードするかを、当月を含めて設定します。Data Foundation は、指定したテーブルまたはビューから、必要な列と行だけを読み取ります。
+
+## アクセスを確認する
+
+セットアップリンク上、またはプロジェクトの**システム**ページの**接続をテスト**は、接続にプロジェクトが指定されていること、およびサービスアカウントキーの形式が正しいことを確認します。請求テーブルは読み取らないため、実際の確認は最初のロードです。テーブルの読み取りが許可されていないサービスアカウントでは、ロードが BigQuery のアクセスエラーで失敗します。
+
+Google がエクスポートを書き込むまでは、テーブルやそのデータセットは存在せず、テーブル名を誤って入力した場合も同じ結果になります。その間、ロードは完了してもクラウドコストの明細は 1 件もロードされず、その後、**CFM-Accounting - Close and assurance** ダッシュボードの準備状況チェックに、Google Cloud 請求がビューから 1 行も読み取らなかったことが表示されます。選択した履歴とプロジェクトに該当する請求がない場合も同様です。**システム設定**でテーブルまたはビューが指定されていない場合は、準備状況チェックでその旨が表示されます。
+
+## Data Foundation が読み取る内容
+
+Data Foundation は、エクスポートの 1 行ごとに `cfm_cloud_cost_line` の 1 行をロードします。金額は請求通貨と、月の平均レートで換算した報告通貨の両方です。行をまたいで合計するときは、報告通貨の金額を使用してください。
+
+- **部門とアプリケーション**は、Google の `x_Tags` 列にある各コスト明細のタグから取得します。Google の `x_Labels` は読み取りません。以下のタグキーのうち、最初に見つかったものが、大文字小文字を区別せずに採用されます。部門は `CostCenter`、`cost-center`、`cost_center`、`user:CostCenter` です。アプリケーションは `Application`、`app`、`app-id`、`ApplicationId`、`user:Application` です。別のキーを使用するには、プロジェクト変数 `cfm_cloud_tag_keys`（準備状況チェックでは `cloud_tag_keys` と呼ばれる設定）に、`department` と `application` それぞれのキーのリストを持つ JSON オブジェクトを設定します。次回の**ロード**から使用されます。
+- **Google のエクスポートに含まれない項目**は空のままロードされます。請求書の発行元と請求書番号、請求アカウント名、課金頻度、サービスカテゴリー、リソースタイプ、コミットメント割引の ID とタイプです。請求書番号がないため、準備状況チェック **Cloud bill agrees with AP** は Google Cloud の行には適用されません。
+- **タグのないコスト**はデータに残ります。税金やサポートなど、タグが付かないコストがあります。
+
+このデータに対して注意を出すクラウド関連のチェックについては、[準備状況チェック](/ja/guides/projects/data-foundation/#準備状況チェック)を参照してください。
+
+## 関連項目
+
+- [Data Foundation](/ja/guides/projects/data-foundation/)
+- [Data Foundation 向け ServiceNow アクセス](/ja/guides/connections/servicenow-access-for-data-foundation/)

@@ -1,0 +1,70 @@
+---
+title: Data Foundation 的 Google Cloud 账单访问设置
+description: Google Cloud 管理员需要进行哪些设置，才能让 PlaidCloud Data Foundation 从 BigQuery 中的 FOCUS 账单导出读取您的 Google Cloud 支出：只读服务账号，以及需要回传的内容。
+sidebar:
+  label: Data Foundation 的 Google Cloud 账单访问设置
+editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/connections/google-cloud-billing-access-for-data-foundation.mdx
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+[Data Foundation](/zh-cn/guides/projects/data-foundation/) 将您连接的每个系统的数据汇集到一个 Common Finance Model 中。Google Cloud 账单是它可以直接读取的系统之一。它不是总账：它提供 Google 保存在 FOCUS 账单导出中的云成本和用量，作为总账中技术支出的明细。切勿将其加到总账金额中。本页面面向设置访问权限的 Google Cloud 管理员，以及请他们设置的 PlaidCloud 用户。
+
+PlaidCloud 通过 BigQuery 连接只读取数据。切勿通过电子邮件发送服务账号密钥：请通过您的密码管理器共享。
+
+## Google Cloud 管理员需要设置的内容
+
+<Steps>
+
+1. **启用 FOCUS 导出。** 在 Google Cloud 控制台中打开 **Billing > Billing export**，将 FOCUS 导出启用到您的某个项目。随后 Google 会将账单数据写入数据集 `gcp_billing_immutable_<billing account id>_<location>` 中的表 `gcp_billing_export_focus_<billing account id>`。记下项目、数据集和表，或您基于它创建的视图。
+
+2. **在您的某个项目中为 PlaidCloud 创建服务账号**，并为其创建密钥（JSON）。
+
+3. **为服务账号授予读取权限**，范围为包含账单数据集的项目：
+
+   - 在账单数据集上授予 **BigQuery Data Viewer**，使其可以读取 FOCUS 表；如果您的视图位于另一个数据集中，也要在该数据集上授予。
+   - 在项目上授予 **BigQuery Job User**，使其可以运行读取。
+
+</Steps>
+
+## 在设置链接页面上完成
+
+借助 PlaidCloud 用户发给您的[设置链接](/zh-cn/guides/projects/data-foundation/#设置链接页面)，您可以自行输入项目、数据集和服务账号密钥，用**测试连接**检查后单击**完成设置**。不会通过电子邮件发送任何内容。请将 FOCUS 表或视图的名称发给 PlaidCloud 用户。
+
+## 需要回传的内容
+
+不使用设置链接时，请用左列的值回复 PlaidCloud 用户。右列说明他们在哪里输入每个值。
+
+| 管理员发送 | 在 PlaidCloud 中输入为 |
+|---|---|
+| 包含账单数据集的项目 | BigQuery 连接上的**项目** |
+| 账单数据集 | BigQuery 连接上的**数据集** |
+| FOCUS 表的名称 | BigQuery 连接上的**表** |
+| 服务账号密钥，通过您的密码管理器发送，而不是通过电子邮件 | BigQuery 连接上的**服务账号密钥 (JSON)**，设置链接上的 **Service-account key (JSON)** |
+| FOCUS 表，或您基于它创建的视图，格式为 `project.dataset.table` | **系统设置**下的 **FOCUS table or view (project.dataset.table)** |
+| 要加载其支出的 Google Cloud 项目的项目 ID（如果不是全部） | **选项**下的**公司** |
+
+在**选项**下，**公司**接受要加载的 Google Cloud 项目 ID，需手动输入，以逗号分隔：留空则加载导出中的每个项目。每个项目是一个实体，因此不在您项目的实体列表中的项目 ID 会由就绪状态检查提出，您需要在**代码映射**文件中将其映射到某个实体。请参阅[实体对照表](/zh-cn/guides/projects/data-foundation/#实体对照表)。
+
+**历史月数**设置向前加载多少个账单期间，包含当前月。Data Foundation 只从您指定的表或视图中读取所需的列和行。
+
+## 检查访问权限
+
+无论是在设置链接上还是在项目的**系统**页面上，**测试连接**都会检查连接指定了项目，并且持有格式正确的服务账号密钥。它不会读取账单表，因此首次加载才是真正的检查：无权读取该表的服务账号会使加载因 BigQuery 的访问错误而失败。
+
+在 Google 写入导出之前，表或其数据集并不存在，表名输入有误时结果相同。加载会完成但不加载任何云成本行，之后 **CFM-Accounting - Close and assurance** 仪表板上的就绪状态检查会说明 Google Cloud 账单没有从视图中读取到任何行。当您选择的历史范围和项目内没有任何账单时，情况也一样。如果在**系统设置**下没有指定表或视图，就绪状态检查会说明这一点。
+
+## Data Foundation 读取的内容
+
+Data Foundation 为导出的每一行加载 `cfm_cloud_cost_line` 的一行，金额采用账单币种，并按当月平均汇率折算为报告货币。跨行合计时请使用报告货币金额。
+
+- **部门和应用**来自每条成本行上的标签，即 Google 的 `x_Tags` 列，不读取 Google 的 `x_Labels`。以下标签键中第一个出现的生效，不区分大小写。部门：`CostCenter`、`cost-center`、`cost_center` 和 `user:CostCenter`。应用：`Application`、`app`、`app-id`、`ApplicationId` 和 `user:Application`。要使用其他键，请将项目变量 `cfm_cloud_tag_keys`（就绪状态检查中称为 `cloud_tag_keys` 的设置）设置为一个 JSON 对象，其中分别为 `department` 和 `application` 提供键列表。下次**加载**时会使用它们。
+- **Google 导出中不包含的内容**会加载为空：发票开具方和发票号、账单账号名称、收费频率、服务类别、资源类型，以及承诺折扣 ID 和类型。没有发票号时，就绪状态检查 **Cloud bill agrees with AP** 不适用于 Google Cloud 行。
+- **没有标签的成本**会保留在数据中：有些成本，例如税费或支持费用，从不带标签。
+
+请参阅[就绪状态检查](/zh-cn/guides/projects/data-foundation/#就绪状态检查)，了解对这些数据提出提醒的云检查。
+
+## 相关内容
+
+- [Data Foundation](/zh-cn/guides/projects/data-foundation/)
+- [Data Foundation 的 ServiceNow 访问设置](/zh-cn/guides/connections/servicenow-access-for-data-foundation/)
