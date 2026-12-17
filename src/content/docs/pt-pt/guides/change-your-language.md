@@ -37,6 +37,13 @@ O PlaidCloud guarda a escolha no perfil e recarrega no novo idioma. Para voltar 
 - **Outros dispositivos e navegadores.** A escolha acompanha-o. Ao iniciar sessão na mesma área de trabalho noutro dispositivo ou navegador, aplica-se a partir do carregamento de página seguinte.
 - **Por área de trabalho.** A escolha pertence ao perfil numa área de trabalho. Quem utiliza várias áreas de trabalho tem de definir o idioma em cada uma.
 
+## No control plane
+
+O [control plane](/pt-pt/administration/control-plane/) tem o seu próprio botão de ícone **Idioma**, na barra superior, junto ao botão de ícone **Aspeto**, e à direita do rodapé da página de início de sessão, junto a **Tema**. Passe o rato sobre um botão para ver o nome. Apresenta os mesmos onze idiomas, e escolhe-se um da mesma forma e, depois, clica-se em **Recarregar**.
+
+- **Guardada apenas no navegador.** A escolha não é guardada no perfil, pelo que não o acompanha para outro navegador ou dispositivo, e é independente do idioma numa área de trabalho.
+- **English (US) até escolher.** O control plane não utiliza o idioma do navegador.
+
 ## Números e datas
 
 Os números e as datas são apresentados no formato do idioma escolhido. Em alemão, por exemplo, mil duzentos e trinta e quatro e meio é apresentado como `1.234,5`. Em polaco, 1234567.89 é apresentado como `1 234 567,89` e 12 de outubro de 2026 como `12.10.2026`. Em japonês e em chinês, essa data surge como `2026/10/12` e, em coreano, como `26. 10. 12.`. English (UK) utiliza a ortografia e os formatos britânicos.
@@ -61,8 +68,9 @@ O texto que o PlaidCloud envia a partir do servidor também acompanha o idioma, 
 | Onde | Idioma utilizado |
 |---|---|
 | Dentro do PlaidCloud | O idioma escolhido com o botão **Idioma**. A página de início de sessão e as mensagens de correio eletrónico seguem a mesma escolha. |
+| O control plane e a respetiva página de início de sessão | O idioma escolhido com o respetivo botão **Idioma** neste navegador. English (US) até escolher. O ecrã de palavra-passe ou de início de sessão único depois de clicar em **Iniciar sessão** utiliza o idioma do navegador. |
 | Início de sessão e outros ecrãs antes de iniciar sessão | O idioma do navegador. |
-| Inscrição | O idioma do navegador. O PlaidCloud guarda-o na organização, e as mensagens de faturação e de conta enviadas à organização utilizam-no. |
+| Inscrição | O idioma escolhido no control plane neste navegador; caso contrário, English (US). O idioma guardado na organização, que as mensagens de faturação e de conta utilizam, é o do navegador. |
 
 Se o navegador ou o perfil utilizar um idioma que o PlaidCloud não oferece, o texto aparece em English (US). Os navegadores configurados para chinês tradicional (zh-TW ou zh-HK) recorrem a English (US) para o texto do servidor.
 
@@ -73,5 +81,6 @@ Se o navegador ou o perfil utilizar um idioma que o PlaidCloud não oferece, o t
 - As mensagens de correio eletrónico escritas pelo próprio, incluindo modelos de correio eletrónico e mensagens enviadas por passos de relatório.
 - A documentação OpenAPI.
 - O texto de erro dos motores de SQL e de expressões.
-- Os ecrãs de inscrição.
+- Os ecrãs de inscrição, a menos que já tenha escolhido um idioma no control plane nesse navegador. Não têm botão **Idioma**.
+- As mensagens de erro do servidor do control plane.
 - O conteúdo criado pelo utilizador, como os nomes de projetos, tabelas e passos.
