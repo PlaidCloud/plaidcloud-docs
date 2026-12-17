@@ -62,7 +62,7 @@ Arrêtez toutes les exécutions qui utilisent la série avant de revenir en arri
 
 La libération et le retour en arrière conservent tous les numéros qui ont peut-être été comptabilisés, de sorte qu'aucun numéro n'est jamais attribué deux fois ; un numéro conservé mais jamais comptabilisé est un trou. Un numéro a peut-être été comptabilisé lorsqu'une écriture en mode Réel du [Registre des écritures](/fr/guides/connections/posting-register/) le porte, ou lorsqu'une écriture en mode Réel qui ne porte aucun numéro et n'a pas été rejetée a été écrite ou mise à jour n'importe où dans l'espace de travail après l'attribution du numéro.
 
-Pour que la libération et le retour en arrière puissent distinguer les numéros comptabilisés, gardez les colonnes `series_key` et `number` de la **Table de résultats** de cette étape sur la table que lit l'étape [Comptabiliser des documents](/fr/reference/workflow-steps/export/post-documents/). Chacune de ses écritures porte alors le numéro de son document.
+Pour que la libération et le retour en arrière puissent distinguer les numéros comptabilisés, gardez les colonnes `series_key`, `number` et `document_key` de la **Table de résultats** de cette étape sur la table que lit l'étape [Comptabiliser des documents](/fr/reference/workflow-steps/export/post-documents/). Chacune de ses écritures porte alors le numéro de son document, et une écriture en mode Réel est refusée sauf si ce numéro a été attribué au document (consultez [Documents numérotés](/fr/guides/connections/post-documents/#documents-numérotés)).
 
 ## Mode de comptabilisation
 

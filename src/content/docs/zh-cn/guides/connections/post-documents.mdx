@@ -88,7 +88,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 | `due_date`、`payment_terms`、`supplier_invoice_number`、`purchase_order_number`、`invoice_no` | 发票详情。 |
 | `document_type` | `journal`（留空时）、`customer_invoice`、`supplier_invoice`、`credit_memo`、`debit_memo` 或 `payment`。各系统可处理的类型见 [ERP 系统](/zh-cn/guides/connections/erp-systems/)。 |
 | `set` | 批次名称：共用同一批次的凭证要么一起过账，要么都不过账。请参阅[批次](#批次)。 |
-| `series_key`、`number` | [ERP：凭证编号](/zh-cn/reference/workflow-steps/export/number-documents/)步骤从其结果表中给该凭证分配的系列和编号。这样每条过账都带有其编号，因此释放或回退该系列时，可以分辨哪些编号[可能已过账](/zh-cn/reference/workflow-steps/export/number-documents/#可能已过账的编号)的编号。 |
+| `series_key`、`number`、`document_key` | [ERP：凭证编号](/zh-cn/reference/workflow-steps/export/number-documents/)步骤从其结果表中给该凭证分配的系列、编号和凭证键。这样每条过账都带有其编号，因此释放或回退该系列时，可以分辨哪些编号[可能已过账](/zh-cn/reference/workflow-steps/export/number-documents/#可能已过账的编号)。带有 `series_key` 的凭证在实时过账时会被拒绝，除非该编号已分配给它：请参阅[编号凭证](#编号凭证)。 |
 
 下列别名也会被匹配，且不区分大小写：`invoice_number`、`reference` 和 `journal id` 对应 `doc_number`，`invoice_date` 对应 `posting_date`，`net_amount_local` 对应 `amount_local`，`memo` 对应 `description`，`cost center` 对应 `department`，`vendor` 对应 `supplier`。不属于以上任何一种的列（例如您自己的维度）会随凭证及其明细一并携带，供需要映射它的系统格式使用。
 
@@ -151,6 +151,17 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 “模拟”运行是查看究竟会过账什么的方式。确认无误后，其[运行页面](#过账这些)上的**过账这些**会发送相同的已冻结凭证。
 
+## 编号凭证
+
+来自带有 `series_key` 列的表的凭证是编号凭证。只有当其发票编号由 [ERP：凭证编号](/zh-cn/reference/workflow-steps/export/number-documents/)步骤分配给该凭证时，实时运行才会发送它。请在您过账的表上保留该步骤**结果表**中的 `series_key`、`number` 和 `document_key` 列。被拒绝的编号凭证为**未过账**，不会向系统发送任何内容。
+
+- **发送之前**：发往实时系统的凭证需要 `series_key`、大于 0 的整数 `number` 和 `document_key`。缺少其中任何一项的凭证为**未过账**：“其发票编号未发放给它：编号缺失、已被释放或已分配给其他单据。请在 Live 运行中编号，然后再过账。”
+- **认领时**：PlaidCloud 会检查该系列是否将该编号分配给了该凭证键。从未分配、已释放或分配给了另一张凭证的编号，会以相同的原因被拒绝。编号等于或低于系列种子、且并非在此分配的凭证为**未过账**：“其发票编号由 PlaidCloud 之前负责发票编号的系统发出，因此 PlaidCloud 未发送。请检查该系统是否已过账；若尚未过账，请在该系统中过账。”其**下一步**为空，因为再次运行无法改变由谁编号。
+- **在模拟中**：模拟不保留编号，因此模拟运行中的编号凭证为**将过账**，但**过账这些**不会发送它。它为**未过账**：“Simulate 周期不保留发票编号，因此这张已编号的发票无法从中发送。”其**下一步**显示为**在 Live 中重新运行**，运行页面显示“请在 Live 中重新运行。”请在实时中再次运行该周期，在那里为凭证编号并过账。运行中的其他凭证照常发送。由设为测试过账的 SAP 过账步骤转换而来的步骤始终在模拟中运行，因此无法过账编号凭证：请先通过 REST 或 MCP 将其配置中的 `simulate` 设为 `false`，因为步骤表单不会显示该设置。
+- **仍处于模拟的系统**：发往仍处于模拟的系统的实时运行中，编号凭证与其他任何凭证一样为**将过账**。
+
+通过 REST 或 MCP 进行的重试同样会拒绝这些凭证：请在其来源处修正编号并再次运行该步骤；对于模拟运行，请在 Live 中再次运行该周期；对于来自早期系统的编号，请检查该系统。每一次经过过账凭证的过账都会进行此检查：步骤、文件、REST API 和 MCP 工具、**过账这些**、**重试**以及审批。请使用过账凭证来过账编号表。文件运行始终为模拟，因此带有 `series_key` 列的文件无法过账其凭证：请使用过账凭证步骤来过账编号表。
+
 ## 五项检查
 
 在发送任何内容之前，每张凭证都会经过五项检查。运行页面显示每项检查是通过、失败还是未检查：
@@ -198,7 +209,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ### 过账这些
 
-包含**将过账**凭证的运行会提供**过账这些**，并显示其数量，旁边写有“Post these sends exactly the documents shown.”它会发送这些凭证，并按当前状态再检查一次：项目必须允许实时，该引用自模拟运行以来不得已过账，并且系统自己的检查会再次运行。仍处于“模拟”的系统上的凭证保持为**将过账**。运行变为实时，页面会告诉您发送了多少张，以及有多少张被再次检查但未过账。
+包含**将过账**凭证的运行会提供**过账这些**，并显示其数量，旁边写有“Post these sends exactly the documents shown.”它会发送这些凭证，并按当前状态再检查一次：项目必须允许实时，该引用自模拟运行以来不得已过账，并且系统自己的检查会再次运行。仍处于“模拟”的系统上的凭证保持为**将过账**。在曾为模拟的运行上，它不会发送编号凭证：请参阅[编号凭证](#编号凭证)。运行变为实时，页面会告诉您发送了多少张，以及有多少张被再次检查但未过账。
 
 - 当部分系统尚未实时时，按钮显示为**上线并过账**，或写明它会使其上线的系统。它会先使这些系统对项目实时，如果有任何系统无法上线，则不会发送任何内容。只有能使系统上线的人才会看到此按钮；其他人则按系统当前状态过账。请参阅 [ERP 系统](/zh-cn/guides/connections/erp-systems/)。
 - 被暂挂规则暂挂的凭证在此次发送时会再次被暂挂。按下**过账这些**的人和启动运行的人都不能批准它。

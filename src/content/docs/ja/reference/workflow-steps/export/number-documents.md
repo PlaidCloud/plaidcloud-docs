@@ -62,7 +62,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 解放と巻き戻しでは、転記された可能性のある番号がすべて保持されるため、同じ番号が2回払い出されることはありません。保持されたものの転記されなかった番号は欠番になります。番号が転記された可能性があるのは、[転記レジスター](/ja/guides/connections/posting-register/)にその番号を持つ本番の転記がある場合、または、番号が払い出された後にワークスペース内のどこかで、番号を持たず却下されなかった本番の転記が書き込まれたか更新された場合です。
 
-解放とロールバックでどの番号が転記されたかを判別できるように、このステップの **結果テーブル** の `series_key` 列と `number` 列を、[伝票を転記](/ja/reference/workflow-steps/export/post-documents/)ステップが読み取るテーブルに残してください。そうすると、各転記がその伝票の番号を持つようになります。
+解放とロールバックでどの番号が転記されたかを判別できるように、このステップの **結果テーブル** の `series_key` 列、`number` 列、`document_key` 列を、[伝票を転記](/ja/reference/workflow-steps/export/post-documents/)ステップが読み取るテーブルに残してください。そうすると、各転記がその伝票の番号を持つようになり、その番号が伝票に払い出されたものでない限り、本番の転記は拒否されます（[採番された伝票](/ja/guides/connections/post-documents/#採番された伝票)を参照）。
 
 ## 転記モード
 

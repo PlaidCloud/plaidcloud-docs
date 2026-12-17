@@ -62,7 +62,7 @@ Zatrzymaj każde uruchomienie, które używa serii, zanim ją cofniesz.
 
 Zwolnienie i cofnięcie zachowują każdy numer, który mógł zostać zaksięgowany, więc żaden numer nie jest nadany dwa razy; numer, który jest zachowany, ale nigdy nie został zaksięgowany, jest luką. Numer mógł zostać zaksięgowany, gdy niesie go księgowanie Rzeczywiste w [Rejestrze księgowań](/pl/guides/connections/posting-register/) albo gdy księgowanie Rzeczywiste bez numeru, które nie zostało odrzucone, zapisano lub zaktualizowano w dowolnym miejscu obszaru roboczego po nadaniu tego numeru.
 
-Aby zwolnienie i wycofanie mogły rozpoznać, które numery zostały zaksięgowane, zachowaj kolumny `series_key` i `number` **Tabeli wyników** tego kroku w tabeli, którą odczytuje krok [Księgowanie dokumentów](/pl/reference/workflow-steps/export/post-documents/). Każde jego księgowanie niesie wtedy numer swojego dokumentu.
+Aby zwolnienie i wycofanie mogły rozpoznać, które numery zostały zaksięgowane, zachowaj kolumny `series_key`, `number` i `document_key` **Tabeli wyników** tego kroku w tabeli, którą odczytuje krok [Księgowanie dokumentów](/pl/reference/workflow-steps/export/post-documents/). Każde jego księgowanie niesie wtedy numer swojego dokumentu, a księgowanie Live jest odrzucane, jeśli ten numer nie został dokumentowi nadany (zobacz [Dokumenty numerowane](/pl/guides/connections/post-documents/#dokumenty-numerowane)).
 
 ## Tryb księgowania
 

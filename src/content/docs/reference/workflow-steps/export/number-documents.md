@@ -61,7 +61,7 @@ Stop every run that uses the series before you roll it back.
 
 Release and rollback keep every number that may have posted, so no number is ever given twice; a number that is kept but never posted is a gap. A number may have posted when a Live posting in the [Posting Register](/guides/connections/posting-register/) carries it, or when a Live posting that carries no number and wasn't rejected was written or updated anywhere in the workspace after the number was issued.
 
-So that release and rollback can tell which numbers posted, keep the `series_key` and `number` columns of this step's **Result table** on the table that the [Post Documents](/reference/workflow-steps/export/post-documents/) step reads. Each of its postings then carries its document's number.
+So that release and rollback can tell which numbers posted, keep the `series_key`, `number` and `document_key` columns of this step's **Result table** on the table that the [Post Documents](/reference/workflow-steps/export/post-documents/) step reads. Each of its postings then carries its document's number, and a Live posting is refused unless that number was issued to the document (see [Numbered Documents](/guides/connections/post-documents/#numbered-documents)).
 
 ## Posting Mode
 
