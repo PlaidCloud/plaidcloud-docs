@@ -37,10 +37,10 @@ Toute personne ayant accès à Git peut lire les dépôts partagés de l'espace 
 | Rôle | Ce que vous pouvez faire | Accordé par |
 |---|---|---|
 | **Lecteur** | Consulter et cloner les dépôts partagés. | Par défaut pour chaque membre. |
-| **Contributor** | Tout ce que peut faire un lecteur, et effectuer des push vers le dépôt `apps`, où se trouve le code des applications [Panel](/fr/guides/panel-apps/deploy-from-git/) et [Dash](/fr/guides/dash-apps/deploy-from-git/). | Le groupe de sécurité **Git Contributors**. |
-| **Administrator** | Tout ce que peut faire un contributeur, effectuer des push vers tous les dépôts, y compris `udfs`, et créer des organisations. | Le groupe de sécurité **Git Administration**. |
+| **Contributor** | Tout ce que peut faire un lecteur, et effectuer des push vers les dépôts `apps`, `udfs` et `reports`. Le code des applications [Panel](/fr/guides/panel-apps/deploy-from-git/) et [Dash](/fr/guides/dash-apps/deploy-from-git/) se trouve dans `apps`. | Le groupe de sécurité **Git Contributors**. |
+| **Administrator** | Tout ce que peut faire un contributeur, effectuer des push vers tous les dépôts et créer des organisations. | Le groupe de sécurité **Git Administration**. |
 
-Le dépôt `udfs` est réservé aux administrateurs, car les fonctions définies par l'utilisateur s'exécutent sous l'identité du workflow qui les appelle.
+Modifier le code d'une UDF dans PlaidCloud exige uniquement l'autorisation de modifier l'UDF dans son projet ; PlaidCloud l'enregistre pour vous.
 
 Si vous êtes **Lecteur**, l'onglet **Git** indique jusqu'à trois administrateurs de l'espace de travail à qui vous pouvez demander de vous ajouter à **Git Contributors**.
 

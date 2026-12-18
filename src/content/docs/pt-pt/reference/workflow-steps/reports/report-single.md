@@ -10,14 +10,18 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 
 
-Gera um relatório PDF a partir de um modelo RML (Report Markup Language), preenchido com dados de uma ou mais tabelas do PlaidCloud. Utilize-o para relatórios formais e formatados — faturas, demonstrações financeiras, declarações regulamentares, resumos com a imagem da marca.
+Gera um relatório PDF a partir de um modelo Typst, preenchido com dados de uma ou mais tabelas do PlaidCloud. Utilize-o para relatórios formais e formatados — faturas, demonstrações financeiras, declarações regulamentares, resumos com a imagem da marca.
 
-O modelo RML define o esquema (tamanho da página, tipos de letra, texto fixo, posição das tabelas); as tabelas de entrada fornecem os dados variáveis. Compare com [Reports Batch](/pt-pt/reference/workflow-steps/reports/reports-batch/) quando um modelo tem de produzir muitos relatórios (por exemplo, um por cliente).
+O modelo é uma pasta no repositório Git de relatórios da área de trabalho. Define o esquema (tamanho da página, tipos de letra, texto fixo, posição das tabelas); as tabelas de entrada fornecem os dados variáveis. Compare com [Reports Batch](/pt-pt/reference/workflow-steps/reports/reports-batch/) quando um modelo tem de produzir muitos relatórios (por exemplo, um por cliente).
+
+Escolha um modelo em **Modelo de relatório** no separador **Saída**, ou selecione **Novo modelo…** para começar a partir de um modelo inicial. **Editar modelo** abre o editor, com uma pré-visualização, uma geração de teste e um histórico de versões. Consulte o [Guia do programador de relatórios](/pt-pt/reference/workflow-steps/reports/typst-templates/) para saber como escrever modelos, e [What a Template Receives](/pt-pt/reference/workflow-steps/reports/typst-templates/what-a-template-receives/) para os dados que o passo entrega.
+
+Um modelo, ou um ficheiro que ele lê, que não exista é um aviso, não um erro: o passo gera o que consegue e termina com um aviso que indica o caminho. Um caminho de ficheiro que o modelo constrói durante a execução é substituído da mesma forma. Apenas um caminho que nenhum disco consegue conter, como um nome demasiado longo para um ficheiro, interrompe a geração, tal como um modelo que lê o conteúdo do substituto vazio de um ficheiro de dados como se contivesse dados.
 
 
 ## Nomes lidos pelo modelo
 
-O modelo lê cada origem do separador **Dados do relatório**, e cada constante em **Constantes do relatório (valores fixos)**, pelo respetivo nome. As novas origens chamam-se `new_source`, `new_source_2` e assim sucessivamente, nomes que o modelo consegue ler tal como estão; mude-lhes o nome para indicar o que contêm.
+O modelo lê cada origem do separador **Origem**, e cada constante em **Constantes do relatório (valores fixos)**, pelo respetivo nome. As novas origens chamam-se `new_source`, `new_source_2` e assim sucessivamente, nomes que o modelo consegue ler tal como estão; mude-lhes o nome para indicar o que contêm.
 
 
 ## O que é verificado ao guardar
@@ -32,15 +36,9 @@ Todos os nomes de origens e constantes têm de ser:
 
 ## O que um modelo não consegue executar
 
-Um modelo não consegue executar código, escrever um ficheiro nem ler uma entidade externa. Quando um modelo tem algum destes elementos, o passo produz o relatório sem eles e termina com um aviso que indica o modelo e o que foi omitido: *Report template … rendered without …: a template cannot run code, write a file or read an external entity.*
+Um modelo é desenhado na sua própria pasta privada, pelo que não consegue sair do âmbito do seu relatório: só lê ficheiros do repositório de relatórios da área de trabalho, não consegue escrever um ficheiro e não consegue transferir um pacote. Só carrega o que o PlaidCloud fornece, como o pacote de códigos de barras por trás de `qr` e `barcode`.
 
-- Elementos `plugInFlowable`, `plugInGraphic` e `evalString`.
-- `logConfig`, e os elementos `log`, `debug`, `info`, `warning`, `error` e `critical` que escrevem no seu registo.
-- Um elemento, como uma imagem ou um tipo de letra, cujo ficheiro é indicado dentro de um pacote Python, como `[package]/path`.
-- Um `labelTextFormat` que indica um objeto Python em vez de um formato: as etiquetas do eixo do gráfico utilizam o formato predefinido.
-- Uma entidade externa, que é lida como vazia. As entidades que o próprio modelo declara continuam a ser expandidas.
-
-Remova-os do modelo para eliminar o aviso.
+Um ficheiro que o modelo pede e que não está no repositório, ou um caminho que nenhum disco consegue conter, é um aviso que o indica, e é utilizado um substituto vazio. Consulte [Template Files in Git](/pt-pt/reference/workflow-steps/reports/typst-templates/files-in-git/#importações-imagens-e-ficheiros-de-dados).
 
 
 ## Quando a execução para antes de terminar

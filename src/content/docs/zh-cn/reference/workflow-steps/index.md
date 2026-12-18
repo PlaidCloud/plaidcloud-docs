@@ -37,7 +37,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 ### 通信
 
 - [通知](/zh-cn/reference/workflow-steps/notifications/)——电子邮件、Slack、Teams、短信、Webhook、Twitter、日志
-- [报表](/zh-cn/reference/workflow-steps/reports/)——根据 RML 模板渲染单个或批量 PDF 报表
+- [报表](/zh-cn/reference/workflow-steps/reports/)——根据 Typst 模板渲染单个或批量 PDF 报表
 
 ### 工作流控制
 

@@ -37,7 +37,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 ### 커뮤니케이션
 
 - [알림](/ko/reference/workflow-steps/notifications/) — 이메일, Slack, Teams, SMS, 웹훅, Twitter, 로그
-- [보고서](/ko/reference/workflow-steps/reports/) — RML 템플릿으로 단일 또는 일괄 PDF 보고서를 렌더링합니다
+- [보고서](/ko/reference/workflow-steps/reports/) — Typst 템플릿으로 단일 또는 일괄 PDF 보고서를 렌더링합니다
 
 ### 워크플로 제어
 

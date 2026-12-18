@@ -37,7 +37,7 @@ As etapas de fluxo de trabalho são os blocos de construção da automação do 
 ### Comunicação
 
 - [Notificações](/pt-br/reference/workflow-steps/notifications/) — e-mail, Slack, Teams, SMS, webhook, Twitter, log
-- [Relatórios](/pt-br/reference/workflow-steps/reports/) — renderize relatórios em PDF, individuais ou em lote, a partir de modelos RML
+- [Relatórios](/pt-br/reference/workflow-steps/reports/) — renderize relatórios em PDF, individuais ou em lote, a partir de modelos Typst
 
 ### Controle de fluxo de trabalho
 

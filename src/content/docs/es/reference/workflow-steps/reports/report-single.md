@@ -10,14 +10,18 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 
 
-Genera un informe PDF a partir de una plantilla RML (Report Markup Language), rellenada con datos de una o más tablas de PlaidCloud. Úselo para informes formales y con formato: facturas, estados financieros, presentaciones regulatorias, resúmenes con la imagen de marca.
+Genera un informe PDF a partir de una plantilla Typst, rellenada con datos de una o más tablas de PlaidCloud. Úselo para informes formales y con formato: facturas, estados financieros, presentaciones regulatorias, resúmenes con la imagen de marca.
 
-La plantilla RML define el diseño (tamaño de página, fuentes, texto fijo, ubicación de las tablas); las tablas de entrada aportan los datos variables. Compárelo con [Reports Batch](/es/reference/workflow-steps/reports/reports-batch/) cuando una plantilla deba producir muchos informes (por ejemplo, uno por cliente).
+La plantilla es una carpeta del repositorio Git de informes del espacio de trabajo. Define el diseño (tamaño de página, fuentes, texto fijo, ubicación de las tablas); las tablas de entrada aportan los datos variables. Compárelo con [Reports Batch](/es/reference/workflow-steps/reports/reports-batch/) cuando una plantilla deba producir muchos informes (por ejemplo, uno por cliente).
+
+Elija una plantilla en **Plantilla de informe** en la pestaña **Salida**, o seleccione **Nueva plantilla…** para comenzar desde un modelo inicial. **Editar plantilla** abre el editor, con una vista previa, una representación de prueba y un historial de versiones. Consulte la [Guía del desarrollador de informes](/es/reference/workflow-steps/reports/typst-templates/) para escribir plantillas y [What a Template Receives](/es/reference/workflow-steps/reports/typst-templates/what-a-template-receives/) para ver los datos que entrega el paso.
+
+Una plantilla, o un archivo que esta lee, que no existe es una advertencia, no un error: el paso genera lo que puede y finaliza con una advertencia que nombra la ruta. Una ruta de archivo que la plantilla construye durante la ejecución se sustituye del mismo modo. Solo detiene la generación una ruta que ningún disco puede contener, como un nombre demasiado largo para un archivo, y también una plantilla que lee dentro del marcador vacío de un archivo de datos como si contuviera datos.
 
 
 ## Nombres que lee la plantilla
 
-La plantilla lee cada origen de la pestaña **Datos del informe**, y cada constante de **Constantes del informe (valores fijos)**, por su nombre. Los orígenes nuevos se llaman `new_source`, `new_source_2` y así sucesivamente, y la plantilla puede leerlos tal cual; cámbieles el nombre para indicar qué contienen.
+La plantilla lee cada origen de la pestaña **Origen**, y cada constante de **Constantes del informe (valores fijos)**, por su nombre. Los orígenes nuevos se llaman `new_source`, `new_source_2` y así sucesivamente, y la plantilla puede leerlos tal cual; cámbieles el nombre para indicar qué contienen.
 
 
 ## Qué se comprueba al guardar
@@ -32,15 +36,9 @@ Cada nombre de origen y de constante debe ser:
 
 ## Lo que una plantilla no puede ejecutar
 
-Una plantilla no puede ejecutar código, escribir un archivo ni leer una entidad externa. Cuando una plantilla contiene alguno de estos elementos, el paso genera el informe sin ellos y finaliza con una advertencia que nombra la plantilla y lo que se omitió: *Report template … rendered without …: a template cannot run code, write a file or read an external entity.*
+Una plantilla se genera en su propia carpeta privada, por lo que no puede llegar más allá de su informe: solo lee archivos del repositorio de informes del espacio de trabajo, no puede escribir un archivo y no puede descargar un paquete. Solo se cargan los que incluye PlaidCloud, como el paquete de códigos de barras que hay detrás de `qr` y `barcode`.
 
-- Los elementos `plugInFlowable`, `plugInGraphic` y `evalString`.
-- `logConfig`, y los elementos `log`, `debug`, `info`, `warning`, `error` y `critical` que escriben en su registro.
-- Un elemento, como una imagen o una fuente, cuyo archivo se nombra dentro de un paquete de Python, como `[package]/path`.
-- Un `labelTextFormat` que nombra un objeto de Python en lugar de indicar un formato: las etiquetas de los ejes del gráfico usan el formato predeterminado.
-- Una entidad externa, que se lee como vacía. Las entidades que declara la propia plantilla se siguen expandiendo.
-
-Quítelos de la plantilla para eliminar la advertencia.
+Un archivo que la plantilla pide y que no está en el repositorio, o una ruta que ningún disco puede contener, es una advertencia que lo nombra, y se usa un sustituto vacío. Consulte [Template Files in Git](/es/reference/workflow-steps/reports/typst-templates/files-in-git/#importaciones-imágenes-y-archivos-de-datos).
 
 ## Cuando la ejecución se detiene antes de tiempo
 

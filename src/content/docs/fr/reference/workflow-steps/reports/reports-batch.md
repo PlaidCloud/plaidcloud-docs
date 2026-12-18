@@ -10,14 +10,18 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 
 
-Génère de nombreux rapports PDF à partir d'un seul modèle RML, pilotés par une table de contrôle. Un rapport est produit pour chaque ligne de la table de contrôle, et les valeurs des colonnes de la ligne servent de paramètres à la génération de ce rapport.
+Génère de nombreux rapports PDF à partir d'un seul modèle Typst, pilotés par une table de contrôle. Un rapport est produit pour chaque ligne de la table de contrôle, et les valeurs des colonnes de la ligne servent de paramètres à la génération de ce rapport.
 
 Cas d'usage courants : relevés clients (un PDF par client), états financiers par unité (un PDF par unité opérationnelle), factures (un PDF par commande). Comparez avec [Report Single](/fr/reference/workflow-steps/reports/report-single/) (étape) pour la génération ponctuelle d'un rapport.
+
+Le modèle est un dossier du dépôt Git des rapports de l'espace de travail. Choisissez-en un sous **Modèle de rapport** dans l'onglet **Sortie**, ou sélectionnez **Nouveau modèle…** pour partir d'un modèle de départ. **Modifier le modèle** ouvre l'éditeur, où **Rechercher une ligne** et le sélecteur de ligne permettent de prévisualiser n'importe quelle ligne du lot. Consultez le [Guide du développeur de rapports](/fr/reference/workflow-steps/reports/typst-templates/) pour rédiger des modèles et [What a Template Receives](/fr/reference/workflow-steps/reports/typst-templates/what-a-template-receives/#un-rapport-pour-chaque-ligne-du-lot) pour savoir comment une ligne du lot parvient au modèle.
+
+Un modèle, ou un fichier qu'il lit, qui est introuvable donne un avertissement, et non une erreur : chaque ligne produit ce qu'elle peut, et l'étape se termine avec un avertissement qui nomme le chemin. Un chemin de fichier que le modèle construit pendant son exécution est remplacé de la même façon. Seul un chemin qu'aucun disque ne peut contenir, comme un nom trop long pour un fichier, interrompt le rendu, tout comme un modèle qui lit à l'intérieur du substitut vide d'un fichier de données comme s'il contenait des données.
 
 
 ## Noms lus par le modèle
 
-Le modèle lit chaque source de l'onglet **Données du rapport**, et chaque colonne cible du mappage **Source de données des valeurs d'enregistrement du lot**, par son nom. Il n'y a pas de section de constantes : chaque ligne du lot fournit au modèle les valeurs de son rapport. Les nouvelles sources se nomment `new_source`, `new_source_2`, etc., et le modèle peut les lire telles quelles.
+Le modèle lit chaque source de l'onglet **Colonnes**, et chaque colonne cible du mappage **Source de données des valeurs d'enregistrement du lot** de l'onglet **Source**, par son nom. Il n'y a pas de section de constantes : chaque ligne du lot fournit au modèle les valeurs de son rapport. Les nouvelles sources se nomment `new_source`, `new_source_2`, etc., et le modèle peut les lire telles quelles.
 
 
 ## Contrôles effectués à l'enregistrement
@@ -28,7 +32,7 @@ Si vous enregistrez avec une table source de lot choisie mais un mappage de lot 
 
 ## Ce qu'un modèle ne peut pas exécuter
 
-Un modèle ne peut pas exécuter de code, écrire un fichier ni lire une entité externe : l'étape omet ces éléments et se termine avec un avertissement, comme pour [Report Single](/fr/reference/workflow-steps/reports/report-single/#ce-quun-modèle-ne-peut-pas-exécuter) (étape).
+Un modèle lit uniquement des fichiers du dépôt des rapports de l'espace de travail, ne peut pas écrire de fichier et ne peut pas télécharger de paquet, comme pour [Report Single](/fr/reference/workflow-steps/reports/report-single/#ce-quun-modèle-ne-peut-pas-exécuter) (étape).
 
 
 ## Table de lot vide

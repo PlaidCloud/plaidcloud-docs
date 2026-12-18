@@ -10,14 +10,18 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 
 
-Genera muchos informes PDF a partir de una única plantilla RML, controlados por una tabla de control. Se produce un informe por cada fila de la tabla de control, y los valores de las columnas de cada fila se usan como parámetros al generar ese informe.
+Genera muchos informes PDF a partir de una única plantilla Typst, controlados por una tabla de control. Se produce un informe por cada fila de la tabla de control, y los valores de las columnas de cada fila se usan como parámetros al generar ese informe.
 
 Uso habitual: estados de cuenta de clientes (un PDF por cliente), estados financieros por unidad (un PDF por unidad de negocio), facturas (un PDF por pedido). Compárelo con [Report Single](/es/reference/workflow-steps/reports/report-single/) para la generación de informes puntuales.
+
+La plantilla es una carpeta del repositorio Git de informes del espacio de trabajo. Elija una en **Plantilla de informe** en la pestaña **Salida**, o seleccione **Nueva plantilla…** para comenzar desde un modelo inicial. **Editar plantilla** abre el editor, donde **Buscar fila** y el selector de filas permiten previsualizar cualquier fila del lote. Consulte la [Guía del desarrollador de informes](/es/reference/workflow-steps/reports/typst-templates/) para escribir plantillas y [What a Template Receives](/es/reference/workflow-steps/reports/typst-templates/what-a-template-receives/#un-informe-por-cada-fila-del-lote) para ver cómo llega una fila del lote a la plantilla.
+
+Una plantilla, o un archivo que esta lee, que no existe es una advertencia, no un error: cada fila genera lo que puede y el paso finaliza con una advertencia que nombra la ruta. Una ruta de archivo que la plantilla construye durante la ejecución se sustituye del mismo modo. Solo detiene la generación una ruta que ningún disco puede contener, como un nombre demasiado largo para un archivo, y también una plantilla que lee dentro del marcador vacío de un archivo de datos como si contuviera datos.
 
 
 ## Nombres que lee la plantilla
 
-La plantilla lee cada origen de la pestaña **Datos del informe**, y cada columna de destino de la asignación de **Origen de datos de valores de registro por lotes**, por su nombre. No hay sección de constantes: cada fila del lote aporta a la plantilla los valores de su informe. Los orígenes nuevos se llaman `new_source`, `new_source_2` y así sucesivamente, y la plantilla puede leerlos tal cual.
+La plantilla lee cada origen de la pestaña **Columnas**, y cada columna de destino de la asignación de **Origen de datos de valores de registro por lotes** de la pestaña **Origen**, por su nombre. No hay sección de constantes: cada fila del lote aporta a la plantilla los valores de su informe. Los orígenes nuevos se llaman `new_source`, `new_source_2` y así sucesivamente, y la plantilla puede leerlos tal cual.
 
 
 ## Qué se comprueba al guardar
@@ -29,7 +33,7 @@ Si guarda con una tabla de origen del lote elegida pero con la asignación del l
 
 ## Lo que una plantilla no puede ejecutar
 
-Una plantilla no puede ejecutar código, escribir un archivo ni leer una entidad externa: el paso omite esas partes y finaliza con una advertencia, como en [Report Single](/es/reference/workflow-steps/reports/report-single/#lo-que-una-plantilla-no-puede-ejecutar).
+Una plantilla solo lee archivos del repositorio de informes del espacio de trabajo, no puede escribir un archivo y no puede descargar un paquete, como en [Report Single](/es/reference/workflow-steps/reports/report-single/#lo-que-una-plantilla-no-puede-ejecutar).
 
 
 ## Tabla de lote vacía

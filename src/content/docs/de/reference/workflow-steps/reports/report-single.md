@@ -10,14 +10,18 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 
 
-Rendert einen PDF-Bericht aus einer RML-Vorlage (Report Markup Language), gefüllt mit Daten aus einer oder mehreren PlaidCloud-Tabellen. Verwenden Sie ihn für formelle, formatierte Berichte – Rechnungen, Finanzberichte, behördliche Meldungen, Zusammenfassungen im Corporate Design.
+Rendert einen PDF-Bericht aus einer Typst-Vorlage, gefüllt mit Daten aus einer oder mehreren PlaidCloud-Tabellen. Verwenden Sie ihn für formelle, formatierte Berichte – Rechnungen, Finanzberichte, behördliche Meldungen, Zusammenfassungen im Corporate Design.
 
-Die RML-Vorlage definiert das Layout (Seitengröße, Schriftarten, fester Text, Platzierung von Tabellen); die Eingabetabellen liefern die variablen Daten. Vergleichen Sie mit [Reports Batch](/de/reference/workflow-steps/reports/reports-batch/), wenn eine Vorlage viele Berichte erzeugen soll (z. B. einen pro Kunde).
+Die Vorlage ist ein Ordner im Reports-Git-Repository des Workspace. Sie definiert das Layout (Seitengröße, Schriftarten, fester Text, Platzierung von Tabellen); die Eingabetabellen liefern die variablen Daten. Vergleichen Sie mit [Reports Batch](/de/reference/workflow-steps/reports/reports-batch/), wenn eine Vorlage viele Berichte erzeugen soll (zum Beispiel einen pro Kunde).
+
+Wählen Sie auf der Registerkarte **Ausgabe** unter **Berichtsvorlage** eine Vorlage aus, oder wählen Sie **Neue Vorlage…**, um mit einer Starter-Vorlage zu beginnen. **Vorlage bearbeiten** öffnet den Editor mit Vorschau, Testrendering und Versionsverlauf. Wie Sie Vorlagen schreiben, steht im [Report Developer Guide](/de/reference/workflow-steps/reports/typst-templates/), und welche Daten der Schritt übergibt, in [What a Template Receives](/de/reference/workflow-steps/reports/typst-templates/what-a-template-receives/).
+
+Eine Vorlage oder eine Datei, die sie liest, die nicht vorhanden ist, löst eine Warnung aus, keinen Fehler: Der Schritt rendert, was er kann, und endet mit einer Warnung, die den Pfad nennt. Ein Dateipfad, den die Vorlage erst während des Renderns bildet, wird auf dieselbe Weise ersetzt. Nur ein Pfad, den kein Datenträger aufnehmen kann, etwa ein zu langer Dateiname, bricht das Rendern ab, ebenso eine Vorlage, die im leeren Platzhalter einer Datendatei liest, als enthielte er Daten.
 
 
 ## Namen, die die Vorlage liest
 
-Die Vorlage liest jede Quelle auf der Registerkarte **Berichtsdaten** und jede Konstante unter **Berichtskonstanten (feste Werte)** über ihren Namen. Neue Quellen heißen `new_source`, `new_source_2` usw.; die Vorlage kann sie unverändert lesen. Benennen Sie sie um, damit der Name ihren Inhalt beschreibt.
+Die Vorlage liest jede Quelle auf der Registerkarte **Quelle** und jede Konstante unter **Berichtskonstanten (feste Werte)** über ihren Namen. Neue Quellen heißen `new_source`, `new_source_2` usw.; die Vorlage kann sie unverändert lesen. Benennen Sie sie um, damit der Name ihren Inhalt beschreibt.
 
 
 ## Was beim Speichern geprüft wird
@@ -32,15 +36,9 @@ Jeder Quell- und Konstantenname muss:
 
 ## Was eine Vorlage nicht ausführen kann
 
-Eine Vorlage kann weder Code ausführen noch eine Datei schreiben noch eine externe Entität lesen. Enthält eine Vorlage etwas davon, rendert der Schritt den Bericht ohne diese Teile und endet mit einer Warnung, die die Vorlage und das Weggelassene nennt: *Report template … rendered without …: a template cannot run code, write a file or read an external entity.*
+Eine Vorlage wird in einem eigenen privaten Ordner gezeichnet und kann daher nicht über ihren Bericht hinausgreifen: Sie liest nur Dateien im Reports-Repository des Workspace, kann keine Datei schreiben und kein Paket herunterladen. Geladen wird nur, was PlaidCloud mitliefert, etwa das Barcode-Paket hinter `qr` und `barcode`.
 
-- `plugInFlowable`-, `plugInGraphic`- und `evalString`-Elemente.
-- `logConfig` sowie die Elemente `log`, `debug`, `info`, `warning`, `error` und `critical`, die in dessen Protokoll schreiben.
-- Ein Element, etwa ein Bild oder eine Schriftart, dessen Datei innerhalb eines Python-Pakets benannt ist, als `[package]/path`.
-- Ein `labelTextFormat`, das ein Python-Objekt nennt, statt ein Format anzugeben: Die Achsenbeschriftungen des Diagramms verwenden das Standardformat.
-- Eine externe Entität, die als leer gelesen wird. Entitäten, die die Vorlage selbst deklariert, werden weiterhin aufgelöst.
-
-Entfernen Sie sie aus der Vorlage, um die Warnung zu beseitigen.
+Eine Datei, die die Vorlage anfordert und die nicht im Repository liegt, oder ein Pfad, den kein Datenträger aufnehmen kann, löst eine Warnung aus, die ihn nennt, und es wird ein leerer Platzhalter verwendet. Siehe [Template Files in Git](/de/reference/workflow-steps/reports/typst-templates/files-in-git/#importe-bilder-und-datendateien).
 
 
 ## Wenn die Ausführung vorzeitig endet

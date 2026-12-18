@@ -37,10 +37,10 @@ PlaidCloud Git 是内置于工作区的私有 Git 服务。每个工作区都有
 | 角色 | 可执行的操作 | 授予方式 |
 |---|---|---|
 | **查看者** | 查看和克隆共享存储库。 | 每位成员默认拥有。 |
-| **Contributor** | 具备读取的全部权限，并可推送到 `apps` 存储库，[Panel](/zh-cn/guides/panel-apps/deploy-from-git/) 和 [Dash](/zh-cn/guides/dash-apps/deploy-from-git/) 应用代码存放在该存储库中。 | **Git Contributors** 安全组。 |
-| **Administrator** | 具备 Contributor 的全部权限，并可推送到所有存储库（包括 `udfs`），以及创建组织。 | **Git Administration** 安全组。 |
+| **Contributor** | 具备读取的全部权限，并可推送到 `apps`、`udfs` 和 `reports` 存储库。[Panel](/zh-cn/guides/panel-apps/deploy-from-git/) 和 [Dash](/zh-cn/guides/dash-apps/deploy-from-git/) 应用代码存放在 `apps` 中。 | **Git Contributors** 安全组。 |
+| **Administrator** | 具备 Contributor 的全部权限，并可推送到所有存储库以及创建组织。 | **Git Administration** 安全组。 |
 
-`udfs` 存储库仅限管理员访问，因为用户定义函数以调用它们的工作流的身份运行。
+在 PlaidCloud 中编辑 UDF 的代码只需要更改该 UDF 所在项目中 UDF 的权限；PlaidCloud 会替您提交。
 
 如果您是 **查看者**，**Git** 选项卡会列出最多三位工作区管理员，您可以请他们将您添加到 **Git Contributors**。
 

@@ -10,14 +10,18 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 
 
-Renderuje wiele raportów PDF z jednego szablonu RML, sterowanych tabelą kontrolną. Dla każdego wiersza tabeli kontrolnej powstaje jeden raport, a wartości kolumn tego wiersza są używane jako parametry jego renderowania.
+Renderuje wiele raportów PDF z jednego szablonu Typst, sterowanych tabelą kontrolną. Dla każdego wiersza tabeli kontrolnej powstaje jeden raport, a wartości kolumn tego wiersza są używane jako parametry jego renderowania.
 
 Typowe zastosowania: wyciągi klientów (jeden PDF na klienta), sprawozdania finansowe jednostek (jeden PDF na jednostkę biznesową), faktury (jeden PDF na zamówienie). Porównaj z [Report Single](/pl/reference/workflow-steps/reports/report-single/) do jednorazowego generowania raportów.
+
+Szablon jest folderem w repozytorium Git raportów obszaru roboczego. Wybierz go w polu **Szablon raportu** na karcie **Dane wyjściowe** albo wybierz **Nowy szablon…**, aby zacząć od szablonu startowego. **Edycja szablonu** otwiera edytor, w którym **Znajdź wiersz** i selektor wierszy pokazują podgląd dowolnego wiersza partii. Zasady pisania szablonów opisuje [Przewodnik dla twórców raportów](/pl/reference/workflow-steps/reports/typst-templates/), a to, jak wiersz partii trafia do szablonu — [What a Template Receives](/pl/reference/workflow-steps/reports/typst-templates/what-a-template-receives/#jeden-raport-dla-każdego-wiersza-partii).
+
+Brak szablonu lub pliku, który szablon odczytuje, jest ostrzeżeniem, a nie błędem: każdy wiersz renderuje to, co może, a krok kończy się ostrzeżeniem wskazującym ścieżkę. Ścieżka pliku budowana przez szablon w trakcie działania jest zastępowana w ten sam sposób. Renderowanie przerywa tylko ścieżka, której żaden dysk nie może przechowywać, na przykład zbyt długa nazwa pliku, a także szablon, który czyta zawartość pustego zastępnika pliku danych tak, jakby zawierał dane.
 
 
 ## Nazwy odczytywane przez szablon
 
-Szablon odczytuje według nazwy każde źródło na karcie **Dane raportu** oraz każdą kolumnę docelową mapowania **Źródło danych wartości rekordów partii**. Nie ma sekcji stałych: każdy wiersz partii dostarcza szablonowi wartości dla swojego raportu. Nowe źródła mają nazwy `new_source`, `new_source_2` itd., które szablon może odczytać bez zmian.
+Szablon odczytuje według nazwy każde źródło na karcie **Kolumny** oraz każdą kolumnę docelową mapowania **Źródło danych wartości rekordów partii** na karcie **Źródło**. Nie ma sekcji stałych: każdy wiersz partii dostarcza szablonowi wartości dla swojego raportu. Nowe źródła mają nazwy `new_source`, `new_source_2` itd., które szablon może odczytać bez zmian.
 
 
 ## Co jest sprawdzane przy zapisie
@@ -29,7 +33,7 @@ Zapis z wybraną tabelą źródłową partii, ale pustym mapowaniem partii, wype
 
 ## Czego szablon nie może uruchomić
 
-Szablon nie może uruchamiać kodu, zapisywać plików ani odczytywać zewnętrznych encji: krok pomija te części i kończy się ostrzeżeniem, tak jak w [Report Single](/pl/reference/workflow-steps/reports/report-single/#czego-szablon-nie-może-uruchomić).
+Szablon odczytuje tylko pliki z repozytorium raportów obszaru roboczego, nie może zapisać pliku i nie może pobrać pakietu, tak jak w [Report Single](/pl/reference/workflow-steps/reports/report-single/#czego-szablon-nie-może-uruchomić).
 
 
 ## Pusta tabela partii

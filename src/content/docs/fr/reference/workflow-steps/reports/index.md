@@ -1,16 +1,20 @@
 ---
 title: Étapes de rapport
-description: Étapes de workflow qui génèrent des rapports PDF mis en forme à partir de modèles RML et de données tabulaires.
+description: Étapes de workflow qui génèrent des rapports PDF mis en forme à partir de modèles Typst et de données tabulaires.
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/reports/index.md
 ---
 
-Étapes de workflow qui génèrent des rapports PDF mis en forme à partir de modèles RML et de données tabulaires.
+Étapes de workflow qui génèrent des rapports PDF mis en forme à partir de modèles Typst et de données tabulaires. Un modèle est un dossier du dépôt Git des rapports de votre espace de travail, rédigé et prévisualisé dans l'éditeur de modèles.
 
 ## Étapes
 
 - [Report Single](/fr/reference/workflow-steps/reports/report-single/) (étape)
 - [Reports Batch](/fr/reference/workflow-steps/reports/reports-batch/) (étape)
 - [Rapport : macro empaquetée](/fr/reference/workflow-steps/reports/report-packaged-macro/)
+
+## Rédiger des modèles
+
+- [Guide du développeur de rapports](/fr/reference/workflow-steps/reports/typst-templates/) : l'éditeur, ce que reçoit un modèle, les fichiers dans Git, le thème de l'espace de travail, la bibliothèque de rapports, les polices et les limites, et un livre de recettes.
 
 ## Blocs de construction de rapport
 

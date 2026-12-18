@@ -37,7 +37,7 @@ Les étapes de workflow sont les éléments de base de l'automatisation PlaidClo
 ### Communication
 
 - [Notifications](/fr/reference/workflow-steps/notifications/) : e-mail, Slack, Teams, SMS, webhook, Twitter, journal
-- [Rapports](/fr/reference/workflow-steps/reports/) : produisez des rapports PDF uniques ou par lots à partir de modèles RML
+- [Rapports](/fr/reference/workflow-steps/reports/) : produisez des rapports PDF uniques ou par lots à partir de modèles Typst
 
 ### Contrôle du workflow
 

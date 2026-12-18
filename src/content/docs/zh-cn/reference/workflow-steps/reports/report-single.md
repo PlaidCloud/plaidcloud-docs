@@ -10,14 +10,18 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 
 
-根据 RML（Report Markup Language）模板渲染 PDF 报表，并用一个或多个 PlaidCloud 表中的数据填充。适用于正式、格式化的报表，例如发票、财务报表、监管申报文件和品牌化摘要。
+根据 Typst 模板渲染 PDF 报表，并用一个或多个 PlaidCloud 表中的数据填充。适用于正式、格式化的报表，例如发票、财务报表、监管申报文件和品牌化摘要。
 
-RML 模板定义布局（页面大小、字体、固定文本、表的位置），输入表提供可变数据。如果一个模板需要生成多份报表（例如每个客户一份），请参阅 [Reports Batch 步骤](/zh-cn/reference/workflow-steps/reports/reports-batch/)。
+模板是工作区报表 Git 仓库中的一个文件夹，定义布局（页面大小、字体、固定文本、表的位置），输入表提供可变数据。如果一个模板需要生成多份报表（例如每个客户一份），请参阅 [Reports Batch 步骤](/zh-cn/reference/workflow-steps/reports/reports-batch/)。
+
+在**输出**选项卡的**报表模板**下选择模板，或选择**新建模板…** 从起始模板开始。**编辑模板**会打开编辑器，其中有预览、测试渲染和版本历史记录。编写模板请参阅[报表开发者指南](/zh-cn/reference/workflow-steps/reports/typst-templates/)，步骤传递给模板的数据请参阅 [What a Template Receives](/zh-cn/reference/workflow-steps/reports/typst-templates/what-a-template-receives/)。
+
+找不到模板，或找不到模板所读取的文件，只会产生警告，而不会报错：步骤会尽可能渲染，并以指明路径的警告结束。模板在运行时构建的文件路径会以同样方式用替代内容代替。只有任何磁盘都无法容纳的路径（例如对文件来说过长的名称）才会中止渲染，模板把数据文件的空替代内容当作含有数据来读取时也会如此。
 
 
 ## 模板读取的名称
 
-模板通过名称读取**报表数据**选项卡上的每个源，以及**报表常量（固定值）** 下的每个常量。新源会命名为 `new_source`、`new_source_2` 等，模板可以直接读取这些名称；请将其重命名为能说明其内容的名称。
+模板通过名称读取**源**选项卡上的每个源，以及**报表常量（固定值）** 下的每个常量。新源会命名为 `new_source`、`new_source_2` 等，模板可以直接读取这些名称；请将其重命名为能说明其内容的名称。
 
 
 ## 保存时的检查
@@ -31,15 +35,9 @@ RML 模板定义布局（页面大小、字体、固定文本、表的位置）�
 
 ## 模板无法运行的内容
 
-模板无法运行代码、写入文件或读取外部实体。当模板包含其中任何一项时，步骤会在渲染报表时略去这些内容，并以警告结束，警告会指出模板以及被略去的内容：*Report template … rendered without …: a template cannot run code, write a file or read an external entity.*
+模板在自己的私有文件夹中绘制，因此无法越出其报表的范围：只能读取工作区报表仓库中的文件，不能写入文件，也不能下载软件包。只有 PlaidCloud 随附的内容才会加载，例如 `qr` 和 `barcode` 背后的条码包。
 
-- `plugInFlowable`、`plugInGraphic` 和 `evalString` 元素。
-- `logConfig`，以及写入其日志的 `log`、`debug`、`info`、`warning`、`error` 和 `critical` 元素。
-- 文件名指定在 Python 包内部的元素（例如图像或字体），写法为 `[package]/path`。
-- 指定 Python 对象而不是给出格式的 `labelTextFormat`：图表的坐标轴标签会使用默认格式。
-- 外部实体，其读取结果为空。模板自己声明的实体仍会展开。
-
-从模板中删除它们即可清除警告。
+模板所请求的文件若不在仓库中，或路径无法存在于任何磁盘上，则会产生指明该路径的警告，并使用空的替代内容。请参阅 [Template Files in Git](/zh-cn/reference/workflow-steps/reports/typst-templates/files-in-git/#导入图像和数据文件)。
 
 
 ## 运行提前停止时

@@ -1,16 +1,20 @@
 ---
 title: Kroki raportów
-description: Kroki przepływu pracy, które renderują sformatowane raporty PDF na podstawie szablonów RML i danych tabelarycznych.
+description: Kroki przepływu pracy, które renderują sformatowane raporty PDF na podstawie szablonów Typst i danych tabelarycznych.
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/reports/index.md
 ---
 
-Kroki przepływu pracy, które renderują sformatowane raporty PDF na podstawie szablonów RML i danych tabelarycznych.
+Kroki przepływu pracy, które renderują sformatowane raporty PDF na podstawie szablonów Typst i danych tabelarycznych. Szablon jest folderem w repozytorium Git raportów Twojego obszaru roboczego, pisanym i podglądanym w edytorze szablonów.
 
 ## Kroki
 
 - [Report Single](/pl/reference/workflow-steps/reports/report-single/)
 - [Reports Batch](/pl/reference/workflow-steps/reports/reports-batch/)
 - [Raport: makro pakietowe](/pl/reference/workflow-steps/reports/report-packaged-macro/)
+
+## Pisanie szablonów
+
+- [Przewodnik dla twórców raportów](/pl/reference/workflow-steps/reports/typst-templates/) — edytor, dane, które otrzymuje szablon, pliki w Git, motyw obszaru roboczego, biblioteka raportów, czcionki i limity oraz książka kucharska.
 
 ## Elementy składowe raportu
 
