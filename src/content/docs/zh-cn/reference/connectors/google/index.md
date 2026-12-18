@@ -4,7 +4,7 @@ description: 将 PlaidCloud 连接到 Google 服务，包括用于分析的 BigQ
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/connectors/google/index.md
 ---
 
-PlaidCloud 通过 Google Cloud 服务账号（BigQuery）和 OAuth（Google 表格）连接到 Google 服务。每个连接器对应一个特定的 Google 产品系列。
+PlaidCloud 通过 Google Cloud 服务账号或 Google 登录（BigQuery）和 OAuth（Google 表格）连接到 Google 服务。每个连接器对应一个特定的 Google 产品系列。
 
 ## 提供商
 

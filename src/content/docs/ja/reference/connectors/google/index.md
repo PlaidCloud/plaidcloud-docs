@@ -4,7 +4,7 @@ description: PlaidCloudをBigQuery（分析用）やGoogleスプレッドシー�
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/connectors/google/index.md
 ---
 
-PlaidCloudは、Google Cloudサービスアカウント（BigQuery）とOAuth（Googleスプレッドシート）を介してGoogleサービスに接続します。各コネクターは、Google製品ファミリーのうち特定の製品を対象としています。
+PlaidCloudは、Google CloudサービスアカウントまたはGoogleサインイン（BigQuery）とOAuth（Googleスプレッドシート）を介してGoogleサービスに接続します。各コネクターは、Google製品ファミリーのうち特定の製品を対象としています。
 
 ## プロバイダー
 

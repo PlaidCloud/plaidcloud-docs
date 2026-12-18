@@ -3,7 +3,7 @@ title: Google Service Connections
 description: Connect PlaidCloud to Google services including BigQuery for analytics and Google Sheets for spreadsheet integration.
 ---
 
-PlaidCloud connects to Google services via Google Cloud service accounts (BigQuery) and OAuth (Google Sheets). Each connector targets a specific Google product family.
+PlaidCloud connects to Google services via Google Cloud service accounts or a Google sign-in (BigQuery) and OAuth (Google Sheets). Each connector targets a specific Google product family.
 
 ## Providers
 

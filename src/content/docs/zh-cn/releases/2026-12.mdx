@@ -73,6 +73,10 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 - **Databricks 连接以每个人的身份登录、读取 Unity Catalog 标签，并适用于任何目录。** 选择**使用 Databricks 登录 (U2M)** 作为其**身份验证**。在 PlaidCloud 中操作的人以其自己的 Databricks 权限连接，而工作流、步骤、UDF 和作业则以随连接保存的可选服务主体连接。**断开连接**会忘记您自己的登录，**为所有人断开连接**会忘记所有人的登录。请参阅 [Databricks 连接](/zh-cn/guides/connections/databricks/)。
   - **Unity Catalog 标签会作为说明导入。** **导入：外部数据库表**每次运行时，都会将表列出时读取到的标签写为表及其列的说明。自标签上次写入后被人编辑过的说明会保持原样。
   - **没有目录的连接会使用其 Databricks 会话打开时所在的目录**，包括 `hive_metastore`，在其上推送会逐行运行，步骤会说明原因。
+- **BigQuery 连接可以使用 Google 登录、为导入的列指定 BigQuery 的类型，并显示每个作业的成本。** 请参阅 [BigQuery 连接](/zh-cn/guides/connections/bigquery/)。
+  - **使用 Google 登录。** 选择它作为连接的**身份验证**，而不是粘贴服务账号密钥。连接的所有者或工作区管理员登录一次，之后每个成员和计划工作流都使用该账号，因此请使用专用的最小权限 Google 账号。登录过期时，会提示所有者编辑连接并重新登录。
+  - **导入和导出。** **导入：SQL** 的每一列类型取自 BigQuery 自身的类型，包括 `BIGNUMERIC`、`INTERVAL`、`JSON`、`STRUCT` 和 `ARRAY`，并通过 BigQuery 更快的 Storage Read API 读取结果，失败时会回退到较慢的读取方式并给出警告。查询预览会说明 BigQuery 估计该查询读取的字节数。
+  - **查看成本。** 工作流通过该连接运行的每个 BigQuery 作业都带有 `plaid_workspace`、`plaid_project` 和 `plaid_step` 标签，步骤日志会显示每个作业的统计信息，例如查询的计费字节数。
 - **仪表板可以读取 Databricks 指标视图。** 基于 Unity Catalog 指标视图的数据集会将其度量显示为指标。请参阅 [Databricks 指标视图](/zh-cn/guides/dashboards/example-metrics/#databricks-指标视图)。
 - **可以调整步骤表单各部分的大小。** 当设置位于一个主表或编辑器上方时，二者之间的分隔条可以拖动，给任一方更多空间，双击则恢复默认。您设置的大小会保存在此浏览器中。它适用于**常规**选项卡、源筛选器位于结果筛选器上方的**筛选器**选项卡、Allocation Split 步骤的**驱动筛选器**、Table Inner Join、Table Outer Join、Table Anti Join 和 Table Lookup 步骤的**输出**选项卡，以及“提取 SQL”、“TM1：查询多维数据集”和 User Defined Transform 等步骤的**源**选项卡。请参阅[调整步骤各部分的大小](/zh-cn/guides/workflows/workflow-explorer/#调整步骤各部分的大小)。
 - **将另一个项目的变量复制到表中。** 从步骤面板添加的 Import Project Variables 步骤会将与您的项目共享数据的项目的项目变量复制到一个表中，每个变量一行，包含其值、数据类型和上次设置的时间。只会复制源项目向探索者显示的变量，步骤会说明它略过了多少个。请参阅 [Import Project Variables](/zh-cn/reference/workflow-steps/import/import-project-variables/)。
@@ -144,6 +148,10 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## 已修复
 
+- **读取源失败或值被拒绝时，导出到 BigQuery 不再删除或清空目标表。** 使用**删除、创建后追加**或**创建后追加**时，源读取失败，或 BigQuery 列无法容纳某个值，会使目标表被删除或创建为空表。现在只有在所有行都准备就绪后才会更改该表，被拒绝的值会使步骤失败并指明其列。
+- **将双精度、货币、微整数、序列、大序列、JSON 和时间间隔列导出到 BigQuery 时，会创建匹配的列。** 它们以前被创建为 `STRING`。**JSON** 列现在以 `JSON` 到达，而不是包在 `b'...'` 中的文本。
+- **将有 10 位小数的数值或十进制数列导出到 BigQuery 可以正常工作。** 该列以前被创建为只能容纳 9 位小数的 `NUMERIC`，带第 10 位小数的值会使导出失败。没有大小的**十进制数**过去被创建为 `STRING`。没有大小的**数值**或**十进制数**现在创建为 `BIGNUMERIC`。
+- **将存储为 0 和 1 的布尔值列以及时间列导出到 BigQuery 可以正常工作。** 导出以前会拒绝这两种列。
 - **Data Foundation 从 QuickBooks Online 加载以及导入公司偏好设置不再失败。** QuickBooks 拒绝对该单条记录排序，导致读取在财务日历处终止了加载。现在读取公司偏好设置和公司信息时不再使用排序。
 - **维度编辑器中的值单元格不再只保留您键入的文本的开头数字。** 诸如 `12 kg` 或 `1,5` 之类的文本以前会被存储为 12 或 1，现在会被拒绝。
 - **将项目归档还原到其他仓库引擎时会保留其视图。** 视图的 SQL 是为归档来源的引擎（例如 Databend）编写的，在另一种引擎（例如 StarRocks）上会未被创建。现在还原会针对目标引擎翻译每个视图的 SQL，并在需要猜测的地方发出警告。

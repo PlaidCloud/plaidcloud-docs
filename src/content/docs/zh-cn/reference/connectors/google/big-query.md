@@ -35,6 +35,10 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 | 字段 | 必填 | 说明 |
 |---|---|---|
-| 服务账号密钥（JSON） | 是 | 粘贴可读取该数据集的 Google 服务账号的完整 JSON 密钥文件。仅当需要向数据集写入时才授予其写入权限。密钥为只写：编辑时留空可保留已保存的密钥。 |
+| 身份验证 | 是 | **服务账号密钥**（默认）或**使用 Google 登录**。 |
+| 服务账号密钥（JSON） | 是，使用**服务账号密钥**时 | 粘贴可读取该数据集的 Google 服务账号的完整 JSON 密钥文件。仅当需要向数据集写入时才授予其写入权限。密钥为只写：编辑时留空可保留已保存的密钥。 |
+| 登录状态 | | 使用**使用 Google 登录**时，显示当前登录的账号。**使用 Google 登录**和**退出登录**是其下方的按钮。 |
 
-该连接仅使用您提供的服务账号密钥进行身份验证。[导入 SQL](/zh-cn/reference/workflow-steps/import/import-sql/) 步骤通过此连接读取 BigQuery，[Export External Database Tables](/zh-cn/reference/workflow-steps/export/export-external-tables/) 步骤则通过 BigQuery 加载作业向其写入。
+使用**使用 Google 登录**时，每个成员和计划工作流都使用同一个 Google 账号的登录。有关登录、该账号的含义以及导入和导出类型，请参阅 [BigQuery 连接](/zh-cn/guides/connections/bigquery/)。
+
+该连接仅使用您提供的密钥或登录进行身份验证。[导入：SQL](/zh-cn/reference/workflow-steps/import/import-sql/) 步骤通过此连接读取 BigQuery，[导出：外部数据库表](/zh-cn/reference/workflow-steps/export/export-external-tables/) 步骤则通过 BigQuery 加载作业向其写入。

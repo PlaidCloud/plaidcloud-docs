@@ -4,7 +4,7 @@ description: Połącz PlaidCloud z usługami Google, w tym BigQuery do analityki
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/connectors/google/index.md
 ---
 
-PlaidCloud łączy się z usługami Google za pomocą kont usługi Google Cloud (BigQuery) i OAuth (Arkusze Google). Każdy konektor obsługuje jedną rodzinę produktów Google.
+PlaidCloud łączy się z usługami Google za pomocą kont usługi Google Cloud lub logowania przez Google (BigQuery) i OAuth (Arkusze Google). Każdy konektor obsługuje jedną rodzinę produktów Google.
 
 ## Dostawcy
 

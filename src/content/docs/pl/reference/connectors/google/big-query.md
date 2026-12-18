@@ -35,6 +35,10 @@ Te pola są widoczne podczas tworzenia lub edytowania tego połączenia. To, kt�
 
 | Pole | Wymagane | Opis |
 |---|---|---|
-| Klucz konta usługi (JSON) | Tak | Wklej cały plik klucza JSON konta usługi Google, które może odczytywać zbiór danych. Nadaj mu uprawnienia do zapisu tylko wtedy, gdy chcesz zapisywać w zbiorze danych. Klucz jest tylko do zapisu: podczas edycji pozostaw pole puste, aby zachować zapisany klucz. |
+| Uwierzytelnianie | Tak | **Klucz konta usługi** (domyślnie) lub **Zaloguj się przez Google**. |
+| Klucz konta usługi (JSON) | Tak, przy **Klucz konta usługi** | Wklej cały plik klucza JSON konta usługi Google, które może odczytywać zbiór danych. Nadaj mu uprawnienia do zapisu tylko wtedy, gdy chcesz zapisywać w zbiorze danych. Klucz jest tylko do zapisu: podczas edycji pozostaw pole puste, aby zachować zapisany klucz. |
+| Stan logowania | | Przy **Zaloguj się przez Google** pokazuje, kto jest zalogowany. Pod nim są przyciski **Zaloguj się przez Google** i **Wyloguj się**. |
 
-Połączenie uwierzytelnia się wyłącznie za pomocą podanego klucza konta usługi. Krok [Importuj SQL](/pl/reference/workflow-steps/import/import-sql/) odczytuje dane z BigQuery przez to połączenie, a krok [Export External Database Tables](/pl/reference/workflow-steps/export/export-external-tables/) zapisuje do niego za pomocą zadania ładowania BigQuery.
+Przy **Zaloguj się przez Google** logowanie jednego konta Google jest używane przez każdego członka i każdy zaplanowany przepływ pracy. Zobacz [Połączenie BigQuery](/pl/guides/connections/bigquery/), aby dowiedzieć się o logowaniu, znaczeniu konta oraz typach importu i eksportu.
+
+Połączenie uwierzytelnia się wyłącznie za pomocą podanego klucza lub logowania. Krok [Import: SQL](/pl/reference/workflow-steps/import/import-sql/) odczytuje dane z BigQuery przez to połączenie, a krok [Eksport: Tabele zewnętrznej bazy danych](/pl/reference/workflow-steps/export/export-external-tables/) zapisuje do niego za pomocą zadania ładowania BigQuery.
