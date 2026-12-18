@@ -36,7 +36,7 @@ Workflow steps are the building blocks of PlaidCloud automation. Each step perfo
 ### Communication
 
 - [Notifications](/reference/workflow-steps/notifications/) — email, Slack, Teams, SMS, webhook, Twitter, log
-- [Reports](/reference/workflow-steps/reports/) — render single or batch PDF reports from RML templates
+- [Reports](/reference/workflow-steps/reports/) — render single or batch PDF reports from Typst templates
 
 ### Workflow Control
 

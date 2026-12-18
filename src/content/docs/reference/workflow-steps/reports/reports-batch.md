@@ -9,14 +9,18 @@ sidebar:
 
 
 
-Renders many PDF reports from a single RML template, driven by a control table. One report is produced per row of the control table, with each row's column values used as parameters in that report's rendering.
+Renders many PDF reports from a single Typst template, driven by a control table. One report is produced per row of the control table, with each row's column values used as parameters in that report's rendering.
 
 Common use: customer statements (one PDF per customer), per-unit financials (one PDF per business unit), invoices (one PDF per order). Compare with [Report Single](/reference/workflow-steps/reports/report-single/) for one-off report generation.
+
+The template is a folder in the workspace's reports Git repository. Pick one under **Report template** on the **Output** tab, or select **New template…** to start from a starter. **Edit template** opens the editor, where **Find row** and the row picker preview any batch row. See the [Report Developer Guide](/reference/workflow-steps/reports/typst-templates/) for writing templates and [What a Template Receives](/reference/workflow-steps/reports/typst-templates/what-a-template-receives/#one-report-for-each-batch-row) for how a batch row reaches the template.
+
+A template, or a file it reads, that isn't there is a warning, never an error: each row renders what it can, and the step finishes with a warning that names the path.
 
 
 ## Names the Template Reads
 
-The template reads each source on the **Report Data** tab, and each target column of the **Batch Record Values Data Source** mapping, by its name. There is no constants section: each batch row supplies the template's values for its report. New sources are named `new_source`, `new_source_2` and so on, which the template can read as they are.
+The template reads each source on the **Columns** tab, and each target column of the **Batch Record Values Data Source** mapping on the **Source** tab, by its name. There is no constants section: each batch row supplies the template's values for its report. New sources are named `new_source`, `new_source_2` and so on, which the template can read as they are.
 
 
 ## What's Checked When You Save
@@ -28,7 +32,7 @@ Saving with a batch source table chosen but an empty batch mapping fills the map
 
 ## What a Template Can't Run
 
-A template can't run code, write a file or read an external entity: the step leaves those parts out and finishes with a warning, as for [Report Single](/reference/workflow-steps/reports/report-single/#what-a-template-cant-run).
+A template reads only files in the workspace's reports repository, can't write a file and can't download a package, as for [Report Single](/reference/workflow-steps/reports/report-single/#what-a-template-cant-run).
 
 
 ## Empty Batch Table
