@@ -93,7 +93,7 @@ Używają ich szablony startowe. Mierzą tekst, więc wywołuj je tam, gdzie Typ
 | `code128` | Do 101 drukowalnych znaków ASCII lub 40, gdy występują inne. |
 | `gs1-128` | `"(01)09501101530003(10)ABC123"`: każdy identyfikator aplikacji w nawiasach, o dozwolonej dla niego długości. |
 | `code39` | Do 86 znaków spośród `0-9`, `A-Z`, `a-z`, spacji i `. $ / + % -`. |
-| `ean13` | 12 lub 13 cyfr. 12 cyfr otrzymuje cyfrę kontrolną; błędna 13. jest odrzucana. |
+| `ean13` | 12 lub 13 cyfr. 12 cyfr otrzymuje cyfrę kontrolną; błędna trzynasta cyfra jest odrzucana. |
 | `upca` | 11 lub 12 cyfr, sprawdzanych tak samo. |
 | `itf14` | 13 lub 14 cyfr, sprawdzanych tak samo. |
 | `i25` | Od 1 do 125 cyfr. |

@@ -93,7 +93,7 @@ Los modelos iniciales las usan. Miden texto, así que llámelas donde Typst teng
 | `code128` | Hasta 101 caracteres ASCII imprimibles, o 40 cuando hay otros. |
 | `gs1-128` | `"(01)09501101530003(10)ABC123"`: cada identificador de aplicación entre paréntesis, con la longitud que admite. |
 | `code39` | Hasta 86 de `0-9`, `A-Z`, `a-z`, espacio y `. $ / + % -`. |
-| `ean13` | 12 o 13 dígitos. A 12 dígitos se les agrega el dígito de control; un decimotercero incorrecto se rechaza. |
+| `ean13` | 12 o 13 dígitos. A 12 dígitos se les agrega el dígito de control; un decimotercer dígito incorrecto se rechaza. |
 | `upca` | 11 o 12 dígitos, comprobados de la misma manera. |
 | `itf14` | 13 o 14 dígitos, comprobados de la misma manera. |
 | `i25` | De 1 a 125 dígitos. |

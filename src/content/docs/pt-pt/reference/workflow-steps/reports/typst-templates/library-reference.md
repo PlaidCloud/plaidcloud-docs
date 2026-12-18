@@ -93,7 +93,7 @@ Os modelos iniciais utilizam-nos. Medem texto, pelo que deve chamá-los onde o T
 | `code128` | Até 101 carateres ASCII imprimíveis, ou 40 quando existem outros. |
 | `gs1-128` | `"(01)09501101530003(10)ABC123"`: cada identificador de aplicação entre parênteses, com o comprimento que permite. |
 | `code39` | Até 86 de `0-9`, `A-Z`, `a-z`, espaço e `. $ / + % -`. |
-| `ean13` | 12 ou 13 dígitos. Os 12 dígitos recebem o dígito de controlo; um 13.º que esteja errado é recusado. |
+| `ean13` | 12 ou 13 dígitos. Os 12 dígitos recebem o dígito de controlo; um 13.º dígito que esteja errado é recusado. |
 | `upca` | 11 ou 12 dígitos, verificados da mesma forma. |
 | `itf14` | 13 ou 14 dígitos, verificados da mesma forma. |
 | `i25` | 1 a 125 dígitos. |

@@ -12,7 +12,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 하나 이상의 PlaidCloud 테이블 데이터를 채워 넣은 Typst 템플릿으로 PDF 보고서를 렌더링합니다. 청구서, 재무제표, 규제 신고서, 브랜드 요약 자료와 같이 서식을 갖춘 공식 보고서에 사용하십시오.
 
-템플릿은 워크스페이스의 보고서 Git 저장소에 있는 폴더입니다. 템플릿은 레이아웃(페이지 크기, 글꼴, 고정 텍스트, 테이블 위치)을 정의하고, 입력 테이블은 가변 데이터를 제공합니다. 하나의 템플릿으로 많은 보고서(예: 고객별 보고서 하나씩)를 생성해야 한다면 [Reports Batch](/ko/reference/workflow-steps/reports/reports-batch/) 단계를 비교해 보십시오.
+템플릿은 워크스페이스의 보고서 Git 저장소에 있는 폴더입니다. 템플릿은 레이아웃(페이지 크기, 글꼴, 고정 텍스트, 테이블 위치)을 정의하고, 입력 테이블은 가변 데이터를 제공합니다. 하나의 템플릿으로 많은 보고서(예를 들어 고객별 보고서 하나씩)를 생성해야 한다면 [Reports Batch](/ko/reference/workflow-steps/reports/reports-batch/) 단계를 비교해 보십시오.
 
 **출력** 탭의 **보고서 템플릿**에서 템플릿을 선택하거나, **새 템플릿…** 을 선택해 스타터에서 시작하십시오. **템플릿 편집**을 선택하면 미리 보기, 테스트 렌더링, 버전 기록이 있는 편집기가 열립니다. 템플릿 작성은 [보고서 개발자 가이드](/ko/reference/workflow-steps/reports/typst-templates/)를, 단계가 넘겨주는 데이터는 [What a Template Receives](/ko/reference/workflow-steps/reports/typst-templates/what-a-template-receives/)을 참고하십시오.
 

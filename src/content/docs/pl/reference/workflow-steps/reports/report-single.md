@@ -12,7 +12,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 Renderuje raport PDF z szablonu Typst, wypełnionego danymi z jednej lub kilku tabel PlaidCloud. Używaj go do formalnych, sformatowanych raportów — faktur, sprawozdań finansowych, zgłoszeń regulacyjnych, markowych zestawień.
 
-Szablon jest folderem w repozytorium Git raportów obszaru roboczego. Definiuje układ (rozmiar strony, czcionki, stały tekst, rozmieszczenie tabel); tabele wejściowe dostarczają dane zmienne. Porównaj z [Reports Batch](/pl/reference/workflow-steps/reports/reports-batch/), gdy jeden szablon ma wygenerować wiele raportów (np. po jednym na klienta).
+Szablon jest folderem w repozytorium Git raportów obszaru roboczego. Definiuje układ (rozmiar strony, czcionki, stały tekst, rozmieszczenie tabel); tabele wejściowe dostarczają dane zmienne. Porównaj z [Reports Batch](/pl/reference/workflow-steps/reports/reports-batch/), gdy jeden szablon ma wygenerować wiele raportów (na przykład po jednym na klienta).
 
 Wybierz szablon w polu **Szablon raportu** na karcie **Dane wyjściowe** albo wybierz **Nowy szablon…**, aby zacząć od szablonu startowego. **Edycja szablonu** otwiera edytor z podglądem, renderowaniem testowym i historią wersji. Zasady pisania szablonów opisuje [Przewodnik dla twórców raportów](/pl/reference/workflow-steps/reports/typst-templates/), a dane przekazywane przez krok — [What a Template Receives](/pl/reference/workflow-steps/reports/typst-templates/what-a-template-receives/).
 

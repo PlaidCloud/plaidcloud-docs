@@ -93,7 +93,7 @@ Die Starter verwenden diese. Sie messen Text, rufen Sie sie also dort auf, wo Ty
 | `code128` | Bis zu 101 druckbare ASCII-Zeichen oder 40, wenn andere vorhanden sind. |
 | `gs1-128` | `"(01)09501101530003(10)ABC123"`: jeder Anwendungsbezeichner in Klammern, mit der Länge, die er erlaubt. |
 | `code39` | Bis zu 86 aus `0-9`, `A-Z`, `a-z`, Leerzeichen und `. $ / + % -`. |
-| `ean13` | 12 oder 13 Ziffern. 12 Ziffern erhalten ihre Prüfziffer; eine falsche 13. wird abgelehnt. |
+| `ean13` | 12 oder 13 Ziffern. 12 Ziffern erhalten ihre Prüfziffer; eine falsche dreizehnte Ziffer wird abgelehnt. |
 | `upca` | 11 oder 12 Ziffern, auf dieselbe Weise geprüft. |
 | `itf14` | 13 oder 14 Ziffern, auf dieselbe Weise geprüft. |
 | `i25` | 1 bis 125 Ziffern. |

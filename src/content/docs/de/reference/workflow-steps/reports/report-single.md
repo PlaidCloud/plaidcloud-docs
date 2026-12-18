@@ -12,7 +12,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 Rendert einen PDF-Bericht aus einer Typst-Vorlage, gefüllt mit Daten aus einer oder mehreren PlaidCloud-Tabellen. Verwenden Sie ihn für formelle, formatierte Berichte – Rechnungen, Finanzberichte, behördliche Meldungen, Zusammenfassungen im Corporate Design.
 
-Die Vorlage ist ein Ordner im Reports-Git-Repository des Workspace. Sie definiert das Layout (Seitengröße, Schriftarten, fester Text, Platzierung von Tabellen); die Eingabetabellen liefern die variablen Daten. Vergleichen Sie mit [Reports Batch](/de/reference/workflow-steps/reports/reports-batch/), wenn eine Vorlage viele Berichte erzeugen soll (z. B. einen pro Kunde).
+Die Vorlage ist ein Ordner im Reports-Git-Repository des Workspace. Sie definiert das Layout (Seitengröße, Schriftarten, fester Text, Platzierung von Tabellen); die Eingabetabellen liefern die variablen Daten. Vergleichen Sie mit [Reports Batch](/de/reference/workflow-steps/reports/reports-batch/), wenn eine Vorlage viele Berichte erzeugen soll (zum Beispiel einen pro Kunde).
 
 Wählen Sie auf der Registerkarte **Ausgabe** unter **Berichtsvorlage** eine Vorlage aus, oder wählen Sie **Neue Vorlage…**, um mit einer Starter-Vorlage zu beginnen. **Vorlage bearbeiten** öffnet den Editor mit Vorschau, Testrendering und Versionsverlauf. Wie Sie Vorlagen schreiben, steht im [Report Developer Guide](/de/reference/workflow-steps/reports/typst-templates/), und welche Daten der Schritt übergibt, in [What a Template Receives](/de/reference/workflow-steps/reports/typst-templates/what-a-template-receives/).
 
