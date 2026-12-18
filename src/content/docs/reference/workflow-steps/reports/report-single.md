@@ -11,7 +11,7 @@ sidebar:
 
 Renders a PDF report from a Typst template, populated with data from one or more PlaidCloud tables. Use this for formal, formatted reports — invoices, financial statements, regulatory filings, branded summaries.
 
-The template is a folder in the workspace's reports Git repository. It defines the layout (page size, fonts, fixed text, table placement); the input tables supply the variable data. Compare with [Reports Batch](/reference/workflow-steps/reports/reports-batch/) when one template needs to produce many reports (e.g., one per customer).
+The template is a folder in the workspace's reports Git repository. It defines the layout (page size, fonts, fixed text, table placement); the input tables supply the variable data. Compare with [Reports Batch](/reference/workflow-steps/reports/reports-batch/) when one template needs to produce many reports (for example, one per customer).
 
 Pick a template under **Report template** on the **Output** tab, or select **New template…** to start from a starter. **Edit template** opens the editor, with a preview, a test render and a version history. See the [Report Developer Guide](/reference/workflow-steps/reports/typst-templates/) for writing templates, and [What a Template Receives](/reference/workflow-steps/reports/typst-templates/what-a-template-receives/) for the data the step hands over.
 

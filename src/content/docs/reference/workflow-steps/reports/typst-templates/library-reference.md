@@ -92,7 +92,7 @@ The starters use these. They measure text, so call them where Typst has context,
 | `code128` | Up to 101 printable ASCII characters, or 40 when others are present. |
 | `gs1-128` | `"(01)09501101530003(10)ABC123"`: each application identifier in brackets, with the length it allows. |
 | `code39` | Up to 86 of `0-9`, `A-Z`, `a-z`, space and `. $ / + % -`. |
-| `ean13` | 12 or 13 digits. 12 digits get their check digit; a 13th that is wrong is refused. |
+| `ean13` | 12 or 13 digits. 12 digits get their check digit; a thirteenth digit that is wrong is refused. |
 | `upca` | 11 or 12 digits, checked the same way. |
 | `itf14` | 13 or 14 digits, checked the same way. |
 | `i25` | 1 to 125 digits. |
