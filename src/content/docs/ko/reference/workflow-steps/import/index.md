@@ -28,7 +28,6 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 - [Import Delimited 단계](/ko/reference/workflow-steps/import/import-delimited/)
 - [외부 데이터베이스 테이블 가져오기](/ko/reference/workflow-steps/import/import-external-database-tables/)
 - [고정 너비 가져오기](/ko/reference/workflow-steps/import/import-fixed-width/)
-- [Import Google BigQuery 단계](/ko/reference/workflow-steps/import/import-google-bigquery/)
 - [Google 스프레드시트 가져오기](/ko/reference/workflow-steps/import/import-google-spreadsheet/)
 - [Import HDF 단계](/ko/reference/workflow-steps/import/import-hdf/)
 - [JSON 가져오기](/ko/reference/workflow-steps/import/import-json/)

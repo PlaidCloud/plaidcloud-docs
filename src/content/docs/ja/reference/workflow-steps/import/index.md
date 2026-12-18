@@ -28,7 +28,6 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 - [Import Delimited ステップ](/ja/reference/workflow-steps/import/import-delimited/)
 - [外部データベーステーブルのインポート](/ja/reference/workflow-steps/import/import-external-database-tables/)
 - [固定幅のインポート](/ja/reference/workflow-steps/import/import-fixed-width/)
-- [Import Google Bigquery ステップ](/ja/reference/workflow-steps/import/import-google-bigquery/)
 - [Googleスプレッドシートのインポート](/ja/reference/workflow-steps/import/import-google-spreadsheet/)
 - [Import HDF ステップ](/ja/reference/workflow-steps/import/import-hdf/)
 - [JSONのインポート](/ja/reference/workflow-steps/import/import-json/)

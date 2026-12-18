@@ -4,7 +4,7 @@ description: 분석을 위한 BigQuery와 스프레드시트 통합을 위한 Go
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/connectors/google/index.md
 ---
 
-PlaidCloud는 Google Cloud 서비스 계정(BigQuery)과 OAuth(Google 스프레드시트)를 통해 Google 서비스에 연결합니다. 각 커넥터는 특정 Google 제품군을 대상으로 합니다.
+PlaidCloud는 Google Cloud 서비스 계정 또는 Google 로그인(BigQuery)과 OAuth(Google 스프레드시트)를 통해 Google 서비스에 연결합니다. 각 커넥터는 특정 Google 제품군을 대상으로 합니다.
 
 ## 제공자
 

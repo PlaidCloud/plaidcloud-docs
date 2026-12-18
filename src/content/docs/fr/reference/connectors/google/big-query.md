@@ -35,6 +35,10 @@ Ces champs s'affichent lors de la création ou de la modification de cette conne
 
 | Champ | Obligatoire | Description |
 |---|---|---|
-| Clé de compte de service (JSON) | Oui | Collez l'intégralité du fichier de clé JSON d'un compte de service Google autorisé à lire le jeu de données. Ne lui accordez l'accès en écriture que si vous souhaitez écrire dans le jeu de données. La clé est en écriture seule : laissez le champ vide lors d'une modification pour conserver la clé enregistrée. |
+| Authentification | Oui | **Clé de compte de service** (valeur par défaut) ou **Se connecter avec Google**. |
+| Clé de compte de service (JSON) | Oui, avec **Clé de compte de service** | Collez l'intégralité du fichier de clé JSON d'un compte de service Google autorisé à lire le jeu de données. Ne lui accordez l'accès en écriture que si vous souhaitez écrire dans le jeu de données. La clé est en écriture seule : laissez le champ vide lors d'une modification pour conserver la clé enregistrée. |
+| État de la connexion | | Avec **Se connecter avec Google**, la personne connectée. **Se connecter avec Google** et **Se déconnecter** sont les boutons en dessous. |
 
-La connexion s'authentifie uniquement avec la clé de compte de service que vous lui fournissez. L'étape [Importer depuis SQL](/fr/reference/workflow-steps/import/import-sql/) lit BigQuery via cette connexion, et l'étape [Export External Database Tables](/fr/reference/workflow-steps/export/export-external-tables/) y écrit au moyen d'un job de chargement BigQuery.
+Avec **Se connecter avec Google**, la connexion Google d'un seul compte est utilisée par tous les membres et tous les workflows planifiés. Consultez [Connexion BigQuery](/fr/guides/connections/bigquery/) pour la connexion, la signification du compte et les types d'importation et d'exportation.
+
+La connexion s'authentifie uniquement avec la clé ou la connexion que vous lui fournissez. L'étape [Importation : SQL](/fr/reference/workflow-steps/import/import-sql/) lit BigQuery via cette connexion, et l'étape [Export : tables de base de données externe](/fr/reference/workflow-steps/export/export-external-tables/) y écrit au moyen d'un job de chargement BigQuery.

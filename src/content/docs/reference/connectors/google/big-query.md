@@ -34,6 +34,10 @@ These fields appear when creating or editing this connection. Required vs option
 
 | Field | Required | Description |
 |---|---|---|
-| Service Account Key (JSON) | Yes | Paste the whole JSON key file of a Google service account that can read the dataset. Grant it write access only if you want to write to the dataset. The key is write-only: leave it blank on edit to keep the saved one. |
+| Authentication | Yes | **Service account key** (the default) or **Sign in with Google**. |
+| Service Account Key (JSON) | Yes, with **Service account key** | Paste the whole JSON key file of a Google service account that can read the dataset. Grant it write access only if you want to write to the dataset. The key is write-only: leave it blank on edit to keep the saved one. |
+| Sign-in status | | With **Sign in with Google**, who is signed in. **Sign in with Google** and **Sign out** are the buttons below it. |
 
-The connection authenticates only with the service account key you give it. [Import SQL](/reference/workflow-steps/import/import-sql/) reads BigQuery through this connection, and [Export External Database Tables](/reference/workflow-steps/export/export-external-tables/) writes to it with a BigQuery load job.
+With **Sign in with Google**, one Google account's sign-in is used by every member and scheduled workflow. See [BigQuery Connection](/guides/connections/bigquery/) for the sign-in, what the account means, and the import and export types.
+
+The connection authenticates only with the key or the sign-in you give it. [Import: SQL](/reference/workflow-steps/import/import-sql/) reads BigQuery through this connection, and [Export: External Database Tables](/reference/workflow-steps/export/export-external-tables/) writes to it with a BigQuery load job.

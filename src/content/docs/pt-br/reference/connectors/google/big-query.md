@@ -35,6 +35,10 @@ Estes campos aparecem ao criar ou editar esta conexão. Quais são obrigatórios
 
 | Campo | Obrigatório | Descrição |
 |---|---|---|
-| Chave da conta de serviço (JSON) | Sim | Cole o arquivo de chave JSON completo de uma conta de serviço do Google que possa ler o conjunto de dados. Conceda acesso de gravação somente se quiser gravar no conjunto de dados. A chave é somente de gravação: deixe o campo em branco ao editar para manter a chave salva. |
+| Autenticação | Sim | **Chave da conta de serviço** (o padrão) ou **Entrar com o Google**. |
+| Chave da conta de serviço (JSON) | Sim, com **Chave da conta de serviço** | Cole o arquivo de chave JSON completo de uma conta de serviço do Google que possa ler o conjunto de dados. Conceda acesso de gravação somente se quiser gravar no conjunto de dados. A chave é somente de gravação: deixe o campo em branco ao editar para manter a chave salva. |
+| Status do login | | Com **Entrar com o Google**, quem está conectado. **Entrar com o Google** e **Sair** são os botões abaixo dele. |
 
-A conexão se autentica somente com a chave da conta de serviço que você fornecer. A etapa [Importar SQL](/pt-br/reference/workflow-steps/import/import-sql/) lê o BigQuery por essa conexão, e a etapa [Export External Database Tables](/pt-br/reference/workflow-steps/export/export-external-tables/) grava nela com um job de carga do BigQuery.
+Com **Entrar com o Google**, o login de uma conta do Google é usado por todos os membros e fluxos de trabalho agendados. Consulte [Conexão do BigQuery](/pt-br/guides/connections/bigquery/) para o login, o que a conta significa e os tipos de importação e exportação.
+
+A conexão se autentica somente com a chave ou o login que você fornecer. A etapa [Importar: SQL](/pt-br/reference/workflow-steps/import/import-sql/) lê o BigQuery por essa conexão, e a etapa [Exportar: tabelas de banco de dados externo](/pt-br/reference/workflow-steps/export/export-external-tables/) grava nela com um job de carga do BigQuery.

@@ -28,7 +28,6 @@ To samo dotyczy czasu przed uruchomieniem kroku. **Wypełnij** w mapowaniu impor
 - [Krok Import Delimited](/pl/reference/workflow-steps/import/import-delimited/)
 - [Importuj zewnętrzne tabele bazy danych](/pl/reference/workflow-steps/import/import-external-database-tables/)
 - [Importuj plik o stałej szerokości](/pl/reference/workflow-steps/import/import-fixed-width/)
-- [Krok Import Google BigQuery](/pl/reference/workflow-steps/import/import-google-bigquery/)
 - [Importuj Arkusz kalkulacyjny Google](/pl/reference/workflow-steps/import/import-google-spreadsheet/)
 - [Krok Import HDF](/pl/reference/workflow-steps/import/import-hdf/)
 - [Importuj JSON](/pl/reference/workflow-steps/import/import-json/)

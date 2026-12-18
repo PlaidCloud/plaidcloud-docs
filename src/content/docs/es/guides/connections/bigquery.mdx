@@ -1,0 +1,148 @@
+---
+title: Conexión de BigQuery
+description: Conecte los flujos de trabajo a Google BigQuery con una clave de cuenta de servicio o un inicio de sesión de Google, importe resultados de consultas, exporte tablas y consulte cuánto cuesta cada trabajo.
+sidebar:
+  order: 4
+editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/connections/bigquery.mdx
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Una **conexión de BigQuery** permite que **Importar: SQL** lea el resultado de una consulta de BigQuery en una tabla de proyecto, y que **Exportar: tablas de bases de datos externas** escriba tablas de proyecto en un conjunto de datos de BigQuery. Para consultar solo los campos del conector, vea la [referencia del conector de Google BigQuery](/es/reference/connectors/google/big-query/).
+
+## Crear la conexión
+
+Créela como se describe en [Crear y administrar una conexión](/es/guides/connections/create-connection/), eligiendo **Google BigQuery**. En el editor, introduzca lo siguiente:
+
+| Campo | Qué introducir |
+|---|---|
+| **Proyecto** | El proyecto de Google Cloud en el que BigQuery ejecuta y factura sus consultas. Una conexión con inicio de sesión necesita uno. |
+| **Conjunto de datos** | El conjunto de datos en el que se abre la conexión. Lo usa un nombre de tabla sin conjunto de datos en el SQL de una importación, y una exportación sin **Esquema de destino**. |
+| **Tabla** | Una tabla del conjunto de datos. |
+| **Autenticación** | Cómo inicia sesión PlaidCloud: **Clave de cuenta de servicio** o **Iniciar sesión con Google**. |
+| **Clave de cuenta de servicio (JSON)** | Con **Clave de cuenta de servicio**, el archivo de clave JSON completo de una cuenta de servicio. Es de solo escritura: déjelo en blanco al editar para conservar el guardado. |
+
+Una conexión nunca recurre a las credenciales de Google propias de PlaidCloud. Se rechaza una conexión con **Clave de cuenta de servicio** y una clave en blanco o no válida, o una conexión con **Iniciar sesión con Google** en la que nadie ha iniciado sesión.
+
+## Iniciar sesión con Google
+
+**Iniciar sesión con Google** es la forma recomendada de conectarse cuando su organización lo permite: no se reparte ningún archivo de clave y una sola cuenta de Google dedicada hace el trabajo.
+
+1. Establezca **Autenticación** en **Iniciar sesión con Google**, complete **Proyecto**, **Conjunto de datos** y **Tabla**, y guarde. El editor sigue abierto después de guardar para que pueda iniciar sesión. En una conexión que aún no ha guardado, **Iniciar sesión con Google** está desactivado, y su información sobre herramientas dice *Guarde la conexión y luego inicie sesión.* En una conexión guardada cuya **Autenticación** ha cambiado a **Iniciar sesión con Google** sin guardar, al elegirlo se muestra el mismo mensaje como alerta.
+2. Elija **Iniciar sesión con Google**, inicie sesión en Google con la cuenta que PlaidCloud debe usar y apruebe. PlaidCloud solicita a Google acceso a BigQuery y su dirección de correo electrónico para nombrar la cuenta.
+3. **Estado del inicio de sesión** dice entonces **Sesión iniciada como** y la cuenta. Dice **Sin iniciar sesión** hasta que alguien inicia sesión.
+
+Solo el propietario de la conexión o un administrador del espacio de trabajo puede iniciar o cerrar su sesión. Un inicio de sesión nuevo reemplaza al último, sea quien sea quien lo haya hecho. El inicio de sesión pertenece al entorno en el que lo hizo.
+
+**Cerrar sesión** le pide que confirme y, a continuación, detiene todos los flujos de trabajo y a todas las personas que usan la conexión hasta que alguien inicie sesión de nuevo. Volver a cambiar **Autenticación** a **Clave de cuenta de servicio** también cierra la sesión de la conexión.
+
+### Qué significa la cuenta con la sesión iniciada
+
+<Aside type="caution">Todos los miembros y flujos de trabajo programados usan este inicio de sesión, que puede leer y escribir en todos los proyectos de BigQuery a los que llega la cuenta. El SQL de una importación puede nombrar cualquiera de esos proyectos, no solo **Proyecto**.</Aside>
+
+Use una cuenta de Google dedicada que tenga solo el acceso que la conexión necesita, no la cuenta de una persona:
+
+- Para importar, otórguele **BigQuery Job User** (`roles/bigquery.jobUser`) en **Proyecto**, **BigQuery Data Viewer** (`roles/bigquery.dataViewer`) en los conjuntos de datos que lee la consulta y **BigQuery Read Session User** (`roles/bigquery.readSessionUser`) en **Proyecto**. Una importación lee su resultado mediante la API Storage Read de BigQuery, que necesita el rol de sesión de lectura. Sin él, o siempre que esa lectura falle, la importación sigue funcionando, lee el resultado fila por fila con más lentitud y el paso emite la advertencia *Falló la lectura de BigQuery Storage (ERROR); se importó mediante la ruta más lenta por filas.*
+- Para exportar, otórguele **BigQuery Job User** en **Proyecto** y **BigQuery Data Editor** (`roles/bigquery.dataEditor`) en los conjuntos de datos en los que escribe la exportación. Una exportación carga sus filas con un trabajo de carga, por lo que no necesita el rol de sesión de lectura.
+
+Si Google Workspace de su organización restringe las aplicaciones de terceros, un administrador de Google Workspace debe permitir la aplicación de PlaidCloud antes de que **Iniciar sesión con Google** funcione. Si su política de control de sesión limita cuánto dura una sesión de Google Cloud, el administrador también debe marcar la aplicación de PlaidCloud como de confianza o eximirla de la duración de sesión para los servicios de Google Cloud, o los flujos de trabajo programados fallarán cuando termine la sesión.
+
+Todo uso de la conexión se ejecuta como esta cuenta: la vista previa o la consulta de un miembro, un flujo de trabajo programado y un agente de IA que trabaja mediante MCP.
+
+### Errores de inicio de sesión
+
+| Qué ve | Qué hacer |
+|---|---|
+| *La conexión de BigQuery no tiene la sesión iniciada. Su propietario debe editar la conexión y hacer clic en «Iniciar sesión con Google».* | El propietario de la conexión la edita y elige **Iniciar sesión con Google**. |
+| *La sesión de BigQuery de ACCOUNT ha caducado; el propietario de la conexión debe editar la conexión y volver a hacer clic en «Iniciar sesión con Google».* | El propietario edita la conexión y elige **Iniciar sesión con Google** de nuevo. Google finaliza un inicio de sesión cuando se revoca el acceso de la cuenta o cambia su contraseña, cuando se aplica un límite de sesión o tras seis meses sin uso. |
+| *El inicio de sesión con Google no está configurado para este espacio de trabajo. Póngase en contacto con el soporte.* | Póngase en contacto con el soporte de PlaidCloud. |
+
+Si Google muestra *Error 400:* `redirect_uri_mismatch` al iniciar sesión, el inicio de sesión de PlaidCloud no está configurado para la dirección de su espacio de trabajo. Póngase en contacto con el soporte de PlaidCloud.
+
+## Importar
+
+Agregue un paso **Importar: SQL**, elija la conexión de BigQuery como su **Conexión de base de datos** y escriba la consulta en SQL de BigQuery. BigQuery ejecuta la consulta y solo el resultado entra en la tabla de proyecto. Nombre una tabla como `project.dataset.table`, o solo por su nombre de tabla para leer del **Conjunto de datos** de la conexión.
+
+Una vista previa de la consulta en el formulario del paso advierte cuántos bytes estima BigQuery que lee la consulta, como *BigQuery estima que esta consulta lee SIZE para esta vista previa.*
+
+Una tabla que BigQuery no tiene no es un error: el paso emite la advertencia *BigQuery table NAME was not found; imported 0 rows.* y vacía la tabla de destino.
+
+Cada columna toma su tipo del propio tipo de BigQuery, salvo que la asignación de columnas del paso fije uno para ella:
+
+| Tipo de BigQuery | Tipo de PlaidCloud |
+|---|---|
+| `INT64` | **Entero grande** |
+| `FLOAT64` | **Doble** |
+| `NUMERIC`, `BIGNUMERIC` | **Numérico** |
+| `BOOL` | **Booleano** |
+| `STRING` | **Texto** |
+| `GEOGRAPHY` | **Texto**, como texto conocido (WKT) |
+| `INTERVAL` | **Texto**, como una duración ISO-8601 |
+| `BYTES` | **Binario** |
+| `DATE` | **Fecha** |
+| `DATETIME`, `TIMESTAMP` | **Marca de tiempo** |
+| `TIME` | **Hora** |
+| `JSON` | **JSON** |
+| `STRUCT`, `RANGE` y cualquier columna repetida (`ARRAY`) | **JSON** |
+
+Una columna **Numérico** contiene 28 dígitos antes de la coma decimal y 10 después. Un valor con más decimales se redondea a 10, y el paso emite una advertencia y nombra la columna. Un valor `NUMERIC` o `BIGNUMERIC` con más de 28 dígitos antes de la coma decimal no se puede contener: el paso falla y nombra la columna. Establezca el tipo de esa columna en **Texto** en la asignación de columnas del paso para importarlo.
+
+## Exportar
+
+Agregue un paso **Exportar: tablas de bases de datos externas**, elija la conexión de BigQuery como su **Conexión** y establezca **Esquema de destino** en el conjunto de datos, o déjelo en blanco para usar el **Conjunto de datos** de la conexión. **Tipo de exportación** decide qué ocurre con la tabla de destino:
+
+| **Tipo de exportación** | Una tabla que falta | Una tabla que existe |
+|---|---|---|
+| **Solo anexar** | Falla: el paso no está configurado para crearla. | Agrega las filas. |
+| **Truncar y anexar** | Falla: el paso no está configurado para crearla. | Reemplaza sus filas y conserva sus columnas. |
+| **Crear y anexar** | Se crea a partir de las columnas que escribe el paso. | Agrega las filas. |
+| **Descartar, crear y anexar** | Se crea a partir de las columnas que escribe el paso. | Se descarta y se crea de nuevo a partir de las columnas que escribe el paso. |
+
+Una tabla que crea el paso toma estos tipos de BigQuery. Una tabla que ya existe conserva sus propios tipos de columna, y cada valor se escribe tal como lo contiene esa columna.
+
+| Tipo de PlaidCloud | Tipo de BigQuery |
+|---|---|
+| **Texto**, **UUID** | `STRING` |
+| **Entero diminuto**, **Entero pequeño**, **Entero**, **Entero grande**, **Serial**, **Serial grande** | `INT64` |
+| **Booleano** | `BOOL` |
+| **Flotante**, **Doble** | `FLOAT64` |
+| **Moneda** | `NUMERIC` |
+| **Numérico**, **Decimal** | `NUMERIC` cuando tiene como máximo 9 decimales y 29 dígitos antes de la coma, y `BIGNUMERIC` en caso contrario. Un **Numérico** o **Decimal** sin tamaño, que es como lo almacena el Lakehouse, es `BIGNUMERIC`. |
+| **Fecha** | `DATE` |
+| **Hora** | `TIME` |
+| **Marca de tiempo** | `DATETIME`, en UTC |
+| **Intervalo de tiempo** | `INTERVAL` |
+| **Vector** | `ARRAY<FLOAT64>` |
+| **JSON** | `JSON` |
+| **Binario** | `BYTES` |
+
+El texto conserva los emoji y otros caracteres que no son ASCII tal como están. Una columna de 0 y 1 se carga en una columna `BOOL`. Un valor **JSON** conserva los enteros de -9223372036854775808 a 18446744073709551615, y cualquier otro número debe ser exacto como un número de coma flotante de 64 bits.
+
+Un valor que la columna de destino no puede contener, como un número fuera del intervalo de la columna, hace fallar el paso y nombra la columna. Un valor que PlaidCloud rechaza antes de cargarlo, o una lectura del origen que falla, deja la tabla de destino como estaba: no se crea, descarta ni vacía nada. Una exportación grande se carga por partes en una tabla temporal y se copia en el destino en un solo paso, de modo que el destino nunca contiene una parte de ella.
+
+## Ver cuánto cuesta cada trabajo
+
+Cada trabajo de BigQuery que un paso de flujo de trabajo ejecuta a través de la conexión lleva tres etiquetas, de modo que pueda agrupar por ellas la exportación de facturación de BigQuery:
+
+| Etiqueta | Valor |
+|---|---|
+| `plaid_workspace` | El ID del espacio de trabajo |
+| `plaid_project` | El ID del proyecto |
+| `plaid_step` | El ID del paso |
+
+Los valores son ID, nunca nombres, en minúsculas. Un valor que BigQuery no aceptaría como etiqueta se omite. Una vista previa en el formulario del paso no lleva la etiqueta `plaid_step`, y probar la conexión no agrega etiquetas.
+
+El registro del paso recibe una línea por cada trabajo de BigQuery, con esta forma:
+
+```text
+BigQuery <job type> job <job id> (<location>): bytes processed <bytes>, bytes billed <bytes>, slot-ms <ms>, bytes loaded <bytes>, Arrow bytes decoded <bytes>
+```
+
+Una línea enumera solo las cifras que BigQuery informa para ese trabajo, en ese orden (un trabajo de carga o de copia no informa bytes facturados), o dice `no statistics` cuando no hay ninguna. `Arrow bytes decoded` es el tamaño del resultado que una importación leyó mediante la API Storage Read, no una cifra que informe BigQuery. Una importación registra un trabajo `query`, y una exportación un trabajo `load`, además de un trabajo `copy` cuando una exportación grande se carga por partes.
+
+## Consulte también
+
+- [Referencia del conector de Google BigQuery](/es/reference/connectors/google/big-query/)
+- [Importar: SQL](/es/reference/workflow-steps/import/import-sql/)
+- [Exportar: tablas de bases de datos externas](/es/reference/workflow-steps/export/export-external-tables/)
+- [Acceso a la facturación de Google Cloud para Data Foundation](/es/guides/connections/google-cloud-billing-access-for-data-foundation/)

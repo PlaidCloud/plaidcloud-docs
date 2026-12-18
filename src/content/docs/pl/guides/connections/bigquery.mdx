@@ -1,0 +1,148 @@
+---
+title: Połączenie BigQuery
+description: Połącz przepływy pracy z Google BigQuery za pomocą klucza konta usługi lub logowania przez Google, importuj wyniki zapytań, eksportuj tabele i sprawdzaj, ile kosztuje każde zadanie.
+sidebar:
+  order: 4
+editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/connections/bigquery.mdx
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**Połączenie BigQuery** pozwala krokowi **Import: SQL** odczytać wynik zapytania BigQuery do tabeli projektu, a krokowi **Eksport: Tabele zewnętrznej bazy danych** zapisać tabele projektu w zbiorze danych BigQuery. Same pola konektora opisuje [dokumentacja konektora Google BigQuery](/pl/reference/connectors/google/big-query/).
+
+## Tworzenie połączenia
+
+Utwórz je zgodnie z opisem w [Tworzenie połączenia i zarządzanie nim](/pl/guides/connections/create-connection/), wybierając **Google BigQuery**. W edytorze wprowadź:
+
+| Pole | Co wprowadzić |
+|---|---|
+| **Projekt** | Projekt Google Cloud, w którym BigQuery uruchamia i rozlicza Twoje zapytania. Połączenie z logowaniem go wymaga. |
+| **Zbiór danych** | Zbiór danych, w którym otwiera się połączenie. Korzysta z niego nazwa tabeli bez zbioru danych w SQL importu oraz eksport bez ustawionego **Schemat docelowy**. |
+| **Tabela** | Tabela w zbiorze danych. |
+| **Uwierzytelnianie** | Sposób logowania PlaidCloud: **Klucz konta usługi** lub **Zaloguj się przez Google**. |
+| **Klucz konta usługi (JSON)** | Przy **Klucz konta usługi** cały plik klucza JSON konta usługi. Jest tylko do zapisu: podczas edycji pozostaw pole puste, aby zachować zapisany klucz. |
+
+Połączenie nigdy nie korzysta zastępczo z własnych poświadczeń Google PlaidCloud. Połączenie z **Klucz konta usługi** z pustym lub nieprawidłowym kluczem albo połączenie z **Zaloguj się przez Google**, w którym nikt się nie zalogował, jest odrzucane.
+
+## Logowanie przez Google
+
+**Zaloguj się przez Google** to zalecany sposób połączenia, gdy pozwala na to Twoja organizacja: nie trzeba przekazywać pliku klucza, a pracę wykonuje jedno dedykowane konto Google.
+
+1. Ustaw **Uwierzytelnianie** na **Zaloguj się przez Google**, wypełnij **Projekt**, **Zbiór danych** i **Tabela**, a następnie zapisz. Po zapisaniu edytor pozostaje otwarty, abyś mógł się zalogować. W połączeniu, którego jeszcze nie zapisano, **Zaloguj się przez Google** jest wyłączone, a jego podpowiedź brzmi *Zapisz połączenie, a potem zaloguj się.* W zapisanym połączeniu, w którym przełączono **Uwierzytelnianie** na **Zaloguj się przez Google**, ale nie zapisano zmiany, wybranie tej opcji pokazuje ten sam komunikat jako alert.
+2. Wybierz **Zaloguj się przez Google**, zaloguj się w Google na konto, którego ma używać PlaidCloud, i zatwierdź. PlaidCloud prosi Google o dostęp do BigQuery oraz o Twój adres e-mail, aby nazwać konto.
+3. **Stan logowania** pokazuje wtedy **Zalogowano jako** i konto. Dopóki nikt się nie zaloguje, pokazuje **Niezalogowano**.
+
+Zalogować połączenie lub je wylogować może tylko jego właściciel albo administrator obszaru roboczego. Nowe logowanie zastępuje poprzednie, niezależnie od tego, kto je wykonał. Logowanie należy do środowiska, w którym zostało wykonane.
+
+**Wyloguj się** prosi o potwierdzenie, a następnie zatrzymuje każdy przepływ pracy i każdą osobę korzystającą z połączenia, dopóki ktoś się nie zaloguje ponownie. Zmiana **Uwierzytelnianie** z powrotem na **Klucz konta usługi** również wylogowuje połączenie.
+
+### Co oznacza zalogowane konto
+
+<Aside type="caution">Każdy członek i każdy zaplanowany przepływ pracy korzysta z tego logowania, które może odczytywać i zapisywać każdy projekt BigQuery, do którego konto ma dostęp. SQL importu może wskazywać dowolny z tych projektów, nie tylko **Projekt**.</Aside>
+
+Użyj dedykowanego konta Google, które ma tylko dostęp potrzebny połączeniu, a nie konta osobistego:
+
+- Aby importować, nadaj mu rolę **BigQuery Job User** (`roles/bigquery.jobUser`) w **Projekt**, **BigQuery Data Viewer** (`roles/bigquery.dataViewer`) w zbiorach danych, które odczytuje zapytanie, oraz **BigQuery Read Session User** (`roles/bigquery.readSessionUser`) w **Projekt**. Import odczytuje wynik przez interfejs Storage Read API BigQuery, który wymaga roli sesji odczytu. Bez niej lub gdy ten odczyt się nie powiedzie, import nadal działa i odczytuje wynik wiersz po wierszu, wolniej, a krok ostrzega: *Odczyt przez BigQuery Storage nie powiódł się (ERROR); import wykonano wolniejszą ścieżką wiersz po wierszu.*
+- Aby eksportować, nadaj mu rolę **BigQuery Job User** w **Projekt** oraz **BigQuery Data Editor** (`roles/bigquery.dataEditor`) w zbiorach danych, do których zapisuje eksport. Eksport ładuje wiersze zadaniem ładowania, więc nie potrzebuje roli sesji odczytu.
+
+Jeśli Google Workspace Twojej organizacji ogranicza aplikacje zewnętrzne, administrator Workspace musi zezwolić na aplikację PlaidCloud, aby **Zaloguj się przez Google** zadziałało. Jeśli jej zasady kontroli sesji ograniczają czas trwania sesji Google Cloud, administrator musi też oznaczyć aplikację PlaidCloud jako zaufaną lub wyłączyć dla niej limit długości sesji w usługach Google Cloud, bo w przeciwnym razie zaplanowane przepływy pracy kończą się błędem po wygaśnięciu sesji.
+
+Każde użycie połączenia przebiega jako to konto: podgląd lub zapytanie członka, zaplanowany przepływ pracy oraz agent AI pracujący przez MCP.
+
+### Błędy logowania
+
+| Co widzisz | Co zrobić |
+|---|---|
+| *Połączenie BigQuery nie jest zalogowane. Jego właściciel musi edytować połączenie i kliknąć „Zaloguj się przez Google”.* | Właściciel połączenia edytuje je i wybiera **Zaloguj się przez Google**. |
+| *Logowanie BigQuery użytkownika ACCOUNT wygasło; właściciel połączenia musi edytować połączenie i ponownie kliknąć „Zaloguj się przez Google”.* | Właściciel edytuje połączenie i ponownie wybiera **Zaloguj się przez Google**. Google kończy logowanie, gdy dostęp konta zostanie odwołany lub zmieni się jego hasło, gdy obowiązuje limit sesji albo po sześciu miesiącach braku użycia. |
+| *Logowanie przez Google nie jest skonfigurowane dla tej przestrzeni roboczej. Skontaktuj się z pomocą techniczną.* | Skontaktuj się z pomocą techniczną PlaidCloud. |
+
+Jeśli podczas logowania Google pokaże *Error 400:* `redirect_uri_mismatch`, logowanie PlaidCloud nie jest skonfigurowane dla adresu Twojego obszaru roboczego. Skontaktuj się z pomocą techniczną PlaidCloud.
+
+## Import
+
+Dodaj krok **Import: SQL**, wybierz połączenie BigQuery jako jego **Połączenie z bazą danych** i napisz zapytanie w SQL BigQuery. BigQuery uruchamia zapytanie, a do tabeli projektu trafia tylko wynik. Wskaż tabelę jako `project.dataset.table` albo samą nazwą tabeli, aby odczytać ją ze **Zbiór danych** połączenia.
+
+Podgląd zapytania w formularzu kroku ostrzega, ile bajtów według szacunku BigQuery odczytuje zapytanie, komunikatem *BigQuery szacuje, że to zapytanie odczyta SIZE dla tego podglądu.*
+
+Brak tabeli w BigQuery nie jest błędem: krok ostrzega komunikatem *BigQuery table NAME was not found; imported 0 rows.* i opróżnia tabelę docelową.
+
+Każda kolumna przyjmuje typ z własnego typu BigQuery, chyba że mapowanie kolumn kroku ustawia dla niej inny:
+
+| Typ BigQuery | Typ PlaidCloud |
+|---|---|
+| `INT64` | **Big Integer** |
+| `FLOAT64` | **Double** |
+| `NUMERIC`, `BIGNUMERIC` | **Liczbowy** |
+| `BOOL` | **Boolean** |
+| `STRING` | **Tekst** |
+| `GEOGRAPHY` | **Tekst**, jako tekst well-known text (WKT) |
+| `INTERVAL` | **Tekst**, jako czas trwania ISO-8601 |
+| `BYTES` | **Binarny** |
+| `DATE` | Data |
+| `DATETIME`, `TIMESTAMP` | **Znacznik czasu** |
+| `TIME` | **Czas** |
+| `JSON` | **JSON** |
+| `STRUCT`, `RANGE` oraz każda kolumna powtarzana (`ARRAY`) | **JSON** |
+
+Kolumna **Liczbowy** przechowuje 28 cyfr przed przecinkiem dziesiętnym i 10 po nim. Wartość z większą liczbą miejsc po przecinku jest zaokrąglana do 10, a krok ostrzega i podaje nazwę kolumny. Wartość `NUMERIC` lub `BIGNUMERIC` z ponad 28 cyframi przed przecinkiem dziesiętnym nie mieści się: krok kończy się błędem z nazwą kolumny. Aby ją zaimportować, ustaw typ tej kolumny na **Tekst** w mapowaniu kolumn kroku.
+
+## Eksport
+
+Dodaj krok **Eksport: Tabele zewnętrznej bazy danych**, wybierz połączenie BigQuery jako jego **Połączenie** i ustaw **Schemat docelowy** na zbiór danych albo pozostaw puste, aby użyć **Zbiór danych** połączenia. **Typ eksportu** decyduje, co dzieje się z tabelą docelową:
+
+| **Typ eksportu** | Brakująca tabela | Istniejąca tabela |
+|---|---|---|
+| **Tylko dołączanie** | Błąd: krok nie jest ustawiony na jej utworzenie. | Dodaje wiersze. |
+| **Obetnij, a następnie dołącz** | Błąd: krok nie jest ustawiony na jej utworzenie. | Zastępuje jej wiersze i zachowuje jej kolumny. |
+| **Utwórz, a następnie dołącz** | Tworzona z kolumn, które zapisuje krok. | Dodaje wiersze. |
+| **Usuń, utwórz, a następnie dołącz** | Tworzona z kolumn, które zapisuje krok. | Usuwana i tworzona ponownie z kolumn, które zapisuje krok. |
+
+Tabela utworzona przez krok otrzymuje poniższe typy BigQuery. Istniejąca tabela zachowuje własne typy kolumn, a każda wartość jest zapisywana tak, jak przechowuje ją kolumna.
+
+| Typ PlaidCloud | Typ BigQuery |
+|---|---|
+| **Tekst**, **UUID** | `STRING` |
+| **Tiny Integer**, **Small Integer**, **Liczba całkowita**, **Big Integer**, **Serial**, **Big Serial** | `INT64` |
+| **Boolean** | `BOOL` |
+| **Float**, **Double** | `FLOAT64` |
+| **Waluta** | `NUMERIC` |
+| **Liczbowy**, **Decimal** | `NUMERIC`, gdy ma najwyżej 9 miejsc po przecinku i 29 cyfr przed przecinkiem, w przeciwnym razie `BIGNUMERIC`. **Liczbowy** lub **Decimal** bez rozmiaru, w taki sposób przechowuje go Lakehouse, to `BIGNUMERIC`. |
+| Data | `DATE` |
+| **Czas** | `TIME` |
+| **Znacznik czasu** | `DATETIME`, w UTC |
+| **Interwał czasu** | `INTERVAL` |
+| **Wektor** | `ARRAY<FLOAT64>` |
+| **JSON** | `JSON` |
+| **Binarny** | `BYTES` |
+
+Tekst zachowuje emoji i inne znaki spoza ASCII bez zmian. Kolumna z 0 i 1 ładuje się do kolumny `BOOL`. Wartość **JSON** zachowuje liczby całkowite od -9223372036854775808 do 18446744073709551615, a każda inna liczba musi być dokładna jako 64-bitowa liczba zmiennoprzecinkowa.
+
+Wartość, której nie pomieści kolumna docelowa, na przykład liczba spoza zakresu kolumny, powoduje błąd kroku z nazwą kolumny. Wartość odrzucona przez PlaidCloud przed załadowaniem lub nieudany odczyt źródła pozostawia tabelę docelową bez zmian: nic nie jest tworzone, usuwane ani opróżniane. Duży eksport jest ładowany częściami do tabeli tymczasowej i kopiowany do tabeli docelowej jednym krokiem, więc tabela docelowa nigdy nie zawiera tylko jego części.
+
+## Sprawdź, ile kosztuje każde zadanie
+
+Każde zadanie BigQuery uruchamiane przez krok przepływu pracy za pośrednictwem połączenia ma trzy etykiety, więc możesz grupować według nich eksport rozliczeń BigQuery:
+
+| Etykieta | Wartość |
+|---|---|
+| `plaid_workspace` | Identyfikator obszaru roboczego |
+| `plaid_project` | Identyfikator projektu |
+| `plaid_step` | Identyfikator kroku |
+
+Wartościami są identyfikatory, nigdy nazwy, zapisane małymi literami. Wartość, której BigQuery nie przyjęłoby jako etykiety, jest pomijana. Podgląd w formularzu kroku nie ma etykiety `plaid_step`, a testowanie połączenia nie dodaje żadnych etykiet.
+
+Dziennik kroku otrzymuje wiersz dla każdego zadania BigQuery, w tej postaci:
+
+```text
+BigQuery <job type> job <job id> (<location>): bytes processed <bytes>, bytes billed <bytes>, slot-ms <ms>, bytes loaded <bytes>, Arrow bytes decoded <bytes>
+```
+
+Wiersz wymienia tylko wartości, które BigQuery podaje dla tego zadania, w tej kolejności (zadanie ładowania lub kopiowania nie podaje rozliczonych bajtów), albo zawiera `no statistics`, gdy ich nie ma. `Arrow bytes decoded` to rozmiar wyniku odczytanego przez import za pomocą Storage Read API, a nie wartość podawana przez BigQuery. Import zapisuje zadanie `query`, a eksport zadanie `load`, oraz zadanie `copy`, gdy duży eksport jest ładowany częściami.
+
+## Zobacz także
+
+- [Dokumentacja konektora Google BigQuery](/pl/reference/connectors/google/big-query/)
+- [Import: SQL](/pl/reference/workflow-steps/import/import-sql/)
+- [Eksport: Tabele zewnętrznej bazy danych](/pl/reference/workflow-steps/export/export-external-tables/)
+- [Dostęp do rozliczeń Google Cloud dla Data Foundation](/pl/guides/connections/google-cloud-billing-access-for-data-foundation/)

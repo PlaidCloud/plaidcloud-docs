@@ -35,6 +35,10 @@ Estes campos aparecem ao criar ou editar esta ligação. Os campos obrigatórios
 
 | Campo | Obrigatório | Descrição |
 |---|---|---|
-| Chave da conta de serviço (JSON) | Sim | Cole o ficheiro de chave JSON completo de uma conta de serviço Google que possa ler o conjunto de dados. Conceda-lhe acesso de escrita apenas se pretender escrever no conjunto de dados. A chave é só de escrita: deixe-a em branco ao editar para manter a chave guardada. |
+| Autenticação | Sim | **Chave da conta de serviço** (a predefinição) ou **Iniciar sessão com o Google**. |
+| Chave da conta de serviço (JSON) | Sim, com **Chave da conta de serviço** | Cole o ficheiro de chave JSON completo de uma conta de serviço Google que possa ler o conjunto de dados. Conceda-lhe acesso de escrita apenas se pretender escrever no conjunto de dados. A chave é só de escrita: deixe-a em branco ao editar para manter a chave guardada. |
+| Estado do início de sessão | | Com **Iniciar sessão com o Google**, quem tem a sessão iniciada. **Iniciar sessão com o Google** e **Terminar sessão** são os botões abaixo. |
 
-A ligação autentica-se apenas com a chave da conta de serviço que indicar. O passo [Importar SQL](/pt-pt/reference/workflow-steps/import/import-sql/) lê o BigQuery através desta ligação, e o passo [Export External Database Tables](/pt-pt/reference/workflow-steps/export/export-external-tables/) escreve nele com uma tarefa de carregamento do BigQuery.
+Com **Iniciar sessão com o Google**, o início de sessão de uma conta Google é utilizado por todos os membros e fluxos de trabalho agendados. Consulte [Ligação BigQuery](/pt-pt/guides/connections/bigquery/) para o início de sessão, o que significa a conta e os tipos de importação e exportação.
+
+A ligação autentica-se apenas com a chave ou o início de sessão que indicar. O passo [Importar: SQL](/pt-pt/reference/workflow-steps/import/import-sql/) lê o BigQuery através desta ligação, e o passo [Exportar: Tabelas de bases de dados externas](/pt-pt/reference/workflow-steps/export/export-external-tables/) escreve nele com uma tarefa de carregamento do BigQuery.

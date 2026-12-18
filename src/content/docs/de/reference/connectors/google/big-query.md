@@ -35,6 +35,10 @@ Diese Felder werden angezeigt, wenn Sie diese Verbindung erstellen oder bearbeit
 
 | Feld | Erforderlich | Beschreibung |
 |---|---|---|
-| Dienstkontoschlüssel (JSON) | Ja | Fügen Sie die gesamte JSON-Schlüsseldatei eines Google-Dienstkontos ein, das das Dataset lesen kann. Gewähren Sie Schreibzugriff nur, wenn Sie in das Dataset schreiben möchten. Der Schlüssel ist nur schreibbar: Lassen Sie das Feld beim Bearbeiten leer, um den gespeicherten Schlüssel beizubehalten. |
+| Authentifizierung | Ja | **Dienstkontoschlüssel** (Standard) oder **Mit Google anmelden**. |
+| Dienstkontoschlüssel (JSON) | Ja, mit **Dienstkontoschlüssel** | Fügen Sie die gesamte JSON-Schlüsseldatei eines Google-Dienstkontos ein, das das Dataset lesen kann. Gewähren Sie Schreibzugriff nur, wenn Sie in das Dataset schreiben möchten. Der Schlüssel ist nur schreibbar: Lassen Sie das Feld beim Bearbeiten leer, um den gespeicherten Schlüssel beizubehalten. |
+| Anmeldestatus | | Bei **Mit Google anmelden**, wer angemeldet ist. **Mit Google anmelden** und **Abmelden** sind die Schaltflächen darunter. |
 
-Die Verbindung authentifiziert sich ausschließlich mit dem Dienstkontoschlüssel, den Sie angeben. [Import SQL](/de/reference/workflow-steps/import/import-sql/) liest BigQuery über diese Verbindung, und [Export External Database Tables](/de/reference/workflow-steps/export/export-external-tables/) schreibt mit einem BigQuery-Ladejob dorthin.
+Bei **Mit Google anmelden** wird die Anmeldung eines Google-Kontos von jedem Mitglied und jedem geplanten Workflow verwendet. Unter [BigQuery-Verbindung](/de/guides/connections/bigquery/) finden Sie die Anmeldung, was das Konto bedeutet und die Import- und Exporttypen.
+
+Die Verbindung authentifiziert sich ausschließlich mit dem Schlüssel oder der Anmeldung, die Sie angeben. [Import: SQL](/de/reference/workflow-steps/import/import-sql/) liest BigQuery über diese Verbindung, und [Export: Externe Datenbanktabellen](/de/reference/workflow-steps/export/export-external-tables/) schreibt mit einem BigQuery-Ladejob dorthin.

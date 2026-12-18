@@ -27,7 +27,6 @@ The same holds before a step runs. **Populate** on a file import's mapping, and 
 - [Import Delimited](/reference/workflow-steps/import/import-delimited/)
 - [Import External Database Tables](/reference/workflow-steps/import/import-external-database-tables/)
 - [Import Fixed Width](/reference/workflow-steps/import/import-fixed-width/)
-- [Import Google Bigquery](/reference/workflow-steps/import/import-google-bigquery/)
 - [Import Google Spreadsheet](/reference/workflow-steps/import/import-google-spreadsheet/)
 - [Import HDF](/reference/workflow-steps/import/import-hdf/)
 - [Import JSON](/reference/workflow-steps/import/import-json/)
