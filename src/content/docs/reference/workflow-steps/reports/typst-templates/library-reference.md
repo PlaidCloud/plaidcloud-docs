@@ -101,7 +101,7 @@ The starters use these. They measure text, so call them where Typst has context,
 
 `ean13` and `upca` also take a space or `+` and then a 2 or 5 digit add-on. A value the kind can't encode draws an empty box and warns *barcode: ean13 cannot encode this value, an empty box was drawn*; an unknown `kind` stops the render and names the kinds that exist.
 
-### Sizing for a 300 dpi Printer
+### Sizing for a 300 DPI Printer
 
 At 300 dpi one dot is 0.085 mm, and a bar only prints cleanly when it is several dots wide. Because `width` includes the quiet zone, a longer value makes each bar narrower in the same box, so size the box from the value:
 
