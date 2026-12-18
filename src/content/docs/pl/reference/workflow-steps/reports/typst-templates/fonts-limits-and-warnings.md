@@ -18,7 +18,7 @@ Renderer ma te rodziny czcionek, w podglądzie edytora i w uruchomieniu kroku:
 | Amiri | Arabski. |
 | Libertinus Serif, New Computer Modern | Domyślne kroje tekstu i matematyki w Typst. |
 
-Arial, Times New Roman i Courier New są zainstalowane tylko na potrzeby uruchomienia kroku. W podglądzie zastępuje je inna czcionka, więc strona może się tam zawijać inaczej; użyj rodziny Liberation, aby uzyskać ten sam układ w obu.
+Cały zestaw podstawowych czcionek Microsoft, w tym Arial, Times New Roman i Courier New, jest zainstalowany tylko na potrzeby uruchomienia kroku. W podglądzie zastępuje je inna czcionka, więc strona może się tam zawijać inaczej; użyj rodziny Liberation, aby uzyskać ten sam układ w obu.
 
 Rodzina, której renderer nie ma, jest zastępowana inną czcionką, a edytor to zgłasza: *The font "…" is not installed on the server, so a fallback font is used.* wraz z powyższą listą.
 
@@ -37,7 +37,7 @@ Typst sięga po czcionkę zapasową znak po znaku. Użyj `"Noto Sans CJK JP"`, `
 | | Podgląd, **Renderowanie testowe** lub **Wyślij mi test** | Uruchomienie kroku |
 |---|---|---|
 | Czas | 20 sekund na renderowanie; żądanie poddaje się po 45 | 10 minut na każdy raport |
-| Pamięć | Około 1 GiB | Większy limit, ustawiany przez pod raportów |
+| Pamięć | Około 1 GiB | Około 6 GiB lub własny limit pamięci poda raportów, gdy jest niższy |
 | Odczytane wiersze | Pierwsze 100 z każdej tabeli | Każdy wiersz |
 | Strony | Podgląd rysuje pierwsze 5; testowy plik PDF ma je wszystkie | Wszystkie |
 

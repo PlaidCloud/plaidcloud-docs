@@ -40,7 +40,7 @@ Todos os que têm acesso ao Git podem ler os repositórios partilhados da área 
 | **Contributor** | Tudo o que o nível de leitura permite, e enviar para o repositório `apps`, onde reside o código das aplicações [Panel](/pt-pt/guides/panel-apps/deploy-from-git/) e [Dash](/pt-pt/guides/dash-apps/deploy-from-git/). | O grupo de segurança **Git Contributors**. |
 | **Administrator** | Tudo o que o nível Contributor permite, e enviar para todos os repositórios, incluindo `udfs`, e criar organizações. | O grupo de segurança **Git Administration**. |
 
-O repositório `udfs` está limitado aos administradores porque as funções definidas pelo utilizador são executadas com a identidade do fluxo de trabalho que as invoca.
+O repositório `udfs` está limitado aos administradores porque as funções definidas pelo utilizador são executadas com a identidade do fluxo de trabalho que as invoca. Enviar para o mesmo com um cliente Git requer o acesso de Git Administration; editar o código de uma UDF no PlaidCloud não o requer, uma vez que o PlaidCloud o submete por si com a permissão para alterar a UDF no respetivo projeto.
 
 Se for **Leitor**, o separador **Git** indica até três administradores da área de trabalho a quem pode pedir que o adicionem a **Git Contributors**.
 

@@ -6,9 +6,9 @@ sidebar:
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/reports/typst-templates/cookbook.md
 ---
 
-Jedes Rezept folgt einem Starter aus **Neue Vorlage…** und verwendet nur [die Berichtsbibliothek](/de/reference/workflow-steps/reports/typst-templates/library-reference/). Die Quellen sind im Schritt benannt: `customer` ist eine Quelle vom Typ **Einzelner Datensatz**, und `lines`, `sales` und `quarters` sind Quellen vom Typ **Mehrere Datensätze (Tabelle)**. Jedes Feld wird mit `default:` gelesen, sodass eine Quelle mit weniger Spalten trotzdem gerendert wird und ein fehlendes Feld leer bleibt.
+Jedes Rezept basiert auf einem Starter aus **Neue Vorlage…** und verwendet nur [die Berichtsbibliothek](/de/reference/workflow-steps/reports/typst-templates/library-reference/). Die Quellen sind im Schritt benannt: `customer` ist eine Quelle vom Typ **Einzelner Datensatz**, und `lines`, `sales` und `quarters` sind Quellen vom Typ **Mehrere Datensätze (Tabelle)**. Jedes Feld wird mit `default:` gelesen, sodass eine Quelle mit weniger Spalten trotzdem gerendert wird und ein fehlendes Feld leer bleibt.
 
-Um mit dem echten Ergebnis zu beginnen, erstellen Sie eine Vorlage aus einem Starter und bearbeiten Sie sie. Die Starter brechen außerdem jedes Wort, das breiter als seine Spalte ist, mit `break-long-words` innerhalb der Spalte um; diese kürzeren Rezepte lassen das weg.
+Um mit dem echten Ergebnis zu beginnen, erstellen Sie eine Vorlage aus einem Starter und bearbeiten Sie sie. Die Starter außer **Leer** brechen außerdem jedes Wort, das breiter als seine Spalte ist, mit `break-long-words` innerhalb der Spalte um; diese kürzeren Rezepte lassen das weg.
 
 ## Kontoauszug
 
@@ -44,7 +44,7 @@ Ein Kunde pro PDF. Verwenden Sie ihn in einem Reports-Batch-Schritt, dessen Stap
 
 ## Rechnung
 
-Eine Überschrift, mit dem Akzent des Designs unterstrichen, dann die Positionen mit einer Summe, die bei den letzten Zeilen bleibt. Berechnen Sie die Summe in der Abfrage der Quelle, denn Textbeträge wie `1,240.00` lassen sich zwar anzeigen, in der Vorlage aber nicht addieren.
+Basiert auf dem Starter **Rechnung**, der die Felder des Schritts mit `key-value-grid` anordnet und die Spalten, die wie Geldbeträge benannt sind, für Sie addiert. Dieses kürzere Rezept besteht aus einer Überschrift, mit dem Akzent des Designs unterstrichen, dann die Positionen mit einer Summe, die bei den letzten Zeilen bleibt. Berechnen Sie die Summe in der Abfrage der Quelle, denn Textbeträge wie `1,240.00` lassen sich zwar anzeigen, in der Vorlage aber nicht addieren.
 
 ```typ
 #import "/plaid/v1/lib.typ": *
@@ -53,7 +53,7 @@ Eine Überschrift, mit dem Akzent des Designs unterstrichen, dann die Positionen
 #text(size: 26pt, weight: "bold", fill: rgb(theme.primary))[INVOICE]
 #line(length: 100%, stroke: 1.5pt + rgb(theme.accent))
 
-Invoice #data.at("invoice_number", default: "") for #data.at("customer", default: "")
+Invoice #data.at("invoice_number", default: "") for #data.at("customer", default: (:)).at("name", default: "")
 
 #let rows = table-rows(data.at("lines", default: ()))
 #keep-table(
@@ -151,16 +151,16 @@ Eine Seite mit einem Diagramm und einem Barcode, von der Bibliothek gezeichnet. 
 
 #let rows = table-rows(data.at("quarters", default: ()))
 #bar-chart(
-  categories: rows.map(r => r.at("quarter")),
-  series: ((name: "Sales", values: rows.map(r => r.at("sales"))),),
+  categories: rows.map(r => r.at("quarter", default: "")),
+  series: ((name: "Sales", values: rows.map(r => r.at("sales", default: none))),),
   height: 180pt,
 )
 
 #grid(columns: (1fr, 1fr), gutter: 12pt,
-  pie-chart(labels: rows.map(r => r.at("quarter")), values: rows.map(r => r.at("sales"))),
+  pie-chart(labels: rows.map(r => r.at("quarter", default: "")), values: rows.map(r => r.at("sales", default: none))),
   barcode(data.at("order_id", default: ""), kind: "code128", width: 60mm, height: 14mm))
 ```
 
 ## Leer und Aus den Daten dieses Schritts
 
-**Leer** besteht aus `#show: themed` und einer Überschrift, sodass Sie mit der Seite des Designs beginnen. **Aus den Daten dieses Schritts** schreibt aus den eigenen Quellen des Schritts einen ersten Entwurf: eine Tabelle für jede Tabellenquelle, mit ihren Spalten als Kopfzeile, und eine Zeile aus Bezeichnung und Wert für jedes Feld.
+**Leer** besteht aus `#show: themed`, einer Überschrift und einer Zeile, die zeigt, wie Sie ein Feld lesen, sodass Sie mit der Seite des Designs beginnen. **Aus den Daten dieses Schritts** legt eine eigene A4-Seite mit 2 cm Rändern fest, nicht die des Designs, und schreibt aus den eigenen Quellen des Schritts einen ersten Entwurf: eine Tabelle für jede Tabellenquelle, mit ihren Spalten als Kopfzeile, und eine Zeile aus Bezeichnung und Wert für jedes Feld.

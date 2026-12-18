@@ -6,9 +6,9 @@ sidebar:
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/reports/typst-templates/cookbook.md
 ---
 
-Cada receita segue um modelo inicial de **Novo modelo…** e utiliza apenas [a biblioteca de relatórios](/pt-pt/reference/workflow-steps/reports/typst-templates/library-reference/). As origens são nomeadas no passo: `customer` é uma origem de **Registo único**, e `lines`, `sales` e `quarters` são origens de **Vários registos (tabela)**. Cada campo é lido com um `default:`, pelo que uma origem com menos colunas continua a ser gerada, e um campo em falta fica em branco.
+Cada receita baseia-se num modelo inicial de **Novo modelo…** e utiliza apenas [a biblioteca de relatórios](/pt-pt/reference/workflow-steps/reports/typst-templates/library-reference/). As origens são nomeadas no passo: `customer` é uma origem de **Registo único**, e `lines`, `sales` e `quarters` são origens de **Vários registos (tabela)**. Cada campo é lido com um `default:`, pelo que uma origem com menos colunas continua a ser gerada, e um campo em falta fica em branco.
 
-Para começar a partir do modelo real, crie um modelo a partir de um modelo inicial e edite-o. Os modelos iniciais também quebram, com `break-long-words`, qualquer palavra mais larga do que a sua coluna dentro dela, o que estas receitas mais curtas omitem.
+Para começar a partir do modelo real, crie um modelo a partir de um modelo inicial e edite-o. Os modelos iniciais, exceto **Em branco**, também quebram, com `break-long-words`, qualquer palavra mais larga do que a sua coluna dentro dela, o que estas receitas mais curtas omitem.
 
 ## Extrato
 
@@ -44,7 +44,7 @@ Um cliente por cada PDF. Utilize-o num passo Reports Batch cujas linhas do lote 
 
 ## Fatura
 
-Um título sublinhado com o destaque do tema, seguido das linhas com um total que permanece junto às últimas linhas. Adicione o total na consulta da origem, uma vez que montantes em texto, como `1,240.00`, são lidos para apresentação mas não somam no modelo.
+Baseada no modelo inicial Fatura, que dispõe os campos do passo com `key-value-grid` e soma por si as colunas cujo nome indica dinheiro. Esta receita mais curta é um título sublinhado com o destaque do tema, seguido das linhas com um total que permanece junto às últimas linhas. Adicione o total na consulta da origem, uma vez que montantes em texto, como `1,240.00`, são lidos para apresentação mas não somam no modelo.
 
 ```typ
 #import "/plaid/v1/lib.typ": *
@@ -53,7 +53,7 @@ Um título sublinhado com o destaque do tema, seguido das linhas com um total qu
 #text(size: 26pt, weight: "bold", fill: rgb(theme.primary))[INVOICE]
 #line(length: 100%, stroke: 1.5pt + rgb(theme.accent))
 
-Invoice #data.at("invoice_number", default: "") for #data.at("customer", default: "")
+Invoice #data.at("invoice_number", default: "") for #data.at("customer", default: (:)).at("name", default: "")
 
 #let rows = table-rows(data.at("lines", default: ()))
 #keep-table(
@@ -151,16 +151,16 @@ Uma página com um gráfico e um código de barras, desenhados pela biblioteca. 
 
 #let rows = table-rows(data.at("quarters", default: ()))
 #bar-chart(
-  categories: rows.map(r => r.at("quarter")),
-  series: ((name: "Sales", values: rows.map(r => r.at("sales"))),),
+  categories: rows.map(r => r.at("quarter", default: "")),
+  series: ((name: "Sales", values: rows.map(r => r.at("sales", default: none))),),
   height: 180pt,
 )
 
 #grid(columns: (1fr, 1fr), gutter: 12pt,
-  pie-chart(labels: rows.map(r => r.at("quarter")), values: rows.map(r => r.at("sales"))),
+  pie-chart(labels: rows.map(r => r.at("quarter", default: "")), values: rows.map(r => r.at("sales", default: none))),
   barcode(data.at("order_id", default: ""), kind: "code128", width: 60mm, height: 14mm))
 ```
 
 ## Em branco e Dos dados deste passo
 
-**Em branco** é `#show: themed` e um título, para que comece a partir da página do tema. **Dos dados deste passo** escreve um primeiro rascunho a partir das próprias origens do passo: uma tabela para cada origem de tabela, com as respetivas colunas como cabeçalho, e uma linha de etiqueta e valor para cada campo.
+**Em branco** é `#show: themed`, um título e uma linha que mostra como ler um campo, para que comece a partir da página do tema. **Dos dados deste passo** define a sua própria página A4 com margens de 2 cm, e não a do tema, e escreve um primeiro rascunho a partir das próprias origens do passo: uma tabela para cada origem de tabela, com as respetivas colunas como cabeçalho, e uma linha de etiqueta e valor para cada campo.

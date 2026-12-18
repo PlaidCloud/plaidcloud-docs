@@ -27,7 +27,7 @@ Un chemin dans un modèle est relatif au fichier qui le nomme. Un chemin qui com
 #image("logo.png", width: 3cm)             // statement/logo.png
 ```
 
-Le moteur de rendu récupère un fichier lorsqu'un modèle le demande. Un fichier qui n'est pas dans le dépôt donne un avertissement, jamais une erreur : une image ou un fichier de données est remplacé par un substitut vide, et un fichier importé par un fichier dont les fonctions ne dessinent rien, de sorte que le reste du rapport est tout de même généré.
+Le moteur de rendu récupère un fichier lorsqu'un modèle le demande. Un fichier qui n'est pas dans le dépôt donne un avertissement, et non une erreur : une image ou un fichier de données est remplacé par un substitut vide, et un fichier importé par un fichier dont les fonctions ne dessinent rien, de sorte que le reste du rapport est tout de même généré. Deux cas interrompent tout de même le rendu : un chemin de fichier que le modèle construit pendant son exécution, par exemple à partir d'un champ, et qui n'est pas vérifié à l'avance, et un modèle qui lit à l'intérieur du substitut vide d'un fichier de données comme s'il contenait des données.
 
 Pour une image que vous voulez pouvoir omettre, utilisez `img` de la bibliothèque. Elle prend un chemin à partir de la racine du dépôt, dessine `missing` (rien, par défaut) lorsque le fichier est absent, et émet un avertissement.
 
@@ -41,9 +41,9 @@ Pour une image que vous voulez pouvoir omettre, utilisez `img` de la bibliothèq
 
 ## Qui peut lire et enregistrer
 
-Toute personne qui peut lire les documents de l'espace de travail peut ouvrir un modèle et utiliser **Rendu de test**, **M'envoyer un test**, **Historique** et ses comparaisons. **Enregistrer**, **Nouveau modèle…** et **Restaurer cette version**, ainsi que, pour le thème, **Enregistrer le thème** et **Téléverser un logo**, exigent l'autorisation de contribuer au Git de l'espace de travail ; sans elle, ces boutons sont désactivés. **Champs**, l'aperçu, **Rendu de test** et **M'envoyer un test** exigent aussi l'autorisation de lire les données de requête, car ils exécutent les propres requêtes de l'étape.
+Toute personne qui peut lire les documents de l'espace de travail peut ouvrir un modèle et utiliser **Rendu de test**, **M'envoyer un test**, **Historique** et ses comparaisons. **Enregistrer**, **Nouveau modèle…**, **Créer et ouvrir**, **Téléverser une image** et **Restaurer cette version**, ainsi que, pour le thème, **Enregistrer le thème** et **Téléverser un logo**, exigent l'autorisation de contribuer au Git de l'espace de travail ; sans elle, ces boutons sont désactivés. **Champs**, l'aperçu, **Rendu de test** et **M'envoyer un test** exigent aussi l'autorisation de lire les données de requête, car ils exécutent les propres requêtes de l'étape.
 
-Un enregistrement, un nouveau modèle et une restauration sont chacun une version dont l'auteur est la personne qui l'a effectuée. Un enregistrement contient au plus 200 fichiers et 5 Mo. L'enregistrement d'un dossier qu'une autre personne a modifié après que vous l'avez ouvert est refusé, et **Recharger en conservant mes modifications** conserve les vôtres. L'enregistrement d'un autre modèle, ou du thème, entre-temps n'est pas un conflit.
+Un enregistrement, un nouveau modèle et une restauration sont chacun une version dont l'auteur est la personne qui l'a effectuée. Un enregistrement contient au plus 200 fichiers et 5 Mo. L'enregistrement d'un dossier qu'une autre personne a modifié après que vous l'avez ouvert est refusé, et, lorsque le dépôt a changé, **Recharger en conservant mes modifications** dans l'avertissement conserve les vôtres. L'enregistrement d'un autre modèle, ou du thème, entre-temps n'est pas un conflit.
 
 ## Historique, comparaison et restauration
 

@@ -16,7 +16,7 @@ O modelo é uma pasta no repositório Git de relatórios da área de trabalho. D
 
 Escolha um modelo em **Modelo de relatório** no separador **Saída**, ou selecione **Novo modelo…** para começar a partir de um modelo inicial. **Editar modelo** abre o editor, com uma pré-visualização, uma geração de teste e um histórico de versões. Consulte o [Guia do programador de relatórios](/pt-pt/reference/workflow-steps/reports/typst-templates/) para saber como escrever modelos, e [What a Template Receives](/pt-pt/reference/workflow-steps/reports/typst-templates/what-a-template-receives/) para os dados que o passo entrega.
 
-Um modelo, ou um ficheiro que ele lê, que não exista é um aviso, nunca um erro: o passo gera o que consegue e termina com um aviso que indica o caminho.
+Um modelo, ou um ficheiro que ele lê, que não exista é um aviso, não um erro: o passo gera o que consegue e termina com um aviso que indica o caminho. Um caminho de ficheiro que o modelo constrói durante a execução não é verificado previamente e continua a interromper a geração quando o ficheiro não existe.
 
 
 ## Nomes lidos pelo modelo

@@ -18,7 +18,7 @@ O motor de composição tem estas famílias de tipos de letra, na pré-visualiza
 | Amiri | Árabe. |
 | Libertinus Serif, New Computer Modern | Os tipos de letra de texto e de matemática predefinidos do Typst. |
 
-Arial, Times New Roman e Courier New estão instalados apenas para a execução de um passo. Na pré-visualização recorrem a outro tipo de letra, pelo que uma página pode quebrar linhas de forma diferente aí; utilize a família Liberation para obter o mesmo esquema em ambos.
+Todo o conjunto de tipos de letra essenciais da Microsoft, incluindo Arial, Times New Roman e Courier New, está instalado apenas para a execução de um passo. Na pré-visualização recorrem a outro tipo de letra, pelo que uma página pode quebrar linhas de forma diferente aí; utilize a família Liberation para obter o mesmo esquema em ambos.
 
 Uma família que o motor de composição não tem recorre a outro tipo de letra, e o editor di-lo: *The font "…" is not installed on the server, so a fallback font is used.* com a lista acima.
 
@@ -37,7 +37,7 @@ O Typst recorre a outro tipo de letra um carácter de cada vez. Utilize `"Noto S
 | | Uma pré-visualização, **Processamento de teste** ou **Enviar-me um teste** | Uma execução do passo |
 |---|---|---|
 | Tempo | 20 segundos para gerar; o pedido desiste aos 45 | 10 minutos por cada relatório |
-| Memória | Cerca de 1 GiB | Um limite superior, definido pelo pod do relatório |
+| Memória | Cerca de 1 GiB | Cerca de 6 GiB, ou o limite de memória do próprio pod do relatório quando este é inferior |
 | Linhas lidas | As primeiras 100 de cada tabela | Todas as linhas |
 | Páginas | A pré-visualização desenha as primeiras 5; o PDF de teste tem-nas todas | Todas |
 

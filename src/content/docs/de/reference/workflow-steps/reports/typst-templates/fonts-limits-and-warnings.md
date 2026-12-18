@@ -18,7 +18,7 @@ Der Renderer hat diese Schriftfamilien, in der Vorschau des Editors und in der A
 | Amiri | Arabisch. |
 | Libertinus Serif, New Computer Modern | Die Standardschriften von Typst für Text und Mathematik. |
 
-Arial, Times New Roman und Courier New sind nur für die Ausführung eines Schritts installiert. In der Vorschau fallen sie auf eine andere Schriftart zurück, sodass eine Seite dort anders umbrochen werden kann; verwenden Sie die Liberation-Familie für dasselbe Layout in beiden.
+Der gesamte Satz der Microsoft-Kernschriften, darunter Arial, Times New Roman und Courier New, ist nur für die Ausführung eines Schritts installiert. In der Vorschau fallen sie auf eine andere Schriftart zurück, sodass eine Seite dort anders umbrochen werden kann; verwenden Sie die Liberation-Familie für dasselbe Layout in beiden.
 
 Eine Familie, die der Renderer nicht hat, fällt auf eine andere Schriftart zurück, und der Editor meldet das: *The font "…" is not installed on the server, so a fallback font is used.* mit der obigen Liste.
 
@@ -37,7 +37,7 @@ Typst greift zeichenweise auf den Ersatz zurück. Verwenden Sie `"Noto Sans CJK 
 | | Eine Vorschau, **Testrendering** oder **Test an mich senden** | Eine Ausführung des Schritts |
 |---|---|---|
 | Zeit | 20 Sekunden zum Rendern; die Anfrage gibt nach 45 auf | 10 Minuten für jeden Bericht |
-| Arbeitsspeicher | Etwa 1 GiB | Ein größeres Limit, festgelegt durch den Berichts-Pod |
+| Arbeitsspeicher | Etwa 1 GiB | Etwa 6 GiB oder das eigene Speicherlimit des Berichts-Pods, wenn dieses niedriger ist |
 | Gelesene Zeilen | Die ersten 100 jeder Tabelle | Jede Zeile |
 | Seiten | Die Vorschau zeichnet die ersten 5; das Test-PDF enthält alle | Alle |
 

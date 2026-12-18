@@ -18,7 +18,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 | Amiri | 아랍어입니다. |
 | Libertinus Serif, New Computer Modern | Typst의 기본 텍스트 및 수식 글꼴입니다. |
 
-Arial, Times New Roman, Courier New는 단계의 실행에만 설치되어 있습니다. 미리 보기에서는 다른 글꼴로 대체되므로 페이지의 줄바꿈이 다르게 나타날 수 있습니다. 두 곳에서 같은 레이아웃을 원하면 Liberation 패밀리를 사용하십시오.
+Arial, Times New Roman, Courier New를 포함한 Microsoft 핵심 글꼴 전체는 단계의 실행에만 설치되어 있습니다. 미리 보기에서는 다른 글꼴로 대체되므로 페이지의 줄바꿈이 다르게 나타날 수 있습니다. 두 곳에서 같은 레이아웃을 원하면 Liberation 패밀리를 사용하십시오.
 
 렌더러에 없는 패밀리는 다른 글꼴로 대체되며, 편집기는 위 목록과 함께 *The font "…" is not installed on the server, so a fallback font is used.*라고 알려 줍니다.
 
@@ -37,7 +37,7 @@ Typst는 문자 하나씩 대체 글꼴을 적용합니다. 공통 문자를 일
 | | 미리 보기, **테스트 렌더링**, **테스트 메일 받기** | 단계의 실행 |
 |---|---|---|
 | 시간 | 렌더링에 20초이며, 요청은 45초 후에 포기합니다 | 보고서당 10분 |
-| 메모리 | 약 1 GiB | 보고서 파드가 설정한 더 큰 한도 |
+| 메모리 | 약 1 GiB | 약 6 GiB이며, 보고서 파드 자체의 메모리 한도가 더 낮으면 그 한도 |
 | 읽는 행 | 각 테이블의 처음 100개 | 모든 행 |
 | 페이지 | 미리 보기는 처음 5페이지를 그리며, 테스트 PDF에는 모든 페이지가 있습니다 | 전체 |
 

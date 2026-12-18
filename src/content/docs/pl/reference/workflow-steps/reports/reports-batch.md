@@ -16,7 +16,7 @@ Typowe zastosowania: wyciągi klientów (jeden PDF na klienta), sprawozdania fin
 
 Szablon jest folderem w repozytorium Git raportów obszaru roboczego. Wybierz go w polu **Szablon raportu** na karcie **Dane wyjściowe** albo wybierz **Nowy szablon…**, aby zacząć od szablonu startowego. **Edycja szablonu** otwiera edytor, w którym **Znajdź wiersz** i selektor wierszy pokazują podgląd dowolnego wiersza partii. Zasady pisania szablonów opisuje [Przewodnik dla twórców raportów](/pl/reference/workflow-steps/reports/typst-templates/), a to, jak wiersz partii trafia do szablonu — [What a Template Receives](/pl/reference/workflow-steps/reports/typst-templates/what-a-template-receives/#jeden-raport-dla-każdego-wiersza-partii).
 
-Brak szablonu lub pliku, który szablon odczytuje, jest ostrzeżeniem, nigdy błędem: każdy wiersz renderuje to, co może, a krok kończy się ostrzeżeniem wskazującym ścieżkę.
+Brak szablonu lub pliku, który szablon odczytuje, jest ostrzeżeniem, a nie błędem: każdy wiersz renderuje to, co może, a krok kończy się ostrzeżeniem wskazującym ścieżkę. Ścieżka pliku budowana przez szablon w trakcie działania nie jest sprawdzana z wyprzedzeniem i nadal przerywa renderowanie, gdy pliku nie ma.
 
 
 ## Nazwy odczytywane przez szablon

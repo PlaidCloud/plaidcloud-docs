@@ -27,7 +27,7 @@ Um caminho em um modelo é relativo ao arquivo que o nomeia. Um caminho que come
 #image("logo.png", width: 3cm)             // statement/logo.png
 ```
 
-O renderizador busca um arquivo quando um modelo o pede. Um arquivo que não está no repositório é um aviso, nunca um erro: uma imagem ou um arquivo de dados é substituído por um substituto vazio, e um arquivo importado por um cujas funções não desenham nada, de modo que o restante do relatório ainda é renderizado.
+O renderizador busca um arquivo quando um modelo o pede. Um arquivo que não está no repositório é um aviso, não um erro: uma imagem ou um arquivo de dados é substituído por um substituto vazio, e um arquivo importado por um cujas funções não desenham nada, de modo que o restante do relatório ainda é renderizado. Dois casos ainda interrompem a renderização: um caminho de arquivo que o modelo monta durante a execução, por exemplo a partir de um campo, que não é verificado antes, e um modelo que lê dentro do substituto vazio de um arquivo de dados como se ele contivesse dados.
 
 Para uma imagem que você quer ignorar, use `img` da biblioteca. Ela recebe um caminho a partir da raiz do repositório, desenha `missing` (nada, por padrão) quando o arquivo não está lá e emite um aviso.
 
@@ -41,9 +41,9 @@ Para uma imagem que você quer ignorar, use `img` da biblioteca. Ela recebe um c
 
 ## Quem pode ler e salvar
 
-Qualquer pessoa que possa ler documentos no espaço de trabalho pode abrir um modelo e usar **Renderização de teste**, **Enviar um teste para mim**, **Histórico** e as comparações dele. **Salvar**, **Novo modelo…** e **Restaurar esta versão**, e no tema **Salvar tema** e **Enviar logo**, exigem permissão para contribuir com o Git do espaço de trabalho; sem ela, esses botões ficam desativados. **Campos**, a pré-visualização, **Renderização de teste** e **Enviar um teste para mim** também exigem permissão para ler dados de consulta, porque executam as próprias consultas da etapa.
+Qualquer pessoa que possa ler documentos no espaço de trabalho pode abrir um modelo e usar **Renderização de teste**, **Enviar um teste para mim**, **Histórico** e as comparações dele. **Salvar**, **Novo modelo…**, **Criar e abrir**, **Enviar imagem** e **Restaurar esta versão**, e no tema **Salvar tema** e **Enviar logo**, exigem permissão para contribuir com o Git do espaço de trabalho; sem ela, esses botões ficam desativados. **Campos**, a pré-visualização, **Renderização de teste** e **Enviar um teste para mim** também exigem permissão para ler dados de consulta, porque executam as próprias consultas da etapa.
 
-Um salvamento, um novo modelo e uma restauração são, cada um, uma versão cujo autor é a pessoa que a fez. Um salvamento contém no máximo 200 arquivos e 5 MB. Um salvamento de uma pasta que alguém alterou depois que você a abriu é recusado, e **Recarregar, mantendo minhas edições** mantém as suas. Um salvamento de outro modelo, ou do tema, nesse meio-tempo não é um conflito.
+Um salvamento, um novo modelo e uma restauração são, cada um, uma versão cujo autor é a pessoa que a fez. Um salvamento contém no máximo 200 arquivos e 5 MB. Um salvamento de uma pasta que alguém alterou depois que você a abriu é recusado, e, quando o repositório mudou, **Recarregar, mantendo minhas edições** no aviso mantém as suas. Um salvamento de outro modelo, ou do tema, nesse meio-tempo não é um conflito.
 
 ## Histórico, comparação e restauração
 

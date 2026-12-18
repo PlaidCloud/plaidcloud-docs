@@ -18,7 +18,7 @@ Le moteur de rendu dispose de ces familles de polices, dans l'aperçu de l'édit
 | Amiri | Arabe. |
 | Libertinus Serif, New Computer Modern | Les polices de texte et de mathématiques par défaut de Typst. |
 
-Arial, Times New Roman et Courier New sont installées uniquement pour l'exécution d'une étape. Dans l'aperçu, elles se replient sur une autre police, si bien qu'une page peut y passer à la ligne différemment ; utilisez la famille Liberation pour obtenir la même mise en page dans les deux cas.
+L'ensemble complet des polices de base de Microsoft, dont Arial, Times New Roman et Courier New, est installé uniquement pour l'exécution d'une étape. Dans l'aperçu, elles se replient sur une autre police, si bien qu'une page peut y passer à la ligne différemment ; utilisez la famille Liberation pour obtenir la même mise en page dans les deux cas.
 
 Une famille dont le moteur de rendu ne dispose pas se replie sur une autre police, et l'éditeur le signale : *The font "…" is not installed on the server, so a fallback font is used.* avec la liste ci-dessus.
 
@@ -37,7 +37,7 @@ Typst se replie caractère par caractère. Utilisez `"Noto Sans CJK JP"`, `"KR"`
 | | Un aperçu, **Rendu de test** ou **M'envoyer un test** | Une exécution de l'étape |
 |---|---|---|
 | Temps | 20 secondes pour le rendu ; la requête abandonne au bout de 45 | 10 minutes pour chaque rapport |
-| Mémoire | Environ 1 Gio | Une limite plus élevée, définie par le pod de rapports |
+| Mémoire | Environ 1 Gio | Environ 6 Gio, ou la propre limite de mémoire du pod de rapports lorsqu'elle est inférieure |
 | Lignes lues | Les 100 premières de chaque table | Toutes les lignes |
 | Pages | L'aperçu dessine les 5 premières ; le PDF de test les contient toutes | Toutes |
 

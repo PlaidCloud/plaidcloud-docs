@@ -27,7 +27,7 @@ Szablon jest folderem w repozytorium **reports** obszaru roboczego w PlaidCloud 
 #image("logo.png", width: 3cm)             // statement/logo.png
 ```
 
-Renderer pobiera plik, gdy prosi o niego szablon. Plik, którego nie ma w repozytorium, jest ostrzeżeniem, nigdy błędem: obraz lub plik danych jest zastępowany pustym zastępnikiem, a zaimportowany plik takim, którego funkcje niczego nie rysują, więc reszta raportu nadal się renderuje.
+Renderer pobiera plik, gdy prosi o niego szablon. Plik, którego nie ma w repozytorium, jest ostrzeżeniem, a nie błędem: obraz lub plik danych jest zastępowany pustym zastępnikiem, a zaimportowany plik takim, którego funkcje niczego nie rysują, więc reszta raportu nadal się renderuje. Renderowanie nadal przerywają dwa przypadki: ścieżka pliku budowana przez szablon w trakcie działania, na przykład z pola, która nie jest sprawdzana z wyprzedzeniem, oraz szablon, który czyta zawartość pustego zastępnika pliku danych tak, jakby zawierał dane.
 
 Dla obrazu, który chcesz pominąć, użyj `img` z biblioteki. Przyjmuje ścieżkę od katalogu głównego repozytorium, rysuje `missing` (domyślnie nic), gdy pliku nie ma, i ostrzega.
 
@@ -41,9 +41,9 @@ Dla obrazu, który chcesz pominąć, użyj `img` z biblioteki. Przyjmuje ścież
 
 ## Kto może odczytywać i zapisywać
 
-Każdy, kto może odczytywać dokumenty w obszarze roboczym, może otworzyć szablon i używać **Renderowanie testowe**, **Wyślij mi test**, **Historia** oraz jej porównań. **Zapisz**, **Nowy szablon…** i **Przywróć tę wersję**, a w motywie **Zapisz motyw** i **Prześlij logo**, wymagają uprawnienia do współtworzenia Git obszaru roboczego; bez niego te przyciski są wyłączone. **Pola**, podgląd, **Renderowanie testowe** i **Wyślij mi test** wymagają też uprawnienia do odczytu danych zapytań, ponieważ uruchamiają własne zapytania kroku.
+Każdy, kto może odczytywać dokumenty w obszarze roboczym, może otworzyć szablon i używać **Renderowanie testowe**, **Wyślij mi test**, **Historia** oraz jej porównań. **Zapisz**, **Nowy szablon…**, **Utwórz i otwórz**, **Prześlij obraz** i **Przywróć tę wersję**, a w motywie **Zapisz motyw** i **Prześlij logo**, wymagają uprawnienia do współtworzenia Git obszaru roboczego; bez niego te przyciski są wyłączone. **Pola**, podgląd, **Renderowanie testowe** i **Wyślij mi test** wymagają też uprawnienia do odczytu danych zapytań, ponieważ uruchamiają własne zapytania kroku.
 
-Zapis, nowy szablon i przywrócenie to każdorazowo jedna wersja, której autorem jest osoba, która to zrobiła. Zapis obejmuje najwyżej 200 plików i 5 MB. Zapis folderu, który ktoś zmienił po jego otwarciu u Ciebie, jest odrzucany, a **Przeładuj, zachowując moje zmiany** zachowuje Twoje. Zapis innego szablonu lub motywu w międzyczasie nie jest konfliktem.
+Zapis, nowy szablon i przywrócenie to każdorazowo jedna wersja, której autorem jest osoba, która to zrobiła. Zapis obejmuje najwyżej 200 plików i 5 MB. Zapis folderu, który ktoś zmienił po jego otwarciu u Ciebie, jest odrzucany, a gdy repozytorium się zmieniło, **Przeładuj, zachowując moje zmiany** w ostrzeżeniu zachowuje Twoje. Zapis innego szablonu lub motywu w międzyczasie nie jest konfliktem.
 
 ## Historia, porównywanie i przywracanie
 

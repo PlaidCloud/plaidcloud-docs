@@ -16,9 +16,9 @@ Das Design des Workspace ist eine Datei, `_theme/theme.json`, im Berichts-Reposi
 |---|---|---|---|
 | **Marke** | **Logo** | `logo` | Keiner. Der Dateiname eines Bildes im Ordner `_theme`. |
 | **Marke** | **Firmenname** | `company` | Leer. Wird rechts in der Kopfzeile angezeigt. |
-| Farben | **Primär** | `primary` | `#1f4e79`. Überschriften und der Firmenname. |
-| Farben | **Akzent** | `accent` | `#c55a11`. Für Linien und Hervorhebungen, die eine Vorlage zeichnet. |
-| Farben | **Text** | `text` | `#222222`. Fließtext. |
+| **Farben** | **Primär** | `primary` | `#1f4e79`. Überschriften und der Firmenname. |
+| **Farben** | **Akzent** | `accent` | `#c55a11`. Für Linien und Hervorhebungen, die eine Vorlage zeichnet. |
+| **Farben** | **Text** | `text` | `#222222`. Fließtext. |
 | **Schrift und Seite** | **Überschriften** | `heading_font` | DejaVu Sans |
 | **Schrift und Seite** | **Body** | `body_font` | DejaVu Sans |
 | **Schrift und Seite** | **Papier** | `paper` | `a4`. Der Editor bietet `a4`, `us-letter`, `us-legal`, `a3` und `a5` an. |

@@ -23,7 +23,7 @@ A template starts with one dictionary, `data`, that the step builds for each rep
 | Constants | **Report Constants (Fixed Values)** on Report Single | One entry each, cast to the **Data Type** you chose, such as **Text**, **Numeric** or **Integer**, or to a comma-separated list. |
 | Batch row | Reports Batch: the row being rendered, by its column names | One entry for each column of the row. |
 
-When two of these share a name, the later one in this table wins, so a constant or a batch column overrides a variable of the same name. The template reads a source by the name you gave it in the step; the rules for those names are in [What's Checked When You Save](/reference/workflow-steps/reports/report-single/#whats-checked-when-you-save).
+When two of these share a name, a constant or a batch column wins over a record source, a record source over a table source, and any source over a variable. The template reads a source by the name you gave it in the step; the rules for those names are in [What's Checked When You Save](/reference/workflow-steps/reports/report-single/#whats-checked-when-you-save).
 
 ## Reading a Field
 

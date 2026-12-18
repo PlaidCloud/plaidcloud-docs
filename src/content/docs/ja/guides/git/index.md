@@ -40,7 +40,7 @@ Git にアクセスできるすべてのユーザーは、ワークスペース�
 | **Contributor** | 読み取りのすべてに加え、[Panel](/ja/guides/panel-apps/deploy-from-git/) アプリと [Dash](/ja/guides/dash-apps/deploy-from-git/) アプリのコードを置く `apps` リポジトリへのプッシュ。 | **Git Contributors** セキュリティグループ。 |
 | **Administrator** | Contributor のすべてに加え、`udfs` を含むすべてのリポジトリへのプッシュと、組織の作成。 | **Git Administration** セキュリティグループ。 |
 
-`udfs` リポジトリが管理者に限定されているのは、ユーザー定義関数が、それを呼び出すワークフローの ID で実行されるためです。
+`udfs` リポジトリが管理者に限定されているのは、ユーザー定義関数が、それを呼び出すワークフローの ID で実行されるためです。Git クライアントでこのリポジトリにプッシュするには Git Administration へのアクセスが必要ですが、PlaidCloud で UDF のコードを編集する場合は不要です。PlaidCloud が、そのプロジェクトで UDF を変更する権限を使ってコミットするためです。
 
 **閲覧者**の場合、**Git** タブには、**Git Contributors** への追加を依頼できるワークスペース管理者が最大 3 人まで表示されます。
 

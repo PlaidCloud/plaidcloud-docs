@@ -8,7 +8,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 Każdy przepis opiera się na szablonie startowym z **Nowy szablon…** i używa wyłącznie [biblioteki raportów](/pl/reference/workflow-steps/reports/typst-templates/library-reference/). Źródła są nazwane w kroku: `customer` to źródło **Pojedynczy rekord**, a `lines`, `sales` i `quarters` to źródła **Wiele rekordów (tabela)**. Każde pole jest odczytywane z `default:`, więc źródło z mniejszą liczbą kolumn nadal się renderuje, a brakujące pole daje pustą wartość.
 
-Aby zacząć od prawdziwego szablonu, utwórz szablon z szablonu startowego i edytuj go. Szablony startowe łamią też każde słowo szersze niż jego kolumna wewnątrz niej za pomocą `break-long-words`, czego te krótsze przepisy nie zawierają.
+Aby zacząć od prawdziwego szablonu, utwórz szablon z szablonu startowego i edytuj go. Szablony startowe inne niż **Pusty** łamią też każde słowo szersze niż jego kolumna wewnątrz niej za pomocą `break-long-words`, czego te krótsze przepisy nie zawierają.
 
 ## Zestawienie
 
@@ -44,7 +44,7 @@ Jeden klient na plik PDF. Użyj go w kroku Reports Batch, którego wiersze parti
 
 ## Faktura
 
-Nagłówek podkreślony akcentem motywu, a następnie pozycje z sumą, która pozostaje razem z ostatnimi wierszami. Dodaj sumę w zapytaniu źródła, ponieważ kwoty w postaci tekstu, takie jak `1,240.00`, są odczytywane do wyświetlenia, ale nie sumują się w szablonie.
+Oparty na szablonie startowym Faktura, który układa pola kroku za pomocą `key-value-grid` i sam sumuje kolumny nazwane jak kwoty pieniężne. Ten krótszy przepis to nagłówek podkreślony akcentem motywu, a następnie pozycje z sumą, która pozostaje razem z ostatnimi wierszami. Dodaj sumę w zapytaniu źródła, ponieważ kwoty w postaci tekstu, takie jak `1,240.00`, są odczytywane do wyświetlenia, ale nie sumują się w szablonie.
 
 ```typ
 #import "/plaid/v1/lib.typ": *
@@ -53,7 +53,7 @@ Nagłówek podkreślony akcentem motywu, a następnie pozycje z sumą, która po
 #text(size: 26pt, weight: "bold", fill: rgb(theme.primary))[INVOICE]
 #line(length: 100%, stroke: 1.5pt + rgb(theme.accent))
 
-Invoice #data.at("invoice_number", default: "") for #data.at("customer", default: "")
+Invoice #data.at("invoice_number", default: "") for #data.at("customer", default: (:)).at("name", default: "")
 
 #let rows = table-rows(data.at("lines", default: ()))
 #keep-table(
@@ -151,16 +151,16 @@ Strona z wykresem i kodem kreskowym, rysowanymi przez bibliotekę. Szerokość i
 
 #let rows = table-rows(data.at("quarters", default: ()))
 #bar-chart(
-  categories: rows.map(r => r.at("quarter")),
-  series: ((name: "Sales", values: rows.map(r => r.at("sales"))),),
+  categories: rows.map(r => r.at("quarter", default: "")),
+  series: ((name: "Sales", values: rows.map(r => r.at("sales", default: none))),),
   height: 180pt,
 )
 
 #grid(columns: (1fr, 1fr), gutter: 12pt,
-  pie-chart(labels: rows.map(r => r.at("quarter")), values: rows.map(r => r.at("sales"))),
+  pie-chart(labels: rows.map(r => r.at("quarter", default: "")), values: rows.map(r => r.at("sales", default: none))),
   barcode(data.at("order_id", default: ""), kind: "code128", width: 60mm, height: 14mm))
 ```
 
 ## Pusty i Z danych tego kroku
 
-**Pusty** to `#show: themed` i nagłówek, więc zaczynasz od strony motywu. **Z danych tego kroku** zapisuje pierwszy szkic na podstawie własnych źródeł kroku: tabelę dla każdego źródła tabelarycznego, z jego kolumnami jako nagłówkiem, oraz wiersz z etykietą i wartością dla każdego pola.
+**Pusty** to `#show: themed`, nagłówek i wiersz pokazujący, jak odczytać pole, więc zaczynasz od strony motywu. **Z danych tego kroku** ustawia własną stronę A4 z marginesami 2 cm, a nie stronę motywu, i zapisuje pierwszy szkic na podstawie własnych źródeł kroku: tabelę dla każdego źródła tabelarycznego, z jego kolumnami jako nagłówkiem, oraz wiersz z etykietą i wartością dla każdego pola.

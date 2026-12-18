@@ -8,7 +8,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 Ein Schritt [Report Single](/de/reference/workflow-steps/reports/report-single/) oder [Reports Batch](/de/reference/workflow-steps/reports/reports-batch/) rendert jedes PDF aus einer Vorlage, die in [Typst](https://typst.app/) geschrieben ist, einer Auszeichnungssprache für Dokumente. Die Vorlage ist ein Ordner im **reports**-Git-Repository Ihres Workspace, sodass jedes Speichern eine Version ist, die Sie vergleichen und wiederherstellen können.
 
-Dieses Handbuch behandelt nur, was PlaidCloud hinzufügt: den Editor, die Daten, die eine Vorlage erhält, die Dateien in Git, das Design des Workspace und die Bibliothek `/plaid/v1`. PlaidCloud rendert mit Typst 0.15. Für die Sprache selbst verwenden Sie die eigene Dokumentation von Typst: das [Tutorial](https://typst.app/docs/tutorial/), die [Referenz](https://typst.app/docs/reference/) und die Seiten zu [Scripting](https://typst.app/docs/reference/scripting/) und [Tabellen](https://typst.app/docs/reference/model/table/). Die Website von Typst zeigt die neueste Version; wenn eine Seite dort nicht mit dem übereinstimmt, was Sie sehen, lesen Sie das [Änderungsprotokoll](https://typst.app/docs/changelog/0.15.1/).
+Dieses Handbuch behandelt nur, was PlaidCloud hinzufügt: den Editor, die Daten, die eine Vorlage erhält, die Dateien in Git, das Design des Workspace und die Bibliothek `/plaid/v1`. PlaidCloud rendert mit Typst 0.15.1. Für die Sprache selbst verwenden Sie die eigene Dokumentation von Typst: das [Tutorial](https://typst.app/docs/tutorial/), die [Referenz](https://typst.app/docs/reference/) und die Seiten zu [Scripting](https://typst.app/docs/reference/scripting/) und [Tabellen](https://typst.app/docs/reference/model/table/). Die Website von Typst zeigt die neueste Version; wenn eine Seite dort nicht mit dem übereinstimmt, was Sie sehen, lesen Sie das [Änderungsprotokoll](https://typst.app/docs/changelog/0.15.1/).
 
 - [What a Template Receives](/de/reference/workflow-steps/reports/typst-templates/what-a-template-receives/) — `data`, Variablen, Konstanten und die Zeilenauswahl.
 - [Template Files in Git](/de/reference/workflow-steps/reports/typst-templates/files-in-git/) — der Ordner, Importe, Bilder, Verlauf und wer speichern darf.
@@ -17,13 +17,13 @@ Dieses Handbuch behandelt nur, was PlaidCloud hinzufügt: den Editor, die Daten,
 - [Fonts, Limits and Warnings](/de/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/) — was der Renderer hat, wo er aufhört und was jede Warnung bedeutet.
 - [Report Cookbook](/de/reference/workflow-steps/reports/typst-templates/cookbook/) — ein Rezept für jeden Starter.
 
-Eine Vorlage oder eine Datei, die sie liest, die nicht vorhanden ist, ist nie ein Fehler: Der Schritt rendert, was möglich ist, und endet mit einer Warnung, die den Pfad nennt. Ein Fehler in der Vorlage selbst, etwa ein falsch geschriebenes Feld, ist ein Fehler und wird im Editor mit seiner Zeile angezeigt.
+Eine Vorlage oder eine Datei, die sie liest, die nicht vorhanden ist, ist eine Warnung, kein Fehler: Der Schritt rendert, was möglich ist, und endet mit einer Warnung, die den Pfad nennt. Ein Dateipfad, den die Vorlage erst während des Renderns bildet, etwa aus einem Feld, wird nicht vorab geprüft und bricht das Rendern weiterhin ab, wenn die Datei fehlt; das kann auch eine Vorlage, die im leeren Platzhalter einer fehlenden Datendatei liest, als enthielte er Daten. Ein Fehler in der Vorlage selbst, etwa ein falsch geschriebenes Feld, ist ein Fehler und wird im Editor mit seiner Zeile angezeigt.
 
 ## Erste Schritte
 
 1. Öffnen Sie in einem Report-Single- oder Reports-Batch-Schritt die Registerkarte **Ausgabe**. Die Gruppe **Berichtsvorlage** enthält die Liste **Berichtsvorlage** mit **Vorlage bearbeiten** und **Neue Vorlage…** daneben.
 2. Wählen Sie **Neue Vorlage…**. Die Schaltfläche ist deaktiviert, mit dem Tooltip *Changing report templates needs permission to contribute to the workspace's Git.*, wenn Sie diese Berechtigung nicht haben.
-3. Wählen Sie unter **Neue Berichtsvorlage** unter **Starten mit** einen Starter, geben Sie in **Ordner im Berichts-Repository des Arbeitsbereichs** den zu erstellenden Ordner ein und wählen Sie **Erstellen und öffnen**. Der Dialog zeigt die Datei, die er erstellen wird, als *Will create statement/main.typ*. Ein Ordner, der bereits eine Vorlage enthält, fragt zuerst *Replace it?*, und **Ersetzen** löscht seine anderen Dateien.
+3. Wählen Sie unter **Neue Berichtsvorlage** unter **Starten mit** einen Starter, geben Sie in **Ordner im Berichts-Repository des Arbeitsbereichs** den zu erstellenden Ordner ein und wählen Sie **Erstellen und öffnen**. Der Dialog zeigt die Datei, die er erstellen wird, als *Will create statement/main.typ*. Ein Ordner, der bereits eine beliebige Datei enthält, fragt zuerst *statement already holds a template. Replace it?*, und **Ersetzen** löscht seine anderen Dateien.
 4. Bearbeiten Sie `main.typ`. Die Vorschau wird einen Moment nach Ihrem letzten Tastendruck neu gezeichnet; **Vorschau aktualisieren** zeichnet sofort neu.
 5. Wählen Sie **Speichern**, um die geänderten Dateien in einer Version unter Ihrem Namen zu committen.
 6. Wählen Sie **Testrendering**, um ein echtes PDF herunterzuladen, oder **Test an mich senden**, um es an sich selbst zu mailen.
@@ -31,7 +31,7 @@ Eine Vorlage oder eine Datei, die sie liest, die nicht vorhanden ist, ist nie ei
 
 ### Starter
 
-Jeder Starter verwendet das Design des Workspace, sodass Logo, Farben und Fußzeile bereits stimmen. [The Report Cookbook](/de/reference/workflow-steps/reports/typst-templates/cookbook/) zeigt die Idee hinter jedem.
+Jeder Starter außer **Aus den Daten dieses Schritts** verwendet das Design des Workspace, sodass Logo, Farben und Fußzeile bereits stimmen. [The Report Cookbook](/de/reference/workflow-steps/reports/typst-templates/cookbook/) zeigt die Idee hinter jedem.
 
 | Starter | Was er Ihnen gibt |
 |---|---|
@@ -40,14 +40,14 @@ Jeder Starter verwendet das Design des Workspace, sodass Logo, Farben und Fußze
 | **Brief** | Briefkopf, Adressblock, zusammengeführte Absätze. |
 | **Tabellenbericht** | Eine Tabelle mit Titel, die ihre Kopfzeile auf jeder Seite wiederholt. |
 | **Deckblatt** | Eine Titelseite, die jedem Paket vorangestellt werden kann. |
-| **Leer** | Nur das Design, sonst nichts. |
-| **Aus den Daten dieses Schritts** | Legt jedes Feld der Daten des Schritts als ersten Entwurf aus. |
+| **Leer** | Das Design, eine Überschrift und eine Zeile, die zeigt, wie Sie ein Feld lesen. |
+| **Aus den Daten dieses Schritts** | Legt jedes Feld der Daten des Schritts als ersten Entwurf aus, auf einer eigenen A4-Seite mit 2 cm Rändern. |
 
 **Aus den Daten dieses Schritts** erscheint nur, wenn Sie den Dialog aus einem Schritt öffnen, weil er die Quellen, Variablen und Konstanten dieses Schritts liest.
 
 ### Eine Vorlage öffnen oder eintippen
 
-**Vorlage bearbeiten** öffnet die Vorlage, die die Liste zeigt. **Vorlage auswählen** listet die Ordner im Berichts-Repository auf, die eine `main.typ` enthalten. **Pfad eingeben…** öffnet **Vorlagenpfad**, wo Sie den Ordner der Vorlage oder ihre Hauptdatei eingeben, etwa `statement/main.typ`, und **Diesen Pfad verwenden** wählen. Ein Pfad kann `{name}`-Variablen enthalten, die beim Ausführen des Schritts gefüllt werden, zum Beispiel `{year}/statement`. Ein solcher Pfad ist keine einzelne Vorlage, daher bittet **Vorlage bearbeiten** Sie, den Ordner zu bearbeiten, zu dem er aufgelöst wird.
+**Vorlage bearbeiten** öffnet die Vorlage, die die Liste zeigt. Der erste Eintrag der Liste **Berichtsvorlage** ist leer und lautet *Vorlage auswählen*; die Einträge danach sind die Ordner im Berichts-Repository, die eine `main.typ` enthalten. **Pfad eingeben…** öffnet **Vorlagenpfad**, wo Sie den Ordner der Vorlage oder ihre Hauptdatei eingeben, etwa `statement/main.typ`, und **Diesen Pfad verwenden** wählen. Ein Pfad kann `{name}`-Variablen enthalten, die beim Ausführen des Schritts gefüllt werden, zum Beispiel `{year}/statement`. Ein solcher Pfad ist keine einzelne Vorlage, daher bittet **Vorlage bearbeiten** Sie, den Ordner zu bearbeiten, zu dem er aufgelöst wird.
 
 ## Der Editor
 
@@ -61,7 +61,7 @@ Das Fenster **Berichtsvorlage** enthält Ihre Dateien, die Felder des Schritts, 
 | **Dateien** | Der Ordner der Vorlage, mit **Neue Datei** und **Bild hochladen**. Die Dateien des Designs des Workspace werden ebenfalls aufgelistet, als *_theme/theme.json (workspace theme)*. |
 | **Felder** | Die Quellen, **Variablen** und **Konstanten** des Schritts, mit **Felder durchsuchen**. Klicken Sie auf ein Feld, um es an der Cursorposition einzufügen. |
 | **Vorschau** | Die ersten Seiten des Renderings, mit der Zeilenauswahl. |
-| **Probleme und Warnungen** | Eine Zeile pro **Fehler** oder **Warnung**, mit ihrem **Speicherort** und ihrer **Nachricht**. Öffnen Sie eine Zeile, um zu ihrer Stelle in der Datei zu springen. |
+| **Probleme und Warnungen** | Eine Zeile pro Problem, mit seiner **Art** (**Fehler** oder **Warnung**), seinem **Speicherort** und seiner **Nachricht**. Öffnen Sie eine Zeile, um zu ihrer Stelle in der Datei zu springen. |
 
 ### Vorschau, Testrendering und Test an mich senden
 
@@ -75,4 +75,4 @@ Die Vorschau, **Testrendering** und **Test an mich senden** lesen die ersten 100
 
 ### Speichern
 
-**Speichern** committet jede geänderte Datei als eine Version. Es wird mit *The template changed since you opened it.* abgelehnt, wenn jemand den Ordner nach dem Öffnen gespeichert hat; **Neu laden, meine Änderungen behalten** liest deren Version und behält Ihre Änderungen im Editor. Ein Speichern umfasst höchstens 200 Dateien und 5 MB.
+**Speichern** committet jede geänderte Datei als eine Version. Es wird mit *The template changed since you opened it.* abgelehnt, wenn jemand den Ordner nach dem Öffnen gespeichert hat. Die Warnung bietet dann **Neu laden, meine Änderungen behalten** an, was deren Version liest und behält Ihre Änderungen im Editor. Ein Speichern umfasst höchstens 200 Dateien und 5 MB.

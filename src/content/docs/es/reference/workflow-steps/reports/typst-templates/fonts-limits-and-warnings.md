@@ -18,7 +18,7 @@ El generador tiene estas familias de fuentes, tanto en la vista previa del edito
 | Amiri | Árabe. |
 | Libertinus Serif, New Computer Modern | Las fuentes predeterminadas de Typst para texto y matemáticas. |
 
-Arial, Times New Roman y Courier New están instaladas solo para la ejecución de un paso. En la vista previa se sustituyen por otra fuente, por lo que una página puede ajustarse de otra manera allí; use la familia Liberation para obtener el mismo diseño en ambos casos.
+El conjunto completo de fuentes básicas de Microsoft, incluidas Arial, Times New Roman y Courier New, está instalado solo para la ejecución de un paso. En la vista previa se sustituyen por otra fuente, por lo que una página puede ajustarse de otra manera allí; use la familia Liberation para obtener el mismo diseño en ambos casos.
 
 Una familia que el generador no tiene se sustituye por otra fuente, y el editor lo indica: *The font "…" is not installed on the server, so a fallback font is used.* con la lista anterior.
 
@@ -37,7 +37,7 @@ Typst recurre a la fuente de reserva carácter por carácter. Use `"Noto Sans CJ
 | | Una vista previa, **Representación de prueba** o **Enviarme una prueba** | Una ejecución del paso |
 |---|---|---|
 | Tiempo | 20 segundos para generar; la solicitud se abandona a los 45 | 10 minutos por cada informe |
-| Memoria | Aproximadamente 1 GiB | Un límite mayor, definido por el pod de informes |
+| Memoria | Aproximadamente 1 GiB | Aproximadamente 6 GiB, o el propio límite de memoria del pod de informes cuando es menor |
 | Filas leídas | Las primeras 100 de cada tabla | Todas las filas |
 | Páginas | La vista previa dibuja las primeras 5; el PDF de prueba las tiene todas | Todas |
 

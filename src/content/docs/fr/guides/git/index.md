@@ -40,7 +40,7 @@ Toute personne ayant accès à Git peut lire les dépôts partagés de l'espace 
 | **Contributor** | Tout ce que peut faire un lecteur, et effectuer des push vers le dépôt `apps`, où se trouve le code des applications [Panel](/fr/guides/panel-apps/deploy-from-git/) et [Dash](/fr/guides/dash-apps/deploy-from-git/). | Le groupe de sécurité **Git Contributors**. |
 | **Administrator** | Tout ce que peut faire un contributeur, effectuer des push vers tous les dépôts, y compris `udfs`, et créer des organisations. | Le groupe de sécurité **Git Administration**. |
 
-Le dépôt `udfs` est réservé aux administrateurs, car les fonctions définies par l'utilisateur s'exécutent sous l'identité du workflow qui les appelle.
+Le dépôt `udfs` est réservé aux administrateurs, car les fonctions définies par l'utilisateur s'exécutent sous l'identité du workflow qui les appelle. Effectuer un push vers ce dépôt avec un client Git exige l'accès **Git Administration** ; modifier le code d'une UDF dans PlaidCloud ne l'exige pas, car PlaidCloud l'enregistre pour vous avec l'autorisation de modifier l'UDF dans son projet.
 
 Si vous êtes **Lecteur**, l'onglet **Git** indique jusqu'à trois administrateurs de l'espace de travail à qui vous pouvez demander de vous ajouter à **Git Contributors**.
 

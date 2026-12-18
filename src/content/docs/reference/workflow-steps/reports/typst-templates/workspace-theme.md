@@ -15,9 +15,9 @@ Open it from the template editor with **Workspace theme**. The **Workspace repor
 |---|---|---|---|
 | **Brand** | **Logo** | `logo` | None. The file name of an image in the `_theme` folder. |
 | **Brand** | **Company name** | `company` | Empty. Shown at the right of the header. |
-| Colors | **Primary** | `primary` | `#1f4e79`. Headings and the company name. |
-| Colors | **Accent** | `accent` | `#c55a11`. For rules and highlights a template draws. |
-| Colors | **Text** | `text` | `#222222`. Body text. |
+| **Colours** | **Primary** | `primary` | `#1f4e79`. Headings and the company name. |
+| **Colours** | **Accent** | `accent` | `#c55a11`. For rules and highlights a template draws. |
+| **Colours** | **Text** | `text` | `#222222`. Body text. |
 | **Type and page** | **Headings** | `heading_font` | DejaVu Sans |
 | **Type and page** | **Body** | `body_font` | DejaVu Sans |
 | **Type and page** | **Paper** | `paper` | `a4`. The editor offers `a4`, `us-letter`, `us-legal`, `a3` and `a5`. |

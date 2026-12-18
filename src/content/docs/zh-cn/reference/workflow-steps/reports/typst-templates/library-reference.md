@@ -12,7 +12,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 #import "/plaid/v1/lib.typ": *
 ```
 
-下文中的参数有默认值时会列出默认值。函数无法使用的值绝不会使文档失败：函数会按原样显示它，或绘制一个空框，渲染器会列出一条警告。消息列在 [Fonts, Limits and Warnings](/zh-cn/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/#警告) 中。
+下文中的参数有默认值时会列出默认值。函数无法使用的数据值不会使文档失败：函数会按原样显示它，或绘制一个空框，渲染器会列出一条警告。不属于可选项的选项值（例如未知的 `ec` 或 `kind`）会中止渲染。消息列在 [Fonts, Limits and Warnings](/zh-cn/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/#警告) 中。
 
 ## 数据、文件和主题
 
@@ -67,7 +67,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## 文本辅助函数
 
-起始模板会用到这些函数。它们会测量文本，因此要在 Typst 有上下文的地方调用，例如 `layout(size => ..)` 内。
+起始模板会用到这些函数。`break-long-words`、`break-long-word`、`ellipsized` 和 `key-value-grid` 会测量文本，因此要在 Typst 有上下文的地方调用，例如 `layout(size => ..)` 内。其他函数可在任何地方使用。
 
 | 函数 | 结果 |
 |---|---|
@@ -76,13 +76,13 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 | `ellipsized(s, room, look: text)` | 将 `s` 截为宽度 `room` 的一行并加省略号，能放下时则保持完整。 |
 | `sentence-case(key)` | `unit_price` 显示为 *Unit price*，用于列标签。 |
 | `table-rows(v)` | 表源中可构成表行的行；其他情况返回空数组。 |
-| `is-numeric(v)`, `formatted(v)` | `v` 是否为数字；数字会按分组显示，整数没有小数、浮点数保留两位小数，其他值按原样显示。 |
+| `is-numeric(v)`, `formatted(v)` | `v` 是否为数字；数字会按分组显示，整数没有小数、浮点数保留两位小数（`5.0` 也是如此），其他值按原样显示。 |
 | `key-value-grid(fields, width, format: v => v)` | 将 `fields`（`(key, value)` 对的数组）按 `width` 排成标签和粗体值的网格。 |
 | `bold(t)` | 粗体文本。 |
 
 ## 二维码
 
-`qr(data, size: 20mm, ec: "M", quiet: true, fill: black)` 绘制方形二维码。`size` 是整个框，当 `quiet` 开启时包含四个模块的静区。`ec` 是纠错级别，`"L"`、`"M"`、`"Q"` 或 `"H"`。文本以 UTF-8 编码，数字按其数位编码。一个码最多容纳 **L** 级 2,953 字节、**M** 级 2,331 字节、**Q** 级 1,663 字节、**H** 级 1,273 字节；超过此值或没有数据时，`qr` 会绘制空框并发出警告。
+`qr(data, size: 20mm, ec: "M", quiet: true, fill: black)` 绘制方形二维码。`size` 是整个框，当 `quiet` 开启时包含四个模块的静区。`ec` 是纠错级别，`"L"`、`"M"`、`"Q"` 或 `"H"`。文本以 UTF-8 编码，数字按其数位编码。不属于这四个值的 `ec` 会中止渲染。一个码最多容纳 **L** 级 2,953 字节、**M** 级 2,331 字节、**Q** 级 1,663 字节、**H** 级 1,273 字节；超过此值或没有数据时，`qr` 会绘制空框并发出警告。
 
 ## 条形码
 
@@ -90,7 +90,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 | `kind` | 接受 |
 |---|---|
-| `code128` | 最多 101 个可打印 ASCII 字符，存在其他字符时最多 40 个。 |
+| `code128` | 最多 101 个可打印 ASCII 字符，存在其他字符时最多 40 字节。 |
 | `gs1-128` | `"(01)09501101530003(10)ABC123"`：每个应用标识符放在括号中，并带其允许的长度。 |
 | `code39` | 最多 86 个来自 `0-9`、`A-Z`、`a-z`、空格以及 `. $ / + % -` 的字符。 |
 | `ean13` | 12 或 13 位数字。12 位会补上校验位；错误的第 13 位会被拒绝。 |
@@ -106,14 +106,14 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 在 300 dpi 下，一个点是 0.085 mm，条必须有几个点宽才能清晰打印。由于 `width` 包含静区，值越长，同一个框中每个条就越窄，因此请根据值来确定框的尺寸：
 
-- **Code 128。** 长度为 *n* 个字符的值约占 11 × *n* + 35 个模块，静区每侧另加 10 个。每个模块至少保持 0.19 mm，约为两个点。*宽度* ≥ 0.19 mm × (11 × *n* + 55)：`PLAID-INV-2026-000123` 的 21 个字符需要 54 mm，40 个字符需要 94 mm。
+- **Code 128。** 长度为 *n* 个字符的值约占 11 × *n* + 35 个模块，静区每侧另加 10 个。每个模块至少保持 0.19 mm，约为两个点。*宽度* ≥ 0.19 mm × (11 × *n* + 55)：`PLAID-INV-2026-000123` 的 21 个字符需要 55 mm，40 个字符需要 95 mm。
 - **越短越容易。** EAN-13、UPC-A 和 ITF-14 足够短，可在 38 至 60 mm 下清晰打印。框无法再加宽时，请缩短值或使用 `datamatrix`。
 - **二维码。** 300 个字符的值约需 30 mm。请保持 `quiet: true`；Data Matrix 没有静区就无法扫描。
 - **原样打印。** 白底黑字，100% 比例。
 
 ## 图表
 
-图表由报表库绘制，使用模板的字体，字号为 `size`（8 pt），各图表的数据形状相同。`width` 是长度或空间占比，默认 `100%`，图表的高度绝不会超过其所在空间。过长而放不下的标签以省略号结尾，图例按名称所需占用多行，空数据会绘制 `empty-label`，即 *No data*。缺失或不是数字的值在折线图或散点图中会被省略，在条形图或饼图中按 0 绘制，并发出警告。
+图表由报表库绘制，使用模板的字体，字号为 `size`（8 pt），各图表的数据形状相同。`width` 是长度或空间占比，默认 `100%`，图表的高度绝不会超过其所在空间。过长而放不下的标签以省略号结尾，图例按名称所需占用多行，空数据会绘制 `empty-label`，即 *No data*。不是数字的值在折线图或散点图中会被省略，并发出警告；缺失的值（`none`）会被省略，不发出警告。在条形图或饼图中，二者都按 0 绘制，并发出警告。
 
 | 函数 | 数据 | 备注 |
 |---|---|---|
@@ -122,7 +122,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 | `pie-chart(labels: (), values: (), ..)` | 每个标签一个值。 | `donut: false`、`height: 150pt`、`colors`、`format: fmt-full`。负值按 0 绘制。 |
 | `scatter-chart(series: (), ..)` | `series` 是 `((name: "A", points: ((x, y), ..)), ..)`。 | `height: 170pt`、`colors`、`format`、`legend: auto`。 |
 | `sparkline(values, ..)` | 一个数字数组，小到可放入表格单元格或一行文本。 | `width: 60pt`、`height: 12pt`、`color`、`dot: true`、`bars: false`。 |
-| `fmt-compact(x, digits: 1)`, `fmt-full(x)` | 一个数字。 | `48.2M`、`-2.5M`、`1.2K` 和 `48,200,000`：图表使用的格式。 |
+| `fmt-compact(x, digits: 1)`, `fmt-full(x)` | 一个数字。 | `48.2M`、`-2.5M`、`12.3K`、`1,200` 和 `48,200,000`：图表使用的格式。`fmt-compact` 从 10,000 起写 K，从一百万起写 M，从十亿起写 B，更小的数字按完整形式写出。 |
 | `palette` | 由八种颜色组成的数组。 | 默认的 `colors`。可传入您自己的数组，或 `(rgb(theme.primary), rgb(theme.accent))`。 |
 
 ```typ

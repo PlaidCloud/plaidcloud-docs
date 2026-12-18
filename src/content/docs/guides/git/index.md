@@ -39,7 +39,7 @@ Everyone with Git access can read the workspace's shared repositories. Two furth
 | **Contributor** | Everything in Read, and push to the `apps` repository, where [Panel](/guides/panel-apps/deploy-from-git/) and [Dash](/guides/dash-apps/deploy-from-git/) app code lives. | The **Git Contributors** security group. |
 | **Administrator** | Everything in Contributor, and push to all repositories, including `udfs`, and create organizations. | The **Git Administration** security group. |
 
-The `udfs` repository is limited to Admins because user-defined functions run under the identity of the workflow that calls them.
+The `udfs` repository is limited to Admins because user-defined functions run under the identity of the workflow that calls them. Pushing to it with a Git client takes Git Administration access; editing a UDF's code in PlaidCloud does not, since PlaidCloud commits it for you with the permission to change the UDF in its project.
 
 If you are a **Viewer**, the **Git** tab names up to three workspace administrators you can ask to add you to **Git Contributors**.
 

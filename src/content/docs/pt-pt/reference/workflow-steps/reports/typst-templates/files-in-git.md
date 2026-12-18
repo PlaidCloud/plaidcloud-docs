@@ -27,7 +27,7 @@ Um caminho num modelo é relativo ao ficheiro que o indica. Um caminho que come�
 #image("logo.png", width: 3cm)             // statement/logo.png
 ```
 
-O motor de composição obtém um ficheiro quando um modelo o pede. Um ficheiro que não está no repositório é um aviso, nunca um erro: uma imagem ou um ficheiro de dados é substituído por um substituto vazio, e um ficheiro importado por um cujas funções não desenham nada, pelo que o resto do relatório continua a ser gerado.
+O motor de composição obtém um ficheiro quando um modelo o pede. Um ficheiro que não está no repositório é um aviso, não um erro: uma imagem ou um ficheiro de dados é substituído por um substituto vazio, e um ficheiro importado por um cujas funções não desenham nada, pelo que o resto do relatório continua a ser gerado. Dois casos continuam a interromper a geração: um caminho de ficheiro que o modelo constrói durante a execução, por exemplo a partir de um campo, que não é verificado previamente, e um modelo que lê o conteúdo do substituto vazio de um ficheiro de dados como se contivesse dados.
 
 Para uma imagem que pretenda ignorar, utilize `img` da biblioteca. Recebe um caminho a partir da raiz do repositório, desenha `missing` (nada, por predefinição) quando o ficheiro não existe, e emite um aviso.
 
@@ -41,9 +41,9 @@ Para uma imagem que pretenda ignorar, utilize `img` da biblioteca. Recebe um cam
 
 ## Quem pode ler e guardar
 
-Quem pode ler documentos na área de trabalho pode abrir um modelo e utilizar **Processamento de teste**, **Enviar-me um teste**, **Histórico** e as respetivas comparações. **Guardar**, **Novo modelo…** e **Restaurar esta versão**, e no tema **Guardar tema** e **Carregar logótipo**, exigem permissão para contribuir para o Git da área de trabalho; sem ela, esses botões ficam desativados. **Campos**, a pré-visualização, **Processamento de teste** e **Enviar-me um teste** exigem também permissão para ler dados de consultas, porque executam as consultas do próprio passo.
+Quem pode ler documentos na área de trabalho pode abrir um modelo e utilizar **Processamento de teste**, **Enviar-me um teste**, **Histórico** e as respetivas comparações. **Guardar**, **Novo modelo…**, **Criar e abrir**, **Carregar imagem** e **Restaurar esta versão**, e no tema **Guardar tema** e **Carregar logótipo**, exigem permissão para contribuir para o Git da área de trabalho; sem ela, esses botões ficam desativados. **Campos**, a pré-visualização, **Processamento de teste** e **Enviar-me um teste** exigem também permissão para ler dados de consultas, porque executam as consultas do próprio passo.
 
-Uma gravação, um novo modelo e uma restauração são, cada um, uma versão com autoria da pessoa que a fez. Uma gravação contém no máximo 200 ficheiros e 5 MB. A gravação de uma pasta que alguém alterou depois de a abrir é recusada, e **Recarregar, mantendo as minhas edições** mantém as suas. A gravação de outro modelo, ou do tema, entretanto não é um conflito.
+Uma gravação, um novo modelo e uma restauração são, cada um, uma versão com autoria da pessoa que a fez. Uma gravação contém no máximo 200 ficheiros e 5 MB. A gravação de uma pasta que alguém alterou depois de a abrir é recusada, e, quando o repositório foi alterado, **Recarregar, mantendo as minhas edições** no aviso mantém as suas. A gravação de outro modelo, ou do tema, entretanto não é um conflito.
 
 ## Histórico, comparação e restauro
 

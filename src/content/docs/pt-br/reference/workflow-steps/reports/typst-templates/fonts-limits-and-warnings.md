@@ -18,7 +18,7 @@ O renderizador tem estas famílias de fontes, na pré-visualização do editor e
 | Amiri | Árabe. |
 | Libertinus Serif, New Computer Modern | As fontes padrão de texto e de matemática do Typst. |
 
-Arial, Times New Roman e Courier New são instaladas apenas para a execução de uma etapa. Na pré-visualização, elas recorrem a outra fonte, de modo que uma página pode quebrar de forma diferente ali; use a família Liberation para obter o mesmo layout nos dois casos.
+O conjunto completo de fontes principais da Microsoft, incluindo Arial, Times New Roman e Courier New, é instalado apenas para a execução de uma etapa. Na pré-visualização, elas recorrem a outra fonte, de modo que uma página pode quebrar de forma diferente ali; use a família Liberation para obter o mesmo layout nos dois casos.
 
 Uma família que o renderizador não tem recorre a outra fonte, e o editor avisa: *The font "…" is not installed on the server, so a fallback font is used.* com a lista acima.
 
@@ -37,7 +37,7 @@ O Typst recorre à alternativa um caractere por vez. Use `"Noto Sans CJK JP"`, `
 | | Uma pré-visualização, **Renderização de teste** ou **Enviar um teste para mim** | Uma execução da etapa |
 |---|---|---|
 | Tempo | 20 segundos para renderizar; a solicitação desiste após 45 | 10 minutos para cada relatório |
-| Memória | Cerca de 1 GiB | Um limite maior, definido pelo pod do relatório |
+| Memória | Cerca de 1 GiB | Cerca de 6 GiB, ou o limite de memória do próprio pod do relatório quando for menor |
 | Linhas lidas | As primeiras 100 de cada tabela | Todas as linhas |
 | Páginas | A pré-visualização desenha as 5 primeiras; o PDF de teste tem todas | Todas |
 

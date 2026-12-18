@@ -16,9 +16,9 @@ Abra-o a partir do editor de modelos com **Tema do workspace**. A janela **Tema 
 |---|---|---|---|
 | **Marca** | **Logótipo** | `logo` | Nenhum. O nome de ficheiro de uma imagem na pasta `_theme`. |
 | **Marca** | **Nome da empresa** | `company` | Vazio. Apresentado à direita do cabeçalho. |
-| Cores | **Principal** | `primary` | `#1f4e79`. Títulos e nome da empresa. |
-| Cores | **Destaque** | `accent` | `#c55a11`. Para linhas e realces que um modelo desenha. |
-| Cores | **Texto** | `text` | `#222222`. Texto do corpo. |
+| **Cores** | **Principal** | `primary` | `#1f4e79`. Títulos e nome da empresa. |
+| **Cores** | **Destaque** | `accent` | `#c55a11`. Para linhas e realces que um modelo desenha. |
+| **Cores** | **Texto** | `text` | `#222222`. Texto do corpo. |
 | **Tipo e página** | **Títulos** | `heading_font` | DejaVu Sans |
 | **Tipo e página** | **Corpo** | `body_font` | DejaVu Sans |
 | **Tipo e página** | **Papel** | `paper` | `a4`. O editor oferece `a4`, `us-letter`, `us-legal`, `a3` e `a5`. |

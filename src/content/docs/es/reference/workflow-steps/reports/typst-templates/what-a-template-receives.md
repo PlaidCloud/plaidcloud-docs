@@ -24,7 +24,7 @@ Una plantilla comienza con un diccionario, `data`, que el paso construye para ca
 | Constantes | **Constantes del informe (valores fijos)** en Report Single | Una entrada por cada una, convertida al **Tipo de datos** que eligió, como **Texto**, **Numérico** o **Entero**, o a una lista separada por comas. |
 | Fila del lote | Reports Batch: la fila que se está generando, por los nombres de sus columnas | Una entrada por cada columna de la fila. |
 
-Cuando dos de estos comparten un nombre, prevalece el que aparece después en esta tabla, de modo que una constante o una columna del lote reemplaza a una variable con el mismo nombre. La plantilla lee un origen por el nombre que le dio en el paso; las reglas para esos nombres están en [Qué se comprueba al guardar](/es/reference/workflow-steps/reports/report-single/#qué-se-comprueba-al-guardar).
+Cuando dos de estos comparten un nombre, una constante o una columna del lote prevalece sobre un origen de registro, un origen de registro sobre un origen de tabla, y cualquier origen sobre una variable. La plantilla lee un origen por el nombre que le dio en el paso; las reglas para esos nombres están en [Qué se comprueba al guardar](/es/reference/workflow-steps/reports/report-single/#qué-se-comprueba-al-guardar).
 
 ## Lectura de un campo
 

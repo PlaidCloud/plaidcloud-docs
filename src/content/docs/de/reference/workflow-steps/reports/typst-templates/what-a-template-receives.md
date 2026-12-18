@@ -24,7 +24,7 @@ Eine Vorlage beginnt mit einem Dictionary, `data`, das der Schritt für jeden Be
 | Konstanten | **Berichtskonstanten (feste Werte)** in Report Single | Je ein Eintrag, umgewandelt in den gewählten **Datentyp**, etwa **Text**, **Numerisch** oder **Ganzzahl**, oder in eine kommagetrennte Liste. |
 | Stapelzeile | Reports Batch: die gerade gerenderte Zeile, nach ihren Spaltennamen | Ein Eintrag für jede Spalte der Zeile. |
 
-Haben zwei davon denselben Namen, gewinnt die spätere in dieser Tabelle, sodass eine Konstante oder eine Stapelspalte eine Variable mit demselben Namen überschreibt. Die Vorlage liest eine Quelle unter dem Namen, den Sie ihr im Schritt gegeben haben; die Regeln für diese Namen stehen unter [Was beim Speichern geprüft wird](/de/reference/workflow-steps/reports/report-single/#was-beim-speichern-geprüft-wird).
+Haben zwei davon denselben Namen, gewinnt eine Konstante oder eine Stapelspalte gegenüber einer Datensatzquelle, eine Datensatzquelle gegenüber einer Tabellenquelle und jede Quelle gegenüber einer Variablen. Die Vorlage liest eine Quelle unter dem Namen, den Sie ihr im Schritt gegeben haben; die Regeln für diese Namen stehen unter [Was beim Speichern geprüft wird](/de/reference/workflow-steps/reports/report-single/#was-beim-speichern-geprüft-wird).
 
 ## Ein Feld lesen
 

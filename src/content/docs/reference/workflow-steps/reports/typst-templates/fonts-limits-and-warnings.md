@@ -17,7 +17,7 @@ The renderer has these font families, in the editor's preview and in a step's ru
 | Amiri | Arabic. |
 | Libertinus Serif, New Computer Modern | Typst's default text and math faces. |
 
-Arial, Times New Roman and Courier New are installed for a step's run only. In the preview they fall back to another font, so a page can wrap differently there; use the Liberation family for the same layout in both.
+The whole Microsoft core fonts set, including Arial, Times New Roman and Courier New, is installed for a step's run only. In the preview they fall back to another font, so a page can wrap differently there; use the Liberation family for the same layout in both.
 
 A family the renderer doesn't have falls back to another font, and the editor says so: *The font "…" is not installed on the server, so a fallback font is used.* with the list above.
 
@@ -36,7 +36,7 @@ Typst falls back one character at a time. Use `"Noto Sans CJK JP"`, `"KR"` or `"
 | | A preview, **Test render** or **Send me a test** | A run of the step |
 |---|---|---|
 | Time | 20 seconds to render; the request gives up after 45 | 10 minutes for each report |
-| Memory | About 1 GiB | A larger limit, set by the report pod |
+| Memory | About 1 GiB | About 6 GiB, or the report pod's own memory limit when that is lower |
 | Rows read | The first 100 of each table | Every row |
 | Pages | The preview draws the first 5; the test PDF has them all | All |
 

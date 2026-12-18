@@ -27,7 +27,7 @@ Una ruta en una plantilla es relativa al archivo que la nombra. Una ruta que com
 #image("logo.png", width: 3cm)             // statement/logo.png
 ```
 
-El generador obtiene un archivo cuando una plantilla lo pide. Un archivo que no está en el repositorio es una advertencia, nunca un error: una imagen o un archivo de datos se sustituye por un marcador vacío, y un archivo importado por uno cuyas funciones no dibujan nada, de modo que el resto del informe se sigue generando.
+El generador obtiene un archivo cuando una plantilla lo pide. Un archivo que no está en el repositorio es una advertencia, no un error: una imagen o un archivo de datos se sustituye por un marcador vacío, y un archivo importado por uno cuyas funciones no dibujan nada, de modo que el resto del informe se sigue generando. Dos casos siguen deteniendo la generación: una ruta de archivo que la plantilla construye durante la ejecución, por ejemplo a partir de un campo, que no se comprueba de antemano, y una plantilla que lee dentro del marcador vacío de un archivo de datos como si contuviera datos.
 
 Para una imagen que desea omitir, use `img` de la biblioteca. Toma una ruta desde la raíz del repositorio, dibuja `missing` (nada, de forma predeterminada) cuando el archivo no está, y emite una advertencia.
 
@@ -41,9 +41,9 @@ Para una imagen que desea omitir, use `img` de la biblioteca. Toma una ruta desd
 
 ## Quién puede leer y guardar
 
-Cualquier persona que pueda leer documentos en el espacio de trabajo puede abrir una plantilla y usar **Representación de prueba**, **Enviarme una prueba**, **Historial** y sus comparaciones. **Guardar**, **Nueva plantilla…** y **Restaurar esta versión**, y en el tema **Guardar tema** y **Cargar logotipo**, requieren permiso para contribuir al Git del espacio de trabajo; sin él, esos botones están deshabilitados. **Campos**, la vista previa, **Representación de prueba** y **Enviarme una prueba** también requieren permiso para leer datos de consultas, porque ejecutan las propias consultas del paso.
+Cualquier persona que pueda leer documentos en el espacio de trabajo puede abrir una plantilla y usar **Representación de prueba**, **Enviarme una prueba**, **Historial** y sus comparaciones. **Guardar**, **Nueva plantilla…**, **Crear y abrir**, **Cargar imagen** y **Restaurar esta versión**, y en el tema **Guardar tema** y **Cargar logotipo**, requieren permiso para contribuir al Git del espacio de trabajo; sin él, esos botones están deshabilitados. **Campos**, la vista previa, **Representación de prueba** y **Enviarme una prueba** también requieren permiso para leer datos de consultas, porque ejecutan las propias consultas del paso.
 
-Un guardado, una plantilla nueva y una restauración son cada uno una versión cuyo autor es la persona que la hizo. Un guardado contiene como máximo 200 archivos y 5 MB. Se rechaza un guardado de una carpeta que alguien cambió después de que usted la abriera, y **Recargar, conservando mis cambios** conserva los suyos. Un guardado de otra plantilla, o del tema, entre medias no es un conflicto.
+Un guardado, una plantilla nueva y una restauración son cada uno una versión cuyo autor es la persona que la hizo. Un guardado contiene como máximo 200 archivos y 5 MB. Se rechaza un guardado de una carpeta que alguien cambió después de que usted la abriera, y, cuando el repositorio ha cambiado, **Recargar, conservando mis cambios** en la advertencia conserva los suyos. Un guardado de otra plantilla, o del tema, entre medias no es un conflicto.
 
 ## Historial, comparación y restauración
 

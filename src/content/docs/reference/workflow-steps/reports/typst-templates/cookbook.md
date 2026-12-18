@@ -5,9 +5,9 @@ sidebar:
   order: 9
 ---
 
-Each recipe follows a starter from **New template…** and uses only [the report library](/reference/workflow-steps/reports/typst-templates/library-reference/). The sources are named in the step: `customer` is a **Single Record** source, and `lines`, `sales` and `quarters` are **Multiple Records (Table)** sources. Every field is read with a `default:`, so a source with fewer columns still renders, and a missing field comes out blank.
+Each recipe is based on a starter from **New template…** and uses only [the report library](/reference/workflow-steps/reports/typst-templates/library-reference/). The sources are named in the step: `customer` is a **Single Record** source, and `lines`, `sales` and `quarters` are **Multiple Records (Table)** sources. Every field is read with a `default:`, so a source with fewer columns still renders, and a missing field comes out blank.
 
-To start from the real thing, create a template from a starter and edit it. The starters also break any word wider than its column inside it with `break-long-words`, which these shorter recipes leave out.
+To start from the real thing, create a template from a starter and edit it. The starters other than **Blank** also break any word wider than its column inside it with `break-long-words`, which these shorter recipes leave out.
 
 ## Statement
 
@@ -43,7 +43,7 @@ One customer for each PDF. Use it on a Reports Batch step whose batch rows are c
 
 ## Invoice
 
-A heading ruled with the theme's accent, then the lines with a total that stays with the last rows. Add the total in the source's query, since text amounts such as `1,240.00` read for display but don't add up in the template.
+Based on the Invoice starter, which lays out the step's fields with `key-value-grid` and adds up the columns named like money for you. This shorter recipe is a heading ruled with the theme's accent, then the lines with a total that stays with the last rows. Add the total in the source's query, since text amounts such as `1,240.00` read for display but don't add up in the template.
 
 ```typ
 #import "/plaid/v1/lib.typ": *
@@ -52,7 +52,7 @@ A heading ruled with the theme's accent, then the lines with a total that stays 
 #text(size: 26pt, weight: "bold", fill: rgb(theme.primary))[INVOICE]
 #line(length: 100%, stroke: 1.5pt + rgb(theme.accent))
 
-Invoice #data.at("invoice_number", default: "") for #data.at("customer", default: "")
+Invoice #data.at("invoice_number", default: "") for #data.at("customer", default: (:)).at("name", default: "")
 
 #let rows = table-rows(data.at("lines", default: ()))
 #keep-table(
@@ -150,16 +150,16 @@ A page with a chart and a barcode, drawn by the library. Barcode width and heigh
 
 #let rows = table-rows(data.at("quarters", default: ()))
 #bar-chart(
-  categories: rows.map(r => r.at("quarter")),
-  series: ((name: "Sales", values: rows.map(r => r.at("sales"))),),
+  categories: rows.map(r => r.at("quarter", default: "")),
+  series: ((name: "Sales", values: rows.map(r => r.at("sales", default: none))),),
   height: 180pt,
 )
 
 #grid(columns: (1fr, 1fr), gutter: 12pt,
-  pie-chart(labels: rows.map(r => r.at("quarter")), values: rows.map(r => r.at("sales"))),
+  pie-chart(labels: rows.map(r => r.at("quarter", default: "")), values: rows.map(r => r.at("sales", default: none))),
   barcode(data.at("order_id", default: ""), kind: "code128", width: 60mm, height: 14mm))
 ```
 
 ## Blank and From This Step's Data
 
-**Blank** is `#show: themed` and a heading, so you start from the theme's page. **From this step's data** writes a first draft from the step's own sources: a table for each table source, with its columns as the header, and a row of label and value for each field.
+**Blank** is `#show: themed`, a heading and a line that shows how to read a field, so you start from the theme's page. **From this step's data** sets its own A4 page with 2 cm margins, not the theme's, and writes a first draft from the step's own sources: a table for each table source, with its columns as the header, and a row of label and value for each field.

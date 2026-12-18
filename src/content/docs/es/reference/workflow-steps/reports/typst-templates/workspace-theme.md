@@ -16,9 +16,9 @@ El tema del espacio de trabajo es un único archivo, `_theme/theme.json`, del re
 |---|---|---|---|
 | **Marca** | **Logotipo** | `logo` | Ninguno. El nombre de archivo de una imagen de la carpeta `_theme`. |
 | **Marca** | **Nombre de la empresa** | `company` | Vacío. Se muestra a la derecha del encabezado. |
-| Colores | **Principal** | `primary` | `#1f4e79`. Encabezados y nombre de la empresa. |
-| Colores | **Acento** | `accent` | `#c55a11`. Para las líneas y los resaltados que dibuja una plantilla. |
-| Colores | **Texto** | `text` | `#222222`. Texto del cuerpo. |
+| **Colores** | **Principal** | `primary` | `#1f4e79`. Encabezados y nombre de la empresa. |
+| **Colores** | **Acento** | `accent` | `#c55a11`. Para las líneas y los resaltados que dibuja una plantilla. |
+| **Colores** | **Texto** | `text` | `#222222`. Texto del cuerpo. |
 | **Tipografía y página** | **Encabezados** | `heading_font` | DejaVu Sans |
 | **Tipografía y página** | **Cuerpo** | `body_font` | DejaVu Sans |
 | **Tipografía y página** | **Papel** | `paper` | `a4`. El editor ofrece `a4`, `us-letter`, `us-legal`, `a3` y `a5`. |

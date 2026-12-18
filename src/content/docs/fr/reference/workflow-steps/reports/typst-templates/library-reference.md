@@ -12,7 +12,7 @@ Chaque modèle commence par importer la bibliothèque, que PlaidCloud fournit av
 #import "/plaid/v1/lib.typ": *
 ```
 
-Lorsqu'un paramètre ci-dessous a une valeur par défaut, celle-ci est indiquée. Une valeur qu'une fonction ne peut pas utiliser ne fait jamais échouer le document : la fonction l'affiche telle quelle, ou dessine une boîte vide, et le moteur de rendu liste un avertissement. [Fonts, Limits and Warnings](/fr/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/#avertissements) liste les messages.
+Lorsqu'un paramètre ci-dessous a une valeur par défaut, celle-ci est indiquée. Une valeur de données qu'une fonction ne peut pas utiliser ne fait pas échouer le document : la fonction l'affiche telle quelle, ou dessine une boîte vide, et le moteur de rendu liste un avertissement. Une option qui ne fait pas partie des choix possibles, comme un `ec` ou un `kind` inconnu, interrompt le rendu. [Fonts, Limits and Warnings](/fr/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/#avertissements) liste les messages.
 
 ## Données, fichiers et thème
 
@@ -67,7 +67,7 @@ Une valeur qui n'est pas sans ambiguïté un nombre, ou une vraie date, est affi
 
 ## Fonctions d'aide pour le texte
 
-Les modèles de départ les utilisent. Elles mesurent le texte ; appelez-les donc là où Typst a un contexte, par exemple dans `layout(size => ..)`.
+Les modèles de départ les utilisent. `break-long-words`, `break-long-word`, `ellipsized` et `key-value-grid` mesurent le texte ; appelez-les donc là où Typst a un contexte, par exemple dans `layout(size => ..)`. Les autres fonctionnent partout.
 
 | Fonction | Résultat |
 |---|---|
@@ -76,13 +76,13 @@ Les modèles de départ les utilisent. Elles mesurent le texte ; appelez-les d
 | `ellipsized(s, room, look: text)` | `s` réduit à une ligne de `room` avec des points de suspension, ou entier lorsqu'il tient. |
 | `sentence-case(key)` | `unit_price` sous la forme *Unit price*, pour un libellé de colonne. |
 | `table-rows(v)` | Les lignes d'une source de type table qui peuvent former une ligne de table ; un tableau vide pour tout le reste. |
-| `is-numeric(v)`, `formatted(v)` | Indique si `v` est un nombre ; un nombre groupé, sans décimale pour un entier et avec deux pour un nombre à virgule, tout autre élément tel quel. |
+| `is-numeric(v)`, `formatted(v)` | Indique si `v` est un nombre ; un nombre groupé, sans décimale pour un entier et avec deux pour un nombre à virgule (même `5.0`), tout autre élément tel quel. |
 | `key-value-grid(fields, width, format: v => v)` | `fields`, un tableau de paires `(key, value)`, sous la forme d'une grille de libellés et de valeurs en gras sur `width`. |
 | `bold(t)` | Texte en gras. |
 
 ## Codes QR
 
-`qr(data, size: 20mm, ec: "M", quiet: true, fill: black)` dessine un code QR carré. `size` est la boîte entière, avec sa zone de silence de quatre modules lorsque `quiet` est activé. `ec` est la correction d'erreurs, `"L"`, `"M"`, `"Q"` ou `"H"`. Le texte est encodé en UTF-8 et un nombre sous la forme de ses chiffres. Un code contient au plus 2 953 octets en **L**, 2 331 en **M**, 1 663 en **Q** et 1 273 en **H** ; au-delà, ou sans donnée, `qr` dessine une boîte vide et émet un avertissement.
+`qr(data, size: 20mm, ec: "M", quiet: true, fill: black)` dessine un code QR carré. `size` est la boîte entière, avec sa zone de silence de quatre modules lorsque `quiet` est activé. `ec` est la correction d'erreurs, `"L"`, `"M"`, `"Q"` ou `"H"`. Le texte est encodé en UTF-8 et un nombre sous la forme de ses chiffres. Un `ec` qui n'est pas l'une des quatre valeurs interrompt le rendu. Un code contient au plus 2 953 octets en **L**, 2 331 en **M**, 1 663 en **Q** et 1 273 en **H** ; au-delà, ou sans donnée, `qr` dessine une boîte vide et émet un avertissement.
 
 ## Codes-barres
 
@@ -90,7 +90,7 @@ Les modèles de départ les utilisent. Elles mesurent le texte ; appelez-les d
 
 | `kind` | Accepte |
 |---|---|
-| `code128` | Jusqu'à 101 caractères ASCII imprimables, ou 40 lorsqu'il y en a d'autres. |
+| `code128` | Jusqu'à 101 caractères ASCII imprimables, ou 40 octets lorsqu'il y en a d'autres. |
 | `gs1-128` | `"(01)09501101530003(10)ABC123"` : chaque identifiant d'application entre parenthèses, avec la longueur qu'il autorise. |
 | `code39` | Jusqu'à 86 caractères parmi `0-9`, `A-Z`, `a-z`, l'espace et `. $ / + % -`. |
 | `ean13` | 12 ou 13 chiffres. Avec 12 chiffres, le chiffre de contrôle est ajouté ; un 13e chiffre erroné est refusé. |
@@ -106,14 +106,14 @@ Les modèles de départ les utilisent. Elles mesurent le texte ; appelez-les d
 
 À 300 dpi, un point mesure 0,085 mm, et une barre ne s'imprime proprement que si elle fait plusieurs points de large. Comme `width` inclut la zone de silence, une valeur plus longue rend chaque barre plus étroite dans la même boîte ; dimensionnez donc la boîte d'après la valeur :
 
-- **Code 128.** Une valeur de *n* caractères occupe environ 11 × *n* + 35 modules, plus 10 de chaque côté pour la zone de silence. Gardez chaque module à au moins 0,19 mm, soit environ deux points. *Largeur* ≥ 0,19 mm × (11 × *n* + 55) : 54 mm pour les 21 caractères de `PLAID-INV-2026-000123`, et 94 mm pour 40.
+- **Code 128.** Une valeur de *n* caractères occupe environ 11 × *n* + 35 modules, plus 10 de chaque côté pour la zone de silence. Gardez chaque module à au moins 0,19 mm, soit environ deux points. *Largeur* ≥ 0,19 mm × (11 × *n* + 55) : 55 mm pour les 21 caractères de `PLAID-INV-2026-000123`, et 95 mm pour 40.
 - **Plus court, c'est plus facile.** EAN-13, UPC-A et ITF-14 sont assez courts pour s'imprimer proprement entre 38 et 60 mm. Lorsque la boîte ne peut pas être plus large, raccourcissez la valeur ou utilisez `datamatrix`.
 - **Codes QR.** Prévoyez environ 30 mm pour une valeur de 300 caractères. Gardez `quiet: true` ; un Data Matrix ne se lit pas sans sa zone de silence.
 - **Imprimez-le tel quel.** Noir sur blanc, à l'échelle de 100 %.
 
 ## Graphiques
 
-Les graphiques sont dessinés par la bibliothèque, dans la police du modèle à `size` (8 pt) et avec la même forme de données pour chacun. `width` est une longueur ou une part de l'espace, `100%` par défaut, et un graphique n'est jamais plus haut que l'espace où il se trouve. Un libellé trop long pour son emplacement se termine par des points de suspension, une légende prend autant de lignes que ses noms l'exigent, et des données vides dessinent l'`empty-label`, *No data*. Une valeur manquante ou qui n'est pas un nombre est écartée d'un graphique en courbes ou en nuage de points, et dessinée comme 0 dans un histogramme ou un graphique en secteurs, avec un avertissement.
+Les graphiques sont dessinés par la bibliothèque, dans la police du modèle à `size` (8 pt) et avec la même forme de données pour chacun. `width` est une longueur ou une part de l'espace, `100%` par défaut, et un graphique n'est jamais plus haut que l'espace où il se trouve. Un libellé trop long pour son emplacement se termine par des points de suspension, une légende prend autant de lignes que ses noms l'exigent, et des données vides dessinent l'`empty-label`, *No data*. Une valeur qui n'est pas un nombre est écartée d'un graphique en courbes ou en nuage de points, avec un avertissement ; une valeur manquante (`none`) est écartée sans avertissement. Dans un histogramme ou un graphique en secteurs, l'une comme l'autre est dessinée comme 0, avec un avertissement.
 
 | Fonction | Données | Remarques |
 |---|---|---|
@@ -122,7 +122,7 @@ Les graphiques sont dessinés par la bibliothèque, dans la police du modèle à
 | `pie-chart(labels: (), values: (), ..)` | Une valeur pour chaque libellé. | `donut: false`, `height: 150pt`, `colors`, `format: fmt-full`. Une valeur négative est dessinée comme 0. |
 | `scatter-chart(series: (), ..)` | `series` est `((name: "A", points: ((x, y), ..)), ..)`. | `height: 170pt`, `colors`, `format`, `legend: auto`. |
 | `sparkline(values, ..)` | Un tableau de nombres, assez petit pour une cellule de table ou une ligne de texte. | `width: 60pt`, `height: 12pt`, `color`, `dot: true`, `bars: false`. |
-| `fmt-compact(x, digits: 1)`, `fmt-full(x)` | Un nombre. | `48.2M`, `-2.5M`, `1.2K` et `48,200,000` : les formats que les graphiques utilisent. |
+| `fmt-compact(x, digits: 1)`, `fmt-full(x)` | Un nombre. | `48.2M`, `-2.5M`, `12.3K`, `1,200` et `48,200,000` : les formats que les graphiques utilisent. `fmt-compact` écrit K à partir de 10 000, M à partir d'un million et B à partir d'un milliard, et un nombre plus petit en entier. |
 | `palette` | Un tableau de huit couleurs. | Les `colors` par défaut. Transmettez votre propre tableau, ou `(rgb(theme.primary), rgb(theme.accent))`. |
 
 ```typ

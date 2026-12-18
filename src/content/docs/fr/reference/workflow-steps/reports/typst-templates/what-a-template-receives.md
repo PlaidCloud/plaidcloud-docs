@@ -24,7 +24,7 @@ Un modèle commence avec un seul dictionnaire, `data`, que l'étape construit po
 | Constantes | **Constantes du rapport (valeurs fixes)** dans Report Single | Une entrée chacune, convertie dans le **Type de données** que vous avez choisi, comme **Texte**, **Numérique** ou **Entier**, ou en liste séparée par des virgules. |
 | Ligne du lot | Reports Batch : la ligne en cours de génération, par noms de colonnes | Une entrée pour chaque colonne de la ligne. |
 
-Lorsque deux d'entre elles portent le même nom, la dernière de ce tableau l'emporte : une constante ou une colonne du lot remplace donc une variable du même nom. Le modèle lit une source par le nom que vous lui avez donné dans l'étape ; les règles de ces noms figurent dans [What's Checked When You Save](/fr/reference/workflow-steps/reports/report-single/#contrôles-effectués-à-lenregistrement).
+Lorsque deux d'entre elles portent le même nom, une constante ou une colonne du lot l'emporte sur une source d'enregistrement, une source d'enregistrement sur une source de type table, et toute source sur une variable. Le modèle lit une source par le nom que vous lui avez donné dans l'étape ; les règles de ces noms figurent dans [What's Checked When You Save](/fr/reference/workflow-steps/reports/report-single/#contrôles-effectués-à-lenregistrement).
 
 ## Lire un champ
 

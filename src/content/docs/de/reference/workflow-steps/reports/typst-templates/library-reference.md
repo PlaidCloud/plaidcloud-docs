@@ -12,7 +12,7 @@ Jede Vorlage beginnt mit dem Import der Bibliothek, die PlaidCloud mit dem Rende
 #import "/plaid/v1/lib.typ": *
 ```
 
-Wo ein Parameter unten einen Standardwert hat, wird dieser angezeigt. Ein Wert, den eine Funktion nicht verwenden kann, lässt das Dokument nie scheitern: Die Funktion zeigt ihn wie angegeben an oder zeichnet ein leeres Feld, und der Renderer listet eine Warnung auf. [Fonts, Limits and Warnings](/de/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/#warnungen) listet die Meldungen auf.
+Wo ein Parameter unten einen Standardwert hat, wird dieser angezeigt. Ein Datenwert, den eine Funktion nicht verwenden kann, lässt das Dokument nicht scheitern: Die Funktion zeigt ihn wie angegeben an oder zeichnet ein leeres Feld, und der Renderer listet eine Warnung auf. Eine Option, die keine der zulässigen Auswahlmöglichkeiten ist, etwa ein unbekanntes `ec` oder `kind`, bricht das Rendern ab. [Fonts, Limits and Warnings](/de/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/#warnungen) listet die Meldungen auf.
 
 ## Daten, Dateien und Design
 
@@ -67,7 +67,7 @@ Ein Wert, der nicht eindeutig eine Zahl oder ein echtes Datum ist, wird wie ange
 
 ## Texthilfen
 
-Die Starter verwenden diese. Sie messen Text, rufen Sie sie also dort auf, wo Typst Kontext hat, etwa innerhalb von `layout(size => ..)`.
+Die Starter verwenden diese. `break-long-words`, `break-long-word`, `ellipsized` und `key-value-grid` messen Text, rufen Sie sie also dort auf, wo Typst Kontext hat, etwa innerhalb von `layout(size => ..)`. Die übrigen funktionieren überall.
 
 | Funktion | Ergebnis |
 |---|---|
@@ -76,13 +76,13 @@ Die Starter verwenden diese. Sie messen Text, rufen Sie sie also dort auf, wo Ty
 | `ellipsized(s, room, look: text)` | `s`, auf eine Zeile von `room` mit einer Ellipse gekürzt, oder vollständig, wenn es passt. |
 | `sentence-case(key)` | `unit_price` als *Unit price*, für eine Spaltenbezeichnung. |
 | `table-rows(v)` | Die Zeilen einer Tabellenquelle, die eine Tabellenzeile bilden können; ein leeres Array für alles andere. |
-| `is-numeric(v)`, `formatted(v)` | Ob `v` eine Zahl ist; eine gruppierte Zahl, ohne Dezimalstellen für eine ganze Zahl und mit zwei für eine Gleitkommazahl, alles andere wie angegeben. |
+| `is-numeric(v)`, `formatted(v)` | Ob `v` eine Zahl ist; eine gruppierte Zahl, ohne Dezimalstellen für eine Ganzzahl und mit zwei für eine Gleitkommazahl (auch `5.0`), alles andere wie angegeben. |
 | `key-value-grid(fields, width, format: v => v)` | `fields`, ein Array von `(key, value)`-Paaren, als Raster aus Bezeichnungen und fetten Werten über `width`. |
 | `bold(t)` | Fetter Text. |
 
 ## QR-Codes
 
-`qr(data, size: 20mm, ec: "M", quiet: true, fill: black)` zeichnet einen quadratischen QR-Code. `size` ist das ganze Feld, mit seiner Ruhezone von vier Modulen, wenn `quiet` aktiviert ist. `ec` ist die Fehlerkorrektur, `"L"`, `"M"`, `"Q"` oder `"H"`. Text wird als UTF-8 codiert und eine Zahl als ihre Ziffern. Ein Code fasst höchstens 2.953 Bytes bei **L**, 2.331 bei **M**, 1.663 bei **Q** und 1.273 bei **H**; darüber oder ohne Daten zeichnet `qr` ein leeres Feld und warnt.
+`qr(data, size: 20mm, ec: "M", quiet: true, fill: black)` zeichnet einen quadratischen QR-Code. `size` ist das ganze Feld, mit seiner Ruhezone von vier Modulen, wenn `quiet` aktiviert ist. `ec` ist die Fehlerkorrektur, `"L"`, `"M"`, `"Q"` oder `"H"`. Text wird als UTF-8 codiert und eine Zahl als ihre Ziffern. Ein `ec`, das keiner der vier Werte ist, bricht das Rendern ab. Ein Code fasst höchstens 2.953 Bytes bei **L**, 2.331 bei **M**, 1.663 bei **Q** und 1.273 bei **H**; darüber oder ohne Daten zeichnet `qr` ein leeres Feld und warnt.
 
 ## Barcodes
 
@@ -90,7 +90,7 @@ Die Starter verwenden diese. Sie messen Text, rufen Sie sie also dort auf, wo Ty
 
 | `kind` | Nimmt |
 |---|---|
-| `code128` | Bis zu 101 druckbare ASCII-Zeichen oder 40, wenn andere vorhanden sind. |
+| `code128` | Bis zu 101 druckbare ASCII-Zeichen oder 40 Bytes, wenn andere vorhanden sind. |
 | `gs1-128` | `"(01)09501101530003(10)ABC123"`: jeder Anwendungsbezeichner in Klammern, mit der Länge, die er erlaubt. |
 | `code39` | Bis zu 86 aus `0-9`, `A-Z`, `a-z`, Leerzeichen und `. $ / + % -`. |
 | `ean13` | 12 oder 13 Ziffern. 12 Ziffern erhalten ihre Prüfziffer; eine falsche dreizehnte Ziffer wird abgelehnt. |
@@ -106,14 +106,14 @@ Die Starter verwenden diese. Sie messen Text, rufen Sie sie also dort auf, wo Ty
 
 Bei 300 dpi ist ein Punkt 0,085 mm groß, und ein Balken druckt nur dann sauber, wenn er mehrere Punkte breit ist. Da `width` die Ruhezone einschließt, macht ein längerer Wert jeden Balken im selben Feld schmaler, bemessen Sie das Feld also nach dem Wert:
 
-- **Code 128.** Ein Wert aus *n* Zeichen braucht etwa 11 × *n* + 35 Module, plus 10 auf jeder Seite für die Ruhezone. Halten Sie jedes Modul mindestens 0,19 mm breit, etwa zwei Punkte. *Breite* ≥ 0,19 mm × (11 × *n* + 55): 54 mm für die 21 Zeichen von `PLAID-INV-2026-000123` und 94 mm für 40.
+- **Code 128.** Ein Wert aus *n* Zeichen braucht etwa 11 × *n* + 35 Module, plus 10 auf jeder Seite für die Ruhezone. Halten Sie jedes Modul mindestens 0,19 mm breit, etwa zwei Punkte. *Breite* ≥ 0,19 mm × (11 × *n* + 55): 55 mm für die 21 Zeichen von `PLAID-INV-2026-000123` und 95 mm für 40.
 - **Kürzer ist einfacher.** EAN-13, UPC-A und ITF-14 sind kurz genug, um bei 38 bis 60 mm sauber zu drucken. Kann das Feld nicht breiter sein, kürzen Sie den Wert oder verwenden Sie `datamatrix`.
 - **QR-Codes.** Rechnen Sie mit etwa 30 mm für einen Wert aus 300 Zeichen. Lassen Sie `quiet: true` aktiviert; Data Matrix lässt sich ohne Ruhezone nicht scannen.
 - **Drucken Sie es schlicht.** Schwarz auf Weiß, bei 100 % Maßstab.
 
 ## Diagramme
 
-Die Diagramme werden von der Bibliothek gezeichnet, in der Schriftart der Vorlage mit `size` (8 pt) und derselben Datenform für jedes. `width` ist eine Länge oder ein Anteil des Platzes, standardmäßig `100%`, und ein Diagramm ist nie höher als der Platz, in dem es steht. Eine Beschriftung, die für ihren Platz zu lang ist, endet mit einer Ellipse, eine Legende nimmt so viele Zeilen, wie ihre Namen brauchen, und leere Daten zeichnen das `empty-label`, *No data*. Ein Wert, der fehlt oder keine Zahl ist, wird in einem Linien- oder Streudiagramm weggelassen und in einem Balken- oder Kreisdiagramm als 0 gezeichnet, mit einer Warnung.
+Die Diagramme werden von der Bibliothek gezeichnet, in der Schriftart der Vorlage mit `size` (8 pt) und derselben Datenform für jedes. `width` ist eine Länge oder ein Anteil des Platzes, standardmäßig `100%`, und ein Diagramm ist nie höher als der Platz, in dem es steht. Eine Beschriftung, die für ihren Platz zu lang ist, endet mit einer Ellipse, eine Legende nimmt so viele Zeilen, wie ihre Namen brauchen, und leere Daten zeichnen das `empty-label`, *No data*. Ein Wert, der keine Zahl ist, wird in einem Linien- oder Streudiagramm mit einer Warnung weggelassen; ein fehlender Wert (`none`) wird ohne Warnung weggelassen. In einem Balken- oder Kreisdiagramm wird beides als 0 gezeichnet, mit einer Warnung.
 
 | Funktion | Daten | Hinweise |
 |---|---|---|
@@ -122,7 +122,7 @@ Die Diagramme werden von der Bibliothek gezeichnet, in der Schriftart der Vorlag
 | `pie-chart(labels: (), values: (), ..)` | Ein Wert für jede Beschriftung. | `donut: false`, `height: 150pt`, `colors`, `format: fmt-full`. Ein negativer Wert wird als 0 gezeichnet. |
 | `scatter-chart(series: (), ..)` | `series` ist `((name: "A", points: ((x, y), ..)), ..)`. | `height: 170pt`, `colors`, `format`, `legend: auto`. |
 | `sparkline(values, ..)` | Ein Array von Zahlen, klein genug für eine Tabellenzelle oder eine Textzeile. | `width: 60pt`, `height: 12pt`, `color`, `dot: true`, `bars: false`. |
-| `fmt-compact(x, digits: 1)`, `fmt-full(x)` | Eine Zahl. | `48.2M`, `-2.5M`, `1.2K` und `48,200,000`: die Formate, die die Diagramme verwenden. |
+| `fmt-compact(x, digits: 1)`, `fmt-full(x)` | Eine Zahl. | `48.2M`, `-2.5M`, `12.3K`, `1,200` und `48,200,000`: die Formate, die die Diagramme verwenden. `fmt-compact` schreibt K ab 10.000, M ab einer Million und B ab einer Milliarde, eine kleinere Zahl ungekürzt. |
 | `palette` | Ein Array aus acht Farben. | Die Standardfarben für `colors`. Übergeben Sie ein eigenes Array oder `(rgb(theme.primary), rgb(theme.accent))`. |
 
 ```typ

@@ -16,7 +16,7 @@ Le modèle est un dossier du dépôt Git des rapports de l'espace de travail. Il
 
 Choisissez un modèle sous **Modèle de rapport** dans l'onglet **Sortie**, ou sélectionnez **Nouveau modèle…** pour partir d'un modèle de départ. **Modifier le modèle** ouvre l'éditeur, avec un aperçu, un rendu de test et un historique des versions. Consultez le [Guide du développeur de rapports](/fr/reference/workflow-steps/reports/typst-templates/) pour rédiger des modèles, et [What a Template Receives](/fr/reference/workflow-steps/reports/typst-templates/what-a-template-receives/) pour les données que l'étape transmet.
 
-Un modèle, ou un fichier qu'il lit, qui est introuvable donne un avertissement et jamais une erreur : l'étape produit ce qu'elle peut et se termine avec un avertissement qui nomme le chemin.
+Un modèle, ou un fichier qu'il lit, qui est introuvable donne un avertissement, et non une erreur : l'étape produit ce qu'elle peut et se termine avec un avertissement qui nomme le chemin. Un chemin de fichier que le modèle construit pendant son exécution n'est pas vérifié à l'avance et interrompt tout de même le rendu lorsque le fichier est introuvable.
 
 
 ## Noms lus par le modèle

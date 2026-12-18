@@ -18,7 +18,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 | Amiri | 阿拉伯文。 |
 | Libertinus Serif, New Computer Modern | Typst 的默认文本和数学字体。 |
 
-Arial、Times New Roman 和 Courier New 仅为步骤的运行安装。在预览中它们会回退到另一种字体，因此页面在预览中的换行可能不同；如需两处版面相同，请使用 Liberation 字体族。
+包括 Arial、Times New Roman 和 Courier New 在内的整套 Microsoft 核心字体仅为步骤的运行安装。在预览中它们会回退到另一种字体，因此页面在预览中的换行可能不同；如需两处版面相同，请使用 Liberation 字体族。
 
 渲染器没有的字体族会回退到另一种字体，编辑器会提示：*The font "…" is not installed on the server, so a fallback font is used.* 并附上上面的列表。
 
@@ -37,7 +37,7 @@ Typst 逐个字符回退。若文本需要共用字符的日文、韩文或繁�
 | | 预览、**测试渲染**或**给我发送测试** | 步骤的一次运行 |
 |---|---|---|
 | 时间 | 渲染 20 秒；请求在 45 秒后放弃 | 每份报表 10 分钟 |
-| 内存 | 约 1 GiB | 更大的限制，由报表 Pod 设置 |
+| 内存 | 约 1 GiB | 约 6 GiB，或报表 Pod 自身的内存限制（若更低） |
 | 读取的行数 | 每个表的前 100 行 | 所有行 |
 | 页数 | 预览绘制前 5 页；测试 PDF 包含所有页 | 全部 |
 

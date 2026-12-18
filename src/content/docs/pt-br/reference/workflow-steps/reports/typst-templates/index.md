@@ -8,7 +8,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 Uma etapa [Report Single](/pt-br/reference/workflow-steps/reports/report-single/) ou [Reports Batch](/pt-br/reference/workflow-steps/reports/reports-batch/) renderiza cada PDF a partir de um modelo escrito em [Typst](https://typst.app/), uma linguagem de marcação para documentos. O modelo é uma pasta no repositório Git **reports** do seu espaço de trabalho, de modo que cada salvamento é uma versão que você pode comparar e restaurar.
 
-Este guia cobre apenas o que o PlaidCloud acrescenta: o editor, os dados que um modelo recebe, os arquivos no Git, o tema do espaço de trabalho e a biblioteca `/plaid/v1`. O PlaidCloud renderiza com o Typst 0.15. Para a linguagem em si, use a documentação do próprio Typst: o [tutorial](https://typst.app/docs/tutorial/), a [referência](https://typst.app/docs/reference/) e as páginas sobre [scripting](https://typst.app/docs/reference/scripting/) e [tabelas](https://typst.app/docs/reference/model/table/). O site do Typst mostra a versão mais recente, portanto, quando uma página de lá não corresponder ao que você vê, leia o [registro de alterações](https://typst.app/docs/changelog/0.15.1/).
+Este guia cobre apenas o que o PlaidCloud acrescenta: o editor, os dados que um modelo recebe, os arquivos no Git, o tema do espaço de trabalho e a biblioteca `/plaid/v1`. O PlaidCloud renderiza com o Typst 0.15.1. Para a linguagem em si, use a documentação do próprio Typst: o [tutorial](https://typst.app/docs/tutorial/), a [referência](https://typst.app/docs/reference/) e as páginas sobre [scripting](https://typst.app/docs/reference/scripting/) e [tabelas](https://typst.app/docs/reference/model/table/). O site do Typst mostra a versão mais recente, portanto, quando uma página de lá não corresponder ao que você vê, leia o [registro de alterações](https://typst.app/docs/changelog/0.15.1/).
 
 - [What a Template Receives](/pt-br/reference/workflow-steps/reports/typst-templates/what-a-template-receives/) — `data`, variáveis, constantes e o seletor de linhas.
 - [Template Files in Git](/pt-br/reference/workflow-steps/reports/typst-templates/files-in-git/) — a pasta, as importações, as imagens, o histórico e quem pode salvar.
@@ -17,13 +17,13 @@ Este guia cobre apenas o que o PlaidCloud acrescenta: o editor, os dados que um 
 - [Fonts, Limits and Warnings](/pt-br/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/) — o que o renderizador tem, onde ele para e o que significa cada aviso.
 - [Report Cookbook](/pt-br/reference/workflow-steps/reports/typst-templates/cookbook/) — uma receita para cada modelo inicial.
 
-Um modelo, ou um arquivo que ele lê, que não existe nunca é um erro: a etapa renderiza o que puder e termina com um aviso que nomeia o caminho. Um erro no próprio modelo, como um campo com erro de grafia, é um erro, mostrado com a sua linha no editor.
+Um modelo, ou um arquivo que ele lê, que não existe é um aviso, não um erro: a etapa renderiza o que puder e termina com um aviso que nomeia o caminho. Um caminho de arquivo que o modelo monta durante a execução, por exemplo a partir de um campo, não é verificado antes e ainda interrompe a renderização quando o arquivo não existe, e o mesmo pode ocorrer com um modelo que lê dentro do substituto vazio de um arquivo de dados ausente como se ele contivesse dados. Um erro no próprio modelo, como um campo com erro de grafia, é um erro, mostrado com a sua linha no editor.
 
 ## Primeiros passos
 
 1. Em uma etapa Report Single ou Reports Batch, abra a guia **Saída**. O grupo **Modelo de relatório** contém a lista **Modelo de relatório**, com **Editar modelo** e **Novo modelo…** ao lado.
 2. Selecione **Novo modelo…**. O botão fica desativado, com a dica *Changing report templates needs permission to contribute to the workspace's Git.*, quando você não tem essa permissão.
-3. Em **Novo modelo de relatório**, escolha um modelo inicial em **Começar de**, digite a pasta a criar em **Pasta no repositório de relatórios do workspace** e selecione **Criar e abrir**. A caixa de diálogo mostra o arquivo que ela criará, como *Will create statement/main.typ*. Uma pasta que já contém um modelo pergunta primeiro *Substituir?*, e **Substituir** exclui os outros arquivos dela.
+3. Em **Novo modelo de relatório**, escolha um modelo inicial em **Começar de**, digite a pasta a criar em **Pasta no repositório de relatórios do workspace** e selecione **Criar e abrir**. A caixa de diálogo mostra o arquivo que ela criará, como *Will create statement/main.typ*. Uma pasta que já contém algum arquivo pergunta primeiro *statement already holds a template. Replace it?*, e **Substituir** exclui os outros arquivos dela.
 4. Edite `main.typ`. A pré-visualização é redesenhada um instante depois que você para de digitar; **Atualizar pré-visualização** a redesenha na hora.
 5. Selecione **Salvar** para confirmar os arquivos alterados em uma versão com o seu nome.
 6. Selecione **Renderização de teste** para baixar um PDF real, ou **Enviar um teste para mim** para enviá-lo por e-mail a você mesmo.
@@ -31,7 +31,7 @@ Um modelo, ou um arquivo que ele lê, que não existe nunca é um erro: a etapa 
 
 ### Modelos iniciais
 
-Todo modelo inicial usa o tema do espaço de trabalho, de modo que o logotipo, as cores e o rodapé já estão certos. [The Report Cookbook](/pt-br/reference/workflow-steps/reports/typst-templates/cookbook/) mostra a ideia por trás de cada um.
+Todo modelo inicial, exceto **Dos dados deste passo**, usa o tema do espaço de trabalho, de modo que o logotipo, as cores e o rodapé já estão certos. [The Report Cookbook](/pt-br/reference/workflow-steps/reports/typst-templates/cookbook/) mostra a ideia por trás de cada um.
 
 | Modelo inicial | O que ele oferece |
 |---|---|
@@ -40,14 +40,14 @@ Todo modelo inicial usa o tema do espaço de trabalho, de modo que o logotipo, a
 | **Carta** | Papel timbrado, bloco de endereço, parágrafos mesclados. |
 | **Relatório tabular** | Uma tabela com título que repete o cabeçalho em todas as páginas. |
 | **Página de capa** | Uma página de título para colocar na frente de qualquer pacote. |
-| **Em branco** | Apenas o tema, nada mais. |
-| **Dos dados deste passo** | Dispõe todos os campos dos dados da etapa como um primeiro rascunho. |
+| **Em branco** | O tema, um título e uma linha que mostra como ler um campo. |
+| **Dos dados deste passo** | Dispõe todos os campos dos dados da etapa como um primeiro rascunho, em uma página A4 própria com margens de 2 cm. |
 
 **Dos dados deste passo** aparece apenas quando você abre a caixa de diálogo a partir de uma etapa, porque ele lê as origens, as variáveis e as constantes dessa etapa.
 
 ### Abrir ou digitar um modelo
 
-**Editar modelo** abre o modelo que a lista mostra. **Escolha um modelo** lista as pastas do repositório de relatórios que contêm um `main.typ`. **Digitar um caminho…** abre **Caminho do modelo**, em que você informa a pasta do modelo ou o arquivo principal dele, como `statement/main.typ`, e seleciona **Usar este caminho**. Um caminho pode conter variáveis `{name}`, preenchidas quando a etapa é executada, por exemplo `{year}/statement`. Esse caminho não é um único modelo, portanto **Editar modelo** pede que você edite a pasta para a qual ele é resolvido.
+**Editar modelo** abre o modelo que a lista mostra. A primeira entrada da lista **Modelo de relatório** está vazia e mostra *Escolha um modelo*; as entradas seguintes são as pastas do repositório de relatórios que contêm um `main.typ`. **Digitar um caminho…** abre **Caminho do modelo**, em que você informa a pasta do modelo ou o arquivo principal dele, como `statement/main.typ`, e seleciona **Usar este caminho**. Um caminho pode conter variáveis `{name}`, preenchidas quando a etapa é executada, por exemplo `{year}/statement`. Esse caminho não é um único modelo, portanto **Editar modelo** pede que você edite a pasta para a qual ele é resolvido.
 
 ## O editor
 
@@ -61,7 +61,7 @@ A janela **Modelo de relatório** contém os seus arquivos, os campos da etapa, 
 | **Arquivos** | A pasta do modelo, com **Novo arquivo** e **Enviar imagem**. Os arquivos do tema do espaço de trabalho também são listados, como *_theme/theme.json (workspace theme)*. |
 | **Campos** | As origens da etapa, **Variáveis** e **Constantes**, com **Pesquisar campos**. Clique em um campo para inseri-lo no cursor. |
 | **Pré-visualização** | As primeiras páginas da renderização, com o seletor de linhas. |
-| **Problemas e avisos** | Uma linha por **Erro** ou **Aviso**, com o seu **Local** e a sua **Mensagem**. Abra uma linha para ir ao lugar dela no arquivo. |
+| **Problemas e avisos** | Uma linha por problema, com o seu **Tipo** (**Erro** ou **Aviso**), **Local** e a sua **Mensagem**. Abra uma linha para ir ao lugar dela no arquivo. |
 
 ### Pré-visualização, renderização de teste e enviar um teste para mim
 
@@ -75,4 +75,4 @@ A pré-visualização, **Renderização de teste** e **Enviar um teste para mim*
 
 ### Salvar
 
-**Salvar** confirma todos os arquivos alterados como uma única versão. Ele recusa com *The template changed since you opened it.* quando alguém salvou a pasta depois que você a abriu; **Recarregar, mantendo minhas edições** lê a versão da outra pessoa e mantém as suas edições no editor. Um salvamento contém no máximo 200 arquivos e 5 MB.
+**Salvar** confirma todos os arquivos alterados como uma única versão. Ele recusa com *The template changed since you opened it.* quando alguém salvou a pasta depois que você a abriu. O aviso então oferece **Recarregar, mantendo minhas edições**, que lê a versão da outra pessoa e mantém as suas edições no editor. Um salvamento contém no máximo 200 arquivos e 5 MB.

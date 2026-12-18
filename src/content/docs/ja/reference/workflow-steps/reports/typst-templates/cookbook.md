@@ -6,9 +6,9 @@ sidebar:
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/reports/typst-templates/cookbook.md
 ---
 
-各レシピは、**新規テンプレート…** ボタンから使えるスターターに沿っており、[レポートライブラリ](/ja/reference/workflow-steps/reports/typst-templates/library-reference/)だけを使用しています。ソースの名前はステップで指定します。`customer` は**単一レコード**のソース、`lines`、`sales`、`quarters` は**複数レコード（テーブル）** のソースです。すべてのフィールドは `default:` を付けて読み取るため、列の少ないソースでも描画でき、存在しないフィールドは空白になります。
+各レシピは、**新規テンプレート…** ボタンから使えるスターターに基づいており、[レポートライブラリ](/ja/reference/workflow-steps/reports/typst-templates/library-reference/)だけを使用しています。ソースの名前はステップで指定します。`customer` は**単一レコード**のソース、`lines`、`sales`、`quarters` は**複数レコード（テーブル）** のソースです。すべてのフィールドは `default:` を付けて読み取るため、列の少ないソースでも描画でき、存在しないフィールドは空白になります。
 
-実際のスターターから始めるには、スターターからテンプレートを作成して編集します。スターターでは、列の中で幅を超える単語も `break-long-words` で折り返しますが、ここに挙げる短いレシピでは省略しています。
+実際のスターターから始めるには、スターターからテンプレートを作成して編集します。**空白**以外のスターターでは、列の中で幅を超える単語も `break-long-words` で折り返しますが、ここに挙げる短いレシピでは省略しています。
 
 ## 明細書
 
@@ -44,7 +44,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## 請求書
 
-テーマのアクセントカラーで罫線を引いた見出しに続けて明細行を並べ、合計は最後の数行と同じページに保たれます。`1,240.00` のようなテキストの金額は表示には使えますが、テンプレート内では合算できないため、合計はソースのクエリで追加してください。
+請求書スターターに基づいています。このスターターは `key-value-grid` でステップのフィールドを配置し、金額のような名前の列を自動的に合計します。ここに挙げる短いレシピは、テーマのアクセントカラーで罫線を引いた見出しに続けて明細行を並べ、合計は最後の数行と同じページに保たれます。`1,240.00` のようなテキストの金額は表示には使えますが、テンプレート内では合算できないため、合計はソースのクエリで追加してください。
 
 ```typ
 #import "/plaid/v1/lib.typ": *
@@ -53,7 +53,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 #text(size: 26pt, weight: "bold", fill: rgb(theme.primary))[INVOICE]
 #line(length: 100%, stroke: 1.5pt + rgb(theme.accent))
 
-Invoice #data.at("invoice_number", default: "") for #data.at("customer", default: "")
+Invoice #data.at("invoice_number", default: "") for #data.at("customer", default: (:)).at("name", default: "")
 
 #let rows = table-rows(data.at("lines", default: ()))
 #keep-table(
@@ -151,16 +151,16 @@ Invoice #data.at("invoice_number", default: "") for #data.at("customer", default
 
 #let rows = table-rows(data.at("quarters", default: ()))
 #bar-chart(
-  categories: rows.map(r => r.at("quarter")),
-  series: ((name: "Sales", values: rows.map(r => r.at("sales"))),),
+  categories: rows.map(r => r.at("quarter", default: "")),
+  series: ((name: "Sales", values: rows.map(r => r.at("sales", default: none))),),
   height: 180pt,
 )
 
 #grid(columns: (1fr, 1fr), gutter: 12pt,
-  pie-chart(labels: rows.map(r => r.at("quarter")), values: rows.map(r => r.at("sales"))),
+  pie-chart(labels: rows.map(r => r.at("quarter", default: "")), values: rows.map(r => r.at("sales", default: none))),
   barcode(data.at("order_id", default: ""), kind: "code128", width: 60mm, height: 14mm))
 ```
 
 ## 空白とこのステップのデータから
 
-**空白**は `#show: themed` と見出しだけで構成されるため、テーマのページから始められます。**このステップのデータから**は、ステップ自身のソースから最初の下書きを作成します。テーブルのソースごとに、その列をヘッダーとするテーブルを作り、各フィールドにはラベルと値の行を作ります。
+**空白**は `#show: themed`、見出し、フィールドの読み取り方を示す 1 行で構成されるため、テーマのページから始められます。**このステップのデータから**は、テーマではなく独自の A4 ページ（余白 2 cm）を設定し、ステップ自身のソースから最初の下書きを作成します。テーブルのソースごとに、その列をヘッダーとするテーブルを作り、各フィールドにはラベルと値の行を作ります。

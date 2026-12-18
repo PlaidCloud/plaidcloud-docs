@@ -6,9 +6,9 @@ sidebar:
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/reports/typst-templates/cookbook.md
 ---
 
-每个示例都遵循**新建模板…** 中的一个起始模板，并且只使用[报表库](/zh-cn/reference/workflow-steps/reports/typst-templates/library-reference/)。数据源在步骤中命名：`customer` 是**单条记录**源，`lines`、`sales` 和 `quarters` 是**多条记录（表）** 源。每个字段都带 `default:` 读取，因此列较少的源仍可渲染，缺少的字段会留空。
+每个示例都基于**新建模板…** 中的一个起始模板，并且只使用[报表库](/zh-cn/reference/workflow-steps/reports/typst-templates/library-reference/)。数据源在步骤中命名：`customer` 是**单条记录**源，`lines`、`sales` 和 `quarters` 是**多条记录（表）** 源。每个字段都带 `default:` 读取，因此列较少的源仍可渲染，缺少的字段会留空。
 
-如需从完整版本开始，请根据起始模板创建模板并编辑它。起始模板还会用 `break-long-words` 在列内断开任何比列更宽的单词，而这些较短的示例省略了它。
+如需从完整版本开始，请根据起始模板创建模板并编辑它。**空白**以外的起始模板还会用 `break-long-words` 在列内断开任何比列更宽的单词，而这些较短的示例省略了它。
 
 ## 对账单
 
@@ -44,7 +44,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## 发票
 
-标题以主题的强调色画线，之后是明细行，合计与最后几行保持在一起。请在源的查询中加上合计，因为 `1,240.00` 这样的文本金额可以显示，但在模板中无法相加。
+基于“发票”起始模板，该模板用 `key-value-grid` 排布步骤的字段，并为您汇总名称类似金额的列。这个较短的示例是标题以主题的强调色画线，之后是明细行，合计与最后几行保持在一起。请在源的查询中加上合计，因为 `1,240.00` 这样的文本金额可以显示，但在模板中无法相加。
 
 ```typ
 #import "/plaid/v1/lib.typ": *
@@ -53,7 +53,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 #text(size: 26pt, weight: "bold", fill: rgb(theme.primary))[INVOICE]
 #line(length: 100%, stroke: 1.5pt + rgb(theme.accent))
 
-Invoice #data.at("invoice_number", default: "") for #data.at("customer", default: "")
+Invoice #data.at("invoice_number", default: "") for #data.at("customer", default: (:)).at("name", default: "")
 
 #let rows = table-rows(data.at("lines", default: ()))
 #keep-table(
@@ -151,16 +151,16 @@ Invoice #data.at("invoice_number", default: "") for #data.at("customer", default
 
 #let rows = table-rows(data.at("quarters", default: ()))
 #bar-chart(
-  categories: rows.map(r => r.at("quarter")),
-  series: ((name: "Sales", values: rows.map(r => r.at("sales"))),),
+  categories: rows.map(r => r.at("quarter", default: "")),
+  series: ((name: "Sales", values: rows.map(r => r.at("sales", default: none))),),
   height: 180pt,
 )
 
 #grid(columns: (1fr, 1fr), gutter: 12pt,
-  pie-chart(labels: rows.map(r => r.at("quarter")), values: rows.map(r => r.at("sales"))),
+  pie-chart(labels: rows.map(r => r.at("quarter", default: "")), values: rows.map(r => r.at("sales", default: none))),
   barcode(data.at("order_id", default: ""), kind: "code128", width: 60mm, height: 14mm))
 ```
 
 ## 空白和来自此步骤的数据
 
-**空白**即 `#show: themed` 加一个标题，因此从主题的页面开始。**来自此步骤的数据**会根据步骤自身的源写出初稿：每个表源对应一个表，以其列为标题行，每个字段对应一行标签和值。
+**空白**即 `#show: themed`、一个标题和一行演示如何读取字段的内容，因此从主题的页面开始。**来自此步骤的数据**自行设置 2 厘米页边距的 A4 页面，而非使用主题的页面，并会根据步骤自身的源写出初稿：每个表源对应一个表，以其列为标题行，每个字段对应一行标签和值。

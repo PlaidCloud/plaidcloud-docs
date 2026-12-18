@@ -16,7 +16,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 템플릿은 워크스페이스의 보고서 Git 저장소에 있는 폴더입니다. **출력** 탭의 **보고서 템플릿**에서 템플릿을 선택하거나, **새 템플릿…** 을 선택해 스타터에서 시작하십시오. **템플릿 편집**을 선택하면 편집기가 열리며, **행 찾기**와 행 선택기로 모든 배치 행을 미리 볼 수 있습니다. 템플릿 작성은 [보고서 개발자 가이드](/ko/reference/workflow-steps/reports/typst-templates/)를, 배치 행이 템플릿에 전달되는 방식은 [What a Template Receives](/ko/reference/workflow-steps/reports/typst-templates/what-a-template-receives/#배치-행마다-보고서-하나)을 참고하십시오.
 
-템플릿이나 템플릿이 읽는 파일이 없으면 오류가 아니라 경고입니다. 각 행은 렌더링할 수 있는 부분을 렌더링하고, 단계는 경로를 명시한 경고와 함께 완료됩니다.
+템플릿이나 템플릿이 읽는 파일이 없으면 오류가 아니라 경고입니다. 각 행은 렌더링할 수 있는 부분을 렌더링하고, 단계는 경로를 명시한 경고와 함께 완료됩니다. 템플릿이 실행 중에 만드는 파일 경로는 미리 검사되지 않으며, 해당 파일이 없으면 여전히 렌더링이 중단됩니다.
 
 
 ## 템플릿이 읽는 이름

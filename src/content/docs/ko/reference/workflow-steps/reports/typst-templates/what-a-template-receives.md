@@ -24,7 +24,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 | 상수 | Report Single의 **보고서 상수(고정 값)** | 선택한 **데이터 유형**(예: **텍스트**, **Numeric**, **정수**)으로 변환되거나 쉼표로 구분된 목록으로 변환된 항목 하나씩입니다. |
 | 배치 행 | Reports Batch: 렌더링 중인 행을 열 이름별로 | 행의 열마다 항목 하나씩입니다. |
 
-이 중 둘이 같은 이름을 쓰면 이 표에서 나중에 나온 것이 우선하므로, 상수나 배치 열은 같은 이름의 변수를 덮어씁니다. 템플릿은 단계에서 지정한 이름으로 소스를 읽으며, 그 이름의 규칙은 [저장할 때 검사하는 항목](/ko/reference/workflow-steps/reports/report-single/#저장할-때-검사하는-항목)에 있습니다.
+이 중 둘이 같은 이름을 쓰면 상수나 배치 열이 레코드 소스보다, 레코드 소스가 테이블 소스보다, 모든 소스가 변수보다 우선합니다. 템플릿은 단계에서 지정한 이름으로 소스를 읽으며, 그 이름의 규칙은 [저장할 때 검사하는 항목](/ko/reference/workflow-steps/reports/report-single/#저장할-때-검사하는-항목)에 있습니다.
 
 ## 필드 읽기
 

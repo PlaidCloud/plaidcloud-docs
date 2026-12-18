@@ -16,7 +16,7 @@ Szablon jest folderem w repozytorium Git raportów obszaru roboczego. Definiuje 
 
 Wybierz szablon w polu **Szablon raportu** na karcie **Dane wyjściowe** albo wybierz **Nowy szablon…**, aby zacząć od szablonu startowego. **Edycja szablonu** otwiera edytor z podglądem, renderowaniem testowym i historią wersji. Zasady pisania szablonów opisuje [Przewodnik dla twórców raportów](/pl/reference/workflow-steps/reports/typst-templates/), a dane przekazywane przez krok — [What a Template Receives](/pl/reference/workflow-steps/reports/typst-templates/what-a-template-receives/).
 
-Brak szablonu lub pliku, który szablon odczytuje, jest ostrzeżeniem, nigdy błędem: krok renderuje to, co może, i kończy się ostrzeżeniem wskazującym ścieżkę.
+Brak szablonu lub pliku, który szablon odczytuje, jest ostrzeżeniem, a nie błędem: krok renderuje to, co może, i kończy się ostrzeżeniem wskazującym ścieżkę. Ścieżka pliku budowana przez szablon w trakcie działania nie jest sprawdzana z wyprzedzeniem i nadal przerywa renderowanie, gdy pliku nie ma.
 
 
 ## Nazwy odczytywane przez szablon

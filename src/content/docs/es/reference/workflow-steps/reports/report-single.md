@@ -16,7 +16,7 @@ La plantilla es una carpeta del repositorio Git de informes del espacio de traba
 
 Elija una plantilla en **Plantilla de informe** en la pestaña **Salida**, o seleccione **Nueva plantilla…** para comenzar desde un modelo inicial. **Editar plantilla** abre el editor, con una vista previa, una representación de prueba y un historial de versiones. Consulte la [Guía del desarrollador de informes](/es/reference/workflow-steps/reports/typst-templates/) para escribir plantillas y [What a Template Receives](/es/reference/workflow-steps/reports/typst-templates/what-a-template-receives/) para ver los datos que entrega el paso.
 
-Una plantilla, o un archivo que esta lee, que no existe es una advertencia, nunca un error: el paso genera lo que puede y finaliza con una advertencia que nombra la ruta.
+Una plantilla, o un archivo que esta lee, que no existe es una advertencia, no un error: el paso genera lo que puede y finaliza con una advertencia que nombra la ruta. Una ruta de archivo que la plantilla construye durante la ejecución no se comprueba de antemano y, si el archivo no existe, sigue deteniendo la generación.
 
 
 ## Nombres que lee la plantilla

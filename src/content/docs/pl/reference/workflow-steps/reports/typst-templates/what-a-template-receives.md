@@ -24,7 +24,7 @@ Szablon zaczyna od jednego słownika, `data`, który krok buduje dla każdego ra
 | Stałe | **Stałe raportu (wartości stałe)** w Report Single | Po jednym wpisie, rzutowanym na wybrany **Typ danych**, taki jak **Tekst**, **Liczbowy** lub **Liczba całkowita**, albo na listę rozdzielaną przecinkami. |
 | Wiersz partii | Reports Batch: renderowany wiersz, według nazw jego kolumn | Po jednym wpisie dla każdej kolumny wiersza. |
 
-Gdy dwie z nich mają tę samą nazwę, wygrywa ta, która jest w tej tabeli później, więc stała lub kolumna partii zastępuje zmienną o tej samej nazwie. Szablon odczytuje źródło według nazwy nadanej mu w kroku; reguły dotyczące tych nazw są w [Co jest sprawdzane przy zapisie](/pl/reference/workflow-steps/reports/report-single/#co-jest-sprawdzane-przy-zapisie).
+Gdy dwie z nich mają tę samą nazwę, stała lub kolumna partii wygrywa ze źródłem rekordów, źródło rekordów ze źródłem tabelarycznym, a każde źródło ze zmienną. Szablon odczytuje źródło według nazwy nadanej mu w kroku; reguły dotyczące tych nazw są w [Co jest sprawdzane przy zapisie](/pl/reference/workflow-steps/reports/report-single/#co-jest-sprawdzane-przy-zapisie).
 
 ## Odczyt pola
 

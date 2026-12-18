@@ -12,7 +12,7 @@ Każdy szablon zaczyna się od zaimportowania biblioteki, którą PlaidCloud dos
 #import "/plaid/v1/lib.typ": *
 ```
 
-Tam, gdzie poniższy parametr ma wartość domyślną, jest ona pokazana. Wartość, której funkcja nie może użyć, nigdy nie powoduje niepowodzenia dokumentu: funkcja pokazuje ją tak, jak podano, lub rysuje pusty obszar, a renderer wymienia ostrzeżenie. Komunikaty wymienia [Fonts, Limits and Warnings](/pl/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/#ostrzeżenia).
+Tam, gdzie poniższy parametr ma wartość domyślną, jest ona pokazana. Wartość danych, której funkcja nie może użyć, nie powoduje niepowodzenia dokumentu: funkcja pokazuje ją tak, jak podano, lub rysuje pusty obszar, a renderer wymienia ostrzeżenie. Opcja, która nie jest jedną z dozwolonych, na przykład nieznane `ec` lub `kind`, zatrzymuje renderowanie. Komunikaty wymienia [Fonts, Limits and Warnings](/pl/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/#ostrzeżenia).
 
 ## Dane, pliki i motyw
 
@@ -67,7 +67,7 @@ Wartość, która nie jest jednoznacznie liczbą lub prawdziwą datą, jest poka
 
 ## Pomocniki tekstowe
 
-Używają ich szablony startowe. Mierzą tekst, więc wywołuj je tam, gdzie Typst ma kontekst, na przykład wewnątrz `layout(size => ..)`.
+Używają ich szablony startowe. `break-long-words`, `break-long-word`, `ellipsized` i `key-value-grid` mierzą tekst, więc wywołuj je tam, gdzie Typst ma kontekst, na przykład wewnątrz `layout(size => ..)`. Pozostałe działają wszędzie.
 
 | Funkcja | Wynik |
 |---|---|
@@ -76,13 +76,13 @@ Używają ich szablony startowe. Mierzą tekst, więc wywołuj je tam, gdzie Typ
 | `ellipsized(s, room, look: text)` | `s` ucięte do jednego wiersza o szerokości `room` z wielokropkiem lub w całości, gdy się mieści. |
 | `sentence-case(key)` | `unit_price` jako *Unit price*, na etykietę kolumny. |
 | `table-rows(v)` | Wiersze źródła tabelarycznego, z których można zbudować wiersz tabeli; pusta tablica dla czegokolwiek innego. |
-| `is-numeric(v)`, `formatted(v)` | Czy `v` jest liczbą; liczba z grupowaniem, bez miejsc dziesiętnych dla liczby całkowitej i z dwoma dla zmiennoprzecinkowej, cokolwiek innego tak, jak podano. |
+| `is-numeric(v)`, `formatted(v)` | Czy `v` jest liczbą; liczba z grupowaniem, bez miejsc dziesiętnych dla liczby całkowitej i z dwoma dla zmiennoprzecinkowej (także `5.0`), cokolwiek innego tak, jak podano. |
 | `key-value-grid(fields, width, format: v => v)` | `fields`, tablica par `(key, value)`, jako siatka etykiet i pogrubionych wartości na szerokości `width`. |
 | `bold(t)` | Pogrubiony tekst. |
 
 ## Kody QR
 
-`qr(data, size: 20mm, ec: "M", quiet: true, fill: black)` rysuje kwadratowy kod QR. `size` to cały obszar, wraz z czteromodułową strefą ciszy, gdy `quiet` jest włączone. `ec` to korekcja błędów: `"L"`, `"M"`, `"Q"` lub `"H"`. Tekst jest kodowany jako UTF-8, a liczba jako jej cyfry. Kod mieści najwyżej 2953 bajty przy **L**, 2331 przy **M**, 1663 przy **Q** i 1273 przy **H**; powyżej tego lub bez danych `qr` rysuje pusty obszar i ostrzega.
+`qr(data, size: 20mm, ec: "M", quiet: true, fill: black)` rysuje kwadratowy kod QR. `size` to cały obszar, wraz z czteromodułową strefą ciszy, gdy `quiet` jest włączone. `ec` to korekcja błędów: `"L"`, `"M"`, `"Q"` lub `"H"`. Tekst jest kodowany jako UTF-8, a liczba jako jej cyfry. `ec` inne niż jedna z tych czterech wartości zatrzymuje renderowanie. Kod mieści najwyżej 2953 bajty przy **L**, 2331 przy **M**, 1663 przy **Q** i 1273 przy **H**; powyżej tego lub bez danych `qr` rysuje pusty obszar i ostrzega.
 
 ## Kody kreskowe
 
@@ -90,7 +90,7 @@ Używają ich szablony startowe. Mierzą tekst, więc wywołuj je tam, gdzie Typ
 
 | `kind` | Przyjmuje |
 |---|---|
-| `code128` | Do 101 drukowalnych znaków ASCII lub 40, gdy występują inne. |
+| `code128` | Do 101 drukowalnych znaków ASCII lub 40 bajtów, gdy występują inne. |
 | `gs1-128` | `"(01)09501101530003(10)ABC123"`: każdy identyfikator aplikacji w nawiasach, o dozwolonej dla niego długości. |
 | `code39` | Do 86 znaków spośród `0-9`, `A-Z`, `a-z`, spacji i `. $ / + % -`. |
 | `ean13` | 12 lub 13 cyfr. 12 cyfr otrzymuje cyfrę kontrolną; błędna trzynasta cyfra jest odrzucana. |
@@ -106,14 +106,14 @@ Używają ich szablony startowe. Mierzą tekst, więc wywołuj je tam, gdzie Typ
 
 Przy 300 dpi jeden punkt to 0,085 mm, a kreska drukuje się czysto tylko wtedy, gdy ma kilka punktów szerokości. Ponieważ `width` obejmuje strefę ciszy, dłuższa wartość zwęża każdą kreskę w tym samym obszarze, więc dobierz obszar do wartości:
 
-- **Code 128.** Wartość o *n* znakach zajmuje około 11 × *n* + 35 modułów, plus po 10 z każdej strony na strefę ciszy. Utrzymuj każdy moduł na poziomie co najmniej 0,19 mm, czyli około dwóch punktów. *Szerokość* ≥ 0,19 mm × (11 × *n* + 55): 54 mm dla 21 znaków `PLAID-INV-2026-000123` i 94 mm dla 40.
+- **Code 128.** Wartość o *n* znakach zajmuje około 11 × *n* + 35 modułów, plus po 10 z każdej strony na strefę ciszy. Utrzymuj każdy moduł na poziomie co najmniej 0,19 mm, czyli około dwóch punktów. *Szerokość* ≥ 0,19 mm × (11 × *n* + 55): 55 mm dla 21 znaków `PLAID-INV-2026-000123` i 95 mm dla 40.
 - **Krótsze jest łatwiejsze.** EAN-13, UPC-A i ITF-14 są na tyle krótkie, że drukują się czysto przy 38 do 60 mm. Gdy obszaru nie można poszerzyć, skróć wartość lub użyj `datamatrix`.
 - **Kody QR.** Przewidź około 30 mm dla wartości o 300 znakach. Zostaw `quiet: true`; Data Matrix nie skanuje się bez strefy ciszy.
 - **Drukuj prosto.** Czarny na białym, w skali 100%.
 
 ## Wykresy
 
-Wykresy rysuje biblioteka, czcionką szablonu w rozmiarze `size` (8 pt) i z tym samym kształtem danych dla każdego. `width` to długość lub część dostępnego miejsca, domyślnie `100%`, a wykres nigdy nie jest wyższy niż miejsce, w którym się znajduje. Etykieta zbyt długa jak na swoje miejsce kończy się wielokropkiem, legenda zajmuje tyle wierszy, ile potrzebują jej nazwy, a puste dane rysują `empty-label`, *No data*. Wartość, której brakuje lub która nie jest liczbą, jest pomijana w wykresie liniowym lub punktowym, a w słupkowym lub kołowym rysowana jako 0, z ostrzeżeniem.
+Wykresy rysuje biblioteka, czcionką szablonu w rozmiarze `size` (8 pt) i z tym samym kształtem danych dla każdego. `width` to długość lub część dostępnego miejsca, domyślnie `100%`, a wykres nigdy nie jest wyższy niż miejsce, w którym się znajduje. Etykieta zbyt długa jak na swoje miejsce kończy się wielokropkiem, legenda zajmuje tyle wierszy, ile potrzebują jej nazwy, a puste dane rysują `empty-label`, *No data*. Wartość, która nie jest liczbą, jest pomijana w wykresie liniowym lub punktowym, z ostrzeżeniem; brakująca wartość (`none`) jest pomijana bez ostrzeżenia. W wykresie słupkowym lub kołowym obie są rysowane jako 0, z ostrzeżeniem.
 
 | Funkcja | Dane | Uwagi |
 |---|---|---|
@@ -122,7 +122,7 @@ Wykresy rysuje biblioteka, czcionką szablonu w rozmiarze `size` (8 pt) i z tym 
 | `pie-chart(labels: (), values: (), ..)` | Jedna wartość na każdą etykietę. | `donut: false`, `height: 150pt`, `colors`, `format: fmt-full`. Wartość ujemna jest rysowana jako 0. |
 | `scatter-chart(series: (), ..)` | `series` to `((name: "A", points: ((x, y), ..)), ..)`. | `height: 170pt`, `colors`, `format`, `legend: auto`. |
 | `sparkline(values, ..)` | Tablica liczb, na tyle mała, by zmieścić się w komórce tabeli lub wierszu tekstu. | `width: 60pt`, `height: 12pt`, `color`, `dot: true`, `bars: false`. |
-| `fmt-compact(x, digits: 1)`, `fmt-full(x)` | Jedna liczba. | `48.2M`, `-2.5M`, `1.2K` i `48,200,000`: formaty używane przez wykresy. |
+| `fmt-compact(x, digits: 1)`, `fmt-full(x)` | Jedna liczba. | `48.2M`, `-2.5M`, `12.3K`, `1,200` i `48,200,000`: formaty używane przez wykresy. `fmt-compact` zapisuje K od 10 000, M od miliona i B od miliarda, a mniejszą liczbę w całości. |
 | `palette` | Tablica ośmiu kolorów. | Domyślne `colors`. Przekaż własną tablicę lub `(rgb(theme.primary), rgb(theme.accent))`. |
 
 ```typ

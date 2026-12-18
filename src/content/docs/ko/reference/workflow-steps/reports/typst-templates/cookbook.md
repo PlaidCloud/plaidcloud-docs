@@ -6,9 +6,9 @@ sidebar:
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/reports/typst-templates/cookbook.md
 ---
 
-각 레시피는 **새 템플릿…** 의 스타터를 따르며 [보고서 라이브러리](/ko/reference/workflow-steps/reports/typst-templates/library-reference/)만 사용합니다. 소스의 이름은 단계에서 지정합니다. `customer`는 **단일 레코드** 소스이고, `lines`, `sales`, `quarters`는 **여러 레코드(테이블)** 소스입니다. 모든 필드는 `default:`와 함께 읽으므로 열이 더 적은 소스도 렌더링되며, 없는 필드는 빈 값으로 나옵니다.
+각 레시피는 **새 템플릿…** 의 스타터를 바탕으로 하며 [보고서 라이브러리](/ko/reference/workflow-steps/reports/typst-templates/library-reference/)만 사용합니다. 소스의 이름은 단계에서 지정합니다. `customer`는 **단일 레코드** 소스이고, `lines`, `sales`, `quarters`는 **여러 레코드(테이블)** 소스입니다. 모든 필드는 `default:`와 함께 읽으므로 열이 더 적은 소스도 렌더링되며, 없는 필드는 빈 값으로 나옵니다.
 
-실제와 같은 것으로 시작하려면 스타터로 템플릿을 만들어 편집하십시오. 스타터는 열 너비보다 넓은 단어도 `break-long-words`로 열 안에서 줄바꿈하는데, 아래의 짧은 레시피에는 이 부분이 빠져 있습니다.
+실제와 같은 것으로 시작하려면 스타터로 템플릿을 만들어 편집하십시오. **비어 있음**을 제외한 스타터는 열 너비보다 넓은 단어도 `break-long-words`로 열 안에서 줄바꿈하는데, 아래의 짧은 레시피에는 이 부분이 빠져 있습니다.
 
 ## 명세서
 
@@ -44,7 +44,7 @@ PDF 하나에 고객 한 명입니다. 배치 행이 고객인 Reports Batch 단
 
 ## 송장
 
-테마의 강조색으로 선을 그은 제목 다음에, 마지막 행들과 함께 유지되는 합계가 있는 항목들이 이어집니다. `1,240.00`과 같은 텍스트 금액은 표시용으로는 읽히지만 템플릿에서 합산되지 않으므로, 합계는 소스의 쿼리에서 추가하십시오.
+단계의 필드를 `key-value-grid`로 배치하고 금액처럼 이름 붙은 열을 대신 합산하는 송장 스타터를 바탕으로 합니다. 이 짧은 레시피는 테마의 강조색으로 선을 그은 제목 다음에, 마지막 행들과 함께 유지되는 합계가 있는 항목들이 이어집니다. `1,240.00`과 같은 텍스트 금액은 표시용으로는 읽히지만 템플릿에서 합산되지 않으므로, 합계는 소스의 쿼리에서 추가하십시오.
 
 ```typ
 #import "/plaid/v1/lib.typ": *
@@ -53,7 +53,7 @@ PDF 하나에 고객 한 명입니다. 배치 행이 고객인 Reports Batch 단
 #text(size: 26pt, weight: "bold", fill: rgb(theme.primary))[INVOICE]
 #line(length: 100%, stroke: 1.5pt + rgb(theme.accent))
 
-Invoice #data.at("invoice_number", default: "") for #data.at("customer", default: "")
+Invoice #data.at("invoice_number", default: "") for #data.at("customer", default: (:)).at("name", default: "")
 
 #let rows = table-rows(data.at("lines", default: ()))
 #keep-table(
@@ -151,16 +151,16 @@ Invoice #data.at("invoice_number", default: "") for #data.at("customer", default
 
 #let rows = table-rows(data.at("quarters", default: ()))
 #bar-chart(
-  categories: rows.map(r => r.at("quarter")),
-  series: ((name: "Sales", values: rows.map(r => r.at("sales"))),),
+  categories: rows.map(r => r.at("quarter", default: "")),
+  series: ((name: "Sales", values: rows.map(r => r.at("sales", default: none))),),
   height: 180pt,
 )
 
 #grid(columns: (1fr, 1fr), gutter: 12pt,
-  pie-chart(labels: rows.map(r => r.at("quarter")), values: rows.map(r => r.at("sales"))),
+  pie-chart(labels: rows.map(r => r.at("quarter", default: "")), values: rows.map(r => r.at("sales", default: none))),
   barcode(data.at("order_id", default: ""), kind: "code128", width: 60mm, height: 14mm))
 ```
 
 ## 비어 있음과 이 단계의 데이터에서
 
-**비어 있음**은 `#show: themed`와 제목 하나로 이루어져 있으므로 테마의 페이지에서 시작합니다. **이 단계의 데이터에서**는 단계 자체의 소스로 초안을 작성합니다. 테이블 소스마다 열을 헤더로 하는 테이블 하나를, 필드마다 레이블과 값으로 이루어진 행 하나를 만듭니다.
+**비어 있음**은 `#show: themed`, 제목 하나, 필드를 읽는 방법을 보여 주는 한 줄로 이루어져 있으므로 테마의 페이지에서 시작합니다. **이 단계의 데이터에서**는 테마가 아니라 여백 2 cm의 자체 A4 페이지를 설정하고, 단계 자체의 소스로 초안을 작성합니다. 테이블 소스마다 열을 헤더로 하는 테이블 하나를, 필드마다 레이블과 값으로 이루어진 행 하나를 만듭니다.

@@ -16,9 +16,9 @@ Ouvrez-le depuis l'éditeur de modèles avec **Thème de l'espace de travail**. 
 |---|---|---|---|
 | **Marque** | **Logo** | `logo` | Aucune. Le nom de fichier d'une image du dossier `_theme`. |
 | **Marque** | **Nom de l'entreprise** | `company` | Vide. Affiché à droite de l'en-tête. |
-| Couleurs | **Principale** | `primary` | `#1f4e79`. Les titres et le nom de l'entreprise. |
-| Couleurs | **Accent** | `accent` | `#c55a11`. Pour les filets et les mises en valeur qu'un modèle dessine. |
-| Couleurs | **Texte** | `text` | `#222222`. Le corps du texte. |
+| **Couleurs** | **Principale** | `primary` | `#1f4e79`. Les titres et le nom de l'entreprise. |
+| **Couleurs** | **Accent** | `accent` | `#c55a11`. Pour les filets et les mises en valeur qu'un modèle dessine. |
+| **Couleurs** | **Texte** | `text` | `#222222`. Le corps du texte. |
 | **Police et page** | **Titres** | `heading_font` | DejaVu Sans |
 | **Police et page** | **Corps** | `body_font` | DejaVu Sans |
 | **Police et page** | **Papier** | `paper` | `a4`. L'éditeur propose `a4`, `us-letter`, `us-legal`, `a3` et `a5`. |

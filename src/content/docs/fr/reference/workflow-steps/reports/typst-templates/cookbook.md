@@ -6,9 +6,9 @@ sidebar:
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/reports/typst-templates/cookbook.md
 ---
 
-Chaque recette suit un modèle de départ proposé par **Nouveau modèle…** et utilise uniquement [la bibliothèque de rapports](/fr/reference/workflow-steps/reports/typst-templates/library-reference/). Les sources sont nommées dans l'étape : `customer` est une source **Enregistrement unique**, et `lines`, `sales` et `quarters` sont des sources **Plusieurs enregistrements (table)**. Chaque champ est lu avec un `default:` : une source qui compte moins de colonnes est donc tout de même générée, et un champ absent sort vide.
+Chaque recette s'appuie sur un modèle de départ proposé par **Nouveau modèle…** et utilise uniquement [la bibliothèque de rapports](/fr/reference/workflow-steps/reports/typst-templates/library-reference/). Les sources sont nommées dans l'étape : `customer` est une source **Enregistrement unique**, et `lines`, `sales` et `quarters` sont des sources **Plusieurs enregistrements (table)**. Chaque champ est lu avec un `default:` : une source qui compte moins de colonnes est donc tout de même générée, et un champ absent sort vide.
 
-Pour partir du modèle réel, créez un modèle à partir d'un modèle de départ et modifiez-le. Les modèles de départ coupent aussi tout mot plus large que sa colonne à l'intérieur de celle-ci avec `break-long-words`, ce que ces recettes plus courtes omettent.
+Pour partir du modèle réel, créez un modèle à partir d'un modèle de départ et modifiez-le. Les modèles de départ autres que **Vide** coupent aussi tout mot plus large que sa colonne à l'intérieur de celle-ci avec `break-long-words`, ce que ces recettes plus courtes omettent.
 
 ## Relevé
 
@@ -44,7 +44,7 @@ Un client pour chaque PDF. Utilisez-le dans une étape Reports Batch dont les li
 
 ## Facture
 
-Un titre souligné d'un filet de la couleur d'accent du thème, puis les lignes avec un total qui reste avec les dernières lignes. Ajoutez le total dans la requête de la source, car des montants sous forme de texte comme `1,240.00` se lisent pour l'affichage mais ne s'additionnent pas dans le modèle.
+Elle s'appuie sur le modèle de départ Facture, qui dispose les champs de l'étape avec `key-value-grid` et additionne pour vous les colonnes dont le nom évoque un montant. Cette recette plus courte est un titre souligné d'un filet de la couleur d'accent du thème, puis les lignes avec un total qui reste avec les dernières lignes. Ajoutez le total dans la requête de la source, car des montants sous forme de texte comme `1,240.00` se lisent pour l'affichage mais ne s'additionnent pas dans le modèle.
 
 ```typ
 #import "/plaid/v1/lib.typ": *
@@ -53,7 +53,7 @@ Un titre souligné d'un filet de la couleur d'accent du thème, puis les lignes 
 #text(size: 26pt, weight: "bold", fill: rgb(theme.primary))[INVOICE]
 #line(length: 100%, stroke: 1.5pt + rgb(theme.accent))
 
-Invoice #data.at("invoice_number", default: "") for #data.at("customer", default: "")
+Invoice #data.at("invoice_number", default: "") for #data.at("customer", default: (:)).at("name", default: "")
 
 #let rows = table-rows(data.at("lines", default: ()))
 #keep-table(
@@ -151,16 +151,16 @@ Une page avec un graphique et un code-barres, dessinés par la bibliothèque. La
 
 #let rows = table-rows(data.at("quarters", default: ()))
 #bar-chart(
-  categories: rows.map(r => r.at("quarter")),
-  series: ((name: "Sales", values: rows.map(r => r.at("sales"))),),
+  categories: rows.map(r => r.at("quarter", default: "")),
+  series: ((name: "Sales", values: rows.map(r => r.at("sales", default: none))),),
   height: 180pt,
 )
 
 #grid(columns: (1fr, 1fr), gutter: 12pt,
-  pie-chart(labels: rows.map(r => r.at("quarter")), values: rows.map(r => r.at("sales"))),
+  pie-chart(labels: rows.map(r => r.at("quarter", default: "")), values: rows.map(r => r.at("sales", default: none))),
   barcode(data.at("order_id", default: ""), kind: "code128", width: 60mm, height: 14mm))
 ```
 
 ## Vide et À partir des données de cette étape
 
-**Vide** se réduit à `#show: themed` et un titre : vous partez donc de la page du thème. **À partir des données de cette étape** rédige une première ébauche à partir des propres sources de l'étape : une table pour chaque source de type table, avec ses colonnes comme en-tête, et une ligne de libellé et de valeur pour chaque champ.
+**Vide** se réduit à `#show: themed`, un titre et une ligne qui montre comment lire un champ : vous partez donc de la page du thème. **À partir des données de cette étape** définit sa propre page A4 avec des marges de 2 cm, et non celle du thème, et rédige une première ébauche à partir des propres sources de l'étape : une table pour chaque source de type table, avec ses colonnes comme en-tête, et une ligne de libellé et de valeur pour chaque champ.

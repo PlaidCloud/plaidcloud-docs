@@ -16,9 +16,9 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 |---|---|---|---|
 | **品牌** | **徽标** | `logo` | 无。`_theme` 文件夹中图像的文件名。 |
 | **品牌** | **公司名称** | `company` | 空。显示在页眉右侧。 |
-| 颜色 | **主色** | `primary` | `#1f4e79`。标题和公司名称。 |
-| 颜色 | **强调色** | `accent` | `#c55a11`。用于模板绘制的线条和高亮。 |
-| 颜色 | **文本** | `text` | `#222222`。正文文字。 |
+| **颜色** | **主色** | `primary` | `#1f4e79`。标题和公司名称。 |
+| **颜色** | **强调色** | `accent` | `#c55a11`。用于模板绘制的线条和高亮。 |
+| **颜色** | **文本** | `text` | `#222222`。正文文字。 |
 | **类型和页面** | **标题** | `heading_font` | DejaVu Sans |
 | **类型和页面** | **正文** | `body_font` | DejaVu Sans |
 | **类型和页面** | **纸张** | `paper` | `a4`。编辑器提供 `a4`、`us-letter`、`us-legal`、`a3` 和 `a5`。 |

@@ -40,7 +40,7 @@ Git 액세스 권한이 있는 모든 사용자는 워크스페이스의 공유 
 | **Contributor** | 읽기 권한의 모든 작업과, [Panel](/ko/guides/panel-apps/deploy-from-git/) 및 [Dash](/ko/guides/dash-apps/deploy-from-git/) 앱 코드가 있는 `apps` 리포지토리에 푸시합니다. | **Git Contributors** 보안 그룹입니다. |
 | **Administrator** | Contributor의 모든 작업과, `udfs`를 포함한 모든 리포지토리에 푸시 및 조직 생성을 수행합니다. | **Git Administration** 보안 그룹입니다. |
 
-사용자 정의 함수는 이를 호출하는 워크플로의 ID로 실행되므로 `udfs` 리포지토리는 관리자에게만 허용됩니다.
+사용자 정의 함수는 이를 호출하는 워크플로의 ID로 실행되므로 `udfs` 리포지토리는 관리자에게만 허용됩니다. Git 클라이언트로 푸시하려면 Git Administration 액세스 권한이 필요하지만, PlaidCloud에서 UDF 코드를 편집하는 데는 필요하지 않습니다. PlaidCloud가 해당 프로젝트에서 UDF를 변경할 수 있는 권한으로 대신 커밋하기 때문입니다.
 
 **뷰어**인 경우 **Git** 탭에 **Git Contributors**에 추가해 달라고 요청할 수 있는 워크스페이스 관리자가 최대 세 명까지 표시됩니다.
 

@@ -16,9 +16,9 @@ Otwórz go w edytorze szablonu przyciskiem **Motyw workspace**. Okno **Motyw rap
 |---|---|---|---|
 | **Marka** | **Logo** | `logo` | Brak. Nazwa pliku obrazu w folderze `_theme`. |
 | **Marka** | **Nazwa firmy** | `company` | Puste. Pokazywana po prawej stronie nagłówka. |
-| Kolory | **Podstawowy** | `primary` | `#1f4e79`. Nagłówki i nazwa firmy. |
-| Kolory | **Akcent** | `accent` | `#c55a11`. Dla linii i wyróżnień, które rysuje szablon. |
-| Kolory | **Tekst** | `text` | `#222222`. Tekst podstawowy. |
+| **Kolory** | **Podstawowy** | `primary` | `#1f4e79`. Nagłówki i nazwa firmy. |
+| **Kolory** | **Akcent** | `accent` | `#c55a11`. Dla linii i wyróżnień, które rysuje szablon. |
+| **Kolory** | **Tekst** | `text` | `#222222`. Tekst podstawowy. |
 | **Typ i strona** | **Nagłówki** | `heading_font` | DejaVu Sans |
 | **Typ i strona** | **Treść** | `body_font` | DejaVu Sans |
 | **Typ i strona** | **Papier** | `paper` | `a4`. Edytor oferuje `a4`, `us-letter`, `us-legal`, `a3` i `a5`. |

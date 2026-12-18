@@ -24,7 +24,7 @@ Um modelo começa com um dicionário, `data`, que a etapa monta para cada relat�
 | Constantes | **Constantes do relatório (valores fixos)** em Report Single | Uma entrada para cada uma, convertida para o **Tipo de dados** que você escolheu, como **Texto**, **Numérico** ou **Inteiro**, ou para uma lista separada por vírgulas. |
 | Linha do lote | Reports Batch: a linha que está sendo renderizada, pelos nomes das colunas dela | Uma entrada para cada coluna da linha. |
 
-Quando duas delas têm o mesmo nome, vale a que vem depois nesta tabela, portanto uma constante ou uma coluna do lote substitui uma variável de mesmo nome. O modelo lê uma origem pelo nome que você deu a ela na etapa; as regras para esses nomes estão em [O que é verificado ao salvar](/pt-br/reference/workflow-steps/reports/report-single/#o-que-é-verificado-ao-salvar).
+Quando duas delas têm o mesmo nome, uma constante ou uma coluna do lote vale mais que uma origem de registro, uma origem de registro vale mais que uma origem de tabela, e qualquer origem vale mais que uma variável. O modelo lê uma origem pelo nome que você deu a ela na etapa; as regras para esses nomes estão em [O que é verificado ao salvar](/pt-br/reference/workflow-steps/reports/report-single/#o-que-é-verificado-ao-salvar).
 
 ## Lendo um campo
 

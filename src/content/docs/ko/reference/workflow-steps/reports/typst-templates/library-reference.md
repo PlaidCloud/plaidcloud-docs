@@ -12,7 +12,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 #import "/plaid/v1/lib.typ": *
 ```
 
-아래에서 매개변수에 기본값이 있으면 그 기본값을 표시했습니다. 함수가 사용할 수 없는 값 때문에 문서가 실패하는 일은 없습니다. 함수는 그 값을 입력된 그대로 표시하거나 빈 상자를 그리고, 렌더러는 경고를 나열합니다. 메시지는 [Fonts, Limits and Warnings](/ko/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/#경고)에 나열되어 있습니다.
+아래에서 매개변수에 기본값이 있으면 그 기본값을 표시했습니다. 함수가 사용할 수 없는 데이터 값 때문에 문서가 실패하는 일은 없습니다. 함수는 그 값을 입력된 그대로 표시하거나 빈 상자를 그리고, 렌더러는 경고를 나열합니다. 알 수 없는 `ec`나 `kind`처럼 선택 가능한 값이 아닌 옵션은 렌더링을 중단합니다. 메시지는 [Fonts, Limits and Warnings](/ko/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/#경고)에 나열되어 있습니다.
 
 ## 데이터, 파일, 테마
 
@@ -67,7 +67,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## 텍스트 도우미
 
-스타터가 이 함수들을 사용합니다. 텍스트의 크기를 측정하므로 `layout(size => ..)` 안처럼 Typst의 컨텍스트가 있는 곳에서 호출하십시오.
+스타터가 이 함수들을 사용합니다. `break-long-words`, `break-long-word`, `ellipsized`, `key-value-grid`는 텍스트의 크기를 측정하므로 `layout(size => ..)` 안처럼 Typst의 컨텍스트가 있는 곳에서 호출하십시오. 나머지는 어디서든 동작합니다.
 
 | 함수 | 결과 |
 |---|---|
@@ -76,13 +76,13 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 | `ellipsized(s, room, look: text)` | `room` 너비의 한 줄로 말줄임표와 함께 잘린 `s`이며, 들어가면 그대로입니다. |
 | `sentence-case(key)` | 열 레이블용으로 `unit_price`를 *Unit price*로 만듭니다. |
 | `table-rows(v)` | 테이블 행을 만들 수 있는 테이블 소스의 행이며, 그 밖의 것에는 빈 배열입니다. |
-| `is-numeric(v)`, `formatted(v)` | `v`가 숫자인지 여부, 그리고 숫자를 자리 구분하여 정수는 소수 없이 실수는 소수 둘째 자리로 나타낸 값이며, 그 밖의 것은 입력된 그대로입니다. |
+| `is-numeric(v)`, `formatted(v)` | `v`가 숫자인지 여부, 그리고 숫자를 자리 구분하여 정수는 소수 없이 실수는(`5.0`도) 소수 둘째 자리로 나타낸 값이며, 그 밖의 것은 입력된 그대로입니다. |
 | `key-value-grid(fields, width, format: v => v)` | `(key, value)` 쌍의 배열인 `fields`를 `width`에 걸쳐 레이블과 굵은 값의 그리드로 나타냅니다. |
 | `bold(t)` | 굵은 텍스트입니다. |
 
 ## QR 코드
 
-`qr(data, size: 20mm, ec: "M", quiet: true, fill: black)`는 정사각형 QR 코드를 그립니다. `size`는 `quiet`가 켜져 있을 때 4모듈의 여백 영역을 포함한 상자 전체의 크기입니다. `ec`는 오류 정정 수준이며 `"L"`, `"M"`, `"Q"`, `"H"` 중 하나입니다. 텍스트는 UTF-8로, 숫자는 자릿수대로 인코딩됩니다. 코드는 **L**에서 최대 2,953바이트, **M**에서 2,331바이트, **Q**에서 1,663바이트, **H**에서 1,273바이트를 담을 수 있으며, 이를 넘거나 데이터가 없으면 `qr`은 빈 상자를 그리고 경고합니다.
+`qr(data, size: 20mm, ec: "M", quiet: true, fill: black)`는 정사각형 QR 코드를 그립니다. `size`는 `quiet`가 켜져 있을 때 4모듈의 여백 영역을 포함한 상자 전체의 크기입니다. `ec`는 오류 정정 수준이며 `"L"`, `"M"`, `"Q"`, `"H"` 중 하나입니다. 텍스트는 UTF-8로, 숫자는 자릿수대로 인코딩됩니다. 네 가지가 아닌 `ec`는 렌더링을 중단합니다. 코드는 **L**에서 최대 2,953바이트, **M**에서 2,331바이트, **Q**에서 1,663바이트, **H**에서 1,273바이트를 담을 수 있으며, 이를 넘거나 데이터가 없으면 `qr`은 빈 상자를 그리고 경고합니다.
 
 ## 바코드
 
@@ -90,7 +90,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 | `kind` | 받는 값 |
 |---|---|
-| `code128` | 인쇄 가능한 ASCII 문자 최대 101개이며, 다른 문자가 있으면 40개입니다. |
+| `code128` | 인쇄 가능한 ASCII 문자 최대 101개이며, 다른 문자가 있으면 40바이트입니다. |
 | `gs1-128` | `"(01)09501101530003(10)ABC123"`: 각 애플리케이션 식별자를 괄호로 묶고, 허용되는 길이로 입력합니다. |
 | `code39` | `0-9`, `A-Z`, `a-z`, 공백, `. $ / + % -` 중 최대 86개입니다. |
 | `ean13` | 숫자 12개 또는 13개입니다. 12개이면 체크 디지트가 붙으며, 13번째 자리가 틀리면 거부됩니다. |
@@ -106,14 +106,14 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 300 dpi에서 점 하나는 0.085 mm이며, 막대는 점 몇 개의 너비일 때만 깔끔하게 인쇄됩니다. `width`에는 여백 영역이 포함되므로 값이 길수록 같은 상자 안에서 각 막대가 좁아집니다. 따라서 값에 맞춰 상자의 크기를 정하십시오.
 
-- **Code 128.** *n*자로 된 값은 약 11 × *n* + 35개 모듈이 필요하며, 여백 영역으로 양쪽에 10개씩 더해집니다. 각 모듈은 점 두 개 정도인 0.19 mm 이상으로 유지하십시오. *너비* ≥ 0.19 mm × (11 × *n* + 55): `PLAID-INV-2026-000123`의 21자는 54 mm, 40자는 94 mm입니다.
+- **Code 128.** *n*자로 된 값은 약 11 × *n* + 35개 모듈이 필요하며, 여백 영역으로 양쪽에 10개씩 더해집니다. 각 모듈은 점 두 개 정도인 0.19 mm 이상으로 유지하십시오. *너비* ≥ 0.19 mm × (11 × *n* + 55): `PLAID-INV-2026-000123`의 21자는 55 mm, 40자는 95 mm입니다.
 - **짧을수록 쉽습니다.** EAN-13, UPC-A, ITF-14는 짧아서 38 mm에서 60 mm에서도 깔끔하게 인쇄됩니다. 상자를 더 넓힐 수 없으면 값을 줄이거나 `datamatrix`를 사용하십시오.
 - **QR 코드.** 300자 값에는 약 30 mm가 필요합니다. `quiet: true`를 유지하십시오. Data Matrix는 여백 영역이 없으면 스캔되지 않습니다.
 - **그대로 인쇄하십시오.** 흰색 바탕에 검은색, 배율 100%입니다.
 
 ## 차트
 
-차트는 라이브러리가 템플릿의 글꼴로 `size`(8 pt)에 맞춰 그리며, 모든 차트의 데이터 형태가 같습니다. `width`는 길이 또는 공간에 대한 비율이며 기본값은 `100%`이고, 차트는 자신이 들어간 공간보다 높아지지 않습니다. 자리에 비해 너무 긴 레이블은 말줄임표로 끝나고, 범례는 이름에 필요한 만큼의 줄을 차지하며, 데이터가 비어 있으면 `empty-label`인 *No data*를 그립니다. 없거나 숫자가 아닌 값은 선 차트나 산점도에서는 제외되고 막대 차트나 원형 차트에서는 경고와 함께 0으로 그려집니다.
+차트는 라이브러리가 템플릿의 글꼴로 `size`(8 pt)에 맞춰 그리며, 모든 차트의 데이터 형태가 같습니다. `width`는 길이 또는 공간에 대한 비율이며 기본값은 `100%`이고, 차트는 자신이 들어간 공간보다 높아지지 않습니다. 자리에 비해 너무 긴 레이블은 말줄임표로 끝나고, 범례는 이름에 필요한 만큼의 줄을 차지하며, 데이터가 비어 있으면 `empty-label`인 *No data*를 그립니다. 숫자가 아닌 값은 선 차트나 산점도에서 경고와 함께 제외되고, 없는 값(`none`)은 경고 없이 제외됩니다. 막대 차트나 원형 차트에서는 어느 쪽이든 경고와 함께 0으로 그려집니다.
 
 | 함수 | 데이터 | 참고 |
 |---|---|---|
@@ -122,7 +122,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 | `pie-chart(labels: (), values: (), ..)` | 레이블마다 값 하나입니다. | `donut: false`, `height: 150pt`, `colors`, `format: fmt-full`. 음수 값은 0으로 그려집니다. |
 | `scatter-chart(series: (), ..)` | `series`는 `((name: "A", points: ((x, y), ..)), ..)`입니다. | `height: 170pt`, `colors`, `format`, `legend: auto`. |
 | `sparkline(values, ..)` | 테이블 셀이나 텍스트 한 줄에 들어갈 만큼 작은 숫자 배열입니다. | `width: 60pt`, `height: 12pt`, `color`, `dot: true`, `bars: false`. |
-| `fmt-compact(x, digits: 1)`, `fmt-full(x)` | 숫자 하나입니다. | `48.2M`, `-2.5M`, `1.2K`, `48,200,000`: 차트가 사용하는 형식입니다. |
+| `fmt-compact(x, digits: 1)`, `fmt-full(x)` | 숫자 하나입니다. | `48.2M`, `-2.5M`, `12.3K`, `1,200`, `48,200,000`: 차트가 사용하는 형식입니다. `fmt-compact`는 10,000부터 K, 100만부터 M, 10억부터 B를 쓰며, 그보다 작은 숫자는 전체를 씁니다. |
 | `palette` | 색상 여덟 개의 배열입니다. | 기본 `colors`입니다. 직접 만든 배열이나 `(rgb(theme.primary), rgb(theme.accent))`를 전달하십시오. |
 
 ```typ

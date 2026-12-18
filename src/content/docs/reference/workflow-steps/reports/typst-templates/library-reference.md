@@ -11,7 +11,7 @@ Every template starts by importing the library, which PlaidCloud ships with the 
 #import "/plaid/v1/lib.typ": *
 ```
 
-Where a parameter below has a default, the default is shown. A value a function can't use never fails the document: the function shows it as given, or draws an empty box, and the renderer lists a warning. [Fonts, Limits and Warnings](/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/#warnings) lists the messages.
+Where a parameter below has a default, the default is shown. A data value a function can't use doesn't fail the document: the function shows it as given, or draws an empty box, and the renderer lists a warning. An option that isn't one of the choices, such as an unknown `ec` or `kind`, stops the render. [Fonts, Limits and Warnings](/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/#warnings) lists the messages.
 
 ## Data, Files and Theme
 
@@ -66,7 +66,7 @@ A value that isn't unambiguously a number, or a real date, is shown as given and
 
 ## Text Helpers
 
-The starters use these. They measure text, so call them where Typst has context, such as inside `layout(size => ..)`.
+The starters use these. `break-long-words`, `break-long-word`, `ellipsized` and `key-value-grid` measure text, so call them where Typst has context, such as inside `layout(size => ..)`. The others work anywhere.
 
 | Function | Result |
 |---|---|
@@ -75,13 +75,13 @@ The starters use these. They measure text, so call them where Typst has context,
 | `ellipsized(s, room, look: text)` | `s` cut to one line of `room` with an ellipsis, or whole when it fits. |
 | `sentence-case(key)` | `unit_price` as *Unit price*, for a column label. |
 | `table-rows(v)` | The rows of a table source that can make a table row; an empty array for anything else. |
-| `is-numeric(v)`, `formatted(v)` | Whether `v` is a number; a number grouped, with no decimals for a whole number and two for a float, anything else as given. |
+| `is-numeric(v)`, `formatted(v)` | Whether `v` is a number; a number grouped, with no decimals for an integer and two for a float (even `5.0`), anything else as given. |
 | `key-value-grid(fields, width, format: v => v)` | `fields`, an array of `(key, value)` pairs, as a grid of labels and bold values across `width`. |
 | `bold(t)` | Bold text. |
 
 ## QR Codes
 
-`qr(data, size: 20mm, ec: "M", quiet: true, fill: black)` draws a square QR code. `size` is the whole box, with its four-module quiet zone when `quiet` is on. `ec` is the error correction, `"L"`, `"M"`, `"Q"` or `"H"`. Text is encoded as UTF-8, and a number as its digits. A code holds at most 2,953 bytes at **L**, 2,331 at **M**, 1,663 at **Q** and 1,273 at **H**; over that, or with no data, `qr` draws an empty box and warns.
+`qr(data, size: 20mm, ec: "M", quiet: true, fill: black)` draws a square QR code. `size` is the whole box, with its four-module quiet zone when `quiet` is on. `ec` is the error correction, `"L"`, `"M"`, `"Q"` or `"H"`. Text is encoded as UTF-8, and a number as its digits. An `ec` that isn't one of the four stops the render. A code holds at most 2,953 bytes at **L**, 2,331 at **M**, 1,663 at **Q** and 1,273 at **H**; over that, or with no data, `qr` draws an empty box and warns.
 
 ## Barcodes
 
@@ -89,7 +89,7 @@ The starters use these. They measure text, so call them where Typst has context,
 
 | `kind` | Takes |
 |---|---|
-| `code128` | Up to 101 printable ASCII characters, or 40 when others are present. |
+| `code128` | Up to 101 printable ASCII characters, or 40 bytes when others are present. |
 | `gs1-128` | `"(01)09501101530003(10)ABC123"`: each application identifier in brackets, with the length it allows. |
 | `code39` | Up to 86 of `0-9`, `A-Z`, `a-z`, space and `. $ / + % -`. |
 | `ean13` | 12 or 13 digits. 12 digits get their check digit; a thirteenth digit that is wrong is refused. |
@@ -105,14 +105,14 @@ The starters use these. They measure text, so call them where Typst has context,
 
 At 300 dpi one dot is 0.085 mm, and a bar only prints cleanly when it is several dots wide. Because `width` includes the quiet zone, a longer value makes each bar narrower in the same box, so size the box from the value:
 
-- **Code 128.** A value of *n* characters takes about 11 × *n* + 35 modules, plus 10 on each side for the quiet zone. Keep each module at least 0.19 mm, which is about two dots. *Width* ≥ 0.19 mm × (11 × *n* + 55): 54 mm for the 21 characters of `PLAID-INV-2026-000123`, and 94 mm for 40.
+- **Code 128.** A value of *n* characters takes about 11 × *n* + 35 modules, plus 10 on each side for the quiet zone. Keep each module at least 0.19 mm, which is about two dots. *Width* ≥ 0.19 mm × (11 × *n* + 55): 55 mm for the 21 characters of `PLAID-INV-2026-000123`, and 95 mm for 40.
 - **Shorter is easier.** EAN-13, UPC-A and ITF-14 are short enough to print cleanly at 38 to 60 mm. When the box can't be wider, shorten the value or use `datamatrix`.
 - **QR codes.** Allow about 30 mm for a 300-character value. Keep `quiet: true`; Data Matrix doesn't scan without its quiet zone.
 - **Print it plain.** Black on white, at 100% scale.
 
 ## Charts
 
-The charts are drawn by the library, in the template's font at `size` (8 pt) and the same data shape for each. `width` is a length or a share of the space, `100%` by default, and a chart is never taller than the space it is in. A label too long for its place ends in an ellipsis, a legend takes as many lines as its names need, and empty data draws the `empty-label`, *No data*. A value that is missing or isn't a number is left out of a line or scatter chart, and drawn as 0 in a bar or pie chart, with a warning.
+The charts are drawn by the library, in the template's font at `size` (8 pt) and the same data shape for each. `width` is a length or a share of the space, `100%` by default, and a chart is never taller than the space it is in. A label too long for its place ends in an ellipsis, a legend takes as many lines as its names need, and empty data draws the `empty-label`, *No data*. A value that isn't a number is left out of a line or scatter chart, with a warning; a missing value (`none`) is left out without one. In a bar or pie chart either is drawn as 0, with a warning.
 
 | Function | Data | Notes |
 |---|---|---|
@@ -121,7 +121,7 @@ The charts are drawn by the library, in the template's font at `size` (8 pt) and
 | `pie-chart(labels: (), values: (), ..)` | One value for each label. | `donut: false`, `height: 150pt`, `colors`, `format: fmt-full`. A negative value is drawn as 0. |
 | `scatter-chart(series: (), ..)` | `series` is `((name: "A", points: ((x, y), ..)), ..)`. | `height: 170pt`, `colors`, `format`, `legend: auto`. |
 | `sparkline(values, ..)` | An array of numbers, small enough for a table cell or a line of text. | `width: 60pt`, `height: 12pt`, `color`, `dot: true`, `bars: false`. |
-| `fmt-compact(x, digits: 1)`, `fmt-full(x)` | One number. | `48.2M`, `-2.5M`, `1.2K` and `48,200,000`: the formats the charts use. |
+| `fmt-compact(x, digits: 1)`, `fmt-full(x)` | One number. | `48.2M`, `-2.5M`, `12.3K`, `1,200` and `48,200,000`: the formats the charts use. `fmt-compact` writes K from 10,000, M from a million and B from a billion, and a smaller number in full. |
 | `palette` | An array of eight colors. | The default `colors`. Pass your own array, or `(rgb(theme.primary), rgb(theme.accent))`. |
 
 ```typ

@@ -24,7 +24,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 | 常量 | Report Single 上的**报表常量（固定值）** | 每个常量一项，转换为您选择的**数据类型**，例如**文本**、**数值**或**整数**，或转换为以逗号分隔的列表。 |
 | 批处理行 | Reports Batch：正在渲染的行，按其列名 | 该行每一列一项。 |
 
-当其中两项同名时，此表中靠后的优先，因此常量或批处理列会覆盖同名变量。模板按您在步骤中给源起的名称读取源；这些名称的规则见[保存时的检查](/zh-cn/reference/workflow-steps/reports/report-single/#保存时的检查)。
+当其中两项同名时，常量或批处理列优先于记录源，记录源优先于表源，任何源都优先于变量。模板按您在步骤中给源起的名称读取源；这些名称的规则见[保存时的检查](/zh-cn/reference/workflow-steps/reports/report-single/#保存时的检查)。
 
 ## 读取字段
 

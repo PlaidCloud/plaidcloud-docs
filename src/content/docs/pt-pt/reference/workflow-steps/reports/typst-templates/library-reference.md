@@ -12,7 +12,7 @@ Todos os modelos começam por importar a biblioteca, que o PlaidCloud fornece co
 #import "/plaid/v1/lib.typ": *
 ```
 
-Quando um parâmetro abaixo tem um valor predefinido, este é indicado. Um valor que uma função não consiga utilizar nunca faz falhar o documento: a função mostra-o como foi indicado, ou desenha uma caixa vazia, e o motor de composição lista um aviso. [Fonts, Limits and Warnings](/pt-pt/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/#avisos) lista as mensagens.
+Quando um parâmetro abaixo tem um valor predefinido, este é indicado. Um valor de dados que uma função não consiga utilizar não faz falhar o documento: a função mostra-o como foi indicado, ou desenha uma caixa vazia, e o motor de composição lista um aviso. Uma opção que não seja uma das escolhas possíveis, como um `ec` ou um `kind` desconhecido, interrompe a geração. [Fonts, Limits and Warnings](/pt-pt/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/#avisos) lista as mensagens.
 
 ## Dados, ficheiros e tema
 
@@ -67,7 +67,7 @@ Um valor que não seja inequivocamente um número, ou uma data real, é mostrado
 
 ## Auxiliares de texto
 
-Os modelos iniciais utilizam-nos. Medem texto, pelo que deve chamá-los onde o Typst tem contexto, como dentro de `layout(size => ..)`.
+Os modelos iniciais utilizam-nos. `break-long-words`, `break-long-word`, `ellipsized` e `key-value-grid` medem texto, pelo que deve chamá-los onde o Typst tem contexto, como dentro de `layout(size => ..)`. Os restantes funcionam em qualquer lado.
 
 | Função | Resultado |
 |---|---|
@@ -76,13 +76,13 @@ Os modelos iniciais utilizam-nos. Medem texto, pelo que deve chamá-los onde o T
 | `ellipsized(s, room, look: text)` | `s` cortado numa linha de `room` com reticências, ou inteiro quando cabe. |
 | `sentence-case(key)` | `unit_price` como *Unit price*, para uma etiqueta de coluna. |
 | `table-rows(v)` | As linhas de uma origem de tabela que possam formar uma linha de tabela; uma matriz vazia para qualquer outra coisa. |
-| `is-numeric(v)`, `formatted(v)` | Se `v` é um número; um número agrupado, sem decimais para um número inteiro e com duas para um decimal, qualquer outra coisa como foi indicada. |
+| `is-numeric(v)`, `formatted(v)` | Se `v` é um número; um número agrupado, sem decimais para um número inteiro e com duas para um decimal (mesmo `5.0`), qualquer outra coisa como foi indicada. |
 | `key-value-grid(fields, width, format: v => v)` | `fields`, uma matriz de pares `(key, value)`, como uma grelha de etiquetas e valores a negrito ao longo de `width`. |
 | `bold(t)` | Texto a negrito. |
 
 ## Códigos QR
 
-`qr(data, size: 20mm, ec: "M", quiet: true, fill: black)` desenha um código QR quadrado. `size` é a caixa inteira, com a sua zona de silêncio de quatro módulos quando `quiet` está ativado. `ec` é a correção de erros, `"L"`, `"M"`, `"Q"` ou `"H"`. O texto é codificado em UTF-8, e um número pelos seus dígitos. Um código contém no máximo 2953 bytes em **L**, 2331 em **M**, 1663 em **Q** e 1273 em **H**; acima disso, ou sem dados, `qr` desenha uma caixa vazia e emite um aviso.
+`qr(data, size: 20mm, ec: "M", quiet: true, fill: black)` desenha um código QR quadrado. `size` é a caixa inteira, com a sua zona de silêncio de quatro módulos quando `quiet` está ativado. `ec` é a correção de erros, `"L"`, `"M"`, `"Q"` ou `"H"`. O texto é codificado em UTF-8, e um número pelos seus dígitos. Um `ec` que não seja um dos quatro interrompe a geração. Um código contém no máximo 2953 bytes em **L**, 2331 em **M**, 1663 em **Q** e 1273 em **H**; acima disso, ou sem dados, `qr` desenha uma caixa vazia e emite um aviso.
 
 ## Códigos de barras
 
@@ -90,7 +90,7 @@ Os modelos iniciais utilizam-nos. Medem texto, pelo que deve chamá-los onde o T
 
 | `kind` | Aceita |
 |---|---|
-| `code128` | Até 101 carateres ASCII imprimíveis, ou 40 quando existem outros. |
+| `code128` | Até 101 carateres ASCII imprimíveis, ou 40 bytes quando existem outros. |
 | `gs1-128` | `"(01)09501101530003(10)ABC123"`: cada identificador de aplicação entre parênteses, com o comprimento que permite. |
 | `code39` | Até 86 de `0-9`, `A-Z`, `a-z`, espaço e `. $ / + % -`. |
 | `ean13` | 12 ou 13 dígitos. Os 12 dígitos recebem o dígito de controlo; um 13.º dígito que esteja errado é recusado. |
@@ -106,14 +106,14 @@ Os modelos iniciais utilizam-nos. Medem texto, pelo que deve chamá-los onde o T
 
 A 300 dpi, um ponto tem 0,085 mm, e uma barra só é impressa com nitidez quando tem vários pontos de largura. Como `width` inclui a zona de silêncio, um valor mais longo torna cada barra mais estreita na mesma caixa, pelo que deve dimensionar a caixa a partir do valor:
 
-- **Code 128.** Um valor de *n* carateres ocupa cerca de 11 × *n* + 35 módulos, mais 10 de cada lado para a zona de silêncio. Mantenha cada módulo com pelo menos 0,19 mm, o que equivale a cerca de dois pontos. *Largura* ≥ 0,19 mm × (11 × *n* + 55): 54 mm para os 21 carateres de `PLAID-INV-2026-000123`, e 94 mm para 40.
+- **Code 128.** Um valor de *n* carateres ocupa cerca de 11 × *n* + 35 módulos, mais 10 de cada lado para a zona de silêncio. Mantenha cada módulo com pelo menos 0,19 mm, o que equivale a cerca de dois pontos. *Largura* ≥ 0,19 mm × (11 × *n* + 55): 55 mm para os 21 carateres de `PLAID-INV-2026-000123`, e 95 mm para 40.
 - **Mais curto é mais fácil.** EAN-13, UPC-A e ITF-14 são suficientemente curtos para serem impressos com nitidez entre 38 e 60 mm. Quando a caixa não pode ser mais larga, encurte o valor ou utilize `datamatrix`.
 - **Códigos QR.** Reserve cerca de 30 mm para um valor de 300 carateres. Mantenha `quiet: true`; o Data Matrix não é lido sem a sua zona de silêncio.
 - **Imprima-o simples.** Preto sobre branco, a 100% de escala.
 
 ## Gráficos
 
-Os gráficos são desenhados pela biblioteca, no tipo de letra do modelo em `size` (8 pt) e com a mesma forma de dados para cada um. `width` é um comprimento ou uma percentagem do espaço, `100%` por predefinição, e um gráfico nunca é mais alto do que o espaço onde está. Uma etiqueta demasiado longa para o seu lugar termina em reticências, uma legenda ocupa as linhas de que os seus nomes precisarem, e dados vazios desenham o `empty-label`, *No data*. Um valor em falta ou que não seja um número é omitido num gráfico de linhas ou de dispersão, e desenhado como 0 num gráfico de barras ou circular, com um aviso.
+Os gráficos são desenhados pela biblioteca, no tipo de letra do modelo em `size` (8 pt) e com a mesma forma de dados para cada um. `width` é um comprimento ou uma percentagem do espaço, `100%` por predefinição, e um gráfico nunca é mais alto do que o espaço onde está. Uma etiqueta demasiado longa para o seu lugar termina em reticências, uma legenda ocupa as linhas de que os seus nomes precisarem, e dados vazios desenham o `empty-label`, *No data*. Um valor que não seja um número é omitido num gráfico de linhas ou de dispersão, com um aviso; um valor em falta (`none`) é omitido sem aviso. Num gráfico de barras ou circular, qualquer um dos dois é desenhado como 0, com um aviso.
 
 | Função | Dados | Notas |
 |---|---|---|
@@ -122,7 +122,7 @@ Os gráficos são desenhados pela biblioteca, no tipo de letra do modelo em `siz
 | `pie-chart(labels: (), values: (), ..)` | Um valor para cada etiqueta. | `donut: false`, `height: 150pt`, `colors`, `format: fmt-full`. Um valor negativo é desenhado como 0. |
 | `scatter-chart(series: (), ..)` | `series` é `((name: "A", points: ((x, y), ..)), ..)`. | `height: 170pt`, `colors`, `format`, `legend: auto`. |
 | `sparkline(values, ..)` | Uma matriz de números, suficientemente pequena para uma célula de tabela ou uma linha de texto. | `width: 60pt`, `height: 12pt`, `color`, `dot: true`, `bars: false`. |
-| `fmt-compact(x, digits: 1)`, `fmt-full(x)` | Um número. | `48.2M`, `-2.5M`, `1.2K` e `48,200,000`: os formatos que os gráficos utilizam. |
+| `fmt-compact(x, digits: 1)`, `fmt-full(x)` | Um número. | `48.2M`, `-2.5M`, `12.3K`, `1,200` e `48,200,000`: os formatos que os gráficos utilizam. `fmt-compact` escreve K a partir de 10 000, M a partir de um milhão e B a partir de mil milhões, e um número mais pequeno por extenso. |
 | `palette` | Uma matriz de oito cores. | O `colors` predefinido. Passe a sua própria matriz, ou `(rgb(theme.primary), rgb(theme.accent))`. |
 
 ```typ

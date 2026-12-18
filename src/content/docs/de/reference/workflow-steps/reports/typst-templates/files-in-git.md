@@ -27,7 +27,7 @@ Ein Pfad in einer Vorlage ist relativ zu der Datei, die ihn nennt. Ein Pfad, der
 #image("logo.png", width: 3cm)             // statement/logo.png
 ```
 
-Der Renderer holt eine Datei, wenn eine Vorlage sie anfordert. Eine Datei, die nicht im Repository liegt, ist eine Warnung, nie ein Fehler: Ein Bild oder eine Datendatei wird durch einen leeren Platzhalter ersetzt, eine importierte Datei durch eine, deren Funktionen nichts zeichnen, sodass der Rest des Berichts weiterhin gerendert wird.
+Der Renderer holt eine Datei, wenn eine Vorlage sie anfordert. Eine Datei, die nicht im Repository liegt, ist eine Warnung, kein Fehler: Ein Bild oder eine Datendatei wird durch einen leeren Platzhalter ersetzt, eine importierte Datei durch eine, deren Funktionen nichts zeichnen, sodass der Rest des Berichts weiterhin gerendert wird. Zwei Fälle brechen das Rendern weiterhin ab: ein Dateipfad, den die Vorlage erst während des Renderns bildet, etwa aus einem Feld, und der deshalb nicht vorab geprüft wird, sowie eine Vorlage, die im leeren Platzhalter einer Datendatei liest, als enthielte er Daten.
 
 Für ein Bild, auf das Sie verzichten können, verwenden Sie `img` aus der Bibliothek. Es nimmt einen Pfad ab dem Stammverzeichnis des Repositorys, zeichnet `missing` (standardmäßig nichts), wenn die Datei fehlt, und gibt eine Warnung aus.
 
@@ -41,9 +41,9 @@ Für ein Bild, auf das Sie verzichten können, verwenden Sie `img` aus der Bibli
 
 ## Wer lesen und speichern darf
 
-Wer Dokumente im Workspace lesen darf, kann eine Vorlage öffnen und **Testrendering**, **Test an mich senden**, **Verlauf** und dessen Vergleiche verwenden. **Speichern**, **Neue Vorlage…** und **Diese Version wiederherstellen** sowie beim Design **Design speichern** und **Logo hochladen** erfordern die Berechtigung, zum Git des Workspace beizutragen; ohne sie sind diese Schaltflächen deaktiviert. **Felder**, die Vorschau, **Testrendering** und **Test an mich senden** erfordern außerdem die Berechtigung, Abfragedaten zu lesen, weil sie die eigenen Abfragen des Schritts ausführen.
+Wer Dokumente im Workspace lesen darf, kann eine Vorlage öffnen und **Testrendering**, **Test an mich senden**, **Verlauf** und dessen Vergleiche verwenden. **Speichern**, **Neue Vorlage…**, **Erstellen und öffnen**, **Bild hochladen** und **Diese Version wiederherstellen** sowie beim Design **Design speichern** und **Logo hochladen** erfordern die Berechtigung, zum Git des Workspace beizutragen; ohne sie sind diese Schaltflächen deaktiviert. **Felder**, die Vorschau, **Testrendering** und **Test an mich senden** erfordern außerdem die Berechtigung, Abfragedaten zu lesen, weil sie die eigenen Abfragen des Schritts ausführen.
 
-Ein Speichern, eine neue Vorlage und eine Wiederherstellung sind jeweils eine Version, deren Autor die ausführende Person ist. Ein Speichern umfasst höchstens 200 Dateien und 5 MB. Das Speichern eines Ordners, den jemand nach dem Öffnen geändert hat, wird abgelehnt, und **Neu laden, meine Änderungen behalten** behält Ihre Änderungen. Das Speichern einer anderen Vorlage oder des Designs dazwischen ist kein Konflikt.
+Ein Speichern, eine neue Vorlage und eine Wiederherstellung sind jeweils eine Version, deren Autor die ausführende Person ist. Ein Speichern umfasst höchstens 200 Dateien und 5 MB. Das Speichern eines Ordners, den jemand nach dem Öffnen geändert hat, wird abgelehnt, und wenn sich das Repository weiterbewegt hat, behält **Neu laden, meine Änderungen behalten** in der Warnung Ihre Änderungen. Das Speichern einer anderen Vorlage oder des Designs dazwischen ist kein Konflikt.
 
 ## Verlauf, Vergleichen und Wiederherstellen
 
