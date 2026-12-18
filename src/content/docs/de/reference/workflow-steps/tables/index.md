@@ -15,6 +15,7 @@ Workflow-Schritte, die Projekttabellen transformieren — Joins, Unions, Filter,
 - [Table Append (Schritt)](/de/reference/workflow-steps/tables/table-append/)
 - [Table Clear (Schritt)](/de/reference/workflow-steps/tables/table-clear/)
 - [Table Copy (Schritt)](/de/reference/workflow-steps/tables/table-copy/)
+- [Table Create with Data (Schritt)](/de/reference/workflow-steps/tables/table-create-with-data/)
 - [Table Cross Join (Schritt)](/de/reference/workflow-steps/tables/table-cross-join/)
 - [Table Drop (Schritt)](/de/reference/workflow-steps/tables/table-drop/)
 - [Table Extract (Schritt)](/de/reference/workflow-steps/tables/table-extract/)

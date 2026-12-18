@@ -15,6 +15,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 - [Table Append 步骤](/zh-cn/reference/workflow-steps/tables/table-append/)
 - [Table Clear 步骤](/zh-cn/reference/workflow-steps/tables/table-clear/)
 - [Table Copy 步骤](/zh-cn/reference/workflow-steps/tables/table-copy/)
+- [Table Create with Data 步骤](/zh-cn/reference/workflow-steps/tables/table-create-with-data/)
 - [Table Cross Join 步骤](/zh-cn/reference/workflow-steps/tables/table-cross-join/)
 - [Table Drop 步骤](/zh-cn/reference/workflow-steps/tables/table-drop/)
 - [Table Extract 步骤](/zh-cn/reference/workflow-steps/tables/table-extract/)

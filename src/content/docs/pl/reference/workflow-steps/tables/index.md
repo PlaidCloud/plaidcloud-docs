@@ -15,6 +15,7 @@ Kroki przepływu pracy, które przekształcają tabele projektu — złączenia,
 - [Table Append (krok)](/pl/reference/workflow-steps/tables/table-append/)
 - [Table Clear (krok)](/pl/reference/workflow-steps/tables/table-clear/)
 - [Table Copy (krok)](/pl/reference/workflow-steps/tables/table-copy/)
+- [Table Create with Data (krok)](/pl/reference/workflow-steps/tables/table-create-with-data/)
 - [Table Cross Join (krok)](/pl/reference/workflow-steps/tables/table-cross-join/)
 - [Table Drop (krok)](/pl/reference/workflow-steps/tables/table-drop/)
 - [Table Extract (krok)](/pl/reference/workflow-steps/tables/table-extract/)
