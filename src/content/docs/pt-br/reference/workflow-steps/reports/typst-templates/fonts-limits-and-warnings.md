@@ -37,7 +37,7 @@ O Typst recorre à alternativa um caractere por vez. Use `"Noto Sans CJK JP"`, `
 | | Uma pré-visualização, **Renderização de teste** ou **Enviar um teste para mim** | Uma execução da etapa |
 |---|---|---|
 | Tempo | 20 segundos para renderizar; a solicitação desiste após 45 | 10 minutos para cada relatório |
-| Memória | Cerca de 1 GiB | Cerca de 6 GiB, ou o limite de memória do próprio pod do relatório quando for menor |
+| Memória | Cerca de 1 GiB | O limite de memória do pod do relatório menos 1 GiB, nunca abaixo de 1 GiB, e cerca de 6 GiB por padrão |
 | Linhas lidas | As primeiras 100 de cada tabela | Todas as linhas |
 | Páginas | A pré-visualização desenha as 5 primeiras; o PDF de teste tem todas | Todas |
 

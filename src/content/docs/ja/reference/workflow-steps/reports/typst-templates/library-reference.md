@@ -12,7 +12,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 #import "/plaid/v1/lib.typ": *
 ```
 
-以下のパラメーターにデフォルトがある場合は、そのデフォルトを示しています。関数が使用できないデータの値を受け取っても、ドキュメントは失敗しません。関数はその値をそのまま表示するか、空のボックスを描画し、レンダラーが警告を一覧表示します。`ec` や `kind` が不明な値であるなど、選択肢にないオプションを指定すると、レンダリングが停止します。メッセージの一覧は [Fonts, Limits and Warnings](/ja/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/#警告) にあります。
+以下のパラメーターにデフォルトがある場合は、そのデフォルトを示しています。関数が使用できないデータの値を受け取っても、ドキュメントは失敗しません。関数はその値をそのまま表示するか、空のボックスを描画し、レンダラーが警告を一覧表示します。不明な `ec` や `kind` を指定すると、レンダリングが停止します。メッセージの一覧は [Fonts, Limits and Warnings](/ja/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/#警告) にあります。
 
 ## データ、ファイル、テーマ
 

@@ -37,10 +37,10 @@ Todos que têm acesso ao Git podem ler os repositórios compartilhados do espaç
 | Função | O que você pode fazer | Concedido por |
 |---|---|---|
 | **Visualizador** | Ver e clonar os repositórios compartilhados. | Padrão para todos os membros. |
-| **Colaborador** | Tudo o que o nível de leitura permite, e fazer push no repositório `apps`, onde fica o código dos aplicativos [Panel](/pt-br/guides/panel-apps/deploy-from-git/) e [Dash](/pt-br/guides/dash-apps/deploy-from-git/). | O grupo de segurança **Git Contributors**. |
-| **Administrador** | Tudo o que o Colaborador pode fazer, e fazer push em todos os repositórios, incluindo `udfs`, e criar organizações. | O grupo de segurança **Git Administration**. |
+| **Colaborador** | Tudo o que o nível de leitura permite, e fazer push nos repositórios `apps`, `udfs` e `reports`. O código dos aplicativos [Panel](/pt-br/guides/panel-apps/deploy-from-git/) e [Dash](/pt-br/guides/dash-apps/deploy-from-git/) fica em `apps`. | O grupo de segurança **Git Contributors**. |
+| **Administrador** | Tudo o que o Colaborador pode fazer, e fazer push em todos os repositórios e criar organizações. | O grupo de segurança **Git Administration**. |
 
-O repositório `udfs` é limitado aos administradores porque as funções definidas pelo usuário são executadas sob a identidade do fluxo de trabalho que as chama. Enviar alterações a ele com um cliente Git exige acesso de administração do Git; editar o código de uma UDF no PlaidCloud não exige, pois o PlaidCloud faz o commit por você com a permissão para alterar a UDF no projeto dela.
+Editar o código de uma UDF no PlaidCloud exige apenas a permissão para alterar a UDF no projeto dela; o PlaidCloud faz o commit por você.
 
 Se você for um **Visualizador**, a guia **Git** indica até três administradores do espaço de trabalho a quem você pode pedir para adicioná-lo a **Git Contributors**.
 

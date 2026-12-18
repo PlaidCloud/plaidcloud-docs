@@ -26,7 +26,7 @@ A path in a template is relative to the file that names it. A path that starts w
 #image("logo.png", width: 3cm)             // statement/logo.png
 ```
 
-The renderer fetches a file when a template asks for it. A file that isn't in the repository is a warning, not an error: an image or data file is replaced by an empty stand-in, and an imported file by one whose functions draw nothing, so the rest of the report still renders. Two cases still stop the render: a file path the template builds while it runs, such as from a field, which isn't checked ahead, and a template that reads inside a data file's empty stand-in as if it held data.
+The renderer fetches a file when a template asks for it. A file that isn't in the repository is a warning, not an error: an image or data file is replaced by an empty stand-in, and an imported file by one whose functions draw nothing, so the rest of the report still renders. A path the template builds while it runs is stood in for the same way. Two cases still stop the render: a path no disk can hold, such as a name too long for a file, and a template that reads inside a data file's empty stand-in as if it held data.
 
 For an image you want to skip, use `img` from the library. It takes a path from the root of the repository, draws `missing` (nothing, by default) when the file isn't there, and warns.
 

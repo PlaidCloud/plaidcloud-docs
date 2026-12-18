@@ -37,10 +37,10 @@ Jeder mit Git-Zugriff kann die gemeinsam genutzten Repositorys des Workspace les
 | Rolle | Was Sie tun können | Vergeben durch |
 |---|---|---|
 | **Viewer** | Die gemeinsam genutzten Repositorys ansehen und klonen. | Standard für jedes Mitglied. |
-| **Contributor** | Alles, was Lesezugriff erlaubt, und Pushen in das Repository `apps`, in dem der Code von [Panel](/de/guides/panel-apps/deploy-from-git/)- und [Dash](/de/guides/dash-apps/deploy-from-git/)-Apps liegt. | Die Sicherheitsgruppe **Git Contributors**. |
-| **Administrator** | Alles, was ein Contributor darf, und Pushen in alle Repositorys, einschließlich `udfs`, sowie das Erstellen von Organisationen. | Die Sicherheitsgruppe **Git Administration**. |
+| **Contributor** | Alles, was Lesezugriff erlaubt, und Pushen in die Repositorys `apps`, `udfs` und `reports`. Der Code von [Panel](/de/guides/panel-apps/deploy-from-git/)- und [Dash](/de/guides/dash-apps/deploy-from-git/)-Apps liegt in `apps`. | Die Sicherheitsgruppe **Git Contributors**. |
+| **Administrator** | Alles, was ein Contributor darf, und Pushen in alle Repositorys sowie das Erstellen von Organisationen. | Die Sicherheitsgruppe **Git Administration**. |
 
-Das Repository `udfs` ist auf Administratoren beschränkt, weil benutzerdefinierte Funktionen mit der Identität des Workflows ausgeführt werden, der sie aufruft. Zum Pushen dorthin mit einem Git-Client ist Git-Administrationszugriff nötig; das Bearbeiten des Codes einer UDF in PlaidCloud erfordert ihn nicht, da PlaidCloud ihn für Sie mit der Berechtigung zum Ändern der UDF in ihrem Projekt committet.
+Das Bearbeiten des Codes einer UDF in PlaidCloud erfordert nur die Berechtigung zum Ändern der UDF in ihrem Projekt; PlaidCloud committet ihn für Sie.
 
 Wenn Sie **Viewer** sind, nennt die Registerkarte **Git** bis zu drei Workspace-Administratoren, die Sie bitten können, Sie zu **Git Contributors** hinzuzufügen.
 

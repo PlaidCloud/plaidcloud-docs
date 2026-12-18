@@ -17,7 +17,7 @@ Ten przewodnik opisuje tylko to, co dodaje PlaidCloud: edytor, dane, które otrz
 - [Fonts, Limits and Warnings](/pl/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/) — co ma renderer, gdzie się zatrzymuje i co oznacza każde ostrzeżenie.
 - [Report Cookbook](/pl/reference/workflow-steps/reports/typst-templates/cookbook/) — przepis na każdy szablon startowy.
 
-Brak szablonu lub pliku, który szablon odczytuje, jest ostrzeżeniem, a nie błędem: krok renderuje to, co może, i kończy się ostrzeżeniem wskazującym ścieżkę. Ścieżka pliku budowana przez szablon w trakcie działania, na przykład z pola, nie jest sprawdzana z wyprzedzeniem i nadal przerywa renderowanie, gdy pliku nie ma; to samo może zrobić szablon, który czyta zawartość pustego zastępnika brakującego pliku danych tak, jakby zawierał dane. Pomyłka w samym szablonie, na przykład błędnie zapisane pole, jest błędem pokazywanym w edytorze wraz z jego wierszem.
+Brak szablonu lub pliku, który szablon odczytuje, jest ostrzeżeniem, a nie błędem: krok renderuje to, co może, i kończy się ostrzeżeniem wskazującym ścieżkę. Ścieżka pliku budowana przez szablon w trakcie działania, na przykład z pola, jest zastępowana w ten sam sposób. Renderowanie przerywa tylko ścieżka, której żaden dysk nie może przechowywać, na przykład zbyt długa nazwa pliku, a także szablon, który czyta zawartość pustego zastępnika brakującego pliku danych tak, jakby zawierał dane. Pomyłka w samym szablonie, na przykład błędnie zapisane pole, jest błędem pokazywanym w edytorze wraz z jego wierszem.
 
 ## Pierwsze kroki
 

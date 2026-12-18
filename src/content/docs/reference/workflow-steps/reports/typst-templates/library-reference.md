@@ -11,7 +11,7 @@ Every template starts by importing the library, which PlaidCloud ships with the 
 #import "/plaid/v1/lib.typ": *
 ```
 
-Where a parameter below has a default, the default is shown. A data value a function can't use doesn't fail the document: the function shows it as given, or draws an empty box, and the renderer lists a warning. An option that isn't one of the choices, such as an unknown `ec` or `kind`, stops the render. [Fonts, Limits and Warnings](/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/#warnings) lists the messages.
+Where a parameter below has a default, the default is shown. A data value a function can't use doesn't fail the document: the function shows it as given, or draws an empty box, and the renderer lists a warning. An unknown `ec` or `kind` stops the render. [Fonts, Limits and Warnings](/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/#warnings) lists the messages.
 
 ## Data, Files and Theme
 

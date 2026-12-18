@@ -27,7 +27,7 @@ Una ruta en una plantilla es relativa al archivo que la nombra. Una ruta que com
 #image("logo.png", width: 3cm)             // statement/logo.png
 ```
 
-El generador obtiene un archivo cuando una plantilla lo pide. Un archivo que no está en el repositorio es una advertencia, no un error: una imagen o un archivo de datos se sustituye por un marcador vacío, y un archivo importado por uno cuyas funciones no dibujan nada, de modo que el resto del informe se sigue generando. Dos casos siguen deteniendo la generación: una ruta de archivo que la plantilla construye durante la ejecución, por ejemplo a partir de un campo, que no se comprueba de antemano, y una plantilla que lee dentro del marcador vacío de un archivo de datos como si contuviera datos.
+El generador obtiene un archivo cuando una plantilla lo pide. Un archivo que no está en el repositorio es una advertencia, no un error: una imagen o un archivo de datos se sustituye por un marcador vacío, y un archivo importado por uno cuyas funciones no dibujan nada, de modo que el resto del informe se sigue generando. Una ruta que la plantilla construye durante la ejecución se sustituye del mismo modo. Dos casos siguen deteniendo la generación: una ruta que ningún disco puede contener, como un nombre demasiado largo para un archivo, y una plantilla que lee dentro del marcador vacío de un archivo de datos como si contuviera datos.
 
 Para una imagen que desea omitir, use `img` de la biblioteca. Toma una ruta desde la raíz del repositorio, dibuja `missing` (nada, de forma predeterminada) cuando el archivo no está, y emite una advertencia.
 

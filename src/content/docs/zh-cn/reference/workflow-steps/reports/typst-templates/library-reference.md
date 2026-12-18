@@ -12,7 +12,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 #import "/plaid/v1/lib.typ": *
 ```
 
-下文中的参数有默认值时会列出默认值。函数无法使用的数据值不会使文档失败：函数会按原样显示它，或绘制一个空框，渲染器会列出一条警告。不属于可选项的选项值（例如未知的 `ec` 或 `kind`）会中止渲染。消息列在 [Fonts, Limits and Warnings](/zh-cn/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/#警告) 中。
+下文中的参数有默认值时会列出默认值。函数无法使用的数据值不会使文档失败：函数会按原样显示它，或绘制一个空框，渲染器会列出一条警告。未知的 `ec` 或 `kind` 会中止渲染。消息列在 [Fonts, Limits and Warnings](/zh-cn/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/#警告) 中。
 
 ## 数据、文件和主题
 

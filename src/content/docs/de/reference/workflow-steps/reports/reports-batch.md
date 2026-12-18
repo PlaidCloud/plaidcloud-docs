@@ -16,7 +16,7 @@ Typische Verwendung: Kundenkontoauszüge (ein PDF pro Kunde), Finanzberichte pro
 
 Die Vorlage ist ein Ordner im Reports-Git-Repository des Workspace. Wählen Sie auf der Registerkarte **Ausgabe** unter **Berichtsvorlage** eine aus, oder wählen Sie **Neue Vorlage…**, um mit einer Starter-Vorlage zu beginnen. **Vorlage bearbeiten** öffnet den Editor, in dem **Zeile suchen** und die Zeilenauswahl jede Stapelzeile in der Vorschau zeigen. Wie Sie Vorlagen schreiben, steht im [Report Developer Guide](/de/reference/workflow-steps/reports/typst-templates/), und wie eine Stapelzeile die Vorlage erreicht, in [What a Template Receives](/de/reference/workflow-steps/reports/typst-templates/what-a-template-receives/#ein-bericht-pro-stapelzeile).
 
-Eine Vorlage oder eine Datei, die sie liest, die nicht vorhanden ist, löst eine Warnung aus, keinen Fehler: Jede Zeile rendert, was sie kann, und der Schritt endet mit einer Warnung, die den Pfad nennt. Ein Dateipfad, den die Vorlage erst während des Renderns bildet, wird nicht vorab geprüft und bricht das Rendern weiterhin ab, wenn die Datei fehlt.
+Eine Vorlage oder eine Datei, die sie liest, die nicht vorhanden ist, löst eine Warnung aus, keinen Fehler: Jede Zeile rendert, was sie kann, und der Schritt endet mit einer Warnung, die den Pfad nennt. Ein Dateipfad, den die Vorlage erst während des Renderns bildet, wird auf dieselbe Weise ersetzt. Nur ein Pfad, den kein Datenträger aufnehmen kann, etwa ein zu langer Dateiname, bricht das Rendern ab, ebenso eine Vorlage, die im leeren Platzhalter einer Datendatei liest, als enthielte er Daten.
 
 
 ## Namen, die die Vorlage liest

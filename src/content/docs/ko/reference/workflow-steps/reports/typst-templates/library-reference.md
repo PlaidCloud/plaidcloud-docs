@@ -12,7 +12,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 #import "/plaid/v1/lib.typ": *
 ```
 
-아래에서 매개변수에 기본값이 있으면 그 기본값을 표시했습니다. 함수가 사용할 수 없는 데이터 값 때문에 문서가 실패하는 일은 없습니다. 함수는 그 값을 입력된 그대로 표시하거나 빈 상자를 그리고, 렌더러는 경고를 나열합니다. 알 수 없는 `ec`나 `kind`처럼 선택 가능한 값이 아닌 옵션은 렌더링을 중단합니다. 메시지는 [Fonts, Limits and Warnings](/ko/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/#경고)에 나열되어 있습니다.
+아래에서 매개변수에 기본값이 있으면 그 기본값을 표시했습니다. 함수가 사용할 수 없는 데이터 값 때문에 문서가 실패하는 일은 없습니다. 함수는 그 값을 입력된 그대로 표시하거나 빈 상자를 그리고, 렌더러는 경고를 나열합니다. 알 수 없는 `ec` 또는 `kind`는 렌더링을 중단합니다. 메시지는 [Fonts, Limits and Warnings](/ko/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/#경고)에 나열되어 있습니다.
 
 ## 데이터, 파일, 테마
 

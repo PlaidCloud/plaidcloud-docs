@@ -37,7 +37,7 @@ Typst se replie caractère par caractère. Utilisez `"Noto Sans CJK JP"`, `"KR"`
 | | Un aperçu, **Rendu de test** ou **M'envoyer un test** | Une exécution de l'étape |
 |---|---|---|
 | Temps | 20 secondes pour le rendu ; la requête abandonne au bout de 45 | 10 minutes pour chaque rapport |
-| Mémoire | Environ 1 Gio | Environ 6 Gio, ou la propre limite de mémoire du pod de rapports lorsqu'elle est inférieure |
+| Mémoire | Environ 1 Gio | La limite de mémoire du pod de rapports moins 1 Gio, jamais moins de 1 Gio, et environ 6 Gio par défaut |
 | Lignes lues | Les 100 premières de chaque table | Toutes les lignes |
 | Pages | L'aperçu dessine les 5 premières ; le PDF de test les contient toutes | Toutes |
 

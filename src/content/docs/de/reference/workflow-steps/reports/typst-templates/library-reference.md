@@ -12,7 +12,7 @@ Jede Vorlage beginnt mit dem Import der Bibliothek, die PlaidCloud mit dem Rende
 #import "/plaid/v1/lib.typ": *
 ```
 
-Wo ein Parameter unten einen Standardwert hat, wird dieser angezeigt. Ein Datenwert, den eine Funktion nicht verwenden kann, lässt das Dokument nicht scheitern: Die Funktion zeigt ihn wie angegeben an oder zeichnet ein leeres Feld, und der Renderer listet eine Warnung auf. Eine Option, die keine der zulässigen Auswahlmöglichkeiten ist, etwa ein unbekanntes `ec` oder `kind`, bricht das Rendern ab. [Fonts, Limits and Warnings](/de/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/#warnungen) listet die Meldungen auf.
+Wo ein Parameter unten einen Standardwert hat, wird dieser angezeigt. Ein Datenwert, den eine Funktion nicht verwenden kann, lässt das Dokument nicht scheitern: Die Funktion zeigt ihn wie angegeben an oder zeichnet ein leeres Feld, und der Renderer listet eine Warnung auf. Ein unbekanntes `ec` oder `kind` bricht das Rendern ab. [Fonts, Limits and Warnings](/de/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/#warnungen) listet die Meldungen auf.
 
 ## Daten, Dateien und Design
 

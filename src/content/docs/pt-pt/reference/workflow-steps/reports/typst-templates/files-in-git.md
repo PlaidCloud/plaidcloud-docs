@@ -27,7 +27,7 @@ Um caminho num modelo é relativo ao ficheiro que o indica. Um caminho que come�
 #image("logo.png", width: 3cm)             // statement/logo.png
 ```
 
-O motor de composição obtém um ficheiro quando um modelo o pede. Um ficheiro que não está no repositório é um aviso, não um erro: uma imagem ou um ficheiro de dados é substituído por um substituto vazio, e um ficheiro importado por um cujas funções não desenham nada, pelo que o resto do relatório continua a ser gerado. Dois casos continuam a interromper a geração: um caminho de ficheiro que o modelo constrói durante a execução, por exemplo a partir de um campo, que não é verificado previamente, e um modelo que lê o conteúdo do substituto vazio de um ficheiro de dados como se contivesse dados.
+O motor de composição obtém um ficheiro quando um modelo o pede. Um ficheiro que não está no repositório é um aviso, não um erro: uma imagem ou um ficheiro de dados é substituído por um substituto vazio, e um ficheiro importado por um cujas funções não desenham nada, pelo que o resto do relatório continua a ser gerado. Um caminho que o modelo constrói durante a execução é substituído da mesma forma. Dois casos continuam a interromper a geração: um caminho que nenhum disco consegue conter, como um nome demasiado longo para um ficheiro, e um modelo que lê o conteúdo do substituto vazio de um ficheiro de dados como se contivesse dados.
 
 Para uma imagem que pretenda ignorar, utilize `img` da biblioteca. Recebe um caminho a partir da raiz do repositório, desenha `missing` (nada, por predefinição) quando o ficheiro não existe, e emite um aviso.
 

@@ -37,7 +37,7 @@ Typst greift zeichenweise auf den Ersatz zurück. Verwenden Sie `"Noto Sans CJK 
 | | Eine Vorschau, **Testrendering** oder **Test an mich senden** | Eine Ausführung des Schritts |
 |---|---|---|
 | Zeit | 20 Sekunden zum Rendern; die Anfrage gibt nach 45 auf | 10 Minuten für jeden Bericht |
-| Arbeitsspeicher | Etwa 1 GiB | Etwa 6 GiB oder das eigene Speicherlimit des Berichts-Pods, wenn dieses niedriger ist |
+| Arbeitsspeicher | Etwa 1 GiB | Das Speicherlimit des Berichts-Pods minus 1 GiB, nie unter 1 GiB, standardmäßig etwa 6 GiB |
 | Gelesene Zeilen | Die ersten 100 jeder Tabelle | Jede Zeile |
 | Seiten | Die Vorschau zeichnet die ersten 5; das Test-PDF enthält alle | Alle |
 

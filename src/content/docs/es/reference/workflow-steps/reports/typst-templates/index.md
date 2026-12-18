@@ -17,7 +17,7 @@ Esta guía cubre solo lo que agrega PlaidCloud: el editor, los datos que recibe 
 - [Fonts, Limits and Warnings](/es/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/): qué tiene el generador, dónde se detiene y qué significa cada advertencia.
 - [Report Cookbook](/es/reference/workflow-steps/reports/typst-templates/cookbook/): una receta para cada modelo inicial.
 
-Una plantilla, o un archivo que esta lee, que no existe es una advertencia, no un error: el paso genera lo que puede y finaliza con una advertencia que nombra la ruta. Una ruta de archivo que la plantilla construye durante la ejecución, por ejemplo a partir de un campo, no se comprueba de antemano y, si el archivo no existe, sigue deteniendo la generación; lo mismo puede ocurrir con una plantilla que lee dentro del marcador vacío de un archivo de datos que falta como si contuviera datos. Un error en la propia plantilla, como un campo mal escrito, es un error, y se muestra con su línea en el editor.
+Una plantilla, o un archivo que esta lee, que no existe es una advertencia, no un error: el paso genera lo que puede y finaliza con una advertencia que nombra la ruta. Una ruta de archivo que la plantilla construye durante la ejecución, por ejemplo a partir de un campo, se sustituye del mismo modo. Solo detiene la generación una ruta que ningún disco puede contener, como un nombre demasiado largo para un archivo, y también una plantilla que lee dentro del marcador vacío de un archivo de datos que falta como si contuviera datos. Un error en la propia plantilla, como un campo mal escrito, es un error, y se muestra con su línea en el editor.
 
 ## Primeros pasos
 

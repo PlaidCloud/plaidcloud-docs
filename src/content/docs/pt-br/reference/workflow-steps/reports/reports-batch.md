@@ -16,7 +16,7 @@ Uso comum: extratos de clientes (um PDF por cliente), demonstrações financeira
 
 O modelo é uma pasta no repositório Git de relatórios do espaço de trabalho. Escolha um em **Modelo de relatório** na guia **Saída** ou selecione **Novo modelo…** para começar a partir de um modelo inicial. **Editar modelo** abre o editor, em que **Localizar linha** e o seletor de linhas pré-visualizam qualquer linha do lote. Consulte o [Guia do desenvolvedor de relatórios](/pt-br/reference/workflow-steps/reports/typst-templates/) para escrever modelos e [What a Template Receives](/pt-br/reference/workflow-steps/reports/typst-templates/what-a-template-receives/#um-relatório-para-cada-linha-do-lote) para saber como uma linha do lote chega ao modelo.
 
-Um modelo, ou um arquivo que ele lê, que não existe é um aviso, não um erro: cada linha renderiza o que puder, e a etapa termina com um aviso que nomeia o caminho. Um caminho de arquivo que o modelo monta durante a execução não é verificado antes e ainda interrompe a renderização quando o arquivo não existe.
+Um modelo, ou um arquivo que ele lê, que não existe é um aviso, não um erro: cada linha renderiza o que puder, e a etapa termina com um aviso que nomeia o caminho. Um caminho de arquivo que o modelo monta durante a execução é substituído da mesma forma. Apenas um caminho que nenhum disco pode conter, como um nome longo demais para um arquivo, interrompe a renderização, e o mesmo ocorre com um modelo que lê dentro do substituto vazio de um arquivo de dados como se ele contivesse dados.
 
 
 ## Nomes que o Modelo Lê

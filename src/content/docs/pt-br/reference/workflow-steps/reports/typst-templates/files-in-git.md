@@ -27,7 +27,7 @@ Um caminho em um modelo é relativo ao arquivo que o nomeia. Um caminho que come
 #image("logo.png", width: 3cm)             // statement/logo.png
 ```
 
-O renderizador busca um arquivo quando um modelo o pede. Um arquivo que não está no repositório é um aviso, não um erro: uma imagem ou um arquivo de dados é substituído por um substituto vazio, e um arquivo importado por um cujas funções não desenham nada, de modo que o restante do relatório ainda é renderizado. Dois casos ainda interrompem a renderização: um caminho de arquivo que o modelo monta durante a execução, por exemplo a partir de um campo, que não é verificado antes, e um modelo que lê dentro do substituto vazio de um arquivo de dados como se ele contivesse dados.
+O renderizador busca um arquivo quando um modelo o pede. Um arquivo que não está no repositório é um aviso, não um erro: uma imagem ou um arquivo de dados é substituído por um substituto vazio, e um arquivo importado por um cujas funções não desenham nada, de modo que o restante do relatório ainda é renderizado. Um caminho que o modelo monta durante a execução é substituído da mesma forma. Dois casos ainda interrompem a renderização: um caminho que nenhum disco pode conter, como um nome longo demais para um arquivo, e um modelo que lê dentro do substituto vazio de um arquivo de dados como se ele contivesse dados.
 
 Para uma imagem que você quer ignorar, use `img` da biblioteca. Ela recebe um caminho a partir da raiz do repositório, desenha `missing` (nada, por padrão) quando o arquivo não está lá e emite um aviso.
 

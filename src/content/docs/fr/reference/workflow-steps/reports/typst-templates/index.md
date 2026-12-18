@@ -17,7 +17,7 @@ Ce guide couvre uniquement ce que PlaidCloud ajoute : l'éditeur, les données 
 - [Fonts, Limits and Warnings](/fr/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/) : ce dont dispose le moteur de rendu, où il s'arrête et ce que signifie chaque avertissement.
 - [Report Cookbook](/fr/reference/workflow-steps/reports/typst-templates/cookbook/) : une recette pour chaque modèle de départ.
 
-Un modèle ou un fichier qu'il lit qui est introuvable donne un avertissement, et non une erreur : l'étape produit ce qu'elle peut et se termine avec un avertissement qui nomme le chemin. Un chemin de fichier que le modèle construit pendant son exécution, par exemple à partir d'un champ, n'est pas vérifié à l'avance et interrompt tout de même le rendu lorsque le fichier est introuvable, tout comme un modèle qui lit à l'intérieur du substitut vide d'un fichier de données manquant comme s'il contenait des données. Une erreur dans le modèle lui-même, comme un champ mal orthographié, est une erreur, affichée avec sa ligne dans l'éditeur.
+Un modèle ou un fichier qu'il lit qui est introuvable donne un avertissement, et non une erreur : l'étape produit ce qu'elle peut et se termine avec un avertissement qui nomme le chemin. Un chemin de fichier que le modèle construit pendant son exécution, par exemple à partir d'un champ, est remplacé de la même façon. Seul un chemin qu'aucun disque ne peut contenir, comme un nom trop long pour un fichier, interrompt le rendu, tout comme un modèle qui lit à l'intérieur du substitut vide d'un fichier de données manquant comme s'il contenait des données. Une erreur dans le modèle lui-même, comme un champ mal orthographié, est une erreur, affichée avec sa ligne dans l'éditeur.
 
 ## Premiers pas
 

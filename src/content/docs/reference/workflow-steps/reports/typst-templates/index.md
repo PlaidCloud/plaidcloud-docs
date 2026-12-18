@@ -16,7 +16,7 @@ This guide covers only what PlaidCloud adds: the editor, the data a template rec
 - [Fonts, Limits and Warnings](/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/) — what the renderer has, where it stops, and what each warning means.
 - [Report Cookbook](/reference/workflow-steps/reports/typst-templates/cookbook/) — a recipe for each starter.
 
-A template or a file it reads that isn't there is a warning, not an error: the step renders what it can and finishes with a warning that names the path. A file path the template builds while it runs, such as from a field, isn't checked ahead and still stops the render when the file isn't there, and so can a template that reads inside the empty stand-in for a missing data file as if it held data. A mistake in the template itself, such as a misspelled field, is an error, shown with its line in the editor.
+A template or a file it reads that isn't there is a warning, not an error: the step renders what it can and finishes with a warning that names the path. A file path the template builds while it runs, such as from a field, is stood in for the same way. Only a path no disk can hold, such as a name too long for a file, stops the render, and so does a template that reads inside the empty stand-in for a missing data file as if it held data. A mistake in the template itself, such as a misspelled field, is an error, shown with its line in the editor.
 
 ## Getting Started
 

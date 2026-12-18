@@ -17,7 +17,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 - [Fonts, Limits and Warnings](/zh-cn/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/)——渲染器具备什么、在哪里停止，以及每条警告的含义。
 - [Report Cookbook](/zh-cn/reference/workflow-steps/reports/typst-templates/cookbook/)——每个起始模板对应一个示例。
 
-找不到模板或模板所读取的文件只会产生警告，而不会报错：步骤会尽可能渲染，并以指明路径的警告结束。模板在运行时构建的文件路径（例如来自某个字段）不会提前检查，文件不存在时仍会中止渲染，模板把缺失数据文件的空替代内容当作含有数据来读取时也会如此。模板本身的错误（例如字段拼写错误）才是错误，会在编辑器中连同行号一起显示。
+找不到模板或模板所读取的文件只会产生警告，而不会报错：步骤会尽可能渲染，并以指明路径的警告结束。模板在运行时构建的文件路径（例如来自某个字段）会以同样方式用替代内容代替。只有任何磁盘都无法容纳的路径（例如对文件来说过长的名称）才会中止渲染，模板把缺失数据文件的空替代内容当作含有数据来读取时也会如此。模板本身的错误（例如字段拼写错误）才是错误，会在编辑器中连同行号一起显示。
 
 ## 入门
 

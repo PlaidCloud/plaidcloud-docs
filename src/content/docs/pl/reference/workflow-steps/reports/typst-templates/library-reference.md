@@ -12,7 +12,7 @@ Każdy szablon zaczyna się od zaimportowania biblioteki, którą PlaidCloud dos
 #import "/plaid/v1/lib.typ": *
 ```
 
-Tam, gdzie poniższy parametr ma wartość domyślną, jest ona pokazana. Wartość danych, której funkcja nie może użyć, nie powoduje niepowodzenia dokumentu: funkcja pokazuje ją tak, jak podano, lub rysuje pusty obszar, a renderer wymienia ostrzeżenie. Opcja, która nie jest jedną z dozwolonych, na przykład nieznane `ec` lub `kind`, zatrzymuje renderowanie. Komunikaty wymienia [Fonts, Limits and Warnings](/pl/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/#ostrzeżenia).
+Tam, gdzie poniższy parametr ma wartość domyślną, jest ona pokazana. Wartość danych, której funkcja nie może użyć, nie powoduje niepowodzenia dokumentu: funkcja pokazuje ją tak, jak podano, lub rysuje pusty obszar, a renderer wymienia ostrzeżenie. Nieznane `ec` lub `kind` zatrzymuje renderowanie. Komunikaty wymienia [Fonts, Limits and Warnings](/pl/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/#ostrzeżenia).
 
 ## Dane, pliki i motyw
 

@@ -17,7 +17,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 - [Fonts, Limits and Warnings](/ko/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/) — 렌더러가 갖춘 것, 한계, 각 경고의 의미입니다.
 - [Report Cookbook](/ko/reference/workflow-steps/reports/typst-templates/cookbook/) — 스타터별 레시피입니다.
 
-템플릿이나 템플릿이 읽는 파일이 없는 경우는 오류가 아니라 경고입니다. 단계는 렌더링할 수 있는 부분을 렌더링하고, 경로를 명시한 경고와 함께 완료됩니다. 필드 등을 이용해 템플릿이 실행 중에 만드는 파일 경로는 미리 검사되지 않으며, 해당 파일이 없으면 여전히 렌더링이 중단됩니다. 누락된 데이터 파일의 빈 대체 항목 안을 데이터가 들어 있는 것처럼 읽는 템플릿도 마찬가지입니다. 필드 이름 오타처럼 템플릿 자체의 실수는 오류이며, 편집기에 해당 줄과 함께 표시됩니다.
+템플릿이나 템플릿이 읽는 파일이 없는 경우는 오류가 아니라 경고입니다. 단계는 렌더링할 수 있는 부분을 렌더링하고, 경로를 명시한 경고와 함께 완료됩니다. 필드 등을 이용해 템플릿이 실행 중에 만드는 파일 경로도 같은 방식으로 대체됩니다. 파일 이름이 너무 긴 경우처럼 디스크에 둘 수 없는 경로만 렌더링을 중단하며, 누락된 데이터 파일의 빈 대체 항목 안을 데이터가 들어 있는 것처럼 읽는 템플릿도 마찬가지입니다. 필드 이름 오타처럼 템플릿 자체의 실수는 오류이며, 편집기에 해당 줄과 함께 표시됩니다.
 
 ## 시작하기
 

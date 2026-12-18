@@ -37,7 +37,7 @@ Typst sięga po czcionkę zapasową znak po znaku. Użyj `"Noto Sans CJK JP"`, `
 | | Podgląd, **Renderowanie testowe** lub **Wyślij mi test** | Uruchomienie kroku |
 |---|---|---|
 | Czas | 20 sekund na renderowanie; żądanie poddaje się po 45 | 10 minut na każdy raport |
-| Pamięć | Około 1 GiB | Około 6 GiB lub własny limit pamięci poda raportów, gdy jest niższy |
+| Pamięć | Około 1 GiB | Limit pamięci poda raportów pomniejszony o 1 GiB, nigdy poniżej 1 GiB, a domyślnie około 6 GiB |
 | Odczytane wiersze | Pierwsze 100 z każdej tabeli | Każdy wiersz |
 | Strony | Podgląd rysuje pierwsze 5; testowy plik PDF ma je wszystkie | Wszystkie |
 

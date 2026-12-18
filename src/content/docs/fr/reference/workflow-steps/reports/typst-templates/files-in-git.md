@@ -27,7 +27,7 @@ Un chemin dans un modèle est relatif au fichier qui le nomme. Un chemin qui com
 #image("logo.png", width: 3cm)             // statement/logo.png
 ```
 
-Le moteur de rendu récupère un fichier lorsqu'un modèle le demande. Un fichier qui n'est pas dans le dépôt donne un avertissement, et non une erreur : une image ou un fichier de données est remplacé par un substitut vide, et un fichier importé par un fichier dont les fonctions ne dessinent rien, de sorte que le reste du rapport est tout de même généré. Deux cas interrompent tout de même le rendu : un chemin de fichier que le modèle construit pendant son exécution, par exemple à partir d'un champ, et qui n'est pas vérifié à l'avance, et un modèle qui lit à l'intérieur du substitut vide d'un fichier de données comme s'il contenait des données.
+Le moteur de rendu récupère un fichier lorsqu'un modèle le demande. Un fichier qui n'est pas dans le dépôt donne un avertissement, et non une erreur : une image ou un fichier de données est remplacé par un substitut vide, et un fichier importé par un fichier dont les fonctions ne dessinent rien, de sorte que le reste du rapport est tout de même généré. Un chemin que le modèle construit pendant son exécution est remplacé de la même façon. Deux cas interrompent tout de même le rendu : un chemin qu'aucun disque ne peut contenir, comme un nom trop long pour un fichier, et un modèle qui lit à l'intérieur du substitut vide d'un fichier de données comme s'il contenait des données.
 
 Pour une image que vous voulez pouvoir omettre, utilisez `img` de la bibliothèque. Elle prend un chemin à partir de la racine du dépôt, dessine `missing` (rien, par défaut) lorsque le fichier est absent, et émet un avertissement.
 

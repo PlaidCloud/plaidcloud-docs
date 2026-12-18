@@ -37,10 +37,10 @@ Każdy, kto ma dostęp do Git, może czytać wspólne repozytoria obszaru robocz
 | Rola | Co możesz robić | Przyznawana przez |
 |---|---|---|
 | **Przeglądający** | Przeglądać i klonować wspólne repozytoria. | Domyślnie dla każdego członka. |
-| **Contributor** | Wszystko, co w roli Read, oraz wypychać zmiany do repozytorium `apps`, w którym znajduje się kod aplikacji [Panel](/pl/guides/panel-apps/deploy-from-git/) i [Dash](/pl/guides/dash-apps/deploy-from-git/). | Grupa zabezpieczeń **Git Contributors**. |
-| **Administrator** | Wszystko, co w roli Contributor, oraz wypychać zmiany do wszystkich repozytoriów, w tym `udfs`, i tworzyć organizacje. | Grupa zabezpieczeń **Git Administration**. |
+| **Contributor** | Wszystko, co w roli Read, oraz wypychać zmiany do repozytoriów `apps`, `udfs` i `reports`. Kod aplikacji [Panel](/pl/guides/panel-apps/deploy-from-git/) i [Dash](/pl/guides/dash-apps/deploy-from-git/) znajduje się w `apps`. | Grupa zabezpieczeń **Git Contributors**. |
+| **Administrator** | Wszystko, co w roli Contributor, oraz wypychać zmiany do wszystkich repozytoriów i tworzyć organizacje. | Grupa zabezpieczeń **Git Administration**. |
 
-Repozytorium `udfs` jest ograniczone do administratorów, ponieważ funkcje zdefiniowane przez użytkownika działają z tożsamością przepływu pracy, który je wywołuje. Wypychanie do niego za pomocą klienta Git wymaga dostępu Git Administration; edycja kodu funkcji UDF w PlaidCloud go nie wymaga, ponieważ PlaidCloud zatwierdza go za Ciebie z uprawnieniem do zmiany funkcji UDF w jej projekcie.
+Edycja kodu funkcji UDF w PlaidCloud wymaga tylko uprawnienia do zmiany funkcji UDF w jej projekcie; PlaidCloud zatwierdza kod za Ciebie.
 
 Jeśli jesteś **Przeglądającym**, karta **Git** wskazuje do trzech administratorów obszaru roboczego, których możesz poprosić o dodanie Cię do **Git Contributors**.
 

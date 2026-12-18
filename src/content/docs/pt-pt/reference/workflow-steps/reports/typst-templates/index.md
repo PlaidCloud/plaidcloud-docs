@@ -17,7 +17,7 @@ Este guia abrange apenas o que o PlaidCloud acrescenta: o editor, os dados que u
 - [Fonts, Limits and Warnings](/pt-pt/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/) — o que o motor de composição tem, onde pára e o que significa cada aviso.
 - [Report Cookbook](/pt-pt/reference/workflow-steps/reports/typst-templates/cookbook/) — uma receita para cada modelo inicial.
 
-Um modelo, ou um ficheiro que ele lê, que não exista é um aviso, não um erro: o passo gera o que consegue e termina com um aviso que indica o caminho. Um caminho de ficheiro que o modelo constrói durante a execução, por exemplo a partir de um campo, não é verificado previamente e continua a interromper a geração quando o ficheiro não existe, tal como pode acontecer com um modelo que lê o conteúdo do substituto vazio de um ficheiro de dados em falta como se contivesse dados. Um erro no próprio modelo, como um campo com erro ortográfico, é um erro, apresentado com a respetiva linha no editor.
+Um modelo, ou um ficheiro que ele lê, que não exista é um aviso, não um erro: o passo gera o que consegue e termina com um aviso que indica o caminho. Um caminho de ficheiro que o modelo constrói durante a execução, por exemplo a partir de um campo, é substituído da mesma forma. Apenas um caminho que nenhum disco consegue conter, como um nome demasiado longo para um ficheiro, interrompe a geração, tal como um modelo que lê o conteúdo do substituto vazio de um ficheiro de dados em falta como se contivesse dados. Um erro no próprio modelo, como um campo com erro ortográfico, é um erro, apresentado com a respetiva linha no editor.
 
 ## Primeiros passos
 

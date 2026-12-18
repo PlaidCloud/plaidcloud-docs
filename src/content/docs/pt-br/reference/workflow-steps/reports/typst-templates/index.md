@@ -17,7 +17,7 @@ Este guia cobre apenas o que o PlaidCloud acrescenta: o editor, os dados que um 
 - [Fonts, Limits and Warnings](/pt-br/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/) — o que o renderizador tem, onde ele para e o que significa cada aviso.
 - [Report Cookbook](/pt-br/reference/workflow-steps/reports/typst-templates/cookbook/) — uma receita para cada modelo inicial.
 
-Um modelo, ou um arquivo que ele lê, que não existe é um aviso, não um erro: a etapa renderiza o que puder e termina com um aviso que nomeia o caminho. Um caminho de arquivo que o modelo monta durante a execução, por exemplo a partir de um campo, não é verificado antes e ainda interrompe a renderização quando o arquivo não existe, e o mesmo pode ocorrer com um modelo que lê dentro do substituto vazio de um arquivo de dados ausente como se ele contivesse dados. Um erro no próprio modelo, como um campo com erro de grafia, é um erro, mostrado com a sua linha no editor.
+Um modelo, ou um arquivo que ele lê, que não existe é um aviso, não um erro: a etapa renderiza o que puder e termina com um aviso que nomeia o caminho. Um caminho de arquivo que o modelo monta durante a execução, por exemplo a partir de um campo, é substituído da mesma forma. Apenas um caminho que nenhum disco pode conter, como um nome longo demais para um arquivo, interrompe a renderização, e o mesmo ocorre com um modelo que lê dentro do substituto vazio de um arquivo de dados ausente como se ele contivesse dados. Um erro no próprio modelo, como um campo com erro de grafia, é um erro, mostrado com a sua linha no editor.
 
 ## Primeiros passos
 

@@ -36,7 +36,7 @@ Typst falls back one character at a time. Use `"Noto Sans CJK JP"`, `"KR"` or `"
 | | A preview, **Test render** or **Send me a test** | A run of the step |
 |---|---|---|
 | Time | 20 seconds to render; the request gives up after 45 | 10 minutes for each report |
-| Memory | About 1 GiB | About 6 GiB, or the report pod's own memory limit when that is lower |
+| Memory | About 1 GiB | The report pod's memory limit less 1 GiB, never under 1 GiB, and about 6 GiB by default |
 | Rows read | The first 100 of each table | Every row |
 | Pages | The preview draws the first 5; the test PDF has them all | All |
 

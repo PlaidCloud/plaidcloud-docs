@@ -12,7 +12,7 @@ Todos os modelos começam por importar a biblioteca, que o PlaidCloud fornece co
 #import "/plaid/v1/lib.typ": *
 ```
 
-Quando um parâmetro abaixo tem um valor predefinido, este é indicado. Um valor de dados que uma função não consiga utilizar não faz falhar o documento: a função mostra-o como foi indicado, ou desenha uma caixa vazia, e o motor de composição lista um aviso. Uma opção que não seja uma das escolhas possíveis, como um `ec` ou um `kind` desconhecido, interrompe a geração. [Fonts, Limits and Warnings](/pt-pt/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/#avisos) lista as mensagens.
+Quando um parâmetro abaixo tem um valor predefinido, este é indicado. Um valor de dados que uma função não consiga utilizar não faz falhar o documento: a função mostra-o como foi indicado, ou desenha uma caixa vazia, e o motor de composição lista um aviso. Um `ec` ou um `kind` desconhecido interrompe a geração. [Fonts, Limits and Warnings](/pt-pt/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/#avisos) lista as mensagens.
 
 ## Dados, ficheiros e tema
 

@@ -15,7 +15,7 @@ The template is a folder in the workspace's reports Git repository. It defines t
 
 Pick a template under **Report template** on the **Output** tab, or select **New template…** to start from a starter. **Edit template** opens the editor, with a preview, a test render and a version history. See the [Report Developer Guide](/reference/workflow-steps/reports/typst-templates/) for writing templates, and [What a Template Receives](/reference/workflow-steps/reports/typst-templates/what-a-template-receives/) for the data the step hands over.
 
-A template, or a file it reads, that isn't there is a warning, not an error: the step renders what it can and finishes with a warning that names the path. A file path the template builds while it runs isn't checked ahead and still stops the render when the file isn't there.
+A template, or a file it reads, that isn't there is a warning, not an error: the step renders what it can and finishes with a warning that names the path. A file path the template builds while it runs is stood in for the same way. Only a path no disk can hold, such as a name too long for a file, stops the render, and so does a template that reads inside a data file's empty stand-in as if it held data.
 
 
 ## Names the Template Reads

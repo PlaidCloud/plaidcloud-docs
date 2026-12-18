@@ -37,7 +37,7 @@ O Typst recorre a outro tipo de letra um carácter de cada vez. Utilize `"Noto S
 | | Uma pré-visualização, **Processamento de teste** ou **Enviar-me um teste** | Uma execução do passo |
 |---|---|---|
 | Tempo | 20 segundos para gerar; o pedido desiste aos 45 | 10 minutos por cada relatório |
-| Memória | Cerca de 1 GiB | Cerca de 6 GiB, ou o limite de memória do próprio pod do relatório quando este é inferior |
+| Memória | Cerca de 1 GiB | O limite de memória do pod do relatório menos 1 GiB, nunca inferior a 1 GiB, e cerca de 6 GiB por predefinição |
 | Linhas lidas | As primeiras 100 de cada tabela | Todas as linhas |
 | Páginas | A pré-visualização desenha as primeiras 5; o PDF de teste tem-nas todas | Todas |
 

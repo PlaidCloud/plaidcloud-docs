@@ -27,7 +27,7 @@ Szablon jest folderem w repozytorium **reports** obszaru roboczego w PlaidCloud 
 #image("logo.png", width: 3cm)             // statement/logo.png
 ```
 
-Renderer pobiera plik, gdy prosi o niego szablon. Plik, którego nie ma w repozytorium, jest ostrzeżeniem, a nie błędem: obraz lub plik danych jest zastępowany pustym zastępnikiem, a zaimportowany plik takim, którego funkcje niczego nie rysują, więc reszta raportu nadal się renderuje. Renderowanie nadal przerywają dwa przypadki: ścieżka pliku budowana przez szablon w trakcie działania, na przykład z pola, która nie jest sprawdzana z wyprzedzeniem, oraz szablon, który czyta zawartość pustego zastępnika pliku danych tak, jakby zawierał dane.
+Renderer pobiera plik, gdy prosi o niego szablon. Plik, którego nie ma w repozytorium, jest ostrzeżeniem, a nie błędem: obraz lub plik danych jest zastępowany pustym zastępnikiem, a zaimportowany plik takim, którego funkcje niczego nie rysują, więc reszta raportu nadal się renderuje. Ścieżka budowana przez szablon w trakcie działania jest zastępowana w ten sam sposób. Renderowanie nadal przerywają dwa przypadki: ścieżka, której żaden dysk nie może przechowywać, na przykład zbyt długa nazwa pliku, oraz szablon, który czyta zawartość pustego zastępnika pliku danych tak, jakby zawierał dane.
 
 Dla obrazu, który chcesz pominąć, użyj `img` z biblioteki. Przyjmuje ścieżkę od katalogu głównego repozytorium, rysuje `missing` (domyślnie nic), gdy pliku nie ma, i ostrzega.
 

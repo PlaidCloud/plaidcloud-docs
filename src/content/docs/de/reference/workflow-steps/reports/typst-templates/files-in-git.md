@@ -27,7 +27,7 @@ Ein Pfad in einer Vorlage ist relativ zu der Datei, die ihn nennt. Ein Pfad, der
 #image("logo.png", width: 3cm)             // statement/logo.png
 ```
 
-Der Renderer holt eine Datei, wenn eine Vorlage sie anfordert. Eine Datei, die nicht im Repository liegt, ist eine Warnung, kein Fehler: Ein Bild oder eine Datendatei wird durch einen leeren Platzhalter ersetzt, eine importierte Datei durch eine, deren Funktionen nichts zeichnen, sodass der Rest des Berichts weiterhin gerendert wird. Zwei Fälle brechen das Rendern weiterhin ab: ein Dateipfad, den die Vorlage erst während des Renderns bildet, etwa aus einem Feld, und der deshalb nicht vorab geprüft wird, sowie eine Vorlage, die im leeren Platzhalter einer Datendatei liest, als enthielte er Daten.
+Der Renderer holt eine Datei, wenn eine Vorlage sie anfordert. Eine Datei, die nicht im Repository liegt, ist eine Warnung, kein Fehler: Ein Bild oder eine Datendatei wird durch einen leeren Platzhalter ersetzt, eine importierte Datei durch eine, deren Funktionen nichts zeichnen, sodass der Rest des Berichts weiterhin gerendert wird. Ein Pfad, den die Vorlage erst während des Renderns bildet, wird auf dieselbe Weise ersetzt. Zwei Fälle brechen das Rendern weiterhin ab: ein Pfad, den kein Datenträger aufnehmen kann, etwa ein zu langer Dateiname, sowie eine Vorlage, die im leeren Platzhalter einer Datendatei liest, als enthielte er Daten.
 
 Für ein Bild, auf das Sie verzichten können, verwenden Sie `img` aus der Bibliothek. Es nimmt einen Pfad ab dem Stammverzeichnis des Repositorys, zeichnet `missing` (standardmäßig nichts), wenn die Datei fehlt, und gibt eine Warnung aus.
 

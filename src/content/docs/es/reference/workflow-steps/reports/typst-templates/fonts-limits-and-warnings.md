@@ -37,7 +37,7 @@ Typst recurre a la fuente de reserva carácter por carácter. Use `"Noto Sans CJ
 | | Una vista previa, **Representación de prueba** o **Enviarme una prueba** | Una ejecución del paso |
 |---|---|---|
 | Tiempo | 20 segundos para generar; la solicitud se abandona a los 45 | 10 minutos por cada informe |
-| Memoria | Aproximadamente 1 GiB | Aproximadamente 6 GiB, o el propio límite de memoria del pod de informes cuando es menor |
+| Memoria | Aproximadamente 1 GiB | El límite de memoria del pod de informes menos 1 GiB, nunca por debajo de 1 GiB, y aproximadamente 6 GiB de forma predeterminada |
 | Filas leídas | Las primeras 100 de cada tabla | Todas las filas |
 | Páginas | La vista previa dibuja las primeras 5; el PDF de prueba las tiene todas | Todas |
 

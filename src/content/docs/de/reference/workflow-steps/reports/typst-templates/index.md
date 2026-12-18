@@ -17,7 +17,7 @@ Dieses Handbuch behandelt nur, was PlaidCloud hinzufügt: den Editor, die Daten,
 - [Fonts, Limits and Warnings](/de/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/) — was der Renderer hat, wo er aufhört und was jede Warnung bedeutet.
 - [Report Cookbook](/de/reference/workflow-steps/reports/typst-templates/cookbook/) — ein Rezept für jeden Starter.
 
-Eine Vorlage oder eine Datei, die sie liest, die nicht vorhanden ist, ist eine Warnung, kein Fehler: Der Schritt rendert, was möglich ist, und endet mit einer Warnung, die den Pfad nennt. Ein Dateipfad, den die Vorlage erst während des Renderns bildet, etwa aus einem Feld, wird nicht vorab geprüft und bricht das Rendern weiterhin ab, wenn die Datei fehlt; das kann auch eine Vorlage, die im leeren Platzhalter einer fehlenden Datendatei liest, als enthielte er Daten. Ein Fehler in der Vorlage selbst, etwa ein falsch geschriebenes Feld, ist ein Fehler und wird im Editor mit seiner Zeile angezeigt.
+Eine Vorlage oder eine Datei, die sie liest, die nicht vorhanden ist, ist eine Warnung, kein Fehler: Der Schritt rendert, was möglich ist, und endet mit einer Warnung, die den Pfad nennt. Ein Dateipfad, den die Vorlage erst während des Renderns bildet, etwa aus einem Feld, wird auf dieselbe Weise ersetzt. Nur ein Pfad, den kein Datenträger aufnehmen kann, etwa ein zu langer Dateiname, bricht das Rendern ab, ebenso eine Vorlage, die im leeren Platzhalter einer fehlenden Datendatei liest, als enthielte er Daten. Ein Fehler in der Vorlage selbst, etwa ein falsch geschriebenes Feld, ist ein Fehler und wird im Editor mit seiner Zeile angezeigt.
 
 ## Erste Schritte
 

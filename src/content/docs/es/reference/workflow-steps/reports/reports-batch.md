@@ -16,7 +16,7 @@ Uso habitual: estados de cuenta de clientes (un PDF por cliente), estados financ
 
 La plantilla es una carpeta del repositorio Git de informes del espacio de trabajo. Elija una en **Plantilla de informe** en la pestaña **Salida**, o seleccione **Nueva plantilla…** para comenzar desde un modelo inicial. **Editar plantilla** abre el editor, donde **Buscar fila** y el selector de filas permiten previsualizar cualquier fila del lote. Consulte la [Guía del desarrollador de informes](/es/reference/workflow-steps/reports/typst-templates/) para escribir plantillas y [What a Template Receives](/es/reference/workflow-steps/reports/typst-templates/what-a-template-receives/#un-informe-por-cada-fila-del-lote) para ver cómo llega una fila del lote a la plantilla.
 
-Una plantilla, o un archivo que esta lee, que no existe es una advertencia, no un error: cada fila genera lo que puede y el paso finaliza con una advertencia que nombra la ruta. Una ruta de archivo que la plantilla construye durante la ejecución no se comprueba de antemano y, si el archivo no existe, sigue deteniendo la generación.
+Una plantilla, o un archivo que esta lee, que no existe es una advertencia, no un error: cada fila genera lo que puede y el paso finaliza con una advertencia que nombra la ruta. Una ruta de archivo que la plantilla construye durante la ejecución se sustituye del mismo modo. Solo detiene la generación una ruta que ningún disco puede contener, como un nombre demasiado largo para un archivo, y también una plantilla que lee dentro del marcador vacío de un archivo de datos como si contuviera datos.
 
 
 ## Nombres que lee la plantilla

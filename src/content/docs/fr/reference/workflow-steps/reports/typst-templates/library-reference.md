@@ -12,7 +12,7 @@ Chaque modèle commence par importer la bibliothèque, que PlaidCloud fournit av
 #import "/plaid/v1/lib.typ": *
 ```
 
-Lorsqu'un paramètre ci-dessous a une valeur par défaut, celle-ci est indiquée. Une valeur de données qu'une fonction ne peut pas utiliser ne fait pas échouer le document : la fonction l'affiche telle quelle, ou dessine une boîte vide, et le moteur de rendu liste un avertissement. Une option qui ne fait pas partie des choix possibles, comme un `ec` ou un `kind` inconnu, interrompt le rendu. [Fonts, Limits and Warnings](/fr/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/#avertissements) liste les messages.
+Lorsqu'un paramètre ci-dessous a une valeur par défaut, celle-ci est indiquée. Une valeur de données qu'une fonction ne peut pas utiliser ne fait pas échouer le document : la fonction l'affiche telle quelle, ou dessine une boîte vide, et le moteur de rendu liste un avertissement. Un `ec` ou un `kind` inconnu interrompt le rendu. [Fonts, Limits and Warnings](/fr/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/#avertissements) liste les messages.
 
 ## Données, fichiers et thème
 
