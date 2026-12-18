@@ -35,6 +35,10 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 | 필드 | 필수 | 설명 |
 |---|---|---|
-| 서비스 계정 키(JSON) | 예 | 데이터 세트를 읽을 수 있는 Google 서비스 계정의 JSON 키 파일 전체를 붙여넣습니다. 데이터 세트에 쓰려는 경우에만 쓰기 권한을 부여합니다. 키는 쓰기 전용이므로, 편집할 때 비워 두면 저장된 키가 유지됩니다. |
+| 인증 | 예 | **서비스 계정 키**(기본값) 또는 **Google로 로그인**입니다. |
+| 서비스 계정 키(JSON) | 예, **서비스 계정 키**를 선택한 경우 | 데이터 세트를 읽을 수 있는 Google 서비스 계정의 JSON 키 파일 전체를 붙여넣습니다. 데이터 세트에 쓰려는 경우에만 쓰기 권한을 부여합니다. 키는 쓰기 전용이므로, 편집할 때 비워 두면 저장된 키가 유지됩니다. |
+| 로그인 상태 | | **Google로 로그인**을 선택한 경우 로그인한 사용자입니다. **Google로 로그인**과 **로그아웃**은 그 아래에 있는 버튼입니다. |
 
-이 연결은 사용자가 제공한 서비스 계정 키로만 인증합니다. [SQL 가져오기](/ko/reference/workflow-steps/import/import-sql/) 단계는 이 연결을 통해 BigQuery를 읽고, [Export External Database Tables](/ko/reference/workflow-steps/export/export-external-tables/) 단계는 BigQuery 로드 작업으로 여기에 씁니다.
+**Google로 로그인**을 선택하면 Google 계정 하나의 로그인을 모든 멤버와 예약된 워크플로가 사용합니다. 로그인, 계정의 의미, 가져오기 및 내보내기 유형은 [BigQuery 연결](/ko/guides/connections/bigquery/)을 참조하십시오.
+
+이 연결은 사용자가 제공한 키 또는 로그인으로만 인증합니다. [가져오기: SQL](/ko/reference/workflow-steps/import/import-sql/) 단계는 이 연결을 통해 BigQuery를 읽고, [내보내기: 외부 데이터베이스 테이블](/ko/reference/workflow-steps/export/export-external-tables/) 단계는 BigQuery 로드 작업으로 여기에 씁니다.

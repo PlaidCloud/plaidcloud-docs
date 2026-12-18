@@ -28,7 +28,6 @@ Dasselbe gilt, bevor ein Schritt läuft. **Übernehmen** bei der Zuordnung eines
 - [Import Delimited](/de/reference/workflow-steps/import/import-delimited/)
 - [Externe Datenbanktabellen importieren](/de/reference/workflow-steps/import/import-external-database-tables/)
 - [Feste Breite importieren](/de/reference/workflow-steps/import/import-fixed-width/)
-- [Import Google BigQuery](/de/reference/workflow-steps/import/import-google-bigquery/)
 - [Google Spreadsheet importieren](/de/reference/workflow-steps/import/import-google-spreadsheet/)
 - [Import HDF](/de/reference/workflow-steps/import/import-hdf/)
 - [JSON importieren](/de/reference/workflow-steps/import/import-json/)

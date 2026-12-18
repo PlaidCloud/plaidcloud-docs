@@ -28,7 +28,6 @@ O mesmo acontece antes de um passo ser executado. **Preencher** no mapeamento de
 - [Importar delimitado](/pt-pt/reference/workflow-steps/import/import-delimited/)
 - [Importar tabelas de bases de dados externas](/pt-pt/reference/workflow-steps/import/import-external-database-tables/)
 - [Importar largura fixa](/pt-pt/reference/workflow-steps/import/import-fixed-width/)
-- [Importar Google BigQuery](/pt-pt/reference/workflow-steps/import/import-google-bigquery/)
 - [Importar folha de cálculo Google](/pt-pt/reference/workflow-steps/import/import-google-spreadsheet/)
 - [Importar HDF](/pt-pt/reference/workflow-steps/import/import-hdf/)
 - [Importar JSON](/pt-pt/reference/workflow-steps/import/import-json/)

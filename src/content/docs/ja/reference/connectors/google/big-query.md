@@ -35,6 +35,10 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 | フィールド | 必須 | 説明 |
 |---|---|---|
-| サービスアカウントキー（JSON） | はい | データセットを読み取れるGoogleサービスアカウントのJSONキーファイル全体を貼り付けます。データセットに書き込む場合にのみ、書き込みアクセスを付与してください。キーは書き込み専用です。編集時に空白のままにすると、保存済みのキーが保持されます。 |
+| 認証 | はい | **サービスアカウントキー**（デフォルト）または **Google でログイン**。 |
+| サービスアカウントキー（JSON） | はい（**サービスアカウントキー**使用時） | データセットを読み取れるGoogleサービスアカウントのJSONキーファイル全体を貼り付けます。データセットに書き込む場合にのみ、書き込みアクセスを付与してください。キーは書き込み専用です。編集時に空白のままにすると、保存済みのキーが保持されます。 |
+| ログイン状態 | | **Google でログイン**を使用している場合に、ログインしているユーザー。**Google でログイン**と**ログアウト**は、その下にあるボタンです。 |
 
-この接続は、指定したサービスアカウントキーのみで認証します。[Import SQL](/ja/reference/workflow-steps/import/import-sql/)ステップはこの接続を通じてBigQueryを読み取り、[Export External Database Tables](/ja/reference/workflow-steps/export/export-external-tables/)ステップはBigQueryのロードジョブで書き込みます。
+**Google でログイン**を使用すると、1つのGoogleアカウントのログインが、すべてのメンバーとスケジュールされたワークフローで使用されます。ログイン、アカウントの意味、インポートとエクスポートのタイプについては、[BigQuery接続](/ja/guides/connections/bigquery/)を参照してください。
+
+この接続は、指定したキーまたはログインのみで認証します。[インポート: SQL](/ja/reference/workflow-steps/import/import-sql/)ステップはこの接続を通じてBigQueryを読み取り、[エクスポート: 外部データベーステーブル](/ja/reference/workflow-steps/export/export-external-tables/)ステップはBigQueryのロードジョブで書き込みます。

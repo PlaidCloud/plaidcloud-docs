@@ -28,7 +28,6 @@ Lo mismo ocurre antes de que se ejecute un paso. **Rellenar** en la asignación 
 - [Paso Import Delimited](/es/reference/workflow-steps/import/import-delimited/)
 - [Importar tablas de bases de datos externas](/es/reference/workflow-steps/import/import-external-database-tables/)
 - [Importar ancho fijo](/es/reference/workflow-steps/import/import-fixed-width/)
-- [Paso Import Google Bigquery](/es/reference/workflow-steps/import/import-google-bigquery/)
 - [Importar hoja de cálculo de Google](/es/reference/workflow-steps/import/import-google-spreadsheet/)
 - [Paso Import HDF](/es/reference/workflow-steps/import/import-hdf/)
 - [Importar JSON](/es/reference/workflow-steps/import/import-json/)

@@ -28,7 +28,6 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 - [Import Delimited 步骤](/zh-cn/reference/workflow-steps/import/import-delimited/)
 - [导入外部数据库表](/zh-cn/reference/workflow-steps/import/import-external-database-tables/)
 - [导入固定宽度文件](/zh-cn/reference/workflow-steps/import/import-fixed-width/)
-- [Import Google BigQuery 步骤](/zh-cn/reference/workflow-steps/import/import-google-bigquery/)
 - [导入 Google 表格](/zh-cn/reference/workflow-steps/import/import-google-spreadsheet/)
 - [Import HDF 步骤](/zh-cn/reference/workflow-steps/import/import-hdf/)
 - [导入 JSON](/zh-cn/reference/workflow-steps/import/import-json/)

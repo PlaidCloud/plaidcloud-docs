@@ -28,7 +28,6 @@ Il en va de même avant l'exécution d'une étape. **Renseigner** sur le mappage
 - [Import Delimited](/fr/reference/workflow-steps/import/import-delimited/)
 - [Importer les tables de base de données externe](/fr/reference/workflow-steps/import/import-external-database-tables/)
 - [Importer à largeur fixe](/fr/reference/workflow-steps/import/import-fixed-width/)
-- [Import Google BigQuery](/fr/reference/workflow-steps/import/import-google-bigquery/)
 - [Importer depuis Google Sheets](/fr/reference/workflow-steps/import/import-google-spreadsheet/)
 - [Import HDF](/fr/reference/workflow-steps/import/import-hdf/)
 - [Importer depuis JSON](/fr/reference/workflow-steps/import/import-json/)

@@ -1,0 +1,148 @@
+---
+title: BigQuery 连接
+description: 使用服务账号密钥或 Google 登录，将工作流连接到 Google BigQuery，导入查询结果、导出表，并查看每个作业的成本。
+sidebar:
+  order: 4
+editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/connections/bigquery.mdx
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**BigQuery 连接**让**导入：SQL**可以将 BigQuery 查询的结果读入项目表，让 **导出：外部数据库表** 可以将项目表写入 BigQuery 数据集。如只需了解该连接器的字段，请参阅 [Google BigQuery 连接器参考](/zh-cn/reference/connectors/google/big-query/)。
+
+## 创建连接
+
+按照[创建和管理连接](/zh-cn/guides/connections/create-connection/)中的说明创建，并选择 **Google BigQuery**。在编辑器中输入：
+
+| 字段 | 填写内容 |
+|---|---|
+| **项目** | BigQuery 运行并计费查询所在的 Google Cloud 项目。使用登录方式的连接必须填写。 |
+| **数据集** | 连接默认打开的数据集。导入的 SQL 中未指定数据集的表名，以及未设置**目标架构**的导出，都会使用它。 |
+| **表** | 数据集中的表。 |
+| **身份验证** | PlaidCloud 的登录方式：**服务账号密钥**或**使用 Google 登录**。 |
+| **服务账号密钥 (JSON)** | 使用**服务账号密钥**时，填写服务账号的完整 JSON 密钥文件。它为只写：编辑时留空可保留已保存的密钥。 |
+
+连接绝不会回退到 PlaidCloud 自己的 Google 凭据。**服务账号密钥**连接的密钥为空或无效，或者**使用 Google 登录**连接无人登录时，都会被拒绝。
+
+## 使用 Google 登录
+
+在组织允许时，推荐使用**使用 Google 登录**连接：无需分发密钥文件，由一个专用的 Google 账号完成所有工作。
+
+1. 将**身份验证**设为**使用 Google 登录**，填写**项目**、**数据集**和**表**，然后保存。保存后编辑器保持打开，以便您登录。在尚未保存的连接上，**使用 Google 登录**处于禁用状态，其工具提示为 *请先保存连接，然后登录。* 在已保存的连接上，如果您已将**身份验证**切换为**使用 Google 登录**但尚未保存，选择它会以警告框显示同样的消息。
+2. 选择**使用 Google 登录**，在 Google 中使用 PlaidCloud 应该使用的账号登录并批准。PlaidCloud 会向 Google 请求 BigQuery 访问权限，以及用于命名该账号的电子邮件地址。
+3. **登录状态**随后会显示 **已登录为** 和该账号。在有人登录之前，它显示**未登录**。
+
+只有连接的所有者或工作区管理员可以为其登录或退出登录。新的登录会替换上一次登录，无论由谁完成。登录属于您完成登录时所在的环境。
+
+**退出登录**会要求您确认，然后停止所有使用该连接的工作流和人员，直到有人再次登录。将**身份验证**改回**服务账号密钥**也会使连接退出登录。
+
+### 登录账号意味着什么
+
+<Aside type="caution">每个成员和计划工作流都使用此登录，它可以读取和写入该账号能访问的每个 BigQuery 项目。导入的 SQL 可以指向其中任何项目，而不仅是**项目**。</Aside>
+
+请使用仅具有该连接所需访问权限的专用 Google 账号，而不是个人账号：
+
+- 导入时，授予其**项目**上的 **BigQuery Job User** (`roles/bigquery.jobUser`)、查询所读取数据集上的 **BigQuery Data Viewer** (`roles/bigquery.dataViewer`)，以及**项目**上的 **BigQuery Read Session User** (`roles/bigquery.readSessionUser`)。导入通过 BigQuery 的 Storage Read API 读取结果，这需要读取会话角色。没有该角色，或该读取失败时，导入仍可运行，只是改为逐行读取结果，速度更慢，并且步骤会警告 *BigQuery Storage 读取失败（ERROR）；已改用较慢的逐行方式导入。*
+- 导出时，授予其**项目**上的 **BigQuery Job User**，以及导出所写入数据集上的 **BigQuery Data Editor** (`roles/bigquery.dataEditor`)。导出通过加载作业加载行，因此不需要读取会话角色。
+
+如果贵组织的 Google Workspace 限制第三方应用，则必须由 Workspace 管理员先允许 PlaidCloud 的应用，**使用 Google 登录**才能使用。如果其会话控制策略限制了 Google Cloud 会话的持续时间，管理员还必须将 PlaidCloud 的应用标记为受信任，或使其不受 Google Cloud 服务会话时长的限制，否则计划工作流会在会话结束时失败。
+
+连接的每次使用都以此账号运行：成员的预览或查询、计划工作流，以及通过 MCP 工作的 AI 代理。
+
+### 登录错误
+
+| 您看到 | 处理方法 |
+|---|---|
+| *BigQuery 连接尚未登录。其所有者必须编辑连接并点击“使用 Google 登录”。* | 连接的所有者编辑该连接并选择**使用 Google 登录**。 |
+| *ACCOUNT 的 BigQuery 登录已过期；连接的所有者必须编辑连接并再次点击“使用 Google 登录”。* | 所有者编辑该连接并再次选择**使用 Google 登录**。Google 会在账号的访问权限被撤销或密码更改、适用会话限制，或六个月未使用后结束登录。 |
+| *此工作区尚未配置 Google 登录。请联系支持人员。* | 请联系 PlaidCloud 支持。 |
+
+如果登录时 Google 显示 *Error 400:* `redirect_uri_mismatch`，说明 PlaidCloud 的登录未针对您工作区的地址进行设置。请联系 PlaidCloud 支持。
+
+## 导入
+
+添加**导入：SQL**步骤，选择 BigQuery 连接作为其**数据库连接**，并使用 BigQuery SQL 编写查询。BigQuery 运行查询，只有结果会进入项目表。表名写作 `project.dataset.table`，或仅写表名以从连接的**数据集**中读取。
+
+步骤表单中的查询预览会警告 BigQuery 估计该查询读取的字节数，格式为 *BigQuery 估计该预览查询将读取 SIZE。*
+
+BigQuery 中不存在的表不算错误：步骤会警告 *BigQuery table NAME was not found; imported 0 rows.* 并清空目标表。
+
+每一列的类型取自 BigQuery 自身的类型，除非步骤的列映射为其设置了类型：
+
+| BigQuery 类型 | PlaidCloud 类型 |
+|---|---|
+| `INT64` | **大整数** |
+| `FLOAT64` | **双精度** |
+| `NUMERIC`、`BIGNUMERIC` | **数值** |
+| `BOOL` | **布尔值** |
+| `STRING` | **文本** |
+| `GEOGRAPHY` | **文本**，为公认文本 (WKT) |
+| `INTERVAL` | **文本**，为 ISO-8601 时长 |
+| `BYTES` | **二进制** |
+| `DATE` | **日期** |
+| `DATETIME`、`TIMESTAMP` | **时间戳** |
+| `TIME` | **时间** |
+| `JSON` | **JSON** |
+| `STRUCT`、`RANGE`，以及任何重复列（`ARRAY`） | **JSON** |
+
+**数值**列在小数点前可容纳 28 位数字，小数点后可容纳 10 位。小数位数更多的值会四舍五入到 10 位，步骤会发出警告并指明该列。小数点前超过 28 位数字的 `NUMERIC` 或 `BIGNUMERIC` 值无法容纳：步骤会失败并指明该列。要导入它，请在步骤的列映射中将该列的类型设为**文本**。
+
+## 导出
+
+添加 **导出：外部数据库表** 步骤，选择 BigQuery 连接作为其**连接**，并将**目标架构**设为数据集，或留空以使用连接的**数据集**。**导出类型**决定目标表的处理方式：
+
+| **导出类型** | 表不存在 | 表已存在 |
+|---|---|---|
+| **仅追加** | 失败：步骤未设置为创建它。 | 添加行。 |
+| **截断后追加** | 失败：步骤未设置为创建它。 | 替换其行并保留其列。 |
+| **创建后追加** | 根据步骤写入的列创建。 | 添加行。 |
+| **删除、创建后追加** | 根据步骤写入的列创建。 | 删除后，根据步骤写入的列重新创建。 |
+
+步骤创建的表使用以下 BigQuery 类型。已存在的表保留其自身的列类型，每个值按该列的类型写入。
+
+| PlaidCloud 类型 | BigQuery 类型 |
+|---|---|
+| **文本**、**UUID** | `STRING` |
+| **微整数**、**小整数**、**整数**、**大整数**、**序列**、**大序列** | `INT64` |
+| **布尔值** | `BOOL` |
+| **浮点数**、**双精度** | `FLOAT64` |
+| **货币** | `NUMERIC` |
+| **数值**、**十进制数** | 小数位数不超过 9 位且小数点前不超过 29 位数字时为 `NUMERIC`，否则为 `BIGNUMERIC`。没有大小的**数值**或**十进制数**（湖仓即以此方式存储）为 `BIGNUMERIC`。 |
+| **日期** | `DATE` |
+| **时间** | `TIME` |
+| **时间戳** | `DATETIME`，UTC |
+| **时间间隔** | `INTERVAL` |
+| **向量** | `ARRAY<FLOAT64>` |
+| **JSON** | `JSON` |
+| **二进制** | `BYTES` |
+
+文本中的表情符号和其他非 ASCII 字符会原样保留。由 0 和 1 组成的列会加载到 `BOOL` 列中。**JSON** 值可保留 -9223372036854775808 到 18446744073709551615 之间的整数，其他任何数字都必须能用 64 位浮点数精确表示。
+
+目标列无法容纳的值，例如超出列范围的数字，会使步骤失败并指明该列。PlaidCloud 在加载前拒绝某个值，或读取源失败时，目标表保持原样：不会创建、删除或清空任何内容。大型导出会分批加载到临时表中，再一次性复制到目标表，因此目标表不会只包含其中一部分。
+
+## 查看每个作业的成本
+
+工作流步骤通过该连接运行的每个 BigQuery 作业都带有三个标签，因此您可以按它们对 BigQuery 的账单导出进行分组：
+
+| 标签 | 值 |
+|---|---|
+| `plaid_workspace` | 工作区的 ID |
+| `plaid_project` | 项目的 ID |
+| `plaid_step` | 步骤的 ID |
+
+值是小写的 ID，而不是名称。BigQuery 不接受作为标签的值会被省略。步骤表单中的预览不带 `plaid_step` 标签，测试连接不会添加任何标签。
+
+步骤日志会为每个 BigQuery 作业记录一行，格式如下：
+
+```text
+BigQuery <job type> job <job id> (<location>): bytes processed <bytes>, bytes billed <bytes>, slot-ms <ms>, bytes loaded <bytes>, Arrow bytes decoded <bytes>
+```
+
+一行只按该顺序列出 BigQuery 为该作业报告的数据（加载或复制作业不报告计费字节数），没有数据时则显示 `no statistics`。`Arrow bytes decoded` 是导入通过 Storage Read API 读取的结果大小，并非 BigQuery 报告的数据。导入会记录一个 `query` 作业，导出会记录一个 `load` 作业；大型导出分批加载时，还会记录一个 `copy` 作业。
+
+## 另请参阅
+
+- [Google BigQuery 连接器参考](/zh-cn/reference/connectors/google/big-query/)
+- [导入：SQL](/zh-cn/reference/workflow-steps/import/import-sql/)
+- [导出：外部数据库表](/zh-cn/reference/workflow-steps/export/export-external-tables/)
+- [Data Foundation 的 Google Cloud 账单访问](/zh-cn/guides/connections/google-cloud-billing-access-for-data-foundation/)

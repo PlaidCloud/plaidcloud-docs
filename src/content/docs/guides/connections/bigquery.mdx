@@ -1,0 +1,147 @@
+---
+title: BigQuery Connection
+description: Connect workflows to Google BigQuery with a service account key or a Google sign-in, import query results, export tables, and see what each job costs.
+sidebar:
+  order: 4
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+A **BigQuery connection** lets **Import: SQL** read the result of a BigQuery query into a project table, and **Export: External Database Tables** write project tables into a BigQuery dataset. For the connector's fields alone, see the [Google BigQuery connector reference](/reference/connectors/google/big-query/).
+
+## Create the Connection
+
+Create it as described in [Create and Manage a Connection](/guides/connections/create-connection/), choosing **Google BigQuery**. In the editor, enter:
+
+| Field | What to enter |
+|---|---|
+| **Project** | The Google Cloud project BigQuery runs and bills your queries in. A sign-in connection needs one. |
+| **Dataset** | The dataset the connection opens in. A table name with no dataset in an import's SQL, and an export with no **Target schema**, uses it. |
+| **Table** | A table in the dataset. |
+| **Authentication** | How PlaidCloud signs in: **Service account key** or **Sign in with Google**. |
+| **Service Account Key (JSON)** | With **Service account key**, the whole JSON key file of a service account. It is write-only: leave it blank on edit to keep the saved one. |
+
+A connection never falls back to PlaidCloud's own Google credentials. A **Service account key** connection with a blank or invalid key, or a **Sign in with Google** connection nobody has signed in, is refused.
+
+## Sign In With Google
+
+**Sign in with Google** is the recommended way to connect when your organization allows it: no key file is handed around, and one dedicated Google account does the work.
+
+1. Set **Authentication** to **Sign in with Google**, fill in **Project**, **Dataset** and **Table**, and save. The editor stays open after you save so you can sign in. On a connection you haven't saved yet, **Sign in with Google** is off, and its tooltip says *Save the connection, then sign in.* On a saved connection whose **Authentication** you have switched to **Sign in with Google** but not saved, choosing it shows the same message as an alert.
+2. Choose **Sign in with Google**, sign in at Google with the account PlaidCloud should use, and approve. PlaidCloud asks Google for BigQuery access, and for your email address to name the account.
+3. **Sign-in status** then says **Signed in as** and the account. It says **Not signed in** until someone has signed in.
+
+Only the connection's owner or a workspace admin can sign it in, or sign it out. A new sign-in replaces the last one, whoever made it. The sign-in belongs to the environment you made it in.
+
+**Sign out** asks you to confirm, and then stops every workflow and person using the connection until someone signs in again. Changing **Authentication** back to **Service account key** also signs the connection out.
+
+### What the Signed-In Account Means
+
+<Aside type="caution">Every member and scheduled workflow uses this sign-in, which can read and write every BigQuery project the account reaches. The SQL of an import can name any of those projects, not only **Project**.</Aside>
+
+Use a dedicated Google account that has only the access the connection needs, not a person's own account:
+
+- To import, give it **BigQuery Job User** (`roles/bigquery.jobUser`) on **Project**, **BigQuery Data Viewer** (`roles/bigquery.dataViewer`) on the datasets the query reads, and **BigQuery Read Session User** (`roles/bigquery.readSessionUser`) on **Project**. An import reads its result through BigQuery's Storage Read API, which needs the read-session role. Without it, or whenever that read fails, the import still works, reads the result row by row more slowly, and the step warns *The BigQuery Storage read failed (ERROR); imported through the slower row path.*
+- To export, give it **BigQuery Job User** on **Project** and **BigQuery Data Editor** (`roles/bigquery.dataEditor`) on the datasets the export writes to. An export loads its rows with a load job, so it doesn't need the read-session role.
+
+If your organization's Google Workspace restricts third-party apps, a Workspace admin must allow PlaidCloud's app before **Sign in with Google** works. If its session control policy limits how long a Google Cloud session lasts, the admin must also mark PlaidCloud's app as trusted or exempt it from the session length for Google Cloud services, or scheduled workflows fail when the session ends.
+
+Every use of the connection runs as this account: a member's preview or query, a scheduled workflow, and an AI agent working over MCP.
+
+### Sign-In Errors
+
+| You see | What to do |
+|---|---|
+| *The BigQuery connection is not signed in. Its owner must edit the connection and click Sign in with Google.* | The connection's owner edits it and chooses **Sign in with Google**. |
+| *The BigQuery sign-in of ACCOUNT has expired; the connection's owner must edit the connection and click Sign in with Google again.* | The owner edits the connection and chooses **Sign in with Google** again. Google ends a sign-in when the account's access is revoked or its password changes, when a session limit applies, or after six months of no use. |
+| *Google sign-in is not configured for this Workspace. Contact support.* | Contact PlaidCloud support. |
+
+If Google shows *Error 400:* `redirect_uri_mismatch` when you sign in, PlaidCloud's sign-in isn't set up for your workspace's address. Contact PlaidCloud support.
+
+## Import
+
+Add an **Import: SQL** step, choose the BigQuery connection as its **Database Connection**, and write the query in BigQuery SQL. BigQuery runs the query, and only the result comes into the project table. Name a table as `project.dataset.table`, or by its table name alone to read from the connection's **Dataset**.
+
+A preview of the query in the step form warns how many bytes BigQuery estimates the query reads, as *BigQuery estimates this query reads SIZE for this preview query.*
+
+A table BigQuery does not have isn't an error: the step warns with *BigQuery table NAME was not found; imported 0 rows.* and empties the target table.
+
+Each column takes its type from BigQuery's own type, unless the step's column mapping sets one for it:
+
+| BigQuery type | PlaidCloud type |
+|---|---|
+| `INT64` | **Big Integer** |
+| `FLOAT64` | **Double** |
+| `NUMERIC`, `BIGNUMERIC` | **Numeric** |
+| `BOOL` | **Boolean** |
+| `STRING` | **Text** |
+| `GEOGRAPHY` | **Text**, as well-known text (WKT) |
+| `INTERVAL` | **Text**, as an ISO-8601 duration |
+| `BYTES` | **Binary** |
+| `DATE` | **Date** |
+| `DATETIME`, `TIMESTAMP` | **Timestamp** |
+| `TIME` | **Time** |
+| `JSON` | **JSON** |
+| `STRUCT`, `RANGE`, and any repeated column (`ARRAY`) | **JSON** |
+
+A **Numeric** column holds 28 digits before the decimal point and 10 after it. A value with more decimal places is rounded to 10, and the step warns and names the column. A `NUMERIC` or `BIGNUMERIC` value with more than 28 digits before the decimal point can't be held: the step fails naming the column. Set that column's type to **Text** in the step's column mapping to import it.
+
+## Export
+
+Add an **Export: External Database Tables** step, choose the BigQuery connection as its **Connection**, and set **Target schema** to the dataset, or leave it blank for the connection's **Dataset**. **Export Type** decides what happens to the target table:
+
+| **Export Type** | A missing table | A table that exists |
+|---|---|---|
+| **Append Only** | Fails: the step isn't set to create it. | Adds the rows. |
+| **Truncate then Append** | Fails: the step isn't set to create it. | Replaces its rows and keeps its columns. |
+| **Create then Append** | Created from the columns the step writes. | Adds the rows. |
+| **Drop, Create, then Append** | Created from the columns the step writes. | Dropped and created again from the columns the step writes. |
+
+A table the step creates takes these BigQuery types. A table that already exists keeps its own column types, and each value is written as that column holds it.
+
+| PlaidCloud type | BigQuery type |
+|---|---|
+| **Text**, **UUID** | `STRING` |
+| **Tiny Integer**, **Small Integer**, **Integer**, **Big Integer**, **Serial**, **Big Serial** | `INT64` |
+| **Boolean** | `BOOL` |
+| **Float**, **Double** | `FLOAT64` |
+| **Currency** | `NUMERIC` |
+| **Numeric**, **Decimal** | `NUMERIC` when it has at most 9 decimal places and 29 digits before the point, otherwise `BIGNUMERIC`. A **Numeric** or **Decimal** with no size, which is how the Lakehouse stores one, is `BIGNUMERIC`. |
+| **Date** | `DATE` |
+| **Time** | `TIME` |
+| **Timestamp** | `DATETIME`, in UTC |
+| **Time Interval** | `INTERVAL` |
+| **Vector** | `ARRAY<FLOAT64>` |
+| **JSON** | `JSON` |
+| **Binary** | `BYTES` |
+
+Text keeps emoji and other non-ASCII characters as they are. A column of 0 and 1 loads into a `BOOL` column. A **JSON** value keeps integers from -9223372036854775808 to 18446744073709551615, and any other number must be exact as a 64-bit float.
+
+A value the target column can't hold, such as a number outside the column's range, fails the step and names the column. A value PlaidCloud refuses before loading, or a read of the source that fails, leaves the target table as it was: nothing is created, dropped or emptied. A large export is loaded in parts into a temporary table and copied into the target in one step, so the target never holds a part of it.
+
+## See What Each Job Costs
+
+Every BigQuery job a workflow step runs through the connection carries three labels, so you can group BigQuery's billing export by them:
+
+| Label | Value |
+|---|---|
+| `plaid_workspace` | The workspace's ID |
+| `plaid_project` | The project's ID |
+| `plaid_step` | The step's ID |
+
+The values are IDs, never names, in lowercase. A value BigQuery wouldn't accept as a label is left off. A preview in the step form carries no `plaid_step` label, and testing the connection adds no labels.
+
+The step log gets a line for each BigQuery job, in this form:
+
+```text
+BigQuery <job type> job <job id> (<location>): bytes processed <bytes>, bytes billed <bytes>, slot-ms <ms>, bytes loaded <bytes>, Arrow bytes decoded <bytes>
+```
+
+A line lists only the figures BigQuery reports for that job, in that order (a load or copy job reports no bytes billed), or says `no statistics` when there are none. `Arrow bytes decoded` is the size of the result an import read through the Storage Read API, not a figure BigQuery reports. An import logs a `query` job, and an export a `load` job, plus a `copy` job when a large export is loaded in parts.
+
+## See Also
+
+- [Google BigQuery connector reference](/reference/connectors/google/big-query/)
+- [Import: SQL](/reference/workflow-steps/import/import-sql/)
+- [Export: External Database Tables](/reference/workflow-steps/export/export-external-tables/)
+- [Google Cloud Billing Access for Data Foundation](/guides/connections/google-cloud-billing-access-for-data-foundation/)

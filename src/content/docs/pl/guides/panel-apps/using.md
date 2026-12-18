@@ -8,6 +8,8 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 Każda opublikowana aplikacja jest widoczna na ekranie **Aplikacje** wraz z wartościami w kolumnach **Środowisko uruchomieniowe**, **Stan**, **Slug** oraz sygnaturami czasowymi. Kolumna położona najbardziej po lewej otwiera aplikację; pozostałe ikony w wierszu pozwalają zablokować ją przed przypadkowymi zmianami, edytować ją, usunąć, a — w przypadku aplikacji serwerowych — zbudować ją ponownie, przeglądać jej dzienniki i metryki użycia. Ikona otwierania odzwierciedla środowisko uruchomieniowe aplikacji, więc aplikacje WASM i serwerowe łatwo odróżnić na pierwszy rzut oka.
 
+Aplikacja Panel ma historię wersji. Możesz zobaczyć, co się zmieniło i kto to zmienił, oraz przywrócić wcześniejszą wersję opcją **Przywróć ten stan** w oknie **Zmiany**; zobacz [Co zmieniło się](/pl/guides/projects/what-changed/#przywracanie-elementu).
+
 ## Stan budowania (aplikacje serwerowe)
 
 Kolumna **Stan** aplikacji serwerowej śledzi jej budowanie, a lista odświeża się samoczynnie, dopóki budowanie trwa:

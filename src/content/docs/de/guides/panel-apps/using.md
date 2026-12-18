@@ -8,6 +8,8 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 Jede veröffentlichte App erscheint auf dem Bildschirm **Apps** mit ihrer **Laufzeit**, ihrem **Status**, ihrem **Slug** und ihren Zeitstempeln. Die Spalte ganz links öffnet die App; mit den übrigen Zeilensymbolen sperren Sie die App gegen versehentliche Änderungen, bearbeiten oder entfernen sie und – bei Server-Apps – erstellen sie neu, zeigen ihre Protokolle an und rufen ihre Nutzungskennzahlen auf. Das Symbol zum Öffnen spiegelt die Laufzeit der App wider, sodass sich WASM- und Server-Apps auf einen Blick unterscheiden lassen.
 
+Eine Panel-App hat einen Versionsverlauf. Sie sehen, was sich geändert hat und wer es geändert hat, und können mit **Diese wiederherstellen** im Fenster **Änderungen** eine frühere Version zurückbringen; siehe [Was sich geändert hat](/de/guides/projects/what-changed/#ein-element-wiederherstellen).
+
 ## Build-Status (Server-Apps)
 
 Die Spalte **Status** einer Server-App verfolgt ihren Build, und die Liste aktualisiert sich selbstständig, solange ein Build läuft:
