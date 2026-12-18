@@ -1,0 +1,78 @@
+---
+title: Guía del desarrollador de informes
+description: Escriba una plantilla Typst para un paso Report Single o Reports Batch, guárdela en el repositorio Git de informes de su espacio de trabajo y dibújela con la biblioteca y el tema de informes de PlaidCloud.
+sidebar:
+  order: 3
+editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/reports/typst-templates/index.md
+---
+
+Un paso [Report Single](/es/reference/workflow-steps/reports/report-single/) o [Reports Batch](/es/reference/workflow-steps/reports/reports-batch/) genera cada PDF a partir de una plantilla escrita en [Typst](https://typst.app/), un lenguaje de marcado para documentos. La plantilla es una carpeta del repositorio Git de **reports** de su espacio de trabajo, de modo que cada guardado es una versión que puede comparar y restaurar.
+
+Esta guía cubre solo lo que agrega PlaidCloud: el editor, los datos que recibe una plantilla, los archivos en Git, el tema del espacio de trabajo y la biblioteca `/plaid/v1`. PlaidCloud genera con Typst 0.15. Para el lenguaje en sí, use la documentación propia de Typst: el [tutorial](https://typst.app/docs/tutorial/), la [referencia](https://typst.app/docs/reference/) y sus páginas sobre [scripting](https://typst.app/docs/reference/scripting/) y [tablas](https://typst.app/docs/reference/model/table/). El sitio de Typst muestra su versión más reciente, así que cuando una página de allí no coincida con lo que ve, lea el [registro de cambios](https://typst.app/docs/changelog/0.15.1/).
+
+- [What a Template Receives](/es/reference/workflow-steps/reports/typst-templates/what-a-template-receives/): `data`, variables, constantes y el selector de filas.
+- [Template Files in Git](/es/reference/workflow-steps/reports/typst-templates/files-in-git/): la carpeta, las importaciones, las imágenes, el historial y quién puede guardar.
+- [The Workspace Theme](/es/reference/workflow-steps/reports/typst-templates/workspace-theme/): logotipo, colores, fuentes, papel y pie de página.
+- [The Report Library](/es/reference/workflow-steps/reports/typst-templates/library-reference/): formato, elementos de página, `keep-table`, `qr`, `barcode` y gráficos.
+- [Fonts, Limits and Warnings](/es/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/): qué tiene el generador, dónde se detiene y qué significa cada advertencia.
+- [Report Cookbook](/es/reference/workflow-steps/reports/typst-templates/cookbook/): una receta para cada modelo inicial.
+
+Una plantilla, o un archivo que esta lee, que no existe nunca es un error: el paso genera lo que puede y finaliza con una advertencia que nombra la ruta. Un error en la propia plantilla, como un campo mal escrito, es un error, y se muestra con su línea en el editor.
+
+## Primeros pasos
+
+1. En un paso Report Single o Reports Batch, abra la pestaña **Salida**. El grupo **Plantilla de informe** contiene la lista **Plantilla de informe**, con **Editar plantilla** y **Nueva plantilla…** a su lado.
+2. Seleccione **Nueva plantilla…**. El botón está deshabilitado, con la información sobre herramientas *Changing report templates needs permission to contribute to the workspace's Git.*, cuando no tiene ese permiso.
+3. En **Nueva plantilla de informe**, elija un modelo inicial en **Comenzar desde**, escriba la carpeta que se creará en **Carpeta en el repositorio de informes del espacio de trabajo** y seleccione **Crear y abrir**. El cuadro de diálogo muestra el archivo que creará, como *Will create statement/main.typ*. Una carpeta que ya contiene una plantilla pregunta primero *Replace it?*, y **Reemplazar** elimina sus demás archivos.
+4. Edite `main.typ`. La vista previa se redibuja un momento después de que deja de escribir; **Actualizar vista previa** la redibuja de inmediato.
+5. Seleccione **Guardar** para confirmar los archivos modificados en una versión con su nombre.
+6. Seleccione **Representación de prueba** para descargar un PDF real, o **Enviarme una prueba** para enviárselo por correo electrónico.
+7. De vuelta en el paso, elija la carpeta en **Plantilla de informe**.
+
+### Modelos iniciales
+
+Todos los modelos iniciales usan el tema del espacio de trabajo, de modo que el logotipo, los colores y el pie de página ya son correctos. [Report Cookbook](/es/reference/workflow-steps/reports/typst-templates/cookbook/) muestra la idea detrás de cada uno.
+
+| Modelo inicial | Qué le ofrece |
+|---|---|
+| **Extracto** | Un cliente por PDF: líneas, saldo, condiciones. |
+| **Factura** | Destinatario de la factura, partidas, impuestos y total a pagar. |
+| **Carta** | Membrete, bloque de dirección, párrafos combinados. |
+| **Informe tabular** | Una tabla con título que repite su encabezado en cada página. |
+| **Portada** | Una página de título para colocar al frente de cualquier paquete. |
+| **En blanco** | Solo el tema, nada más. |
+| **A partir de los datos de este paso** | Dispone todos los campos de los datos del paso como un primer borrador. |
+
+**A partir de los datos de este paso** aparece solo cuando abre el cuadro de diálogo desde un paso, porque lee los orígenes, las variables y las constantes de ese paso.
+
+### Abrir o escribir una plantilla
+
+**Editar plantilla** abre la plantilla que muestra la lista. **Elegir una plantilla** enumera las carpetas del repositorio de informes que contienen un `main.typ`. **Escribir una ruta…** abre **Ruta de la plantilla**, donde escribe la carpeta de la plantilla o su archivo principal, como `statement/main.typ`, y selecciona **Usar esta ruta**. Una ruta puede contener variables `{name}`, que se rellenan cuando se ejecuta el paso, por ejemplo `{year}/statement`. Una ruta así no es una sola plantilla, de modo que **Editar plantilla** le pide que edite la carpeta a la que se resuelve.
+
+## El editor
+
+La ventana **Plantilla de informe** contiene sus archivos, los campos del paso, una vista previa y los problemas encontrados.
+
+| Parte | Qué hace |
+|---|---|
+| **Guardar**, **Historial** | **Guardar** confirma los archivos modificados. [**Historial**](/es/reference/workflow-steps/reports/typst-templates/files-in-git/#historial-comparación-y-restauración) enumera las versiones. |
+| **Representación de prueba**, **Enviarme una prueba** | Generan los datos del paso en un PDF que usted descarga, o que se envía por correo solo a usted. |
+| **Tema del espacio de trabajo** | Abre el [editor del tema](/es/reference/workflow-steps/reports/typst-templates/workspace-theme/). |
+| **Archivos** | La carpeta de la plantilla, con **Nuevo archivo** y **Cargar imagen**. También se enumeran los archivos del tema del espacio de trabajo, como *_theme/theme.json (workspace theme)*. |
+| **Campos** | Los orígenes del paso, **Variables** y **Constantes**, con **Buscar campos**. Haga clic en un campo para insertarlo en el cursor. |
+| **Vista previa** | Las primeras páginas de la generación, con el selector de filas. |
+| **Problemas y advertencias** | Una línea por cada **Error** o **Advertencia**, con su **Ubicación** y su **Mensaje**. Abra una línea para ir a su lugar en el archivo. |
+
+### Vista previa, representación de prueba y Enviarme una prueba
+
+Las tres ejecutan sus ediciones sin guardar y leen la configuración propia del paso tal como está en el formulario, guardada o no.
+
+- La vista previa dibuja hasta las primeras cinco páginas, con *Showing the first 3 of 12 pages.* cuando hay más.
+- **Representación de prueba** genera un PDF real y lo descarga. No se escribe nada en una cuenta de documentos.
+- **Enviarme una prueba** genera la fila como lo hará el paso y envía el PDF por correo electrónico solo a usted, a la dirección de su cuenta de PlaidCloud. El asunto dice *Test: statement, row 1*, y las advertencias se enumeran en el correo. Sin una dirección de correo electrónico en su cuenta, lo rechaza.
+
+La vista previa, **Representación de prueba** y **Enviarme una prueba** leen las primeras 100 filas de cada tabla y se detienen en el límite de tiempo interactivo de [Fonts, Limits and Warnings](/es/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/#límites). Una ejecución del paso lee todas las filas.
+
+### Guardar
+
+**Guardar** confirma cada archivo modificado como una versión. Se rechaza con *The template changed since you opened it.* cuando alguien guardó la carpeta después de que usted la abriera; **Recargar, conservando mis cambios** lee su versión y conserva sus ediciones en el editor. Un guardado contiene como máximo 200 archivos y 5 MB.

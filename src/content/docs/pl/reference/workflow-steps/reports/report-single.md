@@ -10,14 +10,18 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 
 
-Renderuje raport PDF z szablonu RML (Report Markup Language), wypełnionego danymi z jednej lub kilku tabel PlaidCloud. Używaj go do formalnych, sformatowanych raportów — faktur, sprawozdań finansowych, zgłoszeń regulacyjnych, markowych zestawień.
+Renderuje raport PDF z szablonu Typst, wypełnionego danymi z jednej lub kilku tabel PlaidCloud. Używaj go do formalnych, sformatowanych raportów — faktur, sprawozdań finansowych, zgłoszeń regulacyjnych, markowych zestawień.
 
-Szablon RML definiuje układ (rozmiar strony, czcionki, stały tekst, rozmieszczenie tabel); tabele wejściowe dostarczają dane zmienne. Porównaj z [Reports Batch](/pl/reference/workflow-steps/reports/reports-batch/), gdy jeden szablon ma wygenerować wiele raportów (np. po jednym na klienta).
+Szablon jest folderem w repozytorium Git raportów obszaru roboczego. Definiuje układ (rozmiar strony, czcionki, stały tekst, rozmieszczenie tabel); tabele wejściowe dostarczają dane zmienne. Porównaj z [Reports Batch](/pl/reference/workflow-steps/reports/reports-batch/), gdy jeden szablon ma wygenerować wiele raportów (np. po jednym na klienta).
+
+Wybierz szablon w polu **Szablon raportu** na karcie **Dane wyjściowe** albo wybierz **Nowy szablon…**, aby zacząć od szablonu startowego. **Edycja szablonu** otwiera edytor z podglądem, renderowaniem testowym i historią wersji. Zasady pisania szablonów opisuje [Przewodnik dla twórców raportów](/pl/reference/workflow-steps/reports/typst-templates/), a dane przekazywane przez krok — [What a Template Receives](/pl/reference/workflow-steps/reports/typst-templates/what-a-template-receives/).
+
+Brak szablonu lub pliku, który szablon odczytuje, jest ostrzeżeniem, nigdy błędem: krok renderuje to, co może, i kończy się ostrzeżeniem wskazującym ścieżkę.
 
 
 ## Nazwy odczytywane przez szablon
 
-Szablon odczytuje według nazwy każde źródło na karcie **Dane raportu** oraz każdą stałą w sekcji **Stałe raportu (wartości stałe)**. Nowe źródła mają nazwy `new_source`, `new_source_2` itd., które szablon może odczytać bez zmian; zmień je tak, aby mówiły, co zawierają.
+Szablon odczytuje według nazwy każde źródło na karcie **Źródło** oraz każdą stałą w sekcji **Stałe raportu (wartości stałe)**. Nowe źródła mają nazwy `new_source`, `new_source_2` itd., które szablon może odczytać bez zmian; zmień je tak, aby mówiły, co zawierają.
 
 
 ## Co jest sprawdzane przy zapisie
@@ -32,15 +36,9 @@ Każda nazwa źródła i stałej musi być:
 
 ## Czego szablon nie może uruchomić
 
-Szablon nie może uruchamiać kodu, zapisywać plików ani odczytywać zewnętrznych encji. Gdy szablon zawiera cokolwiek z tego, krok renderuje raport bez tych elementów i kończy się ostrzeżeniem, które wskazuje szablon i to, co pominięto: *Report template … rendered without …: a template cannot run code, write a file or read an external entity.*
+Szablon jest renderowany we własnym prywatnym folderze, więc nie sięga poza swój raport: odczytuje tylko pliki z repozytorium raportów obszaru roboczego, nie może zapisać pliku i nie może pobrać pakietu. Ładuje się tylko to, co dostarcza PlaidCloud, na przykład pakiet kodów kreskowych stojący za `qr` i `barcode`.
 
-- Elementy `plugInFlowable`, `plugInGraphic` i `evalString`.
-- `logConfig` oraz elementy `log`, `debug`, `info`, `warning`, `error` i `critical`, które zapisują do jego dziennika.
-- Element, na przykład obraz lub czcionka, którego plik jest wskazany wewnątrz pakietu Pythona jako `[package]/path`.
-- `labelTextFormat`, który wskazuje obiekt Pythona zamiast podawać format: etykiety osi wykresu używają formatu domyślnego.
-- Encja zewnętrzna, która jest odczytywana jako pusta. Encje, które szablon sam deklaruje, nadal są rozwijane.
-
-Usuń je z szablonu, aby usunąć ostrzeżenie.
+Plik, o który prosi szablon, a którego nie ma w repozytorium, albo ścieżka, której żaden dysk nie pomieści, jest ostrzeżeniem wskazującym ją, a w jej miejsce używany jest pusty zastępnik. Zobacz [Template Files in Git](/pl/reference/workflow-steps/reports/typst-templates/files-in-git/#importy-obrazy-i-pliki-danych).
 
 
 ## Gdy uruchomienie zatrzyma się przed zakończeniem

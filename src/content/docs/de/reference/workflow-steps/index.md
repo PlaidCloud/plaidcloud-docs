@@ -37,7 +37,7 @@ Workflow-Schritte sind die Bausteine der PlaidCloud-Automatisierung. Jeder Schri
 ### Kommunikation
 
 - [Benachrichtigungen](/de/reference/workflow-steps/notifications/) – E-Mail, Slack, Teams, SMS, Webhook, Twitter, Protokoll
-- [Berichte](/de/reference/workflow-steps/reports/) – einzelne oder gebündelte PDF-Berichte aus RML-Vorlagen rendern
+- [Berichte](/de/reference/workflow-steps/reports/) – einzelne oder gebündelte PDF-Berichte aus Typst-Vorlagen rendern
 
 ### Workflow-Steuerung
 

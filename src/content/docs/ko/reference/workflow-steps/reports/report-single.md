@@ -10,14 +10,18 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 
 
-하나 이상의 PlaidCloud 테이블 데이터를 채워 넣은 RML(Report Markup Language) 템플릿으로 PDF 보고서를 렌더링합니다. 청구서, 재무제표, 규제 신고서, 브랜드 요약 자료와 같이 서식을 갖춘 공식 보고서에 사용하십시오.
+하나 이상의 PlaidCloud 테이블 데이터를 채워 넣은 Typst 템플릿으로 PDF 보고서를 렌더링합니다. 청구서, 재무제표, 규제 신고서, 브랜드 요약 자료와 같이 서식을 갖춘 공식 보고서에 사용하십시오.
 
-RML 템플릿은 레이아웃(페이지 크기, 글꼴, 고정 텍스트, 테이블 위치)을 정의하고, 입력 테이블은 가변 데이터를 제공합니다. 하나의 템플릿으로 많은 보고서(예: 고객별 보고서 하나씩)를 생성해야 한다면 [Reports Batch](/ko/reference/workflow-steps/reports/reports-batch/) 단계를 비교해 보십시오.
+템플릿은 워크스페이스의 보고서 Git 저장소에 있는 폴더입니다. 템플릿은 레이아웃(페이지 크기, 글꼴, 고정 텍스트, 테이블 위치)을 정의하고, 입력 테이블은 가변 데이터를 제공합니다. 하나의 템플릿으로 많은 보고서(예: 고객별 보고서 하나씩)를 생성해야 한다면 [Reports Batch](/ko/reference/workflow-steps/reports/reports-batch/) 단계를 비교해 보십시오.
+
+**출력** 탭의 **보고서 템플릿**에서 템플릿을 선택하거나, **새 템플릿…** 을 선택해 스타터에서 시작하십시오. **템플릿 편집**을 선택하면 미리 보기, 테스트 렌더링, 버전 기록이 있는 편집기가 열립니다. 템플릿 작성은 [보고서 개발자 가이드](/ko/reference/workflow-steps/reports/typst-templates/)를, 단계가 넘겨주는 데이터는 [What a Template Receives](/ko/reference/workflow-steps/reports/typst-templates/what-a-template-receives/)을 참고하십시오.
+
+템플릿이나 템플릿이 읽는 파일이 없으면 오류가 아니라 경고입니다. 단계는 렌더링할 수 있는 부분을 렌더링하고, 경로를 명시한 경고와 함께 완료됩니다.
 
 
 ## 템플릿이 읽는 이름
 
-템플릿은 **보고서 데이터** 탭의 각 소스와 **보고서 상수(고정 값)** 아래의 각 상수를 이름으로 읽습니다. 새 소스의 이름은 `new_source`, `new_source_2` 등으로 지정되며 템플릿이 그대로 읽을 수 있습니다. 담고 있는 내용을 알 수 있도록 이름을 바꾸십시오.
+템플릿은 **소스** 탭의 각 소스와 **보고서 상수(고정 값)** 아래의 각 상수를 이름으로 읽습니다. 새 소스의 이름은 `new_source`, `new_source_2` 등으로 지정되며 템플릿이 그대로 읽을 수 있습니다. 담고 있는 내용을 알 수 있도록 이름을 바꾸십시오.
 
 
 ## 저장할 때 검사하는 항목
@@ -32,15 +36,9 @@ RML 템플릿은 레이아웃(페이지 크기, 글꼴, 고정 텍스트, 테이
 
 ## 템플릿이 실행할 수 없는 것
 
-템플릿은 코드를 실행하거나, 파일을 쓰거나, 외부 엔터티를 읽을 수 없습니다. 템플릿에 이 중 하나라도 있으면 단계는 해당 부분을 제외하고 보고서를 렌더링하며, 템플릿과 제외된 내용을 명시한 경고와 함께 완료됩니다. *Report template … rendered without …: a template cannot run code, write a file or read an external entity.*
+템플릿은 자체 비공개 폴더에서 렌더링되므로 해당 보고서 밖으로 접근할 수 없습니다. 워크스페이스의 보고서 저장소에 있는 파일만 읽고, 파일을 쓸 수 없으며, 패키지를 다운로드할 수 없습니다. `qr`과 `barcode`의 바탕이 되는 바코드 패키지처럼 PlaidCloud가 제공하는 것만 로드됩니다.
 
-- `plugInFlowable`, `plugInGraphic`, `evalString` 요소.
-- `logConfig`, 그리고 그 로그에 기록하는 `log`, `debug`, `info`, `warning`, `error`, `critical` 요소.
-- 이미지나 글꼴처럼, 파일이 Python 패키지 안의 `[package]/path` 형태로 지정된 요소.
-- 형식을 지정하지 않고 Python 객체를 지정하는 `labelTextFormat`: 차트의 축 레이블에는 기본 형식이 사용됩니다.
-- 비어 있는 것으로 읽히는 외부 엔터티. 템플릿이 직접 선언한 엔터티는 계속 확장됩니다.
-
-경고를 없애려면 템플릿에서 이들을 제거하십시오.
+템플릿이 요청한 파일이 저장소에 없거나 디스크에 둘 수 없는 경로이면 해당 경로를 명시한 경고가 표시되고 빈 대체 항목이 사용됩니다. [Template Files in Git](/ko/reference/workflow-steps/reports/typst-templates/files-in-git/#가져오기-이미지-데이터-파일)을 참고하십시오.
 
 ## 실행이 일찍 중단될 때
 

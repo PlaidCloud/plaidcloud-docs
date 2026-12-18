@@ -1,0 +1,78 @@
+---
+title: 보고서 개발자 가이드
+description: Report Single 또는 Reports Batch 단계용 Typst 템플릿을 작성하고, 워크스페이스의 보고서 Git 저장소에 보관하며, PlaidCloud의 보고서 라이브러리와 테마로 렌더링합니다.
+sidebar:
+  order: 3
+editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/reports/typst-templates/index.md
+---
+
+[Report Single](/ko/reference/workflow-steps/reports/report-single/) 또는 [Reports Batch](/ko/reference/workflow-steps/reports/reports-batch/) 단계는 문서용 마크업 언어인 [Typst](https://typst.app/)로 작성한 템플릿으로 각 PDF를 렌더링합니다. 템플릿은 워크스페이스의 **reports** Git 저장소에 있는 폴더이므로, 저장할 때마다 비교하고 복원할 수 있는 버전이 만들어집니다.
+
+이 가이드는 PlaidCloud가 추가한 부분만 다룹니다. 편집기, 템플릿이 받는 데이터, Git의 파일, 워크스페이스 테마, `/plaid/v1` 라이브러리입니다. PlaidCloud는 Typst 0.15로 렌더링합니다. 언어 자체는 Typst의 공식 문서를 참고하십시오. [튜토리얼](https://typst.app/docs/tutorial/), [레퍼런스](https://typst.app/docs/reference/), 그리고 [스크립팅](https://typst.app/docs/reference/scripting/)과 [테이블](https://typst.app/docs/reference/model/table/) 페이지가 있습니다. Typst 사이트에는 최신 릴리스 내용이 표시되므로, 그곳의 페이지가 실제 동작과 다르면 [변경 내역](https://typst.app/docs/changelog/0.15.1/)을 읽어 보십시오.
+
+- [What a Template Receives](/ko/reference/workflow-steps/reports/typst-templates/what-a-template-receives/) — `data`, 변수, 상수, 행 선택기입니다.
+- [Template Files in Git](/ko/reference/workflow-steps/reports/typst-templates/files-in-git/) — 폴더, 가져오기, 이미지, 기록, 저장 권한입니다.
+- [The Workspace Theme](/ko/reference/workflow-steps/reports/typst-templates/workspace-theme/) — 로고, 색상, 글꼴, 용지, 바닥글입니다.
+- [The Report Library](/ko/reference/workflow-steps/reports/typst-templates/library-reference/) — 서식 지정, 페이지 구성 요소, `keep-table`, `qr`, `barcode`, 차트입니다.
+- [Fonts, Limits and Warnings](/ko/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/) — 렌더러가 갖춘 것, 한계, 각 경고의 의미입니다.
+- [Report Cookbook](/ko/reference/workflow-steps/reports/typst-templates/cookbook/) — 스타터별 레시피입니다.
+
+템플릿이나 템플릿이 읽는 파일이 없는 경우는 오류가 아닙니다. 단계는 렌더링할 수 있는 부분을 렌더링하고, 경로를 명시한 경고와 함께 완료됩니다. 필드 이름 오타처럼 템플릿 자체의 실수는 오류이며, 편집기에 해당 줄과 함께 표시됩니다.
+
+## 시작하기
+
+1. Report Single 또는 Reports Batch 단계에서 **출력** 탭을 엽니다. **보고서 템플릿** 그룹에 **보고서 템플릿** 목록이 있고, 그 옆에 **템플릿 편집**과 **새 템플릿…** 이 있습니다.
+2. **새 템플릿…** 을 선택합니다. 워크스페이스 Git에 기여할 권한이 없으면 이 버튼은 *Changing report templates needs permission to contribute to the workspace's Git.*라는 툴팁과 함께 비활성화됩니다.
+3. **새 보고서 템플릿**에서 **시작 기준** 아래의 스타터를 선택하고, **워크스페이스 보고서 저장소의 폴더**에 만들 폴더를 입력한 다음 **만들고 열기**를 선택합니다. 대화 상자에는 만들 파일이 *Will create statement/main.typ*과 같이 표시됩니다. 이미 템플릿이 들어 있는 폴더이면 먼저 *Replace it?*라고 묻고, **바꾸기**를 선택하면 그 폴더의 다른 파일이 삭제됩니다.
+4. `main.typ`를 편집합니다. 입력을 멈추면 잠시 후 미리 보기가 다시 그려지며, **미리보기 새로 고침**을 선택하면 즉시 다시 그려집니다.
+5. **저장**을 선택하면 변경된 파일이 사용자 이름으로 하나의 버전으로 커밋됩니다.
+6. **테스트 렌더링**을 선택하면 실제 PDF 하나를 다운로드하고, **테스트 메일 받기**를 선택하면 본인에게 이메일로 보냅니다.
+7. 단계로 돌아가 **보고서 템플릿**에서 폴더를 선택합니다.
+
+### 스타터
+
+모든 스타터는 워크스페이스 테마를 사용하므로 로고, 색상, 바닥글이 이미 맞게 설정되어 있습니다. 각 스타터의 아이디어는 [Report Cookbook](/ko/reference/workflow-steps/reports/typst-templates/cookbook/)에서 볼 수 있습니다.
+
+| 스타터 | 제공하는 것 |
+|---|---|
+| **명세서** | PDF 하나에 고객 한 명: 항목, 잔액, 조건. |
+| **송장** | 청구 대상, 품목, 세금, 지불할 총액. |
+| **레터** | 레터헤드, 주소 블록, 병합된 단락. |
+| **표 형식 보고서** | 모든 페이지에서 헤더가 반복되는 제목이 있는 테이블. |
+| **표지 페이지** | 어떤 묶음 앞에도 놓을 수 있는 표지. |
+| **비어 있음** | 테마만 있고 다른 것은 없음. |
+| **이 단계의 데이터에서** | 단계 데이터의 모든 필드를 초안으로 배치함. |
+
+**이 단계의 데이터에서**는 단계의 소스, 변수, 상수를 읽으므로 단계에서 대화 상자를 열 때만 나타납니다.
+
+### 템플릿 열기 또는 입력
+
+**템플릿 편집**은 목록에 표시된 템플릿을 엽니다. **템플릿 선택**은 보고서 저장소에서 `main.typ`가 있는 폴더를 나열합니다. **경로 입력…** 은 **템플릿 경로**를 열며, 여기에 템플릿의 폴더나 `statement/main.typ`와 같은 메인 파일을 입력하고 **이 경로 사용**을 선택합니다. 경로에는 `{year}/statement`처럼 단계가 실행될 때 채워지는 `{name}` 변수를 넣을 수 있습니다. 이런 경로는 하나의 템플릿이 아니므로, **템플릿 편집**은 그 경로가 가리키는 폴더를 편집하라고 안내합니다.
+
+## 편집기
+
+**보고서 템플릿** 창에는 파일, 단계의 필드, 미리 보기, 발견된 문제가 표시됩니다.
+
+| 부분 | 기능 |
+|---|---|
+| **저장**, **기록** | **저장**은 변경된 파일을 커밋합니다. [**기록**](/ko/reference/workflow-steps/reports/typst-templates/files-in-git/#기록-비교-복원)은 버전을 나열합니다. |
+| **테스트 렌더링**, **테스트 메일 받기** | 단계의 데이터를 PDF로 렌더링하여 다운로드하거나 본인에게만 이메일로 보냅니다. |
+| **워크스페이스 테마** | [테마 편집기](/ko/reference/workflow-steps/reports/typst-templates/workspace-theme/)를 엽니다. |
+| **파일** | 템플릿의 폴더이며 **새 파일**과 **이미지 업로드**가 있습니다. 워크스페이스 테마의 파일도 *_theme/theme.json (workspace theme)*과 같이 나열됩니다. |
+| **필드** | 단계의 소스, **변수**, **상수**이며 **필드 검색**이 있습니다. 필드를 클릭하면 커서 위치에 삽입됩니다. |
+| **미리 보기** | 행 선택기와 함께 렌더링 결과의 첫 페이지들을 표시합니다. |
+| **문제 및 경고** | **오류** 또는 **경고**마다 한 줄이 있으며 **위치**와 **메시지**가 표시됩니다. 줄을 열면 파일의 해당 위치로 이동합니다. |
+
+### 미리 보기, 테스트 렌더링, 테스트 메일 받기
+
+세 가지 모두 저장하지 않은 편집 내용을 실행하며, 단계 자체의 설정은 저장 여부와 관계없이 폼에 있는 그대로 읽습니다.
+
+- 미리 보기는 최대 처음 다섯 페이지를 그리며, 더 있으면 *Showing the first 3 of 12 pages.*라고 표시됩니다.
+- **테스트 렌더링**은 실제 PDF 하나를 렌더링하여 다운로드합니다. 문서 계정에는 아무것도 기록되지 않습니다.
+- **테스트 메일 받기**는 단계가 렌더링하는 것과 같은 방식으로 행을 렌더링하여 PlaidCloud 계정의 주소로 본인에게만 PDF를 이메일로 보냅니다. 제목은 *Test: statement, row 1*로 표시되고, 경고는 이메일에 나열됩니다. 계정에 이메일 주소가 없으면 거부됩니다.
+
+미리 보기, **테스트 렌더링**, **테스트 메일 받기**는 각 테이블의 처음 100개 행을 읽고, [Fonts, Limits and Warnings](/ko/reference/workflow-steps/reports/typst-templates/fonts-limits-and-warnings/#제한)에 나온 대화형 시간 제한에서 멈춥니다. 단계를 실행하면 모든 행을 읽습니다.
+
+### 저장
+
+**저장**은 변경된 모든 파일을 하나의 버전으로 커밋합니다. 폴더를 연 뒤에 다른 사람이 저장했다면 *The template changed since you opened it.*라며 거부되며, **내 편집 내용을 유지하고 다시 불러오기**는 상대방의 버전을 읽으면서 편집기의 내 편집 내용은 유지합니다. 저장은 최대 200개 파일과 5 MB까지 가능합니다.

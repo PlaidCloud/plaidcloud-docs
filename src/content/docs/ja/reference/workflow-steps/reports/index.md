@@ -1,16 +1,20 @@
 ---
 title: レポートステップ
-description: RML テンプレートと表形式データから、書式設定された PDF レポートを生成するワークフローステップです。
+description: Typst テンプレートと表形式データから、書式設定された PDF レポートを生成するワークフローステップです。
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/reports/index.md
 ---
 
-RML テンプレートと表形式データから、書式設定された PDF レポートを生成するワークフローステップです。
+Typst テンプレートと表形式データから、書式設定された PDF レポートを生成するワークフローステップです。テンプレートは、ワークスペースのレポート用 Git リポジトリ内のフォルダーで、テンプレートエディターで作成とプレビューを行います。
 
 ## ステップ
 
 - [Report Single](/ja/reference/workflow-steps/reports/report-single/)
 - [Reports Batch](/ja/reference/workflow-steps/reports/reports-batch/)
 - [レポート: パッケージ化マクロ](/ja/reference/workflow-steps/reports/report-packaged-macro/)
+
+## テンプレートの作成
+
+- [レポート開発者ガイド](/ja/reference/workflow-steps/reports/typst-templates/) — エディター、テンプレートが受け取るもの、Git 内のファイル、ワークスペーステーマ、レポートライブラリ、フォントと制限、クックブック。
 
 ## レポートの構成要素
 

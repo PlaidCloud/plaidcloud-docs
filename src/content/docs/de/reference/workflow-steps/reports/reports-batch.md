@@ -10,14 +10,18 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 
 
-Rendert viele PDF-Berichte aus einer einzigen RML-Vorlage, gesteuert durch eine Steuertabelle. Pro Zeile der Steuertabelle wird ein Bericht erzeugt, wobei die Spaltenwerte der jeweiligen Zeile als Parameter für das Rendering dieses Berichts dienen.
+Rendert viele PDF-Berichte aus einer einzigen Typst-Vorlage, gesteuert durch eine Steuertabelle. Pro Zeile der Steuertabelle wird ein Bericht erzeugt, wobei die Spaltenwerte der jeweiligen Zeile als Parameter für das Rendering dieses Berichts dienen.
 
 Typische Verwendung: Kundenkontoauszüge (ein PDF pro Kunde), Finanzberichte pro Einheit (ein PDF pro Geschäftseinheit), Rechnungen (ein PDF pro Auftrag). Vergleichen Sie mit [Report Single](/de/reference/workflow-steps/reports/report-single/) für die einmalige Berichtserstellung.
+
+Die Vorlage ist ein Ordner im Reports-Git-Repository des Workspace. Wählen Sie auf der Registerkarte **Ausgabe** unter **Berichtsvorlage** eine aus, oder wählen Sie **Neue Vorlage…**, um mit einer Starter-Vorlage zu beginnen. **Vorlage bearbeiten** öffnet den Editor, in dem **Zeile suchen** und die Zeilenauswahl jede Stapelzeile in der Vorschau zeigen. Wie Sie Vorlagen schreiben, steht im [Report Developer Guide](/de/reference/workflow-steps/reports/typst-templates/), und wie eine Stapelzeile die Vorlage erreicht, in [What a Template Receives](/de/reference/workflow-steps/reports/typst-templates/what-a-template-receives/#ein-bericht-pro-stapelzeile).
+
+Eine Vorlage oder eine Datei, die sie liest, die nicht vorhanden ist, löst eine Warnung aus, nie einen Fehler: Jede Zeile rendert, was sie kann, und der Schritt endet mit einer Warnung, die den Pfad nennt.
 
 
 ## Namen, die die Vorlage liest
 
-Die Vorlage liest jede Quelle auf der Registerkarte **Berichtsdaten** und jede Zielspalte der Zuordnung **Datenquelle der Stapeldatensatzwerte** über ihren Namen. Es gibt keinen Abschnitt für Konstanten: Jede Stapelzeile liefert die Werte der Vorlage für ihren Bericht. Neue Quellen heißen `new_source`, `new_source_2` usw.; die Vorlage kann sie unverändert lesen.
+Die Vorlage liest jede Quelle auf der Registerkarte **Spalten** und jede Zielspalte der Zuordnung **Datenquelle der Stapeldatensatzwerte** auf der Registerkarte **Quelle** über ihren Namen. Es gibt keinen Abschnitt für Konstanten: Jede Stapelzeile liefert die Werte der Vorlage für ihren Bericht. Neue Quellen heißen `new_source`, `new_source_2` usw.; die Vorlage kann sie unverändert lesen.
 
 
 ## Was beim Speichern geprüft wird
@@ -29,7 +33,7 @@ Wird gespeichert, obwohl eine Stapelquelltabelle gewählt, die Stapelzuordnung a
 
 ## Was eine Vorlage nicht ausführen kann
 
-Eine Vorlage kann weder Code ausführen noch eine Datei schreiben noch eine externe Entität lesen: Der Schritt lässt diese Teile weg und endet mit einer Warnung, wie bei [Report Single](/de/reference/workflow-steps/reports/report-single/#was-eine-vorlage-nicht-ausführen-kann).
+Eine Vorlage liest nur Dateien im Reports-Repository des Workspace, kann keine Datei schreiben und kein Paket herunterladen, wie bei [Report Single](/de/reference/workflow-steps/reports/report-single/#was-eine-vorlage-nicht-ausführen-kann).
 
 
 ## Leere Stapeltabelle

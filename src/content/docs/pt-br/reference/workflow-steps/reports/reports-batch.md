@@ -10,14 +10,18 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 
 
-Renderiza vários relatórios em PDF a partir de um único modelo RML, orientado por uma tabela de controle. É produzido um relatório por linha da tabela de controle, e os valores das colunas de cada linha são usados como parâmetros na renderização daquele relatório.
+Renderiza vários relatórios em PDF a partir de um único modelo Typst, orientado por uma tabela de controle. É produzido um relatório por linha da tabela de controle, e os valores das colunas de cada linha são usados como parâmetros na renderização daquele relatório.
 
 Uso comum: extratos de clientes (um PDF por cliente), demonstrações financeiras por unidade (um PDF por unidade de negócios), faturas (um PDF por pedido). Compare com [Report Single](/pt-br/reference/workflow-steps/reports/report-single/) para a geração de relatórios avulsos.
+
+O modelo é uma pasta no repositório Git de relatórios do espaço de trabalho. Escolha um em **Modelo de relatório** na guia **Saída** ou selecione **Novo modelo…** para começar a partir de um modelo inicial. **Editar modelo** abre o editor, em que **Localizar linha** e o seletor de linhas pré-visualizam qualquer linha do lote. Consulte o [Guia do desenvolvedor de relatórios](/pt-br/reference/workflow-steps/reports/typst-templates/) para escrever modelos e [What a Template Receives](/pt-br/reference/workflow-steps/reports/typst-templates/what-a-template-receives/#um-relatório-para-cada-linha-do-lote) para saber como uma linha do lote chega ao modelo.
+
+Um modelo, ou um arquivo que ele lê, que não existe é um aviso, nunca um erro: cada linha renderiza o que puder, e a etapa termina com um aviso que nomeia o caminho.
 
 
 ## Nomes que o Modelo Lê
 
-O modelo lê cada fonte da guia **Dados do relatório**, e cada coluna de destino do mapeamento **Fonte de dados dos valores de registro do lote**, pelo respectivo nome. Não há seção de constantes: cada linha do lote fornece os valores do modelo para o seu relatório. As novas fontes são nomeadas `new_source`, `new_source_2` e assim por diante, e o modelo pode lê-las como estão.
+O modelo lê cada fonte da guia **Colunas**, e cada coluna de destino do mapeamento **Fonte de dados dos valores de registro do lote** na guia **Origem**, pelo respectivo nome. Não há seção de constantes: cada linha do lote fornece os valores do modelo para o seu relatório. As novas fontes são nomeadas `new_source`, `new_source_2` e assim por diante, e o modelo pode lê-las como estão.
 
 
 ## O Que É Verificado ao Salvar
@@ -29,7 +33,7 @@ Salvar com uma tabela de origem do lote escolhida, mas com o mapeamento do lote 
 
 ## O Que um Modelo Não Pode Executar
 
-Um modelo não pode executar código, gravar um arquivo nem ler uma entidade externa: a etapa deixa essas partes de fora e termina com um aviso, como em [Report Single](/pt-br/reference/workflow-steps/reports/report-single/#o-que-um-modelo-não-pode-executar).
+Um modelo lê apenas arquivos do repositório de relatórios do espaço de trabalho, não pode gravar um arquivo e não pode baixar um pacote, como em [Report Single](/pt-br/reference/workflow-steps/reports/report-single/#o-que-um-modelo-não-pode-executar).
 
 
 ## Tabela de Lote Vazia

@@ -10,14 +10,18 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 
 
-Renderiza um relatório em PDF a partir de um modelo RML (Report Markup Language), preenchido com dados de uma ou mais tabelas do PlaidCloud. Use-a para relatórios formais e formatados — faturas, demonstrações financeiras, declarações regulatórias, resumos com a identidade da marca.
+Renderiza um relatório em PDF a partir de um modelo Typst, preenchido com dados de uma ou mais tabelas do PlaidCloud. Use-a para relatórios formais e formatados — faturas, demonstrações financeiras, declarações regulatórias, resumos com a identidade da marca.
 
-O modelo RML define o layout (tamanho da página, fontes, texto fixo, posição das tabelas); as tabelas de entrada fornecem os dados variáveis. Compare com [Reports Batch](/pt-br/reference/workflow-steps/reports/reports-batch/) quando um modelo precisar produzir vários relatórios (por exemplo, um por cliente).
+O modelo é uma pasta no repositório Git de relatórios do espaço de trabalho. Ele define o layout (tamanho da página, fontes, texto fixo, posição das tabelas); as tabelas de entrada fornecem os dados variáveis. Compare com [Reports Batch](/pt-br/reference/workflow-steps/reports/reports-batch/) quando um modelo precisar produzir vários relatórios (por exemplo, um por cliente).
+
+Escolha um modelo em **Modelo de relatório** na guia **Saída** ou selecione **Novo modelo…** para começar a partir de um modelo inicial. **Editar modelo** abre o editor, com uma pré-visualização, uma renderização de teste e um histórico de versões. Consulte o [Guia do desenvolvedor de relatórios](/pt-br/reference/workflow-steps/reports/typst-templates/) para escrever modelos e [What a Template Receives](/pt-br/reference/workflow-steps/reports/typst-templates/what-a-template-receives/) para os dados que a etapa entrega.
+
+Um modelo, ou um arquivo que ele lê, que não existe é um aviso, nunca um erro: a etapa renderiza o que puder e termina com um aviso que nomeia o caminho.
 
 
 ## Nomes que o Modelo Lê
 
-O modelo lê cada fonte da guia **Dados do relatório**, e cada constante em **Constantes do relatório (valores fixos)**, pelo respectivo nome. As novas fontes são nomeadas `new_source`, `new_source_2` e assim por diante, e o modelo pode lê-las como estão; renomeie-as para indicar o que contêm.
+O modelo lê cada fonte da guia **Origem**, e cada constante em **Constantes do relatório (valores fixos)**, pelo respectivo nome. As novas fontes são nomeadas `new_source`, `new_source_2` e assim por diante, e o modelo pode lê-las como estão; renomeie-as para indicar o que contêm.
 
 
 ## O Que É Verificado ao Salvar
@@ -32,15 +36,9 @@ Todo nome de fonte e de constante deve ser:
 
 ## O Que um Modelo Não Pode Executar
 
-Um modelo não pode executar código, gravar um arquivo nem ler uma entidade externa. Quando um modelo tem algum desses itens, a etapa renderiza o relatório sem eles e termina com um aviso que nomeia o modelo e o que foi deixado de fora: *Report template … rendered without …: a template cannot run code, write a file or read an external entity.*
+Um modelo é desenhado em sua própria pasta privada, portanto não alcança nada além do seu relatório: ele lê apenas arquivos do repositório de relatórios do espaço de trabalho, não pode gravar um arquivo e não pode baixar um pacote. Só é carregado o que o PlaidCloud fornece, como o pacote de códigos de barras por trás de `qr` e `barcode`.
 
-- Elementos `plugInFlowable`, `plugInGraphic` e `evalString`.
-- `logConfig` e os elementos `log`, `debug`, `info`, `warning`, `error` e `critical` que gravam no seu log.
-- Um elemento, como uma imagem ou uma fonte, cujo arquivo é nomeado dentro de um pacote Python, como `[package]/path`.
-- Um `labelTextFormat` que nomeia um objeto Python em vez de dar um formato: os rótulos do eixo do gráfico usam o formato padrão.
-- Uma entidade externa, que é lida como vazia. As entidades que o próprio modelo declara continuam sendo expandidas.
-
-Remova-os do modelo para eliminar o aviso.
+Um arquivo que o modelo pede e que não está no repositório, ou um caminho que nenhum disco pode conter, é um aviso que o nomeia, e um substituto vazio é usado. Consulte [Template Files in Git](/pt-br/reference/workflow-steps/reports/typst-templates/files-in-git/#importações-imagens-e-arquivos-de-dados).
 
 ## Quando a Execução É Interrompida Antes do Fim
 

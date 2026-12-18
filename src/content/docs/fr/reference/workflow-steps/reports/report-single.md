@@ -10,14 +10,18 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 
 
-Génère un rapport PDF à partir d'un modèle RML (Report Markup Language), alimenté par les données d'une ou de plusieurs tables PlaidCloud. Utilisez-la pour les rapports formels et mis en forme : factures, états financiers, déclarations réglementaires, synthèses à l'image de la marque.
+Génère un rapport PDF à partir d'un modèle Typst, alimenté par les données d'une ou de plusieurs tables PlaidCloud. Utilisez-la pour les rapports formels et mis en forme : factures, états financiers, déclarations réglementaires, synthèses à l'image de la marque.
 
-Le modèle RML définit la mise en page (taille de page, polices, texte fixe, emplacement des tables) ; les tables d'entrée fournissent les données variables. Comparez avec [Reports Batch](/fr/reference/workflow-steps/reports/reports-batch/) (étape) lorsqu'un même modèle doit produire de nombreux rapports (par exemple un par client).
+Le modèle est un dossier du dépôt Git des rapports de l'espace de travail. Il définit la mise en page (taille de page, polices, texte fixe, emplacement des tables) ; les tables d'entrée fournissent les données variables. Comparez avec [Reports Batch](/fr/reference/workflow-steps/reports/reports-batch/) (étape) lorsqu'un même modèle doit produire de nombreux rapports (par exemple un par client).
+
+Choisissez un modèle sous **Modèle de rapport** dans l'onglet **Sortie**, ou sélectionnez **Nouveau modèle…** pour partir d'un modèle de départ. **Modifier le modèle** ouvre l'éditeur, avec un aperçu, un rendu de test et un historique des versions. Consultez le [Guide du développeur de rapports](/fr/reference/workflow-steps/reports/typst-templates/) pour rédiger des modèles, et [What a Template Receives](/fr/reference/workflow-steps/reports/typst-templates/what-a-template-receives/) pour les données que l'étape transmet.
+
+Un modèle, ou un fichier qu'il lit, qui est introuvable donne un avertissement et jamais une erreur : l'étape produit ce qu'elle peut et se termine avec un avertissement qui nomme le chemin.
 
 
 ## Noms lus par le modèle
 
-Le modèle lit chaque source de l'onglet **Données du rapport**, et chaque constante sous **Constantes du rapport (valeurs fixes)**, par son nom. Les nouvelles sources se nomment `new_source`, `new_source_2`, etc., et le modèle peut les lire telles quelles ; renommez-les pour indiquer ce qu'elles contiennent.
+Le modèle lit chaque source de l'onglet **Source**, et chaque constante sous **Constantes du rapport (valeurs fixes)**, par son nom. Les nouvelles sources se nomment `new_source`, `new_source_2`, etc., et le modèle peut les lire telles quelles ; renommez-les pour indiquer ce qu'elles contiennent.
 
 
 ## Contrôles effectués à l'enregistrement
@@ -31,15 +35,9 @@ Le nom de chaque source et de chaque constante doit être :
 
 ## Ce qu'un modèle ne peut pas exécuter
 
-Un modèle ne peut pas exécuter de code, écrire un fichier ni lire une entité externe. Lorsqu'un modèle en contient, l'étape produit le rapport sans ces éléments et se termine avec un avertissement qui nomme le modèle et ce qui a été omis : *Report template … rendered without …: a template cannot run code, write a file or read an external entity.*
+Un modèle est généré dans son propre dossier privé et ne peut donc pas sortir du cadre de son rapport : il lit uniquement des fichiers du dépôt des rapports de l'espace de travail, il ne peut pas écrire de fichier et il ne peut pas télécharger de paquet. Seul ce que PlaidCloud fournit, comme le paquet de codes-barres derrière `qr` et `barcode`, est chargé.
 
-- Les éléments `plugInFlowable`, `plugInGraphic` et `evalString`.
-- `logConfig`, ainsi que les éléments `log`, `debug`, `info`, `warning`, `error` et `critical` qui écrivent dans son journal.
-- Un élément, comme une image ou une police, dont le fichier est nommé à l'intérieur d'un paquet Python, sous la forme `[package]/path`.
-- Un `labelTextFormat` qui nomme un objet Python au lieu de donner un format : les libellés d'axe du graphique utilisent le format par défaut.
-- Une entité externe, qui est lue comme vide. Les entités que le modèle déclare lui-même sont toujours développées.
-
-Retirez-les du modèle pour faire disparaître l'avertissement.
+Un fichier que le modèle demande et qui n'est pas dans le dépôt, ou un chemin qu'aucun disque ne peut contenir, donne un avertissement qui le nomme, et un substitut vide est utilisé. Consultez [Template Files in Git](/fr/reference/workflow-steps/reports/typst-templates/files-in-git/#importations-images-et-fichiers-de-données).
 
 
 ## Quand l'exécution s'arrête avant la fin

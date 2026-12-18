@@ -1,16 +1,20 @@
 ---
 title: Etapas de relatório
-description: Etapas de fluxo de trabalho que geram relatórios em PDF formatados a partir de modelos RML e dados tabulares.
+description: Etapas de fluxo de trabalho que geram relatórios em PDF formatados a partir de modelos Typst e dados tabulares.
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/reports/index.md
 ---
 
-Etapas de fluxo de trabalho que geram relatórios em PDF formatados a partir de modelos RML e dados tabulares.
+Etapas de fluxo de trabalho que geram relatórios em PDF formatados a partir de modelos Typst e dados tabulares. Um modelo é uma pasta no repositório Git de relatórios do seu espaço de trabalho, escrita e pré-visualizada no editor de modelos.
 
 ## Etapas
 
 - [Report Single](/pt-br/reference/workflow-steps/reports/report-single/)
 - [Reports Batch](/pt-br/reference/workflow-steps/reports/reports-batch/)
 - [Relatório: Macro empacotada](/pt-br/reference/workflow-steps/reports/report-packaged-macro/)
+
+## Escrevendo Modelos
+
+- [Guia do desenvolvedor de relatórios](/pt-br/reference/workflow-steps/reports/typst-templates/) — o editor, o que um modelo recebe, os arquivos no Git, o tema do espaço de trabalho, a biblioteca de relatórios, fontes e limites, e um livro de receitas.
 
 ## Blocos de Construção de Relatórios
 

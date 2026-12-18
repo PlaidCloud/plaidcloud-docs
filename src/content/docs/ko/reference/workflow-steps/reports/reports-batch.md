@@ -10,14 +10,18 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 
 
-제어 테이블을 기반으로 하나의 RML 템플릿에서 여러 PDF 보고서를 렌더링합니다. 제어 테이블의 행마다 보고서가 하나씩 생성되며, 각 행의 열 값이 해당 보고서를 렌더링할 때 매개변수로 사용됩니다.
+제어 테이블을 기반으로 하나의 Typst 템플릿에서 여러 PDF 보고서를 렌더링합니다. 제어 테이블의 행마다 보고서가 하나씩 생성되며, 각 행의 열 값이 해당 보고서를 렌더링할 때 매개변수로 사용됩니다.
 
 일반적인 용도는 고객 명세서(고객당 PDF 하나), 사업부별 재무제표(사업부당 PDF 하나), 청구서(주문당 PDF 하나)입니다. 일회성 보고서를 생성하려면 [Report Single](/ko/reference/workflow-steps/reports/report-single/) 단계를 비교해 보십시오.
+
+템플릿은 워크스페이스의 보고서 Git 저장소에 있는 폴더입니다. **출력** 탭의 **보고서 템플릿**에서 템플릿을 선택하거나, **새 템플릿…** 을 선택해 스타터에서 시작하십시오. **템플릿 편집**을 선택하면 편집기가 열리며, **행 찾기**와 행 선택기로 모든 배치 행을 미리 볼 수 있습니다. 템플릿 작성은 [보고서 개발자 가이드](/ko/reference/workflow-steps/reports/typst-templates/)를, 배치 행이 템플릿에 전달되는 방식은 [What a Template Receives](/ko/reference/workflow-steps/reports/typst-templates/what-a-template-receives/#배치-행마다-보고서-하나)을 참고하십시오.
+
+템플릿이나 템플릿이 읽는 파일이 없으면 오류가 아니라 경고입니다. 각 행은 렌더링할 수 있는 부분을 렌더링하고, 단계는 경로를 명시한 경고와 함께 완료됩니다.
 
 
 ## 템플릿이 읽는 이름
 
-템플릿은 **보고서 데이터** 탭의 각 소스와 **배치 레코드 값 데이터 소스** 매핑의 각 대상 열을 이름으로 읽습니다. 상수 섹션은 없으며, 각 배치 행이 해당 보고서에 대한 템플릿의 값을 제공합니다. 새 소스의 이름은 `new_source`, `new_source_2` 등으로 지정되며 템플릿이 그대로 읽을 수 있습니다.
+템플릿은 **열** 탭의 각 소스와 **소스** 탭의 **배치 레코드 값 데이터 소스** 매핑의 각 대상 열을 이름으로 읽습니다. 상수 섹션은 없으며, 각 배치 행이 해당 보고서에 대한 템플릿의 값을 제공합니다. 새 소스의 이름은 `new_source`, `new_source_2` 등으로 지정되며 템플릿이 그대로 읽을 수 있습니다.
 
 
 ## 저장할 때 검사하는 항목
@@ -29,7 +33,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## 템플릿이 실행할 수 없는 것
 
-템플릿은 코드를 실행하거나, 파일을 쓰거나, 외부 엔터티를 읽을 수 없습니다. [Report Single](/ko/reference/workflow-steps/reports/report-single/#템플릿이-실행할-수-없는-것)과 마찬가지로, 단계는 해당 부분을 제외하고 경고와 함께 완료됩니다.
+템플릿은 워크스페이스의 보고서 저장소에 있는 파일만 읽고, 파일을 쓸 수 없으며, 패키지를 다운로드할 수 없습니다. 이는 [Report Single](/ko/reference/workflow-steps/reports/report-single/#템플릿이-실행할-수-없는-것)과 같습니다.
 
 
 ## 빈 배치 테이블

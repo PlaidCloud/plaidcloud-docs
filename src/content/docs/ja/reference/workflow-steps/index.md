@@ -37,7 +37,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 ### コミュニケーション
 
 - [通知](/ja/reference/workflow-steps/notifications/) — メール、Slack、Teams、SMS、Webhook、Twitter、ログ
-- [レポート](/ja/reference/workflow-steps/reports/) — RMLテンプレートから単一または一括のPDFレポートを生成します
+- [レポート](/ja/reference/workflow-steps/reports/) — Typstテンプレートから単一または一括のPDFレポートを生成します
 
 ### ワークフロー制御
 

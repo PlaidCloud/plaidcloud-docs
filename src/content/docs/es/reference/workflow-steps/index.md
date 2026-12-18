@@ -37,7 +37,7 @@ Los pasos de flujo de trabajo son los bloques de construcción de la automatizac
 ### Comunicación
 
 - [Notificaciones](/es/reference/workflow-steps/notifications/): correo electrónico, Slack, Teams, SMS, webhook, Twitter, registro
-- [Informes](/es/reference/workflow-steps/reports/): genere informes PDF individuales o por lotes a partir de plantillas RML
+- [Informes](/es/reference/workflow-steps/reports/): genere informes PDF individuales o por lotes a partir de plantillas Typst
 
 ### Control del flujo de trabajo
 

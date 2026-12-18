@@ -37,7 +37,7 @@ Kroki przepływu pracy to elementy składowe automatyzacji w PlaidCloud. Każdy 
 ### Komunikacja
 
 - [Powiadomienia](/pl/reference/workflow-steps/notifications/) — e-mail, Slack, Teams, SMS, webhook, Twitter, dziennik
-- [Raporty](/pl/reference/workflow-steps/reports/) — generowanie pojedynczych lub wsadowych raportów PDF z szablonów RML
+- [Raporty](/pl/reference/workflow-steps/reports/) — generowanie pojedynczych lub wsadowych raportów PDF z szablonów Typst
 
 ### Sterowanie przepływem pracy
 
