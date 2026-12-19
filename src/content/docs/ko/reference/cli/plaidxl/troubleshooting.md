@@ -59,6 +59,7 @@ Excel은 열이 많은 테이블에서 가장 느립니다. 필요하지 않은 
 | `METRIC` 또는 `METRIC_BREAKDOWN`의 `#VALUE!` | 셀 위에 마우스를 올려 사유를 확인하십시오. [지표 오류](/ko/reference/cli/plaidxl/functions/#지표-오류)를 참조하십시오. |
 | 지표의 `#VALUE!`: **This PlaidCloud workspace can't combine an alternate hierarchy with other members yet. Ask your administrator to update the workspace.** | 지표에서 대체 계층의 멤버와 다른 멤버를 함께 사용하려면 워크스페이스를 업데이트해야 합니다. 관리자에게 문의하십시오. 같은 재계산의 다른 셀은 정상적으로 값을 반환합니다. |
 | `CELL` 또는 `CELLS`의 `#VALUE!` | 셀 위에 마우스를 올려 PlaidCloud가 제공한 사유(알 수 없는 열, 존재하지 않거나 멤버가 없는 노드, 값 계산 문제 등)를 확인하십시오. 이름을 PlaidCloud와 대조하십시오. |
+| PlaidXL 함수의 `#N/A`, `#REF!`, `#VALUE!` 또는 기타 Excel 오류이며, 마우스를 올려도 사유가 표시되지 않음 | 인수 또는 범위 인수의 셀이 해당 오류를 담고 있어 함수가 그 오류를 반환한 것입니다. 함수가 읽는 셀을 수정하십시오. [함수 작동 방식](/ko/reference/cli/plaidxl/functions/#함수-작동-방식)을 참조하십시오. |
 | `CELL`이 예상과 다른 합계를 반환함 | 노드는 해당 차원에 연결된 열에서만 롤업되며, 다른 열에서는 값이 정확히 일치해야 합니다. 각 필터의 열과 노드를 확인하십시오. |
 | 데이터나 프로젝트가 변경되었는데 값이 바뀌지 않음 | 리본의 **새로 고침** 메뉴에서 **Recalculate PlaidXL formulas**를 클릭하십시오. |
 | `MEASURE_TYPE`에서 오류가 반환됨 | `sum`, `mean`, `median`, `min`, `max`, `std`, `var` 중 하나를 사용하십시오. 메시지에는 `mean`의 **평균**처럼 작업 창에 표시되는 이름으로 나열됩니다. |

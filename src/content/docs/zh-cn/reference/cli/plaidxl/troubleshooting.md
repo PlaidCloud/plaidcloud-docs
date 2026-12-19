@@ -59,6 +59,7 @@ Excel 处理宽表最慢。请清除不需要的列的复选框，并使用 **�
 | `METRIC` 或 `METRIC_BREAKDOWN` 返回 `#VALUE!` | 将鼠标悬停在单元格上可查看原因。请参阅[指标错误](/zh-cn/reference/cli/plaidxl/functions/#指标错误)。 |
 | 指标返回 `#VALUE!`：**This PlaidCloud workspace can't combine an alternate hierarchy with other members yet. Ask your administrator to update the workspace.** | 工作区需要更新，指标才能将备用层次结构成员与其他成员混合使用。请联系管理员。同一次重新计算中的其他单元格仍会得到结果。 |
 | `CELL` 或 `CELLS` 返回 `#VALUE!` | 将鼠标悬停在单元格上可查看 PlaidCloud 给出的原因，例如未知的列、不存在或没有成员的节点，或计算值时出现的问题。请对照 PlaidCloud 检查名称。 |
+| PlaidXL 函数返回 `#N/A`、`#REF!`、`#VALUE!` 或其他 Excel 错误，悬停时没有原因 | 某个参数或区域参数中的某个单元格包含该错误，函数会原样返回它。请修复它所读取的那个单元格。请参阅[函数的工作方式](/zh-cn/reference/cli/plaidxl/functions/#函数的工作方式)。 |
 | `CELL` 返回意外的合计 | 节点只会在与其维度链接的列上汇总；在任何其他列上，它必须与某个值完全匹配。请检查每个筛选器的列和节点。 |
 | 数据或项目更改后值没有变化 | 单击功能区 **刷新** 菜单中的 **Recalculate PlaidXL formulas**。 |
 | `MEASURE_TYPE` 返回错误 | 请使用 `sum`、`mean`、`median`、`min`、`max`、`std` 或 `var` 之一。消息会按任务窗格显示的名称列出它们，例如 `mean` 对应 **平均值**。 |
