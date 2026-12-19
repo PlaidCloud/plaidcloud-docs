@@ -21,7 +21,7 @@ PlaidCloud 只读取数据。切勿通过电子邮件发送密码。
 
 2. **严格按下文所列命名每个列和提示词**。
 
-3. **授予集成系统用户对 Workday 的 Financial Management Web 服务的访问权限** `Get_Workday_Companies` 和 `Get_Currency_Conversion_Rates`。Data Foundation 从中读取公司和货币换算汇率，因此这两项无需您构建任何内容。
+3. **授予集成系统用户对 Workday 的 Financial Management Web 服务的访问权限** `Get_Workday_Companies`、`Get_Currency_Conversion_Rates` 和 `Get_Fiscal_Periods`。Data Foundation 从中读取公司、货币换算汇率和会计期间的 Workday ID，因此这三项无需您构建任何内容。仅当 Journal Lines 的 `Period` 提示词建立在会计期间本身上时才需要 `Get_Fiscal_Periods`：参见[加载如何发送公司和期间](#加载如何发送公司和期间)。
 
 4. **在 PlaidCloud 用户发给您的设置链接上完成**，或发回[需要回传的信息](#需要回传的信息)中的值。
 
@@ -47,7 +47,7 @@ Data Foundation 按名称映射，列被重命名后将无法读取。Workday �
 每个已过账日记账行一行。
 
 - **报表名称：** <SpecNames system="workday" item="journal_lines" field="name" />
-- **提示词：** `Company`（该行所属公司，以参考 ID 表示）和 `Period`（会计期间的参考 ID）。
+- **提示词：** `Company`（该行所属公司）和 `Period`（会计期间），XML 别名为 `Company` 和 `Period`。每个提示词可以直接建立在公司或会计期间本身上（实例提示词），也可以建为接受其参考 ID 的文本提示词：测试连接和每次加载都会检测是哪一种。
 - **列：** <SpecNames system="workday" item="journal_lines" />。
 
 `Debit_Amount` 和 `Credit_Amount` 以交易货币计，带 `Ledger_` 前缀的列以公司货币计。当某行没有某一侧金额时，请将该侧留空。`Created_Moment` 为 ISO 日期和时间。`Journal_Source` 是 Workday 自身用语所表示的日记账来源。`Line_Number` 是该行在其日记账中的稳定编号：如果 Workday 没有，请留空，系统会按顺序为各行编号。`Intercompany_Affiliate_ID` 是公司间关联方工作标记：没有它，公司间行就不带交易伙伴。
@@ -191,6 +191,14 @@ Region、Fund、Program 和 Project 类型的每个工作标记值一行。其�
 
 `Scenario_ID` 为 `Budget` 或 `Forecast`。
 
+## 加载如何发送公司和期间
+
+Journal Lines 报表按一个公司和一个会计期间逐个读取。每次加载首先判断其 `Company` 和 `Period` 提示词如何筛选：它读取 Fiscal Periods 报表中最近已结束的常规会计期间（最多三个），跨公司，并对每个提示词的每种形式都读取一次：实例提示词接受 Workday ID（`Company!WID=<Workday ID>`），文本提示词接受参考 ID。当某种形式返回的行全部属于所发送的公司（依据报表的公司列），且全部属于所发送的期间（依据 `Period_ID`，或位于该期间内的 `Accounting_Date`）时，该形式即被证明。随后加载以已证明的形式发送每个分片，每个 Workday ID 取自其已读取的公司和会计期间。重建的报表会在下一次加载时被采用。
+
+每个分片自己的行也按同样方式检查。属于其他公司、其他期间或其他日期的行会使该分片失败，错误会指明提示词：请检查报表在 Workday 中的 **Prompts** 选项卡。调整期间没有可供检查的日期，因此只能依据其 `Period` 或 `Period_ID` 列。当报表的任何列都无法证明某个分片的期间，且加载未能证明提示词如何筛选时，该分片的行会带警告载入，并在每次加载时重新读取该分片，直到提示词得到证明。当加载发现无论如何请求，报表都返回其他公司或期间的行时，这样的分片则会失败。
+
+当加载无法证明任何一种形式时，它将每个提示词作为实例提示词发送，没有 Workday ID 的则作为文本提示词发送，并发出警告 *Could not check how the Journal Lines report's Company and Period prompts filter* 及原因：所读取的期间中没有行、没有带起止日期的已结束期间、Workday 未及时应答，或存在其他公司或期间的行。当 Workday 没有给出某个会计期间的 ID 时，加载还会发出警告 *Workday did not give the fiscal period IDs (Financial_Management: Get_Fiscal_Periods)*。请向管理员申请该 Web 服务：没有它，当 `Period` 提示词建立在会计期间本身上时，Journal Lines 分片会失败。
+
 ## 取值规则
 
 - 仅加载已过账（Posted）的日记账行，且仅限 Actuals 账本。Commitment 和 Obligation 账本不加载。
@@ -226,7 +234,7 @@ PlaidCloud 用户需自行在连接中输入集成系统用户的密码；它属
 
 ## 检查访问权限
 
-无论是在设置链接上还是在项目的 **系统** 页面上，**测试连接** 都会完整读取公司、会计期间、总账科目和成本中心，然后对其读取的其他所有内容各读取 200 行：其他必需报表和 Web 服务，以及每个有报表所有者或 URL 的可选报表。Workday 中没有该报表所有者名下的某个可选报表，且未保存其自己的 URL 时，该报表会被略过。日记账行按一个公司和 Fiscal Periods 报表中最近一个已结束的常规会计期间读取，如果没有已结束的，则按最近一个常规会计期间读取；如果那里没有会计期间，则显示 **错误**。每个报表在 **系统** 页面上显示为 **可读取**、**缺少权限**、**错误** 或 **需要更改**，在设置链接上显示为 **可读取**、**可读取，需要修改** 或 **无法读取**。必需的报表如下：
+无论是在设置链接上还是在项目的 **系统** 页面上，**测试连接** 都会完整读取公司、会计期间、总账科目和成本中心，然后对其读取的其他所有内容各读取 200 行：其他必需报表和 Web 服务，以及每个有报表所有者或 URL 的可选报表。Workday 中没有该报表所有者名下的某个可选报表，且未保存其自己的 URL 时，该报表会被略过。日记账行按一个公司和 Fiscal Periods 报表中最近一个已结束的常规会计期间读取，如果没有已结束的，则按最近一个常规会计期间读取；如果那里没有会计期间，则显示 **错误**。同一项检查还会说明 Journal Lines 的提示词如何筛选：备注 *Company and Period prompts filter correctly ✓* 会指出每个提示词是实例提示词还是文本提示词，问题则显示为 *Company and Period prompts: could not verify* 及原因。无论如何请求都返回其他公司或期间的行的提示词属于故障：请检查报表的 **Prompts** 选项卡。当 `Period` 提示词建立在会计期间本身上时，`Get_Fiscal_Periods` 即为必需。测试不会保存任何内容：每次加载都会重新检测。每个报表在 **系统** 页面上显示为 **可读取**、**缺少权限**、**错误** 或 **需要更改**，在设置链接上显示为 **可读取**、**可读取，需要修改** 或 **无法读取**。必需的报表如下：
 
 | 数据集 | 来源 |
 |---|---|

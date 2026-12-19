@@ -17,7 +17,7 @@ Importiert Daten aus Workday Financials über Ihre [Workday-Financials-Verbindun
 | Workday-Verbindung | Ja | Die Workday-Financials-Verbindung, über die gelesen wird. |
 | RaaS-Bericht-URL | Ja | Die Webservice-URL des RaaS-Berichts, den Sie in Workday erstellt und veröffentlicht haben. |
 | Zieltabelle | Ja | Die Projekttabelle, in die die Ergebnisse geschrieben werden. Sie wird bei jeder Ausführung vollständig überschrieben. |
-| Filter | Nein | `company`, `ledger`, `period`, `accounting_date` (Bereich), `ledger_account` (Bereich), `cost_center`. Jeder wird als Berichtsparameter übergeben — ein Filter wirkt nur, wenn Ihr RaaS-Bericht eine passende Eingabeaufforderung definiert. |
+| Filter | Nein | `company`, `ledger`, `period`, `accounting_date` (Bereich), `ledger_account` (Bereich), `cost_center`. Jeder wird als Berichtsparameter übergeben — ein Filter wirkt nur, wenn Ihr RaaS-Bericht eine passende Eingabeaufforderung definiert. Ein Wert für **Unternehmen** oder **Periode** ist ein Name, eine Reference ID, eine Workday-ID oder eine Projektvariable, und der Schritt sendet ihn in der Form, die der Prompt des Berichts annimmt: siehe [Filter für Unternehmen und Periode](#filter-für-unternehmen-und-periode). |
 
 <Aside type="caution">
 Einen Filter ohne passende Eingabeaufforderung im Bericht zu setzen, wird abgelehnt und nicht stillschweigend ignoriert. Fügen Sie die Eingabeaufforderung zuerst dem RaaS-Bericht in Workday hinzu und setzen Sie dann hier den Filter.
@@ -26,6 +26,47 @@ Einen Filter ohne passende Eingabeaufforderung im Bericht zu setzen, wird abgele
 <Aside type="note">
 Da der Bericht selbst die zurückgegebenen Felder definiert, ist die Form Ihres Imports — Spaltennamen, Granularität, enthaltene Dimensionen — das, was Ihr RaaS-Bericht erzeugt. Entwerfen Sie den Bericht mit Blick auf die erwartete Form der Zieltabelle.
 </Aside>
+
+## Filter für Unternehmen und Periode
+
+Bei einem **Saldenliste (RaaS-Bericht)**, **Sachkontensalden (RaaS-Bericht)** oder **Journalzeilen (RaaS-Bericht)** nimmt eine Zeile **Unternehmen** oder **Periode** der Tabelle **Filter** ihren **Wert** in einer dieser Formen an:
+
+- der Name des Unternehmens oder der Geschäftsperiode, ohne Beachtung der Groß- und Kleinschreibung verglichen;
+- seine Reference ID;
+- seine Workday-ID (WID);
+- eine Projekt- oder Workflow-Variable wie `{fiscal_period}` oder Text, der eine enthält, etwa `FP_{yr}_02`. **Variable einfügen…** fügt eine Variable am Ende des Texts in der Zelle ein.
+
+Eine Periode ist nie ein Datum. Ein Datum passt zu keiner Geschäftsperiode, daher stoppt der Schritt und sagt es: Um einen Bericht nach Datum einzugrenzen, fügen Sie stattdessen Zeilen **Buchungsdatum** mit **Von (>=)** und **Bis (&lt;=)** hinzu.
+
+Wenn der Schritt läuft, liest er die Unternehmen oder Geschäftsperioden von Workday einmal und wandelt jeden Wert in das Unternehmen oder die Periode um, die er meint. Ein Wert, der zu keinem passt, stoppt den Schritt und schlägt ähnliche Namen vor, mit Angabe der Zelle und, bei einer Variable, des Texts, zu dem sie wurde. Ein Name, den mehr als ein Unternehmen oder eine Periode hat, stoppt ihn ebenfalls und verlangt die Reference ID. Eine Workday-ID, die nicht in der Liste von Workday steht, oder eine Variable ohne Wert in der Ausführung stoppt ihn auch.
+
+### So sendet der Schritt den Prompt
+
+Ein Berichts-Prompt auf einem Unternehmen oder einer Periode wird auf eine von zwei Arten gebaut, wie es der Workday-Administrator gewählt hat. Der Schritt sendet die Form, mit der der Bericht gebaut wurde:
+
+| Der Prompt des Berichts ist | Der Schritt sendet |
+|---|---|
+| Ein Instanz-Prompt auf dem Unternehmen oder der Geschäftsperiode selbst | `Company!WID=<Workday ID>` oder `Period!WID=<Workday ID>` |
+| Ein Text-Prompt auf der Reference ID | `Company=<Reference ID>` oder `Period=<Reference ID>` |
+
+Sie wählen nicht. Der Schritt sendet zuerst die Workday-ID als Instanz-Prompt. Wenn dieser Abruf keine Zeilen liefert, Zeilen eines anderen Unternehmens oder einer anderen Periode liefert oder Workday antwortet, dass ein erforderlicher Prompt fehlt, sendet der Schritt die Reference ID einmal als Text-Prompt und behält diese Zeilen nur, wenn jede Zeile zum gesendeten Wert gehört. Eine Berichts-URL, die Sie aus **View URLs** von Workday kopiert haben und in der `Company!WID` oder `Period!WID` schon steht, behält diese, und eine Zeile **Filter** für denselben Prompt wird abgelehnt.
+
+Workday muss dem Integrationssystembenutzer erlauben, die Listen zu lesen, in denen der Schritt Werte nachschlägt: `Get_Workday_Companies` für ein Unternehmen und `Get_Fiscal_Periods` für eine Periode, beide in Financial_Management. Wenn Workday eine verweigert, sendet der Schritt den Wert so, wie Sie ihn eingegeben haben, und warnt mit dem Namen des Webdienstes, den Sie bei Ihrem Administrator anfragen sollten.
+
+### Was der Schritt prüft
+
+Jede Zeile, die der Bericht zurückgibt, wird gegen das Gesendete geprüft, nie nur die erste. Eine Zeile gehört zum gesendeten Unternehmen, wenn ihr `Company`, `Company_ID` oder `Line_Company_ID` die Reference ID, den Namen oder die Workday-ID des Unternehmens enthält, und zur gesendeten Periode, wenn ihr `Period` oder `Period_ID` die der Periode enthält oder ihr `Accounting_Date` innerhalb der Daten der Periode liegt. Eine Zeile eines anderen Unternehmens oder einer anderen Periode stoppt den Schritt, und der Fehler fordert Sie auf, die Registerkarte **Prompts** des Berichts in Workday zu prüfen.
+
+Was keine Spalte beweisen kann, wird stattdessen in einer Warnung genannt: zum Beispiel *Company was not checked: the report has no Company_ID column.* Ein Abruf, der keine Zeilen liefert und nicht als zum gesendeten Wert gehörig gezeigt werden kann, lädt keine Zeilen und warnt; er ist kein Fehler. Das Protokoll des Schritts sagt, was der Schritt gesendet hat, wie viele Zeilen zurückkamen und was geprüft wurde.
+
+### Nachschlagen und Ausprobieren
+
+Wählen Sie unter der Tabelle **Filter** eine Zeile **Unternehmen** oder **Periode** aus, um Folgendes zu verwenden:
+
+- **Nachschlagen** öffnet eine Liste der Namen und Codes der Unternehmen oder Geschäftsperioden, die PlaidCloud zuletzt aus Workday gelesen hat, bei einer Periode mit einem **Status** von **Öffnen** oder **Geschlossen**. Suchen Sie nach **Name oder Code…** und wählen Sie dann eine Zeile aus, um ihren Code in **Wert** zu übernehmen. Wenn noch nichts gelesen wurde, liest **Jetzt einlesen** die Listen aus Workday; es braucht Schreibzugriff auf die Verbindung, und ohne ihn sagt das Popup *An administrator can read them, or type the name.* Sie können den Wert immer auch eingeben.
+- **Name in der Liste** zeigt den Namen neben jeder eingegebenen Reference ID, aus derselben Liste. Ein Wert, der nicht darin steht, wird wie eingegeben angezeigt.
+- Ein Wert, der eine Variable enthält, zeigt in einer Zeile unter der Tabelle, was er im Projekt bedeutet, gelesen aus der gespeicherten Liste. Er greift nie auf Workday zu.
+- **Ausprobieren** liest in einer eigenen Gruppe jetzt die ersten Zeilen des Berichts mit den obigen Filtern und Variablen und zeigt, was gesendet und geprüft wurde. Es wird nichts geschrieben. Eine Variable, die erst beim Ausführen des Schritts einen Wert hat, fragt Sie nach einem Wert zum Ausprobieren, dann **Erneut versuchen**. **Ausprobieren** liest nur Berichte, daher haben die Entitätstypen, die über einen Webdienst gelesen werden (**Gesellschaften (Webservice)** und **Währungsumrechnungskurse (Webservice)**), keines.
 
 ## Verwandte Themen
 

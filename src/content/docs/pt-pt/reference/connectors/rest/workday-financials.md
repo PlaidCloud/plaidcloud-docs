@@ -26,7 +26,7 @@ A ligação autentica-se com um **utilizador do sistema de integração (ISU)**,
 
 ## Importar dados
 
-O Workday Financials não tem um conjunto fixo de entidades predefinidas. Em vez disso, o passo **Import Workday Entity** chama um **relatório Report-as-a-Service (RaaS)** que cria no Workday e publica com acesso a serviços web, e para o qual indica o URL. O passo suporta filtros em `company`, `ledger`, `period`, `accounting_date` (intervalo), `ledger_account` (intervalo) e `cost_center`, cada um transmitido como parâmetro do relatório, pelo que um filtro só funciona se o relatório definir um pedido correspondente. Consulte [Import Workday Entity](/pt-pt/reference/workflow-steps/workday-financials/import-workday-entity/) para a referência completa dos campos.
+O Workday Financials não tem um conjunto fixo de entidades predefinidas. Em vez disso, o passo **Import Workday Entity** chama um **relatório Report-as-a-Service (RaaS)** que cria no Workday e publica com acesso a serviços web, e para o qual indica o URL. O passo suporta filtros em `company`, `ledger`, `period`, `accounting_date` (intervalo), `ledger_account` (intervalo) e `cost_center`, cada um transmitido como parâmetro do relatório, pelo que um filtro só funciona se o relatório definir um pedido correspondente. Um valor de empresa ou período é enviado como o pedido do relatório o aceita, como pedido de instância sobre o Workday ID ou como pedido de texto sobre o Reference ID, e cada linha devolvida é verificada em relação a ele. Consulte [Import Workday Entity](/pt-pt/reference/workflow-steps/workday-financials/import-workday-entity/) para a referência completa dos campos.
 
 ## Lançar lançamentos de diário
 

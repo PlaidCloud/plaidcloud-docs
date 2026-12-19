@@ -26,7 +26,7 @@ La conexión se autentica con un **usuario del sistema de integración (ISU)**, 
 
 ## Importación de datos
 
-Workday Financials no tiene un conjunto fijo de entidades predefinidas. En su lugar, el paso **Import Workday Entity** llama a un **informe Report-as-a-Service (RaaS)** que usted crea en Workday y publica con acceso a servicios web; usted proporciona su URL. El paso admite filtros sobre `company`, `ledger`, `period`, `accounting_date` (rango), `ledger_account` (rango) y `cost_center`, cada uno transmitido como parámetro del informe, por lo que un filtro solo funciona si su informe define un aviso coincidente. Consulte [Import Workday Entity](/es/reference/workflow-steps/workday-financials/import-workday-entity/) para ver la referencia completa de campos.
+Workday Financials no tiene un conjunto fijo de entidades predefinidas. En su lugar, el paso **Import Workday Entity** llama a un **informe Report-as-a-Service (RaaS)** que usted crea en Workday y publica con acceso a servicios web; usted proporciona su URL. El paso admite filtros sobre `company`, `ledger`, `period`, `accounting_date` (rango), `ledger_account` (rango) y `cost_center`, cada uno transmitido como parámetro del informe, por lo que un filtro solo funciona si su informe define un aviso coincidente. Un valor de empresa o de período se envía como lo toma el aviso del informe, como aviso de instancia sobre el ID de Workday o como aviso de texto sobre el Reference ID, y cada fila devuelta se comprueba con él. Consulte [Import Workday Entity](/es/reference/workflow-steps/workday-financials/import-workday-entity/) para ver la referencia completa de campos.
 
 ## Contabilización de asientos de diario
 

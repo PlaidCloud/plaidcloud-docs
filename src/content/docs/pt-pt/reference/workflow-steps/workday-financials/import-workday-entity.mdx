@@ -17,7 +17,7 @@ Importa dados do Workday Financials, através da sua [ligação ao Workday Finan
 | Ligação Workday | Sim | A ligação ao Workday Financials através da qual ler. |
 | URL do relatório RaaS | Sim | O URL de Web Service do relatório RaaS que criou e publicou no Workday. |
 | Tabela de destino | Sim | A tabela de projeto onde os resultados são escritos. É sobrescrita por completo em cada execução. |
-| Filtros | Não | `company`, `ledger`, `period`, `accounting_date` (intervalo), `ledger_account` (intervalo), `cost_center`. Cada um é transmitido como parâmetro do relatório — um filtro só tem efeito se o seu relatório RaaS definir um pedido correspondente. |
+| Filtros | Não | `company`, `ledger`, `period`, `accounting_date` (intervalo), `ledger_account` (intervalo), `cost_center`. Cada um é transmitido como parâmetro do relatório — um filtro só tem efeito se o seu relatório RaaS definir um pedido correspondente. Um valor de **Empresa** ou **Período** é um nome, um Reference ID, um Workday ID ou uma variável de projeto, e o passo envia-o na forma que o pedido do relatório aceita: consulte [Filtros de empresa e período](#filtros-de-empresa-e-período). |
 
 <Aside type="caution">
 Definir um filtro sem um pedido correspondente no relatório é rejeitado, não ignorado silenciosamente. Adicione primeiro o pedido ao relatório RaaS no Workday e só depois defina o filtro aqui.
@@ -26,6 +26,47 @@ Definir um filtro sem um pedido correspondente no relatório é rejeitado, não 
 <Aside type="note">
 Como é o próprio relatório que define os campos devolvidos, a forma da importação — nomes das colunas, granularidade, dimensões incluídas — é a que o seu relatório RaaS produzir. Conceba o relatório tendo em mente a forma esperada da tabela de destino.
 </Aside>
+
+## Filtros de empresa e período
+
+Num **Balancete (relatório RaaS)**, em **Saldos de contas do razão (relatório RaaS)** ou em **Linhas de lançamento (relatório RaaS)**, uma linha **Empresa** ou **Período** da tabela **Filtros** aceita o seu **Valor** como qualquer um destes:
+
+- o nome da empresa ou do período fiscal, comparado sem distinguir maiúsculas de minúsculas;
+- o seu Reference ID;
+- o seu Workday ID (WID);
+- uma variável de projeto ou de fluxo de trabalho, como `{fiscal_period}`, ou texto que contenha uma, como `FP_{yr}_02`. **Inserir uma variável…** acrescenta uma variável ao fim do texto da célula.
+
+Um período nunca é uma data. Uma data não corresponde a nenhum período fiscal, pelo que o passo para e indica-o: para limitar um relatório por data, acrescente antes linhas **Data contabilística** com **De (>=)** e **Até (&lt;=)**.
+
+Quando o passo é executado, lê uma vez as empresas ou os períodos fiscais do Workday e converte cada valor na empresa ou no período que significa. Um valor que não corresponde a nenhum faz parar o passo e sugere nomes próximos, citando a célula e, no caso de uma variável, o texto em que se converteu. Um nome que mais de uma empresa ou período tenha também o faz parar, e pede o Reference ID. Um Workday ID que não esteja na lista do Workday, ou uma variável sem valor na execução, também o faz parar.
+
+### Como o Passo Envia o Pedido
+
+Um pedido de relatório sobre uma empresa ou um período é construído de uma de duas formas, conforme o administrador do Workday escolheu. O passo envia a forma com que o relatório foi construído:
+
+| O pedido do relatório é | O passo envia |
+|---|---|
+| Um pedido de instância, sobre a própria empresa ou o próprio período fiscal | `Company!WID=<Workday ID>` ou `Period!WID=<Workday ID>` |
+| Um pedido de texto, sobre o Reference ID | `Company=<Reference ID>` ou `Period=<Reference ID>` |
+
+Não tem de escolher. O passo envia primeiro o Workday ID como pedido de instância. Quando essa leitura não devolve linhas, devolve linhas de outra empresa ou de outro período, ou o Workday responde que falta um pedido obrigatório, o passo envia o Reference ID como pedido de texto, uma só vez, e só mantém essas linhas quando todas são do valor que enviou. Um URL de relatório que copiou de **View URLs** do Workday com `Company!WID` ou `Period!WID` já incluído mantém-nos, e uma linha de **Filtros** para o mesmo pedido é recusada.
+
+O Workday tem de permitir que o utilizador do sistema de integração leia as listas em que o passo procura os valores: `Get_Workday_Companies` para uma empresa e `Get_Fiscal_Periods` para um período, ambos em Financial_Management. Quando o Workday recusa uma, o passo envia o valor tal como o escreveu e avisa, indicando o serviço Web a pedir ao administrador.
+
+### O que o Passo Verifica
+
+Cada linha que o relatório devolve é verificada em relação ao que foi enviado, nunca apenas a primeira. Uma linha é da empresa enviada quando o seu `Company`, `Company_ID` ou `Line_Company_ID` contém o Reference ID, o nome ou o Workday ID da empresa, e do período enviado quando o seu `Period` ou `Period_ID` contém o do período, ou o seu `Accounting_Date` está dentro das datas do período. Uma linha de outra empresa ou de outro período faz parar o passo, e o erro indica que deve verificar o separador **Prompts** do relatório no Workday.
+
+O que nenhuma coluna consegue comprovar é indicado num aviso: por exemplo, *Company was not checked: the report has no Company_ID column.* Uma leitura que não devolve linhas, e que não se pode mostrar ser do valor enviado, não carrega linhas e avisa; não é um erro. O registo do passo indica o que o passo enviou, quantas linhas voltaram e o que foi verificado.
+
+### Pesquisar e Experimentar
+
+Por baixo da tabela **Filtros**, selecione uma linha **Empresa** ou **Período** para usar estes:
+
+- **Pesquisar** abre uma lista dos nomes e códigos das empresas ou dos períodos fiscais que o PlaidCloud leu pela última vez do Workday, com um **Estado** **Abrir** ou **Fechado** para um período. Procure por **Nome ou código…** e escolha uma linha para colocar o seu código em **Valor**. Sem nada lido ainda, **Ler agora** lê as listas do Workday; requer acesso de escrita à ligação e, sem ele, a janela diz *An administrator can read them, or type the name.* Pode sempre escrever o valor.
+- **Nome na lista** mostra o nome ao lado de cada Reference ID que escreveu, a partir da mesma lista. Um valor que não está nela é mostrado tal como foi escrito.
+- Um valor que contém uma variável mostra o que significa no projeto, lido da lista guardada, numa linha por baixo da tabela. Nunca contacta o Workday.
+- **Experimentar**, no seu próprio grupo, lê agora as primeiras linhas do relatório, com os filtros e as variáveis acima, e mostra o que foi enviado e verificado. Nada é escrito. Uma variável que só tem valor quando o passo é executado pede-lhe um para experimentar, e depois **Tentar novamente**. **Experimentar** lê apenas relatórios, pelo que os tipos de entidade lidos através de um serviço Web (**Empresas (serviço web)** e **Taxas de conversão de moeda (serviço web)**) não o têm.
 
 ## Relacionado
 

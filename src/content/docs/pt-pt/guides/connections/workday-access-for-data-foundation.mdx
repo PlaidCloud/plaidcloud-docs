@@ -21,7 +21,7 @@ O PlaidCloud apenas lê dados. Ninguém envia uma palavra-passe por email.
 
 2. **Dê nome a todas as colunas e a todos os pedidos exatamente** como indicado abaixo.
 
-3. **Conceda ao utilizador do sistema de integração acesso aos serviços Web do Financial Management do Workday** `Get_Workday_Companies` e `Get_Currency_Conversion_Rates`. O Data Foundation lê deles as empresas e as taxas de conversão de moeda, pelo que não tem de criar nada para estes dois.
+3. **Conceda ao utilizador do sistema de integração acesso aos serviços Web do Financial Management do Workday** `Get_Workday_Companies`, `Get_Currency_Conversion_Rates` e `Get_Fiscal_Periods`. O Data Foundation lê deles as empresas, as taxas de conversão de moeda e os Workday IDs dos períodos fiscais, pelo que não tem de criar nada para estes três. `Get_Fiscal_Periods` só é necessário quando o pedido `Period` das linhas de diário é construído sobre o próprio período fiscal: consulte [Como um carregamento envia a empresa e o período](#como-um-carregamento-envia-a-empresa-e-o-período).
 
 4. **Conclua na ligação de configuração** que o utilizador do PlaidCloud lhe envia, ou envie de volta os valores de [O que enviar de volta](#o-que-enviar-de-volta).
 
@@ -47,7 +47,7 @@ Cada coluna de código contém o Reference ID do objeto, e não um descritor com
 Uma linha por cada linha de diário lançada.
 
 - **Nome do relatório:** <SpecNames system="workday" item="journal_lines" field="name" />
-- **Pedidos:** `Company` (a empresa da linha, como Reference ID) e `Period` (o Reference ID do período fiscal).
+- **Pedidos:** `Company` (a empresa da linha) e `Period` (o período fiscal), com os aliases XML `Company` e `Period`. Construa cada um sobre a própria empresa ou o próprio período fiscal (um pedido de instância) ou como um pedido de texto que recebe o respetivo Reference ID: o teste de ligação e cada carregamento detetam qual.
 - **Colunas:** <SpecNames system="workday" item="journal_lines" />.
 
 `Debit_Amount` e `Credit_Amount` estão na moeda da transação, e os `Ledger_` na moeda da empresa. Deixe um lado vazio quando a linha não o tem. `Created_Moment` é uma data e hora ISO. `Journal_Source` é a origem do diário nas palavras do próprio Workday. `Line_Number` é o número estável da linha no respetivo diário: deixe-o vazio se o Workday não tiver nenhum, e as linhas são numeradas por ordem. `Intercompany_Affiliate_ID` é a worktag da filial intragrupo: sem ela, as linhas intragrupo não têm parceiro comercial.
@@ -191,6 +191,14 @@ Orçamentos e previsões: uma linha por cenário, versão, empresa, fim de perí
 
 `Scenario_ID` é `Budget` ou `Forecast`.
 
+## Como um carregamento envia a empresa e o período
+
+O relatório Linhas de diário é lido uma empresa e um período fiscal de cada vez. Cada carregamento começa por apurar como filtram os seus pedidos `Company` e `Period`. Lê os períodos fiscais regulares terminados mais recentes do relatório Períodos fiscais, até três, em várias empresas, com cada forma de cada pedido: um pedido de instância recebe o Workday ID (`Company!WID=<Workday ID>`), e um pedido de texto recebe o Reference ID. Uma forma fica comprovada quando as linhas que devolve são todas da empresa enviada, pelas colunas de empresa do relatório, e do período enviado, por `Period_ID` ou por um `Accounting_Date` dentro do período. O carregamento envia então cada fatia na forma que comprovou, obtendo cada Workday ID das empresas e dos períodos fiscais que já leu. Um relatório que reconstruir é aproveitado pelo carregamento seguinte.
+
+As linhas de cada fatia são verificadas da mesma forma. Uma linha de outra empresa, ou de outro período ou data, faz falhar a fatia, e o erro indica o pedido: verifique o separador **Prompts** do relatório no Workday. Um período de ajuste não tem datas a verificar, pelo que só a sua coluna `Period` ou `Period_ID` o indica. Quando nenhuma coluna do relatório comprova o período de uma fatia e o carregamento não conseguiu comprovar como filtram os pedidos, as linhas da fatia são carregadas com um aviso, e a fatia é lida novamente em cada carregamento até os pedidos ficarem comprovados. Quando o carregamento verificou que o relatório devolve linhas de outras empresas ou períodos seja qual for a forma como é pedido, essa fatia falha.
+
+Quando o carregamento não consegue comprovar nenhuma das formas, envia cada pedido como pedido de instância, ou como pedido de texto onde não tem Workday ID, e avisa *Could not check how the Journal Lines report's Company and Period prompts filter* com o motivo: nenhuma linha nos períodos lidos, nenhum período terminado com datas de início e de fim, o Workday não responder a tempo, ou linhas de outras empresas ou períodos. Quando o Workday não deu ID para um período fiscal, o carregamento avisa também *Workday did not give the fiscal period IDs (Financial_Management: Get_Fiscal_Periods)*. Peça esse serviço Web ao administrador: sem ele, as fatias das linhas de diário falham quando o pedido `Period` está construído sobre o próprio período fiscal.
+
 ## Regras para os valores
 
 - Apenas são carregadas as linhas de diário com o estado Posted, e apenas o razão Actuals. Os razões Commitment e Obligation não são carregados.
@@ -226,7 +234,7 @@ Em **Definições do sistema**, **Retained earnings account** indica a conta Equ
 
 ## Verificar o acesso
 
-**Testar ligação**, na ligação de configuração ou na página **Sistemas** do projeto, lê integralmente as empresas, os períodos fiscais, as contas do razão e os centros de custo, e depois 200 linhas de tudo o resto que lê: os outros relatórios e serviços Web obrigatórios e todos os relatórios opcionais para os quais existe um proprietário dos relatórios ou um URL. Um relatório opcional que o Workday não tem para o proprietário dos relatórios, sem URL próprio guardado, fica de fora. As linhas de diário são lidas para uma empresa e para o último período fiscal regular que já terminou, ou então o último período regular, a partir do relatório Períodos fiscais; sem período aí, apresentam **Erro**. Cada relatório é apresentado como **Legível**, **Permissão em falta**, **Erro** ou **Requer alterações** na página **Sistemas**, e como **Legível**, **Legível, precisa de alterações** ou **Não legível** na ligação de configuração. Os obrigatórios são:
+**Testar ligação**, na ligação de configuração ou na página **Sistemas** do projeto, lê integralmente as empresas, os períodos fiscais, as contas do razão e os centros de custo, e depois 200 linhas de tudo o resto que lê: os outros relatórios e serviços Web obrigatórios e todos os relatórios opcionais para os quais existe um proprietário dos relatórios ou um URL. Um relatório opcional que o Workday não tem para o proprietário dos relatórios, sem URL próprio guardado, fica de fora. As linhas de diário são lidas para uma empresa e para o último período fiscal regular que já terminou, ou então o último período regular, a partir do relatório Períodos fiscais; sem período aí, apresentam **Erro**. A mesma verificação indica como filtram os pedidos das linhas de diário: uma nota, *Company and Period prompts filter correctly ✓*, indica se cada um é um pedido de instância ou um pedido de texto, e uma pergunta diz *Company and Period prompts: could not verify* e porquê. Um pedido que devolve linhas de outras empresas ou períodos seja qual for a forma como é pedido é uma falha: verifique o separador **Prompts** do relatório. Quando o pedido `Period` está construído sobre o próprio período fiscal, `Get_Fiscal_Periods` passa a ser obrigatório. Nada é guardado a partir do teste: cada carregamento volta a detetar. Cada relatório é apresentado como **Legível**, **Permissão em falta**, **Erro** ou **Requer alterações** na página **Sistemas**, e como **Legível**, **Legível, precisa de alterações** ou **Não legível** na ligação de configuração. Os obrigatórios são:
 
 | Conjunto de dados | Origem |
 |---|---|

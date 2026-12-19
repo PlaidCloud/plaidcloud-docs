@@ -21,7 +21,7 @@ PlaidCloud tylko odczytuje dane. Hasła nigdy nie wysyła się e-mailem.
 
 2. **Nazwij każdą kolumnę i każdy monit dokładnie** tak, jak wymieniono poniżej.
 
-3. **Nadaj użytkownikowi systemu integracji dostęp do usług sieci Web Financial Management w Workday** `Get_Workday_Companies` i `Get_Currency_Conversion_Rates`. Data Foundation odczytuje z nich firmy i kursy przeliczania walut, więc dla tych dwóch niczego nie budujesz.
+3. **Nadaj użytkownikowi systemu integracji dostęp do usług sieci Web Financial Management w Workday** `Get_Workday_Companies`, `Get_Currency_Conversion_Rates` i `Get_Fiscal_Periods`. Data Foundation odczytuje z nich firmy, kursy przeliczania walut oraz identyfikatory Workday okresów fiskalnych, więc dla tych trzech niczego nie budujesz. `Get_Fiscal_Periods` jest potrzebne tylko wtedy, gdy monit `Period` w Journal Lines jest zbudowany na samym okresie fiskalnym: zobacz [Jak ładowanie wysyła firmę i okres](#jak-ładowanie-wysyła-firmę-i-okres).
 
 4. **Zakończ konfigurację na linku konfiguracyjnym**, który wysyła Ci użytkownik PlaidCloud, albo odeślij wartości z [Co odesłać](#co-odesłać).
 
@@ -47,7 +47,7 @@ Każda kolumna z kodem zawiera identyfikator referencyjny (Reference ID) obiektu
 Jeden wiersz na zaksięgowaną pozycję dziennika.
 
 - **Nazwa raportu:** <SpecNames system="workday" item="journal_lines" field="name" />
-- **Monity:** `Company` (firma pozycji, jako Reference ID) i `Period` (Reference ID okresu fiskalnego).
+- **Monity:** `Company` (firma pozycji) i `Period` (okres fiskalny), z aliasami XML `Company` i `Period`. Każdy zbuduj albo na samej firmie lub okresie fiskalnym (monit instancji), albo jako monit tekstowy przyjmujący jego Reference ID: Testuj połączenie i każde ładowanie wykrywają, który to wariant.
 - **Kolumny:** <SpecNames system="workday" item="journal_lines" />.
 
 `Debit_Amount` i `Credit_Amount` są w walucie transakcji, a te z przedrostkiem `Ledger_` w walucie firmy. Pozostaw stronę pustą, gdy pozycja jej nie ma. `Created_Moment` to data i godzina w formacie ISO. `Journal_Source` to źródło dziennika w słowach samego Workday. `Line_Number` to stały numer pozycji w jej dzienniku: pozostaw puste, jeśli Workday go nie ma, a pozycje zostaną ponumerowane w kolejności. `Intercompany_Affiliate_ID` to tag roboczy partnera wewnątrzgrupowego (intercompany affiliate): bez niego pozycje wewnątrzgrupowe nie mają partnera handlowego.
@@ -191,6 +191,14 @@ Budżety i prognozy: jeden wiersz na scenariusz, wersję, firmę, koniec okresu,
 
 `Scenario_ID` ma wartość `Budget` lub `Forecast`.
 
+## Jak ładowanie wysyła firmę i okres
+
+Raport Journal Lines jest odczytywany dla jednej firmy i jednego okresu fiskalnego naraz. Każde ładowanie najpierw ustala, jak filtrują jego monity `Company` i `Period`. Odczytuje do trzech najnowszych zakończonych zwykłych okresów fiskalnych z raportu Fiscal Periods, dla różnych firm, w każdej postaci każdego monitu: monit instancji przyjmuje identyfikator Workday (`Company!WID=<Workday ID>`), a monit tekstowy przyjmuje Reference ID. Postać jest potwierdzona, gdy zwrócone przez nią pozycje należą w całości do wysłanej firmy, według kolumn firmy w raporcie, oraz do wysłanego okresu, według `Period_ID` lub według `Accounting_Date` mieszczącej się w okresie. Następnie ładowanie wysyła każdy wycinek w potwierdzonej postaci, biorąc każdy identyfikator Workday z firm i okresów fiskalnych, które już odczytało. Zbudowany ponownie raport jest uwzględniany przy następnym ładowaniu.
+
+Pozycje każdego wycinka są sprawdzane w ten sam sposób. Pozycja innej firmy, innego okresu lub innej daty powoduje niepowodzenie wycinka, a błąd wskazuje monit: sprawdź kartę **Prompts** raportu w Workday. Okres korygujący nie ma dat do sprawdzenia, więc rozstrzyga o nim wyłącznie kolumna `Period` lub `Period_ID`. Gdy żadna kolumna raportu nie potwierdza okresu wycinka, a ładowanie nie mogło potwierdzić, jak filtrują monity, pozycje wycinka są ładowane z ostrzeżeniem, a wycinek jest odczytywany ponownie przy każdym ładowaniu, dopóki monity nie zostaną potwierdzone. Gdy ładowanie stwierdziło, że raport zwraca pozycje innych firm lub okresów niezależnie od sposobu zapytania, taki wycinek kończy się niepowodzeniem.
+
+Gdy ładowanie nie może potwierdzić żadnej z postaci, wysyła każdy monit jako monit instancji, a tam, gdzie nie ma identyfikatora Workday, jako monit tekstowy, i ostrzega *Nie można sprawdzić, jak filtrują monity Company i Period raportu Journal Lines*, podając przyczynę: brak pozycji w odczytanych okresach, brak zakończonego okresu z datami początku i końca, brak odpowiedzi Workday w czasie lub pozycje innych firm lub okresów. Gdy Workday nie podał identyfikatora okresu fiskalnego, ładowanie ostrzega też *Workday nie podał identyfikatorów okresów fiskalnych (Financial_Management: Get_Fiscal_Periods)*. Poproś administratora o tę usługę sieci Web: bez niej wycinki Journal Lines kończą się niepowodzeniem, gdy monit `Period` jest zbudowany na samym okresie fiskalnym.
+
 ## Reguły dotyczące wartości
 
 - Ładowane są tylko pozycje dziennika o statusie Posted i tylko księga Actuals. Księgi Commitment i Obligation nie są ładowane.
@@ -226,7 +234,7 @@ W sekcji **Ustawienia systemu** pole **Retained earnings account** wskazuje kont
 
 ## Sprawdzanie dostępu
 
-**Testuj połączenie**, na linku konfiguracyjnym lub na stronie projektu **Systemy**, odczytuje w całości firmy, okresy fiskalne, konta księgowe i miejsca powstawania kosztów, a następnie 200 wierszy wszystkiego innego, co odczytuje: pozostałych wymaganych raportów i usługi sieci Web oraz każdego raportu opcjonalnego, dla którego jest właściciel raportów lub adres URL. Raport opcjonalny, którego Workday nie ma dla właściciela raportów, bez zapisanego własnego adresu URL, jest pomijany. Pozycje dziennika są odczytywane dla jednej firmy i ostatniego zwykłego okresu fiskalnego, który się zakończył, a w przeciwnym razie ostatniego zwykłego okresu, z raportu Fiscal Periods; bez okresu w nim mają status **Błąd**. Każdy raport jest oznaczony jako **Czytelne**, **Brak uprawnienia**, **Błąd** lub **Wymagane zmiany** na stronie **Systemy**, a na linku konfiguracyjnym jako **Czytelny**, **Czytelny, wymaga zmian** lub **Nieczytelny**. Wymagane to:
+**Testuj połączenie**, na linku konfiguracyjnym lub na stronie projektu **Systemy**, odczytuje w całości firmy, okresy fiskalne, konta księgowe i miejsca powstawania kosztów, a następnie 200 wierszy wszystkiego innego, co odczytuje: pozostałych wymaganych raportów i usługi sieci Web oraz każdego raportu opcjonalnego, dla którego jest właściciel raportów lub adres URL. Raport opcjonalny, którego Workday nie ma dla właściciela raportów, bez zapisanego własnego adresu URL, jest pomijany. Pozycje dziennika są odczytywane dla jednej firmy i ostatniego zwykłego okresu fiskalnego, który się zakończył, a w przeciwnym razie ostatniego zwykłego okresu, z raportu Fiscal Periods; bez okresu w nim mają status **Błąd**. To samo sprawdzenie mówi, jak filtrują monity Journal Lines: uwaga *Monity Company i Period filtrują poprawnie ✓* wskazuje, czy każdy z nich jest monitem instancji, czy tekstowym, a pytanie *Monity Company i Period: nie można zweryfikować* podaje przyczynę. Monit, który zwraca pozycje innych firm lub okresów niezależnie od sposobu zapytania, jest błędem: sprawdź kartę **Prompts** raportu. Gdy monit `Period` jest zbudowany na samym okresie fiskalnym, `Get_Fiscal_Periods` staje się wymagane. Z testu nic nie jest zapisywane: każde ładowanie wykrywa ponownie. Każdy raport jest oznaczony jako **Czytelne**, **Brak uprawnienia**, **Błąd** lub **Wymagane zmiany** na stronie **Systemy**, a na linku konfiguracyjnym jako **Czytelny**, **Czytelny, wymaga zmian** lub **Nieczytelny**. Wymagane to:
 
 | Zbiór danych | Pochodzi z |
 |---|---|

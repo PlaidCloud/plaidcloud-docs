@@ -26,7 +26,7 @@ Połączenie uwierzytelnia się jako **użytkownik systemu integracji (ISU)** �
 
 ## Importowanie danych
 
-Workday Financials nie ma stałego zestawu gotowych jednostek. Zamiast tego krok **Import Workday Entity** wywołuje **raport Report-as-a-Service (RaaS)**, który budujesz w Workday i publikujesz z dostępem Web Service — podajesz jego adres URL. Krok obsługuje filtry `company`, `ledger`, `period`, `accounting_date` (zakres), `ledger_account` (zakres) i `cost_center`, z których każdy jest przekazywany jako parametr raportu, więc filtr działa tylko wtedy, gdy raport definiuje odpowiedni monit. Pełny opis pól znajdziesz w [Import Workday Entity](/pl/reference/workflow-steps/workday-financials/import-workday-entity/).
+Workday Financials nie ma stałego zestawu gotowych jednostek. Zamiast tego krok **Import Workday Entity** wywołuje **raport Report-as-a-Service (RaaS)**, który budujesz w Workday i publikujesz z dostępem Web Service — podajesz jego adres URL. Krok obsługuje filtry `company`, `ledger`, `period`, `accounting_date` (zakres), `ledger_account` (zakres) i `cost_center`, z których każdy jest przekazywany jako parametr raportu, więc filtr działa tylko wtedy, gdy raport definiuje odpowiedni monit. Wartość firmy lub okresu jest wysyłana w postaci, jakiej oczekuje monit raportu, jako monit instancji na identyfikatorze Workday lub monit tekstowy na Reference ID, a każdy zwrócony wiersz jest sprawdzany względem niej. Pełny opis pól znajdziesz w [Import Workday Entity](/pl/reference/workflow-steps/workday-financials/import-workday-entity/).
 
 ## Księgowanie zapisów dziennika
 
