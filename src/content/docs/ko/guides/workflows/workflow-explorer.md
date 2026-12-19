@@ -18,6 +18,6 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## 단계 섹션 크기 조정
 
-단계 양식의 **일반** 탭, 소스 필터가 결과 필터 위쪽에 있는 **필터** 탭, Allocation Split의 **드라이버 필터**, Table Inner Join, Table Outer Join, Table Anti Join, Table Lookup의 **출력** 탭, 그리고 SQL 추출, TM1: 큐브 쿼리, User Defined Transform 같은 단계의 **소스** 탭에서는 설정이 주 테이블 또는 편집기 하나 위쪽에 있고, 둘 사이에 막대가 있습니다. 막대를 드래그하면 테이블이나 편집기, 또는 설정에 더 많은 공간을 줄 수 있습니다. 막대를 두 번 클릭하면 기본값으로 돌아갑니다.
+단계 양식의 **일반** 탭, 소스 필터가 결과 필터 위쪽에 있는 **필터** 탭, Allocation Split의 **드라이버 필터**, Table Inner Join, Table Outer Join, Table Anti Join, Table Lookup의 **출력** 탭, Table Create with Data의 **설정** 탭, 그리고 SQL 추출, TM1: 큐브 쿼리, User Defined Transform 같은 단계의 **소스** 탭에서는 설정이 주 테이블 또는 편집기 하나 위쪽에 있고, 둘 사이에 막대가 있습니다. 막대를 드래그하면 테이블이나 편집기, 또는 설정에 더 많은 공간을 줄 수 있습니다. 막대를 두 번 클릭하면 기본값으로 돌아갑니다.
 
 설정한 크기는 이 브라우저에 기억됩니다. 주 테이블 또는 편집기는 최소 6개 행을 화면에 유지합니다. 창이 너무 낮으면 먼저 막대 위쪽의 설정이 더 작은 영역에서 스크롤되고, 그래도 6개 행을 둘 공간이 남지 않을 때만 탭이 스크롤됩니다. 조인의 필드 맵은 행 수만큼의 높이이며, 2개에서 6개 행까지이고 그보다 많으면 스크롤됩니다.

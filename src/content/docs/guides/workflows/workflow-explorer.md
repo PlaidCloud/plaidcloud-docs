@@ -17,6 +17,6 @@ Click **Create Step** and choose a step type. The menu files step types in the s
 
 ## Resize a Step's Sections
 
-On a step form's **General** tab, the **Filters** tab where a source filter sits above the result filter, **Driver filters** on Allocation Split, the **Output** tab of Table Inner Join, Table Outer Join, Table Anti Join and Table Lookup, and the **Source** tab of steps such as Extract SQL, TM1: Query Cube and User Defined Transform, settings sit above one main table or editor, with a bar between them. Drag the bar to give the table or editor more room, or the settings more. Double-click the bar to go back to the default.
+On a step form's **General** tab, the **Filters** tab where a source filter sits above the result filter, **Driver filters** on Allocation Split, the **Output** tab of Table Inner Join, Table Outer Join, Table Anti Join and Table Lookup, the **Settings** tab of Table Create with Data, and the **Source** tab of steps such as Extract SQL, TM1: Query Cube and User Defined Transform, settings sit above one main table or editor, with a bar between them. Drag the bar to give the table or editor more room, or the settings more. Double-click the bar to go back to the default.
 
 Your size is remembered in this browser. The main table or editor keeps at least six rows on screen. When the window is too short, the settings above the bar scroll in a smaller area first, and only when that doesn't leave room for the six rows does the tab scroll. A join's field map is as tall as its rows, from 2 to 6, and scrolls beyond that.
