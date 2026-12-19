@@ -20,7 +20,7 @@ Importuje dane z Workday Financials przez [połączenie Workday Financials](/pl/
 | Filtry | Nie | `company`, `ledger`, `period`, `accounting_date` (zakres), `ledger_account` (zakres), `cost_center`. Każdy jest przekazywany jako parametr raportu — filtr działa tylko wtedy, gdy raport RaaS definiuje pasujący monit. Wartość **Firma** lub **Okres** to nazwa, Reference ID, identyfikator Workday lub zmienna projektu, a krok wysyła ją w postaci, jakiej oczekuje monit raportu: zobacz [Filtry firmy i okresu](#filtry-firmy-i-okresu). |
 
 <Aside type="caution">
-Ustawienie filtra bez pasującego monitu w raporcie jest odrzucane, a nie po cichu ignorowane. Najpierw dodaj monit do raportu RaaS w Workday, a następnie ustaw tutaj filtr.
+PlaidCloud nie widzi, jakie monity definiuje Twój raport, więc nie odrzuca filtra, dla którego raport nie ma monitu: filtr po prostu nie ma wpływu. Filtr **Firma** lub **Okres** jest sprawdzany względem zwróconych wierszy (zobacz [Filtry firmy i okresu](#filtry-firmy-i-okresu)); inne filtry nie są. Najpierw dodaj monit do raportu RaaS w Workday, a następnie ustaw tutaj filtr i sprawdź wynik przyciskiem **Wypróbuj**.
 </Aside>
 
 <Aside type="note">
@@ -29,14 +29,14 @@ Ponieważ pola zwracane przez raport definiuje sam raport, kształt importu — 
 
 ## Filtry firmy i okresu
 
-W raporcie **Bilans próbny (raport RaaS)**, **Salda kont księgi (raport RaaS)** lub **Wiersze dziennika (raport RaaS)** wiersz **Firma** lub **Okres** w tabeli **Filtry** przyjmuje swoją **Wartość** w jednej z postaci:
+W raporcie **Bilans próbny (raport RaaS)**, **Salda kont księgi (raport RaaS)** lub **Wiersze dziennika (raport RaaS)** wiersz **Firma** lub **Okres** w tabeli **Filtry (wymagane)** przyjmuje swoją **Wartość** w jednej z postaci:
 
 - nazwa firmy lub okresu fiskalnego, dopasowywana bez względu na wielkość liter;
 - jego Reference ID;
 - jego identyfikator Workday (WID);
 - zmienna projektu lub przepływu pracy, taka jak `{fiscal_period}`, albo tekst, który ją zawiera, taki jak `FP_{yr}_02`. **Wstaw zmienną…** dodaje zmienną na końcu tekstu w komórce.
 
-Okres nigdy nie jest datą. Data nie pasuje do żadnego okresu fiskalnego, więc krok zatrzymuje się i to podaje: aby ograniczyć raport według daty, dodaj zamiast tego wiersze **Data księgowania** z **Od (>=)** i **Do (&lt;=)**.
+Okres nigdy nie jest datą. Data nie pasuje do żadnego okresu fiskalnego, więc krok zatrzymuje się i to podaje: aby ograniczyć raport **Bilans próbny (raport RaaS)** lub **Salda kont księgi (raport RaaS)** według daty, dodaj zamiast tego wiersze **Data księgowania** z **Od (>=)** i **Do (&lt;=)**. **Wiersze dziennika (raport RaaS)** oferuje tylko **Firma** i **Okres**.
 
 Gdy krok jest uruchamiany, odczytuje z Workday listę firm lub okresów fiskalnych jeden raz i zamienia każdą wartość na firmę lub okres, który oznacza. Wartość, która nie pasuje do żadnej, zatrzymuje krok i podpowiada podobne nazwy, cytując komórkę, a dla zmiennej tekst, w który się zamieniła. Nazwa, którą ma więcej niż jedna firma lub jeden okres, też go zatrzymuje i prosi o Reference ID. Identyfikator Workday, którego nie ma na liście Workday, lub zmienna bez wartości w uruchomieniu także go zatrzymuje.
 
@@ -49,7 +49,7 @@ Monit raportu na firmie lub okresie jest zbudowany na jeden z dwóch sposobów, 
 | Monit instancji, na samej firmie lub okresie fiskalnym | `Company!WID=<Workday ID>` lub `Period!WID=<Workday ID>` |
 | Monit tekstowy, na Reference ID | `Company=<Reference ID>` lub `Period=<Reference ID>` |
 
-Nie wybierasz. Krok najpierw wysyła identyfikator Workday jako monit instancji. Gdy ten odczyt nie zwraca wierszy, zwraca wiersze innej firmy lub okresu albo Workday odpowiada, że brakuje wymaganego monitu, krok wysyła Reference ID jako monit tekstowy, jeden raz, i zachowuje te wiersze tylko wtedy, gdy każdy wiersz dotyczy wysłanej wartości. Adres URL raportu skopiowany z **View URLs** w Workday, w którym już jest `Company!WID` lub `Period!WID`, zachowuje je, a wiersz **Filtry** dla tego samego monitu jest odrzucany.
+Nie wybierasz. Krok najpierw wysyła identyfikator Workday jako monit instancji. Gdy ten odczyt nie zwraca wierszy, zwraca wiersze innej firmy lub okresu albo Workday odpowiada, że brakuje wymaganego monitu, krok wysyła Reference ID jako monit tekstowy, jeden raz, i zachowuje te wiersze tylko wtedy, gdy każdy wiersz dotyczy wysłanej wartości. Adres URL raportu skopiowany z **View URLs** w Workday, w którym już jest `Company!WID` lub `Period!WID`, zachowuje je, a wiersz tabeli **Filtry (wymagane)** dla tego samego monitu jest odrzucany. Formularz kroku mówi o tym pod polem adresu URL raportu.
 
 Workday musi pozwalać użytkownikowi systemu integracji odczytywać listy, w których krok wyszukuje wartości: `Get_Workday_Companies` dla firmy i `Get_Fiscal_Periods` dla okresu, obie w Financial_Management. Gdy Workday odmawia jednej z nich, krok wysyła wartość tak, jak ją wpisano, i ostrzega, podając usługę sieciową, o którą należy poprosić administratora.
 
@@ -57,16 +57,15 @@ Workday musi pozwalać użytkownikowi systemu integracji odczytywać listy, w kt
 
 Każdy wiersz zwrócony przez raport jest sprawdzany względem tego, co wysłano, a nie tylko pierwszy. Wiersz należy do wysłanej firmy, gdy jego `Company`, `Company_ID` lub `Line_Company_ID` zawiera Reference ID, nazwę lub identyfikator Workday firmy, a do wysłanego okresu, gdy jego `Period` lub `Period_ID` zawiera wartość okresu albo jego `Accounting_Date` mieści się w datach okresu. Wiersz innej firmy lub innego okresu zatrzymuje krok, a błąd podpowiada, aby sprawdzić kartę **Prompts** raportu w Workday.
 
-To, czego nie może potwierdzić żadna kolumna, jest podawane w ostrzeżeniu, na przykład *Nie sprawdzono firmy: raport nie ma kolumny Company_ID.* Odczyt, który nie zwraca wierszy i nie można wykazać, że dotyczy wysłanej wartości, nie zapisuje żadnych wierszy i ostrzega; nie jest błędem. Dziennik kroku podaje, co krok wysłał, ile wierszy wróciło i co sprawdzono.
+To, czego nie może potwierdzić żadna kolumna, jest podawane w ostrzeżeniu, na przykład *Nie sprawdzono spółki: raport nie ma kolumny Company_ID.* Odczyt, który nie zwraca wierszy i nie można wykazać, że dotyczy wysłanej wartości, nie zapisuje żadnych wierszy i ostrzega; nie jest błędem. Dziennik kroku podaje, co krok wysłał, ile wierszy wróciło i co sprawdzono.
 
 ### Wyszukaj i Wypróbuj
 
-Pod tabelą **Filtry** zaznacz wiersz **Firma** lub **Okres**, aby użyć:
-
-- **Wyszukaj** otwiera listę nazw i kodów firm lub okresów fiskalnych, które PlaidCloud ostatnio odczytał z Workday, z kolumną **Stan** o wartości **Otwarty** lub **Zamknięty** dla okresu. Szukaj w polu **Nazwa lub kod…**, a następnie wybierz wiersz, aby wstawić jego kod do pola **Wartość**. Gdy nic jeszcze nie odczytano, **Odczytaj teraz** odczytuje listy z Workday; wymaga dostępu do zapisu w połączeniu, a bez niego okno podaje *Administrator może je odczytać, lub wpisz nazwę.* Zawsze możesz zamiast tego wpisać wartość.
-- **Nazwa na liście** pokazuje nazwę obok każdego wpisanego Reference ID, z tej samej listy. Wartość, której na niej nie ma, jest pokazana tak, jak wpisano.
-- Wartość zawierająca zmienną pokazuje, co oznacza w projekcie, odczytane z zapisanej listy, w wierszu pod tabelą. Nigdy nie łączy się z Workday.
-- **Wypróbuj**, w osobnej grupie, odczytuje teraz pierwsze wiersze raportu, z powyższymi filtrami i zmiennymi, i pokazuje, co wysłano i sprawdzono. Nic nie jest zapisywane. Zmienna, która ma wartość dopiero w trakcie uruchomienia kroku, prosi o wartość do próby, a następnie **Spróbuj ponownie**. **Wypróbuj** odczytuje tylko raporty, więc typy jednostek odczytywane przez usługę sieciową (**Spółki (usługa sieciowa)** i **Kursy przeliczania walut (usługa sieciowa)**) jej nie mają.
+- **Nazwa na liście** to kolumna tabeli **Filtry (wymagane)**. Obok każdego wpisanego Reference ID **Firmy** lub **Okresu** pokazuje nazwę z listy, którą PlaidCloud ostatnio odczytał z Workday. Jest puste, gdy wartości nie ma na tej liście, zawiera zmienną lub jest w innym wierszu; **Wartość** zachowuje to, co wpisano.
+- Pod tabelą zaznacz wiersz **Firma** lub **Okres**, aby użyć **Wyszukaj** i **Wstaw zmienną…** oraz zobaczyć, co oznacza zmienna:
+  - **Wyszukaj** otwiera listę nazw i kodów firm lub okresów fiskalnych, które PlaidCloud ostatnio odczytał z Workday. Okres ma **Stan** o wartości **Otwarty** lub **Zamknięty**, a jako pierwszy jest okres zawierający dzisiejszą datę, następnie pozostałe od najnowszej daty początku, a potem według kodu. Szukaj w polu **Nazwa lub kod…**, a następnie wybierz wiersz, aby wstawić jego kod do pola **Wartość**. Gdy nic jeszcze nie odczytano, **Odczytaj teraz** odczytuje listy z Workday; wymaga dostępu do zapisu w połączeniu, a bez niego okno podaje *Administrator może je odczytać, albo wpisz nazwę.* Zawsze możesz zamiast tego wpisać wartość.
+  - Wartość zawierająca zmienną pokazuje, co oznacza w projekcie, odczytane z zapisanej listy, w wierszu pod tabelą. Nigdy nie łączy się z Workday.
+- **Wypróbuj**, w osobnej grupie, nie wymaga zaznaczonego wiersza. Odczytuje teraz pierwsze wiersze raportu, z powyższymi filtrami i zmiennymi, i pokazuje, co wysłano i sprawdzono. Nic nie jest zapisywane. Zmienna, która ma wartość dopiero w trakcie uruchomienia kroku, prosi o wartość do próby, a następnie **Spróbuj ponownie**. **Wypróbuj** odczytuje tylko raporty, więc typy jednostek odczytywane przez usługę sieciową (**Spółki (usługa sieciowa)** i **Kursy przeliczania walut (usługa sieciowa)**) jej nie mają.
 
 ## Powiązane
 

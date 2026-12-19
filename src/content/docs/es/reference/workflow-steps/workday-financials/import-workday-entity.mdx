@@ -20,7 +20,7 @@ Importa datos de Workday Financials a una tabla de proyecto a través de su [con
 | Filtros | No | `company`, `ledger`, `period`, `accounting_date` (rango), `ledger_account` (rango), `cost_center`. Cada uno se pasa como parámetro del informe; un filtro solo surte efecto si su informe RaaS define un aviso correspondiente. Un valor de **Empresa** o **Período** es un nombre, un Reference ID, un ID de Workday o una variable de proyecto, y el paso lo envía en la forma que toma el aviso del informe: consulte [Filtros de empresa y período](#filtros-de-empresa-y-período). |
 
 <Aside type="caution">
-Definir un filtro sin un aviso correspondiente en el informe se rechaza, no se ignora en silencio. Agregue primero el aviso al informe RaaS en Workday y después defina el filtro aquí.
+PlaidCloud no puede ver qué avisos define su informe, por lo que no rechaza un filtro para el que el informe no tiene ningún aviso: el filtro simplemente no tiene efecto. Un filtro **Empresa** o **Período** se comprueba con las filas que se devuelven (consulte [Filtros de empresa y período](#filtros-de-empresa-y-período)); los demás filtros no. Agregue primero el aviso al informe RaaS en Workday, luego defina el filtro aquí y compruebe el resultado con **Probar**.
 </Aside>
 
 <Aside type="note">
@@ -29,14 +29,14 @@ Como el propio informe define los campos que se devuelven, la forma de su import
 
 ## Filtros de empresa y período
 
-En **Balance de comprobación (informe RaaS)**, **Saldos de cuentas contables (informe RaaS)** o **Líneas de asiento (informe RaaS)**, una fila **Empresa** o **Período** de la tabla **Filtros** toma su **Valor** como cualquiera de estos:
+En **Balance de comprobación (informe RaaS)**, **Saldos de cuentas contables (informe RaaS)** o **Líneas de asiento (informe RaaS)**, una fila **Empresa** o **Período** de la tabla **Filtros (obligatorio)** toma su **Valor** como cualquiera de estos:
 
 - el nombre de la empresa o del período fiscal, que se compara sin distinguir mayúsculas de minúsculas;
 - su Reference ID;
 - su ID de Workday (WID);
 - una variable de proyecto o de flujo de trabajo, como `{fiscal_period}`, o texto que contiene una, como `FP_{yr}_02`. **Insertar una variable…** agrega una variable al final del texto de la celda.
 
-Un período nunca es una fecha. Una fecha no coincide con ningún período fiscal, por lo que el paso se detiene y lo indica: para acotar un informe por fecha, agregue en su lugar filas de **Fecha contable** con **Desde (>=)** y **Hasta (&lt;=)**.
+Un período nunca es una fecha. Una fecha no coincide con ningún período fiscal, por lo que el paso se detiene y lo indica: para acotar por fecha **Balance de comprobación (informe RaaS)** o **Saldos de cuentas contables (informe RaaS)**, agregue en su lugar filas de **Fecha contable** con **Desde (>=)** y **Hasta (&lt;=)**. **Líneas de asiento (informe RaaS)** ofrece solo **Empresa** y **Período**.
 
 Cuando el paso se ejecuta, lee una vez las empresas o los períodos fiscales de Workday y convierte cada valor en la empresa o el período que significa. Un valor que no coincide con ninguno detiene el paso y sugiere nombres parecidos, citando la celda y, en el caso de una variable, el texto en que se convirtió. Un nombre que tienen más de una empresa o período también lo detiene y pide el Reference ID. Un ID de Workday que no está en la lista de Workday, o una variable sin valor en la ejecución, también lo detiene.
 
@@ -49,7 +49,7 @@ Un aviso de informe sobre una empresa o un período se construye de una de dos m
 | Un aviso de instancia, sobre la propia empresa o el propio período fiscal | `Company!WID=<Workday ID>` o `Period!WID=<Workday ID>` |
 | Un aviso de texto, sobre el Reference ID | `Company=<Reference ID>` o `Period=<Reference ID>` |
 
-Usted no elige. El paso envía primero el ID de Workday como aviso de instancia. Cuando esa lectura no devuelve filas, devuelve filas de otra empresa u otro período, o Workday responde que falta un aviso obligatorio, el paso envía el Reference ID como aviso de texto, una vez, y conserva esas filas solo cuando todas son del valor que envió. Una URL de informe que copió de **View URLs** de Workday con `Company!WID` o `Period!WID` ya incluidos los conserva, y se rechaza una fila de **Filtros** para el mismo aviso.
+Usted no elige. El paso envía primero el ID de Workday como aviso de instancia. Cuando esa lectura no devuelve filas, devuelve filas de otra empresa u otro período, o Workday responde que falta un aviso obligatorio, el paso envía el Reference ID como aviso de texto, una vez, y conserva esas filas solo cuando todas son del valor que envió. Una URL de informe que copió de **View URLs** de Workday con `Company!WID` o `Period!WID` ya incluidos los conserva, y se rechaza una fila de la tabla **Filtros (obligatorio)** para el mismo aviso. El formulario del paso lo indica bajo el campo de la URL del informe.
 
 Workday debe permitir que el usuario del sistema de integración lea las listas en las que el paso busca los valores: `Get_Workday_Companies` para una empresa y `Get_Fiscal_Periods` para un período, ambas en Financial_Management. Cuando Workday rechaza una, el paso envía el valor tal como usted lo escribió y advierte, nombrando el servicio web que debe pedir a su administrador.
 
@@ -57,16 +57,15 @@ Workday debe permitir que el usuario del sistema de integración lea las listas 
 
 Cada fila que devuelve el informe se comprueba con lo que se envió, nunca solo la primera. Una fila es de la empresa enviada cuando su `Company`, `Company_ID` o `Line_Company_ID` contiene el Reference ID, el nombre o el ID de Workday de la empresa, y del período enviado cuando su `Period` o `Period_ID` contiene el del período, o su `Accounting_Date` queda dentro de las fechas del período. Una fila de otra empresa u otro período detiene el paso, y el error le indica que revise la pestaña **Prompts** del informe en Workday.
 
-Lo que ninguna columna puede probar se indica en cambio en una advertencia: por ejemplo, *Company was not checked: the report has no Company_ID column.* Una lectura que no devuelve filas, y de la que no se puede demostrar que sean del valor enviado, no carga ninguna fila y advierte; no es un error. El registro del paso dice qué envió el paso, cuántas filas volvieron y qué se comprobó.
+Lo que ninguna columna puede probar se indica en cambio en una advertencia: por ejemplo, *No se comprobó la sociedad: el informe no tiene la columna Company_ID.* Una lectura que no devuelve filas, y de la que no se puede demostrar que sean del valor enviado, no carga ninguna fila y advierte; no es un error. El registro del paso dice qué envió el paso, cuántas filas volvieron y qué se comprobó.
 
 ### Buscar y probar
 
-Debajo de la tabla **Filtros**, seleccione una fila **Empresa** o **Período** para usar estas opciones:
-
-- **Buscar** abre una lista de los nombres y códigos de empresa o de período fiscal que PlaidCloud leyó por última vez de Workday, con un **Estado** **Abierto** o **Cerrado** para un período. Busque por **Nombre o código…** y luego elija una fila para poner su código en **Valor**. Si aún no se ha leído nada, **Leer ahora** lee las listas de Workday; necesita acceso de escritura a la conexión y, sin él, la ventana emergente dice *An administrator can read them, or type the name.* Siempre puede escribir el valor en su lugar.
-- **Nombre en la lista** muestra el nombre junto a cada Reference ID que escribió, a partir de la misma lista. Un valor que no está en ella se muestra tal como se escribió.
-- Un valor que contiene una variable muestra lo que significa en el proyecto, leído de la lista almacenada, en una línea bajo la tabla. Nunca se conecta a Workday.
-- **Probar**, en su propio grupo, lee ahora las primeras filas del informe, con los filtros y las variables anteriores, y muestra lo que se envió y comprobó. No se escribe nada. Una variable que solo tiene valor cuando se ejecuta el paso le pide uno con el que probar, y luego **Intentar de nuevo**. **Probar** solo lee informes, por lo que los tipos de entidad que se leen mediante un servicio web (**Empresas (servicio web)** y **Tipos de conversión de moneda (servicio web)**) no lo tienen.
+- **Nombre en la lista** es una columna de la tabla **Filtros (obligatorio)**. Junto a cada Reference ID de **Empresa** o **Período** que escribió, muestra el nombre de la lista que PlaidCloud leyó por última vez de Workday. Queda en blanco cuando el valor no está en esa lista, contiene una variable o está en otra fila; **Valor** conserva lo que escribió.
+- Debajo de la tabla, seleccione una fila **Empresa** o **Período** para usar **Buscar** e **Insertar una variable…**, y para ver lo que significa una variable:
+  - **Buscar** abre una lista de los nombres y códigos de empresa o de período fiscal que PlaidCloud leyó por última vez de Workday. Un período muestra un **Estado** **Abierto** o **Cerrado**, y primero va el período que contiene la fecha de hoy, luego los demás con la fecha de inicio más reciente primero y después por código. Busque por **Nombre o código…** y luego elija una fila para poner su código en **Valor**. Si aún no se ha leído nada, **Leer ahora** lee las listas de Workday; necesita acceso de escritura a la conexión y, sin él, la ventana emergente dice *Un administrador puede leerlas, o escriba el nombre.* Siempre puede escribir el valor en su lugar.
+  - Un valor que contiene una variable muestra lo que significa en el proyecto, leído de la lista almacenada, en una línea bajo la tabla. Nunca se conecta a Workday.
+- **Probar**, en su propio grupo, no necesita ninguna fila seleccionada. Lee ahora las primeras filas del informe, con los filtros y las variables anteriores, y muestra lo que se envió y comprobó. No se escribe nada. Una variable que solo tiene valor cuando se ejecuta el paso le pide uno con el que probar, y luego **Intentar de nuevo**. **Probar** solo lee informes, por lo que los tipos de entidad que se leen mediante un servicio web (**Empresas (servicio web)** y **Tipos de conversión de moneda (servicio web)**) no lo tienen.
 
 ## Relacionado
 
