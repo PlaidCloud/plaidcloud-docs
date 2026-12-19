@@ -15,6 +15,7 @@ Pasos de flujo de trabajo que transforman tablas de proyecto: combinaciones, uni
 - [Table Append (paso)](/es/reference/workflow-steps/tables/table-append/)
 - [Table Clear (paso)](/es/reference/workflow-steps/tables/table-clear/)
 - [Table Copy (paso)](/es/reference/workflow-steps/tables/table-copy/)
+- [Table Create with Data (paso)](/es/reference/workflow-steps/tables/table-create-with-data/)
 - [Table Cross Join (paso)](/es/reference/workflow-steps/tables/table-cross-join/)
 - [Table Drop (paso)](/es/reference/workflow-steps/tables/table-drop/)
 - [Table Extract (paso)](/es/reference/workflow-steps/tables/table-extract/)

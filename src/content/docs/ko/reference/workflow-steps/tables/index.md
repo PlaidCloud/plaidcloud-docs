@@ -15,6 +15,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 - [Table Append 단계](/ko/reference/workflow-steps/tables/table-append/)
 - [Table Clear 단계](/ko/reference/workflow-steps/tables/table-clear/)
 - [Table Copy 단계](/ko/reference/workflow-steps/tables/table-copy/)
+- [Table Create with Data 단계](/ko/reference/workflow-steps/tables/table-create-with-data/)
 - [Table Cross Join 단계](/ko/reference/workflow-steps/tables/table-cross-join/)
 - [Table Drop 단계](/ko/reference/workflow-steps/tables/table-drop/)
 - [Table Extract 단계](/ko/reference/workflow-steps/tables/table-extract/)
