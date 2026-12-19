@@ -17,15 +17,55 @@ Importa dados do Workday Financials, pela sua [conexão com o Workday Financials
 | Conexão do Workday | Sim | A conexão do Workday Financials pela qual ler. |
 | URL do relatório RaaS | Sim | A URL do Web Service do relatório RaaS que você criou e publicou no Workday. |
 | Tabela de destino | Sim | A tabela de projeto em que os resultados são gravados. Ela é totalmente sobrescrita a cada execução. |
-| Filtros | Não | `company`, `ledger`, `period`, `accounting_date` (intervalo), `ledger_account` (intervalo), `cost_center`. Cada um é repassado como parâmetro do relatório — um filtro só tem efeito se o seu relatório RaaS definir um prompt correspondente. |
+| Filtros | Sim, para **Balancete (relatório RaaS)** e **Saldos de contas do razão (relatório RaaS)**; nos demais, não | `company`, `ledger`, `period`, `accounting_date` (intervalo), `ledger_account` (intervalo), `cost_center`. Cada um é repassado como parâmetro do relatório — um filtro só tem efeito se o seu relatório RaaS definir um prompt correspondente. Um valor de **Empresa** ou **Período** é um nome, um Reference ID, um Workday ID ou uma variável do projeto, e a etapa o envia na forma que o prompt do relatório aceita: consulte [Filtros de empresa e período](#filtros-de-empresa-e-período). |
 
 <Aside type="caution">
-Definir um filtro sem um prompt correspondente no relatório é rejeitado, não ignorado em silêncio. Adicione primeiro o prompt ao relatório RaaS no Workday e depois defina o filtro aqui.
+O PlaidCloud não consegue ver quais prompts o seu relatório define, então ele não rejeita um filtro para o qual o relatório não tem prompt: o filtro simplesmente não tem efeito. Um filtro de **Empresa** ou **Período** é verificado em relação às linhas retornadas (consulte [Filtros de empresa e período](#filtros-de-empresa-e-período)); os outros filtros não são. Adicione primeiro o prompt ao relatório RaaS no Workday, depois defina o filtro aqui e confira o resultado com **Testar**.
 </Aside>
 
 <Aside type="note">
 Como o próprio relatório define os campos retornados, o formato da sua importação — nomes de colunas, granularidade, dimensões incluídas — é o que o seu relatório RaaS produzir. Projete o relatório com o formato esperado da tabela de destino em mente.
 </Aside>
+
+## Filtros de empresa e período
+
+Em um **Balancete (relatório RaaS)**, em **Saldos de contas do razão (relatório RaaS)** ou em **Linhas de lançamento (relatório RaaS)**, uma linha **Empresa** ou **Período** da tabela **Filtros (obrigatório)** aceita como **Valor** qualquer um destes:
+
+- o nome da empresa ou do período fiscal, comparado sem diferenciar maiúsculas de minúsculas;
+- o Reference ID dela;
+- o Workday ID (WID) dela;
+- uma variável de projeto ou de fluxo de trabalho, como `{fiscal_period}`, ou um texto que contenha uma, como `FP_{yr}_02`. **Inserir uma variável…** adiciona uma variável ao fim do texto na célula.
+
+Um período nunca é uma data. Uma data não corresponde a nenhum período fiscal, então a etapa para e informa isso: para limitar um **Balancete (relatório RaaS)** ou **Saldos de contas do razão (relatório RaaS)** por data, adicione linhas **Data contábil** com **De (>=)** e **Até (&lt;=)**. **Linhas de lançamento (relatório RaaS)** oferece apenas **Empresa** e **Período**.
+
+Quando a etapa é executada, ela lê uma única vez as empresas ou os períodos fiscais do Workday e converte cada valor na empresa ou no período a que ele se refere. Um valor que não corresponde a nenhum deles interrompe a etapa e sugere nomes próximos, citando a célula e, no caso de uma variável, o texto em que ela se transformou. Um nome que mais de uma empresa ou período tenha também interrompe a etapa e pede o Reference ID. Um Workday ID que não está na lista do Workday, ou uma variável sem valor na execução, também a interrompe.
+
+### Como a etapa envia o prompt
+
+Um prompt de relatório sobre uma empresa ou um período é construído de uma de duas formas, conforme o administrador do Workday escolheu. A etapa envia a forma com que o relatório foi criado:
+
+| O prompt do relatório é | A etapa envia |
+|---|---|
+| Um prompt de instância, sobre a própria empresa ou o próprio período fiscal | `Company!WID=<Workday ID>` ou `Period!WID=<Workday ID>` |
+| Um prompt de texto, sobre o Reference ID | `Company=<Reference ID>` ou `Period=<Reference ID>` |
+
+Você não escolhe. A etapa envia primeiro o Workday ID como prompt de instância. Quando essa leitura não retorna linhas, retorna linhas de outra empresa ou de outro período, ou o Workday responde que falta um prompt obrigatório, a etapa envia o Reference ID como prompt de texto, uma única vez, e só mantém essas linhas quando todas são do valor enviado. Uma URL de relatório que você copiou de **View URLs** do Workday com `Company!WID` ou `Period!WID` já incluído mantém esses parâmetros, e uma linha da tabela **Filtros (obrigatório)** para o mesmo prompt é recusada. O formulário da etapa informa isso abaixo do campo da URL do relatório.
+
+O Workday precisa permitir que o usuário do sistema de integração leia as listas em que a etapa pesquisa os valores: `Get_Workday_Companies` para uma empresa e `Get_Fiscal_Periods` para um período, ambos em Financial_Management. Quando o Workday recusa uma delas, a etapa envia o valor como você o digitou e emite um aviso, indicando o serviço web que você deve pedir ao seu administrador.
+
+### O que a etapa verifica
+
+Toda linha que o relatório retorna é verificada em relação ao que foi enviado, nunca só a primeira. Uma linha é da empresa enviada quando `Company`, `Company_ID` ou `Line_Company_ID` contém o Reference ID, o nome ou o Workday ID da empresa, e é do período enviado quando `Period` ou `Period_ID` contém o do período, ou quando `Accounting_Date` está dentro das datas do período. Uma linha de outra empresa ou de outro período interrompe a etapa, e o erro orienta você a conferir a guia **Prompts** do relatório no Workday.
+
+O que nenhuma coluna consegue comprovar é indicado em um aviso: por exemplo, *A empresa não foi verificada: o relatório não tem a coluna Company_ID. Adicione Company_ID para verificar cada linha.* Uma leitura que não retorna linhas e não pode ser comprovada como sendo do valor enviado não grava nenhuma linha e emite um aviso; isso não é um erro. O log da etapa informa o que a etapa enviou, quantas linhas voltaram e o que foi verificado.
+
+### Pesquisar e testar
+
+- **Nome na lista** é uma coluna da tabela **Filtros (obrigatório)**. Ao lado de cada Reference ID de **Empresa** ou **Período** que você digitou, ela mostra o nome da lista que o PlaidCloud leu por último do Workday. Fica em branco quando o valor não é um Reference ID dessa lista, como um nome ou Workday ID que você digitou, contém uma variável ou está em outra linha; **Valor** mantém o que você digitou.
+- Abaixo da tabela, selecione uma linha **Empresa** ou **Período** para usar **Pesquisar** e **Inserir uma variável…** e para ver o que uma variável significa:
+  - **Pesquisar** abre uma lista com os nomes e códigos de empresas ou de períodos fiscais que o PlaidCloud leu por último do Workday. Um período mostra um **Status** de **Aberto** ou **Fechado** quando o Workday informa qual, e em branco quando não informa. O período que contém a data de hoje vem primeiro, depois os outros com a data de início mais recente primeiro e, em seguida, por código. Pesquise por **Nome ou código…** e escolha uma linha para colocar o código em **Valor**. Se nada foi lido ainda, **Ler agora** lê as listas do Workday; isso exige acesso de gravação à conexão, e sem ele a janela exibe *Um administrador pode lê-las, ou digite o nome.* Você sempre pode digitar o valor.
+  - Um valor que contém uma variável mostra o que ela significa no projeto, lido da lista armazenada, em uma linha abaixo da tabela. Ele nunca contata o Workday.
+- **Testar**, em um grupo próprio, não precisa de uma linha selecionada. Ele lê agora as primeiras linhas do relatório, com os filtros e as variáveis acima, e mostra o que foi enviado e verificado. Nada é gravado. Uma variável que só tem valor quando a etapa é executada pede a você um valor para o teste e, em seguida, **Tentar novamente**. **Testar** lê apenas relatórios, então os tipos de entidade lidos por um serviço web (**Empresas (serviço web)** e **Taxas de conversão de moeda (serviço web)**) não o têm.
 
 ## Relacionados
 

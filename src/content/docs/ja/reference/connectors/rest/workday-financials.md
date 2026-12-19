@@ -26,7 +26,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## データのインポート
 
-Workday Financialsには、あらかじめ用意された固定のエンティティはありません。代わりに、Import Workday Entityステップが、Workdayで作成し、Webサービスアクセスを有効にして公開した**Report-as-a-Service（RaaS）レポート**を呼び出します。そのレポートのURLを指定します。このステップでは、`company`、`ledger`、`period`、`accounting_date`（範囲）、`ledger_account`（範囲）、`cost_center`でフィルターでき、それぞれレポートのパラメーターとしてそのまま渡されます。そのため、一致するプロンプトがレポートに定義されている場合にのみ、フィルターが機能します。フィールドの詳細は、[Import Workday Entityステップ](/ja/reference/workflow-steps/workday-financials/import-workday-entity/)を参照してください。
+Workday Financialsには、あらかじめ用意された固定のエンティティはありません。代わりに、Import Workday Entityステップが、Workdayで作成し、Webサービスアクセスを有効にして公開した**Report-as-a-Service（RaaS）レポート**を呼び出します。そのレポートのURLを指定します。このステップでは、`company`、`ledger`、`period`、`accounting_date`（範囲）、`ledger_account`（範囲）、`cost_center`でフィルターでき、それぞれレポートのパラメーターとしてそのまま渡されます。そのため、一致するプロンプトがレポートに定義されている場合にのみ、フィルターが機能します。会社または期間の値は、レポートのプロンプトが受け取る形式で送信されます。Workday IDを使うインスタンスプロンプトか、参照IDを使うテキストプロンプトかのいずれかで、返された各行がその値と照合されます。ただし、レポートのどの列でも確認できない値は除き、その値は警告で示されます。フィールドの詳細は、[Import Workday Entityステップ](/ja/reference/workflow-steps/workday-financials/import-workday-entity/)を参照してください。
 
 ## 仕訳の転記
 

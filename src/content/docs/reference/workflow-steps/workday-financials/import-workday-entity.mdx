@@ -16,15 +16,55 @@ Imports data from Workday Financials over your [Workday Financials connection](/
 | Workday Connection | Yes | The Workday Financials connection to read through. |
 | RaaS Report URL | Yes | The Web Service URL of the RaaS report you built and published in Workday. |
 | Target Table | Yes | The project table the results are written to. It is overwritten in full on every run. |
-| Filters | No | `company`, `ledger`, `period`, `accounting_date` (range), `ledger_account` (range), `cost_center`. Each is passed as a report parameter — a filter only takes effect if your RaaS report defines a matching prompt. |
+| Filters | Yes, for **Trial Balance (RaaS report)** and **Ledger Account Balances (RaaS report)**; otherwise no | `company`, `ledger`, `period`, `accounting_date` (range), `ledger_account` (range), `cost_center`. Each is passed as a report parameter — a filter only takes effect if your RaaS report defines a matching prompt. A **Company** or **Period** value is a name, a Reference ID, a Workday ID or a project variable, and the step sends it in the form the report's prompt takes: see [Company and Period Filters](#company-and-period-filters). |
 
 <Aside type="caution">
-Setting a filter with no matching prompt on the report is rejected, not silently ignored. Add the prompt to the RaaS report in Workday first, then set the filter here.
+PlaidCloud can't see which prompts your report defines, so it doesn't reject a filter the report has no prompt for: the filter just has no effect. A **Company** or **Period** filter is checked against the rows that come back (see [Company and Period Filters](#company-and-period-filters)); other filters are not. Add the prompt to the RaaS report in Workday first, then set the filter here and check the result with **Try it**.
 </Aside>
 
 <Aside type="note">
 Because the report itself defines the fields returned, the shape of your import — column names, grain, included dimensions — is whatever your RaaS report produces. Design the report with the target table's expected shape in mind.
 </Aside>
+
+## Company and Period Filters
+
+On a **Trial Balance (RaaS report)**, **Ledger Account Balances (RaaS report)** or **Journal Lines (RaaS report)**, a **Company** or **Period** row of the **Filters (required)** table takes its **Value** as any of these:
+
+- the company's or fiscal period's name, matched without regard to case;
+- its Reference ID;
+- its Workday ID (WID);
+- a project or workflow variable, such as `{fiscal_period}`, or text that holds one, such as `FP_{yr}_02`. **Insert a variable…** adds a variable to the end of the text in the cell.
+
+A period is never a date. A date matches no fiscal period, so the step stops and says so: to bound a **Trial Balance (RaaS report)** or **Ledger Account Balances (RaaS report)** by date, add **Accounting Date** rows with **From (>=)** and **To (&lt;=)** instead. **Journal Lines (RaaS report)** offers only **Company** and **Period**.
+
+When the step runs, it reads Workday's companies or fiscal periods once and turns each value into the company or period it means. A value that matches none stops the step and suggests close names, quoting the cell and, for a variable, the text it became. A name that more than one company or period has stops it too, and asks for the Reference ID. A Workday ID that isn't in Workday's list, or a variable with no value in the run, also stops it.
+
+### How the Step Sends the Prompt
+
+A report prompt on a company or period is built one of two ways, as its Workday administrator chose. The step sends the form the report was built with:
+
+| The report's prompt is | The step sends |
+|---|---|
+| An instance prompt, on the company or fiscal period itself | `Company!WID=<Workday ID>` or `Period!WID=<Workday ID>` |
+| A text prompt, on the Reference ID | `Company=<Reference ID>` or `Period=<Reference ID>` |
+
+You don't choose. The step first sends the Workday ID as an instance prompt. When that read returns no rows, returns rows of another company or period, or Workday answers that a required prompt is missing, the step sends the Reference ID as a text prompt, once, and keeps those rows only when every row is of the value it sent. A report URL you copied from Workday's **View URLs** with `Company!WID` or `Period!WID` already in it keeps them, and a row of the **Filters (required)** table for the same prompt is refused. The step form says so under the report URL field.
+
+Workday must let the integration system user read the lists the step looks values up in: `Get_Workday_Companies` for a company and `Get_Fiscal_Periods` for a period, both in Financial_Management. When Workday refuses one, the step sends the value as you typed it and warns, naming the web service to ask your administrator for.
+
+### What the Step Checks
+
+Every row the report returns is checked against what was sent, never only the first. A row is of the company sent when its `Company`, `Company_ID` or `Line_Company_ID` holds the company's Reference ID, name or Workday ID, and of the period sent when its `Period` or `Period_ID` holds the period's, or its `Accounting_Date` falls within the period's dates. A row of another company or period stops the step, and the error tells you to check the report's **Prompts** tab in Workday.
+
+What no column can prove is named in a warning instead: for example *Company was not checked: the report has no Company_ID column. Add Company_ID to check each row.* A read that returns no rows, and can't be shown to be of the value sent, lands no rows and warns; it isn't an error. The step's log says what the step sent, how many rows came back and what was checked.
+
+### Look Up and Try It
+
+- **Name in the list** is a column of the **Filters (required)** table. Beside each **Company** or **Period** Reference ID you typed it shows the name from the list PlaidCloud last read from Workday. It is blank when the value isn't a Reference ID in that list, such as a name or Workday ID you typed instead, holds a variable, or is on another row; **Value** keeps what you typed.
+- Below the table, select a **Company** or **Period** row to use **Look up** and **Insert a variable…**, and to see what a variable means:
+  - **Look up** opens a list of the company or fiscal period names and codes PlaidCloud last read from Workday. A period shows a **Status** of **Open** or **Closed** when Workday says which, and blank when it doesn't. The period containing today comes first, then the others newest start date first, then by code. Search by **Name or code…**, then pick a row to put its code in **Value**. With nothing read yet, **Read now** reads the lists from Workday; it needs write access to the connection, and without it the popup says *An administrator can read them, or type the name.* You can always type the value instead.
+  - A value that holds a variable shows what it means in the project, read from the stored list, in a line under the table. It never contacts Workday.
+- **Try it**, in its own group, needs no selected row. It reads the first rows of the report now, with the filters and variables above, and shows what was sent and checked. Nothing is written. A variable that only has a value when the step runs asks you for one to try with, then **Try again**. **Try it** reads reports only, so the entity types read through a web service (**Companies (web service)** and **Currency Conversion Rates (web service)**) have none.
 
 ## Related
 
