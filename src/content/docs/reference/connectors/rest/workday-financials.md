@@ -25,7 +25,7 @@ The connection authenticates with an **Integration System User (ISU)** — a Wor
 
 ## Importing Data
 
-Workday Financials has no fixed set of canned entities. Instead, the **Import Workday Entity** step calls a **Report-as-a-Service (RaaS) report** you build in Workday and publish with Web Service access — you supply its URL. The step supports filters on `company`, `ledger`, `period`, `accounting_date` (range), `ledger_account` (range), and `cost_center`, each passed through as a report parameter, so a filter only works if your report defines a matching prompt. See [Import Workday Entity](/reference/workflow-steps/workday-financials/import-workday-entity/) for the full field reference.
+Workday Financials has no fixed set of canned entities. Instead, the **Import Workday Entity** step calls a **Report-as-a-Service (RaaS) report** you build in Workday and publish with Web Service access — you supply its URL. The step supports filters on `company`, `ledger`, `period`, `accounting_date` (range), `ledger_account` (range), and `cost_center`, each passed through as a report parameter, so a filter only works if your report defines a matching prompt. A company or period value is sent as the report's prompt takes it, as an instance prompt on the Workday ID or a text prompt on the Reference ID, and each row returned is checked against it, except for a value no column of the report can prove, which is named in a warning. See [Import Workday Entity](/reference/workflow-steps/workday-financials/import-workday-entity/) for the full field reference.
 
 ## Posting Journal Entries
 

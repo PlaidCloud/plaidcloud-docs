@@ -21,7 +21,7 @@ PlaidCloud는 데이터를 읽기만 합니다. 암호는 이메일로 보내지
 
 2. **모든 열과 프롬프트의 이름을 아래에 나열된 대로 정확히 지정합니다.**
 
-3. **통합 시스템 사용자에게 Workday의 Financial Management 웹 서비스에 대한 액세스를 부여합니다.** `Get_Workday_Companies`와 `Get_Currency_Conversion_Rates`입니다. Data Foundation은 여기에서 회사와 통화 환산 환율을 읽으므로, 이 두 가지는 따로 구축할 것이 없습니다.
+3. **통합 시스템 사용자에게 Workday의 Financial Management 웹 서비스에 대한 액세스를 부여합니다.** `Get_Workday_Companies`, `Get_Currency_Conversion_Rates`, `Get_Fiscal_Periods`입니다. Data Foundation은 여기에서 회사, 통화 환산 환율, 회계 기간의 Workday ID를 읽으므로, 이 세 가지는 따로 구축할 것이 없습니다. `Get_Fiscal_Periods`는 Journal Lines의 `Period` 프롬프트를 회계 기간 자체에 구축한 경우에만 필요합니다. [로드가 회사와 기간을 보내는 방법](#로드가-회사와-기간을-보내는-방법)을 참조하십시오.
 
 4. PlaidCloud 사용자가 보내 주는 **설정 링크에서 완료하거나**, [회신할 내용](#회신할-내용)의 값을 보냅니다.
 
@@ -47,7 +47,7 @@ Data Foundation은 이름으로 매핑하므로 이름이 바뀐 열은 읽을 �
 전기된 분개 전표 라인당 한 행.
 
 - **보고서 이름:** <SpecNames system="workday" item="journal_lines" field="name" />
-- **프롬프트:** `Company`(라인의 회사, Reference ID)와 `Period`(회계 기간의 Reference ID).
+- **프롬프트:** `Company`(라인의 회사)와 `Period`(회계 기간). XML 별칭은 각각 `Company`와 `Period`입니다. 각각 회사 또는 회계 기간 자체에 구축하거나(인스턴스 프롬프트), Reference ID를 받는 텍스트 프롬프트로 구축하십시오. 연결 테스트와 모든 로드가 어느 쪽인지 감지합니다.
 - **열:** <SpecNames system="workday" item="journal_lines" />.
 
 `Debit_Amount`와 `Credit_Amount`는 거래 통화이고, `Ledger_`로 시작하는 열은 회사의 통화입니다. 라인에 해당 측이 없으면 비워 두십시오. `Created_Moment`는 ISO 날짜와 시간입니다. `Journal_Source`는 Workday 자체의 표현으로 된 분개의 소스입니다. `Line_Number`는 분개 안에서 라인의 고정 번호입니다. Workday에 없으면 비워 두며, 이 경우 라인은 순서대로 번호가 매겨집니다. `Intercompany_Affiliate_ID`는 내부 거래 관계사 워크태그입니다. 이 열이 없으면 회사 간 거래 라인에 거래 상대방이 없습니다.
@@ -82,7 +82,7 @@ Data Foundation은 이름으로 매핑하므로 이름이 바뀐 열은 읽을 �
 - **보고서 이름:** <SpecNames system="workday" item="fiscal_periods" field="name" />
 - **열:** <SpecNames system="workday" item="fiscal_periods" />.
 
-`Period_ID`는 Journal Lines의 `Period` 프롬프트가 받는 Reference ID입니다. `Fiscal_Year`는 회계 연도가 끝나는 연도입니다. `Fiscal_Period`는 기간 번호입니다. `Adjustment_Period`는 `1` 또는 `0`입니다. `Period_Status`는 기간이 마감되면 `Closed`입니다.
+`Period_ID`는 텍스트로 만든 Journal Lines `Period` 프롬프트가 받는 Reference ID이며, 인스턴스로 만든 프롬프트는 Workday ID를 받습니다. `Fiscal_Year`는 회계 연도가 끝나는 연도입니다. `Fiscal_Period`는 기간 번호입니다. `Adjustment_Period`는 `1` 또는 `0`입니다. `Period_Status`는 기간이 마감되면 `Closed`입니다.
 
 ## 선택 보고서 열세 개
 
@@ -191,6 +191,14 @@ Customer Invoices와 같으며, 공급업체 청구서와 해당 청구서의 �
 
 `Scenario_ID`는 `Budget` 또는 `Forecast`입니다.
 
+## 로드가 회사와 기간을 보내는 방법
+
+Journal Lines 보고서는 한 번에 회사 하나와 회계 기간 하나씩 읽습니다. 각 로드는 먼저 `Company`와 `Period` 프롬프트가 어떻게 필터링하는지 확인합니다. 이를 위해 Fiscal Periods 보고서에서 종료된 최신 일반 회계 기간을 최대 세 개까지 회사에 관계없이 읽고, 각 프롬프트의 두 가지 형태를 모두 사용합니다. 인스턴스 프롬프트는 Workday ID(`Company!WID=<Workday ID>`)를 받고, 텍스트 프롬프트는 Reference ID를 받습니다. 어떤 형태가 반환한 라인이 보고서의 회사 열 기준으로 모두 보낸 회사의 것이고, `Period_ID` 또는 기간 안의 `Accounting_Date` 기준으로 모두 보낸 기간의 것이면 그 형태가 입증된 것입니다. 이후 로드는 이미 읽은 회사와 회계 기간에서 각 Workday ID를 가져와, 입증된 형태로 모든 조각을 보냅니다. 다시 구축한 보고서는 다음 로드부터 반영됩니다.
+
+각 조각의 라인도 같은 방식으로 검사합니다. 다른 회사의 라인이나 다른 기간 또는 날짜의 라인이 있으면 해당 조각이 실패하며, 오류에 프롬프트 이름이 표시됩니다. Workday에서 보고서의 **Prompts** 탭을 확인하십시오. 회계 달력에 시작일과 종료일이 있는 기간의 조각은 라인에서 기간을 입증할 수 없으면 실패하며, 회사를 입증하는 열이 없는 조각도 마찬가지입니다. 조정 기간, 또는 해당 회사의 회계 달력에 날짜가 없는 기간에는 검사할 날짜가 없으므로 `Period` 또는 `Period_ID` 열만 이를 입증할 수 있으며, 이 가이드의 Journal Lines 보고서 열에는 둘 다 없습니다. 라인에서 그러한 기간을 입증할 수 없고 로드도 프롬프트가 어떻게 필터링하는지 입증하지 못한 경우, 해당 조각의 라인은 경고와 함께 로드되며 프롬프트가 입증될 때까지 로드할 때마다 그 조각을 다시 읽습니다. 보고서가 어떤 방식으로 요청해도 다른 회사나 다른 기간의 라인을 반환하는 것을 로드가 확인한 경우, 그러한 라인이 있는 조각은 로드되지 않고 대신 실패합니다. 라인을 반환하지 않는 조각도 프롬프트가 입증되지 않은 동안에는 로드할 때마다 같은 방식으로 다시 읽으며, 실패하지는 않습니다.
+
+로드가 두 형태 모두 입증하지 못하면 각 프롬프트를 인스턴스 프롬프트로 보내며, Workday ID가 없는 경우나 인스턴스 형태의 모든 읽기가 실패하고 텍스트 형태가 응답한 경우에는 텍스트 프롬프트로 보냅니다. 그리고 *Could not check how the Journal Lines report's Company and Period prompts filter*(Journal Lines 보고서의 Company 및 Period 프롬프트가 필터링하는 방식을 확인하지 못함)라는 주의와 함께 그 이유를 표시합니다. 이유는 읽은 기간에 라인이 없음, 시작일과 종료일이 있는 종료된 기간이 없음, Workday가 Journal Lines 보고서에 응답하지 않거나 제때 응답하지 않음, Workday가 읽은 회계 기간의 ID를 제공하지 않음, `Get_Workday_Companies`에 Workday ID가 없는 회사가 있음, 다른 회사나 기간의 라인이 있음 중 하나입니다. `Get_Fiscal_Periods` 읽기가 거부되거나 실패한 경우에는 주의 *Workday did not give the fiscal period IDs (Financial_Management: Get_Fiscal_Periods)*(Workday가 회계 기간 ID를 제공하지 않음)도 표시합니다. 관리자에게 해당 웹 서비스를 요청하십시오. 이것이 없으면 `Period` 프롬프트가 회계 기간 자체에 있을 때 Journal Lines 조각이 실패합니다.
+
 ## 값에 대한 규칙
 
 - Posted 상태의 분개 전표 라인만 로드되며, Actuals 원장만 해당합니다. Commitment 원장과 Obligation 원장은 로드되지 않습니다.
@@ -226,7 +234,7 @@ PlaidCloud 사용자는 통합 시스템 사용자의 암호를 연결에 직접
 
 ## 액세스 확인
 
-설정 링크나 프로젝트의 **시스템** 페이지의 **연결 테스트**는 회사, 회계 기간, 원장 계정, 코스트 센터는 전체를 읽고, 그 밖에 읽는 모든 항목은 200행씩 읽습니다. 다른 필수 보고서와 웹 서비스, 그리고 보고서 소유자나 URL이 있는 모든 선택 보고서입니다. 보고서 소유자에게 Workday에 없고 자체 URL도 저장되어 있지 않은 선택 보고서는 제외됩니다. 분개 전표 라인은 Fiscal Periods 보고서에서 종료된 가장 최근의 일반 회계 기간(없으면 가장 최근의 일반 기간)과 회사 하나에 대해 읽으며, 거기에 기간이 없으면 **오류**로 표시됩니다. 각 보고서는 **시스템** 페이지에서는 **읽기 가능**, **권한 누락**, **오류**, **변경 필요** 중 하나로, 설정 링크에서는 **읽을 수 있음**, **읽을 수 있음, 변경 필요**, **읽을 수 없음** 중 하나로 표시됩니다. 필수 항목은 다음과 같습니다.
+설정 링크나 프로젝트의 **시스템** 페이지의 **연결 테스트**는 회사, 회계 기간, 회계 기간 ID(`Get_Fiscal_Periods`), 원장 계정, 코스트 센터는 전체를 읽고, 그 밖에 읽는 모든 항목은 200행씩 읽습니다. 다른 필수 보고서와 웹 서비스, 그리고 보고서 소유자나 URL이 있는 모든 선택 보고서입니다. 보고서 소유자에게 Workday에 없고 자체 URL도 저장되어 있지 않은 선택 보고서는 제외됩니다. 분개 전표 라인은 Fiscal Periods 보고서에서 종료된 가장 최근의 일반 회계 기간(없으면 가장 최근의 일반 기간)과 회사 하나에 대해 읽으며, 거기에 기간이 없으면 **오류**로 표시됩니다. 같은 검사에서 Journal Lines 프롬프트가 어떻게 필터링하는지도 알려 줍니다. 참고 *Company 및 Period 프롬프트가 올바르게 필터링됩니다 ✓* 는 각각 인스턴스 프롬프트인지 텍스트 프롬프트인지 알려 주고, *Company 및 Period 프롬프트: 확인할 수 없음*이라는 질문은 그 이유(읽을 라인이 없음, 날짜가 있는 종료된 기간이 없음, Workday가 기간 또는 회사의 ID를 제공하지 않음, Workday가 응답하지 않음)와 함께 표시됩니다. 어떤 방식으로 요청해도 다른 회사나 기간의 라인을 반환하는 프롬프트는 결함이므로, 보고서의 **Prompts** 탭을 확인하십시오. 테스트에서 `Period` 프롬프트가 회계 기간 자체에 있는 인스턴스 프롬프트임이 입증되면 `Get_Fiscal_Periods`가 필수가 됩니다. 테스트에서는 아무것도 저장되지 않으며, 로드할 때마다 다시 감지합니다. 각 보고서는 **시스템** 페이지에서는 **읽기 가능**, **권한 누락**, **오류**, **변경 필요** 중 하나로, 설정 링크에서는 **읽을 수 있음**, **읽을 수 있음, 변경 필요**, **읽을 수 없음** 중 하나로 표시됩니다. 필수 항목은 다음과 같습니다.
 
 | 데이터 세트 | 출처 |
 |---|---|

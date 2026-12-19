@@ -17,15 +17,55 @@ Importe dans une table de projet des données de Workday Financials via votre [c
 | Connexion Workday | Oui | La connexion Workday Financials à utiliser pour la lecture. |
 | URL du rapport RaaS | Oui | L'URL de service web du rapport RaaS que vous avez créé et publié dans Workday. |
 | Table cible | Oui | La table de projet dans laquelle les résultats sont écrits. Elle est entièrement écrasée à chaque exécution. |
-| Filtres | Non | `company`, `ledger`, `period`, `accounting_date` (plage), `ledger_account` (plage), `cost_center`. Chacun est transmis comme paramètre de rapport : un filtre n'a d'effet que si votre rapport RaaS définit une invite correspondante. |
+| Filtres | Oui, pour **Balance générale (rapport RaaS)** et **Soldes des comptes généraux (rapport RaaS)** ; sinon non | `company`, `ledger`, `period`, `accounting_date` (plage), `ledger_account` (plage), `cost_center`. Chacun est transmis comme paramètre de rapport : un filtre n'a d'effet que si votre rapport RaaS définit une invite correspondante. Une valeur **Société** ou **Période** est un nom, un ID de référence, un ID Workday ou une variable de projet, et l'étape l'envoie sous la forme qu'attend l'invite du rapport : voir [Filtres de société et de période](#filtres-de-société-et-de-période). |
 
 <Aside type="caution">
-Définir un filtre sans invite correspondante dans le rapport est rejeté, et non ignoré silencieusement. Ajoutez d'abord l'invite au rapport RaaS dans Workday, puis définissez le filtre ici.
+PlaidCloud ne voit pas quelles invites votre rapport définit, donc il ne rejette pas un filtre pour lequel le rapport n'a pas d'invite : le filtre n'a simplement aucun effet. Un filtre **Société** ou **Période** est vérifié par rapport aux lignes renvoyées (voir [Filtres de société et de période](#filtres-de-société-et-de-période)) ; les autres filtres ne le sont pas. Ajoutez d'abord l'invite au rapport RaaS dans Workday, puis définissez le filtre ici et vérifiez le résultat avec **Essayer**.
 </Aside>
 
 <Aside type="note">
 Comme c'est le rapport lui-même qui définit les champs renvoyés, la forme de votre import (noms des colonnes, granularité, dimensions incluses) est celle que produit votre rapport RaaS. Concevez le rapport en tenant compte de la forme attendue de la table cible.
 </Aside>
+
+## Filtres de société et de période
+
+Sur un rapport **Balance générale (rapport RaaS)**, **Soldes des comptes généraux (rapport RaaS)** ou **Lignes d'écriture (rapport RaaS)**, une ligne **Société** ou **Période** de la table **Filtres (obligatoire)** accepte sa **Valeur** sous l'une de ces formes :
+
+- le nom de la société ou de la période fiscale, rapproché sans tenir compte de la casse ;
+- son ID de référence ;
+- son ID Workday (WID) ;
+- une variable de projet ou de workflow, comme `{fiscal_period}`, ou un texte qui en contient une, comme `FP_{yr}_02`. **Insérer une variable…** ajoute une variable à la fin du texte de la cellule.
+
+Une période n'est jamais une date. Une date ne correspond à aucune période fiscale : l'étape s'arrête donc et le signale. Pour borner un rapport **Balance générale (rapport RaaS)** ou **Soldes des comptes généraux (rapport RaaS)** par date, ajoutez plutôt des lignes **Date comptable** avec **De (>=)** et **À (&lt;=)**. **Lignes d'écriture (rapport RaaS)** n'offre que **Société** et **Période**.
+
+Lorsque l'étape s'exécute, elle lit une fois les sociétés ou les périodes fiscales de Workday et transforme chaque valeur en la société ou la période qu'elle désigne. Une valeur qui ne correspond à rien arrête l'étape, qui suggère des noms proches en citant la cellule et, pour une variable, le texte qu'elle est devenue. Un nom que portent plusieurs sociétés ou périodes l'arrête aussi et demande l'ID de référence. Un ID Workday absent de la liste de Workday, ou une variable sans valeur dans l'exécution, l'arrête également.
+
+### Comment l'étape envoie l'invite
+
+Une invite de rapport sur une société ou une période est construite de l'une de deux façons, selon le choix de son administrateur Workday. L'étape envoie la forme avec laquelle le rapport a été construit :
+
+| L'invite du rapport est | L'étape envoie |
+|---|---|
+| Une invite d'instance, sur la société ou la période fiscale elle-même | `Company!WID=<Workday ID>` ou `Period!WID=<Workday ID>` |
+| Une invite de texte, sur l'ID de référence | `Company=<Reference ID>` ou `Period=<Reference ID>` |
+
+Vous n'avez pas à choisir. L'étape envoie d'abord l'ID Workday comme invite d'instance. Lorsque cette lecture ne renvoie aucune ligne, renvoie des lignes d'une autre société ou période, ou que Workday répond qu'une invite obligatoire manque, l'étape envoie l'ID de référence comme invite de texte, une seule fois, et ne garde ces lignes que si chacune est de la valeur envoyée. Une URL de rapport copiée depuis **View URLs** de Workday avec `Company!WID` ou `Period!WID` déjà dedans les conserve, et une ligne de la table **Filtres (obligatoire)** pour la même invite est refusée. Le formulaire de l'étape l'indique sous le champ de l'URL du rapport.
+
+Workday doit permettre à l'utilisateur du système d'intégration de lire les listes dans lesquelles l'étape recherche les valeurs : `Get_Workday_Companies` pour une société et `Get_Fiscal_Periods` pour une période, toutes deux dans Financial_Management. Lorsque Workday en refuse une, l'étape envoie la valeur telle que vous l'avez saisie et avertit, en nommant le service web à demander à votre administrateur.
+
+### Ce que l'étape vérifie
+
+Chaque ligne renvoyée par le rapport est comparée à ce qui a été envoyé, et pas seulement la première. Une ligne est de la société envoyée lorsque son `Company`, `Company_ID` ou `Line_Company_ID` contient l'ID de référence, le nom ou l'ID Workday de la société, et de la période envoyée lorsque son `Period` ou `Period_ID` contient ceux de la période, ou que sa `Accounting_Date` tombe dans les dates de la période. Une ligne d'une autre société ou période arrête l'étape, et l'erreur vous invite à vérifier l'onglet **Prompts** du rapport dans Workday.
+
+Ce qu'aucune colonne ne peut prouver est signalé dans un avertissement à la place : par exemple *La société n’a pas été vérifiée : le rapport n’a pas de colonne Company_ID. Ajoutez Company_ID pour vérifier chaque ligne.* Une lecture qui ne renvoie aucune ligne, et dont on ne peut montrer qu'elle est de la valeur envoyée, ne charge aucune ligne et avertit ; ce n'est pas une erreur. Le journal de l'étape indique ce que l'étape a envoyé, combien de lignes sont revenues et ce qui a été vérifié.
+
+### Rechercher et Essayer
+
+- **Nom dans la liste** est une colonne de la table **Filtres (obligatoire)**. À côté de chaque ID de référence **Société** ou **Période** que vous avez saisi, elle affiche le nom tiré de la liste que PlaidCloud a lue en dernier dans Workday. Elle est vide lorsque la valeur n'est pas un ID de référence de cette liste, comme un nom ou un ID Workday que vous avez saisi à la place, contient une variable, ou se trouve sur une autre ligne ; **Valeur** conserve ce que vous avez saisi.
+- Sous la table, sélectionnez une ligne **Société** ou **Période** pour utiliser **Rechercher** et **Insérer une variable…**, et pour voir ce que signifie une variable :
+  - **Rechercher** ouvre une liste des noms et des codes de sociétés ou de périodes fiscales que PlaidCloud a lus en dernier dans Workday. Une période affiche un **Statut** **Ouvert** ou **Clos** lorsque Workday indique lequel, et vide lorsqu'il ne l'indique pas. La période qui contient la date du jour vient en premier, puis les autres, de la date de début la plus récente à la plus ancienne, puis par code. Cherchez par **Nom ou code…**, puis choisissez une ligne pour placer son code dans **Valeur**. Tant que rien n'a été lu, **Lire maintenant** lit les listes depuis Workday ; il exige un accès en écriture à la connexion, et sans lui la fenêtre indique *Un administrateur peut les lire, ou saisissez le nom.* Vous pouvez toujours saisir la valeur à la place.
+  - Une valeur qui contient une variable affiche ce qu'elle signifie dans le projet, d'après la liste enregistrée, sur une ligne sous la table. Elle ne contacte jamais Workday.
+- **Essayer**, dans son propre groupe, n'exige aucune ligne sélectionnée. Il lit maintenant les premières lignes du rapport, avec les filtres et les variables ci-dessus, et montre ce qui a été envoyé et vérifié. Rien n'est écrit. Une variable qui n'a de valeur qu'à l'exécution de l'étape vous demande une valeur d'essai, puis **Réessayer**. **Essayer** ne lit que des rapports : les types d'entité lus par un service web (**Sociétés (service web)** et **Taux de conversion de devises (service web)**) n'en ont donc pas.
 
 ## Voir aussi
 

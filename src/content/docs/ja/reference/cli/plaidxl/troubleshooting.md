@@ -59,6 +59,7 @@ Excelは、幅の広いテーブルで最も遅くなります。不要な列の
 | `METRIC` または `METRIC_BREAKDOWN` の `#VALUE!` | セルにカーソルを合わせて理由を確認します。[メトリックのエラー](/ja/reference/cli/plaidxl/functions/#メトリックのエラー)を参照してください。 |
 | メトリックの `#VALUE!`: **This PlaidCloud workspace can't combine an alternate hierarchy with other members yet. Ask your administrator to update the workspace.** | メトリックで代替階層のメンバーと他のメンバーを組み合わせるには、ワークスペースの更新が必要です。管理者に依頼してください。同じ再計算の他のセルは、引き続き結果を返します。 |
 | `CELL` または `CELLS` の `#VALUE!` | セルにカーソルを合わせて、PlaidCloudが示した理由を確認します。たとえば、不明な列、存在しない、またはメンバーのないノード、値の計算上の問題などです。名前をPlaidCloudと照らし合わせてください。 |
+| 理由が表示されない、PlaidXL 関数の `#N/A`、`#REF!`、`#VALUE!` などの Excel エラー | 引数、または範囲引数のセルがそのエラーを保持しており、関数がそれを返しています。参照しているセルを修正してください。[関数の仕組み](/ja/reference/cli/plaidxl/functions/#関数の仕組み)を参照してください。 |
 | `CELL` が想定外の合計を返す | ノードは、ディメンションにリンクされた列でのみロールアップされます。それ以外の列では、値と完全に一致する必要があります。各フィルターの列とノードを確認してください。 |
 | データやプロジェクトを変更しても値が変わらない | リボンの **更新** メニューで **Recalculate PlaidXL formulas** をクリックします。 |
 | `MEASURE_TYPE` がエラーを返す | `sum`、`mean`、`median`、`min`、`max`、`std`、`var` のいずれかを使用します。メッセージには、タスクペインに表示される名前（`mean` なら **平均** など）で一覧が示されます。 |
