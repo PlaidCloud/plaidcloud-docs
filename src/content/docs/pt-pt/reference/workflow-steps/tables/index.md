@@ -15,6 +15,7 @@ Passos de fluxo de trabalho que transformam tabelas de projeto — junções, un
 - [Table Append](/pt-pt/reference/workflow-steps/tables/table-append/)
 - [Table Clear](/pt-pt/reference/workflow-steps/tables/table-clear/)
 - [Table Copy](/pt-pt/reference/workflow-steps/tables/table-copy/)
+- [Table Create with Data](/pt-pt/reference/workflow-steps/tables/table-create-with-data/)
 - [Table Cross Join](/pt-pt/reference/workflow-steps/tables/table-cross-join/)
 - [Table Drop](/pt-pt/reference/workflow-steps/tables/table-drop/)
 - [Table Extract](/pt-pt/reference/workflow-steps/tables/table-extract/)

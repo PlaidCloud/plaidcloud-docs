@@ -14,6 +14,7 @@ Workflow steps that transform project tables — joins, unions, filters, lookups
 - [Table Append](/reference/workflow-steps/tables/table-append/)
 - [Table Clear](/reference/workflow-steps/tables/table-clear/)
 - [Table Copy](/reference/workflow-steps/tables/table-copy/)
+- [Table Create with Data](/reference/workflow-steps/tables/table-create-with-data/)
 - [Table Cross Join](/reference/workflow-steps/tables/table-cross-join/)
 - [Table Drop](/reference/workflow-steps/tables/table-drop/)
 - [Table Extract](/reference/workflow-steps/tables/table-extract/)

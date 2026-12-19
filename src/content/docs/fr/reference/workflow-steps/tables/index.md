@@ -15,6 +15,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 - [Table Append](/fr/reference/workflow-steps/tables/table-append/)
 - [Table Clear](/fr/reference/workflow-steps/tables/table-clear/)
 - [Table Copy](/fr/reference/workflow-steps/tables/table-copy/)
+- [Table Create with Data](/fr/reference/workflow-steps/tables/table-create-with-data/)
 - [Table Cross Join](/fr/reference/workflow-steps/tables/table-cross-join/)
 - [Table Drop](/fr/reference/workflow-steps/tables/table-drop/)
 - [Table Extract](/fr/reference/workflow-steps/tables/table-extract/)

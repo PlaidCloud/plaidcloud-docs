@@ -26,7 +26,7 @@ Workday의 [SOAP 웹 서비스](https://community.workday.com/sites/default/file
 
 ## 데이터 가져오기
 
-Workday Financials에는 미리 정의된 고정 엔터티 집합이 없습니다. 대신 **Import Workday Entity** 단계가 Workday에서 직접 만들고 웹 서비스 접근 권한과 함께 게시한 **Report-as-a-Service(RaaS) 보고서**를 호출하며, 보고서 URL은 사용자가 지정합니다. 이 단계는 `company`, `ledger`, `period`, `accounting_date`(범위), `ledger_account`(범위), `cost_center`에 대한 필터를 지원하며 각 필터는 보고서 매개변수로 전달됩니다. 따라서 보고서에 일치하는 프롬프트가 정의되어 있어야만 필터가 동작합니다. 전체 필드 레퍼런스는 [Import Workday Entity](/ko/reference/workflow-steps/workday-financials/import-workday-entity/) 단계를 참조하십시오.
+Workday Financials에는 미리 정의된 고정 엔터티 집합이 없습니다. 대신 **Import Workday Entity** 단계가 Workday에서 직접 만들고 웹 서비스 접근 권한과 함께 게시한 **Report-as-a-Service(RaaS) 보고서**를 호출하며, 보고서 URL은 사용자가 지정합니다. 이 단계는 `company`, `ledger`, `period`, `accounting_date`(범위), `ledger_account`(범위), `cost_center`에 대한 필터를 지원하며 각 필터는 보고서 매개변수로 전달됩니다. 따라서 보고서에 일치하는 프롬프트가 정의되어 있어야만 필터가 동작합니다. 회사 또는 기간 값은 보고서의 프롬프트가 받는 형태로 전송됩니다. Workday ID를 받는 인스턴스 프롬프트이든 Reference ID를 받는 텍스트 프롬프트이든 마찬가지이며, 반환된 각 행이 그 값과 대조되지만, 보고서의 어떤 열로도 입증할 수 없는 값은 경고로 알려 줍니다. 전체 필드 레퍼런스는 [Import Workday Entity](/ko/reference/workflow-steps/workday-financials/import-workday-entity/) 단계를 참조하십시오.
 
 ## 분개 전표 전기
 

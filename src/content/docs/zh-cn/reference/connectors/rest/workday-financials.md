@@ -26,7 +26,7 @@ Workday 的 [SOAP Web 服务](https://community.workday.com/sites/default/files/
 
 ## 导入数据
 
-Workday Financials 没有固定的预置实体集。**Import Workday Entity** 步骤会调用您在 Workday 中构建并发布、且启用了 Web 服务访问的**报表即服务 (RaaS) 报表**，其 URL 由您提供。该步骤支持对 `company`、`ledger`、`period`、`accounting_date`（范围）、`ledger_account`（范围）和 `cost_center` 进行筛选，每个筛选条件都会作为报表参数传递，因此只有报表定义了匹配的提示时，筛选才会生效。完整的字段参考请参见 [Import Workday Entity](/zh-cn/reference/workflow-steps/workday-financials/import-workday-entity/)。
+Workday Financials 没有固定的预置实体集。**Import Workday Entity** 步骤会调用您在 Workday 中构建并发布、且启用了 Web 服务访问的**报表即服务 (RaaS) 报表**，其 URL 由您提供。该步骤支持对 `company`、`ledger`、`period`、`accounting_date`（范围）、`ledger_account`（范围）和 `cost_center` 进行筛选，每个筛选条件都会作为报表参数传递，因此只有报表定义了匹配的提示时，筛选才会生效。公司或期间的值会按报表提示所接受的形式发送：对 Workday ID 使用实例提示词，或对参考 ID 使用文本提示词，并且返回的每一行都会据此检查，但报表中没有任何列可以证明的值除外，这样的值会在警告中指出。完整的字段参考请参见 [Import Workday Entity](/zh-cn/reference/workflow-steps/workday-financials/import-workday-entity/)。
 
 ## 过账日记账分录
 

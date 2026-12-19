@@ -15,6 +15,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 - [Table Appendステップ](/ja/reference/workflow-steps/tables/table-append/)
 - [Table Clearステップ](/ja/reference/workflow-steps/tables/table-clear/)
 - [Table Copyステップ](/ja/reference/workflow-steps/tables/table-copy/)
+- [Table Create with Dataステップ](/ja/reference/workflow-steps/tables/table-create-with-data/)
 - [Table Cross Joinステップ](/ja/reference/workflow-steps/tables/table-cross-join/)
 - [Table Dropステップ](/ja/reference/workflow-steps/tables/table-drop/)
 - [Table Extractステップ](/ja/reference/workflow-steps/tables/table-extract/)
