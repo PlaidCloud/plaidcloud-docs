@@ -8,7 +8,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 Todo aplicativo publicado aparece na tela **Aplicativos** com seu **Tempo de execução**, **Status**, **Slug** e carimbos de data/hora. A coluna mais à esquerda abre o aplicativo; os demais ícones da linha permitem bloqueá-lo contra alterações acidentais, editá-lo, removê-lo e — para aplicativos de servidor — recompilá-lo, ver seus logs e ver as métricas de uso. O ícone de abertura reflete o tempo de execução do aplicativo, para que seja fácil distinguir rapidamente os aplicativos WASM dos de servidor.
 
-Um aplicativo Panel mantém um histórico de versões. Você pode ver o que mudou e quem mudou, e restaurar uma versão anterior com **Restaurar este**, na janela **Alterações**; consulte [O que mudou](/pt-br/guides/projects/what-changed/#restaurar-um-item).
+Um aplicativo Panel mantém um histórico de versões. Você pode ver o que mudou e quem mudou, e restaurar uma versão anterior com **Restaurar este**, na janela **Alterações**. Ele aparece nas alterações do próprio projeto; consulte [O que mudou](/pt-br/guides/projects/what-changed/#restaurar-um-item).
 
 ## Status da compilação (aplicativos de servidor)
 
