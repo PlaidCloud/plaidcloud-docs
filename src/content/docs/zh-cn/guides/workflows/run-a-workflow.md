@@ -26,7 +26,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 项目也有自己的过账模式上限：项目**数据与连接**页面上 **ERP 过账**下的**过账模式**，也可通过项目 API 设置。只有人员可以更改它；请参阅[谁可以更改这些设置](/zh-cn/guides/projects/project-home/#谁可以更改这些设置)。该上限只会让运行更安全，绝不会更宽松：运行的有效模式取您所选模式与项目上限中限制更严格的一个，因此即使以实时模式启动运行，上限为模拟的项目仍保持模拟。
 
-[计划事件](/zh-cn/administration/scheduled-events/event-scheduler/#erp过账模式)保留自己的过账模式，因此设置为模拟的计划每次触发时都以模拟方式运行。
+[计划事件](/zh-cn/administration/scheduled-events/event-scheduler/#erp过账模式)或传感器本身没有过账模式：其启动的每次运行都遵循项目的模式，因此限定为模拟的项目，其计划事件和传感器每次触发时都以模拟方式运行。
 
 该模式会贯穿运行涉及的所有内容。子工作流、宏，以及 **Run Model**、**Conditional Run Model** 和 **Loop Model** 步骤都会继承父运行的模式，停止后[恢复](#暂停停止和恢复)的运行也是如此——模拟运行在其内部任何位置都无法进行真实过账。
 

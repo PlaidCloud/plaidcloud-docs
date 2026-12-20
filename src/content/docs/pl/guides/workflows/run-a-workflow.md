@@ -26,7 +26,7 @@ Każde uruchomienie ma tryb księgowania ERP. Aby wybrać tryb w PlaidCloud, uż
 
 Projekt ma również własny limit trybu księgowania: **Tryb księgowania** w sekcji **Księgowanie ERP** na stronie **Dane i połączenia** projektu, ustawiany także za pomocą interfejsu API projektu. Zmienić go może tylko osoba; zobacz [Kto może zmieniać te ustawienia](/pl/guides/projects/project-home/#kto-może-zmieniać-te-ustawienia). Limit może jedynie zwiększać bezpieczeństwo uruchomienia, nigdy je zmniejszać: efektywny tryb uruchomienia to bardziej restrykcyjny z wybranego trybu i limitu projektu, więc projekt z limitem Simulate pozostaje symulowany, nawet jeśli uruchomienie rozpoczęto jako Live.
 
-[Zdarzenie harmonogramu](/pl/administration/scheduled-events/event-scheduler/#tryb-księgowania-erp) zachowuje własny tryb księgowania, więc harmonogram ustawiony na Simulate działa w trybie symulacji przy każdym wyzwoleniu.
+[Zdarzenie harmonogramu](/pl/administration/scheduled-events/event-scheduler/#tryb-księgowania-erp) lub czujnik nie ma własnego trybu księgowania: każde uruchomienie, które rozpoczyna, korzysta z trybu projektu, więc projekt z limitem Simulate uruchamia je w symulacji przy każdym wyzwoleniu.
 
 Tryb obejmuje wszystko, czego dotyka uruchomienie. Podprzepływ pracy, makro oraz kroki **Run Model**, **Conditional Run Model** i **Loop Model** dziedziczą tryb uruchomienia nadrzędnego, podobnie jak uruchomienie [wznowione](#wstrzymywanie-zatrzymywanie-i-wznawianie) po zatrzymaniu — uruchomienie symulowane nie może nigdzie w swoim obrębie zaksięgować naprawdę.
 
