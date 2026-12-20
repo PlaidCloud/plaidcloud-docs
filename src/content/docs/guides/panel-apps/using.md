@@ -7,7 +7,7 @@ sidebar:
 
 Every published app appears on the **Apps** screen with its **Runtime**, **Status**, **Slug**, and timestamps. The leftmost column opens the app; the remaining row icons let you lock it against accidental changes, edit it, remove it, and — for server apps — rebuild it, view its logs, and view usage metrics. The open icon reflects the app's runtime, so WASM and server apps are easy to tell apart at a glance.
 
-A Panel app keeps a version history. You can see what changed and who changed it, and put an earlier version back with **Restore this**, in the **Changes** window; see [What Changed](/guides/projects/what-changed/#put-an-item-back).
+A Panel app keeps a version history. You can see what changed and who changed it, and put an earlier version back with **Restore this**, in the **Changes** window. It is listed in the changes of its own project; see [What Changed](/guides/projects/what-changed/#put-an-item-back).
 
 ## Build Status (Server Apps)
 
