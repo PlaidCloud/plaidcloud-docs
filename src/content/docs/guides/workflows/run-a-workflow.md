@@ -25,7 +25,7 @@ Every run carries an ERP posting mode. To choose one in PlaidCloud, use **Run Wi
 
 A project also carries its own posting mode cap: **Posting mode** under **ERP posting** on the project's **Data & connections** page, also set through the project API. Only a person can change it; see [Who Can Change These Settings](/guides/projects/project-home/#who-can-change-these-settings). The cap only ever makes a run safer, never more permissive: a run's effective mode is the more restrictive of the mode you chose and the project's cap, so a project capped to Simulate stays simulated even if you start the run as Live.
 
-A [scheduled event](/administration/scheduled-events/event-scheduler/#erp-posting-mode) keeps its own posting mode, so a schedule set to Simulate runs simulated every time it fires.
+A [scheduled event](/administration/scheduled-events/event-scheduler/#erp-posting-mode) or a sensor has no posting mode of its own: every run it starts follows the project's mode, so a project capped to Simulate runs them simulated every time they fire. As workspaces are upgraded, a schedule set up earlier follows the project's mode too; until then it runs with the mode it was saved with.
 
 The mode carries through everything the run touches. A sub-workflow, a macro, and a **Run Model**, **Conditional Run Model**, or **Loop Model** step all inherit the parent run's mode, and so does a run you [resume](#pause-stop-and-resume) after a stop — a simulated run can't post for real anywhere inside itself.
 

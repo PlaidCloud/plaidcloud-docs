@@ -26,7 +26,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 프로젝트에도 자체 전기 모드 상한이 있으며, 프로젝트의 **데이터 및 연결** 페이지에서 **ERP 전기** 아래의 **전기 모드**로 설정하고 프로젝트 API를 통해서도 설정합니다. 사람만 변경할 수 있습니다. [이 설정을 변경할 수 있는 사용자](/ko/guides/projects/project-home/#이-설정을-변경할-수-있는-사용자)를 참조하십시오. 상한은 실행을 더 안전하게 만들 뿐 더 허용적으로 만들지는 않습니다. 실행의 유효 모드는 사용자가 선택한 모드와 프로젝트 상한 중 더 제한적인 모드이므로, Simulate로 제한된 프로젝트는 Live로 실행을 시작하더라도 시뮬레이션 상태를 유지합니다.
 
-[예약된 이벤트](/ko/administration/scheduled-events/event-scheduler/#erp-전기-모드)는 자체 전기 모드를 유지하므로, Simulate로 설정된 일정은 실행될 때마다 시뮬레이션으로 실행됩니다.
+[예약된 이벤트](/ko/administration/scheduled-events/event-scheduler/#erp-전기-모드)와 센서에는 자체 전기 모드가 없습니다. 이들이 시작하는 모든 실행은 프로젝트의 모드를 따르므로, Simulate로 제한된 프로젝트는 실행될 때마다 이들을 시뮬레이션으로 실행합니다. 워크스페이스가 업그레이드되면 이전에 설정한 일정도 프로젝트의 모드를 따르며, 그 전까지는 저장된 모드로 실행됩니다.
 
 모드는 실행이 다루는 모든 항목에 전달됩니다. 하위 워크플로, 매크로, **Run Model**, **Conditional Run Model**, **Loop Model** 단계는 모두 상위 실행의 모드를 상속하며, 중지 후 [재개](#일시-중지-중지-재개)하는 실행도 마찬가지입니다. 시뮬레이션 실행은 내부 어디에서도 실제로 전기할 수 없습니다.
 
