@@ -151,7 +151,7 @@ A janela de exclusão que é aberta para uma tabela que está em uso mostra quan
 | --- | --- |
 | Snowflake | As leituras vêm do Access History, que o Snowflake registra com até cerca de 3 horas de atraso. A função da conexão precisa da função de banco de dados `SNOWFLAKE.GOVERNANCE_VIEWER` (`IMPORTED PRIVILEGES` no banco de dados `SNOWFLAKE` também funciona). A edição Standard do Snowflake não tem Access History. |
 | Databricks | As leituras vêm da tabela de linhagem, que o Databricks também registra com atraso, então uma leitura recente pode ainda não aparecer. A identidade da conexão precisa de `USE CATALOG` em `system`, `USE SCHEMA` em `system.access` e `SELECT` em `system.access.table_lineage`. |
-| PlaidCloud Lakehouse | O histórico de leituras ainda não está disponível. A janela mostra **Read history incomplete**. |
+| PlaidCloud Lakehouse | As leituras vêm do próprio histórico de consultas do lakehouse, mantido por 90 dias, e nada precisa ser concedido. O registro começa à medida que cada espaço de trabalho é atualizado, então uma leitura anterior a isso não é contada. Uma visão registra apenas o próprio nome, então uma leitura feita por meio de uma visão não conta como leitura das tabelas subjacentes. |
 
 Quando você conecta seu warehouse, [a verificação da conexão](/pt-br/guides/connections/external-lakehouse/#3-verificar-e-usar) recomenda qualquer uma dessas concessões que estiver faltando, cada uma com a instrução a executar. Elas são recomendadas, não obrigatórias: sem elas o warehouse se conecta e a janela mostra **Read history incomplete**.
 

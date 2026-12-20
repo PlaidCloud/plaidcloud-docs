@@ -8,7 +8,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 Chaque application publiée apparaît sur l'écran **Applications** avec son **Exécution**, son **Statut**, son **Slug** et ses horodatages. La colonne la plus à gauche ouvre l'application ; les autres icônes de la ligne vous permettent de la verrouiller contre les modifications accidentelles, de la modifier, de la supprimer et — pour les applications serveur — de la régénérer, d'afficher ses journaux et d'afficher ses métriques d'utilisation. L'icône d'ouverture reflète l'exécution de l'application, ce qui permet de distinguer au premier coup d'œil les applications WASM des applications serveur.
 
-Une application Panel conserve un historique des versions. Vous pouvez voir ce qui a changé et qui l'a modifiée, et rétablir une version antérieure avec **Restaurer ceci**, dans la fenêtre **Modifications** ; voir [Modifications](/fr/guides/projects/what-changed/#remettre-un-élément-en-place).
+Une application Panel conserve un historique des versions. Vous pouvez voir ce qui a changé et qui l'a modifiée, et rétablir une version antérieure avec **Restaurer ceci**, dans la fenêtre **Modifications**. Elle figure dans les modifications de son propre projet ; voir [Modifications](/fr/guides/projects/what-changed/#remettre-un-élément-en-place).
 
 ## Statut de génération (applications serveur)
 

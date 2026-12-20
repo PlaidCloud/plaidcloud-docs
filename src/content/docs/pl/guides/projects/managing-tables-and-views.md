@@ -151,7 +151,7 @@ Okno usuwania, które otwiera się dla tabeli będącej w użyciu, pokazuje, kie
 | --- | --- |
 | Snowflake | Odczyty pochodzą z Access History, które Snowflake rejestruje z opóźnieniem do około 3 godzin. Rola połączenia wymaga roli bazy danych `SNOWFLAKE.GOVERNANCE_VIEWER` (działa też `IMPORTED PRIVILEGES` w bazie danych `SNOWFLAKE`). Wersja Snowflake Standard nie ma Access History. |
 | Databricks | Odczyty pochodzą z tabeli pochodzenia danych, którą Databricks również rejestruje z opóźnieniem, więc niedawny odczyt może jeszcze się nie pojawić. Tożsamość połączenia wymaga `USE CATALOG` w `system`, `USE SCHEMA` w `system.access` i `SELECT` w `system.access.table_lineage`. |
-| PlaidCloud Lakehouse | Historia odczytów nie jest jeszcze dostępna. Okno pokazuje **Read history incomplete**. |
+| PlaidCloud Lakehouse | Odczyty pochodzą z własnej historii zapytań lakehouse, przechowywanej przez 90 dni, i nie trzeba niczego przyznawać. Rejestrowanie zaczyna się w miarę aktualizacji poszczególnych obszarów roboczych, więc odczyt sprzed tego momentu nie jest liczony. Widok rejestruje tylko własną nazwę, więc odczyt przez widok nie jest liczony jako odczyt tabel, na których się opiera. |
 
 Gdy łączysz hurtownię danych, [sprawdzenie połączenia](/pl/guides/connections/external-lakehouse/#3-sprawdź-a-następnie-użyj) zaleca każde z tych uprawnień, którego brakuje, wraz z instrukcją do uruchomienia. Są zalecane, a nie wymagane: bez nich hurtownia danych się łączy, a okno pokazuje **Read history incomplete**.
 

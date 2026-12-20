@@ -150,7 +150,7 @@ MCP 経由で接続された AI アシスタントは、`table_value_search` を
 | --- | --- |
 | Snowflake | 読み取りは Access History から取得されます。Snowflake は、最大で約 3 時間遅れて記録します。接続のロールには `SNOWFLAKE.GOVERNANCE_VIEWER` データベースロールが必要です（`SNOWFLAKE` データベースの `IMPORTED PRIVILEGES` でも動作します）。Snowflake Standard エディションには Access History がありません。 |
 | Databricks | 読み取りはリネージテーブルから取得されます。Databricks はこれも遅れて記録するため、最近の読み取りはまだ表示されないことがあります。接続の ID には、`system` に対する `USE CATALOG`、`system.access` に対する `USE SCHEMA`、`system.access.table_lineage` に対する `SELECT` が必要です。 |
-| PlaidCloud Lakehouse | 読み取り履歴はまだ利用できません。ウィンドウには **Read history incomplete** と表示されます。 |
+| PlaidCloud Lakehouse | 読み取りはレイクハウス自身のクエリ履歴から取得されます。履歴は 90 日間保持され、権限の付与は不要です。この機能は各ワークスペースのアップグレード時に開始されるため、それ以前の読み取りはカウントされません。ビューは自身の名前しか記録しないため、ビューを介した読み取りは、その下にあるテーブルの読み取りとしてはカウントされません。 |
 
 ウェアハウスを接続すると、[接続チェック](/ja/guides/connections/external-lakehouse/#3-確認して使用する)が、不足しているこれらの権限を、実行するステートメントとともに推奨します。これらは推奨であり、必須ではありません。権限がなくてもウェアハウスは接続され、ウィンドウには **Read history incomplete** と表示されます。
 

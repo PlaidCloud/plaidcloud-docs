@@ -19,13 +19,33 @@ En **Administration**, el panel lateral enumera **Lakehouse catalogs**, **Databa
 
 ## Consultas
 
-**Running now** enumera las consultas que se están ejecutando en el lakehouse. **Actualizar cada** establece con qué frecuencia se vuelve a leer la lista mientras la ventana está abierta. Seleccione una consulta en ejecución y haga clic en **Stop query** para finalizarla.
+**Consultas** lee el propio historial de consultas del lakehouse, tanto si su lakehouse es el PlaidCloud Lakehouse como si es un [almacén de Snowflake o Databricks](/es/guides/connections/external-lakehouse/). Lee el lakehouse predeterminado de su espacio de trabajo; **Consultas que ejecutó este paso** lo abre en el lakehouse del proyecto del paso. En Snowflake y Databricks, **Historial** solo enumera las sentencias que la propia identidad de PlaidCloud ejecutó en el almacén de la conexión, no el resto de su cuenta.
 
-**Historial** enumera las últimas consultas, de la más reciente a la más antigua. Acote la lista con **Search SQL**, **Any user**, **Any kind** y **Any duration**. Haga clic en **Copy SQL** para copiar la instrucción de una consulta.
+**En ejecución** enumera las consultas que se están ejecutando ahora. **Actualizar cada** establece con qué frecuencia se vuelve a leer la lista mientras la ventana está abierta; en Snowflake empieza en **Desactivado**. Seleccione una consulta en ejecución y haga clic en **Detener consulta** para finalizarla.
 
 ![La página Consultas con las consultas en ejecución encima de un historial de consultas filtrado por texto SQL](/images/lakehouse/lakehouse-queries.png)
 
-Para ver cómo se ejecutó una consulta, haga doble clic en ella, o selecciónela y elija **Profile this query**. La ventana abre **Perfil** con el plan de esa consulta.
+### Historial, errores y patrones
+
+**Historial** enumera las sentencias de un intervalo, **Más recientes primero** o **Más largas primero**. Elija **1 hora**, **24 horas**, **7 días**, **30 días**, **90 días** o **Personalizado** con una fecha **Desde** y **Hasta**, y acote la lista con **Cualquier estado**, **Usuario**, **Etiqueta**, **Cualquier duración** y **Buscar SQL**. En el PlaidCloud Lakehouse, **Tabla** la limita a las sentencias que leyeron una tabla; escriba el nombre completo de la tabla en el lakehouse, `catalog.schema.table`. **Cargar más** lee la página siguiente, y **Mostrar actividad** resume el intervalo: cuántas consultas se ejecutaron, cuántas fallaron y el percentil 95 más lento.
+
+El subtítulo de la tarjeta indica cuántos días conserva el lakehouse su historial y cuánto tarda en aparecer una sentencia después de terminar. No se puede elegir un intervalo predefinido más largo que el historial conservado. **En ejecución** muestra lo que se ejecuta ahora sin ese retraso. Una columna que el motor no informa muestra —, y la información sobre herramientas de su encabezado lo indica.
+
+Cambie la tarjeta a **Errores** para agrupar las 500 sentencias fallidas más recientes por **Código de error** y mensaje, con cuántas fallaron, de cuántos usuarios procedían y cuándo se vio cada una por última vez (**Última vez visto**). Abra un grupo para enumerar sus errores en **Historial**. **Patrones** enumera los 50 patrones de sentencias que consumieron más tiempo total, con sus llamadas, su tiempo medio y de percentil 95, y la proporción con **Error**. Abra un patrón para enumerar sus sentencias en **Historial**.
+
+### Detalles de la consulta
+
+Haga doble clic en una sentencia, o selecciónela y elija **Detalles de la consulta**, para ver su estado, sus tiempos, el usuario, el proyecto, el paso del flujo de trabajo para el que se ejecutó (**Operación**), sus cifras de filas, escaneo, CPU, memoria, desbordamiento y caché, y las **Tablas leídas**. Desde ahí, **Copiar ID de consulta** y **Copiar SQL** la copian, y **Perfil** muestra el perfil que el motor conservó para ella. En **Historial**, **Perfilar esta consulta** sobre una sentencia seleccionada abre **Perfil** con su plan.
+
+El historial de ejecuciones de un flujo de trabajo enlaza con estas sentencias: en un proyecto cuyo lakehouse es el PlaidCloud Lakehouse o Snowflake, seleccione un bloque de paso y haga clic en **Consultas que ejecutó este paso**. Consulte [Ejecutar un flujo de trabajo](/es/guides/workflows/run-a-workflow/).
+
+### Qué conserva cada lakehouse
+
+| Lakehouse | Historial conservado | Aparece después de que termina la sentencia | Notas |
+|---|---|---|---|
+| PlaidCloud Lakehouse | 90 días | Hasta 1 minuto | No hay nada que conceder. El historial empieza cuando se actualiza su espacio de trabajo, por lo que no se enumeran las sentencias anteriores. |
+| Snowflake | 365 días | Hasta 3 minutos | Necesita el rol de base de datos `SNOWFLAKE.GOVERNANCE_VIEWER`. Sin él, **Historial** muestra solo los últimos 7 días, como máximo las 1000 sentencias más recientes, y una tarjeta **Conceda acceso para ver más historial** proporciona la sentencia que se debe ejecutar; **Copiar sentencias** la copia. **Tablas leídas** necesita Access History, que lee el mismo rol y que la edición Standard de Snowflake no tiene. |
+| Databricks | 30 días | De inmediato | Una sentencia no indica qué proyecto o paso la ejecutó, por lo que filtrar por **Etiqueta** no muestra nada y ningún paso enlaza aquí. Un intervalo con más sentencias de las que PlaidCloud lee de una vez indica desde cuándo las muestra. **Detalles de la consulta** no tiene el botón **Perfil** ni **Tablas leídas**, y la columna de CPU es el tiempo de tareas. Cuando Databricks oculta el texto de las sentencias a la identidad de PlaidCloud, el SQL no se muestra, **Buscar SQL** no encuentra nada y **Patrones** no está disponible. Cuando la identidad de la conexión no puede leer el historial de sentencias, la página lo indica y pide a un administrador que le conceda acceso, sin ninguna sentencia que copiar. El historial de Databricks empieza cuando se actualiza su espacio de trabajo. |
 
 ## Catálogo
 
@@ -37,6 +57,7 @@ Para ver cómo se ejecutó una consulta, haga doble clic en ella, o selecciónel
 - Las filas, el tamaño y los archivos de datos de la instantánea actual.
 - **Particionamiento**, **Ubicación** y **Propiedades**.
 - **Historial**, una fila por instantánea con su hora, la operación y los valores **Rows added** y **Rows removed**.
+- **Uso**, para una tabla de un proyecto: cuándo se leyó por última vez, sus lecturas por día, las **Lecturas** de cada lector y los **Patrones principales** con los que la leyó el propio proyecto de la tabla. En el PlaidCloud Lakehouse, cada proyecto que puede abrir tiene su propia fila, y todos los demás lectores se cuentan juntos en la fila **Identidad de servicio del espacio de trabajo**. En Snowflake, el propio proyecto de la tabla tiene una fila, y todos los demás lectores, incluido un proyecto que puede abrir, se cuentan en la fila **Identidad de servicio del espacio de trabajo**. Databricks no informa del uso. Solo un Arquitecto del proyecto de la tabla ve el texto de las sentencias.
 
 ![El detalle de una tabla con sus columnas, sus tipos y si cada una es obligatoria](/images/lakehouse/lakehouse-table-columns.png)
 

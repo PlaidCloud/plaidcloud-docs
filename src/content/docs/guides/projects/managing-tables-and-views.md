@@ -150,7 +150,7 @@ The delete window that opens for a table that is in use shows when the table was
 | --- | --- |
 | Snowflake | Reads come from Access History, which Snowflake records up to about 3 hours late. The connection's role needs the `SNOWFLAKE.GOVERNANCE_VIEWER` database role (`IMPORTED PRIVILEGES` on the `SNOWFLAKE` database also works). Snowflake Standard edition has no Access History. |
 | Databricks | Reads come from the lineage table, which Databricks also records with a delay, so a recent read may not show yet. The connection's identity needs `USE CATALOG` on `system`, `USE SCHEMA` on `system.access`, and `SELECT` on `system.access.table_lineage`. |
-| PlaidCloud Lakehouse | Read history is not yet available. The window shows **Read history incomplete**. |
+| PlaidCloud Lakehouse | Reads come from the lakehouse's own query history, kept 90 days, and nothing needs granting. It starts as each workspace is upgraded, so a read from before then isn't counted. A view records only its own name, so a read through a view doesn't count as a read of the tables under it. |
 
 When you connect your warehouse, [the connection check](/guides/connections/external-lakehouse/#3-check-then-use-it) recommends any of these grants that are missing, each with the statement to run. They are recommended, not required: without them the warehouse connects and the window shows **Read history incomplete**.
 

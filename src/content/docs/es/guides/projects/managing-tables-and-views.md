@@ -151,7 +151,7 @@ La ventana de eliminación que se abre para una tabla que está en uso muestra c
 | --- | --- |
 | Snowflake | Las lecturas provienen de Access History, que Snowflake registra con hasta unas 3 horas de retraso. El rol de la conexión necesita el rol de base de datos `SNOWFLAKE.GOVERNANCE_VIEWER` (`IMPORTED PRIVILEGES` en la base de datos `SNOWFLAKE` también funciona). Snowflake Standard edition no tiene Access History. |
 | Databricks | Las lecturas provienen de la tabla de linaje, que Databricks también registra con retraso, por lo que es posible que una lectura reciente aún no aparezca. La identidad de la conexión necesita `USE CATALOG` en `system`, `USE SCHEMA` en `system.access` y `SELECT` en `system.access.table_lineage`. |
-| PlaidCloud Lakehouse | El historial de lecturas aún no está disponible. La ventana muestra **Read history incomplete**. |
+| PlaidCloud Lakehouse | Las lecturas provienen del propio historial de consultas del lakehouse, que se conserva 90 días, y no hace falta conceder nada. El registro comienza a medida que se actualiza cada espacio de trabajo, por lo que no se cuenta una lectura anterior a ese momento. Una vista registra solo su propio nombre, por lo que una lectura a través de una vista no cuenta como lectura de las tablas que hay debajo. |
 
 Cuando conecta su almacén, [la comprobación de la conexión](/es/guides/connections/external-lakehouse/#3-compruébelo-y-luego-úselo) recomienda cualquiera de estos permisos que falte, cada uno con la instrucción que debe ejecutarse. Son recomendados, no obligatorios: sin ellos el almacén se conecta y la ventana muestra **Read history incomplete**.
 
