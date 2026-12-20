@@ -151,7 +151,7 @@ A janela de eliminação que abre para uma tabela que está em utilização most
 | --- | --- |
 | Snowflake | As leituras provêm do Access History, que o Snowflake regista com um atraso de até cerca de 3 horas. A função da ligação precisa da função de base de dados `SNOWFLAKE.GOVERNANCE_VIEWER` (`IMPORTED PRIVILEGES` na base de dados `SNOWFLAKE` também funciona). A edição Standard do Snowflake não tem Access History. |
 | Databricks | As leituras provêm da tabela de linhagem, que o Databricks também regista com atraso, pelo que uma leitura recente pode ainda não aparecer. A identidade da ligação precisa de `USE CATALOG` em `system`, `USE SCHEMA` em `system.access` e `SELECT` em `system.access.table_lineage`. |
-| PlaidCloud Lakehouse | O histórico de leituras ainda não está disponível. A janela mostra **Read history incomplete**. |
+| PlaidCloud Lakehouse | As leituras provêm do histórico de consultas do próprio Lakehouse, guardado durante 90 dias, e não é preciso conceder nada. O registo começa à medida que cada área de trabalho é atualizada, pelo que uma leitura anterior a esse momento não é contada. Uma vista regista apenas o seu próprio nome, pelo que uma leitura através de uma vista não conta como leitura das tabelas subjacentes. |
 
 Quando liga o seu armazém de dados, [a verificação da ligação](/pt-pt/guides/connections/external-lakehouse/#3-verificar-e-depois-utilizar) recomenda quaisquer destas permissões que estejam em falta, cada uma com a instrução a executar. São recomendadas, não obrigatórias: sem elas, o armazém de dados liga-se e a janela mostra **Read history incomplete**.
 

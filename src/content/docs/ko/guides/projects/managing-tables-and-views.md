@@ -150,7 +150,7 @@ MCP로 연결된 AI 어시스턴트는 `table_value_search`를 사용합니다. 
 | --- | --- |
 | Snowflake | 읽기는 Access History에서 가져오며, Snowflake는 최대 약 3시간 늦게 기록합니다. 연결의 역할에 `SNOWFLAKE.GOVERNANCE_VIEWER` 데이터베이스 역할이 필요합니다(`SNOWFLAKE` 데이터베이스에 대한 `IMPORTED PRIVILEGES`도 가능합니다). Snowflake Standard 에디션에는 Access History가 없습니다. |
 | Databricks | 읽기는 리니지 테이블에서 가져오며, Databricks도 지연되어 기록하므로 최근 읽기는 아직 표시되지 않을 수 있습니다. 연결의 ID에 `system`에 대한 `USE CATALOG`, `system.access`에 대한 `USE SCHEMA`, `system.access.table_lineage`에 대한 `SELECT`가 필요합니다. |
-| PlaidCloud Lakehouse | 읽기 기록은 아직 사용할 수 없습니다. 창에 **Read history incomplete**가 표시됩니다. |
+| PlaidCloud Lakehouse | 읽기는 Lakehouse 자체의 쿼리 기록에서 가져오며, 기록은 90일 동안 보관되고 부여할 권한은 없습니다. 각 워크스페이스가 업그레이드될 때부터 시작되므로 그 이전의 읽기는 집계되지 않습니다. 뷰는 자신의 이름만 기록하므로, 뷰를 통한 읽기는 그 아래 테이블의 읽기로 집계되지 않습니다. |
 
 웨어하우스를 연결하면 [연결 검사](/ko/guides/connections/external-lakehouse/#3-검사-후-사용)에서 누락된 권한을 권장하며, 각각 실행할 문과 함께 표시합니다. 이는 필수가 아니라 권장 사항입니다. 이러한 권한이 없어도 웨어하우스는 연결되며 창에 **Read history incomplete**가 표시됩니다.
 

@@ -151,7 +151,7 @@ Das Löschfenster, das für eine verwendete Tabelle geöffnet wird, zeigt, wann 
 | --- | --- |
 | Snowflake | Lesezugriffe stammen aus dem Access History, das Snowflake mit einer Verzögerung von bis zu etwa 3 Stunden aufzeichnet. Die Rolle der Verbindung benötigt die Datenbankrolle `SNOWFLAKE.GOVERNANCE_VIEWER` (`IMPORTED PRIVILEGES` auf der Datenbank `SNOWFLAKE` funktioniert ebenfalls). Die Snowflake-Edition Standard hat keinen Access History. |
 | Databricks | Lesezugriffe stammen aus der Lineage-Tabelle, die Databricks ebenfalls mit Verzögerung aufzeichnet, sodass ein kürzlicher Lesezugriff möglicherweise noch nicht angezeigt wird. Die Identität der Verbindung benötigt `USE CATALOG` auf `system`, `USE SCHEMA` auf `system.access` und `SELECT` auf `system.access.table_lineage`. |
-| PlaidCloud Lakehouse | Der Leseverlauf ist noch nicht verfügbar. Das Fenster zeigt **Read history incomplete**. |
+| PlaidCloud Lakehouse | Lesezugriffe stammen aus dem eigenen Abfrageverlauf des Lakehouse, der 90 Tage aufbewahrt wird, und es muss nichts gewährt werden. Die Erfassung beginnt, sobald der jeweilige Workspace ein Upgrade erhält, sodass ein Lesezugriff aus der Zeit davor nicht gezählt wird. Eine Ansicht erfasst nur ihren eigenen Namen, sodass ein Lesezugriff über eine Ansicht nicht als Lesezugriff auf die zugrunde liegenden Tabellen zählt. |
 
 Wenn Sie Ihr Warehouse verbinden, empfiehlt [die Verbindungsprüfung](/de/guides/connections/external-lakehouse/#3-prüfen-und-dann-verwenden) jede dieser Berechtigungen, die fehlt, jeweils mit der auszuführenden Anweisung. Sie sind empfohlen, nicht erforderlich: Ohne sie verbindet sich das Warehouse, und das Fenster zeigt **Read history incomplete**.
 
