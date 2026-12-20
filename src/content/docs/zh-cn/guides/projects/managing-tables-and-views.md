@@ -150,7 +150,7 @@ PlaidCloud 使用基于路径的系统来组织表，就像浏览一系列文件
 | --- | --- |
 | Snowflake | 读取记录来自 Access History，Snowflake 记录它最多会延迟约 3 小时。连接的角色需要 `SNOWFLAKE.GOVERNANCE_VIEWER` 数据库角色（对 `SNOWFLAKE` 数据库授予 `IMPORTED PRIVILEGES` 也可以）。Snowflake Standard 版没有 Access History。 |
 | Databricks | 读取记录来自血缘表，Databricks 记录它同样会有延迟，因此最近的读取可能尚未显示。连接的身份需要对 `system` 具有 `USE CATALOG`，对 `system.access` 具有 `USE SCHEMA`，并对 `system.access.table_lineage` 具有 `SELECT`。 |
-| PlaidCloud Lakehouse | 读取历史记录暂不可用。窗口会显示 **Read history incomplete**。 |
+| PlaidCloud Lakehouse | 读取记录来自 Lakehouse 自身的查询历史记录，保留 90 天，无需授予任何权限。该功能在每个工作区升级时开始记录，因此升级之前的读取不计入。视图只记录其自身的名称，因此通过视图进行的读取不计为对其底层表的读取。 |
 
 连接仓库时，[连接检查](/zh-cn/guides/connections/external-lakehouse/#3-检查然后使用)会建议缺失的上述任何授权，并为每项授权附上要运行的语句。这些授权是建议项而非必需项：没有它们，仓库也能连接，窗口会显示 **Read history incomplete**。
 

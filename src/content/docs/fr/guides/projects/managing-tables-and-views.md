@@ -152,7 +152,7 @@ La fenêtre de suppression qui s’ouvre pour une table utilisée indique quand 
 | --- | --- |
 | Snowflake | Les lectures proviennent d’Access History, que Snowflake enregistre avec un retard pouvant atteindre environ 3 heures. Le rôle de la connexion a besoin du rôle de base de données `SNOWFLAKE.GOVERNANCE_VIEWER` (`IMPORTED PRIVILEGES` sur la base de données `SNOWFLAKE` fonctionne aussi). L’édition Snowflake Standard n’a pas d’Access History. |
 | Databricks | Les lectures proviennent de la table de lignage, que Databricks enregistre aussi avec un délai ; une lecture récente peut donc ne pas apparaître encore. L’identité de la connexion a besoin de `USE CATALOG` sur `system`, de `USE SCHEMA` sur `system.access` et de `SELECT` sur `system.access.table_lineage`. |
-| PlaidCloud Lakehouse | L’historique de lecture n’est pas encore disponible. La fenêtre affiche **Read history incomplete**. |
+| PlaidCloud Lakehouse | Les lectures proviennent de l’historique des requêtes propre au lakehouse, conservé 90 jours, et rien n’est à accorder. Le suivi démarre à mesure que chaque espace de travail est mis à niveau ; une lecture antérieure n’est donc pas comptée. Une vue n’enregistre que son propre nom ; une lecture via une vue ne compte donc pas comme une lecture des tables sous-jacentes. |
 
 Lorsque vous connectez votre entrepôt, [le contrôle de la connexion](/fr/guides/connections/external-lakehouse/#3-vérifier-puis-lutiliser) recommande chacune de ces autorisations qui manque, avec l’instruction à exécuter. Elles sont recommandées, non obligatoires : sans elles, l’entrepôt se connecte et la fenêtre affiche **Read history incomplete**.
 
