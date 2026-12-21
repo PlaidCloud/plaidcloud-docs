@@ -263,6 +263,21 @@ El número de filas y de columnas y el tamaño de los datos de cada tabla se mue
 1. Seleccione una tabla
 2. Haga clic para ver el formulario de contexto de la tabla a la derecha.
 
+## Establecer una clave de clustering
+
+Una clave de clustering indica las columnas por las que se organizan los datos de una tabla, de modo que las consultas que filtran por ellas se ejecutan más rápido. Las tablas de Snowflake, Databricks y Databend admiten una; en cualquier otro almacén de datos la clave se rechaza, con un mensaje que nombra el almacén de datos del proyecto. Una tabla de Databricks admite como máximo cuatro columnas, porque Databricks usa liquid clustering. En Snowflake, una clave de clustering activa Automatic Clustering, que consume créditos.
+
+**Para establecer una clave de clustering:**
+
+1. Seleccione la tabla en la lista **Tablas** y elija **Ver/Editar detalles de la tabla**.
+2. En **Clave de clustering**, elija una columna de la lista y haga clic en **Agregar**. Repita para cada columna; el orden de las columnas importa. Los botones de flecha junto a una columna la suben o la bajan, y su botón de quitar la elimina de la clave.
+3. Haga clic en **Actualizar**. Si quita todas las columnas y hace clic en **Actualizar**, se elimina la clave.
+
+**Clave de clustering** aparece solo para una tabla que ya existe, no para una que está creando, y no para una vista, en un proyecto de Snowflake, Databricks o Databend. Sin el rol `analyze.table.write` es de solo lectura. Si la tabla se guarda pero la clave no, la ventana permanece abierta con *La tabla se guardó, pero su clave de clustering no:* y el motivo; haga clic en **Actualizar** para intentarlo de nuevo.
+
+La clave se establece de inmediato en la tabla del almacén de datos. Una tabla que todavía no tiene datos en el almacén de datos registra la clave y la aplica cuando se crea la tabla. PlaidCloud conserva la clave cuando vuelve a crear o copia la tabla, incluso cuando usted copia un proyecto. En Snowflake también conserva la clave cuando usted restaura la tabla a una versión anterior o cambia su rama. Una columna de la clave que la tabla nueva ya no tiene se deja fuera.
+
+Mediante REST, `PUT /rest/v1/analyze/table/cluster-by` recibe `project_id`, `table_id` y `keys`, y una lista `keys` vacía elimina la clave; requiere `analyze.table.write`. Para crear una tabla mediante REST se usa `cluster_by`. Un agente de IA establece la clave con `cluster_by` en `table_upsert`, que crea la tabla con la clave o la cambia en una tabla existente. Una vista se rechaza.
 
 ## Duplicar una tabla
 

@@ -264,6 +264,25 @@ Liczba wierszy, kolumn i rozmiar danych każdej tabeli są pokazane w hierarchii
 2. Kliknij, aby wyświetlić formularz kontekstowy tabeli po prawej stronie.
 
 
+## Ustawianie klucza klastrowania
+
+
+Klucz klastrowania wskazuje kolumny, według których zorganizowane są dane tabeli, dzięki czemu zapytania filtrujące po nich działają szybciej. Klucz przyjmują tabele Snowflake, Databricks i Databend; w każdej innej hurtowni danych klucz jest odrzucany z komunikatem wskazującym hurtownię danych projektu. Tabela Databricks przyjmuje najwyżej cztery kolumny, ponieważ Databricks używa liquid clustering. W Snowflake klucz klastrowania włącza Automatic Clustering, który zużywa kredyty.
+
+**Aby ustawić klucz klastrowania:**
+
+
+1. Zaznacz tabelę na liście **Tabele** i wybierz **Wyświetl/edytuj szczegóły tabeli**.
+2. W sekcji **Klucz klastrowania** wybierz kolumnę z listy i kliknij **Dodaj**. Powtórz dla każdej kolumny; kolejność kolumn ma znaczenie. Przyciski ze strzałkami obok kolumny przesuwają ją w górę lub w dół, a jej przycisk usuwania wyjmuje ją z klucza.
+3. Kliknij **Aktualizuj**. Usunięcie wszystkich kolumn i kliknięcie **Aktualizuj** usuwa klucz.
+
+**Klucz klastrowania** pojawia się tylko dla tabeli, która już istnieje, a nie dla tworzonej ani dla widoku, w projekcie w Snowflake, Databricks lub Databend. Bez roli `analyze.table.write` jest tylko do odczytu. Jeśli tabela się zapisze, ale klucz nie, okno pozostaje otwarte z komunikatem *Tabela została zapisana, ale jej klucz klastrowania nie:* i przyczyną; kliknij **Aktualizuj**, aby spróbować ponownie.
+
+Klucz jest ustawiany na tabeli w hurtowni danych od razu. Tabela, która nie ma jeszcze danych w hurtowni danych, zapisuje klucz i stosuje go, gdy tabela zostanie utworzona. PlaidCloud zachowuje klucz, gdy odtwarza lub kopiuje tabelę, także przy kopiowaniu projektu. W Snowflake zachowuje klucz również po przywróceniu tabeli do wcześniejszej wersji lub przełączeniu jej gałęzi. Kolumna klucza, której nowa tabela już nie ma, jest pomijana.
+
+Przez REST `PUT /rest/v1/analyze/table/cluster-by` przyjmuje `project_id`, `table_id` i `keys`, a pusta lista `keys` usuwa klucz; wymaga uprawnienia `analyze.table.write`. Utworzenie tabeli przez REST przyjmuje `cluster_by`. Agent AI ustawia klucz przez `cluster_by` w `table_upsert`, który tworzy tabelę z kluczem lub zmienia go w istniejącej tabeli. Widok jest odrzucany.
+
+
 ## Duplikowanie tabeli
 
 

@@ -264,6 +264,22 @@ O número de linhas, de colunas e o tamanho dos dados de cada tabela são aprese
 2. Clique para ver o formulário de contexto da tabela à direita.
 
 
+## Definir uma chave de clustering
+
+Uma chave de clustering indica as colunas pelas quais os dados de uma tabela são organizados, para que as consultas que filtram por elas sejam executadas mais depressa. As tabelas do Snowflake, do Databricks e do Databend aceitam uma chave; em qualquer outro warehouse a chave é recusada, com uma mensagem que indica o warehouse do projeto. Uma tabela do Databricks aceita no máximo quatro colunas, porque o Databricks utiliza liquid clustering. No Snowflake, uma chave de clustering ativa o Automatic Clustering, que consome créditos.
+
+**Para definir uma chave de clustering:**
+
+1. Selecione a tabela na lista **Tabelas** e escolha **Ver/editar detalhes da tabela**.
+2. Em **Chave de clustering**, escolha uma coluna na lista e clique em **Adicionar**. Repita para cada coluna; a ordem das colunas é importante. Os botões de seta junto a uma coluna movem-na para cima ou para baixo, e o respetivo botão de remoção retira-a da chave.
+3. Clique em **Atualizar**. Se remover todas as colunas e clicar em **Atualizar**, a chave é removida.
+
+**Chave de clustering** só aparece para uma tabela que já existe, não para uma que está a criar, nem para uma vista, num projeto no Snowflake, no Databricks ou no Databend. Sem a função `analyze.table.write`, é só de leitura. Se a tabela for guardada mas a chave não, a janela permanece aberta com *The table was saved, but its clustering key wasn't:* e o motivo; clique em **Atualizar** para tentar novamente.
+
+A chave é definida de imediato na tabela do warehouse. Uma tabela que ainda não tem dados no warehouse regista a chave e aplica-a quando a tabela é criada. O PlaidCloud mantém a chave quando recria ou copia a tabela, incluindo quando copia um projeto. No Snowflake, mantém também a chave quando restaura a tabela para uma versão anterior ou muda o respetivo ramo. Uma coluna da chave que a nova tabela já não tem é deixada de fora.
+
+Através de REST, `PUT /rest/v1/analyze/table/cluster-by` recebe `project_id`, `table_id` e `keys`, e uma lista `keys` vazia remove a chave; requer `analyze.table.write`. Criar uma tabela através de REST aceita `cluster_by`. Um agente de IA define a chave com `cluster_by` em `table_upsert`, que cria a tabela com a chave ou a altera numa tabela existente. Uma vista é recusada.
+
 ## Duplicar uma tabela
 
 

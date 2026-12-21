@@ -264,6 +264,22 @@ Die Anzahl der Zeilen und Spalten sowie die Datengröße jeder Tabelle werden in
 2. Klicken Sie, um das Kontextformular der Tabelle rechts anzuzeigen.
 
 
+## Einen Clustering-Schlüssel festlegen
+
+Ein Clustering-Schlüssel nennt die Spalten, nach denen die Daten einer Tabelle organisiert werden, sodass Abfragen, die nach ihnen filtern, schneller laufen. Tabellen in Snowflake, Databricks und Databend nehmen einen Schlüssel an; bei jedem anderen Warehouse wird der Schlüssel abgelehnt, mit einer Meldung, die das Warehouse des Projekts nennt. Eine Databricks-Tabelle nimmt höchstens vier Spalten an, weil Databricks Liquid Clustering verwendet. In Snowflake aktiviert ein Clustering-Schlüssel Automatic Clustering, was Credits verbraucht.
+
+**So legen Sie einen Clustering-Schlüssel fest:**
+
+1. Wählen Sie die Tabelle in der Liste **Tabellen** aus und wählen Sie **Tabellendetails anzeigen/bearbeiten**.
+2. Wählen Sie unter **Clustering-Schlüssel** eine Spalte aus der Liste aus und klicken Sie auf **Hinzufügen**. Wiederholen Sie dies für jede Spalte; die Reihenfolge der Spalten ist wichtig. Mit den Pfeiltasten neben einer Spalte verschieben Sie sie nach oben oder unten, und mit ihrer Entfernen-Schaltfläche nehmen Sie sie aus dem Schlüssel.
+3. Klicken Sie auf **Aktualisieren**. Wenn Sie alle Spalten entfernen und auf **Aktualisieren** klicken, wird der Schlüssel entfernt.
+
+**Clustering-Schlüssel** erscheint nur bei einer bereits vorhandenen Tabelle, nicht bei einer Tabelle, die Sie gerade erstellen, und nicht bei einer Ansicht, in einem Projekt in Snowflake, Databricks oder Databend. Ohne die Rolle `analyze.table.write` ist er schreibgeschützt. Wird die Tabelle gespeichert, der Schlüssel aber nicht, bleibt das Fenster mit *Die Tabelle wurde gespeichert, aber ihr Clustering-Schlüssel nicht:* und dem Grund geöffnet; klicken Sie auf **Aktualisieren**, um es erneut zu versuchen.
+
+Der Schlüssel wird sofort auf der Tabelle im Warehouse gesetzt. Eine Tabelle, die im Warehouse noch keine Daten hat, erfasst den Schlüssel und wendet ihn an, wenn die Tabelle erstellt wird. PlaidCloud behält den Schlüssel, wenn es die Tabelle neu erstellt oder kopiert, auch beim Kopieren eines Projekts. In Snowflake behält es den Schlüssel außerdem, wenn Sie die Tabelle auf eine frühere Version wiederherstellen oder ihren Branch wechseln. Eine Schlüsselspalte, die die neue Tabelle nicht mehr hat, wird ausgelassen.
+
+Über REST nimmt `PUT /rest/v1/analyze/table/cluster-by` die Werte `project_id`, `table_id` und `keys` entgegen, und eine leere Liste `keys` entfernt den Schlüssel; dafür ist `analyze.table.write` erforderlich. Beim Erstellen einer Tabelle über REST wird `cluster_by` übergeben. Ein KI-Agent setzt den Schlüssel mit `cluster_by` bei `table_upsert`, das die Tabelle mit dem Schlüssel erstellt oder ihn bei einer vorhandenen Tabelle ändert. Eine Ansicht wird abgelehnt.
+
 ## Tabelle duplizieren
 
 
