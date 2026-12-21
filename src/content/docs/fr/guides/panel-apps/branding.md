@@ -44,6 +44,12 @@ Le logo est une image provenant d'un [compte de documents](/fr/guides/documents/
 
 Le logo peut être un fichier PNG, JPEG, GIF, WebP ou SVG d'au plus 512 Ko. Il apparaît sur le côté droit de l'en-tête de l'application. L'image doit se trouver directement dans `branding/` ou dans un dossier qu'il contient, et toute personne qui enregistre l'image de marque doit pouvoir lire le compte.
 
+### Mode sombre
+
+Une application qui s'ouvre dans le thème sombre (`?theme=dark`, ou `theme="dark"` dans l'application) peut avoir sa propre image de marque. Définissez `dark_tokens` et `logo_dark` avec `PUT /dashboard/panel/brand` via l'API REST. En mode sombre, les couleurs sombres remplacent les couleurs claires correspondantes, et le logo sombre remplace le logo clair. Une application sans image de marque sombre utilise les couleurs et le logo clairs.
+
+**Modifier l’image de marque** ne change que l'image de marque claire. L'enregistrer conserve telles quelles les couleurs et le logo sombres.
+
 ### Quand les modifications apparaissent
 
 Une application lit son image de marque au démarrage de la session d'un lecteur. Les modifications enregistrées apparaissent la prochaine fois que quelqu'un ouvre l'application ou la recharge.

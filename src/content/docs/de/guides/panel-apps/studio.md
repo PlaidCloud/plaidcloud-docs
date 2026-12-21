@@ -124,7 +124,7 @@ Wählen Sie **Alerts & Digests**, um Benachrichtigungen einzurichten, die eine Z
 
 ## App in der Galerie aufnehmen
 
-Wählen Sie in Studio **Galerie…**. Wählen Sie **In Galerie aufnehmen**, um die App als Vorlage aufzunehmen, aus der jeder, der ihr Projekt anzeigen darf, eine eigene App erstellen kann, oder **Aus der Galerie entfernen**, um sie wieder zu entfernen. Die Schaltfläche ist für Apps verfügbar, die zu einem Projekt gehören. Sie benötigen Bearbeitungszugriff auf das Projekt. Siehe [Die App-Galerie](/de/guides/panel-apps/gallery/).
+Wählen Sie in Studio **Galerie…** und dann **Diese App auflisten…**. Wählen Sie **In Galerie aufnehmen**, um die App als Vorlage aufzunehmen, aus der jeder, der ihr Projekt anzeigen darf, eine eigene App erstellen kann, oder unter **Eintrag verwalten…** **Aus der Galerie entfernen**, um sie wieder zu entfernen. Die Schaltfläche ist für Apps verfügbar, die zu einem Projekt gehören. Sie benötigen Bearbeitungszugriff auf das Projekt. Siehe [Die App-Galerie](/de/guides/panel-apps/gallery/).
 
 ## An Startseite anheften
 

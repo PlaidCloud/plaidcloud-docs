@@ -35,7 +35,7 @@ Możesz też zacząć na karcie **Tabele** projektu. Zaznacz jedną tabelę lub 
 
 ### Zacznij od galerii
 
-Wybierz **Nowa aplikacja** > **Z galerii…**, aby przeglądać aplikacje wystawione przez Twój obszar roboczy, a następnie **Utwórz aplikację na tej podstawie…**, aby utworzyć własną kopię. Możesz też wybrać **Z galerii** w oknie **Nowa aplikacja Studio**. Zobacz [Galeria aplikacji](/pl/guides/panel-apps/gallery/), w tym jak wystawić własną aplikację.
+Wybierz **Nowa aplikacja** > **Z galerii…**, aby przeglądać aplikacje wystawione przez Twój obszar roboczy, a następnie **Użyj szablonu…**, aby utworzyć własną kopię. Możesz też wybrać **Z galerii** w oknie **Nowa aplikacja Studio**. Zobacz [Galeria aplikacji](/pl/guides/panel-apps/gallery/), w tym jak wystawić własną aplikację.
 
 ## Inne środowiska uruchomieniowe
 

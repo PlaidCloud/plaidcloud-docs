@@ -35,7 +35,7 @@ Sie können auch auf der Registerkarte **Tabellen** eines Projekts beginnen. Wä
 
 ### Mit der Galerie beginnen
 
-Wählen Sie **Neue App** > **Aus der Galerie…**, um die Apps zu durchsuchen, die Ihr Workspace aufgelistet hat, und dann **App daraus erstellen…**, um Ihre eigene Kopie anzulegen. Oder wählen Sie **Aus der Galerie** im Dialogfeld **Neue Studio-App**. Siehe [Die App-Galerie](/de/guides/panel-apps/gallery/), einschließlich der Frage, wie Sie Ihre eigene App auflisten.
+Wählen Sie **Neue App** > **Aus der Galerie…**, um die Apps zu durchsuchen, die Ihr Workspace aufgelistet hat, und dann **Vorlage verwenden…**, um Ihre eigene Kopie anzulegen. Oder wählen Sie **Aus der Galerie** im Dialogfeld **Neue Studio-App**. Siehe [Die App-Galerie](/de/guides/panel-apps/gallery/), einschließlich der Frage, wie Sie Ihre eigene App auflisten.
 
 ## Andere Laufzeiten
 

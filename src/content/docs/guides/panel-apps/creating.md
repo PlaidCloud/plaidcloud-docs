@@ -34,7 +34,7 @@ You can also begin on the **Tables** tab of a project. Select one table or view,
 
 ### Start From the Gallery
 
-Choose **New app** > **From gallery…** to browse the apps your workspace has listed, then **Create app from this…** to make your own copy. Or choose **From the gallery** in the **New Studio App** dialog. See [The App Gallery](/guides/panel-apps/gallery/), including how to list your own app.
+Choose **New app** > **From gallery…** to browse the apps your workspace has listed, then **Use template…** to make your own copy. Or choose **From the gallery** in the **New Studio App** dialog. See [The App Gallery](/guides/panel-apps/gallery/), including how to list your own app.
 
 ## Other Runtimes
 

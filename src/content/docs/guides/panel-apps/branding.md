@@ -43,6 +43,12 @@ The logo is an image from a [document account](/guides/documents/) in the projec
 
 The logo can be a PNG, JPEG, GIF, WebP or SVG file of up to 512 KB. It appears on the right side of the app header. The image must sit directly in `branding/` or in a folder inside it, and anyone who saves branding must be able to read the account.
 
+### Dark Mode
+
+An app that opens in the dark theme (`?theme=dark`, or `theme="dark"` in the app) can have its own brand. Set `dark_tokens` and `logo_dark` with `PUT /dashboard/panel/brand` over the REST API. In dark mode the dark colors replace the matching light ones, and the dark logo replaces the light one. An app without a dark brand uses the light colors and logo.
+
+**Edit Branding** changes the light brand only. Saving it keeps the dark colors and logo as they are.
+
 ### When Changes Appear
 
 An app reads its branding when a viewer's session starts. Saved changes show up the next time someone opens the app or reloads it.

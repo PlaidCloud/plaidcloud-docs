@@ -124,7 +124,7 @@ Wybierz **Alerty i zestawienia**, aby skonfigurować powiadomienia, które monit
 
 ## Wyświetlanie aplikacji w galerii
 
-Wybierz **Galeria…** w Studio. Wybierz **Wyświetlaj w galerii**, aby udostępnić aplikację jako szablon, z którego każdy, kto może wyświetlić jej projekt, może utworzyć własną aplikację, albo **Usuń z galerii**, aby ją usunąć. Przycisk jest dostępny dla aplikacji należących do projektu. Potrzebujesz dostępu do edycji projektu. Zobacz [Galeria aplikacji](/pl/guides/panel-apps/gallery/).
+Wybierz **Galeria…** w Studio, a następnie **Wystaw tę aplikację…**. Wybierz **Wyświetlaj w galerii**, aby udostępnić aplikację jako szablon, z którego każdy, kto może wyświetlić jej projekt, może utworzyć własną aplikację, albo w **Zarządzaj wystawieniem…** wybierz **Usuń z galerii**, aby ją usunąć. Przycisk jest dostępny dla aplikacji należących do projektu. Potrzebujesz dostępu do edycji projektu. Zobacz [Galeria aplikacji](/pl/guides/panel-apps/gallery/).
 
 ## Przypinanie do strony głównej
 
