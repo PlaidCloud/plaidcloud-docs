@@ -39,6 +39,9 @@ A template is drawn in its own private folder, so it can't reach beyond its repo
 
 A file the template asks for that isn't in the repository, or a path no disk can hold, is a warning that names it, and an empty stand-in is used. See [Template Files in Git](/reference/workflow-steps/reports/typst-templates/files-in-git/#imports-images-and-data-files).
 
+## Each Run Replaces the Last PDF
+
+Before a report renders, the step removes the file the last run left at the same path. A report that fails, or never starts, leaves no old PDF for a later step to deliver as this run's. A file that can't be removed is overwritten by the new one. [Reports Batch](/reference/workflow-steps/reports/reports-batch/) does the same for each row.
 
 ## When the Run Stops Early
 

@@ -32,6 +32,9 @@ O assistente tem três etapas: **Prontidão**, **Listagem** e **Versão & compar
 | Conexões | Uma configuração de etapa cita uma conexão, ambiente, agente ou conta de documentos do seu espaço de trabalho. |
 | Linhas de tabela | Uma tabela cujas linhas são incluídas tem mais linhas do que podem ser verificadas. |
 | Slugs | Um aplicativo, notebook ou painel que o pacote inclui tem um nome ou slug que não começa com uma letra. |
+| Pasta de documentos | Uma configuração de etapa ou variável contém como texto a pasta de documentos do próprio projeto. A mensagem diz *Nenhuma configuração de etapa nem variável contém como texto a pasta de documentos do próprio projeto: escreva cada caminho como `{doc_root}` e o caminho, para que uma instalação leia a própria pasta.* |
+| Outros projetos | Uma variável contém o ID de outro projeto e os requisitos ou a configuração do aplicativo não o declaram. A mensagem diz *Nenhuma variável contém o ID de outro projeto, a menos que os requisitos ou a configuração do aplicativo o declarem: declare a variável ou esvazie-a, para que cada instalação defina o seu.* |
+| Endereços de aplicativos | Uma configuração de etapa ou variável de fluxo de trabalho contém o endereço web de um aplicativo do projeto, ou uma variável de projeto contém o endereço de um aplicativo que o pacote não inclui. A mensagem diz *Nenhuma configuração de etapa nem variável de workflow contém o endereço web de um aplicativo, e nenhuma variável de projeto contém o endereço de um aplicativo que o pacote não inclui: coloque o endereço de um aplicativo incluído em uma variável de projeto.* |
 
 Outras verificações apenas sugerem: fluxos de trabalho com várias etapas e sem conectores, de modo que todas as etapas começam ao mesmo tempo; etapas que não pertencem a nenhum fluxo de trabalho, que nada executa; etapas que citam um painel que o pacote não inclui, que em outro espaço de trabalho cita um que não existe; nomes que não seguem o padrão de nomenclatura; fluxos de trabalho, tabelas e visões sem memorando; tabelas cuja zona não pôde ser avaliada; respostas de tabelas manuais que nomeiam seus sistemas, que uma instalação descarta; variáveis que são do próprio projeto, que o pacote deixa de fora; e os objetos que o pacote deixa de fora porque leem dados fora do projeto. Nenhum pacote leva listas de acesso, compartilhamentos de dados, acesso a linhas, as regras de retenção dos sistemas ERP, alertas e resumos do Panel, filtros de tabela ou conexões. A regra de retenção de uma etapa é levada.
 
@@ -63,6 +66,19 @@ Selecione **Publicar** com o número da versão. O assistente mostra o andamento
 Uma versão é instalada na versão do PlaidCloud que o seu espaço de trabalho executa quando você a publica, e em qualquer posterior. Quando uma versão precisa de uma versão posterior a essa, informe-a por REST ou MCP: envie `requires.tenant_release` com a solicitação de publicação (`POST /rest/v1/analyze/apps/publish/{project_id}`), ou como `requires` na ferramenta `app_publish`, por exemplo `{"tenant_release": "v6.0.0"}`. O valor tem no máximo 64 caracteres e deve nomear uma versão como `v6.0.0`. Um valor que não nomeia nenhuma versão é recusado com um 422 `tenant_release_unreadable`, e um valor mais longo também é recusado.
 
 Um espaço de trabalho que executa uma versão anterior não pode instalar nem atualizar para essa versão: a verificação de versão o bloqueia, e o aplicativo continua listado com **Requer a versão**. Consulte [O que bloqueia uma instalação](/pt-br/guides/projects/app-catalog/#o-que-bloqueia-uma-instalação).
+
+## Incluir Documentos e Modelos de Relatório
+
+Por REST ou MCP, o `post_install` da solicitação de publicação (um argumento da ferramenta `app_publish`) nomeia o que uma instalação grava além dos objetos do projeto.
+
+`post_install.documents` lista documentos da pasta de documentos do projeto, na conta de documentos padrão dele. Cada entrada é um caminho, ou um caminho com uma função, como `{"path": "settings.json", "role": "template"}`. Um caminho sozinho é um documento `config`. Uma atualização trata as duas funções de forma diferente:
+
+| Função | Quando uma versão altera o documento |
+|---|---|
+| `config` (o padrão) | A atualização nunca o sobrescreve. Quando esta versão altera um documento, a cópia instalada é mantida e a cópia da versão é gravada ao lado como `name.vVERSION.ext`, e um aviso nomeia as duas, a menos que a cópia instalada já corresponda a ela. Um documento que foi excluído é gravado de novo. |
+| `template` | A atualização o substitui quando a instalação não o alterou. Quando a instalação o alterou e esta versão também o altera, a cópia instalada é mantida e a cópia da versão é gravada ao lado, como em `config`. Um modelo que foi excluído não é gravado de novo. |
+
+`post_install.report_templates` lista pastas do repositório Git `reports` do seu espaço de trabalho, os modelos que as etapas [Report](/pt-br/reference/workflow-steps/reports/typst-templates/) leem. A publicação lê todos os arquivos dentro delas para o pacote, e a análise lê o texto deles junto com os outros arquivos que o pacote inclui. Um valor que não seja uma lista de nomes de pasta, ou que nomeie um caminho que o repositório não comporta, é recusado com um 422 `report_templates_invalid`. A publicação é interrompida quando os modelos de relatório passam de 200 arquivos ou 5 MB, o que um salvamento comporta, e avisa sobre uma pasta que não tem arquivos. O que uma instalação e uma atualização fazem com eles está em [O que a instalação faz](/pt-br/guides/projects/app-catalog/#o-que-a-instalação-faz) e [Atualizar um aplicativo instalado](/pt-br/guides/projects/app-catalog/#atualizar-um-aplicativo-instalado).
 
 ## Publicar uma nova versão
 

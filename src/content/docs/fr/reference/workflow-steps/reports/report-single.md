@@ -39,6 +39,9 @@ Un modèle est généré dans son propre dossier privé et ne peut donc pas sort
 
 Un fichier que le modèle demande et qui n'est pas dans le dépôt, ou un chemin qu'aucun disque ne peut contenir, donne un avertissement qui le nomme, et un substitut vide est utilisé. Consultez [Template Files in Git](/fr/reference/workflow-steps/reports/typst-templates/files-in-git/#importations-images-et-fichiers-de-données).
 
+## Chaque exécution remplace le dernier PDF
+
+Avant le rendu d'un rapport, l'étape supprime le fichier que l'exécution précédente a laissé au même chemin. Un rapport qui échoue, ou qui ne démarre jamais, ne laisse aucun ancien PDF qu'une étape ultérieure livrerait comme celui de cette exécution. Un fichier qui ne peut pas être supprimé est écrasé par le nouveau. [Reports Batch](/fr/reference/workflow-steps/reports/reports-batch/) (étape) fait de même pour chaque ligne.
 
 ## Quand l'exécution s'arrête avant la fin
 

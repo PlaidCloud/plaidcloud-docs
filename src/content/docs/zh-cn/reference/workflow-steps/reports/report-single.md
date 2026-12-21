@@ -40,6 +40,10 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 模板所请求的文件若不在仓库中，或路径无法存在于任何磁盘上，则会产生指明该路径的警告，并使用空的替代内容。请参阅 [Template Files in Git](/zh-cn/reference/workflow-steps/reports/typst-templates/files-in-git/#导入图像和数据文件)。
 
 
+## 每次运行都会替换上一个 PDF
+
+报表渲染之前，步骤会删除上一次运行在同一路径留下的文件。失败或从未启动的报表不会留下旧的 PDF，以免后续步骤将其当作本次运行的结果投递。无法删除的文件会被新文件覆盖。[Reports Batch](/zh-cn/reference/workflow-steps/reports/reports-batch/) 对每一行也是如此。
+
 ## 运行提前停止时
 
 当步骤的运行在完成前停止，且重试后再次停止时，例如内存不足，错误会给出原因，与 [Reports Batch 步骤](/zh-cn/reference/workflow-steps/reports/reports-batch/#行失败时)相同。

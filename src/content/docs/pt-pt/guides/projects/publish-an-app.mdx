@@ -32,6 +32,9 @@ O assistente tem três passos: **Prontidão**, **Listagem** e **Versão & partil
 | Ligações | Uma definição de passo indica uma ligação, um ambiente, um agente ou uma conta de documentos da sua área de trabalho. |
 | Linhas de tabela | Uma tabela cujas linhas são incluídas tem mais linhas do que as que podem ser verificadas. |
 | Slugs | Uma aplicação, um bloco de notas ou um painel de controlo que o pacote inclui tem um nome ou slug que não começa por uma letra. |
+| Pasta de documentos | Uma definição de passo ou uma variável contém, como texto, a pasta de documentos do próprio projeto. A mensagem diz *Nenhuma definição de passo nem variável contém como texto a pasta de documentos do próprio projeto: escreva cada caminho como `{doc_root}` e o caminho, para que uma instalação leia a sua própria pasta.* |
+| Outros projetos | Uma variável contém o ID de outro projeto e os requisitos ou a configuração da aplicação não o declaram. A mensagem diz *Nenhuma variável contém o ID de outro projeto, a menos que os requisitos ou a configuração da aplicação o declarem: declare a variável ou esvazie-a, para que cada instalação defina o seu.* |
+| Endereços de aplicações | Uma definição de passo ou uma variável de fluxo de trabalho contém o endereço web de uma aplicação do projeto, ou uma variável de projeto contém o endereço de uma aplicação que o pacote não inclui. A mensagem diz *Nenhuma definição de passo nem variável de workflow contém o endereço web de uma aplicação, e nenhuma variável de projeto contém o endereço de uma aplicação que o pacote não inclui: coloque o endereço de uma aplicação incluída numa variável de projeto.* |
 
 Outras verificações apenas sugerem: fluxos de trabalho com vários passos e sem arestas, pelo que todos os passos começam ao mesmo tempo; passos que não pertencem a nenhum fluxo de trabalho, que nada executa; passos que indicam um painel de controlo que o pacote não inclui, o que noutra área de trabalho indica um que não existe; nomes que não seguem a norma de nomenclatura; fluxos de trabalho, tabelas e vistas sem memorando; tabelas cuja zona não pôde ser avaliada; respostas de tabelas manuais que indicam os seus sistemas, que uma instalação elimina; variáveis que são do próprio projeto, que o pacote deixa de fora; e os objetos que o pacote deixa de fora por lerem dados fora do projeto. Nenhum pacote inclui listas de acesso, partilhas de dados, acesso por linha, as regras de retenção dos sistemas ERP, alertas e resumos do Panel, filtros de tabela ou ligações. A regra de retenção de um próprio passo é incluída.
 
@@ -63,6 +66,19 @@ Selecione **Publicar** com o número da versão. O assistente mostra o progresso
 Uma versão instala-se na versão que a sua área de trabalho executa quando a publica, e em qualquer posterior. Quando uma versão precisa de uma versão posterior a essa, indique-a através de REST ou MCP: envie `requires.tenant_release` com o pedido de publicação (`POST /rest/v1/analyze/apps/publish/{project_id}`), ou como `requires` na ferramenta `app_publish`, por exemplo `{"tenant_release": "v6.0.0"}`. O valor tem no máximo 64 caracteres e tem de indicar uma versão como `v6.0.0`. Um valor que não indique nenhuma versão é recusado com um 422 `tenant_release_unreadable`, e um valor mais longo também é recusado.
 
 Uma área de trabalho que execute uma versão anterior não pode instalar nem atualizar para essa versão: a verificação de versão bloqueia-a, e a aplicação continua listada com **Requer a versão**. Consulte [O que bloqueia uma instalação](/pt-pt/guides/projects/app-catalog/#o-que-bloqueia-uma-instalação).
+
+## Incluir documentos e modelos de relatório
+
+Através de REST ou MCP, o `post_install` do pedido de publicação (um argumento da ferramenta `app_publish`) indica o que uma instalação escreve para além dos objetos do projeto.
+
+`post_install.documents` lista documentos da pasta de documentos do projeto, na respetiva conta de documentos predefinida. Cada entrada é um caminho, ou um caminho com uma função de acesso, como `{"path": "settings.json", "role": "template"}`. Um caminho simples é um documento `config`. Uma atualização trata as duas funções de acesso de forma diferente:
+
+| Função de acesso | Quando uma versão altera o documento |
+|---|---|
+| `config` (a predefinida) | A atualização nunca o substitui. Quando esta versão altera um documento, a cópia instalada é mantida e a cópia da versão é escrita ao lado como `name.vVERSION.ext`, e um aviso indica ambas, a menos que a cópia instalada já corresponda a ela. Um documento que foi eliminado é escrito novamente. |
+| `template` | A atualização substitui-o quando a instalação não o alterou. Quando a instalação o alterou e esta versão também o altera, a cópia instalada é mantida e a cópia da versão é escrita ao lado, como para `config`. Um modelo que foi eliminado não é escrito novamente. |
+
+`post_install.report_templates` lista pastas do repositório Git `reports` da sua área de trabalho, os modelos que os [passos Report](/pt-pt/reference/workflow-steps/reports/typst-templates/) leem. A publicação lê para o pacote todos os ficheiros que estão nelas, e a análise lê o respetivo texto com os outros ficheiros que o pacote inclui. Um valor que não seja uma lista de nomes de pastas, ou que indique um caminho que o repositório não pode conter, é recusado com um 422 `report_templates_invalid`. A publicação é interrompida quando os modelos de relatório são mais de 200 ficheiros ou 5 MB, o que cabe numa gravação, e avisa sobre uma pasta que não contém ficheiros. O que uma instalação e uma atualização fazem com eles está em [O que a instalação faz](/pt-pt/guides/projects/app-catalog/#o-que-a-instalação-faz) e [Atualizar uma aplicação instalada](/pt-pt/guides/projects/app-catalog/#atualizar-uma-aplicação-instalada).
 
 ## Publicar uma nova versão
 

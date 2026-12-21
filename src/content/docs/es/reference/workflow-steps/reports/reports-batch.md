@@ -44,6 +44,8 @@ Cuando la tabla de origen del lote no tiene filas, el paso finaliza correctament
 
 Una fila cuyo informe falla no impide que las demás filas generen sus PDF. Después, el paso finaliza con un error que nombra cada fila fallida por su número de fila, su nombre de archivo cuando se puede construir, y el motivo, como en *1 report rows not rendered: row 3 (…): …; 2 report rows not rendered: row 14 (…): …; row 39 (…): …*. El paso genera el lote por partes, y cada recuento del error abarca una parte, no el lote completo. Las filas se numeran desde 0, en el orden en que el paso lee la tabla del lote. Un error largo puede cortarse, por lo que es posible que no nombre todas las filas fallidas.
 
+Antes de generar el informe de una fila, el paso elimina el archivo que la última ejecución de esa fila dejó en la misma ruta, de modo que una fila que falla no deja un PDF antiguo para que un paso posterior lo entregue como el de esta ejecución. Consulte [Cada ejecución reemplaza el último PDF](/es/reference/workflow-steps/reports/report-single/#cada-ejecución-reemplaza-el-último-pdf).
+
 Cuando una parte de la ejecución se detiene antes de terminar y vuelve a detenerse al reintentarla, por ejemplo porque se quedó sin memoria o no pudo iniciarse, el error indica ese motivo, junto con el límite de memoria cuando se quedó sin memoria. También indica cuántas filas estaba generando esa parte de la ejecución y da hasta los tres primeros de sus números de fila. Es posible que algunas de esas filas ya tengan su PDF.
 
 

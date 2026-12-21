@@ -40,6 +40,9 @@ Typst テンプレートに、1 つ以上の PlaidCloud テーブルのデータ
 
 テンプレートが要求したファイルがリポジトリにない場合や、ディスクに保持できないパスの場合は、そのパスを示す警告が出力され、空の代替が使用されます。[Template Files in Git](/ja/reference/workflow-steps/reports/typst-templates/files-in-git/#インポート画像データファイル)を参照してください。
 
+## 実行ごとに前回のPDFを置き換える
+
+レポートを描画する前に、ステップは前回の実行が同じパスに残したファイルを削除します。レポートが失敗した場合や開始されなかった場合でも、後続のステップがこの実行のものとして配信してしまう古いPDFは残りません。削除できないファイルは、新しいファイルで上書きされます。[Reports Batchステップ](/ja/reference/workflow-steps/reports/reports-batch/)も、行ごとに同じ処理を行います。
 
 ## 実行が途中で停止した場合
 

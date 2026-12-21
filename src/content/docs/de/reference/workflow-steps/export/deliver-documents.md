@@ -21,7 +21,7 @@ Die Registerkarte **Einstellungen** hat vier Abschnitte.
 
 | Spalte | Enthält |
 |---|---|
-| `document_account` | Das Dokumentenkonto, in dem das Dokument liegt. |
+| `document_account` | Das Dokumentenkonto, in dem das Dokument liegt. `project-default` steht für das Standarddokumentenkonto des Projekts, das der Schritt einmal nachschlägt. |
 | `document_path` | Der Pfad des Dokuments in diesem Konto. |
 | `channel` | `email` oder `account`. Leer entspricht `email`. |
 | `target` | Bei `email` die Adresse, an die gesendet wird. Bei `account` das Dokumentenkonto, in das kopiert wird. |
@@ -44,7 +44,7 @@ Jede Zeile erhält in der Ergebnistabelle einen `status`:
 
 ### Zeilen, die der Schritt nicht verwenden kann
 
-Eine Zeile ohne Dokumentenkonto, Pfad oder Ziel, mit einem anderen Kanal als `email` oder `account`, mit einem zu langen Schlüssel oder, bei `account`, mit einer von Ihnen benannten Ordnerspalte, die der Tabelle fehlt, wird als `failed` markiert, und der Schritt nennt die ersten dieser Zeilen und zählt die übrigen: in seiner Warnung oder, wenn auch eine Zustellung fehlgeschlagen ist, in seinem Fehler. Eine erneute Ausführung des Schritts ändert daran nichts; korrigieren Sie die Tabelle.
+Eine Zeile ohne Dokumentenkonto, Pfad oder Ziel, mit einem anderen Kanal als `email` oder `account`, mit einem zu langen Schlüssel, mit einem Dokumentenkonto `project-default`, wenn das Projekt keines hat, das Sie verwenden können, oder, bei `account`, mit einer von Ihnen benannten Ordnerspalte, die der Tabelle fehlt, wird als `failed` markiert, und der Schritt nennt die ersten dieser Zeilen und zählt die übrigen: in seiner Warnung oder, wenn auch eine Zustellung fehlgeschlagen ist, in seinem Fehler. Eine erneute Ausführung des Schritts ändert daran nichts; korrigieren Sie die Tabelle.
 
 ## Unklare Zustellungen
 

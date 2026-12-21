@@ -18,6 +18,8 @@ sales = table("sales")
 
 `table(name)` otwiera tabelę w projekcie aplikacji, czyli w projekcie, do którego aplikacja została [przypisana](/pl/guides/panel-apps/branding/#przypisywanie-aplikacji-do-projektu) podczas publikowania. Aby odczytać tabelę z innego projektu, przekaż go: `table("sales", project="Finance")`. Projektem może być identyfikator, nazwa lub ścieżka.
 
+Tabela, która nie istnieje, zgłasza `LookupError`; `table()` nigdy jej nie tworzy. To samo dotyczy `DataGrid` z podaną nazwą tabeli.
+
 Uchwyt tabeli nigdy się nie zmienia. `filter` zwraca nowy uchwyt, więc możesz zachować ten niefiltrowany i wyprowadzić z niego kilka widoków.
 
 ## Filter

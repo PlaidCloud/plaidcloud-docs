@@ -40,6 +40,9 @@ Eine Vorlage wird in einem eigenen privaten Ordner gezeichnet und kann daher nic
 
 Eine Datei, die die Vorlage anfordert und die nicht im Repository liegt, oder ein Pfad, den kein Datenträger aufnehmen kann, löst eine Warnung aus, die ihn nennt, und es wird ein leerer Platzhalter verwendet. Siehe [Template Files in Git](/de/reference/workflow-steps/reports/typst-templates/files-in-git/#importe-bilder-und-datendateien).
 
+## Jede Ausführung ersetzt das letzte PDF
+
+Bevor ein Bericht gerendert wird, entfernt der Schritt die Datei, die die letzte Ausführung am selben Pfad hinterlassen hat. Ein Bericht, der fehlschlägt oder gar nicht erst startet, hinterlässt kein altes PDF, das ein späterer Schritt als das dieser Ausführung zustellen könnte. Eine Datei, die sich nicht entfernen lässt, wird von der neuen überschrieben. [Reports Batch](/de/reference/workflow-steps/reports/reports-batch/) verfährt für jede Zeile ebenso.
 
 ## Wenn die Ausführung vorzeitig endet
 

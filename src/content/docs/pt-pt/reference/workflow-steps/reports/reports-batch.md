@@ -44,6 +44,8 @@ Quando a tabela de origem do lote não tem linhas, o passo termina com êxito co
 
 Uma linha cujo relatório falha não impede as outras linhas de gerarem os respetivos PDF. O passo termina então com um erro que identifica cada linha falhada pelo número da linha, pelo nome do ficheiro quando este pode ser construído, e pelo motivo, como em *1 report rows not rendered: row 3 (…): …; 2 report rows not rendered: row 14 (…): …; row 39 (…): …*. O passo gera o lote por partes, e cada contagem no erro abrange uma parte, não o lote inteiro. As linhas são numeradas a partir de 0, pela ordem em que o passo lê a tabela do lote. Um erro longo pode ser truncado, pelo que pode não identificar todas as linhas falhadas.
 
+Antes de gerar o relatório de uma linha, o passo remove o ficheiro que a última execução dessa linha deixou no mesmo caminho, pelo que uma linha que falha não deixa um PDF antigo para um passo posterior entregar como se fosse desta execução. Consulte [Cada execução substitui o último PDF](/pt-pt/reference/workflow-steps/reports/report-single/#cada-execução-substitui-o-último-pdf).
+
 Quando parte da execução para antes de terminar e volta a parar quando é repetida, por exemplo por ficar sem memória ou não conseguir iniciar-se, o erro indica esse motivo, com o limite de memória quando ficou sem memória. Indica também quantas linhas essa parte da execução estava a gerar e até os três primeiros dos respetivos números de linha. Algumas dessas linhas podem já ter o respetivo PDF.
 
 

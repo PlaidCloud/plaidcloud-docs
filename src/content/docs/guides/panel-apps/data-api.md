@@ -17,6 +17,8 @@ sales = table("sales")
 
 `table(name)` opens a table in the app's project, which is the project the app was [assigned to](/guides/panel-apps/branding/#assign-an-app-to-a-project) when it was published. To read a table from a different project, pass it: `table("sales", project="Finance")`. The project can be an id, a name or a path.
 
+A table that does not exist raises a `LookupError`; `table()` never creates one. The same holds for a `DataGrid` given a table name.
+
 A table handle never changes. `filter` returns a new handle, so you can keep the unfiltered one and derive several views from it.
 
 ## Filter

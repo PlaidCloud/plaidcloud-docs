@@ -21,7 +21,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 | 열 | 내용 |
 |---|---|
-| `document_account` | 문서가 있는 문서 계정입니다. |
+| `document_account` | 문서가 있는 문서 계정입니다. `project-default`는 프로젝트의 기본 문서 계정을 뜻하며, 단계가 한 번 조회합니다. |
 | `document_path` | 해당 계정에서 문서의 경로입니다. |
 | `channel` | `email` 또는 `account`입니다. 비워 두면 `email`입니다. |
 | `target` | `email`이면 보낼 주소입니다. `account`이면 복사할 문서 계정입니다. |
@@ -44,7 +44,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ### 단계가 사용할 수 없는 행
 
-문서 계정, 경로, 대상이 없는 행, `email` 또는 `account`가 아닌 채널, 너무 긴 키, 또는 `account`인데 지정한 폴더 열이 테이블에 없는 행은 `failed`로 표시되며, 단계는 처음 몇 개의 행을 알려 주고 나머지는 개수로 알려 줍니다. 경고에 표시되거나, 전달도 실패했다면 오류에 표시됩니다. 단계를 다시 실행해도 이 행은 바뀌지 않으므로 테이블을 수정하십시오.
+문서 계정, 경로, 대상이 없는 행, `email` 또는 `account`가 아닌 채널, 너무 긴 키, 사용할 수 있는 기본 문서 계정이 프로젝트에 없는데 `project-default`인 문서 계정, 또는 `account`인데 지정한 폴더 열이 테이블에 없는 행은 `failed`로 표시되며, 단계는 처음 몇 개의 행을 알려 주고 나머지는 개수로 알려 줍니다. 경고에 표시되거나, 전달도 실패했다면 오류에 표시됩니다. 단계를 다시 실행해도 이 행은 바뀌지 않으므로 테이블을 수정하십시오.
 
 ## 불확실한 전달
 

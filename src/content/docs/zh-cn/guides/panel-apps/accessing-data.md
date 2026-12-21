@@ -22,6 +22,8 @@ conn = PlaidConnection(project_id="<your-project-id>")
 
 这就是全部设置。您 **无需** 提供令牌、用户名或密码，连接会自动以已登录的查看者身份进行身份验证。项目 id 可在项目的 URL 或设置页面中找到。
 
+未使用 `verify_ssl` 构建的连接会检查您工作区的 TLS 证书。PlaidCloud 为已部署应用设置的集群内地址不使用 TLS，因此不受影响。要关闭该检查，请参阅[证书检查](/zh-cn/reference/cli/jupyter/oauth-setup/#证书检查)。
+
 > **为应用指定项目。** 在 **项目** 选择器中选择了项目并发布的应用，默认读取该项目，[数据 API](/zh-cn/guides/panel-apps/data-api/) 也会将其用于 `table("name")`。对于没有项目的应用，请如上所示向 `PlaidConnection` 传入 `project_id`；单独的 `PlaidConnection()` 没有可读取的项目。
 
 ### 读取表

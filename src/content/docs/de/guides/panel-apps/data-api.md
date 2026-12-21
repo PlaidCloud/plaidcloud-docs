@@ -18,6 +18,8 @@ sales = table("sales")
 
 `table(name)` öffnet eine Tabelle im Projekt der App, also dem Projekt, dem die App beim Veröffentlichen [zugewiesen wurde](/de/guides/panel-apps/branding/#eine-app-einem-projekt-zuweisen). Um eine Tabelle aus einem anderen Projekt zu lesen, übergeben Sie es: `table("sales", project="Finance")`. Das Projekt kann eine ID, ein Name oder ein Pfad sein.
 
+Eine Tabelle, die nicht existiert, löst einen `LookupError` aus; `table()` legt nie eine an. Dasselbe gilt für ein `DataGrid`, dem ein Tabellenname übergeben wird.
+
 Ein Tabellen-Handle ändert sich nie. `filter` gibt ein neues Handle zurück, sodass Sie das ungefilterte behalten und mehrere Ansichten daraus ableiten können.
 
 ## Filter
