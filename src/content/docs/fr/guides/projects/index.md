@@ -33,7 +33,7 @@ La plupart des équipes commencent par un projet par domaine d'analyse : un pro
 - [Comparer et fusionner des projets](/fr/guides/projects/compare-and-merge-projects/) : comparez deux projets et copiez sélectivement les modifications de l'un à l'autre
 - [Exporter vers un format portable](/fr/guides/projects/export-to-portable-format/) : empaquetez un projet sous la forme d'un programme Python + DuckDB autonome qui s'exécute hors de la plateforme
 - [Gérer le stockage](/fr/guides/projects/managing-storage/) : consultez ce que stocke votre espace de travail et définissez la durée de conservation de l'historique des tables
-- [Organiser le travail avec des étiquettes](/fr/guides/projects/organizing-with-labels/) : étiquetez les workflows, étapes, tables et autres objets pour les regrouper et les filtrer
+- [Organiser le travail avec des étiquettes](/fr/guides/projects/organizing-with-labels/) : choisissez des libellés dans une liste, colorez-les, puis renommez-les, fusionnez-les ou supprimez-les au même endroit
 - [Partager des liens](/fr/guides/projects/sharing-links/) : copiez un lien depuis la barre d'adresse qui ouvre directement un projet, un workflow, une table ou une dimension
 
 ## Voir aussi

@@ -33,7 +33,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 - [프로젝트 비교 및 병합](/ko/guides/projects/compare-and-merge-projects/) — 두 프로젝트를 비교하고 변경 사항을 선택적으로 복사합니다
 - [이식 가능한 형식으로 내보내기](/ko/guides/projects/export-to-portable-format/) — 프로젝트를 플랫폼 밖에서 실행되는 독립형 Python + DuckDB 프로그램으로 패키징합니다
 - [스토리지 관리](/ko/guides/projects/managing-storage/) — 워크스페이스가 저장하는 데이터를 확인하고, 테이블의 기록 보관 기간을 설정합니다
-- [레이블로 작업 정리](/ko/guides/projects/organizing-with-labels/) — 워크플로, 단계, 테이블 및 기타 개체에 태그를 지정하여 그룹화하고 필터링합니다
+- [레이블로 작업 정리](/ko/guides/projects/organizing-with-labels/) — 목록에서 레이블을 선택하고, 색을 지정하고, 한곳에서 이름 바꾸기, 병합, 삭제를 합니다
 - [링크 공유](/ko/guides/projects/sharing-links/) — 주소 표시줄의 링크를 복사하여 프로젝트, 워크플로, 테이블 또는 차원을 바로 엽니다
 
 ## 관련 항목

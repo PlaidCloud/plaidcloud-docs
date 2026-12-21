@@ -33,7 +33,7 @@ La mayoría de los equipos empiezan con un proyecto por área de análisis: un p
 - [Comparar y combinar proyectos](/es/guides/projects/compare-and-merge-projects/): compare dos proyectos y copie cambios de forma selectiva entre ellos
 - [Exportar a un formato portátil](/es/guides/projects/export-to-portable-format/): empaquete un proyecto como un programa independiente de Python + DuckDB que se ejecuta fuera de la plataforma
 - [Administrar el almacenamiento](/es/guides/projects/managing-storage/): vea qué almacena su espacio de trabajo y defina durante cuánto tiempo conservan el historial las tablas
-- [Organizar el trabajo con etiquetas](/es/guides/projects/organizing-with-labels/): etiquete flujos de trabajo, pasos, tablas y otros objetos para agruparlos y filtrarlos
+- [Organizar el trabajo con etiquetas](/es/guides/projects/organizing-with-labels/): elija etiquetas de una lista, aplíqueles color y cámbieles el nombre, combínelas o elimínelas en un solo lugar
 - [Compartir vínculos](/es/guides/projects/sharing-links/): copie un vínculo de la barra de direcciones que abre directamente un proyecto, flujo de trabajo, tabla o dimensión
 
 ## Relacionado

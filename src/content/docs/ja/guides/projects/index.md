@@ -33,7 +33,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 - [プロジェクトの比較とマージ](/ja/guides/projects/compare-and-merge-projects/) — 2つのプロジェクトの差分を確認し、変更を選択してコピー
 - [ポータブル形式へのエクスポート](/ja/guides/projects/export-to-portable-format/) — プロジェクトを、プラットフォーム外で動作するスタンドアロンのPython + DuckDBプログラムとしてパッケージ化
 - [ストレージを管理する](/ja/guides/projects/managing-storage/) — ワークスペースが保存している内容を確認し、テーブルの履歴を保持する期間を設定
-- [ラベルで作業を整理する](/ja/guides/projects/organizing-with-labels/) — ワークフロー、ステップ、テーブル、その他のオブジェクトにタグを付けてグループ化・フィルター
+- [ラベルで作業を整理する](/ja/guides/projects/organizing-with-labels/) — 一覧からラベルを選び、色を付け、1か所で名前の変更、統合、削除を行います
 - [リンクを共有する](/ja/guides/projects/sharing-links/) — アドレスバーからリンクをコピーして、プロジェクト、ワークフロー、テーブル、ディメンションを直接開く
 
 ## 関連項目

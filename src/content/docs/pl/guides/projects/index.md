@@ -33,7 +33,7 @@ Większość zespołów zaczyna od jednego projektu na obszar analityczny: proje
 - [Porównywanie i scalanie projektów](/pl/guides/projects/compare-and-merge-projects/) — porównaj dwa projekty i selektywnie kopiuj zmiany między nimi
 - [Eksport do formatu przenośnego](/pl/guides/projects/export-to-portable-format/) — spakuj projekt jako samodzielny program w Pythonie i DuckDB, który działa poza platformą
 - [Zarządzanie magazynem](/pl/guides/projects/managing-storage/) — zobacz, co przechowuje Twój obszar roboczy, i ustaw, jak długo tabele zachowują historię
-- [Porządkowanie pracy za pomocą etykiet](/pl/guides/projects/organizing-with-labels/) — oznaczaj przepływy pracy, kroki, tabele i inne obiekty, aby je grupować i filtrować
+- [Porządkowanie pracy za pomocą etykiet](/pl/guides/projects/organizing-with-labels/) — wybieraj etykiety z listy, nadawaj im kolory oraz zmieniaj ich nazwy, scalaj je i usuwaj w jednym miejscu
 - [Udostępnianie linków](/pl/guides/projects/sharing-links/) — skopiuj link z paska adresu, który bezpośrednio otwiera projekt, przepływ pracy, tabelę lub wymiar
 
 ## Zobacz też
