@@ -32,7 +32,7 @@ Most teams start with one project per analytical area: a project for headcount c
 - [Compare and merge projects](/guides/projects/compare-and-merge-projects/) — diff two projects and selectively copy changes between them
 - [Export to portable format](/guides/projects/export-to-portable-format/) — package a project as a standalone Python + DuckDB program that runs off-platform
 - [Managing storage](/guides/projects/managing-storage/) — see what your workspace stores, and set how long tables keep history
-- [Organize work with labels](/guides/projects/organizing-with-labels/) — tag workflows, steps, tables, and other objects to group and filter them
+- [Organize work with labels](/guides/projects/organizing-with-labels/) — pick labels from a list, color them, and rename, merge or delete them in one place
 - [Share links](/guides/projects/sharing-links/) — copy a link from the address bar that opens a project, workflow, table, or dimension directly
 
 ## Related

@@ -33,7 +33,7 @@ Die meisten Teams beginnen mit einem Projekt pro Analysebereich: ein Projekt fü
 - [Projekte vergleichen und zusammenführen](/de/guides/projects/compare-and-merge-projects/) – zwei Projekte vergleichen und Änderungen gezielt zwischen ihnen kopieren
 - [In ein portables Format exportieren](/de/guides/projects/export-to-portable-format/) – ein Projekt als eigenständiges Python-+-DuckDB-Programm verpacken, das außerhalb der Plattform läuft
 - [Speicher verwalten](/de/guides/projects/managing-storage/) – sehen, was Ihr Workspace speichert, und festlegen, wie lange Tabellen ihren Verlauf behalten
-- [Arbeit mit Labels organisieren](/de/guides/projects/organizing-with-labels/) – Workflows, Schritte, Tabellen und andere Objekte markieren, um sie zu gruppieren und zu filtern
+- [Arbeit mit Labels organisieren](/de/guides/projects/organizing-with-labels/) – Bezeichnungen aus einer Liste auswählen, einfärben und an einer Stelle umbenennen, zusammenführen oder löschen
 - [Links teilen](/de/guides/projects/sharing-links/) – einen Link aus der Adressleiste kopieren, der ein Projekt, einen Workflow, eine Tabelle oder eine Dimension direkt öffnet
 
 ## Verwandte Themen

@@ -33,7 +33,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 - [比较和合并项目](/zh-cn/guides/projects/compare-and-merge-projects/) — 比较两个项目，并有选择地在它们之间复制更改
 - [导出为可移植格式](/zh-cn/guides/projects/export-to-portable-format/) — 将项目打包为可在平台外运行的独立 Python + DuckDB 程序
 - [管理存储](/zh-cn/guides/projects/managing-storage/) — 查看工作区存储的内容，并设置表保留历史的时长
-- [使用标签组织工作](/zh-cn/guides/projects/organizing-with-labels/) — 为工作流、步骤、表和其他对象添加标签，以便分组和筛选
+- [使用标签组织工作](/zh-cn/guides/projects/organizing-with-labels/) — 从列表中选择标签、为其着色，并在一处重命名、合并或删除
 - [分享链接](/zh-cn/guides/projects/sharing-links/) — 从地址栏复制链接，直接打开项目、工作流、表或维度
 
 ## 相关内容

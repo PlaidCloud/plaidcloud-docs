@@ -33,7 +33,7 @@ A maioria das equipas começa com um projeto por área analítica: um projeto pa
 - [Comparar e intercalar projetos](/pt-pt/guides/projects/compare-and-merge-projects/) — comparar dois projetos e copiar alterações de forma seletiva entre eles
 - [Exportar para formato portátil](/pt-pt/guides/projects/export-to-portable-format/) — empacotar um projeto como um programa Python + DuckDB autónomo que é executado fora da plataforma
 - [Gerir o armazenamento](/pt-pt/guides/projects/managing-storage/) — veja o que a área de trabalho armazena e defina durante quanto tempo as tabelas mantêm o histórico
-- [Organizar o trabalho com etiquetas](/pt-pt/guides/projects/organizing-with-labels/) — etiquetar fluxos de trabalho, passos, tabelas e outros objetos para os agrupar e filtrar
+- [Organizar o trabalho com etiquetas](/pt-pt/guides/projects/organizing-with-labels/) — escolha etiquetas numa lista, atribua-lhes cores e mude o nome, funda ou elimine num único local
 - [Partilhar ligações](/pt-pt/guides/projects/sharing-links/) — copie uma ligação da barra de endereços que abre diretamente um projeto, fluxo de trabalho, tabela ou dimensão
 
 ## Relacionado
