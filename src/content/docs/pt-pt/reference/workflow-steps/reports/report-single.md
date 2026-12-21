@@ -40,7 +40,6 @@ Um modelo é desenhado na sua própria pasta privada, pelo que não consegue sai
 
 Um ficheiro que o modelo pede e que não está no repositório, ou um caminho que nenhum disco consegue conter, é um aviso que o indica, e é utilizado um substituto vazio. Consulte [Template Files in Git](/pt-pt/reference/workflow-steps/reports/typst-templates/files-in-git/#importações-imagens-e-ficheiros-de-dados).
 
-
 ## Cada execução substitui o último PDF
 
 Antes de um relatório ser processado, o passo remove o ficheiro que a última execução deixou no mesmo caminho. Um relatório que falha, ou que nunca arranca, não deixa nenhum PDF antigo para um passo posterior entregar como se fosse desta execução. Um ficheiro que não pode ser removido é substituído pelo novo. [Reports Batch](/pt-pt/reference/workflow-steps/reports/reports-batch/) faz o mesmo para cada linha.
