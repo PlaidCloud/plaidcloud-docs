@@ -265,6 +265,22 @@ Le nombre de lignes, le nombre de colonnes et la taille des données de chaque t
 2. Cliquez pour afficher le formulaire de contexte de la table à droite.
 
 
+## Définir une clé de clustering
+
+Une clé de clustering désigne les colonnes selon lesquelles les données d'une table sont organisées, ce qui accélère les requêtes qui filtrent sur ces colonnes. Les tables Snowflake, Databricks et Databend en acceptent une ; sur tout autre entrepôt, la clé est refusée, avec un message qui nomme l'entrepôt du projet. Une table Databricks accepte au plus quatre colonnes, car Databricks utilise le liquid clustering. Sur Snowflake, une clé de clustering active Automatic Clustering, qui consomme des crédits.
+
+**Pour définir une clé de clustering :**
+
+1. Sélectionnez la table dans la liste **Tables** et choisissez **Afficher/modifier les détails de la table**.
+2. Sous **Clé de clustering**, choisissez une colonne dans la liste et cliquez sur **Ajouter**. Répétez l'opération pour chaque colonne ; l'ordre des colonnes compte. Les boutons fléchés à côté d'une colonne la montent ou la descendent, et son bouton de suppression la retire de la clé.
+3. Cliquez sur **Mettre à jour**. Si vous retirez toutes les colonnes et cliquez sur **Mettre à jour**, la clé est supprimée.
+
+**Clé de clustering** n'apparaît que pour une table qui existe déjà et contient des données dans l'entrepôt, pas pour une table en cours de création ni pour une vue, dans un projet sur Snowflake, Databricks ou Databend. Sans le rôle `analyze.table.write`, elle est en lecture seule. Si la table est enregistrée mais pas la clé, la fenêtre reste ouverte avec *La table a été enregistrée, mais pas sa clé de clustering :* et le motif ; cliquez sur **Mettre à jour** pour réessayer.
+
+La clé est définie immédiatement sur la table dans l'entrepôt. Une table qui ne contient encore aucune donnée dans l'entrepôt n'affiche aucun groupe **Clé de clustering** ; donnez-lui une clé via REST ou par un agent IA, et elle enregistre la clé et l'applique à la création de la table. PlaidCloud conserve la clé lorsqu'il recrée la table, et sur Snowflake et Databricks lorsqu'il la copie, y compris lorsque vous copiez un projet. Sur Snowflake, il la conserve aussi lorsque vous restaurez la table à une version antérieure ou changez sa branche. Une colonne de clé que la nouvelle table n'a plus est omise.
+
+Via REST, `PUT /rest/v1/analyze/table/cluster-by` accepte `project_id`, `table_id` et `keys`, et une liste `keys` vide supprime la clé ; il requiert `analyze.table.write`. La création d'une table via REST accepte `cluster_by`. Un agent IA définit la clé avec `cluster_by` sur `table_upsert`, qui crée la table avec la clé ou la modifie sur une table existante. Une vue est refusée.
+
 ## Dupliquer une table
 
 
