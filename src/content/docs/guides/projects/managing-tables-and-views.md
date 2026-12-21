@@ -263,6 +263,22 @@ The number of rows, columns, and the data size for each table is shown in the ta
 2. Click the view the table context form on the right.
 
 
+## Set a Clustering Key
+
+A clustering key names the columns a table's data is organized by, so queries that filter on them run faster. Snowflake, Databricks and Databend tables take one; on any other warehouse the key is refused, with a message naming the project's warehouse. A Databricks table takes at most four columns, because Databricks uses liquid clustering. On Snowflake, a clustering key turns on Automatic Clustering, which uses credits.
+
+**To set a clustering key:**
+
+1. Select the table in the **Tables** list and choose **View/Edit Table Details**.
+2. Under **Clustering key**, pick a column from the list and click **Add**. Repeat for each column; column order matters. The arrow buttons beside a column move it up or down, and its remove button takes it out of the key.
+3. Click **Update**. Removing every column and clicking **Update** removes the key.
+
+**Clustering key** appears only for a table that already exists, not for one you're creating, and not for a view, in a project on Snowflake, Databricks or Databend. Without the `analyze.table.write` role it is read-only. If the table saves but the key doesn't, the window stays open with *The table was saved, but its clustering key wasn't:* and the reason; click **Update** to try again.
+
+The key is set on the table in the warehouse straight away. A table with no data in the warehouse yet records the key and applies it when the table is created. PlaidCloud keeps the key when it re-creates or copies the table, including when you copy a project. On Snowflake it also keeps the key when you restore the table to an earlier version or switch its branch. A key column the new table no longer has is left out.
+
+Over REST, `PUT /rest/v1/analyze/table/cluster-by` takes `project_id`, `table_id` and `keys`, and an empty `keys` list removes the key; it needs `analyze.table.write`. Creating a table over REST takes `cluster_by`. An AI agent sets the key with `cluster_by` on `table_upsert`, which creates the table with the key or changes it on an existing table. A view is refused.
+
 ## Duplicate a Table
 
 
