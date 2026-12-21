@@ -56,6 +56,7 @@ Excel은 열이 많은 테이블에서 가장 느립니다. 필요하지 않은 
 | `#NAME?` | Excel이 함수를 인식하지 못합니다. PlaidXL이 설치되어 있는지(리본에 **PlaidCloud** 탭이 있는지) 확인하고, [함수 목록](/ko/reference/cli/plaidxl/functions/)과 철자를 대조하십시오. |
 | `PLAIDXL` 함수에서 발생한 오류 | 로그인되어 있고 올바른 프로젝트가 선택되어 있는지 확인한 다음, 모든 테이블, 열, 차원, 노드 이름을 PlaidCloud와 대조하십시오. 이름이 정확히 일치해야 합니다. |
 | `CELL`이 필터 열을 찾을 수 없다고 보고함 | `DIMENSION_REPR`의 첫 번째 인수는 차원이 아니라 테이블의 열입니다. 테이블의 열 이름을 정확히 사용하십시오. [값](/ko/reference/cli/plaidxl/functions/#값)을 참조하십시오. |
+| 마우스를 올리면 **Signed out. Sign in again.** 메시지가 표시되는 `#VALUE!` | 작업 창에서 로그인하십시오. 로그인하면 수식이 다시 계산됩니다. [함수 작동 방식](/ko/reference/cli/plaidxl/functions/#함수-작동-방식)을 참조하십시오. |
 | `METRIC` 또는 `METRIC_BREAKDOWN`의 `#VALUE!` | 셀 위에 마우스를 올려 사유를 확인하십시오. [지표 오류](/ko/reference/cli/plaidxl/functions/#지표-오류)를 참조하십시오. |
 | 지표의 `#VALUE!`: **This PlaidCloud workspace can't combine an alternate hierarchy with other members yet. Ask your administrator to update the workspace.** | 지표에서 대체 계층의 멤버와 다른 멤버를 함께 사용하려면 워크스페이스를 업데이트해야 합니다. 관리자에게 문의하십시오. 같은 재계산의 다른 셀은 정상적으로 값을 반환합니다. |
 | `CELL` 또는 `CELLS`의 `#VALUE!` | 셀 위에 마우스를 올려 PlaidCloud가 제공한 사유(알 수 없는 열, 존재하지 않거나 멤버가 없는 노드, 값 계산 문제 등)를 확인하십시오. 이름을 PlaidCloud와 대조하십시오. |
