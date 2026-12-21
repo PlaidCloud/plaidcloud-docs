@@ -32,6 +32,9 @@ Der Assistent hat drei Schritte: **Bereitschaft**, **Eintrag** und **Version & F
 | Verbindungen | Eine Schritteinstellung eine Verbindung, Umgebung, einen Agent oder ein Dokumentenkonto Ihres Workspace nennt. |
 | Tabellenzeilen | Eine Tabelle, deren Zeilen mitgeliefert werden, mehr Zeilen enthält, als geprüft werden können. |
 | Slugs | Eine App, ein Notebook oder Dashboard, das das Paket mitliefert, einen Namen oder Slug hat, der nicht mit einem Buchstaben beginnt. |
+| Dokumentenordner | Eine Schritteinstellung oder Variable den eigenen Dokumentenordner des Projekts als Text enthält. Die Meldung lautet *Keine Schritteinstellung und keine Variable enthält den eigenen Dokumentenordner des Projekts als Text: Schreiben Sie jeden Pfad als `{doc_root}` und den Pfad, damit eine Installation ihren eigenen Ordner liest.* |
+| Andere Projekte | Eine Variable die ID eines anderen Projekts enthält und die Anforderungen oder die Einrichtung der App sie nicht deklarieren. Die Meldung lautet *Keine Variable enthält die ID eines anderen Projekts, es sei denn, die Anforderungen oder die Einrichtung der App deklarieren sie: Deklarieren Sie die Variable oder leeren Sie sie, damit jede Installation ihre eigene setzt.* |
+| App-Adressen | Eine Schritteinstellung oder Workflow-Variable die Webadresse einer App des Projekts enthält oder eine Projektvariable die Adresse einer App enthält, die das Paket nicht mitliefert. Die Meldung lautet *Keine Schritteinstellung und keine Workflow-Variable enthält die Webadresse einer App, und keine Projektvariable enthält die Adresse einer App, die das Paket nicht mitliefert: Legen Sie die Adresse einer mitgelieferten App in einer Projektvariable ab.* |
 
 Weitere Prüfungen geben nur Hinweise: Workflows mit mehreren Schritten und ohne Kanten, sodass jeder Schritt sofort startet; Schritte, die zu keinem Workflow gehören und die nichts ausführt; Schritte, die ein Dashboard nennen, das das Paket nicht mitliefert und das in einem anderen Workspace eines nennt, das dort nicht existiert; Namen, die dem Namensstandard nicht folgen; Workflows, Tabellen und Ansichten ohne Memo; Tabellen, deren Zone nicht beurteilt werden konnte; Antworten manueller Tabellen, die Ihre Systeme nennen und die eine Installation verwirft; Variablen, die dem Projekt selbst gehören und die das Paket auslässt; und die Objekte, die das Paket auslässt, weil sie Daten außerhalb des Projekts lesen. Kein Paket enthält Zugriffslisten, Datenfreigaben, Zeilenzugriff, die Haltregeln von ERP-Systemen, Panel-Benachrichtigungen und -Zusammenfassungen, Tabellenfilter oder Verbindungen. Die eigene Haltregel eines Schritts wird mitgeliefert.
 
@@ -63,6 +66,19 @@ Wählen Sie **Veröffentlichen** mit der Versionsnummer. Der Assistent zeigt den
 Eine Version wird auf dem Release installiert, auf dem Ihr Workspace beim Veröffentlichen läuft, und auf jedem späteren. Braucht eine Version ein späteres Release, nennen Sie es über REST oder MCP: Senden Sie `requires.tenant_release` mit der Veröffentlichungsanfrage (`POST /rest/v1/analyze/apps/publish/{project_id}`) oder als `requires` beim Tool `app_publish`, zum Beispiel `{"tenant_release": "v6.0.0"}`. Der Wert darf höchstens 64 Zeichen lang sein und muss ein Release wie `v6.0.0` benennen. Ein Wert, der kein Release benennt, wird mit einem 422 `tenant_release_unreadable` abgelehnt, ein längerer ebenfalls.
 
 Ein Workspace, der ein früheres Release ausführt, kann diese Version nicht installieren oder darauf aktualisieren: Die Release-Prüfung blockiert es, und die App bleibt mit **Erfordert Version** und der Versionsnummer gelistet. Siehe [Was eine Installation blockiert](/de/guides/projects/app-catalog/#was-eine-installation-blockiert).
+
+## Dokumente und Berichtsvorlagen mitliefern
+
+Über REST oder MCP nennt das `post_install` der Veröffentlichungsanfrage (ein Argument des Tools `app_publish`), was eine Installation über die Objekte des Projekts hinaus schreibt.
+
+`post_install.documents` listet Dokumente aus dem Dokumentenordner des Projekts in seinem Standard-Dokumentenkonto auf. Jeder Eintrag ist ein Pfad oder ein Pfad mit einer Rolle, etwa `{"path": "settings.json", "role": "template"}`. Ein bloßer Pfad ist ein `config`-Dokument. Ein Update behandelt die beiden Rollen unterschiedlich:
+
+| Rolle | Wenn eine Version das Dokument ändert |
+|---|---|
+| `config` (Standard) | Das Update überschreibt es nie. Ändert diese Version ein Dokument, das die Installation ebenfalls geändert hat, wird die Kopie der Version daneben als `name.vVERSION.ext` geschrieben, und eine Warnung nennt beide. Ein gelöschtes Dokument wird erneut geschrieben. |
+| `template` | Das Update ersetzt es, wenn die Installation es nicht geändert hat. Hat die Installation es geändert und ändert diese Version es ebenfalls, bleibt die installierte Kopie erhalten, und die Kopie der Version wird daneben geschrieben, wie bei `config`. Eine gelöschte Vorlage wird nicht erneut geschrieben. |
+
+`post_install.report_templates` listet Ordner des `reports`-Git-Repositorys Ihres Workspace auf, die Vorlagen, die [Report-Schritte](/de/reference/workflow-steps/reports/typst-templates/) lesen. Die Veröffentlichung liest jede Datei darunter in das Paket ein, und die Prüfung liest ihren Text zusammen mit den anderen Dateien, die das Paket mitliefert. Ein Wert, der keine Liste von Ordnernamen ist oder einen Pfad nennt, den das Repository nicht aufnehmen kann, wird mit einem 422 `report_templates_invalid` abgelehnt. Die Veröffentlichung stoppt, wenn die Berichtsvorlagen mehr als 200 Dateien oder 5 MB umfassen, was ein Speichervorgang aufnimmt, und warnt vor einem Ordner, der keine Dateien enthält. Was eine Installation und ein Update damit tun, steht unter [Was die Installation bewirkt](/de/guides/projects/app-catalog/#was-die-installation-bewirkt) und [Eine installierte App aktualisieren](/de/guides/projects/app-catalog/#eine-installierte-app-aktualisieren).
 
 ## Eine neue Version veröffentlichen
 

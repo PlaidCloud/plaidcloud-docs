@@ -21,7 +21,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 | 列 | 内容 |
 |---|---|
-| `document_account` | 文档所在的文档账户。 |
+| `document_account` | 文档所在的文档账户。`project-default` 代表项目的默认文档账户，步骤只会查找一次。 |
 | `document_path` | 文档在该账户中的路径。 |
 | `channel` | `email` 或 `account`。留空视为 `email`。 |
 | `target` | 对于 `email`，为要发送到的地址。对于 `account`，为要复制到的文档账户。 |
@@ -44,7 +44,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ### 步骤无法使用的行
 
-没有文档账户、路径或目标的行、渠道不是 `email` 或 `account` 的行、键过长的行，或者对于 `account`，您指定的文件夹列在表中不存在的行，会被标记为 `failed`，步骤会写明前几行此类行并统计其余行：写在警告中，或者在同时有投递失败时写在错误中。再次运行步骤不会改变它们；请修正表。
+没有文档账户、路径或目标的行、渠道不是 `email` 或 `account` 的行、键过长的行、项目没有可用的默认文档账户时文档账户为 `project-default` 的行，或者对于 `account`，您指定的文件夹列在表中不存在的行，会被标记为 `failed`，步骤会写明前几行此类行并统计其余行：写在警告中，或者在同时有投递失败时写在错误中。再次运行步骤不会改变它们；请修正表。
 
 ## 待确认的投递
 

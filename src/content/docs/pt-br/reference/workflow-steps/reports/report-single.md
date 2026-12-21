@@ -40,6 +40,10 @@ Um modelo é desenhado em sua própria pasta privada, portanto não alcança nad
 
 Um arquivo que o modelo pede e que não está no repositório, ou um caminho que nenhum disco pode conter, é um aviso que o nomeia, e um substituto vazio é usado. Consulte [Template Files in Git](/pt-br/reference/workflow-steps/reports/typst-templates/files-in-git/#importações-imagens-e-arquivos-de-dados).
 
+## Cada Execução Substitui o Último PDF
+
+Antes de um relatório ser renderizado, a etapa remove o arquivo que a última execução deixou no mesmo caminho. Um relatório que falha, ou que nunca começa, não deixa um PDF antigo para uma etapa posterior entregar como se fosse desta execução. Um arquivo que não pode ser removido é sobrescrito pelo novo. [Reports Batch](/pt-br/reference/workflow-steps/reports/reports-batch/) faz o mesmo para cada linha.
+
 ## Quando a Execução É Interrompida Antes do Fim
 
 Quando a execução da etapa é interrompida antes de terminar e é interrompida de novo quando é repetida, por exemplo porque ficou sem memória, o erro informa o motivo, como em [Reports Batch](/pt-br/reference/workflow-steps/reports/reports-batch/#quando-uma-linha-falha).

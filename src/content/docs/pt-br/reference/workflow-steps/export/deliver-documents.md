@@ -21,7 +21,7 @@ A guia **Configurações** tem quatro seções.
 
 | Coluna | Contém |
 |---|---|
-| `document_account` | A conta de documentos em que o documento está. |
+| `document_account` | A conta de documentos em que o documento está. `project-default` representa a conta de documentos padrão do projeto, que a etapa procura uma vez. |
 | `document_path` | O caminho do documento nessa conta. |
 | `channel` | `email` ou `account`. Em branco, é `email`. |
 | `target` | Para `email`, o endereço para o qual enviar. Para `account`, a conta de documentos para a qual copiar. |
@@ -44,7 +44,7 @@ Cada linha recebe um `status` na tabela de resultado:
 
 ### Linhas que a etapa não consegue usar
 
-Uma linha sem conta de documentos, caminho ou destino, com um canal diferente de `email` ou `account`, com uma chave longa demais ou, para `account`, com uma coluna de pasta que você nomeou e que a tabela não tem é marcada como `failed`, e a etapa nomeia as primeiras dessas linhas e conta o restante: no aviso dela, ou no erro dela quando uma entrega também falhou. Executar a etapa de novo não as altera; corrija a tabela.
+Uma linha sem conta de documentos, caminho ou destino, com um canal diferente de `email` ou `account`, com uma chave longa demais, com uma conta de documentos `project-default` quando o projeto não tem nenhuma que você possa usar ou, para `account`, com uma coluna de pasta que você nomeou e que a tabela não tem é marcada como `failed`, e a etapa nomeia as primeiras dessas linhas e conta o restante: no aviso dela, ou no erro dela quando uma entrega também falhou. Executar a etapa de novo não as altera; corrija a tabela.
 
 ## Entregas em dúvida
 

@@ -18,6 +18,8 @@ sales = table("sales")
 
 `table(name)` abre uma tabela no projeto da aplicação, que é o projeto a que a aplicação foi [atribuída](/pt-pt/guides/panel-apps/branding/#atribuir-uma-aplicação-a-um-projeto) quando foi publicada. Para ler uma tabela de um projeto diferente, passe-o: `table("sales", project="Finance")`. O projeto pode ser um id, um nome ou um caminho.
 
+Uma tabela que não existe gera um `LookupError`; `table()` nunca cria uma. O mesmo se aplica a um `DataGrid` com o nome de uma tabela.
+
 Um identificador de tabela nunca muda. `filter` devolve um novo identificador, pelo que pode manter o que não tem filtros e derivar várias vistas a partir dele.
 
 ## Filtrar

@@ -41,6 +41,10 @@ Szablon jest renderowany we własnym prywatnym folderze, więc nie sięga poza s
 Plik, o który prosi szablon, a którego nie ma w repozytorium, albo ścieżka, której żaden dysk nie pomieści, jest ostrzeżeniem wskazującym ją, a w jej miejsce używany jest pusty zastępnik. Zobacz [Template Files in Git](/pl/reference/workflow-steps/reports/typst-templates/files-in-git/#importy-obrazy-i-pliki-danych).
 
 
+## Każde uruchomienie zastępuje poprzedni plik PDF
+
+Przed renderowaniem raportu krok usuwa plik, który poprzednie uruchomienie zostawiło pod tym samym adresem. Raport, który się nie powiedzie lub w ogóle się nie rozpocznie, nie zostawia starego pliku PDF, który kolejny krok mógłby dostarczyć jako wynik tego uruchomienia. Plik, którego nie można usunąć, jest nadpisywany nowym. [Reports Batch](/pl/reference/workflow-steps/reports/reports-batch/) robi to samo dla każdego wiersza.
+
 ## Gdy uruchomienie zatrzyma się przed zakończeniem
 
 Gdy uruchomienie kroku zatrzyma się przed zakończeniem i zatrzyma się ponownie przy ponownej próbie, na przykład z powodu braku pamięci, błąd podaje przyczynę, tak jak w [Reports Batch](/pl/reference/workflow-steps/reports/reports-batch/#gdy-wiersz-się-nie-powiedzie).

@@ -32,6 +32,9 @@ Kreator ma trzy kroki: **Gotowość**, **Wystawienie** i **Wersja & udostępnian
 | Połączenia | Ustawienie kroku wskazuje połączenie, środowisko, agenta lub konto dokumentów Twojego obszaru roboczego. |
 | Wiersze tabel | Tabela, której wiersze są dostarczane, zawiera więcej wierszy, niż można sprawdzić. |
 | Slugi | Aplikacja, notebook lub pulpit dostarczane przez pakiet mają nazwę lub slug, który nie zaczyna się od litery. |
+| Folder dokumentów | Ustawienie kroku lub zmienna zawiera własny folder dokumentów projektu jako tekst. Komunikat brzmi *Żadne ustawienie kroku ani zmienna nie zawiera jako tekstu własnego folderu dokumentów projektu: zapisz każdą ścieżkę jako `{doc_root}` i ścieżkę, aby instalacja odczytywała własny folder.* |
+| Pozostałe projekty | Zmienna zawiera identyfikator innego projektu, a wymagania lub konfiguracja aplikacji go nie deklarują. Komunikat brzmi *Żadna zmienna nie zawiera identyfikatora innego projektu, chyba że deklarują go wymagania lub konfiguracja aplikacji: zadeklaruj zmienną lub ją wyczyść, aby każda instalacja ustawiała własną.* |
+| Adresy aplikacji | Ustawienie kroku lub zmienna przepływu pracy zawiera adres internetowy aplikacji projektu albo zmienna projektu zawiera adres aplikacji, której pakiet nie dostarcza. Komunikat brzmi *Żadne ustawienie kroku ani zmienna przepływu pracy nie zawiera adresu internetowego aplikacji, a żadna zmienna projektu nie zawiera adresu aplikacji, której pakiet nie dostarcza: umieść adres dostarczanej aplikacji w zmiennej projektu.* |
 
 Inne sprawdzenia tylko sugerują: przepływy pracy z wieloma krokami i bez krawędzi, więc każdy krok startuje jednocześnie; kroki, które nie należą do żadnego przepływu pracy, więc nic ich nie uruchamia; kroki, które wskazują pulpit niedostarczany przez pakiet, co w innym obszarze roboczym wskazuje pulpit, którego tam nie ma; nazwy, które nie są zgodne ze standardem nazewnictwa; przepływy pracy, tabele i widoki bez notatki; tabele, których strefy nie udało się ocenić; odpowiedzi tabel ręcznych, które wskazują Twoje systemy, a instalacja je pomija; zmienne, które należą do projektu, a pakiet je pomija; oraz obiekty, które pakiet pomija, ponieważ odczytują dane spoza projektu. Żaden pakiet nie zawiera list dostępu, udostępnień danych, dostępu do wierszy, reguł wstrzymania systemów ERP, alertów i zestawień Panel, filtrów tabel ani połączeń. Reguła wstrzymania samego kroku jest zawarta.
 
@@ -63,6 +66,19 @@ Wybierz **Opublikuj** z numerem wersji. Kreator pokazuje postęp, a następnie *
 Wersja instaluje się na wersji PlaidCloud, na której działa Twój obszar roboczy w chwili jej publikacji, oraz na każdej nowszej. Gdy wersja aplikacji wymaga nowszej wersji PlaidCloud, podaj ją przez REST lub MCP: wyślij `requires.tenant_release` z żądaniem publikacji (`POST /rest/v1/analyze/apps/publish/{project_id}`) albo jako `requires` w narzędziu `app_publish`, na przykład `{"tenant_release": "v6.0.0"}`. Wartość ma co najwyżej 64 znaki i musi wskazywać wydanie, takie jak `v6.0.0`. Wartość, która nie wskazuje żadnego wydania, jest odrzucana z błędem 422 `tenant_release_unreadable`, a dłuższa także.
 
 Obszar roboczy, który działa na wcześniejszej wersji, nie może zainstalować tej wersji aplikacji ani zaktualizować do niej: blokuje to sprawdzenie wersji, a aplikacja pozostaje na liście z komunikatem **Wymaga wersji**. Zobacz [Co blokuje instalację](/pl/guides/projects/app-catalog/#co-blokuje-instalację).
+
+## Dostarczanie dokumentów i szablonów raportów
+
+Przez REST lub MCP `post_install` żądania publikacji (argument narzędzia `app_publish`) wskazuje, co instalacja zapisuje poza obiektami projektu.
+
+`post_install.documents` wymienia dokumenty z folderu dokumentów projektu, na jego domyślnym koncie dokumentów. Każdy wpis to ścieżka albo ścieżka z rolą, na przykład `{"path": "settings.json", "role": "template"}`. Sama ścieżka oznacza dokument `config`. Aktualizacja traktuje obie role inaczej:
+
+| Rola | Gdy wersja zmienia dokument |
+|---|---|
+| `config` (domyślna) | Aktualizacja nigdy go nie nadpisuje. Gdy ta wersja zmienia dokument, który zmieniła też instalacja, kopia wersji jest zapisywana obok jako `name.vVERSION.ext`, a ostrzeżenie wymienia obie. Dokument, który usunięto, jest zapisywany ponownie. |
+| `template` | Aktualizacja zastępuje go, gdy instalacja go nie zmieniła. Gdy instalacja go zmieniła i ta wersja też go zmienia, zainstalowana kopia jest zachowana, a kopia wersji jest zapisywana obok, tak jak dla `config`. Szablon, który usunięto, nie jest zapisywany ponownie. |
+
+`post_install.report_templates` wymienia foldery repozytorium Git `reports` Twojego obszaru roboczego, czyli szablony, które odczytują [kroki raportów](/pl/reference/workflow-steps/reports/typst-templates/). Publikacja odczytuje każdy plik pod nimi do pakietu, a skanowanie odczytuje ich tekst razem z innymi plikami, które dostarcza pakiet. Wartość, która nie jest listą nazw folderów albo wskazuje ścieżkę, której repozytorium nie może pomieścić, jest odrzucana z błędem 422 `report_templates_invalid`. Publikacja zatrzymuje się, gdy szablony raportów to więcej niż 200 plików lub 5 MB, czyli tyle, ile mieści jeden zapis, i ostrzega o folderze, który nie zawiera plików. To, co instalacja i aktualizacja z nimi robią, opisano w [Co robi instalacja](/pl/guides/projects/app-catalog/#co-robi-instalacja) i [Aktualizowanie zainstalowanej aplikacji](/pl/guides/projects/app-catalog/#aktualizowanie-zainstalowanej-aplikacji).
 
 ## Publikowanie nowej wersji
 

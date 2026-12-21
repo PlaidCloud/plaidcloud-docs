@@ -18,6 +18,8 @@ sales = table("sales")
 
 `table(name)` 打开应用所在项目中的表，该项目即应用发布时[分配到的项目](/zh-cn/guides/panel-apps/branding/#将应用分配到项目)。若要读取其他项目中的表，请传入该项目：`table("sales", project="Finance")`。项目可以是 id、名称或路径。
 
+不存在的表会引发 `LookupError`；`table()` 绝不会创建表。给定表名的 `DataGrid` 也是如此。
+
 表句柄永远不会改变。`filter` 会返回新的句柄，因此您可以保留未筛选的句柄，并从中派生多个视图。
 
 ## 筛选

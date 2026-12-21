@@ -21,7 +21,7 @@ Karta **Ustawienia** ma cztery sekcje.
 
 | Kolumna | Zawiera |
 |---|---|
-| `document_account` | Konto dokumentów, na którym znajduje się dokument. |
+| `document_account` | Konto dokumentów, na którym znajduje się dokument. `project-default` oznacza domyślne konto dokumentów projektu, które krok wyszukuje raz. |
 | `document_path` | Ścieżka dokumentu na tym koncie. |
 | `channel` | `email` lub `account`. Puste oznacza `email`. |
 | `target` | Dla `email` adres, na który wysłać. Dla `account` konto dokumentów, do którego skopiować. |
@@ -44,7 +44,7 @@ Każdy wiersz dostaje w tabeli wyników `status`:
 
 ### Wiersze, których krok nie może użyć
 
-Wiersz bez konta dokumentów, ścieżki lub celu, z kanałem innym niż `email` lub `account`, ze zbyt długim kluczem albo, dla `account`, z kolumną folderu, którą wskazano, a której tabela nie ma, jest oznaczany jako `failed`, a krok podaje kilka pierwszych takich wierszy i liczbę pozostałych: w ostrzeżeniu lub w błędzie, gdy nie powiodło się także dostarczenie. Ponowne uruchomienie kroku ich nie zmienia; popraw tabelę.
+Wiersz bez konta dokumentów, ścieżki lub celu, z kanałem innym niż `email` lub `account`, ze zbyt długim kluczem, z kontem dokumentów `project-default`, gdy projekt nie ma żadnego, którego możesz użyć, albo, dla `account`, z kolumną folderu, którą wskazano, a której tabela nie ma, jest oznaczany jako `failed`, a krok podaje kilka pierwszych takich wierszy i liczbę pozostałych: w ostrzeżeniu lub w błędzie, gdy nie powiodło się także dostarczenie. Ponowne uruchomienie kroku ich nie zmienia; popraw tabelę.
 
 ## Dostarczenia w niepewnym stanie
 

@@ -21,7 +21,7 @@ L'onglet **Paramètres** comporte quatre sections.
 
 | Colonne | Contient |
 |---|---|
-| `document_account` | Le compte de documents où se trouve le document. |
+| `document_account` | Le compte de documents où se trouve le document. `project-default` désigne le compte de documents par défaut du projet, que l'étape recherche une seule fois. |
 | `document_path` | Le chemin du document dans ce compte. |
 | `channel` | `email` ou `account`. Vide équivaut à `email`. |
 | `target` | Pour `email`, l'adresse à laquelle envoyer. Pour `account`, le compte de documents dans lequel copier. |
@@ -44,7 +44,7 @@ Chaque ligne reçoit un `status` dans la table de résultats :
 
 ### Lignes que l'étape ne peut pas utiliser
 
-Une ligne sans compte de documents, sans chemin ou sans cible, avec un canal autre que `email` ou `account`, avec une clé trop longue ou, pour `account`, avec une colonne de dossier que vous avez nommée mais que la table n'a pas, est marquée `failed`, et l'étape nomme les premières de ces lignes et compte les autres : dans son avertissement, ou dans son erreur lorsqu'une livraison a aussi échoué. Relancer l'étape ne les change pas ; corrigez la table.
+Une ligne sans compte de documents, sans chemin ou sans cible, avec un canal autre que `email` ou `account`, avec une clé trop longue, avec un compte de documents `project-default` lorsque le projet n'en a aucun que vous puissiez utiliser ou, pour `account`, avec une colonne de dossier que vous avez nommée mais que la table n'a pas, est marquée `failed`, et l'étape nomme les premières de ces lignes et compte les autres : dans son avertissement, ou dans son erreur lorsqu'une livraison a aussi échoué. Relancer l'étape ne les change pas ; corrigez la table.
 
 ## Livraisons en suspens
 

@@ -40,6 +40,10 @@ Una plantilla se genera en su propia carpeta privada, por lo que no puede llegar
 
 Un archivo que la plantilla pide y que no está en el repositorio, o una ruta que ningún disco puede contener, es una advertencia que lo nombra, y se usa un sustituto vacío. Consulte [Template Files in Git](/es/reference/workflow-steps/reports/typst-templates/files-in-git/#importaciones-imágenes-y-archivos-de-datos).
 
+## Cada ejecución reemplaza el último PDF
+
+Antes de generar un informe, el paso elimina el archivo que la última ejecución dejó en la misma ruta. Un informe que falla, o que nunca se inicia, no deja un PDF antiguo que un paso posterior entregue como el de esta ejecución. Un archivo que no se puede eliminar lo sobrescribe el nuevo. [Reports Batch](/es/reference/workflow-steps/reports/reports-batch/) hace lo mismo con cada fila.
+
 ## Cuando la ejecución se detiene antes de tiempo
 
 Cuando la ejecución del paso se detiene antes de terminar y vuelve a detenerse al reintentarla, por ejemplo porque se quedó sin memoria, el error indica el motivo, como en [Reports Batch](/es/reference/workflow-steps/reports/reports-batch/#cuando-falla-una-fila).

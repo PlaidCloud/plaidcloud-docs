@@ -21,7 +21,7 @@ La pestaña **Configuración** tiene cuatro secciones.
 
 | Columna | Contiene |
 |---|---|
-| `document_account` | La cuenta de documentos en la que está el documento. |
+| `document_account` | La cuenta de documentos en la que está el documento. `project-default` representa la cuenta de documentos predeterminada del proyecto, que el paso busca una sola vez. |
 | `document_path` | La ruta del documento en esa cuenta. |
 | `channel` | `email` o `account`. En blanco equivale a `email`. |
 | `target` | Para `email`, la dirección a la que se envía. Para `account`, la cuenta de documentos en la que se copia. |
@@ -44,7 +44,7 @@ Cada fila recibe un `status` en la tabla de resultados:
 
 ### Filas que el paso no puede usar
 
-Una fila sin cuenta de documentos, ruta o destino, con un canal distinto de `email` o `account`, con una clave demasiado larga o, para `account`, con una columna de carpeta que usted nombró y que la tabla no tiene, se marca como `failed`, y el paso nombra las primeras filas de este tipo y cuenta el resto: en su advertencia, o en su error cuando además falló una entrega. Ejecutar el paso de nuevo no las cambia; corrija la tabla.
+Una fila sin cuenta de documentos, ruta o destino, con un canal distinto de `email` o `account`, con una clave demasiado larga, con una cuenta de documentos `project-default` cuando el proyecto no tiene ninguna que usted pueda usar o, para `account`, con una columna de carpeta que usted nombró y que la tabla no tiene, se marca como `failed`, y el paso nombra las primeras filas de este tipo y cuenta el resto: en su advertencia, o en su error cuando además falló una entrega. Ejecutar el paso de nuevo no las cambia; corrija la tabla.
 
 ## Entregas en duda
 

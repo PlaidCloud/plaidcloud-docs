@@ -40,6 +40,10 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 템플릿이 요청한 파일이 저장소에 없거나 디스크에 둘 수 없는 경로이면 해당 경로를 명시한 경고가 표시되고 빈 대체 항목이 사용됩니다. [Template Files in Git](/ko/reference/workflow-steps/reports/typst-templates/files-in-git/#가져오기-이미지-데이터-파일)을 참고하십시오.
 
+## 각 실행은 이전 PDF를 대체합니다
+
+보고서를 렌더링하기 전에 단계는 지난 실행이 같은 경로에 남긴 파일을 제거합니다. 실패했거나 시작되지 않은 보고서는 이후 단계가 이번 실행의 결과로 전달할 이전 PDF를 남기지 않습니다. 제거할 수 없는 파일은 새 파일로 덮어씁니다. [Reports Batch](/ko/reference/workflow-steps/reports/reports-batch/)도 행마다 같은 작업을 합니다.
+
 ## 실행이 일찍 중단될 때
 
 단계의 실행이 끝나기 전에 중단되고 다시 시도해도 다시 중단되면(예: 메모리 부족), [Reports Batch](/ko/reference/workflow-steps/reports/reports-batch/#행이-실패할-때)와 마찬가지로 오류가 그 사유를 알려 줍니다.

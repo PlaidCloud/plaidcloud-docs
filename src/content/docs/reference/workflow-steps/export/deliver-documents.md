@@ -20,7 +20,7 @@ The **Settings** tab has four sections.
 
 | Column | Holds |
 |---|---|
-| `document_account` | The document account the document is in. |
+| `document_account` | The document account the document is in. `project-default` stands for the project's default document account, which the step looks up once. |
 | `document_path` | The document's path in that account. |
 | `channel` | `email` or `account`. Blank is `email`. |
 | `target` | For `email`, the address to send to. For `account`, the document account to copy into. |
@@ -43,7 +43,7 @@ Each row gets a `status` in the result table:
 
 ### Rows the Step Can't Use
 
-A row with no document account, path or target, a channel other than `email` or `account`, a key that is too long, or, for `account`, a folder column you named that the table lacks is marked `failed`, and the step names the first few such rows and counts the rest: in its warning, or in its error when a delivery also failed. Running the step again doesn't change them; fix the table.
+A row with no document account, path or target, a channel other than `email` or `account`, a key that is too long, a `project-default` document account when the project has none you can use, or, for `account`, a folder column you named that the table lacks is marked `failed`, and the step names the first few such rows and counts the rest: in its warning, or in its error when a delivery also failed. Running the step again doesn't change them; fix the table.
 
 ## Deliveries in Doubt
 

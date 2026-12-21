@@ -45,6 +45,8 @@ Une ligne dont le rapport échoue n'empêche pas les autres lignes de produire l
 
 Lorsqu'une partie de l'exécution s'arrête avant la fin et s'arrête de nouveau lors d'une nouvelle tentative, par exemple parce qu'elle a manqué de mémoire ou n'a pas pu démarrer, l'erreur en donne la raison, avec la limite de mémoire en cas de manque de mémoire. Elle indique aussi combien de lignes cette partie de l'exécution produisait et donne jusqu'aux trois premiers de leurs numéros de ligne. Certaines de ces lignes peuvent déjà avoir leur PDF.
 
+Avant le rendu du rapport d'une ligne, l'étape supprime le fichier que la dernière exécution de cette ligne a laissé au même chemin, de sorte qu'une ligne qui échoue ne laisse aucun ancien PDF qu'une étape ultérieure livrerait comme celui de cette exécution. Voir [Chaque exécution remplace le dernier PDF](/fr/reference/workflow-steps/reports/report-single/#chaque-exécution-remplace-le-dernier-pdf).
+
 
 ## Exemples
 

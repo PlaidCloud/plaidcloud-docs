@@ -21,7 +21,7 @@ O separador **Definições** tem quatro secções.
 
 | Coluna | Contém |
 |---|---|
-| `document_account` | A conta de documentos em que o documento se encontra. |
+| `document_account` | A conta de documentos em que o documento se encontra. `project-default` representa a conta de documentos predefinida do projeto, que o passo procura uma única vez. |
 | `document_path` | O caminho do documento nessa conta. |
 | `channel` | `email` ou `account`. Em branco equivale a `email`. |
 | `target` | Em `email`, o endereço para onde enviar. Em `account`, a conta de documentos para onde copiar. |
@@ -44,7 +44,7 @@ Cada linha recebe um `status` na tabela de resultados:
 
 ### Linhas que o passo não pode utilizar
 
-Uma linha sem conta de documentos, caminho ou destino, com um canal diferente de `email` ou `account`, com uma chave demasiado longa ou, em `account`, com uma coluna de pasta que indicou e que a tabela não tem, é marcada como `failed`, e o passo indica as primeiras linhas desse tipo e conta as restantes: no seu aviso, ou no seu erro quando uma entrega também falhou. Executar o passo novamente não as altera; corrija a tabela.
+Uma linha sem conta de documentos, caminho ou destino, com um canal diferente de `email` ou `account`, com uma chave demasiado longa, com uma conta de documentos `project-default` quando o projeto não tem nenhuma que possa utilizar ou, em `account`, com uma coluna de pasta que indicou e que a tabela não tem, é marcada como `failed`, e o passo indica as primeiras linhas desse tipo e conta as restantes: no seu aviso, ou no seu erro quando uma entrega também falhou. Executar o passo novamente não as altera; corrija a tabela.
 
 ## Entregas em dúvida
 

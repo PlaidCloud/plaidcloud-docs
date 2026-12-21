@@ -22,6 +22,8 @@ conn = PlaidConnection(project_id="<your-project-id>")
 
 To cała konfiguracja. **Nie** podajesz tokenu, nazwy użytkownika ani hasła — połączenie automatycznie uwierzytelnia się jako zalogowany przeglądający. Identyfikator projektu znajdziesz w adresie URL projektu lub na jego stronie ustawień.
 
+Połączenie utworzone bez `verify_ssl` sprawdza certyfikat TLS Twojego obszaru roboczego. Adres wewnątrz klastra, który PlaidCloud ustawia dla wdrożonej aplikacji, nie używa TLS, więc nie ma to na niego wpływu. Aby wyłączyć sprawdzanie, zobacz [Sprawdzanie certyfikatów](/pl/reference/cli/jupyter/oauth-setup/#sprawdzanie-certyfikatów).
+
 > **Nadaj aplikacji projekt.** Aplikacja opublikowana z projektem wybranym w polu **Projekt** domyślnie odczytuje ten projekt, a [Data API](/pl/guides/panel-apps/data-api/) używa go dla `table("name")`. W przypadku aplikacji bez projektu przekaż `project_id` do `PlaidConnection`, jak powyżej; samo `PlaidConnection()` nie ma projektu do odczytu.
 
 ### Odczyt tabeli

@@ -32,6 +32,9 @@ El asistente tiene tres pasos: **Preparación**, **Ficha** y **Versión & uso co
 | Conexiones | Una configuración de paso nombra una conexión, un entorno, un agente o una cuenta de documentos de su espacio de trabajo. |
 | Filas de tabla | Una tabla cuyas filas se incluyen contiene más filas de las que se pueden comprobar. |
 | Slugs | Una aplicación, un cuaderno o un panel de control que incluye el paquete tiene un nombre o slug que no empieza con una letra. |
+| Carpeta de documentos | Una configuración de paso o una variable contiene como texto la carpeta de documentos propia del proyecto. El mensaje dice *Ningún ajuste de paso ni variable contiene como texto la carpeta de documentos del propio proyecto: escriba cada ruta como `{doc_root}` y la ruta, para que una instalación lea su propia carpeta.* |
+| Otros proyectos | Una variable contiene el id de otro proyecto y los requisitos o la configuración de la aplicación no lo declaran. El mensaje dice *Ninguna variable contiene el ID de otro proyecto salvo que los requisitos o la configuración de la aplicación lo declaren: declare la variable o vacíela, para que cada instalación establezca el suyo.* |
+| Direcciones de aplicaciones | Una configuración de paso o una variable de flujo de trabajo contiene la dirección web de una aplicación del proyecto, o una variable de proyecto contiene la dirección de una aplicación que el paquete no incluye. El mensaje dice *Ningún ajuste de paso ni variable de workflow contiene la dirección web de una aplicación, y ninguna variable de proyecto contiene la dirección de una aplicación que el paquete no incluye: ponga la dirección de una aplicación incluida en una variable de proyecto.* |
 
 Otras comprobaciones solo sugieren: flujos de trabajo con varios pasos y sin aristas, por lo que todos los pasos empiezan a la vez; pasos que no pertenecen a ningún flujo de trabajo, que nada ejecuta; pasos que nombran un panel de control que el paquete no incluye, que en otro espacio de trabajo nombra uno que no existe; nombres que no siguen el estándar de nomenclatura; flujos de trabajo, tablas y vistas sin memo; tablas cuya zona no se pudo evaluar; respuestas de tablas manuales que nombran sus sistemas, las cuales una instalación elimina; variables que son propias del proyecto, las cuales el paquete deja fuera; y los objetos que el paquete deja fuera porque leen datos fuera del proyecto. Ningún paquete incluye listas de acceso, recursos compartidos de datos, acceso a filas, las reglas de retención de los sistemas ERP, alertas y resúmenes de Panel, filtros de tabla ni conexiones. Sí se incluye la regla de retención propia de un paso.
 
@@ -63,6 +66,19 @@ Seleccione **Publicar** con el número de versión. El asistente muestra el prog
 Una versión se instala en la versión que ejecuta su espacio de trabajo cuando la publica, y en cualquiera posterior. Cuando una versión necesita una versión posterior a esa, indíquela desde REST o MCP: envíe `requires.tenant_release` con la solicitud de publicación (`POST /rest/v1/analyze/apps/publish/{project_id}`), o como `requires` en la herramienta `app_publish`, por ejemplo `{"tenant_release": "v6.0.0"}`. El valor tiene como máximo 64 caracteres y debe nombrar una versión como `v6.0.0`. Uno que no nombre ninguna versión se rechaza con un 422 `tenant_release_unreadable`, y uno más largo también se rechaza.
 
 Un espacio de trabajo que ejecuta una versión anterior no puede instalar esa versión ni actualizar a ella: la comprobación de versión lo bloquea, y la aplicación sigue en la lista con **Requiere la versión**. Consulte [Qué bloquea una instalación](/es/guides/projects/app-catalog/#qué-bloquea-una-instalación).
+
+## Incluir documentos y plantillas de informe
+
+Mediante REST o MCP, el `post_install` de la solicitud de publicación (un argumento de la herramienta `app_publish`) nombra lo que una instalación escribe además de los objetos del proyecto.
+
+`post_install.documents` enumera documentos de la carpeta de documentos del proyecto, en su cuenta de documentos predeterminada. Cada entrada es una ruta, o una ruta con un rol, como `{"path": "settings.json", "role": "template"}`. Una ruta sin rol es un documento `config`. Una actualización trata los dos roles de forma distinta:
+
+| Rol | Cuando una versión cambia el documento |
+|---|---|
+| `config` (el predeterminado) | La actualización nunca lo sobrescribe. Cuando esta versión cambia un documento que la instalación también ha cambiado, la copia de la versión se escribe a su lado como `name.vVERSION.ext`, y una advertencia nombra ambas. Un documento que se eliminó se escribe de nuevo. |
+| `template` | La actualización lo reemplaza cuando la instalación no lo ha modificado. Cuando la instalación lo ha modificado y esta versión también lo modifica, se conserva la copia instalada y la copia de la versión se escribe a su lado, como con `config`. Una plantilla que se eliminó no se escribe de nuevo. |
+
+`post_install.report_templates` enumera carpetas del repositorio Git `reports` de su espacio de trabajo, las plantillas que leen los [pasos de informe](/es/reference/workflow-steps/reports/typst-templates/). Al publicar se lee cada archivo que contienen para incluirlo en el paquete, y la comprobación lee su texto junto con los demás archivos que incluye el paquete. Un valor que no sea una lista de nombres de carpetas, o que nombre una ruta que el repositorio no puede contener, se rechaza con un 422 `report_templates_invalid`. La publicación se detiene cuando las plantillas de informe son más de 200 archivos o 5 MB, lo que cabe en un guardado, y advierte de una carpeta que no contiene archivos. Lo que hacen una instalación y una actualización con ellas está en [Qué hace la instalación](/es/guides/projects/app-catalog/#qué-hace-la-instalación) y en [Actualizar una aplicación instalada](/es/guides/projects/app-catalog/#actualizar-una-aplicación-instalada).
 
 ## Publicar una versión nueva
 

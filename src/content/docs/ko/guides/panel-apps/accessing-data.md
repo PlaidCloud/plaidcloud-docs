@@ -22,6 +22,8 @@ conn = PlaidConnection(project_id="<your-project-id>")
 
 설정은 이것이 전부입니다. 토큰, 사용자 이름 또는 비밀번호를 제공할 필요가 **없습니다**. 연결은 로그인한 사용자로 자동 인증됩니다. 프로젝트의 ID는 프로젝트의 URL이나 설정 페이지에서 확인할 수 있습니다.
 
+`verify_ssl` 없이 만든 연결은 워크스페이스의 TLS 인증서를 검사합니다. PlaidCloud가 배포된 앱에 설정하는 클러스터 내부 주소는 TLS를 사용하지 않으므로 영향을 받지 않습니다. 검사를 끄려면 [인증서 검사](/ko/reference/cli/jupyter/oauth-setup/#인증서-검사)를 참조하십시오.
+
 > **프로젝트를 지정하십시오.** **프로젝트** 선택기에서 프로젝트를 지정하여 게시한 앱은 기본적으로 해당 프로젝트를 읽으며, [Data API](/ko/guides/panel-apps/data-api/)는 `table("name")`에 해당 프로젝트를 사용합니다. 프로젝트가 없는 앱의 경우 위와 같이 `PlaidConnection`에 `project_id`를 전달하십시오. 인수 없는 `PlaidConnection()`에는 읽을 프로젝트가 없습니다.
 
 ### 테이블 읽기

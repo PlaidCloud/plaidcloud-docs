@@ -18,6 +18,8 @@ sales = table("sales")
 
 `table(name)` ouvre une table du projet de l'application, c'est-à-dire le projet auquel l'application a été [affectée](/fr/guides/panel-apps/branding/#affecter-une-application-à-un-projet) lors de sa publication. Pour lire une table d'un autre projet, indiquez-le : `table("sales", project="Finance")`. Le projet peut être un identifiant, un nom ou un chemin.
 
+Une table qui n'existe pas déclenche une `LookupError` ; `table()` n'en crée jamais. Il en va de même pour un `DataGrid` auquel on donne un nom de table.
+
 Un handle de table ne change jamais. `filter` renvoie un nouveau handle : vous pouvez donc conserver celui qui n'est pas filtré et en dériver plusieurs vues.
 
 ## Filter
