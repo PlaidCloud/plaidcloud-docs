@@ -54,7 +54,7 @@ A caixa de diálogo gera um script de configuração a partir dos nomes que esco
 O script também configura o seguinte.
 
 - **Acesso à rede.** O script lista os endereços a partir dos quais o PlaidCloud se liga: o do plano de controlo, `130.211.116.97/32`, e o da sua própria área de trabalho quando for diferente. O script do Snowflake cria uma política de rede que permite apenas esses endereços ao utilizador de serviço. No Databricks, se a sua área de trabalho já impõe listas de acesso por IP, o script inclui a instrução que os permite; adicione-os a qualquer política de rede ou lista de acesso por IP que proteja a sua conta.
-- **As políticas mantêm-se.** No Snowflake, à função são concedidos os privilégios para aplicar políticas e etiquetas de acesso a linhas, de mascaramento, de projeção, de agregação e de junção, pelo que as suas políticas se mantêm quando o PlaidCloud reescreve uma tabela. No Databricks, conceda ao service principal `EXECUTE` em qualquer função de filtro de linhas ou de máscara de colunas que utilize.
+- **As políticas mantêm-se.** No Snowflake, à função são concedidos os privilégios para aplicar políticas e etiquetas de acesso a linhas, de mascaramento, de projeção, de agregação e de junção, pelo que as suas políticas se mantêm quando o PlaidCloud reescreve uma tabela. Algumas destas concessões exigem a edição Enterprise: o script ignora as que a sua edição não suporta ou não reconhece, pelo que também é executado na edição Standard, e um tipo de política ignorado não pode ser utilizado aí. No Databricks, conceda ao service principal `EXECUTE` em qualquer função de filtro de linhas ou de máscara de colunas que utilize.
 - **Custos das execuções.** A função do Snowflake recebe a função de base de dados `SNOWFLAKE.GOVERNANCE_VIEWER`, que permite ao PlaidCloud ler os créditos atribuídos a cada execução e também abrange [Última leitura](/pt-pt/guides/projects/managing-tables-and-views/#última-leitura) e o histórico completo na [página Consultas da janela Lakehouse](/pt-pt/guides/data/lakehouse-window/#o-que-cada-lakehouse-guarda). O Databricks recebe acesso de leitura ao histórico de consultas e aos tamanhos dos warehouses no catálogo `system`.
 - **Última leitura.** No Databricks, o script também concede `USE SCHEMA` em `system.access` e `SELECT` em `system.access.table_lineage`, de que necessita a informação de Última leitura da tabela. Consulte [Custo do warehouse por execução](#custo-do-warehouse-por-execução).
 
@@ -63,7 +63,7 @@ O script também configura o seguinte.
 | Campo | Motor | O que introduzir |
 |---|---|---|
 | Nome | Ambos | Como o PlaidCloud designa o warehouse. Acompanha o endereço, por exemplo `Snowflake — myorg-myaccount`, até que escreva o seu próprio. Se o limpar, o warehouse recebe o nome a partir do seu endereço. |
-| URL da conta | Snowflake | O anfitrião da sua conta, por exemplo `myorg-myaccount.snowflakecomputing.com`. |
+| URL da conta | Snowflake | O anfitrião da sua conta, por exemplo `myorg-myaccount.snowflakecomputing.com`. Um endereço com localizador de conta, como `xy12345.us-east-2.aws.snowflakecomputing.com`, também funciona, e pode colar o URL completo com `https://`. Um `_` no nome da conta é enviado como `-`, tal como o endereço do Snowflake o escreve. |
 | Chave privada | Snowflake | A chave privada (PEM) do utilizador de serviço. Um par de chaves nunca expira. |
 | URL da área de trabalho | Databricks | O anfitrião da sua área de trabalho, por exemplo `adb-1234567890123456.7.azuredatabricks.net`. |
 | Caminho HTTP do SQL warehouse | Databricks | Por exemplo `/sql/1.0/warehouses/abc123def456`. |
@@ -79,7 +79,7 @@ O endereço tem de ser o URL público da sua conta, terminado em `.snowflakecomp
 - **Testar ligação** testa o endereço, o início de sessão e todos os privilégios de que o PlaidCloud necessita, e não guarda nada.
 - **Utilizar como o meu data warehouse** executa a mesma verificação e associa o warehouse. Quando aberto a partir de qualquer local que não seja **Adicionar armazém de dados**, também define o warehouse como predefinido e aguarda enquanto a área de trabalho passa a utilizá-lo. Normalmente demora alguns minutos e pode fechar a janela. Os novos projetos da área de trabalho passam então a utilizar o seu warehouse, e a janela oferece **Executar um exemplo** (consulte [Executar um exemplo](#executar-um-exemplo)). Quando aberto a partir de **Adicionar armazém de dados**, deixa a predefinição inalterada; escolha **Definir como predefinição** em [Gerir data warehouses](#gerir-data-warehouses) quando os novos projetos devem utilizá-lo.
 
-Uma verificação que falhe explica o problema e a solução em linguagem simples. Os privilégios obrigatórios em falta são listados como instruções `GRANT` prontas a executar, cada uma com um botão **Copiar** e uma caixa **Concluído** para assinalar depois de a executar, além de um botão **Copiar tudo** e **Mostrar o script de configuração**. **Copiar para o suporte** copia o texto de erro do próprio warehouse para o suporte do PlaidCloud.
+Uma verificação que falhe explica o problema e a solução em linguagem simples. Os privilégios obrigatórios em falta são listados como instruções `GRANT` prontas a executar, cada uma com um botão **Copiar** e uma caixa **Concluído** para assinalar depois de a executar, além de um botão **Copiar tudo** e **Mostrar o script de configuração**. **Copiar para o suporte** copia o texto de erro do próprio warehouse, sem as credenciais, para o suporte do PlaidCloud.
 
 A verificação lista também, em separado, as concessões em **Recomendado — ativa «Última leitura»**, cada uma com **Copiar**. Permitem que a informação de [Última leitura](/pt-pt/guides/projects/managing-tables-and-views/#última-leitura) da tabela leia o histórico do seu warehouse. Nunca o impedem de utilizar o warehouse: sem elas, este liga-se na mesma e a Última leitura mostra **Read history incomplete**.
 
@@ -94,6 +94,7 @@ A verificação lista também, em separado, as concessões em **Recomendado — 
 | Uma política de rede está a bloquear o PlaidCloud | Permita na política os endereços que o script de configuração lista, como faz o script. |
 | O token ou a chave expirou ou deixou de ser válido | Crie um novo token ou mude para um par de chaves. |
 | O Unity Catalog negou o acesso ao service principal | Conceda `USE CATALOG`, `CREATE SCHEMA` e `USE SCHEMA` no catálogo. |
+| O PlaidCloud não conseguiu ligar-se com estas definições | Verifique o URL da conta, o utilizador e as credenciais e tente novamente. |
 | O PlaidCloud não conseguiu iniciar sessão | Verifique o utilizador ou service principal e a respetiva chave, token ou segredo. |
 | O PlaidCloud não conseguiu aceder ao seu warehouse | Verifique o URL e permita o endereço do PlaidCloud em qualquer política de rede ou lista de acesso por IP. |
 | O PlaidCloud não conseguiu executar a verificação | Isto não é um problema do seu data warehouse. Tente novamente dentro de alguns minutos. |

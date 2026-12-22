@@ -54,7 +54,7 @@ import { Aside } from '@astrojs/starlight/components';
 脚本还会设置以下内容。
 
 - **网络访问。** 脚本会列出 PlaidCloud 发起连接所用的地址：控制平面的 `130.211.116.97/32`，以及您的工作区自己的地址（当它与控制平面不同时）。Snowflake 脚本会创建一个网络策略，仅允许该服务用户使用这些地址。在 Databricks 上，如果您的工作区已强制执行 IP 访问列表，脚本会包含允许这些地址的语句；请将这些地址添加到保护您账户的任何网络策略或 IP 访问列表中。
-- **策略会延续。** 在 Snowflake 上，该角色会被授予应用行访问、掩码、投影、聚合和联接策略及标签的权限，因此 PlaidCloud 重写表时您的策略依然有效。在 Databricks 上，请为服务主体授予您所用的任何行筛选器或列掩码函数的 `EXECUTE` 权限。
+- **策略会延续。** 在 Snowflake 上，该角色会被授予应用行访问、掩码、投影、聚合和联接策略及标签的权限，因此 PlaidCloud 重写表时您的策略依然有效。其中一些授权需要 Enterprise 版：脚本会跳过您的版本不支持或无法识别的授权，因此它也能在 Standard 版上运行，但被跳过的策略类型在该版本上无法使用。在 Databricks 上，请为服务主体授予您所用的任何行筛选器或列掩码函数的 `EXECUTE` 权限。
 - **运行成本。** Snowflake 的角色会获得 `SNOWFLAKE.GOVERNANCE_VIEWER` 数据库角色，使 PlaidCloud 能读取每次运行所归属的额度，同时也涵盖[上次读取](/zh-cn/guides/projects/managing-tables-and-views/#最后读取)以及 [Lakehouse 窗口的“查询”页面](/zh-cn/guides/data/lakehouse-window/#各-lakehouse-保留的内容)上的完整历史记录。Databricks 获得对 `system` 目录中查询历史记录和仓库大小的读取权限。
 - **上次读取。** 在 Databricks 上，脚本还会授予 `system.access` 的 `USE SCHEMA` 权限以及 `system.access.table_lineage` 的 `SELECT` 权限，这是表的“上次读取”信息所需要的。请参阅[每次运行的仓库成本](#每次运行的仓库成本)。
 
@@ -63,7 +63,7 @@ import { Aside } from '@astrojs/starlight/components';
 | 字段 | 引擎 | 填写内容 |
 |---|---|---|
 | 名称 | 两者 | PlaidCloud 对该数据仓库的称呼。它会跟随地址变化，例如 `Snowflake — myorg-myaccount`，直到您输入自己的名称。如果清空，数据仓库会根据其地址获得名称。 |
-| 账户 URL | Snowflake | 您的账户主机，例如 `myorg-myaccount.snowflakecomputing.com`。 |
+| 账户 URL | Snowflake | 您的账户主机，例如 `myorg-myaccount.snowflakecomputing.com`。账户定位符形式的地址（例如 `xy12345.us-east-2.aws.snowflakecomputing.com`）同样可用，也可以粘贴带 `https://` 的完整 URL。账户名称中的 `_` 会作为 `-` 发送，与 Snowflake 地址的写法一致。 |
 | 私钥 | Snowflake | 服务用户的私钥（PEM）。密钥对永不过期。 |
 | 工作区 URL | Databricks | 您的工作区主机，例如 `adb-1234567890123456.7.azuredatabricks.net`。 |
 | SQL 仓库 HTTP 路径 | Databricks | 例如 `/sql/1.0/warehouses/abc123def456`。 |
@@ -79,7 +79,7 @@ import { Aside } from '@astrojs/starlight/components';
 - **测试连接**会测试地址、登录以及 PlaidCloud 所需的每项权限，且不会存储任何内容。
 - **用作我的数据仓库**会运行同样的检查并挂接数据仓库。从**添加 Warehouse**以外的位置打开时，它还会将该数据仓库设为默认，并在工作区切换期间等待。这通常需要几分钟，您可以关闭窗口。之后工作区中的新项目将使用您的数据仓库，窗口还会提供**运行示例**（请参阅[运行示例](#运行示例)）。从**添加 Warehouse**打开时，默认设置保持不变；若希望新项目使用它，请在[管理数据仓库](#管理数据仓库)中选择**设为默认**。
 
-检查失败时，会用通俗的语言说明问题和解决方法。缺少的必要权限会以可直接运行的 `GRANT` 语句列出，每条语句都带有**复制**按钮和一个运行后可勾选的**完成**框，另有**全部复制**按钮和**显示设置脚本**。**复制以供支持人员查看**会复制数据仓库自身的错误文本，供 PlaidCloud 支持人员查看。
+检查失败时，会用通俗的语言说明问题和解决方法。缺少的必要权限会以可直接运行的 `GRANT` 语句列出，每条语句都带有**复制**按钮和一个运行后可勾选的**完成**框，另有**全部复制**按钮和**显示设置脚本**。**复制以供支持人员查看**会复制数据仓库自身的错误文本（已去除凭据），供 PlaidCloud 支持人员查看。
 
 检查还会在 **推荐 — 启用“上次读取”** 下单独列出若干授权，每项都带有**复制**。它们让表的[上次读取](/zh-cn/guides/projects/managing-tables-and-views/#最后读取)信息能够读取您数据仓库的历史记录。它们不会阻止您使用数据仓库：没有它们也能正常连接，只是“上次读取”会显示**读取历史记录不完整**。
 
@@ -94,6 +94,7 @@ import { Aside } from '@astrojs/starlight/components';
 | 网络策略正在阻止 PlaidCloud | 像设置脚本那样，在策略中允许设置脚本所列的地址。 |
 | 令牌或密钥已过期或不再有效 | 创建新令牌，或改用密钥对。 |
 | Unity Catalog 拒绝了服务主体的访问 | 为目录授予 `USE CATALOG`、`CREATE SCHEMA` 和 `USE SCHEMA`。 |
+| PlaidCloud 无法使用这些设置进行连接 | 检查账户 URL、用户和凭据，然后重试。 |
 | PlaidCloud 无法登录 | 检查用户或服务主体及其密钥、令牌或密文。 |
 | PlaidCloud 无法连接到您的数据仓库 | 检查 URL，并在任何网络策略或 IP 访问列表中允许 PlaidCloud 的地址。 |
 | PlaidCloud 无法运行检查 | 这不是您的数据仓库的问题。请几分钟后重试。 |
