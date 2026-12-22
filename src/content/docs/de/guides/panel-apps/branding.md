@@ -44,6 +44,12 @@ Das Logo ist ein Bild aus einem [Dokumentenkonto](/de/guides/documents/) im Work
 
 Das Logo kann eine PNG-, JPEG-, GIF-, WebP- oder SVG-Datei mit bis zu 512 KB sein. Es erscheint auf der rechten Seite der Kopfzeile der App. Das Bild muss direkt in `branding/` oder in einem Ordner darin liegen, und jeder, der das Branding speichert, muss das Konto lesen können.
 
+### Dunkler Modus
+
+Eine App, die im dunklen Design geöffnet wird (`?theme=dark` oder `theme="dark"` in der App), kann ihre eigene Marke haben. Legen Sie `dark_tokens` und `logo_dark` mit `PUT /dashboard/panel/brand` über die REST-API fest. Im dunklen Modus ersetzen die dunklen Farben die passenden hellen, und das dunkle Logo ersetzt das helle. Eine App ohne dunkle Marke verwendet die hellen Farben und das helle Logo.
+
+**Branding bearbeiten** ändert nur die helle Marke. Beim Speichern bleiben die dunklen Farben und das dunkle Logo unverändert.
+
 ### Wann Änderungen erscheinen
 
 Eine App liest ihr Branding, wenn die Sitzung eines Betrachters beginnt. Gespeicherte Änderungen werden beim nächsten Öffnen oder Neuladen der App sichtbar.

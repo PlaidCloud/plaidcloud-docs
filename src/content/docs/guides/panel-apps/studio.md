@@ -123,7 +123,7 @@ Choose **Alerts & Digests** to set up notifications that watch a number in the a
 
 ## List an App in the Gallery
 
-Choose **Gallery…** in Studio. Choose **List in gallery** to list the app as a template anyone who can view its project can create their own app from, or **Take out of gallery** to remove it. The button is available for apps that belong to a project. You need edit access to the project. See [The App Gallery](/guides/panel-apps/gallery/).
+Choose **Gallery…** in Studio, then **List this app…**. Choose **List in gallery** to list the app as a template anyone who can view its project can create their own app from, or, from **Manage listing…**, **Take out of gallery** to remove it. The button is available for apps that belong to a project. You need edit access to the project. See [The App Gallery](/guides/panel-apps/gallery/).
 
 ## Pin to Home
 

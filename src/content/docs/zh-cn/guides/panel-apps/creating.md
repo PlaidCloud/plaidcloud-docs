@@ -35,7 +35,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ### 从应用库开始
 
-选择**新建应用** > **从应用库…**，浏览您的工作区已列出的应用，然后选择**从此创建应用…** 来创建您自己的副本。或者在**新建 Studio 应用**对话框中选择**来自应用库**。请参阅[应用库](/zh-cn/guides/panel-apps/gallery/)，包括如何列出您自己的应用。
+选择**新建应用** > **从应用库…**，浏览您的工作区已列出的应用，然后选择**使用模板…** 来创建您自己的副本。或者在**新建 Studio 应用**对话框中选择**来自应用库**。请参阅[应用库](/zh-cn/guides/panel-apps/gallery/)，包括如何列出您自己的应用。
 
 ## 其他运行时
 

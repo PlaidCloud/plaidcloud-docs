@@ -124,7 +124,7 @@ Escolha **Alertas e resumos** para configurar notificações que acompanham um n
 
 ## Listar um aplicativo na galeria
 
-Escolha **Galeria…** no Studio. Escolha **Listar na galeria** para listar o aplicativo como um modelo a partir do qual qualquer pessoa que possa ver o projeto dele pode criar seu próprio aplicativo, ou **Remover da galeria** para removê-lo. O botão está disponível para aplicativos que pertencem a um projeto. Você precisa de acesso de edição ao projeto. Consulte [A galeria de aplicativos](/pt-br/guides/panel-apps/gallery/).
+Escolha **Galeria…** no Studio e depois **Listar este app…**. Escolha **Listar na galeria** para listar o aplicativo como um modelo a partir do qual qualquer pessoa que possa ver o projeto dele pode criar seu próprio aplicativo, ou, em **Gerenciar listagem…**, **Remover da galeria** para removê-lo. O botão está disponível para aplicativos que pertencem a um projeto. Você precisa de acesso de edição ao projeto. Consulte [A galeria de aplicativos](/pt-br/guides/panel-apps/gallery/).
 
 ## Fixar no Início
 

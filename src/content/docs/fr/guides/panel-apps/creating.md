@@ -35,7 +35,7 @@ Vous pouvez aussi commencer depuis l'onglet **Tables** d'un projet. Sélectionne
 
 ### Partir de la galerie
 
-Choisissez **Nouvelle application** > **Depuis la galerie…** pour parcourir les applications que votre espace de travail a listées, puis **Créer une application à partir de ceci…** pour en faire votre propre copie. Ou choisissez **À partir de la galerie** dans la boîte de dialogue **Nouvelle application Studio**. Voir [La galerie d'applications](/fr/guides/panel-apps/gallery/), y compris pour savoir comment lister votre propre application.
+Choisissez **Nouvelle application** > **Depuis la galerie…** pour parcourir les applications que votre espace de travail a listées, puis **Utiliser le modèle…** pour en faire votre propre copie. Ou choisissez **À partir de la galerie** dans la boîte de dialogue **Nouvelle application Studio**. Voir [La galerie d'applications](/fr/guides/panel-apps/gallery/), y compris pour savoir comment lister votre propre application.
 
 ## Autres environnements d'exécution
 

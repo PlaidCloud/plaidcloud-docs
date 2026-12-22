@@ -35,7 +35,7 @@ También puede empezar en la pestaña **Tablas** de un proyecto. Seleccione una 
 
 ### Comenzar desde la galería
 
-Elija **Nueva aplicación** > **Desde la galería…** para explorar las aplicaciones que su espacio de trabajo ha incluido y luego **Crear aplicación a partir de esto…** para hacer su propia copia. O elija **Desde la galería** en el cuadro de diálogo **Nueva aplicación Studio**. Consulte [La galería de aplicaciones](/es/guides/panel-apps/gallery/), incluido cómo incluir su propia aplicación.
+Elija **Nueva aplicación** > **Desde la galería…** para explorar las aplicaciones que su espacio de trabajo ha incluido y luego **Usar plantilla…** para hacer su propia copia. O elija **Desde la galería** en el cuadro de diálogo **Nueva aplicación Studio**. Consulte [La galería de aplicaciones](/es/guides/panel-apps/gallery/), incluido cómo incluir su propia aplicación.
 
 ## Otros tiempos de ejecución
 

@@ -44,6 +44,12 @@ Logo to obraz z [konta dokumentów](/pl/guides/documents/) w obszarze roboczym p
 
 Logo może być plikiem PNG, JPEG, GIF, WebP lub SVG o rozmiarze do 512 KB. Pojawia się po prawej stronie nagłówka aplikacji. Obraz musi znajdować się bezpośrednio w `branding/` lub w folderze w nim, a każdy, kto zapisuje branding, musi mieć możliwość odczytu konta.
 
+### Tryb ciemny
+
+Aplikacja otwierana w ciemnym motywie (`?theme=dark` lub `theme="dark"` w aplikacji) może mieć własną markę. Ustaw `dark_tokens` i `logo_dark` za pomocą `PUT /dashboard/panel/brand` przez REST API. W trybie ciemnym ciemne kolory zastępują odpowiadające im jasne, a ciemne logo zastępuje jasne. Aplikacja bez ciemnej marki używa jasnych kolorów i jasnego logo.
+
+**Edytuj markę** zmienia tylko jasną markę. Zapisanie jej zachowuje ciemne kolory i logo bez zmian.
+
 ### Kiedy zmiany są widoczne
 
 Aplikacja odczytuje swój branding, gdy rozpoczyna się sesja przeglądającego. Zapisane zmiany są widoczne przy następnym otwarciu lub ponownym wczytaniu aplikacji.

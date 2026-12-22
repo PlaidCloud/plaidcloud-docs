@@ -124,7 +124,7 @@ Elija **Alertas y resúmenes** para configurar notificaciones que vigilen un nú
 
 ## Publicar una aplicación en la galería
 
-Elija **Galería…** en Studio. Elija **Publicar en la galería** para publicar la aplicación como una plantilla a partir de la cual cualquier persona que pueda ver su proyecto pueda crear su propia aplicación, o **Quitar de la galería** para retirarla. El botón está disponible para las aplicaciones que pertenecen a un proyecto. Necesita acceso de edición al proyecto. Consulte [La galería de aplicaciones](/es/guides/panel-apps/gallery/).
+Elija **Galería…** en Studio y después **Publicar esta aplicación…**. Elija **Publicar en la galería** para publicar la aplicación como una plantilla a partir de la cual cualquier persona que pueda ver su proyecto pueda crear su propia aplicación, o, desde **Administrar publicación…**, **Quitar de la galería** para retirarla. El botón está disponible para las aplicaciones que pertenecen a un proyecto. Necesita acceso de edición al proyecto. Consulte [La galería de aplicaciones](/es/guides/panel-apps/gallery/).
 
 ## Anclar a Inicio
 

@@ -44,6 +44,12 @@ O logotipo é uma imagem de uma [conta de documentos](/pt-br/guides/documents/) 
 
 O logotipo pode ser um arquivo PNG, JPEG, GIF, WebP ou SVG de até 512 KB. Ele aparece no lado direito do cabeçalho do aplicativo. A imagem deve estar diretamente em `branding/` ou em uma pasta dentro dela, e quem salvar a identidade visual precisa conseguir ler a conta.
 
+### Modo escuro
+
+Um aplicativo que abre no tema escuro (`?theme=dark` ou `theme="dark"` no aplicativo) pode ter a própria marca. Defina `dark_tokens` e `logo_dark` com `PUT /dashboard/panel/brand` pela API REST. No modo escuro, as cores escuras substituem as cores claras correspondentes, e o logotipo escuro substitui o claro. Um aplicativo sem marca escura usa as cores e o logotipo claros.
+
+**Editar identidade visual** altera somente a marca clara. Ao salvá-la, as cores e o logotipo escuros permanecem como estão.
+
 ### Quando as alterações aparecem
 
 Um aplicativo lê sua identidade visual quando a sessão de um visualizador começa. As alterações salvas aparecem na próxima vez que alguém abrir o aplicativo ou recarregá-lo.

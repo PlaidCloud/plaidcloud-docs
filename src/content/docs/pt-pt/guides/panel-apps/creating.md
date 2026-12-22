@@ -35,7 +35,7 @@ Também pode começar no separador **Tabelas** de um projeto. Selecione uma tabe
 
 ### Começar a partir da galeria
 
-Escolha **Novo app** > **Da galeria…** para navegar pelas aplicações que a sua área de trabalho listou e, depois, **Criar aplicação a partir disto…** para fazer a sua própria cópia. Ou escolha **A partir da galeria** na caixa de diálogo **Nova aplicação Studio**. Consulte [A galeria de aplicações](/pt-pt/guides/panel-apps/gallery/), incluindo como listar a sua própria aplicação.
+Escolha **Novo app** > **Da galeria…** para navegar pelas aplicações que a sua área de trabalho listou e, depois, **Usar modelo…** para fazer a sua própria cópia. Ou escolha **A partir da galeria** na caixa de diálogo **Nova aplicação Studio**. Consulte [A galeria de aplicações](/pt-pt/guides/panel-apps/gallery/), incluindo como listar a sua própria aplicação.
 
 ## Outros tempos de execução
 
