@@ -124,7 +124,7 @@ Choisissez **Alertes et synthèses** pour configurer des notifications qui surve
 
 ## Lister une application dans la galerie
 
-Choisissez **Galerie…** dans Studio. Choisissez **Lister dans la galerie** pour lister l’application comme modèle à partir duquel toute personne pouvant consulter son projet peut créer sa propre application, ou **Retirer de la galerie** pour la retirer. Le bouton est disponible pour les applications qui appartiennent à un projet. Vous devez disposer de l’accès en modification au projet. Consultez [La galerie d’applications](/fr/guides/panel-apps/gallery/).
+Choisissez **Galerie…** dans Studio, puis **Publier cette application…**. Choisissez **Lister dans la galerie** pour lister l’application comme modèle à partir duquel toute personne pouvant consulter son projet peut créer sa propre application, ou, depuis **Gérer la publication…**, **Retirer de la galerie** pour la retirer. Le bouton est disponible pour les applications qui appartiennent à un projet. Vous devez disposer de l’accès en modification au projet. Consultez [La galerie d’applications](/fr/guides/panel-apps/gallery/).
 
 ## Épingler à l’accueil
 

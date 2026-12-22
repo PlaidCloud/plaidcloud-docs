@@ -44,6 +44,12 @@ El logotipo es una imagen de una [cuenta de documentos](/es/guides/documents/) d
 
 El logotipo puede ser un archivo PNG, JPEG, GIF, WebP o SVG de hasta 512 KB. Aparece en el lado derecho del encabezado de la aplicación. La imagen debe estar directamente en `branding/` o en una carpeta dentro de ella, y cualquier persona que guarde la marca debe poder leer la cuenta.
 
+### Modo oscuro
+
+Una aplicación que se abre con el tema oscuro (`?theme=dark`, o `theme="dark"` en la aplicación) puede tener su propia marca. Defina `dark_tokens` y `logo_dark` con `PUT /dashboard/panel/brand` mediante la API REST. En modo oscuro, los colores oscuros reemplazan a los colores claros correspondientes, y el logotipo oscuro reemplaza al claro. Una aplicación sin una marca oscura usa los colores y el logotipo claros.
+
+**Editar marca** cambia solo la marca clara. Al guardarla, los colores y el logotipo oscuros se conservan tal como están.
+
 ### Cuándo aparecen los cambios
 
 Una aplicación lee su marca cuando se inicia la sesión de un visualizador. Los cambios guardados se muestran la próxima vez que alguien abre la aplicación o la vuelve a cargar.

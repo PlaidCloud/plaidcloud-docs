@@ -44,6 +44,12 @@ O logótipo é uma imagem de uma [conta de documentos](/pt-pt/guides/documents/)
 
 O logótipo pode ser um ficheiro PNG, JPEG, GIF, WebP ou SVG até 512 KB. Aparece no lado direito do cabeçalho da aplicação. A imagem tem de estar diretamente em `branding/` ou numa pasta dentro dela, e quem guardar a identidade visual tem de poder ler a conta.
 
+### Modo escuro
+
+Uma aplicação que abre no tema escuro (`?theme=dark`, ou `theme="dark"` na aplicação) pode ter a sua própria identidade visual. Defina `dark_tokens` e `logo_dark` com `PUT /dashboard/panel/brand` através da API REST. No modo escuro, as cores escuras substituem as cores claras correspondentes e o logótipo escuro substitui o claro. Uma aplicação sem identidade visual escura utiliza as cores e o logótipo claros.
+
+**Editar identidade visual** altera apenas a identidade visual clara. Ao guardá-la, as cores e o logótipo escuros mantêm-se como estão.
+
 ### Quando as alterações aparecem
 
 Uma aplicação lê a sua identidade visual quando a sessão de um visualizador começa. As alterações guardadas aparecem na próxima vez que alguém abrir a aplicação ou a recarregar.
