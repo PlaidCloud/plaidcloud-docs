@@ -56,6 +56,7 @@ Excel 处理宽表最慢。请清除不需要的列的复选框，并使用 **�
 | `#NAME?` | Excel 无法识别该函数。请确认已安装 PlaidXL（功能区上有 **PlaidCloud** 选项卡），并对照[函数列表](/zh-cn/reference/cli/plaidxl/functions/)检查拼写。 |
 | `PLAIDXL` 函数返回的错误 | 请确认您已登录并选择了正确的项目，然后对照 PlaidCloud 检查每个表、列、维度和节点的名称，名称必须完全匹配。 |
 | `CELL` 报告找不到筛选列 | `DIMENSION_REPR` 的第一个参数是表的列，而不是维度。请准确使用表的列名。请参阅[值](/zh-cn/reference/cli/plaidxl/functions/#值)。 |
+| `#VALUE!`，悬停时显示 **Signed out. Sign in again.** | 从任务窗格登录；登录后公式会重新计算。请参阅[函数的工作方式](/zh-cn/reference/cli/plaidxl/functions/#函数的工作方式)。 |
 | `METRIC` 或 `METRIC_BREAKDOWN` 返回 `#VALUE!` | 将鼠标悬停在单元格上可查看原因。请参阅[指标错误](/zh-cn/reference/cli/plaidxl/functions/#指标错误)。 |
 | 指标返回 `#VALUE!`：**This PlaidCloud workspace can't combine an alternate hierarchy with other members yet. Ask your administrator to update the workspace.** | 工作区需要更新，指标才能将备用层次结构成员与其他成员混合使用。请联系管理员。同一次重新计算中的其他单元格仍会得到结果。 |
 | `CELL` 或 `CELLS` 返回 `#VALUE!` | 将鼠标悬停在单元格上可查看 PlaidCloud 给出的原因，例如未知的列、不存在或没有成员的节点，或计算值时出现的问题。请对照 PlaidCloud 检查名称。 |
