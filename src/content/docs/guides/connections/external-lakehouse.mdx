@@ -53,7 +53,7 @@ The dialog writes a setup script from the names you choose and updates it as you
 The script also sets up the following.
 
 - **Network access.** The script lists the addresses PlaidCloud connects from: the control plane's, `130.211.116.97/32`, and your workspace's own when it's a different one. The Snowflake script creates a network policy that allows only those addresses for the service user. On Databricks, if your workspace already enforces IP access lists, the script includes the statement that allows them; add them to any network policy or IP access list that protects your account.
-- **Policies carry over.** On Snowflake, the role is granted the privileges to apply row access, masking, projection, aggregation, and join policies and tags, so your policies survive when PlaidCloud rewrites a table. On Databricks, grant the service principal `EXECUTE` on any row-filter or column-mask function you use.
+- **Policies carry over.** On Snowflake, the role is granted the privileges to apply row access, masking, projection, aggregation, and join policies and tags, so your policies survive when PlaidCloud rewrites a table. Some of these grants need Enterprise edition: the script skips any that your edition doesn't support or recognise, so it also runs on Standard edition, and a skipped kind of policy can't be used there. On Databricks, grant the service principal `EXECUTE` on any row-filter or column-mask function you use.
 - **Run costs.** Snowflake's role receives the `SNOWFLAKE.GOVERNANCE_VIEWER` database role, which lets PlaidCloud read the credits each run was attributed and also covers [Last Read](/guides/projects/managing-tables-and-views/#last-read) and the full history on the [Lakehouse window's Queries page](/guides/data/lakehouse-window/#what-each-lakehouse-keeps). Databricks receives read access to query history and warehouse sizes in the `system` catalog.
 - **Last read.** On Databricks, the script also grants `USE SCHEMA` on `system.access` and `SELECT` on `system.access.table_lineage`, which the table Last Read information needs. See [Warehouse Cost per Run](#warehouse-cost-per-run).
 
@@ -62,7 +62,7 @@ The script also sets up the following.
 | Field | Engine | What to enter |
 |---|---|---|
 | Name | Both | What PlaidCloud calls the warehouse. It follows the address, for example `Snowflake — myorg-myaccount`, until you type your own. If you clear it, the warehouse gets the name from its address. |
-| Account URL | Snowflake | Your account host, for example `myorg-myaccount.snowflakecomputing.com`. |
+| Account URL | Snowflake | Your account host, for example `myorg-myaccount.snowflakecomputing.com`. An account-locator address such as `xy12345.us-east-2.aws.snowflakecomputing.com` also works, and you can paste the full URL with `https://`. A `_` in the account name is sent as `-`, as Snowflake's address spells it. |
 | Private key | Snowflake | The service user's private key (PEM). A key pair never expires. |
 | Workspace URL | Databricks | Your workspace host, for example `adb-1234567890123456.7.azuredatabricks.net`. |
 | SQL warehouse HTTP path | Databricks | For example `/sql/1.0/warehouses/abc123def456`. |
@@ -78,7 +78,7 @@ The address must be your account's public URL, ending in `.snowflakecomputing.co
 - **Test connection** tests the address, the sign-in, and every privilege PlaidCloud needs, and stores nothing.
 - **Use as my warehouse** runs the same check and attaches the warehouse. Opened from anywhere other than **Add warehouse**, it also makes the warehouse the default and waits while the workspace switches to it. This usually takes a few minutes and you can close the window. New projects in the workspace then use your warehouse, and the window offers **Run a sample** (see [Run a Sample](#run-a-sample)). Opened from **Add warehouse**, it leaves the default unchanged; choose **Make default** in [Manage Warehouses](#manage-warehouses) when new projects should use it.
 
-A check that fails explains the problem and the fix in plain language. Missing required privileges are listed as ready-to-run `GRANT` statements, each with a **Copy** button and a **Done** box to tick once you've run it, plus a **Copy all** button and **Show the setup script**. **Copy for support** copies the warehouse's own error text for PlaidCloud support.
+A check that fails explains the problem and the fix in plain language. Missing required privileges are listed as ready-to-run `GRANT` statements, each with a **Copy** button and a **Done** box to tick once you've run it, plus a **Copy all** button and **Show the setup script**. **Copy for support** copies the warehouse's own error text, with credentials removed, for PlaidCloud support.
 
 The check also lists, separately, grants under **Recommended — enables Last read**, each with **Copy**. They let the table [Last Read](/guides/projects/managing-tables-and-views/#last-read) information read your warehouse's history. They never stop you from using the warehouse: without them it connects fine and Last read shows **Read history incomplete**.
 
@@ -93,6 +93,7 @@ The check also lists, separately, grants under **Recommended — enables Last re
 | A network policy is blocking PlaidCloud | Allow the addresses the setup script lists in the policy, as the script does. |
 | The token or key has expired or is no longer valid | Create a new token, or switch to a key pair. |
 | Unity Catalog denied the service principal access | Grant `USE CATALOG`, `CREATE SCHEMA`, and `USE SCHEMA` on the catalog. |
+| PlaidCloud couldn't connect with these settings | Check the account URL, user and credentials, then try again. |
 | PlaidCloud couldn't sign in | Check the user or service principal and its key, token, or secret. |
 | PlaidCloud couldn't reach your warehouse | Check the URL, and allow PlaidCloud's address in any network policy or IP access list. |
 | PlaidCloud couldn't run the check | This isn't a problem with your warehouse. Try again in a few minutes. |
