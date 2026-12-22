@@ -56,6 +56,7 @@ Excelは、幅の広いテーブルで最も遅くなります。不要な列の
 | `#NAME?` | Excelが関数を認識していません。PlaidXLがインストールされていること（リボンに **PlaidCloud** タブがあること）を確認し、スペルを[関数の一覧](/ja/reference/cli/plaidxl/functions/)と照らし合わせてください。 |
 | `PLAIDXL` 関数のエラー | サインインしていて、正しいプロジェクトが選択されていることを確認し、テーブル、列、ディメンション、ノードの名前をすべてPlaidCloudと照らし合わせてください。名前は完全に一致している必要があります。 |
 | `CELL` がフィルター列が見つからないと報告する | `DIMENSION_REPR` の最初の引数は、ディメンションではなく、テーブルの列です。テーブルの列名を正確に使用してください。[値](/ja/reference/cli/plaidxl/functions/#値)を参照してください。 |
+| `#VALUE!` と、カーソルを合わせたときの **Signed out. Sign in again.** | タスクペインからサインインします。サインインすると数式が再計算されます。[関数の仕組み](/ja/reference/cli/plaidxl/functions/#関数の仕組み)を参照してください。 |
 | `METRIC` または `METRIC_BREAKDOWN` の `#VALUE!` | セルにカーソルを合わせて理由を確認します。[メトリックのエラー](/ja/reference/cli/plaidxl/functions/#メトリックのエラー)を参照してください。 |
 | メトリックの `#VALUE!`: **This PlaidCloud workspace can't combine an alternate hierarchy with other members yet. Ask your administrator to update the workspace.** | メトリックで代替階層のメンバーと他のメンバーを組み合わせるには、ワークスペースの更新が必要です。管理者に依頼してください。同じ再計算の他のセルは、引き続き結果を返します。 |
 | `CELL` または `CELLS` の `#VALUE!` | セルにカーソルを合わせて、PlaidCloudが示した理由を確認します。たとえば、不明な列、存在しない、またはメンバーのないノード、値の計算上の問題などです。名前をPlaidCloudと照らし合わせてください。 |
