@@ -45,4 +45,4 @@ O Lakehouse v2 baseia-se no [StarRocks](https://www.starrocks.io/) 4.1. Para cad
 
 ## Gerir o Lakehouse
 
-- [Gestão do Lakehouse](./lakehouse-management/) — execute consultas, navegue no catálogo, faça a gestão de armazéns e monitorize a computação
+- [Gestão do Lakehouse](./lakehouse-management/) — execute consultas, navegue no catálogo, faça a gestão de catálogos lakehouse e monitorize a computação

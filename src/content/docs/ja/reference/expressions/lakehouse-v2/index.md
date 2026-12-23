@@ -45,4 +45,4 @@ Lakehouse v2 は [StarRocks](https://www.starrocks.io/) 4.1 をベースに構�
 
 ## Lakehouse の管理
 
-- [Lakehouse の管理](./lakehouse-management/) — クエリの実行、カタログの参照、ウェアハウスの管理、コンピュートの監視を行います
+- [Lakehouse の管理](./lakehouse-management/) — クエリの実行、カタログの参照、Lakehouse カタログの管理、コンピュートの監視を行います

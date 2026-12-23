@@ -44,4 +44,4 @@ Lakehouse v2 is built on [StarRocks](https://www.starrocks.io/) 4.1. For each fu
 
 ## Managing the Lakehouse
 
-- [Lakehouse Management](./lakehouse-management/) — run queries, browse the catalog, manage warehouses, and monitor compute
+- [Lakehouse Management](./lakehouse-management/) — run queries, browse the catalog, manage lakehouse catalogs, and monitor compute
