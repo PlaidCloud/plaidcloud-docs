@@ -13,7 +13,7 @@ Une application Panel serveur ou une application Dash peut avoir une zone de cha
 | L'auteur de l'application | Ajoute la zone de chat à l'application | Le code de l'application |
 | Une personne ayant un accès en modification au projet de l'application | Active Weave pour l'application et choisit ce qu'il peut lire et dans quelle mesure il peut être utilisé | La section **Weave** de la fenêtre de modification de l'application |
 
-Rien n'apparaît tant que les deux étapes ne sont pas faites : une zone de chat dans une application dont la section **Weave** est désactivée indique *Weave isn't enabled for this app.* Weave dans une application s'adresse aux applications Panel serveur et aux applications Dash. Une application uniquement navigateur (WASM) n'a pas de section **Weave**.
+Weave ne répond pas tant que les deux étapes ne sont pas faites : une zone de chat dans une application dont la section **Weave** est désactivée indique *Weave n'est pas activé pour cette application.* Weave dans une application s'adresse aux applications Panel serveur et aux applications Dash. Une application uniquement navigateur (WASM) n'a pas de section **Weave**.
 
 ## Ajouter le chat à une application Panel
 
@@ -61,7 +61,7 @@ app.layout = html.Div([
 
 ## Prendre en compte la nouvelle image de base
 
-Une application obtient `WeaveChat` ou `weave_chat` de son image de base ; une application générée sur une image antérieure doit donc être régénérée sur la nouvelle. Effectuez un push sur la branche de l'application ou choisissez **Régénérer** sur sa ligne. Voir [Utiliser une application Panel](/fr/guides/panel-apps/using/#régénérer-une-application-serveur) et [Utiliser une application Dash](/fr/guides/dash-apps/using/#régénérer-une-application-dash).
+Une application obtient `WeaveChat` ou `weave_chat` de son image de base ; une application générée sur une image antérieure doit donc être régénérée sur la nouvelle. Effectuez un push sur la branche de l'application ou cliquez sur l'icône **Régénérer** de sa ligne. Voir [Utiliser une application Panel](/fr/guides/panel-apps/using/#régénérer-une-application-serveur) et [Utiliser une application Dash](/fr/guides/dash-apps/using/#régénérer-une-application-dash).
 
 ## Indiquer à Weave ce que voit le lecteur
 
@@ -79,7 +79,7 @@ Une valeur est du texte, un nombre, un booléen ou rien. Dans une application Pa
 | Une valeur de texte ou le nom d'un filtre | Les 200 premiers caractères |
 | `filters` | Les 50 premiers filtres |
 | Les valeurs d'un filtre, et `selection` | Les 100 premières de chacun |
-| La vue entière | 8 Ko au maximum. Une vue plus grande est refusée, et le chat indique *This app sent Weave settings it can't read. Tell the app's author.* |
+| La vue entière | 8 Ko au maximum. Une vue plus grande est refusée, et le chat indique *Cette application a envoyé à Weave des paramètres illisibles. Prévenez l'auteur de l'application.* |
 
 Si la fonction qui renvoie la vue lève une erreur, la question est envoyée sans la vue.
 
@@ -90,17 +90,19 @@ Weave est désactivé pour une application tant qu'une personne ayant un accès 
 1. Ouvrez **Applications** et cliquez sur l'icône en forme de **crayon** de la ligne de l'application.
 2. Dans la section **Weave**, cochez **Autoriser les lecteurs à interroger Weave sur cette application**.
 3. Choisissez ce que Weave peut lire et définissez les limites, comme décrit ci-dessous.
-4. Cliquez sur **Enregistrer les paramètres de Weave**. La section indique *Weave settings saved.*
+4. Cliquez sur **Enregistrer les paramètres de Weave**. La section indique *Paramètres de Weave enregistrés.*
 
-La section s'enregistre séparément. **Mettre à jour** ne l'enregistre pas et ne régénère pas l'application pour elle, et **Mettre à jour** refuse avec *The Weave settings have unsaved changes. Save them first.* tant que vous n'avez pas enregistré ou annulé vos modifications.
+La section s'enregistre séparément. **Mettre à jour** ne l'enregistre pas et ne régénère pas l'application pour elle, et **Mettre à jour** refuse avec *Les paramètres Weave contiennent des modifications non enregistrées. Enregistrez-les d'abord.* tant que vous n'avez pas enregistré ou annulé vos modifications.
 
 Pour désactiver Weave, décochez la case et enregistrez. Cela efface aussi les paramètres Weave de l'application.
 
+Déplacer l'application vers un autre projet, avec l'icône en forme de crayon et de règle (Affecter à un projet…) de sa ligne dans **Applications**, désactive aussi Weave et efface ses paramètres. Réactivez-le pour le nouveau projet.
+
 ### Qui peut modifier les paramètres
 
-Seule une personne ayant un accès en modification au projet de l'application peut modifier les paramètres, et seulement tant que le projet n'est ni verrouillé ni dans la corbeille. Les paramètres Weave de l'application ne sont envoyés qu'à cette personne. Pour tous les autres, la section est désactivée et indique *You can't change Weave settings for this app.*
+Seule une personne ayant un accès en modification au projet de l'application peut modifier les paramètres, et seulement tant que le projet n'est ni verrouillé ni dans la corbeille. Les paramètres Weave de l'application ne sont envoyés qu'à cette personne. Pour tous les autres, la case est désactivée et la section indique *Vous ne pouvez pas modifier les paramètres de Weave pour cette application.*
 
-Le verrou de l'application n'affecte pas la section. Une application serveur ou Dash verrouillée s'ouvre en lecture seule depuis son icône en forme de **crayon**, avec *Weave settings are saved separately and the lock does not affect them.*, et ses paramètres Weave peuvent toujours être enregistrés. Voir [Verrouiller une application](/fr/guides/panel-apps/using/#verrouiller-une-application).
+Le verrou de l'application n'affecte pas la section. Une application serveur ou Dash verrouillée s'ouvre en lecture seule depuis son icône en forme de **crayon**, et une personne qui peut modifier ses paramètres Weave peut toujours les enregistrer. Seule cette personne voit *Les paramètres de Weave sont enregistrés séparément et le verrou ne les affecte pas.* Voir [Verrouiller une application](/fr/guides/panel-apps/using/#verrouiller-une-application).
 
 ### Ce que Weave peut lire
 
@@ -113,13 +115,13 @@ Le verrou de l'application n'affecte pas la section. Une application serveur ou 
 
 Chaque liste contient 100 éléments au maximum. Les listes montrent le projet de l'application elle-même : une table, une métrique ou un chemin d'un autre projet ne peut pas être ajouté.
 
-Le périmètre ne fait que restreindre. Chaque lecteur ne voit toujours que ce que son propre accès au projet et la sécurité au niveau des lignes autorisent, et rien ici n'élargit cela. Weave dans une application peut lire et interroger des données, et il ne modifie rien. Une requête qui lit une table hors du périmètre est refusée avec *That table isn't part of this app.*
+Le périmètre ne fait que restreindre. Chaque lecteur ne voit toujours que ce que son propre accès au projet et la sécurité au niveau des lignes autorisent, et rien ici n'élargit cela. Weave dans une application peut lire et interroger des données, et il ne modifie rien. Weave ne peut pas interroger une table hors du périmètre.
 
-Un élément enregistré qui a été supprimé par la suite, ou déplacé hors du projet, n'est plus proposé à Weave. Un élément que vous ne pouvez pas voir à cause de votre propre accès reste dans le périmètre lorsque vous enregistrez, et la section indique combien il y en a (par exemple, *1 saved item you can't see is kept.*).
+Un élément enregistré qui a été supprimé par la suite, ou déplacé hors du projet, n'est plus proposé à Weave. Un élément que vous ne pouvez pas voir à cause de votre propre accès reste dans le périmètre lorsque vous enregistrez, et la section indique combien il y en a (par exemple, *1 élément enregistré que vous ne pouvez pas voir est conservé.*).
 
 ### Questions de départ
 
-**Starter prompts (up to 6)** sont les questions que le chat propose sous forme de boutons : six au maximum, de 120 caractères au plus chacune. **Suggérer à partir des données** remplit les champs vides avec les questions de départ du résumé Data Foundation du projet. Un projet qui n'en a pas indique *This project has no suggested questions.*
+**Questions de départ (jusqu'à 6)** sont les questions que le chat propose sous forme de boutons : six au maximum, de 120 caractères au plus chacune. **Suggérer à partir des données** remplit les champs vides avec les questions de départ du résumé Data Foundation du projet. Un projet qui n'en a pas indique *Ce projet n'a aucune question suggérée.*
 
 ### Limites
 
@@ -130,20 +132,22 @@ Les deux limites sont facultatives, et une limite laissée vide maintient en vig
 | **Questions par lecteur et par heure** | Un nombre entier de 1 à 30. 30 est le maximum de questions que quiconque peut poser à Weave via REST en une heure (l'application mobile pose ses questions de la même façon), si bien que les questions d'un lecteur dans toutes ces voies la partagent. |
 | **Budget mensuel de cette application (USD)** | Un montant positif, au plus égal à la limite d'IA mensuelle de l'espace de travail s'il en a une. Il est compté pour le mois calendaire en UTC. |
 
-Un lecteur qui atteint une limite voit *You've reached the hourly limit for Weave questions in this app. Try again later.* Une application qui a épuisé son budget mensuel indique à ses lecteurs *Weave is paused for this app this month. Contact the app's owner.*
+Un lecteur qui atteint la limite horaire de l'application elle-même voit *Vous avez atteint la limite horaire de questions Weave dans cette application. Réessayez plus tard.* Un lecteur qui atteint la limite partagée de 30 questions par heure voit *Vous avez atteint la limite horaire de questions Weave. Réessayez plus tard.* Une application qui a épuisé son budget mensuel indique à ses lecteurs *Weave est suspendu pour cette application ce mois-ci. Contactez son propriétaire.*
 
 ## Ce que voient les lecteurs
 
-Toute personne qui peut ouvrir l'application peut interroger Weave dedans, c'est-à-dire un membre du projet de l'application. Le chat l'accueille avec l'objectif de l'application et ses questions de départ.
+Toute personne connectée qui est membre du projet de l'application peut interroger Weave dedans. Un visiteur d'une application publique qui n'est pas connecté ne le peut pas. Le chat l'accueille avec l'objectif de l'application et ses questions de départ.
 
-- **Première question.** Weave affiche l'avis sur la façon dont il utilise ses données, avec un bouton **Accepter**. Un lecteur l'accepte une fois pour chaque version de l'avis. Voir [Comment Weave utilise vos données](/fr/guides/ai-assistant/weave-data-use/).
-- **Pendant que Weave travaille.** La zone affiche sa progression et un bouton **Stop waiting**. Weave continue d'exécuter cette question pendant environ 250 secondes au maximum, si bien que la question suivante peut rencontrer *Weave is busy. Try again in a moment.*
-- **La réponse.** Elle liste ses sources et la date de la dernière actualisation des données, et **Show query** affiche chaque requête exécutée par Weave.
-- **Désactivé.** Si un administrateur de l'espace de travail a désactivé le chat Weave dans [Fonctionnalités IA](/fr/guides/ai-assistant/weave-ai-features/), la zone indique *Weave is turned off for this workspace.*
+Les boutons et les messages propres au chat, cités sur cette page, sont en anglais. L'exception est une application Panel, où ils sont en allemand ou en français lorsque la langue du navigateur du lecteur, ou `?lang=de` ou `?lang=fr` dans l'URL de la page, le demande. Le chat d'une application Dash est toujours en anglais.
+
+- **Avant la première question.** À moins qu'il ne l'ait déjà accepté, par exemple dans l'application mobile, le chat affiche l'avis sur la façon dont Weave utilise ses données, avec un bouton **Accepter**. Un lecteur l'accepte une fois pour chaque version de l'avis. Voir [Comment Weave utilise vos données](/fr/guides/ai-assistant/weave-data-use/).
+- **Pendant que Weave travaille.** La zone affiche sa progression et un bouton **Arrêter d'attendre**. Weave continue d'exécuter cette question pendant environ 250 secondes au maximum, si bien que la question suivante peut rencontrer *Weave est occupé. Réessayez dans un instant.*
+- **La réponse.** Elle liste ses sources et la date de la dernière actualisation des données, et **Afficher la requête** affiche chaque requête exécutée par Weave.
+- **Désactivé.** Si un administrateur de l'espace de travail a désactivé le chat Weave dans [Fonctionnalités IA](/fr/guides/ai-assistant/weave-ai-features/), la zone indique *Weave est désactivé pour cet espace de travail.*
 
 ## Voir comment une application est utilisée
 
-Une fois Weave activé, la section **Weave** se termine par une ligne telle que *Last 30 days: 12 questions, 2 declined. This month: $0.84 spent.* Une question refusée est une question que Weave a écartée comme sans rapport avec l'application. La dépense correspond au mois calendaire en UTC, le mois auquel le budget mensuel est limité.
+Une fois Weave activé, la section **Weave** affiche une ligne telle que *30 derniers jours : 12 questions, 2 refusées. Ce mois-ci : 0,84 $ dépensés.* au-dessus de **Enregistrer les paramètres de Weave**. Une question refusée est une question que Weave a écartée comme sans rapport avec l'application. La dépense correspond au mois calendaire en UTC, le mois auquel le budget mensuel est limité.
 
 Le rapport d'activité de l'espace de travail liste chaque question sous **Asked Weave in an app**, avec le nom de l'application. Voir [Get Workspace Usage](/fr/reference/workflow-steps/general/get-workspace-usage/).
 

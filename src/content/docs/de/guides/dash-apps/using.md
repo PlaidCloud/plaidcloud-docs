@@ -26,7 +26,7 @@ Verwenden Sie **Neu erstellen** nach Änderungen an Abhängigkeiten, Aktualisier
 
 Klicken Sie in der Zeile einer App auf das **Schloss**-Symbol, um sie vor versehentlichen Änderungen zu schützen. Solange eine Dash-App gesperrt ist:
 
-- Verweigern **Entfernen** und **Neu erstellen** die Ausführung und melden, dass die App gesperrt ist. **Bearbeiten** öffnet die Einstellungen der App schreibgeschützt, abgesehen von den [Weave-Einstellungen](/de/guides/panel-apps/weave-in-apps/#weave-für-die-app-einschalten), die Sie weiterhin speichern können.
+- Das Minus-Symbol (Löschen) und das Kompilieren-Symbol (Neu erstellen) verweigern die Ausführung und melden, dass die App gesperrt ist. Das **Stift**-Symbol (Bearbeiten) öffnet die Einstellungen der App schreibgeschützt, abgesehen von den [Weave-Einstellungen](/de/guides/panel-apps/weave-in-apps/#weave-für-die-app-einschalten), die Sie weiterhin speichern können.
 - **Ein Push auf den Branch der App erstellt sie nicht neu** – die automatische Neuerstellung wird übersprungen, bis Sie die App entsperren. Pushen Sie nach dem Entsperren erneut (oder verwenden Sie **Neu erstellen**), um die Änderung zu übernehmen.
 - Das Öffnen der App und das Anzeigen ihrer Protokolle funktionieren weiterhin – die Sperre verhindert nur Änderungen, nie die Betrachter.
 

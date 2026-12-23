@@ -26,7 +26,7 @@ Use **Recompilar** después de cambiar dependencias, de actualizar la imagen bas
 
 Haga clic en el icono de **candado** de la fila de una aplicación para protegerla de cambios accidentales. Mientras una aplicación de Dash está bloqueada:
 
-- **Quitar** y **Recompilar** no se ejecutan y le indican que la aplicación está bloqueada. **Editar** abre la configuración de la aplicación en modo de solo lectura, salvo su [configuración de Weave](/es/guides/panel-apps/weave-in-apps/#activar-weave-para-la-aplicación), que aún puede guardar.
+- El icono de menos (Eliminar) y el icono de compilar (Recompilar) no se ejecutan y le indican que la aplicación está bloqueada. El icono de lápiz (Editar) abre la configuración de la aplicación en modo de solo lectura, salvo su [configuración de Weave](/es/guides/panel-apps/weave-in-apps/#activar-weave-para-la-aplicación), que aún puede guardar.
 - **Un push a la rama de la aplicación no la recompila**: la recompilación automática se omite hasta que desbloquee la aplicación. Después de desbloquearla, vuelva a hacer push (o use **Recompilar**) para incorporar el cambio.
 - Abrir la aplicación y consultar sus registros siguen funcionando: el bloqueo solo impide cambios, nunca el acceso de quienes la visualizan.
 

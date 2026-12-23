@@ -13,7 +13,7 @@ Um aplicativo Panel de servidor ou um aplicativo Dash pode ter uma caixa de chat
 | O autor do aplicativo | Adiciona a caixa de chat ao aplicativo | O código do aplicativo |
 | Alguém com acesso de edição ao projeto do aplicativo | Ativa o Weave para o aplicativo e escolhe o que ele pode ler e quanto pode ser usado | A seção **Weave** da janela de edição do aplicativo |
 
-Nada aparece até que as duas etapas sejam concluídas: uma caixa de chat em um aplicativo cuja seção **Weave** está desativada diz *O Weave não está ativado para este aplicativo.* O Weave em um aplicativo é para aplicativos Panel de servidor e aplicativos Dash. Um aplicativo somente de navegador (WASM) não tem a seção **Weave**.
+O Weave não responde até que as duas etapas sejam concluídas: uma caixa de chat em um aplicativo cuja seção **Weave** está desativada diz *Weave isn't enabled for this app.* O Weave em um aplicativo é para aplicativos Panel de servidor e aplicativos Dash. Um aplicativo somente de navegador (WASM) não tem a seção **Weave**.
 
 ## Adicionar o chat a um aplicativo Panel
 
@@ -61,7 +61,7 @@ app.layout = html.Div([
 
 ## Incorporar a nova imagem base
 
-Um aplicativo recebe `WeaveChat` ou `weave_chat` da imagem base dele, portanto um aplicativo compilado em uma imagem anterior precisa ser compilado na nova. Faça um push no branch do aplicativo ou escolha **Recompilar** na linha dele. Consulte [Como usar um aplicativo Panel](/pt-br/guides/panel-apps/using/#como-recompilar-um-aplicativo-de-servidor) e [Como usar um aplicativo Dash](/pt-br/guides/dash-apps/using/#como-recompilar-um-aplicativo-dash).
+Um aplicativo recebe `WeaveChat` ou `weave_chat` da imagem base dele, portanto um aplicativo compilado em uma imagem anterior precisa ser compilado na nova. Faça um push no branch do aplicativo ou clique no ícone **Recompilar** na linha dele. Consulte [Como usar um aplicativo Panel](/pt-br/guides/panel-apps/using/#como-recompilar-um-aplicativo-de-servidor) e [Como usar um aplicativo Dash](/pt-br/guides/dash-apps/using/#como-recompilar-um-aplicativo-dash).
 
 ## Informe ao Weave o que o visualizador vê
 
@@ -79,7 +79,7 @@ Um valor é texto, um número, um booleano ou nada. Em um aplicativo Panel, uma 
 | Um valor de texto ou o nome de um filtro | Os primeiros 200 caracteres |
 | `filters` | Os primeiros 50 filtros |
 | Valores de um filtro e `selection` | Os primeiros 100 de cada |
-| A visão inteira | No máximo 8 KB. Uma visão maior é recusada, e o chat diz *Este aplicativo enviou ao Weave configurações que ele não consegue ler. Avise o autor do aplicativo.* |
+| A visão inteira | No máximo 8 KB. Uma visão maior é recusada, e o chat diz *This app sent Weave settings it can't read. Tell the app's author.* |
 
 Se a função que retorna a visão gerar um erro, a pergunta é enviada sem a visão.
 
@@ -96,11 +96,13 @@ A seção é salva separadamente. **Atualizar** não a salva e não recompila o 
 
 Para desativar o Weave, desmarque a caixa de seleção e salve. Isso também limpa as configurações do Weave do aplicativo.
 
+Mover o aplicativo para outro projeto, com o ícone de lápis e régua (Atribuir ao projeto…) na linha dele em **Aplicativos**, também desativa o Weave e limpa as configurações dele. Ative-o novamente para o novo projeto.
+
 ### Quem pode alterar as configurações
 
-Somente alguém com acesso de edição ao projeto do aplicativo pode alterar as configurações, e somente enquanto o projeto não estiver bloqueado nem na lixeira. As configurações do Weave do aplicativo são enviadas somente a essa pessoa. Para todos os outros, a seção fica desabilitada e diz *Você não pode alterar as configurações do Weave deste aplicativo.*
+Somente alguém com acesso de edição ao projeto do aplicativo pode alterar as configurações, e somente enquanto o projeto não estiver bloqueado nem na lixeira. As configurações do Weave do aplicativo são enviadas somente a essa pessoa. Para todos os outros, a caixa de seleção fica desabilitada e a seção diz *Você não pode alterar as configurações do Weave deste aplicativo.*
 
-O bloqueio do próprio aplicativo não afeta a seção. Um aplicativo de servidor ou Dash bloqueado abre somente para leitura a partir do ícone de **lápis**, com *As configurações do Weave são salvas separadamente e o bloqueio não as afeta.*, e as configurações do Weave dele ainda podem ser salvas. Consulte [Como bloquear um aplicativo](/pt-br/guides/panel-apps/using/#como-bloquear-um-aplicativo).
+O bloqueio do próprio aplicativo não afeta a seção. Um aplicativo de servidor ou Dash bloqueado abre somente para leitura a partir do ícone de **lápis**, e quem pode alterar as configurações do Weave dele ainda pode salvá-las. Somente essa pessoa vê *As configurações do Weave são salvas separadamente e o bloqueio não as afeta.* Consulte [Como bloquear um aplicativo](/pt-br/guides/panel-apps/using/#como-bloquear-um-aplicativo).
 
 ### O que o Weave pode ler
 
@@ -113,13 +115,13 @@ O bloqueio do próprio aplicativo não afeta a seção. Um aplicativo de servido
 
 Cada lista tem no máximo 100 itens. As listas mostram o projeto do próprio aplicativo: uma tabela, métrica ou caminho de outro projeto não pode ser adicionado.
 
-O escopo só restringe. Cada visualizador continua vendo somente o que o próprio acesso ao projeto e a segurança em nível de linha permitem, e nada aqui amplia isso. O Weave em um aplicativo pode ler e consultar dados, e não altera nada. Uma consulta que lê uma tabela fora do escopo é recusada com *Essa tabela não faz parte deste aplicativo.*
+O escopo só restringe. Cada visualizador continua vendo somente o que o próprio acesso ao projeto e a segurança em nível de linha permitem, e nada aqui amplia isso. O Weave em um aplicativo pode ler e consultar dados, e não altera nada. O Weave não pode consultar uma tabela fora do escopo.
 
-Um item salvo que foi excluído depois, ou movido para fora do projeto, deixa de ser oferecido ao Weave. Um item que você não consegue ver por causa do seu próprio acesso permanece no escopo quando você salva, e a seção informa quantos são (por exemplo, *1 item salvo que você não pode ver foi mantido.*).
+Um item salvo que foi excluído depois, ou movido para fora do projeto, deixa de ser oferecido ao Weave. Um item que você não consegue ver por causa do seu próprio acesso permanece no escopo quando você salva, e a seção informa quantos são (por exemplo, *1 item salvo que você não vê foi mantido.*).
 
 ### Prompts iniciais
 
-**Starter prompts (up to 6)** são as perguntas que o chat oferece como botões: até seis, cada uma com no máximo 120 caracteres. **Sugerir a partir dos dados** preenche os campos vazios com as perguntas iniciais do resumo do Data Foundation do projeto. Um projeto sem esse resumo diz *Este projeto não tem perguntas sugeridas.*
+**Perguntas iniciais (até 6)** são as perguntas que o chat oferece como botões: até seis, cada uma com no máximo 120 caracteres. **Sugerir a partir dos dados** preenche os campos vazios com as perguntas iniciais do resumo do Data Foundation do projeto. Um projeto sem esse resumo diz *Este projeto não tem perguntas sugeridas.*
 
 ### Limites
 
@@ -130,20 +132,22 @@ Os dois limites são opcionais, e um limite em branco mantém em vigor os limite
 | **Perguntas por visualizador por hora** | Um número inteiro de 1 a 30. 30 é o máximo que qualquer pessoa pode perguntar ao Weave por REST em uma hora (o aplicativo móvel pergunta da mesma forma), portanto as perguntas de um visualizador em todos eles compartilham esse valor. |
 | **Orçamento mensal deste aplicativo (USD)** | Um valor positivo, no máximo o limite mensal de IA do espaço de trabalho, se ele tiver um. Ele é contado no mês do calendário em UTC. |
 
-Um visualizador que atinge um limite vê *Você atingiu o limite por hora de perguntas ao Weave neste aplicativo. Tente novamente mais tarde.* Um aplicativo que usou todo o orçamento mensal informa aos visualizadores *O Weave está pausado para este aplicativo neste mês. Entre em contato com o proprietário do aplicativo.*
+Um visualizador que atinge o limite por hora do próprio aplicativo vê *You've reached the hourly limit for Weave questions in this app. Try again later.* Um visualizador que atinge o limite compartilhado de 30 perguntas por hora vê *You've reached the hourly limit for Weave questions. Try again later.* Um aplicativo que usou todo o orçamento mensal informa aos visualizadores *Weave is paused for this app this month. Contact the app's owner.*
 
 ## O que os visualizadores veem
 
-Qualquer pessoa que possa abrir o aplicativo pode perguntar ao Weave nele, ou seja, um membro do projeto do aplicativo. O chat os recebe com a finalidade do aplicativo e os prompts iniciais dele.
+Qualquer pessoa conectada que seja membro do projeto do aplicativo pode perguntar ao Weave nele. Um visitante de um aplicativo público que não esteja conectado não pode. O chat os recebe com a finalidade do aplicativo e os prompts iniciais dele.
 
-- **Primeira pergunta.** O Weave mostra o aviso sobre como usa os dados deles, com um botão **Aceitar**. Um visualizador o aceita uma vez para cada versão do aviso. Consulte [Como o Weave usa seus dados](/pt-br/guides/ai-assistant/weave-data-use/).
-- **Enquanto o Weave trabalha.** A caixa mostra o progresso dele e um botão **Stop waiting**. O Weave continua executando essa pergunta por até cerca de 250 segundos, então a pergunta seguinte pode encontrar *O Weave está ocupado. Tente novamente em instantes.*
+Os botões e as mensagens do próprio chat, citados nesta página, estão em inglês. A exceção é um aplicativo Panel, em que ficam em alemão ou francês quando o idioma do navegador do visualizador, ou `?lang=de` ou `?lang=fr` na URL da página, o pede. O chat de um aplicativo Dash está sempre em inglês.
+
+- **Antes da primeira pergunta.** A menos que já o tenham aceitado, por exemplo no aplicativo móvel, o chat mostra o aviso sobre como o Weave usa os dados deles, com um botão **Accept**. Um visualizador o aceita uma vez para cada versão do aviso. Consulte [Como o Weave usa seus dados](/pt-br/guides/ai-assistant/weave-data-use/).
+- **Enquanto o Weave trabalha.** A caixa mostra o progresso dele e um botão **Stop waiting**. O Weave continua executando essa pergunta por até cerca de 250 segundos, então a pergunta seguinte pode encontrar *Weave is busy. Try again in a moment.*
 - **A resposta.** Ela lista as fontes e quando os dados foram atualizados pela última vez, e **Show query** exibe cada consulta que o Weave executou.
-- **Desativado.** Se um administrador do espaço de trabalho desativou o chat do Weave em [Recursos de IA](/pt-br/guides/ai-assistant/weave-ai-features/), a caixa diz *O Weave está desativado para este espaço de trabalho.*
+- **Desativado.** Se um administrador do espaço de trabalho desativou o chat do Weave em [Recursos de IA](/pt-br/guides/ai-assistant/weave-ai-features/), a caixa diz *Weave is turned off for this workspace.*
 
 ## Veja como um aplicativo é usado
 
-Quando o Weave está ativado, a seção **Weave** termina com uma linha como *Últimos 30 dias: 12 perguntas, 2 recusadas. Este mês: US$ 0,84 gastos.* Uma pergunta recusada é aquela que o Weave rejeitou por não ter relação com o aplicativo. O gasto é o do mês do calendário em UTC, o mês ao qual o orçamento mensal é limitado.
+Quando o Weave está ativado, a seção **Weave** mostra uma linha como *Últimos 30 dias: 12 perguntas, 2 recusadas. Este mês: US$ 0,84 gastos.* acima de **Salvar configurações do Weave**. Uma pergunta recusada é aquela que o Weave rejeitou por não ter relação com o aplicativo. O gasto é o do mês do calendário em UTC, o mês ao qual o orçamento mensal é limitado.
 
 O relatório de atividade do espaço de trabalho lista cada pergunta como **Asked Weave in an app**, com o nome do aplicativo. Consulte [Get Workspace Usage](/pt-br/reference/workflow-steps/general/get-workspace-usage/).
 

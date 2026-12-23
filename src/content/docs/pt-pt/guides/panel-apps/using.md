@@ -32,7 +32,7 @@ No caso de uma aplicação [App Runner](/pt-pt/guides/workflows/use-converted-al
 
 Clique no ícone de **cadeado** na linha de uma aplicação para a proteger contra alterações acidentais. Enquanto uma aplicação estiver bloqueada:
 
-- **Remover** e **Recompilar** recusam-se a ser executados e indicam que a aplicação está bloqueada, e o mesmo acontece com **Editar** numa aplicação WASM. **Editar** numa aplicação de servidor bloqueada abre as respetivas definições só para leitura, exceto as respetivas [definições do Weave](/pt-pt/guides/panel-apps/weave-in-apps/#ativar-o-weave-na-aplicação), que pode continuar a guardar.
+- O ícone de menos (Eliminar) e o ícone de compilação (Recompilar) recusam-se a ser executados e indicam que a aplicação está bloqueada, e o mesmo acontece com o ícone de lápis (Editar) numa aplicação WASM. O ícone de lápis numa aplicação de servidor bloqueada abre as respetivas definições só para leitura, exceto as respetivas [definições do Weave](/pt-pt/guides/panel-apps/weave-in-apps/#ativar-o-weave-na-aplicação), que pode continuar a guardar.
 - Um **push para o ramo de uma aplicação de servidor não a recompila** — a recompilação automática é ignorada até desbloquear a aplicação. Não é executada nenhuma compilação para um push ignorado, pelo que nada de novo aparece nos registos de Compilação da aplicação; faça push novamente (ou utilize **Recompilar**) depois de desbloquear para incorporar a alteração.
 - Abrir a aplicação, consultar os respetivos registos e consultar os indicadores de utilização continuam a funcionar — o bloqueio impede apenas alterações, nunca o acesso de quem a visualiza.
 

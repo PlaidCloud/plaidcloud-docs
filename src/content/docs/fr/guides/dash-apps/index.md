@@ -24,7 +24,7 @@ Tout ce qu'obtient une application Panel serveur, une application Dash l'obtient
 Deux choses qu'une application Dash n'a **pas**, par conception, et qui correspondent à ce qui manque aussi à une application Panel :
 
 - **Pas de paramètre de conception/thème.** L'option **Conception** de la boîte de dialogue de publication Panel (FAST ou Par défaut) est propre à Panel : les applications Dash se stylisent entièrement via les composants que vous choisissez (`dash-mantine-components`, CSS personnalisé, etc.), donc le formulaire de publication n'a pas de champ équivalent.
-- **Pas de liste d'accès par application.** L'accès repose sur la barrière SSO de l'espace de travail : toute personne connectée à votre locataire peut ouvrir l'application (ou, si vous activez **Autoriser l'accès public**, n'importe qui). Il n'existe pas de couche ACL distincte par application, quel que soit le type d'application.
+- **Pas de liste d'accès distincte par application.** L'accès suit le projet de l'application : un membre connecté du projet peut ouvrir l'application (ou, si vous activez **Autoriser l'accès public**, n'importe qui). Une application qui n'appartient à aucun projet est ouverte à tout membre connecté de l'espace de travail. Il n'existe pas de couche ACL par application, quel que soit le type d'application.
 
 ## Contrat de l'application
 

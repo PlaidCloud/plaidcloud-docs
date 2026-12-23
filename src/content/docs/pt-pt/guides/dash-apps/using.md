@@ -26,7 +26,7 @@ Utilize **Recompilar** após alterações de dependências, atualizações da im
 
 Clique no ícone de **cadeado** na linha de uma aplicação para a proteger contra alterações acidentais. Enquanto uma aplicação Dash estiver bloqueada:
 
-- **Remover** e **Recompilar** recusam-se a ser executados e indicam que a aplicação está bloqueada. **Editar** abre as definições da aplicação só para leitura, exceto as respetivas [definições do Weave](/pt-pt/guides/panel-apps/weave-in-apps/#ativar-o-weave-na-aplicação), que pode continuar a guardar.
+- O ícone de menos (Eliminar) e o ícone de compilação (Recompilar) recusam-se a ser executados e indicam que a aplicação está bloqueada. O ícone de lápis (Editar) abre as definições da aplicação só para leitura, exceto as respetivas [definições do Weave](/pt-pt/guides/panel-apps/weave-in-apps/#ativar-o-weave-na-aplicação), que pode continuar a guardar.
 - **Um push para o ramo da aplicação não a recompila** — a recompilação automática é ignorada até desbloquear a aplicação. Faça push novamente (ou utilize **Recompilar**) depois de desbloquear para incorporar a alteração.
 - Abrir a aplicação e consultar os respetivos registos continuam a funcionar — o bloqueio impede apenas alterações, nunca o acesso de quem a visualiza.
 

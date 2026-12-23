@@ -13,7 +13,7 @@ Serwerowa aplikacja Panel lub aplikacja Dash może mieć pole czatu Weave. Osoby
 | Autor aplikacji | Dodaje pole czatu do aplikacji | Kod aplikacji |
 | Osoba z dostępem do edycji projektu aplikacji | Włącza Weave dla aplikacji i wybiera, co może odczytywać i w jakim stopniu może być używany | Sekcja **Weave** okna edycji aplikacji |
 
-Nic się nie pojawi, dopóki obie czynności nie zostaną wykonane: pole czatu w aplikacji, której sekcja **Weave** jest wyłączona, informuje: *Weave isn't enabled for this app.* Weave w aplikacji jest przeznaczony dla serwerowych aplikacji Panel i aplikacji Dash. Aplikacja działająca wyłącznie w przeglądarce (WASM) nie ma sekcji **Weave**.
+Weave nie odpowiada, dopóki obie czynności nie zostaną wykonane: pole czatu w aplikacji, której sekcja **Weave** jest wyłączona, informuje: *Weave isn't enabled for this app.* Weave w aplikacji jest przeznaczony dla serwerowych aplikacji Panel i aplikacji Dash. Aplikacja działająca wyłącznie w przeglądarce (WASM) nie ma sekcji **Weave**.
 
 ## Dodawanie czatu do aplikacji Panel
 
@@ -61,7 +61,7 @@ app.layout = html.Div([
 
 ## Przejście na nowy obraz bazowy
 
-Aplikacja otrzymuje `WeaveChat` lub `weave_chat` ze swojego obrazu bazowego, więc aplikacja zbudowana na wcześniejszym obrazie wymaga ponownego zbudowania na nowym. Wypchnij zmianę do gałęzi aplikacji lub wybierz **Zbuduj ponownie** w jej wierszu. Zobacz [Korzystanie z aplikacji Panel](/pl/guides/panel-apps/using/#ponowne-budowanie-aplikacji-serwerowej) i [Korzystanie z aplikacji Dash](/pl/guides/dash-apps/using/#ponowne-budowanie-aplikacji-dash).
+Aplikacja otrzymuje `WeaveChat` lub `weave_chat` ze swojego obrazu bazowego, więc aplikacja zbudowana na wcześniejszym obrazie wymaga ponownego zbudowania na nowym. Wypchnij zmianę do gałęzi aplikacji lub kliknij ikonę **Zbuduj ponownie** w jej wierszu. Zobacz [Korzystanie z aplikacji Panel](/pl/guides/panel-apps/using/#ponowne-budowanie-aplikacji-serwerowej) i [Korzystanie z aplikacji Dash](/pl/guides/dash-apps/using/#ponowne-budowanie-aplikacji-dash).
 
 ## Informowanie Weave, co widzi osoba przeglądająca
 
@@ -90,17 +90,19 @@ Weave jest dla aplikacji wyłączony, dopóki osoba z dostępem do edycji jej pr
 1. Otwórz **Aplikacje** i kliknij ikonę **pencil** w wierszu aplikacji.
 2. W sekcji **Weave** zaznacz **Zezwalaj widzom na zadawanie pytań Weave o tę aplikację**.
 3. Wybierz, co Weave może odczytywać, i ustaw limity, zgodnie z opisem poniżej.
-4. Kliknij **Zapisz ustawienia Weave**. Sekcja informuje: *Weave settings saved.*
+4. Kliknij **Zapisz ustawienia Weave**. Sekcja informuje: *Ustawienia Weave zapisane.*
 
-Sekcja zapisuje się osobno. **Aktualizuj** jej nie zapisuje i nie buduje z jej powodu aplikacji ponownie, a **Aktualizuj** odmawia działania z komunikatem *The Weave settings have unsaved changes. Save them first.*, dopóki nie zapiszesz lub nie cofniesz swoich zmian.
+Sekcja zapisuje się osobno. **Aktualizuj** jej nie zapisuje i nie buduje z jej powodu aplikacji ponownie, a **Aktualizuj** odmawia działania z komunikatem *Ustawienia Weave mają niezapisane zmiany. Najpierw je zapisz.*, dopóki nie zapiszesz lub nie cofniesz swoich zmian.
 
 Aby wyłączyć Weave, wyczyść pole wyboru i zapisz. Czyści to także ustawienia Weave aplikacji.
 
+Przeniesienie aplikacji do innego projektu za pomocą ikony linijki i ołówka (Przypisz do projektu…) w jej wierszu w **Aplikacje** również wyłącza Weave i czyści jego ustawienia. Włącz go ponownie dla nowego projektu.
+
 ### Kto może zmieniać ustawienia
 
-Ustawienia może zmieniać tylko osoba z dostępem do edycji projektu aplikacji, i tylko wtedy, gdy projekt nie jest zablokowany ani w koszu. Ustawienia Weave aplikacji są wysyłane tylko do takiej osoby. Dla pozostałych sekcja jest wyłączona i informuje: *You can't change Weave settings for this app.*
+Ustawienia może zmieniać tylko osoba z dostępem do edycji projektu aplikacji, i tylko wtedy, gdy projekt nie jest zablokowany ani w koszu. Ustawienia Weave aplikacji są wysyłane tylko do takiej osoby. Dla pozostałych pole wyboru jest wyłączone, a sekcja informuje: *Nie możesz zmieniać ustawień Weave dla tej aplikacji.*
 
-Własna blokada aplikacji nie wpływa na sekcję. Zablokowana aplikacja serwerowa lub aplikacja Dash otwiera się tylko do odczytu po kliknięciu ikony **pencil**, z komunikatem *Weave settings are saved separately and the lock does not affect them.*, a jej ustawienia Weave nadal można zapisać. Zobacz [Blokowanie aplikacji](/pl/guides/panel-apps/using/#blokowanie-aplikacji).
+Własna blokada aplikacji nie wpływa na sekcję. Zablokowana aplikacja serwerowa lub aplikacja Dash otwiera się tylko do odczytu po kliknięciu ikony **pencil**, a osoba, która może zmieniać jej ustawienia Weave, nadal może je zapisać. Tylko ta osoba widzi *Ustawienia Weave są zapisywane osobno i blokada ich nie dotyczy.* Zobacz [Blokowanie aplikacji](/pl/guides/panel-apps/using/#blokowanie-aplikacji).
 
 ### Co Weave może odczytywać
 
@@ -113,13 +115,13 @@ Własna blokada aplikacji nie wpływa na sekcję. Zablokowana aplikacja serwerow
 
 Każda lista zawiera najwyżej 100 elementów. Listy pokazują własny projekt aplikacji: nie można dodać tabeli, metryki ani ścieżki z innego projektu.
 
-Zakres tylko zawęża. Każda osoba przeglądająca nadal widzi wyłącznie to, na co pozwalają jej własny dostęp do projektu i zabezpieczenia na poziomie wierszy, a nic tutaj tego nie rozszerza. Weave w aplikacji może odczytywać dane i wykonywać na nich zapytania, a niczego nie zmienia. Zapytanie odczytujące tabelę spoza zakresu jest odrzucane z komunikatem *That table isn't part of this app.*
+Zakres tylko zawęża. Każda osoba przeglądająca nadal widzi wyłącznie to, na co pozwalają jej własny dostęp do projektu i zabezpieczenia na poziomie wierszy, a nic tutaj tego nie rozszerza. Weave w aplikacji może odczytywać dane i wykonywać na nich zapytania, a niczego nie zmienia. Weave nie może wykonywać zapytań na tabeli spoza zakresu.
 
-Zapisany element, który później usunięto lub przeniesiono poza projekt, nie jest już udostępniany Weave. Element, którego nie widzisz z powodu własnego dostępu, pozostaje w zakresie po zapisaniu, a sekcja podaje ich liczbę (na przykład *1 saved item you can't see is kept.*).
+Zapisany element, który później usunięto lub przeniesiono poza projekt, nie jest już udostępniany Weave. Element, którego nie widzisz z powodu własnego dostępu, pozostaje w zakresie po zapisaniu, a sekcja podaje ich liczbę (na przykład *Zachowano 1 zapisany element, którego nie widzisz.*).
 
 ### Podpowiedzi początkowe
 
-**Starter prompts (up to 6)** to pytania, które czat oferuje jako przyciski: do sześciu, każde mające najwyżej 120 znaków. **Zasugeruj na podstawie danych** wypełnia puste pola pytaniami początkowymi z podsumowania Data Foundation projektu. Projekt bez takiego podsumowania informuje: *This project has no suggested questions.*
+**Pytania startowe (do 6)** to pytania, które czat oferuje jako przyciski: do sześciu, każde mające najwyżej 120 znaków. **Zasugeruj na podstawie danych** wypełnia puste pola pytaniami początkowymi z podsumowania Data Foundation projektu. Projekt bez takiego podsumowania informuje: *Ten projekt nie ma sugerowanych pytań.*
 
 ### Limity
 
@@ -130,20 +132,22 @@ Oba limity są opcjonalne, a puste pole pozostawia w mocy własne limity obszaru
 | **Pytania na widza na godzinę** | Liczba całkowita od 1 do 30. 30 to najwięcej, ile ktokolwiek może zadać Weave przez REST w ciągu godziny (aplikacja mobilna pyta w ten sam sposób), więc pytania osoby przeglądającej we wszystkich tych miejscach dzielą ten limit. |
 | **Miesięczny budżet tej aplikacji (USD)** | Kwota dodatnia, najwyżej równa miesięcznemu limitowi AI obszaru roboczego, jeśli go ma. Jest liczony dla miesiąca kalendarzowego w UTC. |
 
-Osoba przeglądająca, która osiągnie limit, widzi komunikat *You've reached the hourly limit for Weave questions in this app. Try again later.* Aplikacja, która wykorzystała miesięczny budżet, informuje swoich odbiorców: *Weave is paused for this app this month. Contact the app's owner.*
+Osoba przeglądająca, która osiągnie własny godzinowy limit aplikacji, widzi komunikat *You've reached the hourly limit for Weave questions in this app. Try again later.* Osoba przeglądająca, która osiągnie wspólny limit 30 pytań na godzinę, widzi komunikat *You've reached the hourly limit for Weave questions. Try again later.* Aplikacja, która wykorzystała miesięczny budżet, informuje swoich odbiorców: *Weave is paused for this app this month. Contact the app's owner.*
 
 ## Co widzą osoby przeglądające
 
-Każdy, kto może otworzyć aplikację, może w niej pytać Weave, czyli członek projektu aplikacji. Czat wita go celem aplikacji i jej podpowiedziami początkowymi.
+Pytać w niej Weave może każdy zalogowany członek projektu aplikacji. Osoba odwiedzająca aplikację publiczną, która nie jest zalogowana, nie może. Czat wita osobę przeglądającą celem aplikacji i jej podpowiedziami początkowymi.
 
-- **Pierwsze pytanie.** Weave pokazuje informację o tym, jak wykorzystuje dane użytkownika, z przyciskiem **Akceptuj**. Osoba przeglądająca akceptuje ją raz dla każdej wersji informacji. Zobacz [Jak Weave wykorzystuje dane użytkownika](/pl/guides/ai-assistant/weave-data-use/).
+Własne przyciski i komunikaty czatu, cytowane na tej stronie, są po angielsku. Wyjątkiem jest aplikacja Panel, w której są po niemiecku lub francusku, gdy o to poprosi język przeglądarki osoby przeglądającej albo `?lang=de` lub `?lang=fr` w adresie URL strony. Czat aplikacji Dash jest zawsze po angielsku.
+
+- **Przed pierwszym pytaniem.** Jeśli osoba przeglądająca nie zaakceptowała jej wcześniej, na przykład w aplikacji mobilnej, czat pokazuje informację o tym, jak Weave wykorzystuje dane użytkownika, z przyciskiem **Accept**. Osoba przeglądająca akceptuje ją raz dla każdej wersji informacji. Zobacz [Jak Weave wykorzystuje dane użytkownika](/pl/guides/ai-assistant/weave-data-use/).
 - **Gdy Weave pracuje.** Pole pokazuje postęp i przycisk **Stop waiting**. Weave kontynuuje to pytanie nawet przez około 250 sekund, więc następne pytanie może spotkać się z komunikatem *Weave is busy. Try again in a moment.*
 - **Odpowiedź.** Zawiera listę źródeł i informację, kiedy dane były ostatnio odświeżane, a **Show query** wyświetla każde zapytanie wykonane przez Weave.
 - **Wyłączone.** Jeśli administrator obszaru roboczego wyłączył czat Weave w [Funkcjach AI](/pl/guides/ai-assistant/weave-ai-features/), pole informuje: *Weave is turned off for this workspace.*
 
 ## Sprawdzanie, jak aplikacja jest używana
 
-Gdy Weave jest włączony, sekcja **Weave** kończy się wierszem w rodzaju *Last 30 days: 12 questions, 2 declined. This month: $0.84 spent.* Odrzucone pytanie to takie, które Weave odrzucił jako niezwiązane z aplikacją. Wydatki dotyczą miesiąca kalendarzowego w UTC, czyli miesiąca, do którego odnosi się miesięczny budżet.
+Gdy Weave jest włączony, sekcja **Weave** pokazuje wiersz w rodzaju *Last 30 days: 12 questions, 2 declined. This month: $0.84 spent.* nad przyciskiem **Zapisz ustawienia Weave**. Odrzucone pytanie to takie, które Weave odrzucił jako niezwiązane z aplikacją. Wydatki dotyczą miesiąca kalendarzowego w UTC, czyli miesiąca, do którego odnosi się miesięczny budżet.
 
 Raport aktywności obszaru roboczego pokazuje każde pytanie jako **Asked Weave in an app**, z nazwą aplikacji. Zobacz [Get Workspace Usage (krok)](/pl/reference/workflow-steps/general/get-workspace-usage/).
 

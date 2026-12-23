@@ -24,7 +24,7 @@ Tudo o que um aplicativo Panel de servidor recebe, um aplicativo Dash também re
 Duas coisas que um aplicativo Dash **não** tem, ambas por projeto e ambas iguais ao que um aplicativo Panel também não tem:
 
 - **Sem configuração de design/tema.** A opção **Design** na caixa de diálogo de publicação do Panel (FAST vs. Padrão) é uma preocupação específica do Panel: os aplicativos Dash definem seu estilo inteiramente pelos componentes que você escolhe (`dash-mantine-components`, CSS personalizado etc.), portanto o formulário de publicação não tem um campo equivalente.
-- **Sem lista de acesso por aplicativo.** O acesso é o portão de SSO do espaço de trabalho: qualquer pessoa conectada ao seu tenant pode abrir o aplicativo (ou, se você ativar **Permitir acesso público**, qualquer pessoa). Não há uma camada separada de ACL por aplicativo para nenhum dos dois tipos de aplicativo.
+- **Sem lista de acesso separada por aplicativo.** O acesso segue o projeto do aplicativo: um membro conectado do projeto pode abrir o aplicativo (ou, se você ativar **Permitir acesso público**, qualquer pessoa). Um aplicativo que não pertence a nenhum projeto fica aberto a qualquer membro conectado do espaço de trabalho. Não há uma camada de ACL por aplicativo para nenhum dos dois tipos de aplicativo.
 
 ## Contrato do aplicativo
 

@@ -25,7 +25,7 @@ Use **Rebuild** after dependency changes, base-image updates, or a transient fai
 
 Click the **lock** icon on an app's row to protect it from accidental changes. While a Dash app is locked:
 
-- **Remove** and **Rebuild** refuse to run and tell you the app is locked. **Edit** opens the app's settings read-only, apart from its [Weave settings](/guides/panel-apps/weave-in-apps/#turn-weave-on-for-the-app), which you can still save.
+- The minus icon (Delete) and the compile icon (Rebuild) refuse to run and tell you the app is locked. The pencil icon (Edit) opens the app's settings read-only, apart from its [Weave settings](/guides/panel-apps/weave-in-apps/#turn-weave-on-for-the-app), which you can still save.
 - **A push to the app's branch does not rebuild it** — the automatic rebuild is skipped until you unlock the app. Push again (or use **Rebuild**) after unlocking to pick the change up.
 - Opening the app and viewing its logs both keep working — the lock only stops changes, never viewers.
 

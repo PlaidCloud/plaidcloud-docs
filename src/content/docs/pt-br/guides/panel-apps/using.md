@@ -32,7 +32,7 @@ Para um aplicativo [App Runner](/pt-br/guides/workflows/use-converted-alteryx-ap
 
 Clique no ícone de **cadeado** na linha de um aplicativo para protegê-lo contra alterações acidentais. Enquanto um aplicativo está bloqueado:
 
-- **Remover** e **Recompilar** não são executados e informam que o aplicativo está bloqueado, e **Editar** também não é executado para um aplicativo WASM. **Editar** em um aplicativo de servidor bloqueado abre as configurações dele somente para leitura, exceto as [configurações do Weave](/pt-br/guides/panel-apps/weave-in-apps/#ativar-o-weave-para-o-aplicativo), que você ainda pode salvar.
+- O ícone de menos (Excluir) e o ícone de compilação (Recompilar) não são executados e informam que o aplicativo está bloqueado, e o ícone de lápis (Editar) também não é executado para um aplicativo WASM. O ícone de lápis em um aplicativo de servidor bloqueado abre as configurações dele somente para leitura, exceto as [configurações do Weave](/pt-br/guides/panel-apps/weave-in-apps/#ativar-o-weave-para-o-aplicativo), que você ainda pode salvar.
 - Um **push no branch de um aplicativo de servidor não o recompila** — a recompilação automática é ignorada até você desbloquear o aplicativo. Nenhuma compilação é executada para um push ignorado, então nada novo aparece nos logs de Compilação do aplicativo; faça um novo push (ou use **Recompilar**) após o desbloqueio para incorporar a alteração.
 - Abrir o aplicativo, ver seus logs e ver suas métricas de uso continuam funcionando — o bloqueio impede apenas alterações, nunca quem o visualiza.
 

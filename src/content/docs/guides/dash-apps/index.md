@@ -23,7 +23,7 @@ Everything a server Panel app gets, a Dash app gets too:
 Two things a Dash app does **not** have, both by design and both matching what a Panel app also lacks:
 
 - **No design/theming setting.** The **Design** option in the Panel publish dialog (FAST vs. Default) is a Panel-specific concern — Dash apps style themselves entirely through the components you choose (`dash-mantine-components`, custom CSS, etc.), so the publish form has no equivalent field.
-- **No per-app access list.** Access is the workspace's SSO gate — anyone signed in to your tenant can open the app (or, if you enable **Allow Public Access**, anyone at all). There's no separate per-app ACL layer for either app type.
+- **No separate per-app access list.** Access follows the app's project: a signed-in member of the project can open the app (or, if you enable **Allow Public Access**, anyone at all). An app that belongs to no project is open to any signed-in member of the workspace. There's no per-app ACL layer for either app type.
 
 ## App Contract
 

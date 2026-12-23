@@ -24,7 +24,7 @@ Alles, was eine serverseitige Panel-App bietet, bietet auch eine Dash-App:
 Zwei Dinge hat eine Dash-App **nicht**, beides gewollt und beides ebenso bei einer Panel-App nicht vorhanden:
 
 - **Keine Design-/Themeneinstellung.** Die Option **Design** im Veröffentlichungsdialog von Panel (FAST oder Standard) betrifft nur Panel – Dash-Apps gestalten sich vollständig über die Komponenten, die Sie wählen (`dash-mantine-components`, eigenes CSS usw.), daher hat das Veröffentlichungsformular kein entsprechendes Feld.
-- **Keine Zugriffsliste pro App.** Der Zugriff ist das SSO-Tor des Workspace – jeder in Ihrem Tenant Angemeldete kann die App öffnen (oder, wenn Sie **Öffentlichen Zugriff zulassen** aktivieren, jeder überhaupt). Für keinen der beiden App-Typen gibt es eine separate ACL-Ebene pro App.
+- **Keine separate Zugriffsliste pro App.** Der Zugriff folgt dem Projekt der App: Ein angemeldetes Mitglied des Projekts kann die App öffnen (oder, wenn Sie **Öffentlichen Zugriff zulassen** aktivieren, jeder überhaupt). Eine App, die zu keinem Projekt gehört, steht jedem angemeldeten Mitglied des Workspace offen. Für keinen der beiden App-Typen gibt es eine ACL-Ebene pro App.
 
 ## App-Vertrag
 

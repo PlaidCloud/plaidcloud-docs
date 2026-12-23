@@ -26,7 +26,7 @@ Utilisez **Régénérer** après des modifications de dépendances, des mises à
 
 Cliquez sur l'icône **Verrouiller** de la ligne d'une application pour la protéger des modifications accidentelles. Tant qu'une application Dash est verrouillée :
 
-- **Supprimer** et **Régénérer** refusent de s'exécuter et vous indiquent que l'application est verrouillée. **Modifier** ouvre les paramètres de l'application en lecture seule, à l'exception de ses [paramètres Weave](/fr/guides/panel-apps/weave-in-apps/#activer-weave-pour-lapplication), que vous pouvez toujours enregistrer.
+- L'icône **moins** (Supprimer) et l'icône de compilation (Régénérer) refusent de s'exécuter et vous indiquent que l'application est verrouillée. L'icône en forme de **crayon** (Modifier) ouvre les paramètres de l'application en lecture seule, à l'exception de ses [paramètres Weave](/fr/guides/panel-apps/weave-in-apps/#activer-weave-pour-lapplication), que vous pouvez toujours enregistrer.
 - **Un push sur la branche de l'application ne la régénère pas** — la régénération automatique est ignorée jusqu'au déverrouillage de l'application. Effectuez un nouveau push (ou utilisez **Régénérer**) après le déverrouillage pour prendre en compte la modification.
 - L'ouverture de l'application et la consultation de ses journaux continuent de fonctionner — le verrou n'empêche que les modifications, jamais les personnes qui consultent l'application.
 

@@ -24,7 +24,7 @@ Wszystko, co dostaje serwerowa aplikacja Panel, dostaje także aplikacja Dash:
 Dwóch rzeczy aplikacja Dash **nie** ma — z założenia i zgodnie z tym, czego brakuje także aplikacji Panel:
 
 - **Brak ustawienia projektu graficznego/motywu.** Opcja **Projekt** w oknie publikacji Panel (FAST lub domyślny) dotyczy wyłącznie Panel — aplikacje Dash stylizują się w całości za pomocą wybranych komponentów (`dash-mantine-components`, własny CSS itd.), więc formularz publikacji nie ma odpowiadającego jej pola.
-- **Brak listy dostępu per aplikacja.** Dostęp opiera się na bramce SSO obszaru roboczego — każdy zalogowany w Twoim tenancie może otworzyć aplikację (lub, jeśli włączysz **Zezwól na dostęp publiczny**, każdy bez wyjątku). Dla żadnego z typów aplikacji nie ma osobnej warstwy ACL per aplikacja.
+- **Brak osobnej listy dostępu per aplikacja.** Dostęp wynika z projektu aplikacji: zalogowany członek projektu może otworzyć aplikację (lub, jeśli włączysz **Zezwól na dostęp publiczny**, każdy bez wyjątku). Aplikacja, która nie należy do żadnego projektu, jest otwarta dla każdego zalogowanego członka obszaru roboczego. Dla żadnego z typów aplikacji nie ma warstwy ACL per aplikacja.
 
 ## Kontrakt aplikacji
 

@@ -24,7 +24,7 @@ Tudo o que uma aplicação Panel de servidor obtém, uma aplicação Dash també
 Existem duas coisas que uma aplicação Dash **não** tem, ambas por desenho e ambas em linha com o que uma aplicação Panel também não tem:
 
 - **Nenhuma definição de design/temas.** A opção **Design** na caixa de diálogo de publicação do Panel (FAST vs. predefinido) é específica do Panel — as aplicações Dash definem o seu estilo inteiramente através dos componentes que escolher (`dash-mantine-components`, CSS personalizado, etc.), pelo que o formulário de publicação não tem um campo equivalente.
-- **Nenhuma lista de acesso por aplicação.** O acesso é a porta de SSO da área de trabalho — qualquer pessoa com sessão iniciada no seu inquilino pode abrir a aplicação (ou, se ativar **Permitir acesso público**, qualquer pessoa). Não existe uma camada de ACL separada por aplicação para nenhum dos tipos de aplicação.
+- **Nenhuma lista de acesso separada por aplicação.** O acesso segue o projeto da aplicação: um membro do projeto com sessão iniciada pode abrir a aplicação (ou, se ativar **Permitir acesso público**, qualquer pessoa). Uma aplicação que não pertence a nenhum projeto está aberta a qualquer membro da área de trabalho com sessão iniciada. Não existe uma camada de ACL por aplicação para nenhum dos tipos de aplicação.
 
 ## Contrato da aplicação
 

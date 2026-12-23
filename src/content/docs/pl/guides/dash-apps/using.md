@@ -26,7 +26,7 @@ Użyj opcji **Zbuduj ponownie** po zmianie zależności, aktualizacji obrazu baz
 
 Kliknij ikonę **blokady** w wierszu aplikacji, aby chronić ją przed przypadkowymi zmianami. Gdy aplikacja Dash jest zablokowana:
 
-- Operacje **Usuń** i **Zbuduj ponownie** nie są wykonywane, a komunikat informuje, że aplikacja jest zablokowana. **Edytuj** otwiera ustawienia aplikacji tylko do odczytu, z wyjątkiem jej [ustawień Weave](/pl/guides/panel-apps/weave-in-apps/#włączanie-weave-dla-aplikacji), które nadal można zapisać.
+- Ikona minusa (Usuń) i ikona kompilacji (Zbuduj ponownie) nie wykonują operacji, a komunikat informuje, że aplikacja jest zablokowana. Ikona ołówka (Edytuj) otwiera ustawienia aplikacji tylko do odczytu, z wyjątkiem jej [ustawień Weave](/pl/guides/panel-apps/weave-in-apps/#włączanie-weave-dla-aplikacji), które nadal można zapisać.
 - **Wypchnięcie zmian do gałęzi aplikacji nie powoduje jej ponownego zbudowania** — automatyczne ponowne budowanie jest pomijane do czasu odblokowania aplikacji. Po odblokowaniu wypchnij zmiany ponownie (lub użyj opcji **Zbuduj ponownie**), aby je uwzględnić.
 - Otwieranie aplikacji i przeglądanie jej dzienników nadal działa — blokada zatrzymuje tylko zmiany, nigdy osoby przeglądające.
 

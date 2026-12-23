@@ -24,7 +24,7 @@ Todo lo que obtiene una aplicación de Panel de servidor, lo obtiene también un
 Hay dos cosas que una aplicación de Dash **no** tiene, ambas por diseño y ambas coincidentes con lo que tampoco tiene una aplicación de Panel:
 
 - **Sin configuración de diseño ni de temas.** La opción **Diseño** del cuadro de diálogo de publicación de Panel (FAST frente a Predeterminado) es específica de Panel: las aplicaciones de Dash se estilizan por completo mediante los componentes que usted elige (`dash-mantine-components`, CSS personalizado, etc.), por lo que el formulario de publicación no tiene un campo equivalente.
-- **Sin lista de acceso por aplicación.** El acceso lo controla el inicio de sesión único del espacio de trabajo: cualquier persona con sesión iniciada en su tenant puede abrir la aplicación (o, si habilita **Permitir acceso público**, cualquier persona). No hay una capa de ACL independiente por aplicación para ninguno de los dos tipos de aplicación.
+- **Sin una lista de acceso independiente por aplicación.** El acceso sigue al proyecto de la aplicación: un miembro del proyecto con sesión iniciada puede abrir la aplicación (o, si habilita **Permitir acceso público**, cualquier persona). Una aplicación que no pertenece a ningún proyecto está abierta a cualquier miembro del espacio de trabajo con sesión iniciada. No hay una capa de ACL por aplicación para ninguno de los dos tipos de aplicación.
 
 ## Contrato de la aplicación
 

@@ -56,7 +56,7 @@ Kolumna `groups` zawiera grupy najwyższego poziomu, do których członek należ
 | `member` | Imię i nazwisko członka lub jego nazwa użytkownika, gdy żadne z nich nie jest ustawione. |
 | `area` | `PlaidCloud app`, `Dashboards`, `Apps`, `Notebooks` lub `AI`. |
 | `action` | `Opened app`, `Opened screen`, `Opened step`, `Saved step`, `Used palette action`, `Viewed dashboard`, `Used chart`, `Opened notebook` lub `Saved notebook`; dla AI `Asked Weave`, `Asked Weave on mobile or PlaidXL`, `Asked Weave in an app`, `Used an AI assist`, `Used an MCP tool`, `Ran an AI step`, `Weave job ran`, `Service account used an MCP tool` lub `AI step ran on a schedule`. |
-| `item_type` | `App area`, `Screen`, `Step`, `Palette action`, `Dashboard`, `Chart`, `App` lub `Notebook`; dla AI `Weave agent`, `Chat`, `Assist`, `MCP tool`, `Step` lub `Weave job`. |
+| `item_type` | `App area`, `Screen`, `Step`, `Palette action`, `Dashboard`, `Chart`, `App` lub `Notebook`; dla AI `Weave agent`, `Chat`, `App`, `Assist`, `MCP tool`, `Step` lub `Weave job`. |
 | `item_id` | Identyfikator elementu. W przypadku notebooka jego ścieżka. |
 | `item_name` | Nazwa elementu: ekran lub obszar aplikacji słownie, na przykład `Members List`; typ kroku; nazwa pulpitu, wykresu lub aplikacji; ścieżka notebooka; albo, dla kroku AI, jego projekt, przepływ pracy i krok, na przykład `Finance › Month-End Close › Summarize Variances`. Gdy nazwy nie można znaleźć, identyfikator elementu. |
 | `events` | Ile razy członek wykonał to danego dnia. |

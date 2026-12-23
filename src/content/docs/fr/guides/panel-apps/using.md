@@ -32,7 +32,7 @@ Pour une application [App Runner](/fr/guides/workflows/use-converted-alteryx-app
 
 Cliquez sur l'icône **Verrouiller** de la ligne d'une application pour la protéger des modifications accidentelles. Tant qu'une application est verrouillée :
 
-- **Supprimer** et **Régénérer** refusent de s'exécuter et vous indiquent que l'application est verrouillée, et **Modifier** aussi pour une application WASM. **Modifier** sur une application serveur verrouillée ouvre ses paramètres en lecture seule, à l'exception de ses [paramètres Weave](/fr/guides/panel-apps/weave-in-apps/#activer-weave-pour-lapplication), que vous pouvez toujours enregistrer.
+- L'icône **moins** (Supprimer) et l'icône de compilation (Régénérer) refusent de s'exécuter et vous indiquent que l'application est verrouillée, et l'icône en forme de **crayon** (Modifier) aussi pour une application WASM. L'icône en forme de **crayon** sur une application serveur verrouillée ouvre ses paramètres en lecture seule, à l'exception de ses [paramètres Weave](/fr/guides/panel-apps/weave-in-apps/#activer-weave-pour-lapplication), que vous pouvez toujours enregistrer.
 - Un **push sur la branche d'une application serveur ne la régénère pas** — la régénération automatique est ignorée jusqu'au déverrouillage de l'application. Aucune génération ne s'exécute pour un push ignoré, si bien que rien de nouveau n'apparaît dans les journaux de génération de l'application ; effectuez un nouveau push (ou utilisez **Régénérer**) après le déverrouillage pour prendre en compte la modification.
 - L'ouverture de l'application, la consultation de ses journaux et celle de ses métriques d'utilisation continuent de fonctionner — le verrou n'empêche que les modifications, jamais les personnes qui consultent l'application.
 
