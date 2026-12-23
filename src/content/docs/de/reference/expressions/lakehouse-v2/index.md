@@ -45,4 +45,4 @@ Lakehouse v2 basiert auf [StarRocks](https://www.starrocks.io/) 4.1. Für jede d
 
 ## Lakehouse verwalten
 
-- [Lakehouse-Verwaltung](./lakehouse-management/) — Abfragen ausführen, den Katalog durchsuchen, Warehouses verwalten und die Rechenleistung überwachen
+- [Lakehouse-Verwaltung](./lakehouse-management/) — Abfragen ausführen, den Katalog durchsuchen, Lakehouse-Kataloge verwalten und die Rechenleistung überwachen

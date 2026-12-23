@@ -45,4 +45,4 @@ Lakehouse v2 基于 [StarRocks](https://www.starrocks.io/) 4.1 构建。对于�
 
 ## 管理 Lakehouse
 
-- [Lakehouse 管理](./lakehouse-management/) — 运行查询、浏览目录、管理仓库并监控计算资源
+- [Lakehouse 管理](./lakehouse-management/) — 运行查询、浏览目录、管理 Lakehouse 目录并监控计算资源

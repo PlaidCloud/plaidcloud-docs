@@ -45,4 +45,4 @@ Lakehouse v2는 [StarRocks](https://www.starrocks.io/) 4.1을 기반으로 합�
 
 ## Lakehouse 관리
 
-- [Lakehouse 관리](./lakehouse-management/) — 쿼리를 실행하고, 카탈로그를 탐색하고, 창고를 관리하고, 컴퓨팅을 모니터링합니다.
+- [Lakehouse 관리](./lakehouse-management/) — 쿼리를 실행하고, 카탈로그를 탐색하고, Lakehouse 카탈로그를 관리하고, 컴퓨팅을 모니터링합니다.
