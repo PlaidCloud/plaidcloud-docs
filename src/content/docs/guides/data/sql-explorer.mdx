@@ -68,7 +68,7 @@ The bar is amber in write mode, and green in a view's tab you can edit.
 
 A table's row count shows after its name, in a muted color, with a **~** before it when the count is approximate. A view has no count, and neither does a table that was never built or a table whose rows are limited for you.
 
-Select a table or view to see what it is, its rows, size and when it was last updated, a view's number of lines and the steps that use it, and its **Columns** and **Lineage**: the step that makes it and the steps downstream. Under its facts, *Used by views:* and *Used by dashboards:* name the views and dashboards that read it, with a count of those you can't open, such as *Used by views: Sales by Region, Margin and 2 you can't open.* Nothing shows when none read it. It needs permission to read tables, and isn't shown for a table or view of a project that shares its data into this one. Double-click a table or view to preview it: a new tab opens with `SELECT * FROM` it and runs it. Drag a name into the editor, or choose **Insert name**, to write it where the cursor is.
+Select a table or view to see what it is, its rows, size and when it was last updated, a view's number of lines and the steps that use it, and its **Columns** and **Lineage**: the step that makes it and the steps downstream. Under its facts, *Used by views:* and *Used by dashboards:* name the views and dashboards that read it, with a count of those you can't open, such as *Used by views: Sales by Region, Margin and 2 you can't open.* Each list names up to 50, and a longer one ends *and 8 more*, ahead of the count you can't open. Nothing shows when none read it. It needs permission to read tables, and isn't shown for a table or view of a project that shares its data into this one. Double-click a table or view to preview it: a new tab opens with `SELECT * FROM` it and runs it. Drag a name into the editor, or choose **Insert name**, to write it where the cursor is.
 
 Right-click a table or view, or use the buttons under the list, for:
 
@@ -256,7 +256,9 @@ Either button applies to the tab whose SQL Weave was sent, and brings that tab t
 - the tab has been changed since the question was sent: *The query changed since Weave read it, so the suggestion was not applied. Copy it from the answer instead.*
 - the tab has been closed: *The tab this answer was about is closed.*
 - the SQL Explorer has been closed: *The SQL Explorer window this answer was about is closed.*
-- you chose **Replace statement** for a selection that was too long to send whole: *The selection was too long to send whole, so Weave read only part of it and the suggestion was not applied. Copy it from the answer instead.*
+- you chose **Replace statement** for a selection longer than the part of the query Weave read: *The selection was too long to send whole, so Weave read only part of it and the suggestion was not applied. Copy it from the answer instead.* A selection that fits is always sent whole.
+- you chose **Replace statement** with nothing selected, and the statement at the cursor reaches outside the part of the query Weave read: *The statement was longer than the part of the query Weave read, so the suggestion was not applied. Copy it from the answer instead.*
+- you chose **Insert**, and the cursor was outside the part of the query Weave read: *The cursor was outside the part of the query Weave read, so the suggestion was not inserted. Copy it from the answer instead.*
 
 When a button fails for another reason, *The suggestion could not be applied.* An answer replayed from the conversation's history shows the SQL with no button.
 
@@ -278,7 +280,7 @@ You need permission to read tables (`analyze.table.read`) to open a view's defin
 
 The tab says what you can do with the view:
 
-- **A view held as SQL.** *You're editing the view* and its name. **Run** checks your change against the live data. **Update view** saves it for everyone, and steps that read the view use the new SQL; the tab lists up to five of them to open, when you can read steps. When views or dashboards read the view, the banner also says *Used by views:* and *Used by dashboards:* with their names and a count of those you can't open, followed by what an update does to them, see [Update the View](#update-the-view).
+- **A view held as SQL.** *You're editing the view* and its name. **Run** checks your change against the live data. **Update view** saves it for everyone, and steps that read the view use the new SQL; the tab lists up to five of them to open, when you can read steps. When views or dashboards read the view, the banner also says *Used by views:* and *Used by dashboards:* with their names (up to 50, then *and N more*) and a count of those you can't open, followed by what an update does to them, see [Update the View](#update-the-view).
 - **A view held as SQL that you can't change here.** The banner and the status bar say *View Sales by Region · not editable here*, with the view's own name, and no *Used by* line shows. This is the case when you lack permission to change tables.
 - **A view a step builds.** *A step builds this view, so there is no SQL to edit here.* The status bar says *View* and its name *· not editable here*, and a link for each such step, *Open step* and its name, opens it when you can read steps. The step rebuilds the view whenever it runs, so a change made another way is replaced.
 - **A view stored in a form that is not SQL.** *This view is stored in a form that is not SQL, so it cannot be edited here.*
@@ -305,12 +307,12 @@ Otherwise **Save** says *Run the query before updating the view.* or *This view 
 
 On a PostgreSQL warehouse, updating a view keeps the views that read it, and the published copies of the view, instead of dropping them. They are rebuilt with their owner, privileges, comment and indexes, and a materialized view that held rows is refreshed, all within the same update. When the rebuild fails, it is rolled back and the view keeps its old SQL.
 
-- The banner and **Update the view?** end with *Dependent views are rebuilt; any that read a removed column will fail.*
-- A dependent that reads a column the new query no longer returns can't be rebuilt. It is dropped, and a warning toast says so after *View updated.*, as it does for anything else that couldn't be carried over, such as a privilege or an owner that wasn't restored.
+- When views or dashboards read the view, the banner and **Update the view?** end with *Dependent views are rebuilt; any that read a removed column will fail.*
+- A dependent that reads a column the new query no longer returns can't be rebuilt. It is dropped, and a warning toast says so after *View updated.*, naming it when it is in this project and counting it, as in *1 view in another project was dropped and could not be recreated*, when it is in another. Anything else that couldn't be carried over, such as a privilege or an owner that wasn't restored, gets a warning toast of its own.
 - The update is refused, and nothing changes, when a column of a table is built on the view's rows, because dropping the view would drop that column or the data in it. The message names the column when it is in this project.
 - When the update can't get its lock because another step is changing the view, or a view that reads it, it asks you to try again later.
 
-Other warehouses keep their earlier behavior, which on DuckDB, Greenplum, Databricks and SAP HANA includes dropping the views that read the view without rebuilding them. There the banner and **Update the view?** say *Dependent views may break if they read a removed column.* instead, and the views they name are found from the table IDs stored in each view's SQL, so the list can be incomplete.
+Other warehouses keep their earlier behavior, which on DuckDB, Greenplum, Databricks and SAP HANA includes dropping the views that read the view without rebuilding them. There, when views or dashboards read the view, the banner and **Update the view?** say *Dependent views may break if they read a removed column.* instead, and the views they name are found from the table IDs stored in each view's SQL, so the list can be incomplete.
 
 **Save as…** in a view's tab saves the query as a saved query instead and leaves the view as it was. Once it is saved, the tab is the saved query's and no longer the view's.
 
@@ -324,7 +326,7 @@ The SQL Explorer's routes are under `/rest/v1/analyze/sql-explorer/`.
 - `POST /rest/v1/analyze/sql-explorer/runs/{run_id}/cancel` stops your own running run.
 - `GET /rest/v1/analyze/sql-explorer/views/{view_id}` reads a view of the project `project_id` names: its query, columns and `_etag`, with permission to read tables. The query is null for a view that steps build or that is stored in a form that is not SQL.
 - `PUT /rest/v1/analyze/sql-explorer/views/{view_id}` changes a view's query, given `project_id`, `query` and `if_match` in the body, with permission to change tables. It is refused with `412` when the view changed since the `if_match` it names, and with `422` for a query the warehouse refuses. The answer carries `warnings`, what the update could not carry over to the views that read the view.
-- `GET /rest/v1/analyze/sql-explorer/dependents` lists the views and dashboards that read the table or view `table_id` in the project `project_id`, with permission to read tables. `views` and `dashboards` each hold `named` (`id` and `name`, at most 50), `hidden` (those the caller can't open) and `total`. `rebuilds_on_update` is true where an update rebuilds the views that read it, and false where the list can be incomplete.
+- `GET /rest/v1/analyze/sql-explorer/dependents` lists the views and dashboards that read the table or view `table_id` in the project `project_id`, with permission to read tables. `views` and `dashboards` each hold `named` (`id` and `name`, at most 50), `hidden` (those the caller can't open) and `total`, so `total` less `named` and `hidden` is how many more there are. It answers `404` for a table that isn't in the project or that the caller's role isn't shown. `rebuilds_on_update` is true where an update rebuilds the views that read it, and false where the list can be incomplete.
 - `GET /rest/v1/analyze/sql-explorer/saved-queries` lists a project's saved queries. Each carries `may_change`, which is false in a locked project and for a query you may not change.
 - `GET /rest/v1/analyze/table/table-meta` takes `data_share_project_id`, to read the columns of a table shared into that project.
 
