@@ -55,7 +55,7 @@ PlaidCloud uruchamia Twoją aplikację pod **wielowątkowym gunicorn**, więc ob
 | Model tożsamości | SSO per użytkownik (aplikacje serwerowe) | SSO per użytkownik |
 | Skalowanie do zera | Tylko aplikacje serwerowe | Tak |
 | Ustawienie projektu graficznego/motywu | Tak (FAST / domyślny) | Nie — stylizacja przez własne komponenty |
-| Lista dostępu per aplikacja | Nie — bramka SSO obszaru roboczego | Nie — bramka SSO obszaru roboczego |
+| Lista dostępu per aplikacja | Nie — zgodnie z projektem aplikacji | Nie — zgodnie z projektem aplikacji |
 
 ## Następne kroki
 

@@ -54,7 +54,7 @@ PlaidCloud runs your app under **threaded gunicorn**, so it serves concurrent vi
 | Identity model | Per-user SSO (server apps) | Per-user SSO |
 | Scale-to-zero | Server apps only | Yes |
 | Design/theming setting | Yes (FAST / Default) | No — style through your own components |
-| Per-app access list | No — workspace SSO gate | No — workspace SSO gate |
+| Per-app access list | No — follows the app's project | No — follows the app's project |
 
 ## Next Steps
 

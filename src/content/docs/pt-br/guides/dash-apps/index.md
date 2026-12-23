@@ -55,7 +55,7 @@ O PlaidCloud executa seu aplicativo com **gunicorn com threads**, portanto ele a
 | Modelo de identidade | SSO por usuário (aplicativos de servidor) | SSO por usuário |
 | Escalonamento a zero | Somente aplicativos de servidor | Sim |
 | Configuração de design/tema | Sim (FAST / Padrão) | Não: defina o estilo pelos seus próprios componentes |
-| Lista de acesso por aplicativo | Não: portão de SSO do espaço de trabalho | Não: portão de SSO do espaço de trabalho |
+| Lista de acesso por aplicativo | Não: segue o projeto do aplicativo | Não: segue o projeto do aplicativo |
 
 ## Próximos passos
 

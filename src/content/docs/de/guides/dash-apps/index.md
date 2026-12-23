@@ -55,7 +55,7 @@ PlaidCloud führt Ihre App unter **Gunicorn mit Threads** aus, sodass sie mehrer
 | Identitätsmodell | Benutzerspezifisches SSO (Server-Apps) | Benutzerspezifisches SSO |
 | Scale-to-Zero | Nur Server-Apps | Ja |
 | Design-/Themeneinstellung | Ja (FAST / Standard) | Nein – Gestaltung über Ihre eigenen Komponenten |
-| Zugriffsliste pro App | Nein – SSO-Tor des Workspace | Nein – SSO-Tor des Workspace |
+| Zugriffsliste pro App | Nein – folgt dem Projekt der App | Nein – folgt dem Projekt der App |
 
 ## Nächste Schritte
 

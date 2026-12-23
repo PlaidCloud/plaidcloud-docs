@@ -55,7 +55,7 @@ PlaidCloud exécute votre application sous **gunicorn multithread**, ce qui lui 
 | Modèle d'identité | SSO par utilisateur (applications serveur) | SSO par utilisateur |
 | Mise à l'échelle à zéro | Applications serveur uniquement | Oui |
 | Paramètre de conception/thème | Oui (FAST / Par défaut) | Non : stylisation via vos propres composants |
-| Liste d'accès par application | Non : barrière SSO de l'espace de travail | Non : barrière SSO de l'espace de travail |
+| Liste d'accès par application | Non : suit le projet de l'application | Non : suit le projet de l'application |
 
 ## Étapes suivantes
 
