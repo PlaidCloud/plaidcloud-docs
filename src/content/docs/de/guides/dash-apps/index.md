@@ -62,3 +62,4 @@ PlaidCloud führt Ihre App unter **Gunicorn mit Threads** aus, sodass sie mehrer
 - [Dash-App aus PlaidCloud Git bereitstellen](/de/guides/dash-apps/deploy-from-git/) – der vollständige Weg vom Repository zur bereitgestellten App, mit einer verwalteten Verbindung ohne Zugangsdaten.
 - [Daten und angemeldeten Benutzer in einer Dash-App lesen](/de/guides/dash-apps/accessing-data/) – Abfragen von PlaidCloud-Daten als die Person, die die App ansieht.
 - [Eine Dash-App verwenden](/de/guides/dash-apps/using/) – Build-Status, Öffnen der App, Protokolle und Entfernen.
+- [Weave zu einer Panel- oder Dash-App hinzufügen](/de/guides/panel-apps/weave-in-apps/) – lassen Sie Betrachter Weave zu den Daten der App fragen.

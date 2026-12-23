@@ -62,3 +62,4 @@ PlaidCloud uruchamia Twoją aplikację pod **wielowątkowym gunicorn**, więc ob
 - [Wdrażanie aplikacji Dash z PlaidCloud Git](/pl/guides/dash-apps/deploy-from-git/) — pełna ścieżka od repozytorium do udostępnionej aplikacji, z zarządzanym połączeniem bez poświadczeń.
 - [Odczyt danych i zalogowanego użytkownika w aplikacji Dash](/pl/guides/dash-apps/accessing-data/) — wykonuj zapytania do danych PlaidCloud jako osoba przeglądająca aplikację.
 - [Korzystanie z aplikacji Dash](/pl/guides/dash-apps/using/) — stan budowania, otwieranie aplikacji, dzienniki i jej usuwanie.
+- [Dodawanie Weave do aplikacji Panel lub Dash](/pl/guides/panel-apps/weave-in-apps/) — pozwól osobom przeglądającym pytać Weave o dane aplikacji.

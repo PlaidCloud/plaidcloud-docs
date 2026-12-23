@@ -56,7 +56,7 @@ Daten und Tage landen als Zeitstempel um Mitternacht UTC.
 | Die Mitgliederspalten | Wie oben. |
 | `member` | Vor- und Nachname des Mitglieds oder sein Benutzername, wenn keines von beiden gesetzt ist. |
 | `area` | `PlaidCloud app`, `Dashboards`, `Apps`, `Notebooks` oder `AI`. |
-| `action` | `Opened app`, `Opened screen`, `Opened step`, `Saved step`, `Used palette action`, `Viewed dashboard`, `Used chart`, `Opened notebook` oder `Saved notebook`; bei KI `Asked Weave`, `Asked Weave on mobile or PlaidXL`, `Used an AI assist`, `Used an MCP tool`, `Ran an AI step`, `Weave job ran`, `Service account used an MCP tool` oder `AI step ran on a schedule`. |
+| `action` | `Opened app`, `Opened screen`, `Opened step`, `Saved step`, `Used palette action`, `Viewed dashboard`, `Used chart`, `Opened notebook` oder `Saved notebook`; bei KI `Asked Weave`, `Asked Weave on mobile or PlaidXL`, `Asked Weave in an app`, `Used an AI assist`, `Used an MCP tool`, `Ran an AI step`, `Weave job ran`, `Service account used an MCP tool` oder `AI step ran on a schedule`. |
 | `item_type` | `App area`, `Screen`, `Step`, `Palette action`, `Dashboard`, `Chart`, `App` oder `Notebook`; bei KI `Weave agent`, `Chat`, `Assist`, `MCP tool`, `Step` oder `Weave job`. |
 | `item_id` | Die ID des Elements. Bei einem Notebook sein Pfad. |
 | `item_name` | Der Name des Elements: ein Bildschirm oder App-Bereich in Worten, etwa `Members List`; der Schritttyp; der Name des Dashboards, des Diagramms oder der App; der Pfad des Notebooks; oder bei einem KI-Schritt sein Projekt, Workflow und Schritt, etwa `Finance › Month-End Close › Summarize Variances`. Wenn sich kein Name finden lässt, die ID des Elements. |

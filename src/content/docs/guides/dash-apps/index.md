@@ -61,3 +61,4 @@ PlaidCloud runs your app under **threaded gunicorn**, so it serves concurrent vi
 - [Deploy a Dash App From PlaidCloud Git](/guides/dash-apps/deploy-from-git/) — the complete path from repository to a served app, using a managed no-credentials connection.
 - [Reading Data and the Signed-In User in a Dash App](/guides/dash-apps/accessing-data/) — query PlaidCloud data as the person viewing the app.
 - [Using a Dash App](/guides/dash-apps/using/) — build status, opening the app, logs, and removing it.
+- [Add Weave to a Panel or Dash App](/guides/panel-apps/weave-in-apps/) — let viewers ask Weave about the app's data.

@@ -55,7 +55,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 | 成员列 | 同上。 |
 | `member` | 成员的名字和姓氏；两者均未设置时为其用户名。 |
 | `area` | `PlaidCloud app`、`Dashboards`、`Apps`、`Notebooks` 或 `AI`。 |
-| `action` | `Opened app`、`Opened screen`、`Opened step`、`Saved step`、`Used palette action`、`Viewed dashboard`、`Used chart`、`Opened notebook` 或 `Saved notebook`；对于 AI，为 `Asked Weave`、`Asked Weave on mobile or PlaidXL`、`Used an AI assist`、`Used an MCP tool`、`Ran an AI step`、`Weave job ran`、`Service account used an MCP tool` 或 `AI step ran on a schedule`。 |
+| `action` | `Opened app`、`Opened screen`、`Opened step`、`Saved step`、`Used palette action`、`Viewed dashboard`、`Used chart`、`Opened notebook` 或 `Saved notebook`；对于 AI，为 `Asked Weave`、`Asked Weave on mobile or PlaidXL`、`Asked Weave in an app`、`Used an AI assist`、`Used an MCP tool`、`Ran an AI step`、`Weave job ran`、`Service account used an MCP tool` 或 `AI step ran on a schedule`。 |
 | `item_type` | `App area`、`Screen`、`Step`、`Palette action`、`Dashboard`、`Chart`、`App` 或 `Notebook`；对于 AI，为 `Weave agent`、`Chat`、`Assist`、`MCP tool`、`Step` 或 `Weave job`。 |
 | `item_id` | 项目的 ID。笔记本则为其路径。 |
 | `item_name` | 项目的名称：屏幕或应用区域的文字名称，例如 `Members List`；步骤类型；仪表板、图表或应用的名称；笔记本的路径；或对于 AI 步骤，为其项目、工作流和步骤，例如 `Finance › Month-End Close › Summarize Variances`。找不到名称时为项目的 ID。 |

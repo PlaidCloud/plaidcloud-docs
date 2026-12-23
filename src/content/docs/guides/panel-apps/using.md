@@ -31,7 +31,7 @@ For an [App Runner](/guides/workflows/use-converted-alteryx-apps/#keeping-the-ap
 
 Click the **lock** icon on an app's row to protect it from accidental changes. While an app is locked:
 
-- **Edit**, **Remove**, and **Rebuild** refuse to run and tell you the app is locked.
+- **Remove** and **Rebuild** refuse to run and tell you the app is locked, and so does **Edit** for a WASM app. **Edit** on a locked server app opens its settings read-only, apart from its [Weave settings](/guides/panel-apps/weave-in-apps/#turn-weave-on-for-the-app), which you can still save.
 - A **push to a server app's branch does not rebuild it** — the automatic rebuild is skipped until you unlock the app. No build runs for a skipped push, so nothing new appears in the app's Build logs; push again (or use **Rebuild**) after unlocking to pick the change up.
 - Opening the app, viewing its logs, and viewing its usage metrics all keep working — the lock only stops changes, never viewers.
 
@@ -100,7 +100,7 @@ Below the summary you get a breakdown **per user** and **per day**, so you can s
 
 Click the **pencil** icon on an app's row to edit it. The edit form matches the app's runtime.
 
-For a **server** app you can change the name, slug, branch, entry point, CPU, memory, design, idle window, public flag, embedded-serving domains, and memo. The **Git Connection** is fixed once the app is created and is shown read-only. Saving rebuilds the app — its status returns to **Building…** until the new build is ready.
+For a **server** app you can change the name, slug, branch, entry point, CPU, memory, design, idle window, public flag, embedded-serving domains, and memo. The **Git Connection** is fixed once the app is created and is shown read-only. Saving rebuilds the app — its status returns to **Building…** until the new build is ready. A server app's edit window also has a **Weave** section, saved on its own with **Save Weave settings**; see [Add Weave to a Panel or Dash App](/guides/panel-apps/weave-in-apps/).
 
 ## Removing an App
 

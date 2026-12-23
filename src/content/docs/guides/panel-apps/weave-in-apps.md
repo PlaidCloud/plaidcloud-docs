@@ -1,0 +1,153 @@
+---
+title: Add Weave to a Panel or Dash App
+description: Let the people who open a server Panel app or a Dash app ask Weave about its data — the author adds one component, and the app's project editors choose what Weave may read and how much it may be used.
+sidebar:
+  order: 5
+---
+
+A server Panel app or a Dash app can have a Weave chat box. Its viewers ask questions about the app's data in plain language, and Weave answers from what the app's owner allows. Two people make it work:
+
+| Who | Does what | Where |
+|---|---|---|
+| The app's author | Adds the chat box to the app | The app's code |
+| Someone with edit access to the app's project | Turns Weave on for the app and chooses what it may read and how much it may be used | The **Weave** section of the app's edit window |
+
+Nothing appears until both are done: a chat box in an app whose **Weave** section is off says *Weave isn't enabled for this app.* Weave in an app is for server Panel apps and Dash apps. A browser-only (WASM) app has no **Weave** section.
+
+## Add the Chat to a Panel App
+
+The chat box is `WeaveChat`, in the `plaidcloud_panel.weave` module of the Panel base image (version 0.11.6 or later). An app that doesn't import the module is unchanged.
+
+```python
+import panel as pn
+import plaidcloud_panel.weave as weave
+
+pn.extension()
+
+region = pn.widgets.Select(name="Region", options=["East", "West"])
+chat = weave.WeaveChat(app_view=lambda: {"filters": {"region": region.value}})
+
+pn.Row(region, chat).servable()
+```
+
+- `app_view` is optional: a dict, or a function that returns one, saying what the viewer is looking at. See [Tell Weave What the Viewer Sees](#tell-weave-what-the-viewer-sees).
+- `title` heads the box. It is **Weave** unless you set it.
+- `inline=True` makes the box fill its container. Without it the box is 420 pixels wide and 600 tall.
+
+Create the chat once per page, in the app script. A second `WeaveChat` on the same page is a second chat box on one app.
+
+## Add the Chat to a Dash App
+
+The chat box is `weave_chat`, in the `plaidcloud_dash_weave` module of the Dash base image (version 0.3.8 or later). Call it once, when the app's module is imported: it registers Dash callbacks, so a second call with the same id would duplicate them.
+
+```python
+from dash import Dash, dcc, html
+import plaidcloud_dash_weave as weave
+
+app = Dash(__name__)
+server = app.server
+
+app.layout = html.Div([
+    dcc.Store(id="view"),
+    # your components, which write what the viewer is looking at to the "view" Store
+    weave.weave_chat("weave", app_view_store="view"),
+])
+```
+
+- The first argument is the id of the chat box.
+- `app_view_store` is optional: the id of a `dcc.Store` holding what the viewer is looking at. See [Tell Weave What the Viewer Sees](#tell-weave-what-the-viewer-sees). A date in the Store must already be text.
+- The page keeps only the last 20 messages of the conversation.
+
+## Pick Up the New Base Image
+
+An app gets `WeaveChat` or `weave_chat` from its base image, so an app built on an earlier image needs a build on the new one. Push to the app's branch or choose **Rebuild** on its row. See [Using a Panel App](/guides/panel-apps/using/#rebuilding-a-server-app) and [Using a Dash App](/guides/dash-apps/using/#rebuilding-a-dash-app).
+
+## Tell Weave What the Viewer Sees
+
+The view is only a hint, so that "this region" or "the selected rows" means something. It has three optional parts:
+
+- `tab` — the name of the tab or page the viewer is on.
+- `filters` — each filter's name and its value, or its list of values.
+- `selection` — a list of the values the viewer has selected.
+
+A value is text, a number, a boolean or nothing. In a Panel app a date or time also works, and so do NumPy and pandas values and decimals. In a Dash app a date must already be text. Anything else is left out, with one warning in the app's log. Weave keeps:
+
+| Part | Kept |
+|---|---|
+| `tab` | The first 100 characters |
+| A text value or a filter's name | The first 200 characters |
+| `filters` | The first 50 filters |
+| Values of one filter, and `selection` | The first 100 of each |
+| The whole view | At most 8 KB. A larger one is refused, and the chat says *This app sent Weave settings it can't read. Tell the app's author.* |
+
+If the function that returns the view raises an error, the question is sent without the view.
+
+## Turn Weave On for the App
+
+Weave is off for an app until someone with edit access to its project turns it on. The settings belong to an app that already exists, so publish the app first and assign it to a project. An app that belongs to no project can't use Weave.
+
+1. Open **Apps** and click the **pencil** icon on the app's row.
+2. In the **Weave** section, check **Let viewers ask Weave about this app**.
+3. Choose what Weave may read and set the limits, as described below.
+4. Click **Save Weave settings**. The section says *Weave settings saved.*
+
+The section saves on its own. **Update** doesn't save it and doesn't rebuild the app for it, and **Update** refuses with *The Weave settings have unsaved changes. Save them first.* until you save or undo your edits.
+
+To turn Weave off, clear the checkbox and save. That also clears the app's Weave settings.
+
+### Who Can Change the Settings
+
+Only someone with edit access to the app's project can change the settings, and only while the project is neither locked nor in the trash. The app's Weave settings are sent only to such a person. For everyone else the section is disabled and says *You can't change Weave settings for this app.*
+
+The app's own lock doesn't affect the section. A locked server or Dash app opens read-only from its **pencil** icon, with *Weave settings are saved separately and the lock does not affect them.*, and its Weave settings can still be saved. See [Locking an App](/guides/panel-apps/using/#locking-an-app).
+
+### What Weave May Read
+
+| Field | What it sets |
+|---|---|
+| **Purpose** | What the app is for, in up to 500 characters. Weave declines a question that has nothing to do with it, and with the tables, metrics and analysis paths the app holds. |
+| **Analysis paths** | The project's analysis paths Weave may use. Each path's table is in scope too. |
+| **Tables** | More of the project's tables Weave may read. |
+| **Metrics** | The project's metrics Weave may use. Leave it empty to allow every metric that reads only the tables in scope. A metric built on other metrics counts only when those are in scope too. |
+
+Each list holds at most 100 items. The lists show the app's own project: a table, metric or path from another project can't be added.
+
+The scope only narrows. Each viewer still sees only what their own project access and row-level security allow, and nothing here widens that. Weave in an app can read and query data, and it changes nothing. A query that reads a table outside the scope is refused with *That table isn't part of this app.*
+
+A saved item that was later deleted, or moved out of the project, is no longer offered to Weave. An item you can't see because of your own access stays in the scope when you save, and the section says how many (for example, *1 saved item you can't see is kept.*).
+
+### Starter Prompts
+
+**Starter prompts (up to 6)** are the questions the chat offers as buttons: up to six, each at most 120 characters. **Suggest from the data** fills the empty fields with the starter questions of the project's Data Foundation summary. A project without one says *This project has no suggested questions.*
+
+### Limits
+
+Both limits are optional, and a blank one leaves the workspace's own limits in force. A value can only hold the app below them.
+
+| Field | Limit |
+|---|---|
+| **Questions per viewer per hour** | A whole number from 1 to 30. 30 is the most anyone may ask Weave over REST in an hour (the mobile app asks the same way), so a viewer's questions in all of them share it. |
+| **Monthly budget for this app (USD)** | A positive amount, at most the workspace's monthly AI limit if it has one. It is counted for the calendar month in UTC. |
+
+A viewer who reaches a limit sees *You've reached the hourly limit for Weave questions in this app. Try again later.* An app that has used its monthly budget tells its viewers *Weave is paused for this app this month. Contact the app's owner.*
+
+## What Viewers See
+
+Anyone who can open the app can ask Weave in it, which means a member of the app's project. The chat greets them with the app's purpose and its starter prompts.
+
+- **First question.** Weave shows the notice on how it uses their data, with an **Accept** button. A viewer accepts it once for each version of the notice. See [How Weave Uses Your Data](/guides/ai-assistant/weave-data-use/).
+- **While Weave works.** The box shows its progress and a **Stop waiting** button. Weave keeps running that question for up to about 250 seconds, so the next question can meet *Weave is busy. Try again in a moment.*
+- **The answer.** It lists its sources and when the data was last refreshed, and **Show query** displays each query Weave ran.
+- **Turned off.** If a workspace administrator has turned off Weave chat in [AI Features](/guides/ai-assistant/weave-ai-features/), the box says *Weave is turned off for this workspace.*
+
+## See How an App Is Used
+
+Once Weave is on, the **Weave** section ends with a line such as *Last 30 days: 12 questions, 2 declined. This month: $0.84 spent.* A declined question is one Weave turned away as unrelated to the app. The spend is the calendar month in UTC, the month the monthly budget is held to.
+
+The workspace's activity report lists each question as **Asked Weave in an app**, with the app's name. See [Get Workspace Usage](/reference/workflow-steps/general/get-workspace-usage/).
+
+## Next Steps
+
+- [Reading Data and the Signed-In User](/guides/panel-apps/accessing-data/) — how a Panel app reads data as its viewer.
+- [Reading Data and the Signed-In User in a Dash App](/guides/dash-apps/accessing-data/) — the same for Dash.
+- [Using a Panel App](/guides/panel-apps/using/) — build status, locking and editing an app.

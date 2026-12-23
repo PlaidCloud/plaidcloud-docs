@@ -32,7 +32,7 @@ Para um aplicativo [App Runner](/pt-br/guides/workflows/use-converted-alteryx-ap
 
 Clique no ícone de **cadeado** na linha de um aplicativo para protegê-lo contra alterações acidentais. Enquanto um aplicativo está bloqueado:
 
-- **Editar**, **Remover** e **Recompilar** não são executados e informam que o aplicativo está bloqueado.
+- **Remover** e **Recompilar** não são executados e informam que o aplicativo está bloqueado, e **Editar** também não é executado para um aplicativo WASM. **Editar** em um aplicativo de servidor bloqueado abre as configurações dele somente para leitura, exceto as [configurações do Weave](/pt-br/guides/panel-apps/weave-in-apps/#ativar-o-weave-para-o-aplicativo), que você ainda pode salvar.
 - Um **push no branch de um aplicativo de servidor não o recompila** — a recompilação automática é ignorada até você desbloquear o aplicativo. Nenhuma compilação é executada para um push ignorado, então nada novo aparece nos logs de Compilação do aplicativo; faça um novo push (ou use **Recompilar**) após o desbloqueio para incorporar a alteração.
 - Abrir o aplicativo, ver seus logs e ver suas métricas de uso continuam funcionando — o bloqueio impede apenas alterações, nunca quem o visualiza.
 
@@ -101,7 +101,7 @@ Abaixo do resumo, você tem um detalhamento **por usuário** e **por dia**, para
 
 Clique no ícone de **lápis** na linha de um aplicativo para editá-lo. O formulário de edição corresponde ao tempo de execução do aplicativo.
 
-Para um aplicativo de **servidor**, você pode alterar o nome, o slug, o branch, o ponto de entrada, a CPU, a memória, o design, o período de inatividade, a opção pública, os domínios de exibição incorporada e o memorando. A **Conexão Git** é fixada quando o aplicativo é criado e é exibida como somente leitura. Salvar recompila o aplicativo — o status dele volta para **Compilando…** até que a nova compilação esteja pronta.
+Para um aplicativo de **servidor**, você pode alterar o nome, o slug, o branch, o ponto de entrada, a CPU, a memória, o design, o período de inatividade, a opção pública, os domínios de exibição incorporada e o memorando. A **Conexão Git** é fixada quando o aplicativo é criado e é exibida como somente leitura. Salvar recompila o aplicativo — o status dele volta para **Compilando…** até que a nova compilação esteja pronta. A janela de edição de um aplicativo de servidor também tem uma seção **Weave**, salva separadamente com **Salvar configurações do Weave**; consulte [Adicionar o Weave a um aplicativo Panel ou Dash](/pt-br/guides/panel-apps/weave-in-apps/).
 
 ## Como remover um aplicativo
 

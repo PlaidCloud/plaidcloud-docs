@@ -32,7 +32,7 @@ Bei einer [App Runner](/de/guides/workflows/use-converted-alteryx-apps/#die-app-
 
 Klicken Sie in der Zeile einer App auf das **Schloss**-Symbol, um sie vor versehentlichen Änderungen zu schützen. Solange eine App gesperrt ist:
 
-- Lehnen **Bearbeiten**, **Entfernen** und **Neu erstellen** die Ausführung ab und teilen Ihnen mit, dass die App gesperrt ist.
+- **Entfernen** und **Neu erstellen** lehnen die Ausführung ab und teilen Ihnen mit, dass die App gesperrt ist, ebenso **Bearbeiten** bei einer WASM-App. **Bearbeiten** öffnet bei einer gesperrten Server-App deren Einstellungen schreibgeschützt, abgesehen von den [Weave-Einstellungen](/de/guides/panel-apps/weave-in-apps/#weave-für-die-app-einschalten), die Sie weiterhin speichern können.
 - Löst ein **Push auf den Branch einer Server-App keinen Neubau aus** – der automatische Neubau wird übersprungen, bis Sie die App entsperren. Für einen übersprungenen Push läuft kein Build, daher erscheint nichts Neues in den Erstellungsprotokollen der App; pushen Sie nach dem Entsperren erneut (oder verwenden Sie **Neu erstellen**), um die Änderung zu übernehmen.
 - Funktionieren das Öffnen der App, das Anzeigen ihrer Protokolle und das Anzeigen ihrer Nutzungskennzahlen weiterhin – die Sperre verhindert nur Änderungen, nie Betrachter.
 
@@ -101,7 +101,7 @@ Unter der Zusammenfassung erhalten Sie eine Aufschlüsselung **pro Benutzer** un
 
 Klicken Sie in der Zeile einer App auf das **Stift**-Symbol, um sie zu bearbeiten. Das Bearbeitungsformular richtet sich nach der Laufzeit der App.
 
-Bei einer **Server**-App können Sie Name, Slug, Branch, Einstiegspunkt, CPU, Arbeitsspeicher, Design, Leerlaufzeitraum, Public-Flag, Domains für die eingebettete Bereitstellung und Memo ändern. Die **Git-Verbindung** steht fest, sobald die App erstellt ist, und wird schreibgeschützt angezeigt. Das Speichern erstellt die App neu – ihr Status wechselt zu **Wird erstellt…**, bis der neue Build bereit ist.
+Bei einer **Server**-App können Sie Name, Slug, Branch, Einstiegspunkt, CPU, Arbeitsspeicher, Design, Leerlaufzeitraum, Public-Flag, Domains für die eingebettete Bereitstellung und Memo ändern. Die **Git-Verbindung** steht fest, sobald die App erstellt ist, und wird schreibgeschützt angezeigt. Das Speichern erstellt die App neu – ihr Status wechselt zu **Wird erstellt…**, bis der neue Build bereit ist. Das Bearbeitungsfenster einer Server-App hat außerdem einen Abschnitt **Weave**, der für sich mit **Weave-Einstellungen speichern** gespeichert wird; siehe [Weave zu einer Panel- oder Dash-App hinzufügen](/de/guides/panel-apps/weave-in-apps/).
 
 ## Eine App entfernen
 

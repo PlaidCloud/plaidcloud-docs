@@ -32,7 +32,7 @@ No caso de uma aplicação [App Runner](/pt-pt/guides/workflows/use-converted-al
 
 Clique no ícone de **cadeado** na linha de uma aplicação para a proteger contra alterações acidentais. Enquanto uma aplicação estiver bloqueada:
 
-- **Editar**, **Remover** e **Recompilar** recusam-se a ser executados e indicam que a aplicação está bloqueada.
+- **Remover** e **Recompilar** recusam-se a ser executados e indicam que a aplicação está bloqueada, e o mesmo acontece com **Editar** numa aplicação WASM. **Editar** numa aplicação de servidor bloqueada abre as respetivas definições só para leitura, exceto as respetivas [definições do Weave](/pt-pt/guides/panel-apps/weave-in-apps/#ativar-o-weave-na-aplicação), que pode continuar a guardar.
 - Um **push para o ramo de uma aplicação de servidor não a recompila** — a recompilação automática é ignorada até desbloquear a aplicação. Não é executada nenhuma compilação para um push ignorado, pelo que nada de novo aparece nos registos de Compilação da aplicação; faça push novamente (ou utilize **Recompilar**) depois de desbloquear para incorporar a alteração.
 - Abrir a aplicação, consultar os respetivos registos e consultar os indicadores de utilização continuam a funcionar — o bloqueio impede apenas alterações, nunca o acesso de quem a visualiza.
 
@@ -101,7 +101,7 @@ Abaixo do resumo, é apresentada uma discriminação **por utilizador** e **por 
 
 Clique no ícone de **lápis** na linha de uma aplicação para a editar. O formulário de edição corresponde ao tempo de execução da aplicação.
 
-No caso de uma aplicação de **servidor**, pode alterar o nome, o slug, o ramo, o ponto de entrada, a CPU, a memória, o design, o período de inatividade, a opção pública, os domínios de publicação incorporada e o memorando. A **Ligação Git** fica fixa depois de a aplicação ser criada e é apresentada apenas para leitura. Guardar recompila a aplicação — o respetivo estado volta a **A compilar…** até a nova compilação estar pronta.
+No caso de uma aplicação de **servidor**, pode alterar o nome, o slug, o ramo, o ponto de entrada, a CPU, a memória, o design, o período de inatividade, a opção pública, os domínios de publicação incorporada e o memorando. A **Ligação Git** fica fixa depois de a aplicação ser criada e é apresentada apenas para leitura. Guardar recompila a aplicação — o respetivo estado volta a **A compilar…** até a nova compilação estar pronta. A janela de edição de uma aplicação de servidor tem também uma secção **Weave**, guardada em separado com **Guardar definições do Weave**; consulte [Adicionar o Weave a uma aplicação Panel ou Dash](/pt-pt/guides/panel-apps/weave-in-apps/).
 
 ## Remover uma aplicação
 

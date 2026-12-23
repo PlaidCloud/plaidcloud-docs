@@ -62,3 +62,4 @@ PlaidCloud ejecuta su aplicación con **gunicorn con múltiples hilos**, por lo 
 - [Implementar una aplicación de Dash desde PlaidCloud Git](/es/guides/dash-apps/deploy-from-git/): el camino completo desde el repositorio hasta una aplicación servida, con una conexión administrada sin credenciales.
 - [Lectura de datos y el usuario con sesión iniciada en una aplicación de Dash](/es/guides/dash-apps/accessing-data/): consulte los datos de PlaidCloud como la persona que está viendo la aplicación.
 - [Uso de una aplicación de Dash](/es/guides/dash-apps/using/): estado de compilación, apertura de la aplicación, registros y eliminación.
+- [Agregar Weave a una aplicación de Panel o de Dash](/es/guides/panel-apps/weave-in-apps/): permita que los espectadores le pregunten a Weave sobre los datos de la aplicación.

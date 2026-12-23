@@ -26,7 +26,7 @@ Utilisez **Régénérer** après des modifications de dépendances, des mises à
 
 Cliquez sur l'icône **Verrouiller** de la ligne d'une application pour la protéger des modifications accidentelles. Tant qu'une application Dash est verrouillée :
 
-- **Modifier**, **Supprimer** et **Régénérer** refusent de s'exécuter et vous indiquent que l'application est verrouillée.
+- **Supprimer** et **Régénérer** refusent de s'exécuter et vous indiquent que l'application est verrouillée. **Modifier** ouvre les paramètres de l'application en lecture seule, à l'exception de ses [paramètres Weave](/fr/guides/panel-apps/weave-in-apps/#activer-weave-pour-lapplication), que vous pouvez toujours enregistrer.
 - **Un push sur la branche de l'application ne la régénère pas** — la régénération automatique est ignorée jusqu'au déverrouillage de l'application. Effectuez un nouveau push (ou utilisez **Régénérer**) après le déverrouillage pour prendre en compte la modification.
 - L'ouverture de l'application et la consultation de ses journaux continuent de fonctionner — le verrou n'empêche que les modifications, jamais les personnes qui consultent l'application.
 
@@ -50,7 +50,7 @@ Cliquez sur l'icône **Afficher les journaux** de la ligne d'une application Das
 
 ## Modifier une application
 
-Cliquez sur l'icône en forme de **crayon** de la ligne d'une application Dash pour la modifier. Vous pouvez modifier le nom, le slug, la branche, le point d'entrée, le CPU, la mémoire, le délai d'inactivité, l'indicateur public, les domaines de diffusion intégrée et le mémo. La **Connexion Git** est figée une fois l'application créée et s'affiche en lecture seule. Il n'y a pas de champ **Conception** à modifier : ce paramètre est propre à Panel. L'enregistrement régénère l'application — son statut repasse à **Génération en cours…** jusqu'à ce que la nouvelle génération soit prête.
+Cliquez sur l'icône en forme de **crayon** de la ligne d'une application Dash pour la modifier. Vous pouvez modifier le nom, le slug, la branche, le point d'entrée, le CPU, la mémoire, le délai d'inactivité, l'indicateur public, les domaines de diffusion intégrée et le mémo. La **Connexion Git** est figée une fois l'application créée et s'affiche en lecture seule. Il n'y a pas de champ **Conception** à modifier : ce paramètre est propre à Panel. L'enregistrement régénère l'application — son statut repasse à **Génération en cours…** jusqu'à ce que la nouvelle génération soit prête. La fenêtre de modification comporte aussi une section **Weave**, enregistrée séparément avec **Enregistrer les paramètres de Weave** ; voir [Ajouter Weave à une application Panel ou Dash](/fr/guides/panel-apps/weave-in-apps/).
 
 ## Supprimer une application
 

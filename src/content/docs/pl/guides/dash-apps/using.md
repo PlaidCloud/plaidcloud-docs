@@ -26,7 +26,7 @@ Użyj opcji **Zbuduj ponownie** po zmianie zależności, aktualizacji obrazu baz
 
 Kliknij ikonę **blokady** w wierszu aplikacji, aby chronić ją przed przypadkowymi zmianami. Gdy aplikacja Dash jest zablokowana:
 
-- Operacje **Edytuj**, **Usuń** i **Zbuduj ponownie** nie są wykonywane, a komunikat informuje, że aplikacja jest zablokowana.
+- Operacje **Usuń** i **Zbuduj ponownie** nie są wykonywane, a komunikat informuje, że aplikacja jest zablokowana. **Edytuj** otwiera ustawienia aplikacji tylko do odczytu, z wyjątkiem jej [ustawień Weave](/pl/guides/panel-apps/weave-in-apps/#włączanie-weave-dla-aplikacji), które nadal można zapisać.
 - **Wypchnięcie zmian do gałęzi aplikacji nie powoduje jej ponownego zbudowania** — automatyczne ponowne budowanie jest pomijane do czasu odblokowania aplikacji. Po odblokowaniu wypchnij zmiany ponownie (lub użyj opcji **Zbuduj ponownie**), aby je uwzględnić.
 - Otwieranie aplikacji i przeglądanie jej dzienników nadal działa — blokada zatrzymuje tylko zmiany, nigdy osoby przeglądające.
 
@@ -50,7 +50,7 @@ Kliknij ikonę **Wyświetl dzienniki** w wierszu aplikacji Dash, aby otworzyć p
 
 ## Edytowanie aplikacji
 
-Kliknij ikonę **ołówka** w wierszu aplikacji Dash, aby ją edytować. Możesz zmienić nazwę, slug, gałąź, punkt wejścia, procesor, pamięć, okres bezczynności, flagę publiczną, domeny osadzonego udostępniania i notatkę. Pole **Połączenie Git** jest ustalane podczas tworzenia aplikacji i wyświetlane tylko do odczytu. Nie ma pola **Projekt** do edycji — to ustawienie dotyczy wyłącznie aplikacji Panel. Zapisanie powoduje ponowne zbudowanie aplikacji — jej stan wraca do **Budowanie…**, dopóki nowa wersja nie będzie gotowa.
+Kliknij ikonę **ołówka** w wierszu aplikacji Dash, aby ją edytować. Możesz zmienić nazwę, slug, gałąź, punkt wejścia, procesor, pamięć, okres bezczynności, flagę publiczną, domeny osadzonego udostępniania i notatkę. Pole **Połączenie Git** jest ustalane podczas tworzenia aplikacji i wyświetlane tylko do odczytu. Nie ma pola **Projekt** do edycji — to ustawienie dotyczy wyłącznie aplikacji Panel. Zapisanie powoduje ponowne zbudowanie aplikacji — jej stan wraca do **Budowanie…**, dopóki nowa wersja nie będzie gotowa. Okno edycji ma także sekcję **Weave**, zapisywaną osobno przyciskiem **Zapisz ustawienia Weave**; zobacz [Dodawanie Weave do aplikacji Panel lub Dash](/pl/guides/panel-apps/weave-in-apps/).
 
 ## Usuwanie aplikacji
 

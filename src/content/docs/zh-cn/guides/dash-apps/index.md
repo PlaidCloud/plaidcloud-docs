@@ -62,3 +62,4 @@ PlaidCloud 在**带线程的 gunicorn** 下运行您的应用，因此它可以�
 - [从 PlaidCloud Git 部署 Dash 应用](/zh-cn/guides/dash-apps/deploy-from-git/)：使用免凭据的托管连接，从仓库到已上线应用的完整路径。
 - [在 Dash 应用中读取数据和已登录用户](/zh-cn/guides/dash-apps/accessing-data/)：以查看应用的人的身份查询 PlaidCloud 数据。
 - [使用 Dash 应用](/zh-cn/guides/dash-apps/using/)：构建状态、打开应用、日志和移除应用。
+- [为 Panel 或 Dash 应用添加 Weave](/zh-cn/guides/panel-apps/weave-in-apps/)：让查看者向 Weave 询问应用的数据。

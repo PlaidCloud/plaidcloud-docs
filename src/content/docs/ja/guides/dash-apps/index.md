@@ -62,3 +62,4 @@ PlaidCloud は、アプリを**スレッド化された gunicorn** で実行し�
 - [PlaidCloud GitからDashアプリをデプロイする](/ja/guides/dash-apps/deploy-from-git/): 認証情報不要のマネージド接続を使って、リポジトリからアプリの提供までを行う全手順。
 - [Dashアプリでのデータとサインイン中ユーザーの読み取り](/ja/guides/dash-apps/accessing-data/): アプリを閲覧しているユーザーとして PlaidCloud のデータにクエリを実行します。
 - [Dashアプリの使用](/ja/guides/dash-apps/using/): ビルドステータス、アプリを開く、ログ、削除。
+- [PanelアプリまたはDashアプリにWeaveを追加する](/ja/guides/panel-apps/weave-in-apps/): 閲覧者がアプリのデータについてWeaveに質問できるようにします。

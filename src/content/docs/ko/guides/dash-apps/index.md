@@ -62,3 +62,4 @@ PlaidCloud는 앱을 **스레드 방식의 gunicorn** 아래에서 실행하므�
 - [PlaidCloud Git에서 Dash 앱 배포](/ko/guides/dash-apps/deploy-from-git/) — 자격 증명이 필요 없는 관리형 연결을 사용하여 리포지토리에서 서비스 중인 앱까지 이르는 전체 과정입니다.
 - [Dash 앱에서 데이터와 로그인한 사용자 읽기](/ko/guides/dash-apps/accessing-data/) — 앱을 보는 사람의 권한으로 PlaidCloud 데이터를 쿼리합니다.
 - [Dash 앱 사용](/ko/guides/dash-apps/using/) — 빌드 상태, 앱 열기, 로그, 앱 제거를 설명합니다.
+- [Panel 또는 Dash 앱에 Weave 추가](/ko/guides/panel-apps/weave-in-apps/) — 보기 사용자가 앱의 데이터에 대해 Weave에 질문할 수 있게 합니다.

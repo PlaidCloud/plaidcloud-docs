@@ -59,6 +59,7 @@ Panelアプリを使用すると、パラメーター化された入力、ライ
 - [Panel Studio](/ja/guides/panel-apps/studio/) — リポジトリを設定することなく、PlaidCloudでアプリを作成、編集、プレビュー、公開します。
 - [PlaidCloud GitからのPanelアプリのデプロイ](/ja/guides/panel-apps/deploy-from-git/) — 認証情報不要の管理対象接続を使用して、リポジトリから提供されるアプリまでの一連の流れを説明します。
 - [WeaveによるPanelアプリの構築](/ja/guides/panel-apps/build-with-weave/) — アプリを説明し、Weaveが提案する変更を正確に承認します。
+- [PanelアプリまたはDashアプリにWeaveを追加する](/ja/guides/panel-apps/weave-in-apps/) — 閲覧者がアプリのデータについてWeaveに質問できるようにします。質問できる範囲と上限はアプリのオーナーが設定します。
 - [Panelアプリの作成](/ja/guides/panel-apps/creating/) — 空のアプリ、テーブル、ギャラリーからStudioアプリを開始するか、gitからサーバーアプリ、ファイルからWASMアプリを公開します。
 - [Panelアプリキット](/ja/guides/panel-apps/app-kit/) — フィルター、主要な数値、サーバーでページ分割されるデータグリッド、チャート、フォーム、実行ボタン、保存された設定、印刷を備えた、ライトとダークのPlaidCloudのような見た目のアプリを構築します。
 - [Panelアプリ向けのData API](/ja/guides/panel-apps/data-api/) — サーバー上で、テーブルのフィルター、ページ送り、カウント、集計を行います。
