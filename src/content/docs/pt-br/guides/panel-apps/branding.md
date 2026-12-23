@@ -65,7 +65,7 @@ Um aplicativo publicado com um projeto lê as tabelas desse projeto por padrão,
 ### Para aplicativos existentes
 
 1. Abra **Aplicativos**.
-2. Clique no ícone **Atribuir** na linha do aplicativo que você quer mover.
+2. Clique no ícone de lápis e régua (Atribuir ao projeto…) na linha do aplicativo que você quer mover.
 3. Escolha o **Projeto** e clique em **Revisar**.
 4. Leia o resultado. Ele lista os membros do espaço de trabalho que hoje conseguem abrir o aplicativo, mas não são membros do projeto.
 5. Clique em **Atribuir**.
@@ -74,7 +74,7 @@ Revisar não altera nada. A coluna **Projeto** em **Aplicativos** mostra o proje
 
 ### Acesso
 
-Quem pode abrir um aplicativo não muda hoje por causa do projeto dele: os visualizadores que já podiam abrir o aplicativo continuam podendo. Com o tempo, o acesso a um aplicativo passará a seguir a participação no projeto dele, e é por isso que **Revisar** lista os membros que não estão no projeto, para que você possa adicioná-los antes.
+Um aplicativo em um projeto só abre para os membros desse projeto, ou para qualquer pessoa se **Permitir acesso público** estiver ativado. **Revisar** lista os membros do espaço de trabalho que não estão no projeto, para que você possa adicioná-los antes de atribuir o aplicativo.
 
 ## Próximas etapas
 

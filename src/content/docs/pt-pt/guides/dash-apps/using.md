@@ -26,7 +26,7 @@ Utilize **Recompilar** após alterações de dependências, atualizações da im
 
 Clique no ícone de **cadeado** na linha de uma aplicação para a proteger contra alterações acidentais. Enquanto uma aplicação Dash estiver bloqueada:
 
-- **Editar**, **Remover** e **Recompilar** recusam-se a ser executados e indicam que a aplicação está bloqueada.
+- O ícone de menos (Eliminar) e o ícone de compilação (Recompilar) recusam-se a ser executados e indicam que a aplicação está bloqueada. O ícone de lápis (Editar) abre as definições da aplicação só para leitura, exceto as respetivas [definições do Weave](/pt-pt/guides/panel-apps/weave-in-apps/#ativar-o-weave-na-aplicação), que alguém com acesso de edição ao projeto da aplicação pode continuar a guardar.
 - **Um push para o ramo da aplicação não a recompila** — a recompilação automática é ignorada até desbloquear a aplicação. Faça push novamente (ou utilize **Recompilar**) depois de desbloquear para incorporar a alteração.
 - Abrir a aplicação e consultar os respetivos registos continuam a funcionar — o bloqueio impede apenas alterações, nunca o acesso de quem a visualiza.
 
@@ -50,7 +50,7 @@ Clique no ícone **Ver registos** na linha de uma aplicação Dash para abrir o 
 
 ## Editar uma aplicação
 
-Clique no ícone de **lápis** na linha de uma aplicação Dash para a editar. Pode alterar o nome, o slug, o ramo, o ponto de entrada, a CPU, a memória, o período de inatividade, a opção pública, os domínios de publicação incorporada e o memorando. A **Ligação Git** fica fixa depois de a aplicação ser criada e é apresentada apenas para leitura. Não existe um campo **Design** para editar — essa definição é específica do Panel. Guardar recompila a aplicação — o respetivo estado volta a **A compilar…** até a nova compilação estar pronta.
+Clique no ícone de **lápis** na linha de uma aplicação Dash para a editar. Pode alterar o nome, o slug, o ramo, o ponto de entrada, a CPU, a memória, o período de inatividade, a opção pública, os domínios de publicação incorporada e o memorando. A **Ligação Git** fica fixa depois de a aplicação ser criada e é apresentada apenas para leitura. Não existe um campo **Design** para editar — essa definição é específica do Panel. Guardar recompila a aplicação — o respetivo estado volta a **A compilar…** até a nova compilação estar pronta. A janela de edição tem também uma secção **Weave**, guardada em separado com **Guardar definições do Weave**; consulte [Adicionar o Weave a uma aplicação Panel ou Dash](/pt-pt/guides/panel-apps/weave-in-apps/).
 
 ## Remover uma aplicação
 

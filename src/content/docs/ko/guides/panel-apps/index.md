@@ -59,6 +59,7 @@ Panel 앱을 사용하면 매개변수화된 입력, 라이브 차트, 포함된
 - [Panel Studio](/ko/guides/panel-apps/studio/) — 리포지토리를 설정하지 않고 PlaidCloud에서 앱을 만들고, 편집하고, 미리 보고, 게시합니다.
 - [PlaidCloud Git에서 Panel 앱 배포](/ko/guides/panel-apps/deploy-from-git/) — 자격 증명이 필요 없는 관리형 연결을 사용하여 리포지토리에서 제공되는 앱까지의 전체 과정입니다.
 - [Weave로 Panel 앱 빌드](/ko/guides/panel-apps/build-with-weave/) — 앱을 설명하고 Weave가 제안하는 정확한 변경 사항을 승인합니다.
+- [Panel 또는 Dash 앱에 Weave 추가](/ko/guides/panel-apps/weave-in-apps/) — 보기 사용자가 앱의 데이터에 대해 Weave에 질문할 수 있게 하며, 범위와 한도는 앱 소유자가 정합니다.
 - [Panel 앱 만들기](/ko/guides/panel-apps/creating/) — 빈 앱, 테이블 또는 갤러리에서 Studio 앱을 시작하거나, git에서 서버 앱을, 파일에서 WASM 앱을 게시합니다.
 - [Panel 앱 키트](/ko/guides/panel-apps/app-kit/) — 필터, 핵심 수치, 서버 페이징 데이터 그리드, 차트, 양식, 실행 버튼, 저장된 설정, 인쇄 기능으로 라이트 및 다크 테마에서 PlaidCloud와 같은 모양의 앱을 빌드합니다.
 - [Panel 앱용 Data API](/ko/guides/panel-apps/data-api/) — 서버에서 테이블을 필터링, 페이징, 개수 계산, 집계합니다.

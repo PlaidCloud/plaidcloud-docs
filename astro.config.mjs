@@ -726,6 +726,7 @@ export default defineConfig({
 										'guides/panel-apps/studio',
 										'guides/panel-apps/app-kit',
 										'guides/panel-apps/build-with-weave',
+										'guides/panel-apps/weave-in-apps',
 										'guides/panel-apps/branding',
 										'guides/panel-apps/alerts-and-digests',
 									],

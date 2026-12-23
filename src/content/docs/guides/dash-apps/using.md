@@ -25,7 +25,7 @@ Use **Rebuild** after dependency changes, base-image updates, or a transient fai
 
 Click the **lock** icon on an app's row to protect it from accidental changes. While a Dash app is locked:
 
-- **Edit**, **Remove**, and **Rebuild** refuse to run and tell you the app is locked.
+- The minus icon (Delete) and the compile icon (Rebuild) refuse to run and tell you the app is locked. The pencil icon (Edit) opens the app's settings read-only, apart from its [Weave settings](/guides/panel-apps/weave-in-apps/#turn-weave-on-for-the-app), which someone with edit access to the app's project can still save.
 - **A push to the app's branch does not rebuild it** — the automatic rebuild is skipped until you unlock the app. Push again (or use **Rebuild**) after unlocking to pick the change up.
 - Opening the app and viewing its logs both keep working — the lock only stops changes, never viewers.
 
@@ -49,7 +49,7 @@ Click the **View Logs** icon on a Dash app's row to open its log viewer, with th
 
 ## Editing an App
 
-Click the **pencil** icon on a Dash app's row to edit it. You can change the name, slug, branch, entry point, CPU, memory, idle window, public flag, embedded-serving domains, and memo. The **Git Connection** is fixed once the app is created and is shown read-only. There is no **Design** field to edit — that setting is Panel-specific. Saving rebuilds the app — its status returns to **Building…** until the new build is ready.
+Click the **pencil** icon on a Dash app's row to edit it. You can change the name, slug, branch, entry point, CPU, memory, idle window, public flag, embedded-serving domains, and memo. The **Git Connection** is fixed once the app is created and is shown read-only. There is no **Design** field to edit — that setting is Panel-specific. Saving rebuilds the app — its status returns to **Building…** until the new build is ready. The edit window also has a **Weave** section, saved on its own with **Save Weave settings**; see [Add Weave to a Panel or Dash App](/guides/panel-apps/weave-in-apps/).
 
 ## Removing an App
 

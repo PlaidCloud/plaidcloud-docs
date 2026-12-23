@@ -64,7 +64,7 @@ An app published with a project reads that project's tables by default, so `tabl
 ### For Existing Apps
 
 1. Open **Apps**.
-2. Click the **Assign** icon on the row of the app you want to move.
+2. Click the pencil-and-ruler icon (Assign to project…) on the row of the app you want to move.
 3. Choose the **Project** and click **Review**.
 4. Read the result. It lists the workspace members who can open the app today but are not members of the project.
 5. Click **Assign**.
@@ -73,7 +73,7 @@ Review changes nothing. The **Project** column in **Apps** shows each app's proj
 
 ### Access
 
-Who can open an app is unchanged by its project today: viewers who could open the app before still can. Over time, access to an app will follow membership of its project, which is why **Review** lists the members who are not in the project, so you can add them first.
+An app in a project opens only for members of that project, or for anyone if **Allow Public Access** is on. **Review** lists the workspace members who aren't in the project, so you can add them before you assign the app.
 
 ## Next Steps
 

@@ -59,6 +59,7 @@ Panel 应用可让您直接从 PlaidCloud 发布交互式 [HoloViz Panel](https:
 - [Panel Studio](/zh-cn/guides/panel-apps/studio/)：在 PlaidCloud 中创建、编辑、预览和发布应用，无需设置仓库。
 - [从 PlaidCloud Git 部署 Panel 应用](/zh-cn/guides/panel-apps/deploy-from-git/)：使用无需凭据的受管理连接，从仓库到已提供服务的应用的完整路径。
 - [使用 Weave 构建 Panel 应用](/zh-cn/guides/panel-apps/build-with-weave/)：描述应用，并批准 Weave 提出的确切更改。
+- [为 Panel 或 Dash 应用添加 Weave](/zh-cn/guides/panel-apps/weave-in-apps/)：让查看者向 Weave 询问应用的数据，范围和限额由其所有者设置。
 - [创建 Panel 应用](/zh-cn/guides/panel-apps/creating/)：通过空白应用、表或应用库启动 Studio 应用，或者从 git 发布服务器应用，或从文件发布 WASM 应用。
 - [Panel 应用套件](/zh-cn/guides/panel-apps/app-kit/)：构建外观与 PlaidCloud 一致、支持浅色和深色的应用，包含筛选器、关键数字、服务器分页的数据网格、图表、表单、运行按钮、已保存的设置和打印。
 - [Panel 应用的 Data API](/zh-cn/guides/panel-apps/data-api/)：在服务器上筛选、分页、计数和聚合表。

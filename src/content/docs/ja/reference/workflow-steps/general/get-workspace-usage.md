@@ -55,8 +55,8 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 | メンバー列 | 上記のとおり。 |
 | `member` | メンバーの姓名。どちらも設定されていない場合はユーザー名。 |
 | `area` | `PlaidCloud app`、`Dashboards`、`Apps`、`Notebooks`、`AI` のいずれか。 |
-| `action` | `Opened app`、`Opened screen`、`Opened step`、`Saved step`、`Used palette action`、`Viewed dashboard`、`Used chart`、`Opened notebook`、`Saved notebook` のいずれか。AI の場合は、`Asked Weave`、`Asked Weave on mobile or PlaidXL`、`Used an AI assist`、`Used an MCP tool`、`Ran an AI step`、`Weave job ran`、`Service account used an MCP tool`、`AI step ran on a schedule` のいずれか。 |
-| `item_type` | `App area`、`Screen`、`Step`、`Palette action`、`Dashboard`、`Chart`、`App`、`Notebook` のいずれか。AI の場合は、`Weave agent`、`Chat`、`Assist`、`MCP tool`、`Step`、`Weave job` のいずれか。 |
+| `action` | `Opened app`、`Opened screen`、`Opened step`、`Saved step`、`Used palette action`、`Viewed dashboard`、`Used chart`、`Opened notebook`、`Saved notebook` のいずれか。AI の場合は、`Asked Weave`、`Asked Weave on mobile or PlaidXL`、`Asked Weave in an app`、`Used an AI assist`、`Used an MCP tool`、`Ran an AI step`、`Weave job ran`、`Service account used an MCP tool`、`AI step ran on a schedule` のいずれか。 |
+| `item_type` | `App area`、`Screen`、`Step`、`Palette action`、`Dashboard`、`Chart`、`App`、`Notebook` のいずれか。AI の場合は、`Weave agent`、`Chat`、`App`、`Assist`、`MCP tool`、`Step`、`Weave job` のいずれか。 |
 | `item_id` | 項目の ID。ノートブックの場合はそのパス。 |
 | `item_name` | 項目の名前。画面またはアプリ領域は `Members List` のような言葉、ステップはステップタイプ、ダッシュボード、グラフ、アプリはその名前、ノートブックはそのパス。AI ステップの場合は、`Finance › Month-End Close › Summarize Variances` のように、そのプロジェクト、ワークフロー、ステップ。名前が見つからない場合は項目の ID。 |
 | `events` | その日にメンバーがそれを行った回数。 |
