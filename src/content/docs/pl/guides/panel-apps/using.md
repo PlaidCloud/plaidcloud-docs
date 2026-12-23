@@ -32,7 +32,7 @@ W przypadku aplikacji [App Runner](/pl/guides/workflows/use-converted-alteryx-ap
 
 Kliknij ikonę **blokady** w wierszu aplikacji, aby chronić ją przed przypadkowymi zmianami. Gdy aplikacja jest zablokowana:
 
-- Ikona minusa (Usuń) i ikona kompilacji (Zbuduj ponownie) nie wykonują operacji, a komunikat informuje, że aplikacja jest zablokowana; tak samo działa ikona ołówka (Edytuj) w przypadku aplikacji WASM. Ikona ołówka w zablokowanej aplikacji serwerowej otwiera jej ustawienia tylko do odczytu, z wyjątkiem jej [ustawień Weave](/pl/guides/panel-apps/weave-in-apps/#włączanie-weave-dla-aplikacji), które nadal można zapisać.
+- Ikona minusa (Usuń) i ikona kompilacji (Zbuduj ponownie) nie wykonują operacji, a komunikat informuje, że aplikacja jest zablokowana; tak samo działa ikona ołówka (Edytuj) w przypadku aplikacji WASM. Ikona ołówka w zablokowanej aplikacji serwerowej otwiera jej ustawienia tylko do odczytu, z wyjątkiem jej [ustawień Weave](/pl/guides/panel-apps/weave-in-apps/#włączanie-weave-dla-aplikacji), które nadal może zapisać osoba z dostępem do edycji projektu aplikacji.
 - **Wypchnięcie zmian do gałęzi aplikacji serwerowej nie powoduje jej ponownego zbudowania** — automatyczne ponowne budowanie jest pomijane do czasu odblokowania aplikacji. Pominięte wypchnięcie nie uruchamia żadnego budowania, więc w dziennikach budowania aplikacji nie pojawia się nic nowego; po odblokowaniu wypchnij zmiany ponownie (lub użyj opcji **Zbuduj ponownie**), aby je uwzględnić.
 - Otwieranie aplikacji, przeglądanie jej dzienników i przeglądanie jej metryk użycia nadal działają — blokada zatrzymuje tylko zmiany, nigdy osoby przeglądające.
 

@@ -10,7 +10,7 @@ A server Panel app or a Dash app can have a Weave chat box. Its viewers ask ques
 | Who | Does what | Where |
 |---|---|---|
 | The app's author | Adds the chat box to the app | The app's code |
-| Someone with edit access to the app's project | Turns Weave on for the app and chooses what it may read and how much it may be used | The **Weave** section of the app's edit window |
+| Someone with edit access to the app's project and the role to edit apps | Turns Weave on for the app and chooses what it may read and how much it may be used | The **Weave** section of the app's edit window |
 
 Weave doesn't answer until both are done: a chat box in an app whose **Weave** section is off says *Weave isn't enabled for this app.* Weave in an app is for server Panel apps and Dash apps. A browser-only (WASM) app has no **Weave** section.
 
@@ -84,7 +84,7 @@ If the function that returns the view raises an error, the question is sent with
 
 ## Turn Weave On for the App
 
-Weave is off for an app until someone with edit access to its project turns it on. The settings belong to an app that already exists, so publish the app first and assign it to a project. An app that belongs to no project can't use Weave.
+Weave is off for an app until someone with edit access to its project, and the role to edit apps, turns it on. The settings belong to an app that already exists, so publish the app first and assign it to a project. An app that belongs to no project can't use Weave.
 
 1. Open **Apps** and click the **pencil** icon on the app's row.
 2. In the **Weave** section, check **Let viewers ask Weave about this app**.
@@ -99,7 +99,7 @@ Moving the app to another project, with the pencil-and-ruler icon (Assign to pro
 
 ### Who Can Change the Settings
 
-Only someone with edit access to the app's project can change the settings, and only while the project is neither locked nor in the trash. The app's Weave settings are sent only to such a person. For everyone else the checkbox is disabled and the section says *You can't change Weave settings for this app.*
+Only someone with edit access to the app's project and the role to edit apps can change the settings, and only while the project is neither locked nor in the trash. The app's Weave settings are sent only to such a person. For everyone else the checkbox is disabled and the section says *You can't change Weave settings for this app.*
 
 The app's own lock doesn't affect the section. A locked server or Dash app opens read-only from its **pencil** icon, and someone who may change its Weave settings can still save them. Only that person sees *Weave settings are saved separately and the lock does not affect them.* See [Locking an App](/guides/panel-apps/using/#locking-an-app).
 
@@ -114,9 +114,9 @@ The app's own lock doesn't affect the section. A locked server or Dash app opens
 
 Each list holds at most 100 items. The lists show the app's own project: a table, metric or path from another project can't be added.
 
-The scope only narrows. Each viewer still sees only what their own project access and row-level security allow, and nothing here widens that. Weave in an app can read and query data, and it changes nothing. Weave can't query a table outside the scope.
+The scope only narrows. Each viewer still sees only what their own project access and row-level security allow, and nothing here widens that. Weave in an app can read and query data, and it changes nothing. Weave can't run its own query on, or describe, a table outside the scope. A metric you choose may read tables of its own.
 
-A saved item that was later deleted, or moved out of the project, is no longer offered to Weave. An item you can't see because of your own access stays in the scope when you save, and the section says how many (for example, *1 saved item you can't see is kept.*).
+A saved item that was later deleted, or moved out of the project, is no longer offered to Weave. An item you can't see — one your access hides, or one since deleted or moved — stays saved, and the section says how many (for example, *1 saved item you can't see is kept.*).
 
 ### Starter Prompts
 
@@ -128,7 +128,7 @@ Both limits are optional, and a blank one leaves the workspace's own limits in f
 
 | Field | Limit |
 |---|---|
-| **Questions per viewer per hour** | A whole number from 1 to 30. 30 is the most anyone may ask Weave over REST in an hour (the mobile app asks the same way), so a viewer's questions in all of them share it. |
+| **Questions per viewer per hour** | A whole number from 1 to 30. 30 is the most anyone may ask Weave in an hour from apps and the mobile app together, so a viewer's questions in all of them share it. |
 | **Monthly budget for this app (USD)** | A positive amount, at most the workspace's monthly AI limit if it has one. It is counted for the calendar month in UTC. |
 
 A viewer who reaches the app's own hourly limit sees *You've reached the hourly limit for Weave questions in this app. Try again later.* A viewer who reaches the shared limit of 30 questions an hour sees *You've reached the hourly limit for Weave questions. Try again later.* An app that has used its monthly budget tells its viewers *Weave is paused for this app this month. Contact the app's owner.*
@@ -143,6 +143,7 @@ The chat's own buttons and messages, quoted on this page, are in English. The ex
 - **While Weave works.** The box shows its progress and a **Stop waiting** button. Weave keeps running that question for up to about 250 seconds, so the next question can meet *Weave is busy. Try again in a moment.*
 - **The answer.** It lists its sources and when the data was last refreshed, and **Show query** displays each query Weave ran.
 - **Turned off.** If a workspace administrator has turned off Weave chat in [AI Features](/guides/ai-assistant/weave-ai-features/), the box says *Weave is turned off for this workspace.*
+- **Off topic.** Weave answers *That's outside what this app's Weave can help with.* and, if the app has starter prompts, lists them after *Try asking, for example:*.
 
 ## See How an App Is Used
 

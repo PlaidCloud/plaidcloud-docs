@@ -11,7 +11,7 @@ Uma aplicação Panel de servidor ou uma aplicação Dash pode ter uma caixa de 
 | Quem | O que faz | Onde |
 |---|---|---|
 | O autor da aplicação | Adiciona a caixa de chat à aplicação | O código da aplicação |
-| Alguém com acesso de edição ao projeto da aplicação | Ativa o Weave para a aplicação e escolhe o que pode ler e quanto pode ser usado | A secção **Weave** da janela de edição da aplicação |
+| Alguém com acesso de edição ao projeto da aplicação e a função para editar aplicações | Ativa o Weave para a aplicação e escolhe o que pode ler e quanto pode ser usado | A secção **Weave** da janela de edição da aplicação |
 
 O Weave não responde enquanto ambos os passos não estiverem concluídos: uma caixa de chat numa aplicação cuja secção **Weave** está desativada diz *Weave isn't enabled for this app.* O Weave numa aplicação destina-se a aplicações Panel de servidor e a aplicações Dash. Uma aplicação WASM, executada apenas no navegador, não tem secção **Weave**.
 
@@ -85,7 +85,7 @@ Se a função que devolve a vista gerar um erro, a pergunta é enviada sem a vis
 
 ## Ativar o Weave na aplicação
 
-O Weave está desativado para uma aplicação até alguém com acesso de edição ao respetivo projeto o ativar. As definições pertencem a uma aplicação que já existe, por isso publique primeiro a aplicação e atribua-a a um projeto. Uma aplicação que não pertence a nenhum projeto não pode usar o Weave.
+O Weave está desativado para uma aplicação até alguém com acesso de edição ao respetivo projeto, e a função para editar aplicações, o ativar. As definições pertencem a uma aplicação que já existe, por isso publique primeiro a aplicação e atribua-a a um projeto. Uma aplicação que não pertence a nenhum projeto não pode usar o Weave.
 
 1. Abra **Aplicações** e clique no ícone de **lápis** na linha da aplicação.
 2. Na secção **Weave**, marque **Permitir que os visualizadores questionem o Weave sobre esta aplicação**.
@@ -100,7 +100,7 @@ Mover a aplicação para outro projeto, com o ícone de lápis e régua (Atribui
 
 ### Quem pode alterar as definições
 
-Só alguém com acesso de edição ao projeto da aplicação pode alterar as definições, e só enquanto o projeto não estiver bloqueado nem no lixo. As definições do Weave da aplicação só são enviadas a essa pessoa. Para todos os outros, a caixa de verificação fica desativada e a secção diz *Não pode alterar as definições do Weave desta aplicação.*
+Só alguém com acesso de edição ao projeto da aplicação e a função para editar aplicações pode alterar as definições, e só enquanto o projeto não estiver bloqueado nem no lixo. As definições do Weave da aplicação só são enviadas a essa pessoa. Para todos os outros, a caixa de verificação fica desativada e a secção diz *Não pode alterar as definições do Weave desta aplicação.*
 
 O bloqueio da própria aplicação não afeta a secção. Uma aplicação de servidor ou Dash bloqueada abre só para leitura a partir do ícone de **lápis**, e quem pode alterar as respetivas definições do Weave continua a poder guardá-las. Só essa pessoa vê *As definições do Weave são guardadas em separado e o bloqueio não as afeta.* Consulte [Bloquear uma aplicação](/pt-pt/guides/panel-apps/using/#bloquear-uma-aplicação).
 
@@ -115,9 +115,9 @@ O bloqueio da própria aplicação não afeta a secção. Uma aplicação de ser
 
 Cada lista tem no máximo 100 itens. As listas mostram o projeto da própria aplicação: não é possível adicionar uma tabela, um indicador ou um caminho de outro projeto.
 
-O âmbito só restringe. Cada visualizador continua a ver apenas o que o respetivo acesso ao projeto e a segurança ao nível da linha permitem, e nada aqui o alarga. O Weave numa aplicação pode ler e consultar dados, e não altera nada. O Weave não pode consultar uma tabela fora do âmbito.
+O âmbito só restringe. Cada visualizador continua a ver apenas o que o respetivo acesso ao projeto e a segurança ao nível da linha permitem, e nada aqui o alarga. O Weave numa aplicação pode ler e consultar dados, e não altera nada. O Weave não pode executar uma consulta própria sobre uma tabela fora do âmbito, nem descrevê-la. Um indicador que escolha pode ler as suas próprias tabelas.
 
-Um item guardado que tenha sido eliminado mais tarde, ou movido para fora do projeto, deixa de ser oferecido ao Weave. Um item que não consegue ver por causa do seu próprio acesso permanece no âmbito quando guarda, e a secção indica quantos são (por exemplo, *Foi mantido 1 item guardado que não consegue ver.*).
+Um item guardado que tenha sido eliminado mais tarde, ou movido para fora do projeto, deixa de ser oferecido ao Weave. Um item que não consegue ver — porque o seu acesso o oculta, ou porque entretanto foi eliminado ou movido — permanece guardado, e a secção indica quantos são (por exemplo, *Foi mantido 1 item guardado que não consegue ver.*).
 
 ### Perguntas iniciais
 
@@ -129,7 +129,7 @@ Ambos os limites são opcionais, e um limite em branco mantém em vigor os limit
 
 | Campo | Limite |
 |---|---|
-| **Perguntas por visualizador por hora** | Um número inteiro de 1 a 30. 30 é o máximo que qualquer pessoa pode perguntar ao Weave através de REST numa hora (a aplicação móvel pergunta da mesma forma), pelo que as perguntas de um visualizador em todas elas partilham esse valor. |
+| **Perguntas por visualizador por hora** | Um número inteiro de 1 a 30. 30 é o máximo que qualquer pessoa pode perguntar ao Weave numa hora a partir das aplicações e da aplicação móvel em conjunto, pelo que as perguntas de um visualizador em todas elas partilham esse valor. |
 | **Orçamento mensal desta aplicação (USD)** | Um montante positivo, no máximo igual ao limite mensal de IA da área de trabalho, se existir. É contado para o mês civil em UTC. |
 
 Um visualizador que atinja o limite horário da própria aplicação vê *You've reached the hourly limit for Weave questions in this app. Try again later.* Um visualizador que atinja o limite partilhado de 30 perguntas por hora vê *You've reached the hourly limit for Weave questions. Try again later.* Uma aplicação que tenha usado o respetivo orçamento mensal diz aos seus visualizadores *Weave is paused for this app this month. Contact the app's owner.*
@@ -144,6 +144,7 @@ Os botões e as mensagens do próprio chat, citados nesta página, estão em ing
 - **Enquanto o Weave trabalha.** A caixa mostra o progresso e um botão **Stop waiting**. O Weave continua a processar essa pergunta durante cerca de 250 segundos, pelo que a pergunta seguinte pode deparar-se com *Weave is busy. Try again in a moment.*
 - **A resposta.** Indica as respetivas fontes e quando os dados foram atualizados pela última vez, e **Show query** mostra cada consulta que o Weave executou.
 - **Desativado.** Se um administrador da área de trabalho tiver desativado o chat do Weave em [Funcionalidades de IA](/pt-pt/guides/ai-assistant/weave-ai-features/), a caixa diz *Weave is turned off for this workspace.*
+- **Fora do tema.** O Weave responde *That's outside what this app's Weave can help with.* e, se a aplicação tiver sugestões iniciais, lista-as depois de *Try asking, for example:*.
 
 ## Ver como uma aplicação é utilizada
 

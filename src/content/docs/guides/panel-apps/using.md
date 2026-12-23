@@ -31,7 +31,7 @@ For an [App Runner](/guides/workflows/use-converted-alteryx-apps/#keeping-the-ap
 
 Click the **lock** icon on an app's row to protect it from accidental changes. While an app is locked:
 
-- The minus icon (Delete) and the compile icon (Rebuild) refuse to run and tell you the app is locked, and so does the pencil icon (Edit) for a WASM app. The pencil icon on a locked server app opens its settings read-only, apart from its [Weave settings](/guides/panel-apps/weave-in-apps/#turn-weave-on-for-the-app), which you can still save.
+- The minus icon (Delete) and the compile icon (Rebuild) refuse to run and tell you the app is locked, and so does the pencil icon (Edit) for a WASM app. The pencil icon on a locked server app opens its settings read-only, apart from its [Weave settings](/guides/panel-apps/weave-in-apps/#turn-weave-on-for-the-app), which someone with edit access to the app's project can still save.
 - A **push to a server app's branch does not rebuild it** — the automatic rebuild is skipped until you unlock the app. No build runs for a skipped push, so nothing new appears in the app's Build logs; push again (or use **Rebuild**) after unlocking to pick the change up.
 - Opening the app, viewing its logs, and viewing its usage metrics all keep working — the lock only stops changes, never viewers.
 

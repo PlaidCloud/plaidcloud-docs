@@ -11,7 +11,7 @@ Eine Server-Panel-App oder eine Dash-App kann ein Weave-Chatfeld haben. Ihre Bet
 | Wer | Was | Wo |
 |---|---|---|
 | Der Autor der App | Fügt der App das Chatfeld hinzu | Im Code der App |
-| Jemand mit Bearbeitungszugriff auf das Projekt der App | Schaltet Weave für die App ein und legt fest, was es lesen darf und wie stark es genutzt werden darf | Im Abschnitt **Weave** des Bearbeitungsfensters der App |
+| Jemand mit Bearbeitungszugriff auf das Projekt der App und der Rolle zum Bearbeiten von Apps | Schaltet Weave für die App ein und legt fest, was es lesen darf und wie stark es genutzt werden darf | Im Abschnitt **Weave** des Bearbeitungsfensters der App |
 
 Weave antwortet erst, wenn beides erledigt ist: Ein Chatfeld in einer App, deren Abschnitt **Weave** ausgeschaltet ist, meldet *Weave ist für diese App nicht aktiviert.* Weave in einer App gibt es für Server-Panel-Apps und Dash-Apps. Eine App, die nur im Browser läuft (WASM), hat keinen Abschnitt **Weave**.
 
@@ -85,7 +85,7 @@ Wenn die Funktion, die die Ansicht zurückgibt, einen Fehler auslöst, wird die 
 
 ## Weave für die App einschalten
 
-Weave ist für eine App ausgeschaltet, bis jemand mit Bearbeitungszugriff auf ihr Projekt es einschaltet. Die Einstellungen gehören zu einer App, die bereits existiert, veröffentlichen Sie die App also zuerst und ordnen Sie sie einem Projekt zu. Eine App, die zu keinem Projekt gehört, kann Weave nicht verwenden.
+Weave ist für eine App ausgeschaltet, bis jemand mit Bearbeitungszugriff auf ihr Projekt und der Rolle zum Bearbeiten von Apps es einschaltet. Die Einstellungen gehören zu einer App, die bereits existiert, veröffentlichen Sie die App also zuerst und ordnen Sie sie einem Projekt zu. Eine App, die zu keinem Projekt gehört, kann Weave nicht verwenden.
 
 1. Öffnen Sie **Apps** und klicken Sie in der Zeile der App auf das **Stift**-Symbol.
 2. Aktivieren Sie im Abschnitt **Weave** das Kontrollkästchen **Betrachtern erlauben, Weave zu dieser App zu befragen**.
@@ -100,7 +100,7 @@ Wenn Sie die App über das Stift-und-Lineal-Symbol (Projekt zuweisen…) in ihre
 
 ### Wer die Einstellungen ändern kann
 
-Nur wer Bearbeitungszugriff auf das Projekt der App hat, kann die Einstellungen ändern, und nur solange das Projekt weder gesperrt noch im Papierkorb ist. Die Weave-Einstellungen der App werden nur an eine solche Person gesendet. Für alle anderen ist das Kontrollkästchen deaktiviert, und der Abschnitt meldet *Sie können die Weave-Einstellungen für diese App nicht ändern.*
+Nur wer Bearbeitungszugriff auf das Projekt der App und die Rolle zum Bearbeiten von Apps hat, kann die Einstellungen ändern, und nur solange das Projekt weder gesperrt noch im Papierkorb ist. Die Weave-Einstellungen der App werden nur an eine solche Person gesendet. Für alle anderen ist das Kontrollkästchen deaktiviert, und der Abschnitt meldet *Sie können die Weave-Einstellungen für diese App nicht ändern.*
 
 Die Sperre der App selbst wirkt sich nicht auf den Abschnitt aus. Eine gesperrte Server- oder Dash-App öffnet sich über ihr **Stift**-Symbol schreibgeschützt, und wer ihre Weave-Einstellungen ändern darf, kann sie weiterhin speichern. Nur diese Person sieht *Die Weave-Einstellungen werden getrennt gespeichert und von der Sperre nicht beeinflusst.* Siehe [Eine App sperren](/de/guides/panel-apps/using/#eine-app-sperren).
 
@@ -115,9 +115,9 @@ Die Sperre der App selbst wirkt sich nicht auf den Abschnitt aus. Eine gesperrte
 
 Jede Liste enthält höchstens 100 Einträge. Die Listen zeigen das eigene Projekt der App: Eine Tabelle, Kennzahl oder ein Pfad aus einem anderen Projekt kann nicht hinzugefügt werden.
 
-Der Umfang schränkt nur ein. Jeder Betrachter sieht weiterhin nur das, was sein eigener Projektzugriff und seine Sicherheit auf Zeilenebene erlauben, und nichts hier erweitert das. Weave in einer App kann Daten lesen und abfragen und ändert nichts. Weave kann keine Tabelle außerhalb des Umfangs abfragen.
+Der Umfang schränkt nur ein. Jeder Betrachter sieht weiterhin nur das, was sein eigener Projektzugriff und seine Sicherheit auf Zeilenebene erlauben, und nichts hier erweitert das. Weave in einer App kann Daten lesen und abfragen und ändert nichts. Weave kann für eine Tabelle außerhalb des Umfangs weder eine eigene Abfrage ausführen noch sie beschreiben. Eine von Ihnen gewählte Kennzahl kann eigene Tabellen lesen.
 
-Ein gespeicherter Eintrag, der später gelöscht oder aus dem Projekt verschoben wurde, wird Weave nicht mehr angeboten. Ein Eintrag, den Sie wegen Ihres eigenen Zugriffs nicht sehen können, bleibt beim Speichern im Umfang, und der Abschnitt nennt die Anzahl (zum Beispiel *1 gespeichertes Element, das Sie nicht sehen können, bleibt erhalten.*).
+Ein gespeicherter Eintrag, der später gelöscht oder aus dem Projekt verschoben wurde, wird Weave nicht mehr angeboten. Ein Eintrag, den Sie nicht sehen können – weil Ihr Zugriff ihn verbirgt oder weil er inzwischen gelöscht oder verschoben wurde –, bleibt gespeichert, und der Abschnitt nennt die Anzahl (zum Beispiel *1 gespeichertes Element, das Sie nicht sehen können, bleibt erhalten.*).
 
 ### Starter-Prompts
 
@@ -129,7 +129,7 @@ Beide Limits sind optional, und ein leeres Limit lässt die eigenen Limits des W
 
 | Feld | Limit |
 |---|---|
-| **Fragen pro Betrachter und Stunde** | Eine ganze Zahl von 1 bis 30. 30 ist das Maximum, das jemand per REST in einer Stunde an Weave stellen darf (die Mobil-App fragt auf dieselbe Weise), sodass sich die Fragen eines Betrachters in allen diesen Wegen dieses Limit teilen. |
+| **Fragen pro Betrachter und Stunde** | Eine ganze Zahl von 1 bis 30. 30 ist das Maximum, das jemand in einer Stunde aus Apps und der Mobil-App zusammen an Weave stellen darf, sodass sich die Fragen eines Betrachters in allen diesen Wegen dieses Limit teilen. |
 | **Monatliches Budget für diese App (USD)** | Ein positiver Betrag, höchstens das monatliche KI-Limit des Workspace, falls es eines gibt. Es wird für den Kalendermonat in UTC gezählt. |
 
 Ein Betrachter, der das eigene Stundenlimit der App erreicht, sieht *Sie haben das Stundenlimit für Weave-Fragen in dieser App erreicht. Versuchen Sie es später erneut.* Ein Betrachter, der das gemeinsame Limit von 30 Fragen pro Stunde erreicht, sieht *Sie haben das Stundenlimit für Weave-Fragen erreicht. Versuchen Sie es später erneut.* Eine App, die ihr Monatsbudget aufgebraucht hat, teilt ihren Betrachtern mit: *Weave ist für diese App in diesem Monat pausiert. Wenden Sie sich an den Besitzer der App.*
@@ -138,12 +138,13 @@ Ein Betrachter, der das eigene Stundenlimit der App erreicht, sieht *Sie haben d
 
 Jeder angemeldete Betrachter, der Mitglied des Projekts der App ist, kann in ihr Weave fragen. Ein Besucher einer öffentlichen App, der nicht angemeldet ist, kann es nicht. Der Chat begrüßt ihn mit dem Zweck der App und ihren Starter-Prompts.
 
-Die Schaltflächen und Meldungen des Chats, die auf dieser Seite zitiert werden, sind auf Englisch. Die Ausnahme ist eine Panel-App: Dort sind sie auf Deutsch oder Französisch, wenn die Browsersprache des Betrachters oder `?lang=de` bzw. `?lang=fr` in der URL der Seite dies verlangt. Der Chat einer Dash-App ist immer auf Englisch.
+Die hier zitierten Schaltflächen und Meldungen sind die eines Panel-Chats auf Deutsch (mit `?lang=de` in der URL der Seite; `?lang=fr` wählt Französisch); ein Dash-Chat zeigt sie immer auf Englisch.
 
 - **Vor der ersten Frage.** Sofern er ihn nicht schon akzeptiert hat, zum Beispiel in der Mobil-App, zeigt der Chat den Hinweis dazu, wie Weave seine Daten verwendet, mit der Schaltfläche **Akzeptieren**. Ein Betrachter akzeptiert ihn einmal für jede Version des Hinweises. Siehe [So verwendet Weave Ihre Daten](/de/guides/ai-assistant/weave-data-use/).
 - **Während Weave arbeitet.** Das Feld zeigt den Fortschritt und die Schaltfläche **Nicht mehr warten**. Weave führt diese Frage noch bis zu etwa 250 Sekunden weiter aus, sodass die nächste Frage auf *Weave ist ausgelastet. Versuchen Sie es gleich erneut.* stoßen kann.
 - **Die Antwort.** Sie führt ihre Quellen auf und nennt, wann die Daten zuletzt aktualisiert wurden, und **Abfrage anzeigen** zeigt jede Abfrage, die Weave ausgeführt hat.
 - **Ausgeschaltet.** Wenn ein Workspace-Administrator den Weave-Chat in den [KI-Funktionen](/de/guides/ai-assistant/weave-ai-features/) ausgeschaltet hat, meldet das Feld *Weave ist für diesen Arbeitsbereich ausgeschaltet.*
+- **Themenfremd.** Weave antwortet *That's outside what this app's Weave can help with.* und führt, wenn die App Starter-Prompts hat, danach *Try asking, for example:* auf.
 
 ## Nachvollziehen, wie eine App genutzt wird
 

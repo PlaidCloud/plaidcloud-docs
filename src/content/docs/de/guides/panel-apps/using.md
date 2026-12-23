@@ -32,7 +32,7 @@ Bei einer [App Runner](/de/guides/workflows/use-converted-alteryx-apps/#die-app-
 
 Klicken Sie in der Zeile einer App auf das **Schloss**-Symbol, um sie vor versehentlichen Änderungen zu schützen. Solange eine App gesperrt ist:
 
-- Das Minus-Symbol (Löschen) und das Kompilieren-Symbol (Neu erstellen) lehnen die Ausführung ab und teilen Ihnen mit, dass die App gesperrt ist, ebenso das **Stift**-Symbol (Bearbeiten) bei einer WASM-App. Das **Stift**-Symbol öffnet bei einer gesperrten Server-App deren Einstellungen schreibgeschützt, abgesehen von den [Weave-Einstellungen](/de/guides/panel-apps/weave-in-apps/#weave-für-die-app-einschalten), die Sie weiterhin speichern können.
+- Das Minus-Symbol (Löschen) und das Kompilieren-Symbol (Neu erstellen) lehnen die Ausführung ab und teilen Ihnen mit, dass die App gesperrt ist, ebenso das **Stift**-Symbol (Bearbeiten) bei einer WASM-App. Das **Stift**-Symbol öffnet bei einer gesperrten Server-App deren Einstellungen schreibgeschützt, abgesehen von den [Weave-Einstellungen](/de/guides/panel-apps/weave-in-apps/#weave-für-die-app-einschalten), die jemand mit Bearbeitungszugriff auf das Projekt der App weiterhin speichern kann.
 - Löst ein **Push auf den Branch einer Server-App keinen Neubau aus** – der automatische Neubau wird übersprungen, bis Sie die App entsperren. Für einen übersprungenen Push läuft kein Build, daher erscheint nichts Neues in den Erstellungsprotokollen der App; pushen Sie nach dem Entsperren erneut (oder verwenden Sie **Neu erstellen**), um die Änderung zu übernehmen.
 - Funktionieren das Öffnen der App, das Anzeigen ihrer Protokolle und das Anzeigen ihrer Nutzungskennzahlen weiterhin – die Sperre verhindert nur Änderungen, nie Betrachter.
 

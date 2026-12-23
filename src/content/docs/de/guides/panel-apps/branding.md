@@ -65,7 +65,7 @@ Eine App, die mit einem Projekt veröffentlicht wurde, liest standardmäßig die
 ### Für vorhandene Apps
 
 1. Öffnen Sie **Apps**.
-2. Klicken Sie in der Zeile der App, die Sie verschieben möchten, auf das Symbol **Zuweisen**.
+2. Klicken Sie in der Zeile der App, die Sie verschieben möchten, auf das Stift-und-Lineal-Symbol (Projekt zuweisen…).
 3. Wählen Sie das **Projekt** und klicken Sie auf **Prüfen**.
 4. Lesen Sie das Ergebnis. Es listet die Workspace-Mitglieder auf, die die App heute öffnen können, aber keine Mitglieder des Projekts sind.
 5. Klicken Sie auf **Zuweisen**.
@@ -74,7 +74,7 @@ Prüfen ändert nichts. Die Spalte **Projekt** in **Apps** zeigt das Projekt jed
 
 ### Zugriff
 
-Wer eine App öffnen kann, ändert sich heute durch ihr Projekt nicht: Betrachter, die die App zuvor öffnen konnten, können es weiterhin. Künftig soll sich der Zugriff auf eine App nach der Mitgliedschaft in ihrem Projekt richten. Deshalb listet **Prüfen** die Mitglieder auf, die nicht im Projekt sind, damit Sie sie zuerst hinzufügen können.
+Eine App in einem Projekt öffnet sich nur für Mitglieder dieses Projekts oder für alle, wenn **Öffentlichen Zugriff zulassen** eingeschaltet ist. **Prüfen** listet die Workspace-Mitglieder auf, die nicht im Projekt sind, damit Sie sie hinzufügen können, bevor Sie die App zuweisen.
 
 ## Nächste Schritte
 

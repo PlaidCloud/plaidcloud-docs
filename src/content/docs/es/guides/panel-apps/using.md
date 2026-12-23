@@ -32,7 +32,7 @@ En una aplicación [App Runner](/es/guides/workflows/use-converted-alteryx-apps/
 
 Haga clic en el icono de **candado** de la fila de una aplicación para protegerla de cambios accidentales. Mientras una aplicación está bloqueada:
 
-- El icono de menos (Eliminar) y el icono de compilar (Recompilar) no se ejecutan y le indican que la aplicación está bloqueada, y lo mismo ocurre con el icono de lápiz (Editar) en una aplicación WASM. El icono de lápiz en una aplicación de servidor bloqueada abre su configuración en modo de solo lectura, salvo su [configuración de Weave](/es/guides/panel-apps/weave-in-apps/#activar-weave-para-la-aplicación), que aún puede guardar.
+- El icono de menos (Eliminar) y el icono de compilar (Recompilar) no se ejecutan y le indican que la aplicación está bloqueada, y lo mismo ocurre con el icono de lápiz (Editar) en una aplicación WASM. El icono de lápiz en una aplicación de servidor bloqueada abre su configuración en modo de solo lectura, salvo su [configuración de Weave](/es/guides/panel-apps/weave-in-apps/#activar-weave-para-la-aplicación), que aún puede guardar alguien con acceso de edición al proyecto de la aplicación.
 - Un **push a la rama de una aplicación de servidor no la recompila**: la recompilación automática se omite hasta que desbloquee la aplicación. No se ejecuta ninguna compilación para un push omitido, por lo que no aparece nada nuevo en los registros de compilación de la aplicación; después de desbloquearla, vuelva a hacer push (o use **Recompilar**) para incorporar el cambio.
 - Abrir la aplicación, consultar sus registros y ver sus métricas de uso siguen funcionando: el bloqueo solo impide cambios, nunca el acceso de quienes la visualizan.
 
