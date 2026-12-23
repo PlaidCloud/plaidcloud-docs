@@ -26,7 +26,7 @@ Verwenden Sie **Neu erstellen** nach Änderungen an Abhängigkeiten, Aktualisier
 
 Klicken Sie in der Zeile einer App auf das **Schloss**-Symbol, um sie vor versehentlichen Änderungen zu schützen. Solange eine Dash-App gesperrt ist:
 
-- Verweigern **Bearbeiten**, **Entfernen** und **Neu erstellen** die Ausführung und melden, dass die App gesperrt ist.
+- Das Minus-Symbol (Löschen) und das Kompilieren-Symbol (Neu erstellen) verweigern die Ausführung und melden, dass die App gesperrt ist. Das **Stift**-Symbol (Bearbeiten) öffnet die Einstellungen der App schreibgeschützt, abgesehen von den [Weave-Einstellungen](/de/guides/panel-apps/weave-in-apps/#weave-für-die-app-einschalten), die jemand mit Bearbeitungszugriff auf das Projekt der App weiterhin speichern kann.
 - **Ein Push auf den Branch der App erstellt sie nicht neu** – die automatische Neuerstellung wird übersprungen, bis Sie die App entsperren. Pushen Sie nach dem Entsperren erneut (oder verwenden Sie **Neu erstellen**), um die Änderung zu übernehmen.
 - Das Öffnen der App und das Anzeigen ihrer Protokolle funktionieren weiterhin – die Sperre verhindert nur Änderungen, nie die Betrachter.
 
@@ -50,7 +50,7 @@ Klicken Sie in der Zeile einer Dash-App auf das Symbol **Protokolle anzeigen**, 
 
 ## Eine App bearbeiten
 
-Klicken Sie in der Zeile einer Dash-App auf das **Stift**-Symbol, um sie zu bearbeiten. Sie können Name, Slug, Branch, Einstiegspunkt, CPU, Arbeitsspeicher, Leerlaufzeitraum, Public-Flag, Domains für die eingebettete Bereitstellung und Memo ändern. Die **Git-Verbindung** steht fest, sobald die App erstellt ist, und wird schreibgeschützt angezeigt. Ein Feld **Design** zum Bearbeiten gibt es nicht – diese Einstellung ist Panel-spezifisch. Das Speichern erstellt die App neu – ihr Status wechselt zu **Wird erstellt…**, bis der neue Build bereit ist.
+Klicken Sie in der Zeile einer Dash-App auf das **Stift**-Symbol, um sie zu bearbeiten. Sie können Name, Slug, Branch, Einstiegspunkt, CPU, Arbeitsspeicher, Leerlaufzeitraum, Public-Flag, Domains für die eingebettete Bereitstellung und Memo ändern. Die **Git-Verbindung** steht fest, sobald die App erstellt ist, und wird schreibgeschützt angezeigt. Ein Feld **Design** zum Bearbeiten gibt es nicht – diese Einstellung ist Panel-spezifisch. Das Speichern erstellt die App neu – ihr Status wechselt zu **Wird erstellt…**, bis der neue Build bereit ist. Das Bearbeitungsfenster hat außerdem einen Abschnitt **Weave**, der für sich mit **Weave-Einstellungen speichern** gespeichert wird; siehe [Weave zu einer Panel- oder Dash-App hinzufügen](/de/guides/panel-apps/weave-in-apps/).
 
 ## Eine App entfernen
 

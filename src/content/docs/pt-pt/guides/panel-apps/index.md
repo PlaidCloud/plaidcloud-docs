@@ -59,6 +59,7 @@ Comece no [Panel Studio](/pt-pt/guides/panel-apps/studio/): escolha **Novo app**
 - [Panel Studio](/pt-pt/guides/panel-apps/studio/) — crie, edite, pré-visualize e publique uma aplicação no PlaidCloud, sem repositório para configurar.
 - [Implementar uma aplicação Panel a partir do PlaidCloud Git](/pt-pt/guides/panel-apps/deploy-from-git/) — o percurso completo desde o repositório até uma aplicação disponibilizada, com uma ligação gerida sem credenciais.
 - [Criar aplicações Panel com o Weave](/pt-pt/guides/panel-apps/build-with-weave/) — descreva a aplicação e aprove a alteração exata que o Weave propõe.
+- [Adicionar o Weave a uma aplicação Panel ou Dash](/pt-pt/guides/panel-apps/weave-in-apps/) — permita que os visualizadores façam perguntas ao Weave sobre os dados da aplicação, dentro de um âmbito e de limites definidos pelo respetivo proprietário.
 - [Criar uma aplicação Panel](/pt-pt/guides/panel-apps/creating/) — comece uma aplicação Studio a partir de uma aplicação em branco, de uma tabela ou da galeria, ou publique uma aplicação de servidor a partir do git ou uma aplicação WASM a partir de um ficheiro.
 - [O kit de aplicações Panel](/pt-pt/guides/panel-apps/app-kit/) — crie aplicações com o aspeto do PlaidCloud, em modo claro e escuro, com filtros, números de destaque, uma grelha de dados paginada no servidor, gráficos, formulários, botões de execução, definições guardadas e impressão.
 - [A Data API para aplicações Panel](/pt-pt/guides/panel-apps/data-api/) — filtre, pagine, conte e agregue tabelas no servidor.

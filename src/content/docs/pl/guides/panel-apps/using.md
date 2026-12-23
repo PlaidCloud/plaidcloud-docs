@@ -32,7 +32,7 @@ W przypadku aplikacji [App Runner](/pl/guides/workflows/use-converted-alteryx-ap
 
 Kliknij ikonę **blokady** w wierszu aplikacji, aby chronić ją przed przypadkowymi zmianami. Gdy aplikacja jest zablokowana:
 
-- Operacje **Edytuj**, **Usuń** i **Zbuduj ponownie** nie są wykonywane, a komunikat informuje, że aplikacja jest zablokowana.
+- Ikona minusa (Usuń) i ikona kompilacji (Zbuduj ponownie) nie wykonują operacji, a komunikat informuje, że aplikacja jest zablokowana; tak samo działa ikona ołówka (Edytuj) w przypadku aplikacji WASM. Ikona ołówka w zablokowanej aplikacji serwerowej otwiera jej ustawienia tylko do odczytu, z wyjątkiem jej [ustawień Weave](/pl/guides/panel-apps/weave-in-apps/#włączanie-weave-dla-aplikacji), które nadal może zapisać osoba z dostępem do edycji projektu aplikacji.
 - **Wypchnięcie zmian do gałęzi aplikacji serwerowej nie powoduje jej ponownego zbudowania** — automatyczne ponowne budowanie jest pomijane do czasu odblokowania aplikacji. Pominięte wypchnięcie nie uruchamia żadnego budowania, więc w dziennikach budowania aplikacji nie pojawia się nic nowego; po odblokowaniu wypchnij zmiany ponownie (lub użyj opcji **Zbuduj ponownie**), aby je uwzględnić.
 - Otwieranie aplikacji, przeglądanie jej dzienników i przeglądanie jej metryk użycia nadal działają — blokada zatrzymuje tylko zmiany, nigdy osoby przeglądające.
 
@@ -101,7 +101,7 @@ Pod podsumowaniem znajduje się podział **na użytkowników** i **na dni**, dzi
 
 Kliknij ikonę **ołówka** w wierszu aplikacji, aby ją edytować. Formularz edycji jest dopasowany do środowiska uruchomieniowego aplikacji.
 
-W przypadku aplikacji **serwerowej** możesz zmienić nazwę, slug, gałąź, punkt wejścia, procesor, pamięć, projekt, okres bezczynności, flagę publiczną, domeny osadzonego udostępniania i notatkę. Pole **Połączenie Git** jest ustalane podczas tworzenia aplikacji i wyświetlane tylko do odczytu. Zapisanie powoduje ponowne zbudowanie aplikacji — jej stan wraca do **Budowanie…**, dopóki nowa wersja nie będzie gotowa.
+W przypadku aplikacji **serwerowej** możesz zmienić nazwę, slug, gałąź, punkt wejścia, procesor, pamięć, projekt, okres bezczynności, flagę publiczną, domeny osadzonego udostępniania i notatkę. Pole **Połączenie Git** jest ustalane podczas tworzenia aplikacji i wyświetlane tylko do odczytu. Zapisanie powoduje ponowne zbudowanie aplikacji — jej stan wraca do **Budowanie…**, dopóki nowa wersja nie będzie gotowa. Okno edycji aplikacji serwerowej ma także sekcję **Weave**, zapisywaną osobno przyciskiem **Zapisz ustawienia Weave**; zobacz [Dodawanie Weave do aplikacji Panel lub Dash](/pl/guides/panel-apps/weave-in-apps/).
 
 ## Usuwanie aplikacji
 

@@ -23,7 +23,7 @@ Everything a server Panel app gets, a Dash app gets too:
 Two things a Dash app does **not** have, both by design and both matching what a Panel app also lacks:
 
 - **No design/theming setting.** The **Design** option in the Panel publish dialog (FAST vs. Default) is a Panel-specific concern — Dash apps style themselves entirely through the components you choose (`dash-mantine-components`, custom CSS, etc.), so the publish form has no equivalent field.
-- **No per-app access list.** Access is the workspace's SSO gate — anyone signed in to your tenant can open the app (or, if you enable **Allow Public Access**, anyone at all). There's no separate per-app ACL layer for either app type.
+- **No separate per-app access list.** Access follows the app's project: a signed-in member of the project can open the app (or, if you enable **Allow Public Access**, anyone at all). An app that belongs to no project is open to any signed-in member of the workspace. There's no per-app ACL layer for either app type.
 
 ## App Contract
 
@@ -54,10 +54,11 @@ PlaidCloud runs your app under **threaded gunicorn**, so it serves concurrent vi
 | Identity model | Per-user SSO (server apps) | Per-user SSO |
 | Scale-to-zero | Server apps only | Yes |
 | Design/theming setting | Yes (FAST / Default) | No — style through your own components |
-| Per-app access list | No — workspace SSO gate | No — workspace SSO gate |
+| Per-app access list | No — follows the app's project | No — follows the app's project |
 
 ## Next Steps
 
 - [Deploy a Dash App From PlaidCloud Git](/guides/dash-apps/deploy-from-git/) — the complete path from repository to a served app, using a managed no-credentials connection.
 - [Reading Data and the Signed-In User in a Dash App](/guides/dash-apps/accessing-data/) — query PlaidCloud data as the person viewing the app.
 - [Using a Dash App](/guides/dash-apps/using/) — build status, opening the app, logs, and removing it.
+- [Add Weave to a Panel or Dash App](/guides/panel-apps/weave-in-apps/) — let viewers ask Weave about the app's data.

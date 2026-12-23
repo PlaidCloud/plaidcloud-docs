@@ -24,7 +24,7 @@ Tudo o que um aplicativo Panel de servidor recebe, um aplicativo Dash também re
 Duas coisas que um aplicativo Dash **não** tem, ambas por projeto e ambas iguais ao que um aplicativo Panel também não tem:
 
 - **Sem configuração de design/tema.** A opção **Design** na caixa de diálogo de publicação do Panel (FAST vs. Padrão) é uma preocupação específica do Panel: os aplicativos Dash definem seu estilo inteiramente pelos componentes que você escolhe (`dash-mantine-components`, CSS personalizado etc.), portanto o formulário de publicação não tem um campo equivalente.
-- **Sem lista de acesso por aplicativo.** O acesso é o portão de SSO do espaço de trabalho: qualquer pessoa conectada ao seu tenant pode abrir o aplicativo (ou, se você ativar **Permitir acesso público**, qualquer pessoa). Não há uma camada separada de ACL por aplicativo para nenhum dos dois tipos de aplicativo.
+- **Sem lista de acesso separada por aplicativo.** O acesso segue o projeto do aplicativo: um membro conectado do projeto pode abrir o aplicativo (ou, se você ativar **Permitir acesso público**, qualquer pessoa). Um aplicativo que não pertence a nenhum projeto fica aberto a qualquer membro conectado do espaço de trabalho. Não há uma camada de ACL por aplicativo para nenhum dos dois tipos de aplicativo.
 
 ## Contrato do aplicativo
 
@@ -55,10 +55,11 @@ O PlaidCloud executa seu aplicativo com **gunicorn com threads**, portanto ele a
 | Modelo de identidade | SSO por usuário (aplicativos de servidor) | SSO por usuário |
 | Escalonamento a zero | Somente aplicativos de servidor | Sim |
 | Configuração de design/tema | Sim (FAST / Padrão) | Não: defina o estilo pelos seus próprios componentes |
-| Lista de acesso por aplicativo | Não: portão de SSO do espaço de trabalho | Não: portão de SSO do espaço de trabalho |
+| Lista de acesso por aplicativo | Não: segue o projeto do aplicativo | Não: segue o projeto do aplicativo |
 
 ## Próximos passos
 
 - [Implantar um aplicativo Dash a partir do PlaidCloud Git](/pt-br/guides/dash-apps/deploy-from-git/): o caminho completo do repositório até um aplicativo servido, usando uma conexão gerenciada sem credenciais.
 - [Leitura de dados e do usuário conectado em um aplicativo Dash](/pt-br/guides/dash-apps/accessing-data/): consulte os dados do PlaidCloud como a pessoa que está visualizando o aplicativo.
 - [Usar um aplicativo Dash](/pt-br/guides/dash-apps/using/): status da compilação, abertura do aplicativo, logs e remoção.
+- [Adicionar o Weave a um aplicativo Panel ou Dash](/pt-br/guides/panel-apps/weave-in-apps/): permita que os visualizadores perguntem ao Weave sobre os dados do aplicativo.

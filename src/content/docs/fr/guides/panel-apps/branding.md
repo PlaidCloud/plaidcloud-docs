@@ -65,7 +65,7 @@ Une application publiée avec un projet lit par défaut les tables de ce projet 
 ### Pour les applications existantes
 
 1. Ouvrez **Applications**.
-2. Cliquez sur l'icône **Affecter** sur la ligne de l'application à déplacer.
+2. Cliquez sur l'icône en forme de crayon et de règle (Affecter à un projet…) sur la ligne de l'application à déplacer.
 3. Choisissez le **Projet** et cliquez sur **À examiner**.
 4. Lisez le résultat. Il énumère les membres de l'espace de travail qui peuvent ouvrir l'application aujourd'hui mais ne sont pas membres du projet.
 5. Cliquez sur **Affecter**.
@@ -74,7 +74,7 @@ L'examen ne modifie rien. La colonne **Projet** de **Applications** indique le p
 
 ### Accès
 
-Aujourd'hui, le projet ne change pas qui peut ouvrir une application : les lecteurs qui pouvaient ouvrir l'application auparavant le peuvent toujours. À terme, l'accès à une application suivra l'appartenance à son projet, ce qui explique pourquoi **À examiner** énumère les membres qui ne sont pas dans le projet, afin que vous puissiez d'abord les y ajouter.
+Une application d'un projet ne s'ouvre que pour les membres de ce projet, ou pour tout le monde si **Autoriser l'accès public** est activé. **À examiner** énumère les membres de l'espace de travail qui ne sont pas dans le projet, afin que vous puissiez les y ajouter avant d'affecter l'application.
 
 ## Étapes suivantes
 

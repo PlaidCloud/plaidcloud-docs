@@ -55,8 +55,8 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 | 멤버 열 | 위와 같습니다. |
 | `member` | 멤버의 이름과 성이며, 둘 다 설정되어 있지 않으면 사용자 이름입니다. |
 | `area` | `PlaidCloud app`, `Dashboards`, `Apps`, `Notebooks` 또는 `AI`입니다. |
-| `action` | `Opened app`, `Opened screen`, `Opened step`, `Saved step`, `Used palette action`, `Viewed dashboard`, `Used chart`, `Opened notebook` 또는 `Saved notebook`이며, AI의 경우 `Asked Weave`, `Asked Weave on mobile or PlaidXL`, `Used an AI assist`, `Used an MCP tool`, `Ran an AI step`, `Weave job ran`, `Service account used an MCP tool` 또는 `AI step ran on a schedule`입니다. |
-| `item_type` | `App area`, `Screen`, `Step`, `Palette action`, `Dashboard`, `Chart`, `App` 또는 `Notebook`이며, AI의 경우 `Weave agent`, `Chat`, `Assist`, `MCP tool`, `Step` 또는 `Weave job`입니다. |
+| `action` | `Opened app`, `Opened screen`, `Opened step`, `Saved step`, `Used palette action`, `Viewed dashboard`, `Used chart`, `Opened notebook` 또는 `Saved notebook`이며, AI의 경우 `Asked Weave`, `Asked Weave on mobile or PlaidXL`, `Asked Weave in an app`, `Used an AI assist`, `Used an MCP tool`, `Ran an AI step`, `Weave job ran`, `Service account used an MCP tool` 또는 `AI step ran on a schedule`입니다. |
+| `item_type` | `App area`, `Screen`, `Step`, `Palette action`, `Dashboard`, `Chart`, `App` 또는 `Notebook`이며, AI의 경우 `Weave agent`, `Chat`, `App`, `Assist`, `MCP tool`, `Step` 또는 `Weave job`입니다. |
 | `item_id` | 항목의 ID입니다. 노트북의 경우 해당 경로입니다. |
 | `item_name` | 항목의 이름입니다. 화면 또는 앱 영역은 `Members List`와 같이 풀어쓴 이름, 단계는 단계 유형, 대시보드·차트·앱은 해당 이름, 노트북은 해당 경로, AI 단계는 `Finance › Month-End Close › Summarize Variances`와 같이 프로젝트, 워크플로, 단계입니다. 이름을 찾을 수 없으면 항목의 ID입니다. |
 | `events` | 멤버가 그날 해당 작업을 수행한 횟수입니다. |

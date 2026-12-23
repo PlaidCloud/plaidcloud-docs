@@ -24,7 +24,7 @@ Alles, was eine serverseitige Panel-App bietet, bietet auch eine Dash-App:
 Zwei Dinge hat eine Dash-App **nicht**, beides gewollt und beides ebenso bei einer Panel-App nicht vorhanden:
 
 - **Keine Design-/Themeneinstellung.** Die Option **Design** im Veröffentlichungsdialog von Panel (FAST oder Standard) betrifft nur Panel – Dash-Apps gestalten sich vollständig über die Komponenten, die Sie wählen (`dash-mantine-components`, eigenes CSS usw.), daher hat das Veröffentlichungsformular kein entsprechendes Feld.
-- **Keine Zugriffsliste pro App.** Der Zugriff ist das SSO-Tor des Workspace – jeder in Ihrem Tenant Angemeldete kann die App öffnen (oder, wenn Sie **Öffentlichen Zugriff zulassen** aktivieren, jeder überhaupt). Für keinen der beiden App-Typen gibt es eine separate ACL-Ebene pro App.
+- **Keine separate Zugriffsliste pro App.** Der Zugriff folgt dem Projekt der App: Ein angemeldetes Mitglied des Projekts kann die App öffnen (oder, wenn Sie **Öffentlichen Zugriff zulassen** aktivieren, jeder überhaupt). Eine App, die zu keinem Projekt gehört, steht jedem angemeldeten Mitglied des Workspace offen. Für keinen der beiden App-Typen gibt es eine ACL-Ebene pro App.
 
 ## App-Vertrag
 
@@ -55,10 +55,11 @@ PlaidCloud führt Ihre App unter **Gunicorn mit Threads** aus, sodass sie mehrer
 | Identitätsmodell | Benutzerspezifisches SSO (Server-Apps) | Benutzerspezifisches SSO |
 | Scale-to-Zero | Nur Server-Apps | Ja |
 | Design-/Themeneinstellung | Ja (FAST / Standard) | Nein – Gestaltung über Ihre eigenen Komponenten |
-| Zugriffsliste pro App | Nein – SSO-Tor des Workspace | Nein – SSO-Tor des Workspace |
+| Zugriffsliste pro App | Nein – folgt dem Projekt der App | Nein – folgt dem Projekt der App |
 
 ## Nächste Schritte
 
 - [Dash-App aus PlaidCloud Git bereitstellen](/de/guides/dash-apps/deploy-from-git/) – der vollständige Weg vom Repository zur bereitgestellten App, mit einer verwalteten Verbindung ohne Zugangsdaten.
 - [Daten und angemeldeten Benutzer in einer Dash-App lesen](/de/guides/dash-apps/accessing-data/) – Abfragen von PlaidCloud-Daten als die Person, die die App ansieht.
 - [Eine Dash-App verwenden](/de/guides/dash-apps/using/) – Build-Status, Öffnen der App, Protokolle und Entfernen.
+- [Weave zu einer Panel- oder Dash-App hinzufügen](/de/guides/panel-apps/weave-in-apps/) – lassen Sie Betrachter Weave zu den Daten der App fragen.

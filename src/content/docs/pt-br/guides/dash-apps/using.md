@@ -26,7 +26,7 @@ Use **Recompilar** após alterações de dependências, atualizações da imagem
 
 Clique no ícone de **cadeado** na linha de um aplicativo para protegê-lo contra alterações acidentais. Enquanto um aplicativo Dash está bloqueado:
 
-- **Editar**, **Remover** e **Recompilar** não são executados e informam que o aplicativo está bloqueado.
+- O ícone de menos (Excluir) e o ícone de compilação (Recompilar) não são executados e informam que o aplicativo está bloqueado. O ícone de lápis (Editar) abre as configurações do aplicativo somente para leitura, exceto as [configurações do Weave](/pt-br/guides/panel-apps/weave-in-apps/#ativar-o-weave-para-o-aplicativo), que quem tem acesso de edição ao projeto do aplicativo ainda pode salvar.
 - **Um push no branch do aplicativo não o recompila** — a recompilação automática é ignorada até você desbloquear o aplicativo. Faça um novo push (ou use **Recompilar**) após o desbloqueio para incorporar a alteração.
 - Abrir o aplicativo e ver seus logs continuam funcionando — o bloqueio impede apenas alterações, nunca quem o visualiza.
 
@@ -50,7 +50,7 @@ Clique no ícone **Ver logs** na linha de um aplicativo Dash para abrir o visual
 
 ## Como editar um aplicativo
 
-Clique no ícone de **lápis** na linha de um aplicativo Dash para editá-lo. Você pode alterar o nome, o slug, o branch, o ponto de entrada, a CPU, a memória, o período de inatividade, a opção pública, os domínios de exibição incorporada e o memorando. A **Conexão Git** é fixada quando o aplicativo é criado e é exibida como somente leitura. Não há um campo **Design** para editar — essa configuração é específica do Panel. Salvar recompila o aplicativo — o status dele volta para **Compilando…** até que a nova compilação esteja pronta.
+Clique no ícone de **lápis** na linha de um aplicativo Dash para editá-lo. Você pode alterar o nome, o slug, o branch, o ponto de entrada, a CPU, a memória, o período de inatividade, a opção pública, os domínios de exibição incorporada e o memorando. A **Conexão Git** é fixada quando o aplicativo é criado e é exibida como somente leitura. Não há um campo **Design** para editar — essa configuração é específica do Panel. Salvar recompila o aplicativo — o status dele volta para **Compilando…** até que a nova compilação esteja pronta. A janela de edição também tem uma seção **Weave**, salva separadamente com **Salvar configurações do Weave**; consulte [Adicionar o Weave a um aplicativo Panel ou Dash](/pt-br/guides/panel-apps/weave-in-apps/).
 
 ## Como remover um aplicativo
 

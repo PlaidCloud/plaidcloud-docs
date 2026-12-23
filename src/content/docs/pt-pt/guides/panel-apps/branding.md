@@ -65,7 +65,7 @@ Uma aplicação publicada com um projeto lê por predefinição as tabelas desse
 ### Para aplicações existentes
 
 1. Abra **Aplicações**.
-2. Clique no ícone **Atribuir** na linha da aplicação que pretende mover.
+2. Clique no ícone de lápis e régua (Atribuir a projeto…) na linha da aplicação que pretende mover.
 3. Escolha o **Projeto** e clique em **Rever**.
 4. Leia o resultado. Lista os membros da área de trabalho que podem abrir hoje a aplicação mas não são membros do projeto.
 5. Clique em **Atribuir**.
@@ -74,7 +74,7 @@ Rever não altera nada. A coluna **Projeto** em **Aplicações** mostra o projet
 
 ### Acesso
 
-Quem pode abrir uma aplicação não é alterado hoje pelo seu projeto: os visualizadores que já podiam abrir a aplicação continuam a poder. Com o tempo, o acesso a uma aplicação passará a seguir a pertença ao respetivo projeto, razão pela qual **Rever** lista os membros que não estão no projeto, para que os possa adicionar primeiro.
+Uma aplicação num projeto só abre para os membros desse projeto, ou para qualquer pessoa se **Permitir acesso público** estiver ativado. **Rever** lista os membros da área de trabalho que não estão no projeto, para que os possa adicionar antes de atribuir a aplicação.
 
 ## Passos seguintes
 

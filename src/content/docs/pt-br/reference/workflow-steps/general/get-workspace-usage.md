@@ -55,8 +55,8 @@ Datas e dias são gravados como carimbos de data e hora à meia-noite UTC.
 | As colunas de membro | Conforme acima. |
 | `member` | O nome e o sobrenome do membro, ou o nome de usuário quando nenhum dos dois está definido. |
 | `area` | `PlaidCloud app`, `Dashboards`, `Apps`, `Notebooks` ou `AI`. |
-| `action` | `Opened app`, `Opened screen`, `Opened step`, `Saved step`, `Used palette action`, `Viewed dashboard`, `Used chart`, `Opened notebook` ou `Saved notebook`; para IA, `Asked Weave`, `Asked Weave on mobile or PlaidXL`, `Used an AI assist`, `Used an MCP tool`, `Ran an AI step`, `Weave job ran`, `Service account used an MCP tool` ou `AI step ran on a schedule`. |
-| `item_type` | `App area`, `Screen`, `Step`, `Palette action`, `Dashboard`, `Chart`, `App` ou `Notebook`; para IA, `Weave agent`, `Chat`, `Assist`, `MCP tool`, `Step` ou `Weave job`. |
+| `action` | `Opened app`, `Opened screen`, `Opened step`, `Saved step`, `Used palette action`, `Viewed dashboard`, `Used chart`, `Opened notebook` ou `Saved notebook`; para IA, `Asked Weave`, `Asked Weave on mobile or PlaidXL`, `Asked Weave in an app`, `Used an AI assist`, `Used an MCP tool`, `Ran an AI step`, `Weave job ran`, `Service account used an MCP tool` ou `AI step ran on a schedule`. |
+| `item_type` | `App area`, `Screen`, `Step`, `Palette action`, `Dashboard`, `Chart`, `App` ou `Notebook`; para IA, `Weave agent`, `Chat`, `App`, `Assist`, `MCP tool`, `Step` ou `Weave job`. |
 | `item_id` | O ID do item. Para um notebook, o caminho dele. |
 | `item_name` | O nome do item: uma tela ou área de aplicativo em palavras, como `Members List`; o tipo de etapa; o nome do painel, do gráfico ou do aplicativo; o caminho do notebook; ou, para uma etapa de IA, o projeto, o fluxo de trabalho e a etapa dela, como `Finance › Month-End Close › Summarize Variances`. Quando não é possível encontrar um nome, o ID do item. |
 | `events` | Quantas vezes o membro fez isso no dia. |
