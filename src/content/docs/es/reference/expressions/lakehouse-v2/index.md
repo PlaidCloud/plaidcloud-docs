@@ -45,4 +45,4 @@ Lakehouse v2 está construido sobre [StarRocks](https://www.starrocks.io/) 4.1. 
 
 ## Administración de Lakehouse
 
-- [Administración de Lakehouse](./lakehouse-management/) — ejecute consultas, explore el catálogo, administre almacenes y supervise el cómputo
+- [Administración de Lakehouse](./lakehouse-management/) — ejecute consultas, explore el catálogo, administre catálogos de Lakehouse y supervise el cómputo

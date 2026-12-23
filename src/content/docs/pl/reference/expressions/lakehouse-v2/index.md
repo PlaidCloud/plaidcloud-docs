@@ -45,4 +45,4 @@ Lakehouse v2 jest zbudowany na [StarRocks](https://www.starrocks.io/) 4.1. Dla k
 
 ## Zarządzanie Lakehouse
 
-- [Zarządzanie Lakehouse](./lakehouse-management/) — uruchamianie zapytań, przeglądanie katalogu, zarządzanie magazynami i monitorowanie zasobów obliczeniowych
+- [Zarządzanie Lakehouse](./lakehouse-management/) — uruchamianie zapytań, przeglądanie katalogu, zarządzanie katalogami lakehouse i monitorowanie zasobów obliczeniowych
