@@ -147,7 +147,7 @@ A utilização premium numa aplicação conta para o orçamento premium da área
 
 Qualquer pessoa com sessão iniciada que seja membro do projeto da aplicação pode fazer perguntas ao Weave nela. Um visitante de uma aplicação pública sem sessão iniciada não pode. O chat recebe-a com a finalidade da aplicação e as respetivas perguntas iniciais.
 
-O chat tem o aspeto de um painel de chat simples. As perguntas de um visualizador surgem numa bolha cinzenta à direita, e as respostas do Weave ocupam toda a largura. A caixa onde o visualizador escreve tem a seta de envio no interior, e as perguntas iniciais ficam acima dela, como comprimidos. Uma aplicação Panel que transmita os seus próprios `widgets` mantém a linha de entrada do próprio Panel.
+O chat tem o aspeto de um painel de chat simples. As perguntas de um visualizador surgem numa bolha cinzenta à direita, e as respostas do Weave ocupam toda a largura. A caixa onde o visualizador escreve tem a seta de envio no interior, e as perguntas iniciais ficam acima dela, como botões arredondados. Uma aplicação Panel que transmita os seus próprios `widgets` mantém a linha de entrada do próprio Panel.
 
 Os botões e as mensagens do próprio chat, citados nesta página, estão em inglês. A exceção é uma aplicação Panel, em que estão em alemão ou francês quando o idioma do navegador do visualizador, ou `?lang=de` ou `?lang=fr` no URL da página, o pede. O chat de uma aplicação Dash está sempre em inglês.
 
