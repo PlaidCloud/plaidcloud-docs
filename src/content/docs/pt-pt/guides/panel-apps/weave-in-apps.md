@@ -87,7 +87,7 @@ Se a função que devolve a vista gerar um erro, a pergunta é enviada sem a vis
 
 O Weave está desativado para uma aplicação até alguém com acesso de edição ao respetivo projeto, e a função para editar aplicações, o ativar. As definições pertencem a uma aplicação que já existe, por isso publique primeiro a aplicação e atribua-a a um projeto. Uma aplicação que não pertence a nenhum projeto não pode usar o Weave.
 
-Uma aplicação instalada a partir do [Catálogo de aplicações](/pt-pt/guides/projects/app-catalog/#o-que-a-instalação-faz) chega com o Weave ativado quando o respetivo editor o tinha ativado, com as definições do editor. Os passos abaixo alteram-nas.
+Uma aplicação instalada a partir do [Catálogo de aplicações](/pt-pt/guides/projects/app-catalog/#o-que-a-instalação-faz) chega com o Weave ativado quando o respetivo editor o tinha ativado, com as definições do editor, exceto os limites, a menos que a instalação avise que não foi possível ativar o Weave. Os passos abaixo alteram-nas.
 
 1. Abra **Aplicações** e clique no ícone de **lápis** na linha da aplicação.
 2. Na secção **Weave**, marque **Permitir que os visualizadores questionem o Weave sobre esta aplicação**.

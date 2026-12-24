@@ -87,7 +87,7 @@ Si la fonction qui renvoie la vue lève une erreur, la question est envoyée san
 
 Weave est désactivé pour une application tant qu'une personne ayant un accès en modification à son projet, et le rôle permettant de modifier les applications, ne l'active pas. Les paramètres appartiennent à une application qui existe déjà ; publiez donc d'abord l'application et affectez-la à un projet. Une application qui n'appartient à aucun projet ne peut pas utiliser Weave.
 
-Une application installée depuis le [Catalogue d’applications](/fr/guides/projects/app-catalog/#ce-que-fait-linstallation) arrive avec Weave activé lorsque son éditeur l’avait activé, avec les paramètres de l’éditeur. Les étapes ci-dessous les modifient.
+Une application installée depuis le [Catalogue d’applications](/fr/guides/projects/app-catalog/#ce-que-fait-linstallation) arrive avec Weave activé lorsque son éditeur l’avait activé, avec les paramètres de l’éditeur, hors les limites, sauf si l’installation avertit qu’elle n’a pas pu activer Weave. Les étapes ci-dessous les modifient.
 
 1. Ouvrez **Applications** et cliquez sur l'icône en forme de **crayon** de la ligne de l'application.
 2. Dans la section **Weave**, cochez **Autoriser les lecteurs à interroger Weave sur cette application**.
