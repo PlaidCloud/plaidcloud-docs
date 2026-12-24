@@ -16,7 +16,7 @@ Weave doesn't answer until both are done: a chat box in an app whose **Weave** s
 
 ## Add the Chat to a Panel App
 
-The chat box is `WeaveChat`, in the `plaidcloud_panel.weave` module of the Panel base image (version 0.11.6 or later). An app that doesn't import the module is unchanged.
+The chat box is `WeaveChat`, in the `plaidcloud_panel.weave` module of the Panel base image (version 0.11.6 or later; the model picker and the copy control need 0.11.7 or later). An app that doesn't import the module is unchanged.
 
 ```python
 import panel as pn
@@ -31,14 +31,15 @@ pn.Row(region, chat).servable()
 ```
 
 - `app_view` is optional: a dict, or a function that returns one, saying what the viewer is looking at. See [Tell Weave What the Viewer Sees](#tell-weave-what-the-viewer-sees).
-- `title` heads the box. It is **Weave** unless you set it.
+- `title`, when you set it, is a header above the conversation. There is none by default.
 - `inline=True` makes the box fill its container. Without it the box is 420 pixels wide and 600 tall.
+- `widgets` replaces the box's input row. An app that passes its own `widgets` gets no model picker, whatever the app's settings allow, though an answer still shows a notice. See [Premium Models](#premium-models).
 
 Create the chat once per page, in the app script. A second `WeaveChat` on the same page is a second chat box on one app.
 
 ## Add the Chat to a Dash App
 
-The chat box is `weave_chat`, in the `plaidcloud_dash_weave` module of the Dash base image (version 0.3.8 or later). Call it once, when the app's module is imported: it registers Dash callbacks, so a second call with the same id would duplicate them.
+The chat box is `weave_chat`, in the `plaidcloud_dash_weave` module of the Dash base image (version 0.3.8 or later; the model picker and the copy control need 0.3.9 or later, which carries Dash 3.4 or later). Call it once, when the app's module is imported: it registers Dash callbacks, so a second call with the same id would duplicate them.
 
 ```python
 from dash import Dash, dcc, html
@@ -129,19 +130,29 @@ Both limits are optional, and a blank one leaves the workspace's own limits in f
 | Field | Limit |
 |---|---|
 | **Questions per viewer per hour** | A whole number from 1 to 30. 30 is the most anyone may ask Weave in an hour from apps and the mobile app together, so a viewer's questions in all of them share it. |
-| **Monthly budget for this app (USD)** | A positive amount, at most the workspace's monthly AI limit if it has one. It is counted for the calendar month in UTC. |
+| **Monthly budget for this app (USD)** | A positive amount, at most the workspace's monthly AI limit if it has one. When the workspace can use premium models, the most is that limit plus its premium budget. It is counted for the calendar month in UTC, and a premium answer counts at what the workspace is charged for it. |
 
 A viewer who reaches the app's own hourly limit sees *You've reached the hourly limit for Weave questions in this app. Try again later.* A viewer who reaches the shared limit of 30 questions an hour sees *You've reached the hourly limit for Weave questions. Try again later.* An app that has used its monthly budget tells its viewers *Weave is paused for this app this month. Contact the app's owner.*
+
+### Premium Models
+
+**Viewers can choose a premium model** is checked for an app until you clear it. While it is checked, a viewer who may use a premium model can choose it for a question, as described under [What Viewers See](#what-viewers-see). Clear it and save, and the app's viewers get Weave's included model only, whatever they ask for.
+
+Premium use in an app counts against the workspace's premium budget, set in [AI Models](/guides/ai-assistant/weave-ai-models/), and against this app's monthly budget. A viewer sees only the models they are allowed to use, so a workspace without premium models, or a viewer with none turned on for them, shows no picker either way.
 
 ## What Viewers See
 
 Anyone signed in who is a member of the app's project can ask Weave in it. A visitor to a public app who isn't signed in can't. The chat greets them with the app's purpose and its starter prompts.
 
+The chat looks like a plain chat panel. A viewer's questions are a grey bubble on the right, and Weave's answers run the full width. The box where the viewer types has the send arrow inside it, and the starter prompts sit above it as pills.
+
 The chat's own buttons and messages, quoted on this page, are in English. The exception is a Panel app, where they are in German or French when the viewer's browser language, or `?lang=de` or `?lang=fr` on the page URL, asks for it. A Dash app's chat is always in English.
 
 - **Before the first question.** Unless they already accepted it, for example in the mobile app, the chat shows the notice on how Weave uses their data, with an **Accept** button. A viewer accepts it once for each version of the notice. See [How Weave Uses Your Data](/guides/ai-assistant/weave-data-use/).
 - **While Weave works.** The box shows its progress and a **Stop waiting** button. Weave keeps running that question for up to about 250 seconds, so the next question can meet *Weave is busy. Try again in a moment.*
-- **The answer.** It lists its sources and when the data was last refreshed, and **Show query** displays each query Weave ran.
+- **The answer.** It lists its sources and when the data was last refreshed, and **Show query** displays each query Weave ran. A copy control under the answer copies its text. A keyboard reaches it with Tab, and Enter or Space presses it. In a Dash app it reads **Copied** for about two seconds afterward.
+- **Choosing a model.** When the app allows it and the workspace has premium models the viewer may use, a picker in the box where they type lists them after **Default**, which is Weave's included model. The choice goes with each question. A viewer with no model to pick sees no picker.
+- **When the model they chose didn't run.** Weave answers with the included model and a notice above the answer says why, for example *The workspace's premium AI budget for this month is used, so Weave used the included model. A workspace administrator can raise the budget.*
 - **Turned off.** If a workspace administrator has turned off Weave chat in [AI Features](/guides/ai-assistant/weave-ai-features/), the box says *Weave is turned off for this workspace.*
 - **Off topic.** Weave answers *That's outside what this app's Weave can help with.* and, if the app has starter prompts, lists them after *Try asking, for example:*.
 
