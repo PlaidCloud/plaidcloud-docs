@@ -87,7 +87,7 @@ Si la función que devuelve la vista genera un error, la pregunta se envía sin 
 
 Weave está desactivado para una aplicación hasta que alguien con acceso de edición a su proyecto y con el rol para editar aplicaciones lo activa. La configuración pertenece a una aplicación que ya existe, por lo que primero publique la aplicación y asígnela a un proyecto. Una aplicación que no pertenece a ningún proyecto no puede usar Weave.
 
-Una aplicación instalada desde el [Catálogo de aplicaciones](/es/guides/projects/app-catalog/#qué-hace-la-instalación) llega con Weave activado cuando su publicador lo tenía activado, con la configuración del publicador, salvo los límites, a menos que la instalación avise de que no pudo activar Weave. Los pasos siguientes la cambian.
+Una aplicación instalada desde el [Catálogo de aplicaciones](/es/guides/projects/app-catalog/#qué-hace-la-instalación) llega con Weave activado cuando su publicador lo tenía activado, con la configuración del publicador, salvo los límites. Weave sigue desactivado cuando ninguna de esas configuraciones se pudo hacer coincidir en el proyecto nuevo, o cuando la instalación avisa de que no pudo activar Weave. Los pasos siguientes la cambian.
 
 1. Abra **Aplicaciones** y haga clic en el icono de **lápiz** de la fila de la aplicación.
 2. En la sección **Weave**, marque **Permitir que los espectadores pregunten a Weave sobre esta aplicación**.
