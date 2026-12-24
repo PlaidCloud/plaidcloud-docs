@@ -86,7 +86,7 @@ If the function that returns the view raises an error, the question is sent with
 
 Weave is off for an app until someone with edit access to its project, and the role to edit apps, turns it on. The settings belong to an app that already exists, so publish the app first and assign it to a project. An app that belongs to no project can't use Weave.
 
-An app installed from the [App Catalog](/guides/projects/app-catalog/#what-the-install-does) arrives with Weave on when its publisher had it on, with the publisher's settings. The steps below change them.
+An app installed from the [App Catalog](/guides/projects/app-catalog/#what-the-install-does) arrives with Weave on when its publisher had it on, with the publisher's settings apart from the limits, unless the install warns that it could not turn Weave on. The steps below change them.
 
 1. Open **Apps** and click the **pencil** icon on the app's row.
 2. In the **Weave** section, check **Let viewers ask Weave about this app**.
