@@ -17,7 +17,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## 在 Panel 应用中添加聊天框
 
-聊天框是 `WeaveChat`，位于 Panel 基础映像（0.11.6 或更高版本）的 `plaidcloud_panel.weave` 模块中。未导入该模块的应用不受影响。
+聊天框是 `WeaveChat`，位于 Panel 基础映像（0.11.6 或更高版本；模型选择器和复制控件需要 0.11.7 或更高版本）的 `plaidcloud_panel.weave` 模块中。未导入该模块的应用不受影响。
 
 ```python
 import panel as pn
@@ -32,14 +32,15 @@ pn.Row(region, chat).servable()
 ```
 
 - `app_view` 是可选的：一个字典，或返回字典的函数，用于说明查看者正在看什么。请参阅[告诉 Weave 查看者看到了什么](#告诉-weave-查看者看到了什么)。
-- `title` 是聊天框的标题。除非另行设置，否则为 **Weave**。
+- `title`，设置后会成为对话上方的标题。默认没有标题。
 - `inline=True` 会使聊天框填满其容器。不设置时，聊天框宽 420 像素、高 600 像素。
+- `widgets` 会替换聊天框的输入行。传入自己的 `widgets` 的应用没有模型选择器，无论应用的设置允许什么，不过回答时仍会显示通知。请参阅[高级模型](#高级模型)。
 
 每个页面只在应用脚本中创建一次聊天框。同一页面上的第二个 `WeaveChat` 会成为同一应用上的第二个聊天框。
 
 ## 在 Dash 应用中添加聊天框
 
-聊天框是 `weave_chat`，位于 Dash 基础映像（0.3.8 或更高版本）的 `plaidcloud_dash_weave` 模块中。在导入应用模块时调用一次：它会注册 Dash 回调，因此使用相同 id 再次调用会重复注册。
+聊天框是 `weave_chat`，位于 Dash 基础映像（0.3.8 或更高版本；模型选择器和复制控件需要 0.3.9 或更高版本，该版本附带 Dash 3.4 或更高版本）的 `plaidcloud_dash_weave` 模块中。在导入应用模块时调用一次：它会注册 Dash 回调，因此使用相同 id 再次调用会重复注册。
 
 ```python
 from dash import Dash, dcc, html
@@ -130,19 +131,29 @@ app.layout = html.Div([
 | 字段 | 限额 |
 |---|---|
 | **每位查看者每小时的问题数** | 1 到 30 的整数。30 是任何人每小时在应用和移动应用中合计向 Weave 提问的上限，因此一位查看者在所有这些途径中的提问共用该上限。 |
-| **此应用的每月预算（USD）** | 正数，最多为工作区的每月 AI 限额（如果有）。按 UTC 日历月计算。 |
+| **此应用的每月预算（USD）** | 正数，最多为工作区的每月 AI 限额（如果有）。当工作区可以使用高级模型时，上限为该限额加上其高级预算。按 UTC 日历月计算，高级回答按工作区为其支付的费用计入。 |
 
 达到应用自身每小时限额的查看者会看到*You've reached the hourly limit for Weave questions in this app. Try again later.* 达到每小时 30 个问题这一共用上限的查看者会看到*You've reached the hourly limit for Weave questions. Try again later.* 已用完每月预算的应用会告知其查看者*Weave is paused for this app this month. Contact the app's owner.*
+
+### 高级模型
+
+**查看者可以选择高级模型**默认处于勾选状态，直到您清除它。勾选期间，可以使用高级模型的查看者可以为某个问题选择它，详见[查看者看到什么](#查看者看到什么)。清除并保存后，无论查看者要求什么，应用的查看者都只能使用 Weave 附带的模型。
+
+应用中的高级用量会计入工作区的高级预算（在 [AI 模型](/zh-cn/guides/ai-assistant/weave-ai-models/)中设置）以及此应用的每月预算。查看者只会看到他们被允许使用的模型，因此没有高级模型的工作区，或没有为其开启任何高级模型的查看者，无论如何都不会显示选择器。
 
 ## 查看者看到什么
 
 任何已登录且是应用所在项目成员的人都可以在其中向 Weave 提问。访问公共应用但未登录的访客则不能。聊天框会向他们显示应用的用途及其起始提示。
 
+聊天框看起来就像一个普通的聊天面板。查看者的问题显示为右侧的灰色气泡，Weave 的回答占满整个宽度。查看者输入的框内带有发送箭头，起始提示以胶囊按钮的形式显示在其上方。
+
 本页引用的聊天框自带按钮和消息均为英文。Panel 应用例外：当查看者的浏览器语言，或页面 URL 上的 `?lang=de` 或 `?lang=fr` 提出要求时，它们会显示为德语或法语。Dash 应用的聊天框始终为英文。
 
 - **第一个问题之前。** 除非查看者已接受（例如在移动应用中），否则聊天框会显示关于 Weave 如何使用其数据的通知，并带有 **Accept** 按钮。查看者对通知的每个版本接受一次。请参阅 [Weave 如何使用您的数据](/zh-cn/guides/ai-assistant/weave-data-use/)。
 - **Weave 工作时。** 聊天框会显示其进度和一个 **Stop waiting** 按钮。Weave 会继续处理该问题，最长约 250 秒，因此下一个问题可能会遇到*Weave is busy. Try again in a moment.*
-- **回答。** 回答会列出其来源以及数据上次刷新的时间，**Show query** 会显示 Weave 运行的每个查询。
+- **回答。** 回答会列出其来源以及数据上次刷新的时间，**Show query** 会显示 Weave 运行的每个查询。回答下方的复制控件会复制其文本。键盘可以用 Tab 键到达它，按 Enter 或空格键即可触发。在 Dash 应用中，之后约两秒内它会显示**已复制**。
+- **选择模型。** 当应用允许且工作区有查看者可以使用的高级模型时，查看者输入的框中会有一个选择器，在**默认**（即 Weave 附带的模型）之后列出这些模型。所做的选择会随每个问题一起发送。没有可选模型的查看者看不到选择器。
+- **所选模型未运行时。** Weave 会使用附带的模型作答，并在回答上方显示通知说明原因，例如*The workspace's premium AI budget for this month is used, so Weave used the included model. A workspace administrator can raise the budget.*
 - **已关闭。** 如果工作区管理员已在 [AI 功能](/zh-cn/guides/ai-assistant/weave-ai-features/)中关闭 Weave 聊天，聊天框会显示*Weave is turned off for this workspace.*
 - **偏离主题。** Weave 会回答*That's outside what this app's Weave can help with.*，并且如果应用有起始提示，会在*Try asking, for example:* 之后列出这些提示。
 
