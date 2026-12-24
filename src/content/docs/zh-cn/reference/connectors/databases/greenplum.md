@@ -6,7 +6,7 @@ sidebar:
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/connectors/databases/greenplum.md
 ---
 
-**Greenplum** 是基于 PostgreSQL 的大规模并行分析数据库（最初由 Pivotal 开发，现属 VMware Tanzu）。使用此连接器可从 PlaidCloud 工作流读取和写入 Greenplum 表。其通信协议与 PostgreSQL 兼容，因此大多数 PostgreSQL 工具的注意事项同样适用。
+**Greenplum** 是基于 PostgreSQL 的大规模并行分析数据库（最初由 Pivotal 开发，现属 VMware Tanzu）。使用此连接器可从 PlaidCloud 工作流读取和写入 Greenplum 表。其通信协议与 PostgreSQL 兼容，因此 PlaidCloud 使用 PostgreSQL 驱动程序进行连接，大多数 PostgreSQL 工具的注意事项同样适用。
 
 ## 上游文档
 [Greenplum 文档](https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/7/greenplum-database/landing-index.html)。
