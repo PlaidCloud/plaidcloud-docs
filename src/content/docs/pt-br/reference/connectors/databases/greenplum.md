@@ -6,7 +6,7 @@ sidebar:
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/connectors/databases/greenplum.md
 ---
 
-O **Greenplum** é um banco de dados analítico massivamente paralelo derivado do PostgreSQL (originalmente da Pivotal, agora da VMware Tanzu). Use este conector para ler e gravar tabelas do Greenplum a partir de fluxos de trabalho do PlaidCloud. O protocolo de comunicação é compatível com o PostgreSQL, portanto a maioria das considerações sobre ferramentas do PostgreSQL se aplica.
+O **Greenplum** é um banco de dados analítico massivamente paralelo derivado do PostgreSQL (originalmente da Pivotal, agora da VMware Tanzu). Use este conector para ler e gravar tabelas do Greenplum a partir de fluxos de trabalho do PlaidCloud. O protocolo de comunicação é compatível com o PostgreSQL, portanto o PlaidCloud se conecta com o driver do PostgreSQL, e a maioria das considerações sobre ferramentas do PostgreSQL se aplica.
 
 ## Documentação de origem
 [A documentação do Greenplum](https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/7/greenplum-database/landing-index.html).

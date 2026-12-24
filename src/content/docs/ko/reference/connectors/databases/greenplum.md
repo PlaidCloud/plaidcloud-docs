@@ -6,7 +6,7 @@ sidebar:
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/connectors/databases/greenplum.md
 ---
 
-**Greenplum**은 PostgreSQL에서 파생된 대규모 병렬 분석 데이터베이스입니다(원래 Pivotal, 현재 VMware Tanzu). 이 커넥터를 사용하여 PlaidCloud 워크플로에서 Greenplum 테이블을 읽고 씁니다. 와이어 프로토콜이 PostgreSQL과 호환되므로 대부분의 PostgreSQL 도구 관련 고려 사항이 그대로 적용됩니다.
+**Greenplum**은 PostgreSQL에서 파생된 대규모 병렬 분석 데이터베이스입니다(원래 Pivotal, 현재 VMware Tanzu). 이 커넥터를 사용하여 PlaidCloud 워크플로에서 Greenplum 테이블을 읽고 씁니다. 와이어 프로토콜이 PostgreSQL과 호환되므로 PlaidCloud는 PostgreSQL 드라이버로 연결하며, 대부분의 PostgreSQL 도구 관련 고려 사항이 그대로 적용됩니다.
 
 ## 업스트림 문서
 [Greenplum 문서](https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/7/greenplum-database/landing-index.html)

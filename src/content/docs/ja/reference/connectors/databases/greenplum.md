@@ -6,7 +6,7 @@ sidebar:
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/connectors/databases/greenplum.md
 ---
 
-**Greenplum**は、PostgreSQLから派生した超並列の分析データベースです（元はPivotal、現在はVMware Tanzu）。このコネクターを使用すると、PlaidCloudのワークフローからGreenplumのテーブルを読み書きできます。ワイヤープロトコルはPostgreSQL互換であるため、PostgreSQLツールに関する考慮事項のほとんどがそのまま当てはまります。
+**Greenplum**は、PostgreSQLから派生した超並列の分析データベースです（元はPivotal、現在はVMware Tanzu）。このコネクターを使用すると、PlaidCloudのワークフローからGreenplumのテーブルを読み書きできます。ワイヤープロトコルはPostgreSQL互換であるため、PlaidCloudはPostgreSQLドライバーで接続し、PostgreSQLツールに関する考慮事項のほとんどがそのまま当てはまります。
 
 ## 上流のドキュメント
 [Greenplumのドキュメント](https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/7/greenplum-database/landing-index.html)。

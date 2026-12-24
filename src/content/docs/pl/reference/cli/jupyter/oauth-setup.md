@@ -42,13 +42,15 @@ Od wersji 1.29.0 pakiet `plaidcloud-rpc` domyślnie sprawdza certyfikat TLS Twoj
 
 ## Wymiana klucza tajnego zarejestrowanego systemu
 
-Jeśli klucz tajny zarejestrowanego systemu mógł zostać ujawniony, wymień go przez REST API, używając identyfikatora klienta z jego konfiguracji:
+Jeśli klucz tajny zarejestrowanego systemu mógł zostać ujawniony, wymień go. W sekcji **Tożsamość** otwórz **Klienci API**, wybierz **Wygeneruj sekret ponownie** w wierszu klienta, a następnie **Wygeneruj ponownie**. Okno pokaże nowy klucz tajny do skopiowania. Akcja jest widoczna tylko wtedy, gdy masz uprawnienie do zmiany grup zabezpieczeń.
+
+Aby zamiast tego wymienić go przez REST API, użyj identyfikatora klienta z jego konfiguracji:
 
 ```text
 POST /rest/v1/analyze/oauth/client/rotate-secret?clientid=<client id>
 ```
 
-Tylko właściciel zarejestrowanego systemu może wymienić jego klucz tajny. Odpowiedź zawiera nowy klucz tajny, a stary natychmiast przestaje działać, więc zaktualizuj każdy plik `plaid.conf`, który go używa.
+Tylko właściciel zarejestrowanego systemu może wymienić jego klucz tajny. Odpowiedź zawiera nowy klucz tajny. Starym nie można już uzyskać tokenu, a tokeny już wydane działają do czasu wygaśnięcia, więc zaktualizuj każdy plik `plaid.conf`, który go używa.
 
 
 ## Zaawansowane zastosowania
