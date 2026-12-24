@@ -17,7 +17,7 @@ Weave nie odpowiada, dopóki obie czynności nie zostaną wykonane: pole czatu w
 
 ## Dodawanie czatu do aplikacji Panel
 
-Pole czatu to `WeaveChat` w module `plaidcloud_panel.weave` obrazu bazowego Panel (wersja 0.11.6 lub nowsza; selektor modelu i kontrolka kopiowania wymagają wersji 0.11.7 lub nowszej). Aplikacja, która nie importuje tego modułu, pozostaje bez zmian.
+Pole czatu to `WeaveChat` w module `plaidcloud_panel.weave` obrazu bazowego Panel (wersja 0.11.6 lub nowsza; selektor modelu wymaga wersji 0.11.7 lub nowszej). Aplikacja, która nie importuje tego modułu, pozostaje bez zmian.
 
 ```python
 import panel as pn
@@ -40,7 +40,7 @@ Twórz czat raz na stronę, w skrypcie aplikacji. Drugi `WeaveChat` na tej samej
 
 ## Dodawanie czatu do aplikacji Dash
 
-Pole czatu to `weave_chat` w module `plaidcloud_dash_weave` obrazu bazowego Dash (wersja 0.3.8 lub nowsza; selektor modelu i kontrolka kopiowania wymagają wersji 0.3.9 lub nowszej, która zawiera Dash 3.4 lub nowszy). Wywołaj je raz, podczas importowania modułu aplikacji: rejestruje wywołania zwrotne Dash, więc drugie wywołanie z tym samym identyfikatorem zdublowałoby je.
+Pole czatu to `weave_chat` w module `plaidcloud_dash_weave` obrazu bazowego Dash (wersja 0.3.8 lub nowsza; selektor modelu i przycisk kopiowania wymagają wersji 0.3.9 lub nowszej, która zawiera Dash 3.4 lub nowszy). Wywołaj je raz, podczas importowania modułu aplikacji: rejestruje wywołania zwrotne Dash, więc drugie wywołanie z tym samym identyfikatorem zdublowałoby je.
 
 ```python
 from dash import Dash, dcc, html
@@ -137,6 +137,8 @@ Osoba przeglądająca, która osiągnie własny godzinowy limit aplikacji, widzi
 
 ### Modele premium
 
+PlaidCloud nie oferuje jeszcze modeli premium, więc żadna osoba przeglądająca nie zobaczy selektora, dopóki ich nie udostępni. Zobacz [Modele AI](/pl/guides/ai-assistant/weave-ai-models/).
+
 Pole **Przeglądający mogą wybierać model premium** jest zaznaczone dla aplikacji, dopóki go nie wyczyścisz. Gdy jest zaznaczone, osoba przeglądająca, która może korzystać z modelu premium, może go wybrać dla pytania, zgodnie z opisem w sekcji [Co widzą osoby przeglądające](#co-widzą-osoby-przeglądające). Wyczyść je i zapisz, a osoby przeglądające aplikację dostaną wyłącznie model dołączony do Weave, o cokolwiek poproszą.
 
 Użycie modeli premium w aplikacji wlicza się do budżetu premium obszaru roboczego, ustawionego w [Modele AI](/pl/guides/ai-assistant/weave-ai-models/), oraz do miesięcznego budżetu tej aplikacji. Osoba przeglądająca widzi tylko modele, z których wolno jej korzystać, więc obszar roboczy bez modeli premium albo osoba przeglądająca, która nie ma ich włączonych, nie zobaczy selektora w żadnym z tych przypadków.
@@ -145,14 +147,14 @@ Użycie modeli premium w aplikacji wlicza się do budżetu premium obszaru roboc
 
 Pytać w niej Weave może każdy zalogowany członek projektu aplikacji. Osoba odwiedzająca aplikację publiczną, która nie jest zalogowana, nie może. Czat wita osobę przeglądającą celem aplikacji i jej podpowiedziami początkowymi.
 
-Czat wygląda jak zwykły panel czatu. Pytania osoby przeglądającej są szarym dymkiem po prawej stronie, a odpowiedzi Weave zajmują całą szerokość. Pole, w którym osoba przeglądająca pisze, ma strzałkę wysyłania w środku, a podpowiedzi początkowe znajdują się nad nim jako przyciski w kształcie pigułek.
+Czat wygląda jak zwykły panel czatu. Pytania osoby przeglądającej są szarym dymkiem po prawej stronie, a odpowiedzi Weave zajmują całą szerokość. Pole, w którym osoba przeglądająca pisze, ma strzałkę wysyłania w środku, a podpowiedzi początkowe znajdują się nad nim jako przyciski w kształcie pigułek. Aplikacja Panel, która przekazuje własne `widgets`, zachowuje własny wiersz wprowadzania Panel.
 
 Własne przyciski i komunikaty czatu, cytowane na tej stronie, są po angielsku. Wyjątkiem jest aplikacja Panel, w której są po niemiecku lub francusku, gdy o to poprosi język przeglądarki osoby przeglądającej albo `?lang=de` lub `?lang=fr` w adresie URL strony. Czat aplikacji Dash jest zawsze po angielsku.
 
 - **Przed pierwszym pytaniem.** Jeśli osoba przeglądająca nie zaakceptowała jej wcześniej, na przykład w aplikacji mobilnej, czat pokazuje informację o tym, jak Weave wykorzystuje dane użytkownika, z przyciskiem **Accept**. Osoba przeglądająca akceptuje ją raz dla każdej wersji informacji. Zobacz [Jak Weave wykorzystuje dane użytkownika](/pl/guides/ai-assistant/weave-data-use/).
 - **Gdy Weave pracuje.** Pole pokazuje postęp i przycisk **Stop waiting**. Weave kontynuuje to pytanie nawet przez około 250 sekund, więc następne pytanie może spotkać się z komunikatem *Weave is busy. Try again in a moment.*
-- **Odpowiedź.** Zawiera listę źródeł i informację, kiedy dane były ostatnio odświeżane, a **Show query** wyświetla każde zapytanie wykonane przez Weave. Kontrolka kopiowania pod odpowiedzią kopiuje jej tekst. Dostęp do niej zapewnia klawisz Tab, a naciska się ją klawiszem Enter lub spacją. W aplikacji Dash po naciśnięciu przez około dwie sekundy pokazuje **Skopiowano**.
-- **Wybór modelu.** Gdy aplikacja na to pozwala, a obszar roboczy ma modele premium, z których osoba przeglądająca może korzystać, selektor w polu, w którym pisze, wyświetla je po pozycji **Domyślny**, czyli modelu dołączonym do Weave. Wybór jest przekazywany z każdym pytaniem. Osoba przeglądająca, która nie ma modelu do wyboru, nie widzi selektora.
+- **Odpowiedź.** Zawiera listę źródeł i informację, kiedy dane były ostatnio odświeżane, a **Show query** wyświetla każde zapytanie wykonane przez Weave. W aplikacji Dash przycisk kopiowania pod odpowiedzią kopiuje jej tekst. Dostęp do niego zapewnia klawisz Tab, a naciska się go klawiszem Enter lub spacją, a po naciśnięciu jego podpowiedź i nazwa dla czytnika ekranu zmieniają się na **Copied** na około dwie sekundy.
+- **Wybór modelu.** Gdy aplikacja na to pozwala, a obszar roboczy ma modele premium, z których osoba przeglądająca może korzystać, selektor w polu, w którym pisze, wyświetla je po pozycji **Default**, czyli modelu dołączonym do Weave. Wybór jest przekazywany z każdym pytaniem. Osoba przeglądająca, która nie ma modelu do wyboru, nie widzi selektora.
 - **Gdy wybrany model nie został uruchomiony.** Weave odpowiada modelem dołączonym, a komunikat nad odpowiedzią wyjaśnia dlaczego, na przykład *The workspace's premium AI budget for this month is used, so Weave used the included model. A workspace administrator can raise the budget.*
 - **Wyłączone.** Jeśli administrator obszaru roboczego wyłączył czat Weave w [Funkcjach AI](/pl/guides/ai-assistant/weave-ai-features/), pole informuje: *Weave is turned off for this workspace.*
 - **Poza tematem.** Weave odpowiada *That's outside what this app's Weave can help with.* i, jeśli aplikacja ma podpowiedzi początkowe, wymienia je po *Try asking, for example:*.

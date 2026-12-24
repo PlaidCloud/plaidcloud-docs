@@ -17,7 +17,7 @@ O Weave não responde enquanto ambos os passos não estiverem concluídos: uma c
 
 ## Adicionar o chat a uma aplicação Panel
 
-A caixa de chat é `WeaveChat`, no módulo `plaidcloud_panel.weave` da imagem base do Panel (versão 0.11.6 ou posterior; o seletor de modelo e o controlo de cópia precisam da versão 0.11.7 ou posterior). Uma aplicação que não importa o módulo não é afetada.
+A caixa de chat é `WeaveChat`, no módulo `plaidcloud_panel.weave` da imagem base do Panel (versão 0.11.6 ou posterior; o seletor de modelo precisa da versão 0.11.7 ou posterior). Uma aplicação que não importa o módulo não é afetada.
 
 ```python
 import panel as pn
@@ -40,7 +40,7 @@ Crie o chat uma só vez por página, no script da aplicação. Um segundo `Weave
 
 ## Adicionar o chat a uma aplicação Dash
 
-A caixa de chat é `weave_chat`, no módulo `plaidcloud_dash_weave` da imagem base do Dash (versão 0.3.8 ou posterior; o seletor de modelo e o controlo de cópia precisam da versão 0.3.9 ou posterior, que inclui o Dash 3.4 ou posterior). Chame-a uma só vez, quando o módulo da aplicação é importado: regista callbacks do Dash, pelo que uma segunda chamada com o mesmo ID duplicá-los-ia.
+A caixa de chat é `weave_chat`, no módulo `plaidcloud_dash_weave` da imagem base do Dash (versão 0.3.8 ou posterior; o seletor de modelo e o botão de cópia precisam da versão 0.3.9 ou posterior, que inclui o Dash 3.4 ou posterior). Chame-a uma só vez, quando o módulo da aplicação é importado: regista callbacks do Dash, pelo que uma segunda chamada com o mesmo ID duplicá-los-ia.
 
 ```python
 from dash import Dash, dcc, html
@@ -137,6 +137,8 @@ Um visualizador que atinja o limite horário da própria aplicação vê *You've
 
 ### Modelos premium
 
+A PlaidCloud ainda não oferece modelos premium, pelo que nenhum visualizador vê um seletor até que os ofereça. Consulte [Modelos de IA](/pt-pt/guides/ai-assistant/weave-ai-models/).
+
 **Os leitores podem escolher um modelo premium** está marcada numa aplicação até a desmarcar. Enquanto estiver marcada, um visualizador que possa usar um modelo premium pode escolhê-lo para uma pergunta, conforme descrito em [O que os visualizadores veem](#o-que-os-visualizadores-veem). Desmarque-a e guarde, e os visualizadores da aplicação ficam apenas com o modelo incluído do Weave, seja o que for que peçam.
 
 A utilização premium numa aplicação conta para o orçamento premium da área de trabalho, definido em [Modelos de IA](/pt-pt/guides/ai-assistant/weave-ai-models/), e para o orçamento mensal desta aplicação. Um visualizador só vê os modelos que lhe é permitido usar, pelo que uma área de trabalho sem modelos premium, ou um visualizador sem nenhum ativado para si, não mostra seletor em nenhum dos casos.
@@ -145,14 +147,14 @@ A utilização premium numa aplicação conta para o orçamento premium da área
 
 Qualquer pessoa com sessão iniciada que seja membro do projeto da aplicação pode fazer perguntas ao Weave nela. Um visitante de uma aplicação pública sem sessão iniciada não pode. O chat recebe-a com a finalidade da aplicação e as respetivas perguntas iniciais.
 
-O chat tem o aspeto de um painel de chat simples. As perguntas de um visualizador surgem numa bolha cinzenta à direita, e as respostas do Weave ocupam toda a largura. A caixa onde o visualizador escreve tem a seta de envio no interior, e as perguntas iniciais ficam acima dela, como comprimidos.
+O chat tem o aspeto de um painel de chat simples. As perguntas de um visualizador surgem numa bolha cinzenta à direita, e as respostas do Weave ocupam toda a largura. A caixa onde o visualizador escreve tem a seta de envio no interior, e as perguntas iniciais ficam acima dela, como comprimidos. Uma aplicação Panel que transmita os seus próprios `widgets` mantém a linha de entrada do próprio Panel.
 
 Os botões e as mensagens do próprio chat, citados nesta página, estão em inglês. A exceção é uma aplicação Panel, em que estão em alemão ou francês quando o idioma do navegador do visualizador, ou `?lang=de` ou `?lang=fr` no URL da página, o pede. O chat de uma aplicação Dash está sempre em inglês.
 
 - **Antes da primeira pergunta.** A menos que já o tenham aceitado, por exemplo na aplicação móvel, o chat mostra o aviso sobre como o Weave usa os seus dados, com um botão **Accept**. Um visualizador aceita-o uma vez por cada versão do aviso. Consulte [Como o Weave utiliza os seus dados](/pt-pt/guides/ai-assistant/weave-data-use/).
 - **Enquanto o Weave trabalha.** A caixa mostra o progresso e um botão **Stop waiting**. O Weave continua a processar essa pergunta durante cerca de 250 segundos, pelo que a pergunta seguinte pode deparar-se com *Weave is busy. Try again in a moment.*
-- **A resposta.** Indica as respetivas fontes e quando os dados foram atualizados pela última vez, e **Show query** mostra cada consulta que o Weave executou. Um controlo de cópia por baixo da resposta copia o respetivo texto. Um teclado chega a ele com Tab, e Enter ou Espaço premem-no. Numa aplicação Dash, diz **Copiado** durante cerca de dois segundos depois.
-- **Escolher um modelo.** Quando a aplicação o permite e a área de trabalho tem modelos premium que o visualizador pode usar, um seletor na caixa onde escreve lista-os a seguir a **Predefinição**, que é o modelo incluído do Weave. A escolha acompanha cada pergunta. Um visualizador sem modelo para escolher não vê seletor.
+- **A resposta.** Indica as respetivas fontes e quando os dados foram atualizados pela última vez, e **Show query** mostra cada consulta que o Weave executou. Numa aplicação Dash, um botão de cópia por baixo da resposta copia o respetivo texto. Um teclado chega a ele com Tab, e Enter ou Espaço premem-no, e a sua descrição e o nome para leitores de ecrã passam a **Copied** durante cerca de dois segundos depois.
+- **Escolher um modelo.** Quando a aplicação o permite e a área de trabalho tem modelos premium que o visualizador pode usar, um seletor na caixa onde escreve lista-os a seguir a **Default**, que é o modelo incluído do Weave. A escolha acompanha cada pergunta. Um visualizador sem modelo para escolher não vê seletor.
 - **Quando o modelo escolhido não foi executado.** O Weave responde com o modelo incluído e um aviso acima da resposta explica porquê, por exemplo *The workspace's premium AI budget for this month is used, so Weave used the included model. A workspace administrator can raise the budget.*
 - **Desativado.** Se um administrador da área de trabalho tiver desativado o chat do Weave em [Funcionalidades de IA](/pt-pt/guides/ai-assistant/weave-ai-features/), a caixa diz *Weave is turned off for this workspace.*
 - **Fora do tema.** O Weave responde *That's outside what this app's Weave can help with.* e, se a aplicação tiver sugestões iniciais, lista-as depois de *Try asking, for example:*.

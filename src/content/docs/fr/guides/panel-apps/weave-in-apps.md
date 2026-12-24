@@ -17,7 +17,7 @@ Weave ne répond pas tant que les deux étapes ne sont pas faites : une zone de
 
 ## Ajouter le chat à une application Panel
 
-La zone de chat est `WeaveChat`, dans le module `plaidcloud_panel.weave` de l'image de base Panel (version 0.11.6 ou ultérieure ; le sélecteur de modèle et la commande de copie nécessitent la version 0.11.7 ou ultérieure). Une application qui n'importe pas le module reste inchangée.
+La zone de chat est `WeaveChat`, dans le module `plaidcloud_panel.weave` de l'image de base Panel (version 0.11.6 ou ultérieure ; le sélecteur de modèle nécessite la version 0.11.7 ou ultérieure). Une application qui n'importe pas le module reste inchangée.
 
 ```python
 import panel as pn
@@ -40,7 +40,7 @@ Créez le chat une seule fois par page, dans le script de l'application. Un deux
 
 ## Ajouter le chat à une application Dash
 
-La zone de chat est `weave_chat`, dans le module `plaidcloud_dash_weave` de l'image de base Dash (version 0.3.8 ou ultérieure ; le sélecteur de modèle et la commande de copie nécessitent la version 0.3.9 ou ultérieure, qui embarque Dash 3.4 ou ultérieur). Appelez-la une seule fois, à l'importation du module de l'application : elle enregistre des callbacks Dash, si bien qu'un deuxième appel avec le même identifiant les dupliquerait.
+La zone de chat est `weave_chat`, dans le module `plaidcloud_dash_weave` de l'image de base Dash (version 0.3.8 ou ultérieure ; le sélecteur de modèle et le bouton de copie nécessitent la version 0.3.9 ou ultérieure, qui embarque Dash 3.4 ou ultérieur). Appelez-la une seule fois, à l'importation du module de l'application : elle enregistre des callbacks Dash, si bien qu'un deuxième appel avec le même identifiant les dupliquerait.
 
 ```python
 from dash import Dash, dcc, html
@@ -137,6 +137,8 @@ Un lecteur qui atteint la limite horaire de l'application elle-même voit *Vous 
 
 ### Modèles premium
 
+PlaidCloud ne propose pas encore de modèles premium ; aucun lecteur ne voit donc de sélecteur pour l'instant. Voir [Modèles d’IA](/fr/guides/ai-assistant/weave-ai-models/).
+
 **Les lecteurs peuvent choisir un modèle premium** est coché pour une application tant que vous ne le décochez pas. Tant que la case est cochée, un lecteur autorisé à utiliser un modèle premium peut le choisir pour une question, comme décrit dans [Ce que voient les lecteurs](#ce-que-voient-les-lecteurs). Décochez-la et enregistrez : les lecteurs de l'application n'obtiennent que le modèle inclus de Weave, quoi qu'ils demandent.
 
 L'usage premium dans une application est compté dans le budget premium de l'espace de travail, défini dans [Modèles d’IA](/fr/guides/ai-assistant/weave-ai-models/), et dans le budget mensuel de cette application. Un lecteur ne voit que les modèles qu'il est autorisé à utiliser : un espace de travail sans modèles premium, ou un lecteur pour qui aucun n'est activé, n'affiche donc aucun sélecteur dans les deux cas.
@@ -145,15 +147,15 @@ L'usage premium dans une application est compté dans le budget premium de l'esp
 
 Toute personne connectée qui est membre du projet de l'application peut interroger Weave dedans. Un visiteur d'une application publique qui n'est pas connecté ne le peut pas. Le chat l'accueille avec l'objectif de l'application et ses questions de départ.
 
-Le chat ressemble à un simple panneau de discussion. Les questions du lecteur apparaissent dans une bulle grise à droite, et les réponses de Weave occupent toute la largeur. La zone où le lecteur saisit sa question contient la flèche d'envoi, et les invites de départ se trouvent au-dessus sous forme de pastilles.
+Le chat ressemble à un simple panneau de discussion. Les questions du lecteur apparaissent dans une bulle grise à droite, et les réponses de Weave occupent toute la largeur. La zone où le lecteur saisit sa question contient la flèche d'envoi, et les invites de départ se trouvent au-dessus sous forme de pastilles. Une application Panel qui transmet ses propres `widgets` conserve la ligne de saisie de Panel.
 
 Les boutons et les messages cités ici sont ceux d'un chat Panel en français (avec `?lang=fr` dans l'URL de la page ; `?lang=de` choisit l'allemand) ; un chat Dash les affiche toujours en anglais.
 
 - **Avant la première question.** À moins qu'il ne l'ait déjà accepté, par exemple dans l'application mobile, le chat affiche l'avis sur la façon dont Weave utilise ses données, avec un bouton **Accepter**. Un lecteur l'accepte une fois pour chaque version de l'avis. Voir [Comment Weave utilise vos données](/fr/guides/ai-assistant/weave-data-use/).
 - **Pendant que Weave travaille.** La zone affiche sa progression et un bouton **Arrêter d'attendre**. Weave continue d'exécuter cette question pendant environ 250 secondes au maximum, si bien que la question suivante peut rencontrer *Weave est occupé. Réessayez dans un instant.*
-- **La réponse.** Elle liste ses sources et la date de la dernière actualisation des données, et **Afficher la requête** affiche chaque requête exécutée par Weave. Une commande de copie sous la réponse en copie le texte. Un clavier y accède avec Tab, et Entrée ou Espace l'actionne. Dans une application Dash, elle affiche **Copié** pendant environ deux secondes ensuite.
+- **La réponse.** Elle liste ses sources et la date de la dernière actualisation des données, et **Afficher la requête** affiche chaque requête exécutée par Weave. Dans une application Dash, un bouton de copie sous la réponse en copie le texte. Un clavier y accède avec Tab, et Entrée ou Espace l'actionne, et son infobulle et son nom pour les lecteurs d'écran deviennent **Copied** pendant environ deux secondes ensuite.
 - **Choix d'un modèle.** Lorsque l'application l'autorise et que l'espace de travail a des modèles premium que le lecteur peut utiliser, un sélecteur dans la zone de saisie les liste après **Par défaut**, qui est le modèle inclus de Weave. Le choix accompagne chaque question. Un lecteur qui n'a aucun modèle à choisir ne voit aucun sélecteur.
-- **Quand le modèle choisi n'a pas été exécuté.** Weave répond avec le modèle inclus et un avis au-dessus de la réponse en donne la raison, par exemple *Le budget IA premium de l'espace de travail pour ce mois est épuisé, Weave a donc utilisé le modèle inclus. Un administrateur de l'espace de travail peut augmenter le budget.*
+- **Quand le modèle choisi n'a pas été exécuté.** Weave répond avec le modèle inclus et un avis au-dessus de la réponse en donne la raison, par exemple *The workspace's premium AI budget for this month is used, so Weave used the included model. A workspace administrator can raise the budget.*
 - **Désactivé.** Si un administrateur de l'espace de travail a désactivé le chat Weave dans [Fonctionnalités IA](/fr/guides/ai-assistant/weave-ai-features/), la zone indique *Weave est désactivé pour cet espace de travail.*
 - **Hors sujet.** Weave répond *That's outside what this app's Weave can help with.* et, si l'application a des invites de départ, les liste après *Try asking, for example:*.
 
