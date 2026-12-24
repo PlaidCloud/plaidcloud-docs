@@ -39,13 +39,15 @@ From version 1.29.0, `plaidcloud-rpc` checks your workspace's TLS certificate by
 
 ## Replacing a Registered System's Secret
 
-If a registered system's secret may have been exposed, replace it through the REST API, using the client ID from its configuration:
+If a registered system's secret may have been exposed, replace it. In **Identity**, open **API clients**, choose **Regenerate secret** on the client's row, then **Regenerate**. A window shows the new secret to copy. The action shows only if you have permission to change security groups.
+
+To replace it through the REST API instead, use the client ID from its configuration:
 
 ```text
 POST /rest/v1/analyze/oauth/client/rotate-secret?clientid=<client id>
 ```
 
-Only the registered system's owner can replace its secret. The response holds the new secret, and the old one stops working at once, so update every `plaid.conf` file that uses it.
+Only the registered system's owner can replace its secret. The response holds the new secret. The old one can no longer be used to get a token, and tokens already issued work until they expire, so update every `plaid.conf` file that uses it.
 
 
 ## Advanced Uses

@@ -40,13 +40,15 @@ A partir da versão 1.29.0, o `plaidcloud-rpc` verifica por predefinição o cer
 
 ## Substituir o segredo de um sistema registado
 
-Se o segredo de um sistema registado puder ter sido exposto, substitua-o através da API REST, utilizando o ID de cliente da respetiva configuração:
+Se o segredo de um sistema registado puder ter sido exposto, substitua-o. Em **Identidade**, abra **Clientes de API**, escolha **Gerar novo segredo** na linha do cliente e, depois, **Gerar novamente**. Uma janela apresenta o novo segredo para copiar. A ação só aparece se tiver permissão para alterar grupos de segurança.
+
+Para o substituir através da API REST, utilize o ID de cliente da respetiva configuração:
 
 ```text
 POST /rest/v1/analyze/oauth/client/rotate-secret?clientid=<client id>
 ```
 
-Só o proprietário do sistema registado pode substituir o respetivo segredo. A resposta contém o novo segredo, e o antigo deixa de funcionar de imediato, por isso atualize todos os ficheiros `plaid.conf` que o utilizam.
+Só o proprietário do sistema registado pode substituir o respetivo segredo. A resposta contém o novo segredo. O antigo já não serve para obter um token, e os tokens já emitidos funcionam até expirarem, por isso atualize todos os ficheiros `plaid.conf` que o utilizam.
 
 
 ## Utilizações avançadas
