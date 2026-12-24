@@ -347,13 +347,13 @@ PlaidCloud 会使用管理员刚刚完成的 Databricks 登录来删除其创建
 
 ## 向绑定了 Lakehouse 的项目导入文件
 
-向绑定了 Lakehouse 的项目导入 CSV、Parquet、XML 或 Access 文件时，会通过您数据仓库自身的**原生并行批量加载路径**加载：Snowflake 使用内部暂存区加 `COPY INTO`，Databricks 使用托管卷加 `COPY INTO`（请参阅 [Databricks 最低权限](#databricks-最低权限)），而不是通过外部云存储桶暂存文件。无需配置额外的云 IAM，并且无论您的数据仓库运行在哪个云上，工作方式都相同。
+向绑定了 Lakehouse 的项目导入 CSV、Parquet、XML 或 Access 文件时，会通过您数据仓库自身的**原生并行批量加载路径**加载：Snowflake 使用内部暂存区加 `COPY INTO`，Databricks 使用托管卷加 `COPY INTO`（请参阅 [Databricks 最低权限](#databricks-最低权限)），而不是通过外部云存储桶暂存文件。无需配置额外的云 IAM，并且无论您的数据仓库运行在哪个云上，工作方式都相同。PlaidCloud 暂存每个文件时使用的名称中，除英文字母、数字、`_`、`.` 和 `-` 之外的每个字符都会变为 `_`，因此文件名中含有空格、引号、方括号、圆括号或带重音的字母时，也能像其他文件一样导入。
 
 ## 导出查询和表结果
 
 从绑定了 Lakehouse 的项目导出查询或表结果时，会直接交付到云存储，而不是让每一行都经由 PlaidCloud 回传：
 
-- **Snowflake** — 导出以 Snowflake 服务器端卸载（`COPY INTO` 到暂存区）的方式运行，由数据仓库直接将结果写入存储。大型导出会自动拆分为多个文件（此前超出 Snowflake 单文件上限的导出会失败）。
+- **Snowflake** — 导出以 Snowflake 服务器端卸载（`COPY INTO` 到服务用户自己的用户暂存区）的方式运行，由数据仓库自行写入并编码结果，PlaidCloud 只负责将完成的文件转交到存储。无需创建暂存区或存储集成，设置脚本也不需要暂存区授权。大型导出会自动拆分为多个文件（此前超出 Snowflake 单文件上限的导出会失败）。
 - **Databricks** — 导出以 Databricks 服务器端卸载（`INSERT OVERWRITE DIRECTORY` 到 Unity Catalog 托管卷）的方式运行，由数据仓库自行写入并编码结果，PlaidCloud 只负责将完成的文件中继到存储。大型导出会自动滚动写入多个文件，CSV 可以以 gzip 压缩的形式交付。
 
 ## 基于 Lakehouse 数据的仪表板
@@ -361,7 +361,7 @@ PlaidCloud 会使用管理员刚刚完成的 Databricks 登录来删除其创建
 仪表板可在两种引擎上使用。
 
 - **Databricks** — 仪表板通过 Databricks 驱动程序连接，使用服务主体的 OAuth 凭据（或个人访问令牌）。在通过[登录](#使用-snowflake-或-databricks-登录)挂接的数据仓库上，每位查看者的仪表板以其本人的 Databricks 身份运行。以服务主体身份连接的仪表板只会向 Databricks 请求 `sql` 范围。
-- **Snowflake** — 仪表板使用数据仓库的服务用户和密钥对连接。在通过[登录](#使用-snowflake-或-databricks-登录)挂接的数据仓库上，每位查看者的仪表板则改为以其本人的 Snowflake 身份运行。项目的仪表板在创建或发布项目时设置。
+- **Snowflake** — 仪表板使用数据仓库的服务用户和密钥对连接。在通过[登录](#使用-snowflake-或-databricks-登录)挂接的数据仓库上，每位查看者的仪表板则改为以其本人的 Snowflake 身份运行。项目的仪表板在创建或发布项目时设置。项目的报表架构名称中可以含有连字符。发布表时，如果 PlaidCloud 无法设置项目的仪表板，发布仍会成功，并显示*表已发布，但其 Superset 仪表板可能尚未加载。请重新发布；如果问题仍然存在，请联系管理员。*
 
 基于 Unity Catalog 指标视图的仪表板数据集会将其度量读取为指标。请参阅 [Databricks 指标视图](/zh-cn/guides/dashboards/example-metrics/#databricks-指标视图)。
 
