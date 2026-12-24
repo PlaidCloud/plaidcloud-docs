@@ -40,13 +40,15 @@ Ab Version 1.29.0 prüft `plaidcloud-rpc` standardmäßig das TLS-Zertifikat Ihr
 
 ## Das Secret eines registrierten Systems ersetzen
 
-Wenn das Secret eines registrierten Systems offengelegt worden sein könnte, ersetzen Sie es über die REST-API und verwenden dabei die Client-ID aus seiner Konfiguration:
+Wenn das Secret eines registrierten Systems offengelegt worden sein könnte, ersetzen Sie es. Öffnen Sie in **Identität** den Eintrag **API-Clients**, wählen Sie in der Zeile des Clients **Geheimnis neu generieren** und dann **Neu generieren**. Ein Fenster zeigt das neue Secret zum Kopieren an. Die Aktion wird nur angezeigt, wenn Sie die Berechtigung haben, Sicherheitsgruppen zu ändern.
+
+Um es stattdessen über die REST-API zu ersetzen, verwenden Sie die Client-ID aus seiner Konfiguration:
 
 ```text
 POST /rest/v1/analyze/oauth/client/rotate-secret?clientid=<client id>
 ```
 
-Nur der Inhaber des registrierten Systems kann sein Secret ersetzen. Die Antwort enthält das neue Secret, und das alte funktioniert sofort nicht mehr. Aktualisieren Sie daher jede `plaid.conf`-Datei, die es verwendet.
+Nur der Inhaber des registrierten Systems kann sein Secret ersetzen. Die Antwort enthält das neue Secret. Mit dem alten lässt sich kein Token mehr abrufen, und bereits ausgestellte Token funktionieren, bis sie ablaufen. Aktualisieren Sie daher jede `plaid.conf`-Datei, die es verwendet.
 
 
 ## Erweiterte Einsatzmöglichkeiten
