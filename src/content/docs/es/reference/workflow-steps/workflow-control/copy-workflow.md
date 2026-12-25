@@ -26,6 +26,8 @@ A continuación, seleccione el flujo de trabajo concreto que se copiará en el m
 
 A continuación, escriba el nombre del nuevo flujo de trabajo en el campo **Flujo de trabajo nuevo**. Recuerde: el nombre debe ser único en el proyecto.
 
+Si el flujo de trabajo que eligió se ha eliminado desde entonces, el formulario lo marca, indica *Este flujo de trabajo ya no existe. Elija otro.* y no guarda hasta que elija otro.
+
 
 ## Ejemplos
 

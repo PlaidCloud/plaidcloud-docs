@@ -43,6 +43,8 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 未设置的可选维度不会对该轴应用任何筛选（使用 FCCS 的默认成员）。
 
+**应用程序**可以用大括号指定运行的变量，例如 `{fiscal_period}`；步骤在运行时使用该变量的值。通过 REST 或 MCP 设置步骤配置时，维度成员或截至日期标记也可以这样做；表单的维度列表只提供已发现的成员。未指定该运行变量的大括号按原样发送。
+
 ### 限定目标
 
 默认关闭：每次运行都会落地一个临时切片，并覆盖目标表。
