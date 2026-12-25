@@ -43,6 +43,8 @@ Construisez la tranche à partir des dimensions FCCS. Sur les pods pris en charg
 
 Une dimension facultative non définie n'applique aucun filtre sur cet axe (le membre par défaut de FCCS est utilisé).
 
+Une valeur dans **Application**, dans n'importe quelle dimension ou dans l'étiquette as-of peut nommer une variable de l'exécution entre accolades, par exemple `{fiscal_period}` ; l'étape utilise la valeur de la variable lors de son exécution. Les accolades qui ne nomment pas l'une des variables de l'exécution sont envoyées telles quelles.
+
 ### Cible liée
 
 Désactivée par défaut : chaque exécution dépose une tranche ad hoc qui écrase la table cible.

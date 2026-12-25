@@ -43,6 +43,8 @@ Construa o segmento a partir das dimensões do FCCS. Nos pods suportados, as lis
 
 Uma dimensão opcional por definir não aplica qualquer filtro nesse eixo (é utilizado o membro predefinido do FCCS).
 
+Um valor em **Aplicação**, em qualquer dimensão ou na etiqueta as-of pode indicar uma variável da execução entre chavetas, como `{fiscal_period}`; o passo utiliza o valor da variável quando é executado. As chavetas que não indicam uma das variáveis da execução são enviadas tal como estão escritas.
+
 ### Destino associado
 
 Desativado por predefinição — cada execução grava um segmento ad hoc que substitui a tabela de destino.

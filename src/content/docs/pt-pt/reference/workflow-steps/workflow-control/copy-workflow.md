@@ -26,6 +26,8 @@ Em seguida, selecione o fluxo de trabalho específico a copiar no menu pendente 
 
 Depois, introduza o nome do novo fluxo de trabalho no campo **Novo fluxo de trabalho**. Lembre-se: o nome deve ser único no projeto.
 
+Se o fluxo de trabalho que escolheu tiver entretanto sido eliminado, o formulário assinala-o, indica *This workflow no longer exists. Choose another.* e não guarda até escolher outro.
+
 
 ## Exemplos
 

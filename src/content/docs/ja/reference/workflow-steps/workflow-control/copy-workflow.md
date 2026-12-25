@@ -22,6 +22,8 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 次に、コピーする特定のワークフローを、**ワークフロー** ドロップダウンメニューから選択します。
 
+選択したワークフローがその後削除された場合、フォームにはそのワークフローが強調表示され、*This workflow no longer exists. Choose another.* と表示されます。別のワークフローを選択するまで保存されません。
+
 
 
 次に、新しいワークフローの名前を **新規ワークフロー** フィールドに入力します。名前はプロジェクト内で一意である必要があることに注意してください。
