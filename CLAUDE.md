@@ -331,7 +331,7 @@ If a check fails, fix it before merge — don't disable the rule unless there's 
 
 ## Open items
 
-- **PR preview deployments**: Cloudflare Workers Builds supports per-PR previews via the CF dashboard (toggle "Preview branches" → All non-production branches). Currently disabled to conserve build minutes; enable when team review of doc PRs becomes a bottleneck.
+- **PR preview deployments**: Cloudflare Workers Builds deploys every PR, drafts included, and comments its preview URL on the PR. Test a change to `_redirects`, `_headers`, `wrangler.jsonc` or `src/worker.js` there: `wrangler dev` does not order overlapping redirects as Cloudflare does.
 - **Feedback widget**: a "was this helpful?" widget at page bottom would feed signal on content quality. Requires GitHub PAT + Turnstile to keep it spam-free. Deferred until we have bandwidth to triage feedback.
 - **Search analytics**: Plausible or similar event tracking on Pagefind queries would surface what users search for but don't find. Deferred — install when we want to drive content priorities from real search misses.
 - **Description Zod schema tightening**: relaxed during migration; could re-enable `.min(20).max(160)` after a description audit pass on the corpus. Many pages have no description or one that's too short for SEO meta-description quality.
