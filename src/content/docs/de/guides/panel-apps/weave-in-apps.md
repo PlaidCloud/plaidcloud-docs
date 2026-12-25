@@ -13,11 +13,11 @@ Eine Server-Panel-App oder eine Dash-App kann ein Weave-Chatfeld haben. Ihre Bet
 | Der Autor der App | Fügt der App das Chatfeld hinzu | Im Code der App |
 | Jemand mit Bearbeitungszugriff auf das Projekt der App und der Rolle zum Bearbeiten von Apps | Schaltet Weave für die App ein und legt fest, was es lesen darf und wie stark es genutzt werden darf | Im Abschnitt **Weave** des Bearbeitungsfensters der App |
 
-Weave antwortet erst, wenn beides erledigt ist: Ein Chatfeld in einer App, deren Abschnitt **Weave** ausgeschaltet ist, meldet *Weave ist für diese App nicht aktiviert.* Weave in einer App gibt es für Server-Panel-Apps und Dash-Apps. Eine App, die nur im Browser läuft (WASM), hat keinen Abschnitt **Weave**.
+Weave antwortet erst, wenn beides erledigt ist: Das Chatfeld bleibt in einer App, deren Abschnitt **Weave** ausgeschaltet ist, ausgeblendet. Weave in einer App gibt es für Server-Panel-Apps und Dash-Apps. Eine App, die nur im Browser läuft (WASM), hat keinen Abschnitt **Weave**.
 
 ## Das Chatfeld zu einer Panel-App hinzufügen
 
-Das Chatfeld heißt `WeaveChat` und befindet sich im Modul `plaidcloud_panel.weave` des Panel-Basis-Images (ab Version 0.11.6; die Modellauswahl braucht 0.11.7 oder höher). Eine App, die das Modul nicht importiert, bleibt unverändert.
+Das Chatfeld heißt `WeaveChat` und befindet sich im Modul `plaidcloud_panel.weave` des Panel-Basis-Images (ab Version 0.11.6; die Modellauswahl braucht 0.11.7 oder höher, dass sich das Feld dort ausblendet, wo Weave ausgeschaltet ist, braucht 0.11.8, und das Kopiersymbol der Antwort braucht 0.11.9). Eine App, die das Modul nicht importiert, bleibt unverändert.
 
 ```python
 import panel as pn
@@ -40,7 +40,7 @@ Erstellen Sie den Chat einmal pro Seite im Skript der App. Ein zweites `WeaveCha
 
 ## Das Chatfeld zu einer Dash-App hinzufügen
 
-Das Chatfeld heißt `weave_chat` und befindet sich im Modul `plaidcloud_dash_weave` des Dash-Basis-Images (ab Version 0.3.8; die Modellauswahl und die Kopierschaltfläche brauchen 0.3.9 oder höher, das Dash 3.4 oder höher mitbringt). Rufen Sie es einmal auf, wenn das Modul der App importiert wird: Es registriert Dash-Callbacks, sodass ein zweiter Aufruf mit derselben ID sie doppelt anlegen würde.
+Das Chatfeld heißt `weave_chat` und befindet sich im Modul `plaidcloud_dash_weave` des Dash-Basis-Images (ab Version 0.3.8; die Modellauswahl und die Kopierschaltfläche brauchen 0.3.9 oder höher, das Dash 3.4 oder höher mitbringt; dass sich das Feld dort ausblendet, wo Weave ausgeschaltet ist, braucht 0.3.10, und dass die Senden-Schaltfläche unten rechts bleibt, braucht 0.3.11). Rufen Sie es einmal auf, wenn das Modul der App importiert wird: Es registriert Dash-Callbacks, sodass ein zweiter Aufruf mit derselben ID sie doppelt anlegen würde.
 
 ```python
 from dash import Dash, dcc, html
@@ -62,7 +62,7 @@ app.layout = html.Div([
 
 ## Das neue Basis-Image übernehmen
 
-Eine App erhält `WeaveChat` oder `weave_chat` aus ihrem Basis-Image, sodass eine App, die auf einem früheren Image aufbaut, einen Build auf dem neuen braucht. Pushen Sie auf den Branch der App oder klicken Sie in ihrer Zeile auf das Symbol **Neu erstellen**. Siehe [Eine Panel-App verwenden](/de/guides/panel-apps/using/#eine-server-app-neu-erstellen) und [Eine Dash-App verwenden](/de/guides/dash-apps/using/#eine-dash-app-neu-erstellen).
+Eine App erhält `WeaveChat` oder `weave_chat` aus ihrem Basis-Image, sodass eine App, die auf einem früheren Image aufbaut, einen Build auf dem neuen braucht. Pushen Sie auf den Branch der App oder klicken Sie in ihrer Zeile auf das Symbol **Neu erstellen**. Eine App übernimmt das aktuelle Basis-Image der Plattform beim nächsten Build oder bei der nächsten Veröffentlichung; eine laufende App wird dafür nicht neu erstellt. Siehe [Eine Panel-App verwenden](/de/guides/panel-apps/using/#eine-server-app-neu-erstellen) und [Eine Dash-App verwenden](/de/guides/dash-apps/using/#eine-dash-app-neu-erstellen).
 
 ## Weave mitteilen, was der Betrachter sieht
 
@@ -147,13 +147,13 @@ Die Premium-Nutzung in einer App wird auf das Premium-Budget des Workspace, fest
 
 Jeder angemeldete Betrachter, der Mitglied des Projekts der App ist, kann in ihr Weave fragen. Ein Besucher einer öffentlichen App, der nicht angemeldet ist, kann es nicht. Der Chat begrüßt ihn mit dem Zweck der App und ihren Starter-Prompts.
 
-Der Chat sieht aus wie ein schlichtes Chatfenster. Die Fragen eines Betrachters erscheinen als graue Sprechblase rechts, und die Antworten von Weave laufen über die volle Breite. Das Feld, in dem der Betrachter tippt, hat den Sendepfeil in seinem Inneren, und die Starter-Prompts stehen als Pillen darüber. Eine Panel-App, die eigene `widgets` übergibt, behält die eigene Eingabezeile von Panel.
+Der Chat sieht aus wie ein schlichtes Chatfenster. Die Fragen eines Betrachters erscheinen als graue Sprechblase rechts, und die Antworten von Weave laufen über die volle Breite. Das Feld, in dem der Betrachter tippt, hat den Sendepfeil in seinem Inneren unten rechts, und die Starter-Prompts stehen als Pillen darüber. Eine Panel-App, die eigene `widgets` übergibt, behält die eigene Eingabezeile von Panel.
 
 Die hier zitierten Schaltflächen und Meldungen sind die eines Panel-Chats auf Deutsch (mit `?lang=de` in der URL der Seite; `?lang=fr` wählt Französisch); ein Dash-Chat zeigt sie immer auf Englisch.
 
 - **Vor der ersten Frage.** Sofern er ihn nicht schon akzeptiert hat, zum Beispiel in der Mobil-App, zeigt der Chat den Hinweis dazu, wie Weave seine Daten verwendet, mit der Schaltfläche **Akzeptieren**. Ein Betrachter akzeptiert ihn einmal für jede Version des Hinweises. Siehe [So verwendet Weave Ihre Daten](/de/guides/ai-assistant/weave-data-use/).
 - **Während Weave arbeitet.** Das Feld zeigt den Fortschritt und die Schaltfläche **Nicht mehr warten**. Weave führt diese Frage noch bis zu etwa 250 Sekunden weiter aus, sodass die nächste Frage auf *Weave ist ausgelastet. Versuchen Sie es gleich erneut.* stoßen kann.
-- **Die Antwort.** Sie führt ihre Quellen auf und nennt, wann die Daten zuletzt aktualisiert wurden, und **Abfrage anzeigen** zeigt jede Abfrage, die Weave ausgeführt hat. In einer Dash-App kopiert eine Kopierschaltfläche unter der Antwort ihren Text. Per Tastatur erreichen Sie sie mit der Tabulatortaste, und die Eingabe- oder Leertaste betätigt sie, und ihr Tooltip und ihr Name für Screenreader wechseln danach etwa zwei Sekunden lang zu **Copied**.
+- **Die Antwort.** Sie führt ihre Quellen auf und nennt, wann die Daten zuletzt aktualisiert wurden, und **Abfrage anzeigen** zeigt jede Abfrage, die Weave ausgeführt hat. Ein Kopiersymbol an der Antwort kopiert ihren Text, nicht ihre Formatierung. Per Tastatur erreichen Sie es mit der Tabulatortaste, und die Eingabe- oder Leertaste betätigt es. In einer Dash-App wechseln sein Tooltip und sein Name für Screenreader danach etwa zwei Sekunden lang zu **Copied**.
 - **Ein Modell wählen.** Erlaubt die App es und hat der Workspace Premium-Modelle, die der Betrachter verwenden darf, listet eine Auswahl in dem Feld, in dem er tippt, sie nach **Standard** auf, dem in Weave enthaltenen Modell. Die Wahl gilt für jede einzelne Frage. Ein Betrachter, der kein Modell wählen kann, sieht keine Auswahl.
 - **Wenn das gewählte Modell nicht ausgeführt wurde.** Weave antwortet mit dem enthaltenen Modell, und ein Hinweis über der Antwort nennt den Grund, zum Beispiel *The workspace's premium AI budget for this month is used, so Weave used the included model. A workspace administrator can raise the budget.*
 - **Ausgeschaltet.** Wenn ein Workspace-Administrator den Weave-Chat in den [KI-Funktionen](/de/guides/ai-assistant/weave-ai-features/) ausgeschaltet hat, meldet das Feld *Weave ist für diesen Arbeitsbereich ausgeschaltet.*

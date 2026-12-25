@@ -13,11 +13,11 @@ Une application Panel serveur ou une application Dash peut avoir une zone de cha
 | L'auteur de l'application | Ajoute la zone de chat à l'application | Le code de l'application |
 | Une personne ayant un accès en modification au projet de l'application et le rôle permettant de modifier les applications | Active Weave pour l'application et choisit ce qu'il peut lire et dans quelle mesure il peut être utilisé | La section **Weave** de la fenêtre de modification de l'application |
 
-Weave ne répond pas tant que les deux étapes ne sont pas faites : une zone de chat dans une application dont la section **Weave** est désactivée indique *Weave n'est pas activé pour cette application.* Weave dans une application s'adresse aux applications Panel serveur et aux applications Dash. Une application uniquement navigateur (WASM) n'a pas de section **Weave**.
+Weave ne répond pas tant que les deux étapes ne sont pas faites : la zone de chat reste masquée dans une application dont la section **Weave** est désactivée. Weave dans une application s'adresse aux applications Panel serveur et aux applications Dash. Une application uniquement navigateur (WASM) n'a pas de section **Weave**.
 
 ## Ajouter le chat à une application Panel
 
-La zone de chat est `WeaveChat`, dans le module `plaidcloud_panel.weave` de l'image de base Panel (version 0.11.6 ou ultérieure ; le sélecteur de modèle nécessite la version 0.11.7 ou ultérieure). Une application qui n'importe pas le module reste inchangée.
+La zone de chat est `WeaveChat`, dans le module `plaidcloud_panel.weave` de l'image de base Panel (version 0.11.6 ou ultérieure ; le sélecteur de modèle nécessite la version 0.11.7 ou ultérieure, le masquage automatique de la zone là où Weave est désactivé la version 0.11.8, et l'icône de copie de la réponse la version 0.11.9). Une application qui n'importe pas le module reste inchangée.
 
 ```python
 import panel as pn
@@ -40,7 +40,7 @@ Créez le chat une seule fois par page, dans le script de l'application. Un deux
 
 ## Ajouter le chat à une application Dash
 
-La zone de chat est `weave_chat`, dans le module `plaidcloud_dash_weave` de l'image de base Dash (version 0.3.8 ou ultérieure ; le sélecteur de modèle et le bouton de copie nécessitent la version 0.3.9 ou ultérieure, qui embarque Dash 3.4 ou ultérieur). Appelez-la une seule fois, à l'importation du module de l'application : elle enregistre des callbacks Dash, si bien qu'un deuxième appel avec le même identifiant les dupliquerait.
+La zone de chat est `weave_chat`, dans le module `plaidcloud_dash_weave` de l'image de base Dash (version 0.3.8 ou ultérieure ; le sélecteur de modèle et le bouton de copie nécessitent la version 0.3.9 ou ultérieure, qui embarque Dash 3.4 ou ultérieur ; le masquage automatique de la zone là où Weave est désactivé nécessite la version 0.3.10, et le maintien du bouton d'envoi en bas à droite la version 0.3.11). Appelez-la une seule fois, à l'importation du module de l'application : elle enregistre des callbacks Dash, si bien qu'un deuxième appel avec le même identifiant les dupliquerait.
 
 ```python
 from dash import Dash, dcc, html
@@ -62,7 +62,7 @@ app.layout = html.Div([
 
 ## Prendre en compte la nouvelle image de base
 
-Une application obtient `WeaveChat` ou `weave_chat` de son image de base ; une application générée sur une image antérieure doit donc être régénérée sur la nouvelle. Effectuez un push sur la branche de l'application ou cliquez sur l'icône **Régénérer** de sa ligne. Voir [Utiliser une application Panel](/fr/guides/panel-apps/using/#régénérer-une-application-serveur) et [Utiliser une application Dash](/fr/guides/dash-apps/using/#régénérer-une-application-dash).
+Une application obtient `WeaveChat` ou `weave_chat` de son image de base ; une application générée sur une image antérieure doit donc être régénérée sur la nouvelle. Effectuez un push sur la branche de l'application ou cliquez sur l'icône **Régénérer** de sa ligne. Une application utilise l'image de base actuelle de la plateforme à sa prochaine génération ou publication ; une application en cours d'exécution n'est pas régénérée pour cela. Voir [Utiliser une application Panel](/fr/guides/panel-apps/using/#régénérer-une-application-serveur) et [Utiliser une application Dash](/fr/guides/dash-apps/using/#régénérer-une-application-dash).
 
 ## Indiquer à Weave ce que voit le lecteur
 
@@ -147,13 +147,13 @@ L'usage premium dans une application est compté dans le budget premium de l'esp
 
 Toute personne connectée qui est membre du projet de l'application peut interroger Weave dedans. Un visiteur d'une application publique qui n'est pas connecté ne le peut pas. Le chat l'accueille avec l'objectif de l'application et ses questions de départ.
 
-Le chat ressemble à un simple panneau de discussion. Les questions du lecteur apparaissent dans une bulle grise à droite, et les réponses de Weave occupent toute la largeur. La zone où le lecteur saisit sa question contient la flèche d'envoi, et les invites de départ se trouvent au-dessus sous forme de pastilles. Une application Panel qui transmet ses propres `widgets` conserve la ligne de saisie de Panel.
+Le chat ressemble à un simple panneau de discussion. Les questions du lecteur apparaissent dans une bulle grise à droite, et les réponses de Weave occupent toute la largeur. La zone où le lecteur saisit sa question contient la flèche d'envoi en bas à droite, et les invites de départ se trouvent au-dessus sous forme de pastilles. Une application Panel qui transmet ses propres `widgets` conserve la ligne de saisie de Panel.
 
 Les boutons et les messages cités ici sont ceux d'un chat Panel en français (avec `?lang=fr` dans l'URL de la page ; `?lang=de` choisit l'allemand) ; un chat Dash les affiche toujours en anglais.
 
 - **Avant la première question.** À moins qu'il ne l'ait déjà accepté, par exemple dans l'application mobile, le chat affiche l'avis sur la façon dont Weave utilise ses données, avec un bouton **Accepter**. Un lecteur l'accepte une fois pour chaque version de l'avis. Voir [Comment Weave utilise vos données](/fr/guides/ai-assistant/weave-data-use/).
 - **Pendant que Weave travaille.** La zone affiche sa progression et un bouton **Arrêter d'attendre**. Weave continue d'exécuter cette question pendant environ 250 secondes au maximum, si bien que la question suivante peut rencontrer *Weave est occupé. Réessayez dans un instant.*
-- **La réponse.** Elle liste ses sources et la date de la dernière actualisation des données, et **Afficher la requête** affiche chaque requête exécutée par Weave. Dans une application Dash, un bouton de copie sous la réponse en copie le texte. Un clavier y accède avec Tab, et Entrée ou Espace l'actionne, et son infobulle et son nom pour les lecteurs d'écran deviennent **Copied** pendant environ deux secondes ensuite.
+- **La réponse.** Elle liste ses sources et la date de la dernière actualisation des données, et **Afficher la requête** affiche chaque requête exécutée par Weave. Une icône de copie sur la réponse en copie le texte, sans sa mise en forme. Un clavier y accède avec Tab, et Entrée ou Espace l'actionne. Dans une application Dash, son infobulle et son nom pour les lecteurs d'écran deviennent **Copied** pendant environ deux secondes ensuite.
 - **Choix d'un modèle.** Lorsque l'application l'autorise et que l'espace de travail a des modèles premium que le lecteur peut utiliser, un sélecteur dans la zone de saisie les liste après **Par défaut**, qui est le modèle inclus de Weave. Le choix accompagne chaque question. Un lecteur qui n'a aucun modèle à choisir ne voit aucun sélecteur.
 - **Quand le modèle choisi n'a pas été exécuté.** Weave répond avec le modèle inclus et un avis au-dessus de la réponse en donne la raison, par exemple *The workspace's premium AI budget for this month is used, so Weave used the included model. A workspace administrator can raise the budget.*
 - **Désactivé.** Si un administrateur de l'espace de travail a désactivé le chat Weave dans [Fonctionnalités IA](/fr/guides/ai-assistant/weave-ai-features/), la zone indique *Weave est désactivé pour cet espace de travail.*

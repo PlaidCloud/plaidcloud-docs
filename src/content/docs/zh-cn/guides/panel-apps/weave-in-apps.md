@@ -13,11 +13,11 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 | 应用的作者 | 将聊天框添加到应用中 | 应用的代码 |
 | 对应用所在项目拥有编辑权限且拥有编辑应用角色的人 | 为应用开启 Weave，并选择它可以读取的内容及使用额度 | 应用编辑窗口的 **Weave** 部分 |
 
-两项都完成之前，Weave 不会作答：如果应用的 **Weave** 部分处于关闭状态，其中的聊天框会显示*Weave isn't enabled for this app.* Weave 适用于服务器 Panel 应用和 Dash 应用。仅在浏览器中运行的（WASM）应用没有 **Weave** 部分。
+两项都完成之前，Weave 不会作答：如果应用的 **Weave** 部分处于关闭状态，聊天框会保持隐藏。Weave 适用于服务器 Panel 应用和 Dash 应用。仅在浏览器中运行的（WASM）应用没有 **Weave** 部分。
 
 ## 在 Panel 应用中添加聊天框
 
-聊天框是 `WeaveChat`，位于 Panel 基础映像（0.11.6 或更高版本；模型选择器需要 0.11.7 或更高版本）的 `plaidcloud_panel.weave` 模块中。未导入该模块的应用不受影响。
+聊天框是 `WeaveChat`，位于 Panel 基础映像（0.11.6 或更高版本；模型选择器需要 0.11.7 或更高版本，聊天框在 Weave 关闭时自行隐藏需要 0.11.8，回答的复制图标需要 0.11.9）的 `plaidcloud_panel.weave` 模块中。未导入该模块的应用不受影响。
 
 ```python
 import panel as pn
@@ -40,7 +40,7 @@ pn.Row(region, chat).servable()
 
 ## 在 Dash 应用中添加聊天框
 
-聊天框是 `weave_chat`，位于 Dash 基础映像（0.3.8 或更高版本；模型选择器和复制按钮需要 0.3.9 或更高版本，该版本附带 Dash 3.4 或更高版本）的 `plaidcloud_dash_weave` 模块中。在导入应用模块时调用一次：它会注册 Dash 回调，因此使用相同 id 再次调用会重复注册。
+聊天框是 `weave_chat`，位于 Dash 基础映像（0.3.8 或更高版本；模型选择器和复制按钮需要 0.3.9 或更高版本，该版本附带 Dash 3.4 或更高版本；聊天框在 Weave 关闭时自行隐藏需要 0.3.10，发送按钮保持在右下角需要 0.3.11）的 `plaidcloud_dash_weave` 模块中。在导入应用模块时调用一次：它会注册 Dash 回调，因此使用相同 id 再次调用会重复注册。
 
 ```python
 from dash import Dash, dcc, html
@@ -62,7 +62,7 @@ app.layout = html.Div([
 
 ## 获取新的基础映像
 
-应用的 `WeaveChat` 或 `weave_chat` 来自其基础映像，因此基于较早映像构建的应用需要在新映像上重新构建。向应用的分支推送，或点击其所在行的**重新构建**图标。请参阅[使用 Panel 应用](/zh-cn/guides/panel-apps/using/#重新构建服务器应用)和[使用 Dash 应用](/zh-cn/guides/dash-apps/using/#重新构建-dash-应用)。
+应用的 `WeaveChat` 或 `weave_chat` 来自其基础映像，因此基于较早映像构建的应用需要在新映像上重新构建。向应用的分支推送，或点击其所在行的**重新构建**图标。应用会在下次构建或发布时使用平台当前的基础映像；正在运行的应用不会因此重新构建。请参阅[使用 Panel 应用](/zh-cn/guides/panel-apps/using/#重新构建服务器应用)和[使用 Dash 应用](/zh-cn/guides/dash-apps/using/#重新构建-dash-应用)。
 
 ## 告诉 Weave 查看者看到了什么
 
@@ -147,13 +147,13 @@ PlaidCloud 目前尚未提供高级模型，因此在提供之前，没有查看
 
 任何已登录且是应用所在项目成员的人都可以在其中向 Weave 提问。访问公共应用但未登录的访客则不能。聊天框会向他们显示应用的用途及其起始提示。
 
-聊天框看起来就像一个普通的聊天面板。查看者的问题显示为右侧的灰色气泡，Weave 的回答占满整个宽度。查看者输入的框内带有发送箭头，起始提示以胶囊按钮的形式显示在其上方。传入自己的 `widgets` 的 Panel 应用会保留 Panel 自己的输入行。
+聊天框看起来就像一个普通的聊天面板。查看者的问题显示为右侧的灰色气泡，Weave 的回答占满整个宽度。查看者输入的框内右下角带有发送箭头，起始提示以胶囊按钮的形式显示在其上方。传入自己的 `widgets` 的 Panel 应用会保留 Panel 自己的输入行。
 
 本页引用的聊天框自带按钮和消息均为英文。Panel 应用例外：当查看者的浏览器语言，或页面 URL 上的 `?lang=de` 或 `?lang=fr` 提出要求时，它们会显示为德语或法语。Dash 应用的聊天框始终为英文。
 
 - **第一个问题之前。** 除非查看者已接受（例如在移动应用中），否则聊天框会显示关于 Weave 如何使用其数据的通知，并带有 **Accept** 按钮。查看者对通知的每个版本接受一次。请参阅 [Weave 如何使用您的数据](/zh-cn/guides/ai-assistant/weave-data-use/)。
 - **Weave 工作时。** 聊天框会显示其进度和一个 **Stop waiting** 按钮。Weave 会继续处理该问题，最长约 250 秒，因此下一个问题可能会遇到*Weave is busy. Try again in a moment.*
-- **回答。** 回答会列出其来源以及数据上次刷新的时间，**Show query** 会显示 Weave 运行的每个查询。在 Dash 应用中，回答下方的复制按钮会复制其文本。键盘可以用 Tab 键到达它，按 Enter 或空格键即可触发，之后约两秒内其工具提示和屏幕阅读器名称会变为 **Copied**。
+- **回答。** 回答会列出其来源以及数据上次刷新的时间，**Show query** 会显示 Weave 运行的每个查询。回答上的复制图标会复制其文本，而不是其格式。键盘可以用 Tab 键到达它，按 Enter 或空格键即可触发。在 Dash 应用中，之后约两秒内其工具提示和屏幕阅读器名称会变为 **Copied**。
 - **选择模型。** 当应用允许且工作区有查看者可以使用的高级模型时，查看者输入的框中会有一个选择器，在 **Default**（即 Weave 附带的模型）之后列出这些模型。所做的选择会随每个问题一起发送。没有可选模型的查看者看不到选择器。
 - **所选模型未运行时。** Weave 会使用附带的模型作答，并在回答上方显示通知说明原因，例如*The workspace's premium AI budget for this month is used, so Weave used the included model. A workspace administrator can raise the budget.*
 - **已关闭。** 如果工作区管理员已在 [AI 功能](/zh-cn/guides/ai-assistant/weave-ai-features/)中关闭 Weave 聊天，聊天框会显示*Weave is turned off for this workspace.*

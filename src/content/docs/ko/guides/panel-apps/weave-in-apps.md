@@ -13,11 +13,11 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 | 앱 작성자 | 앱에 채팅 상자를 추가합니다 | 앱의 코드 |
 | 앱 프로젝트에 대한 편집 권한과 앱 편집 역할이 있는 사용자 | 앱에서 Weave를 켜고 Weave가 읽을 수 있는 내용과 사용 한도를 정합니다 | 앱 편집 창의 **Weave** 섹션 |
 
-두 가지가 모두 끝나기 전에는 Weave가 답하지 않습니다. **Weave** 섹션이 꺼져 있는 앱의 채팅 상자에는 *Weave isn't enabled for this app.* 라고 표시됩니다. 앱의 Weave는 서버 Panel 앱과 Dash 앱용입니다. 브라우저 전용(WASM) 앱에는 **Weave** 섹션이 없습니다.
+두 가지가 모두 끝나기 전에는 Weave가 답하지 않습니다. **Weave** 섹션이 꺼져 있는 앱에서는 채팅 상자가 숨겨진 상태로 유지됩니다. 앱의 Weave는 서버 Panel 앱과 Dash 앱용입니다. 브라우저 전용(WASM) 앱에는 **Weave** 섹션이 없습니다.
 
 ## Panel 앱에 채팅 추가
 
-채팅 상자는 Panel 기본 이미지(버전 0.11.6 이상, 모델 선택기는 0.11.7 이상 필요)의 `plaidcloud_panel.weave` 모듈에 있는 `WeaveChat`입니다. 이 모듈을 가져오지 않는 앱은 달라지지 않습니다.
+채팅 상자는 Panel 기본 이미지(버전 0.11.6 이상, 모델 선택기는 0.11.7 이상, Weave가 꺼져 있을 때 상자가 스스로 숨겨지려면 0.11.8, 답변의 복사 아이콘은 0.11.9 필요)의 `plaidcloud_panel.weave` 모듈에 있는 `WeaveChat`입니다. 이 모듈을 가져오지 않는 앱은 달라지지 않습니다.
 
 ```python
 import panel as pn
@@ -40,7 +40,7 @@ pn.Row(region, chat).servable()
 
 ## Dash 앱에 채팅 추가
 
-채팅 상자는 Dash 기본 이미지(버전 0.3.8 이상, 모델 선택기와 복사 버튼은 Dash 3.4 이상이 포함된 0.3.9 이상 필요)의 `plaidcloud_dash_weave` 모듈에 있는 `weave_chat`입니다. 앱의 모듈을 가져올 때 한 번만 호출하십시오. 이 함수는 Dash 콜백을 등록하므로 같은 ID로 다시 호출하면 콜백이 중복됩니다.
+채팅 상자는 Dash 기본 이미지(버전 0.3.8 이상, 모델 선택기와 복사 버튼은 Dash 3.4 이상이 포함된 0.3.9 이상 필요하며, Weave가 꺼져 있을 때 상자가 스스로 숨겨지려면 0.3.10, 보내기 버튼이 오른쪽 아래에 유지되려면 0.3.11 필요)의 `plaidcloud_dash_weave` 모듈에 있는 `weave_chat`입니다. 앱의 모듈을 가져올 때 한 번만 호출하십시오. 이 함수는 Dash 콜백을 등록하므로 같은 ID로 다시 호출하면 콜백이 중복됩니다.
 
 ```python
 from dash import Dash, dcc, html
@@ -62,7 +62,7 @@ app.layout = html.Div([
 
 ## 새 기본 이미지 적용
 
-앱은 기본 이미지에서 `WeaveChat` 또는 `weave_chat`을 가져오므로, 이전 이미지로 빌드된 앱은 새 이미지로 다시 빌드해야 합니다. 앱의 브랜치에 푸시하거나 앱 행의 **다시 빌드** 아이콘을 클릭하십시오. [Panel 앱 사용](/ko/guides/panel-apps/using/#서버-앱-다시-빌드)과 [Dash 앱 사용](/ko/guides/dash-apps/using/#dash-앱-다시-빌드)을 참조하십시오.
+앱은 기본 이미지에서 `WeaveChat` 또는 `weave_chat`을 가져오므로, 이전 이미지로 빌드된 앱은 새 이미지로 다시 빌드해야 합니다. 앱의 브랜치에 푸시하거나 앱 행의 **다시 빌드** 아이콘을 클릭하십시오. 앱은 다음에 빌드되거나 게시될 때 플랫폼의 현재 기본 이미지를 사용하며, 실행 중인 앱은 이를 위해 다시 빌드되지 않습니다. [Panel 앱 사용](/ko/guides/panel-apps/using/#서버-앱-다시-빌드)과 [Dash 앱 사용](/ko/guides/dash-apps/using/#dash-앱-다시-빌드)을 참조하십시오.
 
 ## 보기 사용자가 보는 내용을 Weave에 알리기
 
@@ -147,13 +147,13 @@ PlaidCloud는 아직 프리미엄 모델을 제공하지 않으므로, 제공되
 
 로그인한 앱 프로젝트의 멤버는 누구나 앱에서 Weave에 질문할 수 있습니다. 공개 앱을 방문했지만 로그인하지 않은 사용자는 질문할 수 없습니다. 채팅은 앱의 용도와 시작 프롬프트로 사용자를 맞이합니다.
 
-채팅은 단순한 채팅 패널처럼 보입니다. 보기 사용자의 질문은 오른쪽의 회색 말풍선으로 표시되고, Weave의 답변은 전체 너비로 표시됩니다. 보기 사용자가 입력하는 상자 안에는 보내기 화살표가 있고, 시작 프롬프트는 그 위에 알약 모양으로 놓입니다. 자체 `widgets`를 전달하는 Panel 앱은 Panel 자체의 입력 행을 유지합니다.
+채팅은 단순한 채팅 패널처럼 보입니다. 보기 사용자의 질문은 오른쪽의 회색 말풍선으로 표시되고, Weave의 답변은 전체 너비로 표시됩니다. 보기 사용자가 입력하는 상자 안 오른쪽 아래에 보내기 화살표가 있고, 시작 프롬프트는 그 위에 알약 모양으로 놓입니다. 자체 `widgets`를 전달하는 Panel 앱은 Panel 자체의 입력 행을 유지합니다.
 
 채팅의 자체 단추와 이 페이지에 인용된 메시지는 영어로 표시됩니다. 예외는 Panel 앱으로, 보기 사용자의 브라우저 언어가 요청하거나 페이지 URL에 `?lang=de` 또는 `?lang=fr`가 있으면 독일어 또는 프랑스어로 표시됩니다. Dash 앱의 채팅은 항상 영어입니다.
 
 - **첫 질문 전에.** 이미 수락한 경우(예: 모바일 앱에서)가 아니라면 채팅이 Weave의 데이터 사용 방식에 대한 안내와 함께 **Accept** 단추를 표시합니다. 보기 사용자는 안내의 버전마다 한 번 수락합니다. [Weave의 고객 데이터 사용 방식](/ko/guides/ai-assistant/weave-data-use/)을 참조하십시오.
 - **Weave가 작업하는 동안.** 상자에 진행 상황과 **Stop waiting** 단추가 표시됩니다. Weave는 그 질문을 최대 약 250초 동안 계속 처리하므로, 다음 질문에서 *Weave is busy. Try again in a moment.* 가 표시될 수 있습니다.
-- **답변.** 답변에는 출처와 데이터를 마지막으로 새로 고친 시점이 나열되며, **Show query**를 선택하면 Weave가 실행한 각 쿼리가 표시됩니다. Dash 앱에서는 답변 아래의 복사 버튼이 답변 텍스트를 복사합니다. 키보드에서는 Tab으로 이동하고 Enter 또는 Space로 누르며, 누른 뒤 약 2초 동안 도구 설명과 화면 낭독기용 이름이 **Copied**로 바뀝니다.
+- **답변.** 답변에는 출처와 데이터를 마지막으로 새로 고친 시점이 나열되며, **Show query**를 선택하면 Weave가 실행한 각 쿼리가 표시됩니다. 답변의 복사 아이콘은 서식이 아닌 답변 텍스트를 복사합니다. 키보드에서는 Tab으로 이동하고 Enter 또는 Space로 누릅니다. Dash 앱에서는 누른 뒤 약 2초 동안 도구 설명과 화면 낭독기용 이름이 **Copied**로 바뀝니다.
 - **모델 선택.** 앱이 허용하고 워크스페이스에 보기 사용자가 사용할 수 있는 프리미엄 모델이 있으면, 입력하는 상자의 선택기에 Weave에 포함된 모델인 **Default** 다음으로 그 모델이 나열됩니다. 선택은 질문마다 함께 전달됩니다. 선택할 모델이 없는 보기 사용자에게는 선택기가 표시되지 않습니다.
 - **선택한 모델이 실행되지 않은 경우.** Weave는 포함된 모델로 답하며, 답변 위의 안내가 그 이유를 알려 줍니다. 예를 들면 *The workspace's premium AI budget for this month is used, so Weave used the included model. A workspace administrator can raise the budget.* 와 같습니다.
 - **꺼진 경우.** 워크스페이스 관리자가 [AI 기능](/ko/guides/ai-assistant/weave-ai-features/)에서 Weave 채팅을 끄면 상자에 *Weave is turned off for this workspace.* 라고 표시됩니다.

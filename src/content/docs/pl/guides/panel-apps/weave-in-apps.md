@@ -13,11 +13,11 @@ Serwerowa aplikacja Panel lub aplikacja Dash może mieć pole czatu Weave. Osoby
 | Autor aplikacji | Dodaje pole czatu do aplikacji | Kod aplikacji |
 | Osoba z dostępem do edycji projektu aplikacji i uprawnieniem do edytowania aplikacji | Włącza Weave dla aplikacji i wybiera, co może odczytywać i w jakim stopniu może być używany | Sekcja **Weave** okna edycji aplikacji |
 
-Weave nie odpowiada, dopóki obie czynności nie zostaną wykonane: pole czatu w aplikacji, której sekcja **Weave** jest wyłączona, informuje: *Weave isn't enabled for this app.* Weave w aplikacji jest przeznaczony dla serwerowych aplikacji Panel i aplikacji Dash. Aplikacja działająca wyłącznie w przeglądarce (WASM) nie ma sekcji **Weave**.
+Weave nie odpowiada, dopóki obie czynności nie zostaną wykonane: pole czatu pozostaje ukryte w aplikacji, której sekcja **Weave** jest wyłączona. Weave w aplikacji jest przeznaczony dla serwerowych aplikacji Panel i aplikacji Dash. Aplikacja działająca wyłącznie w przeglądarce (WASM) nie ma sekcji **Weave**.
 
 ## Dodawanie czatu do aplikacji Panel
 
-Pole czatu to `WeaveChat` w module `plaidcloud_panel.weave` obrazu bazowego Panel (wersja 0.11.6 lub nowsza; selektor modelu wymaga wersji 0.11.7 lub nowszej). Aplikacja, która nie importuje tego modułu, pozostaje bez zmian.
+Pole czatu to `WeaveChat` w module `plaidcloud_panel.weave` obrazu bazowego Panel (wersja 0.11.6 lub nowsza; selektor modelu wymaga wersji 0.11.7 lub nowszej, samoczynne ukrywanie pola tam, gdzie Weave jest wyłączony, wymaga wersji 0.11.8, a ikona kopiowania odpowiedzi wymaga wersji 0.11.9). Aplikacja, która nie importuje tego modułu, pozostaje bez zmian.
 
 ```python
 import panel as pn
@@ -40,7 +40,7 @@ Twórz czat raz na stronę, w skrypcie aplikacji. Drugi `WeaveChat` na tej samej
 
 ## Dodawanie czatu do aplikacji Dash
 
-Pole czatu to `weave_chat` w module `plaidcloud_dash_weave` obrazu bazowego Dash (wersja 0.3.8 lub nowsza; selektor modelu i przycisk kopiowania wymagają wersji 0.3.9 lub nowszej, która zawiera Dash 3.4 lub nowszy). Wywołaj je raz, podczas importowania modułu aplikacji: rejestruje wywołania zwrotne Dash, więc drugie wywołanie z tym samym identyfikatorem zdublowałoby je.
+Pole czatu to `weave_chat` w module `plaidcloud_dash_weave` obrazu bazowego Dash (wersja 0.3.8 lub nowsza; selektor modelu i przycisk kopiowania wymagają wersji 0.3.9 lub nowszej, która zawiera Dash 3.4 lub nowszy; samoczynne ukrywanie pola tam, gdzie Weave jest wyłączony, wymaga wersji 0.3.10, a pozostawanie przycisku wysyłania w prawym dolnym rogu wymaga wersji 0.3.11). Wywołaj je raz, podczas importowania modułu aplikacji: rejestruje wywołania zwrotne Dash, więc drugie wywołanie z tym samym identyfikatorem zdublowałoby je.
 
 ```python
 from dash import Dash, dcc, html
@@ -62,7 +62,7 @@ app.layout = html.Div([
 
 ## Przejście na nowy obraz bazowy
 
-Aplikacja otrzymuje `WeaveChat` lub `weave_chat` ze swojego obrazu bazowego, więc aplikacja zbudowana na wcześniejszym obrazie wymaga ponownego zbudowania na nowym. Wypchnij zmianę do gałęzi aplikacji lub kliknij ikonę **Zbuduj ponownie** w jej wierszu. Zobacz [Korzystanie z aplikacji Panel](/pl/guides/panel-apps/using/#ponowne-budowanie-aplikacji-serwerowej) i [Korzystanie z aplikacji Dash](/pl/guides/dash-apps/using/#ponowne-budowanie-aplikacji-dash).
+Aplikacja otrzymuje `WeaveChat` lub `weave_chat` ze swojego obrazu bazowego, więc aplikacja zbudowana na wcześniejszym obrazie wymaga ponownego zbudowania na nowym. Wypchnij zmianę do gałęzi aplikacji lub kliknij ikonę **Zbuduj ponownie** w jej wierszu. Aplikacja przejmuje bieżący obraz bazowy platformy przy następnym zbudowaniu lub opublikowaniu; uruchomiona aplikacja nie jest dla niego budowana ponownie. Zobacz [Korzystanie z aplikacji Panel](/pl/guides/panel-apps/using/#ponowne-budowanie-aplikacji-serwerowej) i [Korzystanie z aplikacji Dash](/pl/guides/dash-apps/using/#ponowne-budowanie-aplikacji-dash).
 
 ## Informowanie Weave, co widzi osoba przeglądająca
 
@@ -147,13 +147,13 @@ Użycie modeli premium w aplikacji wlicza się do budżetu premium obszaru roboc
 
 Pytać w niej Weave może każdy zalogowany członek projektu aplikacji. Osoba odwiedzająca aplikację publiczną, która nie jest zalogowana, nie może. Czat wita osobę przeglądającą celem aplikacji i jej podpowiedziami początkowymi.
 
-Czat wygląda jak zwykły panel czatu. Pytania osoby przeglądającej są szarym dymkiem po prawej stronie, a odpowiedzi Weave zajmują całą szerokość. Pole, w którym osoba przeglądająca pisze, ma strzałkę wysyłania w środku, a podpowiedzi początkowe znajdują się nad nim jako przyciski w kształcie pigułek. Aplikacja Panel, która przekazuje własne `widgets`, zachowuje własny wiersz wprowadzania Panel.
+Czat wygląda jak zwykły panel czatu. Pytania osoby przeglądającej są szarym dymkiem po prawej stronie, a odpowiedzi Weave zajmują całą szerokość. Pole, w którym osoba przeglądająca pisze, ma strzałkę wysyłania w środku, w prawym dolnym rogu, a podpowiedzi początkowe znajdują się nad nim jako przyciski w kształcie pigułek. Aplikacja Panel, która przekazuje własne `widgets`, zachowuje własny wiersz wprowadzania Panel.
 
 Własne przyciski i komunikaty czatu, cytowane na tej stronie, są po angielsku. Wyjątkiem jest aplikacja Panel, w której są po niemiecku lub francusku, gdy o to poprosi język przeglądarki osoby przeglądającej albo `?lang=de` lub `?lang=fr` w adresie URL strony. Czat aplikacji Dash jest zawsze po angielsku.
 
 - **Przed pierwszym pytaniem.** Jeśli osoba przeglądająca nie zaakceptowała jej wcześniej, na przykład w aplikacji mobilnej, czat pokazuje informację o tym, jak Weave wykorzystuje dane użytkownika, z przyciskiem **Accept**. Osoba przeglądająca akceptuje ją raz dla każdej wersji informacji. Zobacz [Jak Weave wykorzystuje dane użytkownika](/pl/guides/ai-assistant/weave-data-use/).
 - **Gdy Weave pracuje.** Pole pokazuje postęp i przycisk **Stop waiting**. Weave kontynuuje to pytanie nawet przez około 250 sekund, więc następne pytanie może spotkać się z komunikatem *Weave is busy. Try again in a moment.*
-- **Odpowiedź.** Zawiera listę źródeł i informację, kiedy dane były ostatnio odświeżane, a **Show query** wyświetla każde zapytanie wykonane przez Weave. W aplikacji Dash przycisk kopiowania pod odpowiedzią kopiuje jej tekst. Dostęp do niego zapewnia klawisz Tab, a naciska się go klawiszem Enter lub spacją, a po naciśnięciu jego podpowiedź i nazwa dla czytnika ekranu zmieniają się na **Copied** na około dwie sekundy.
+- **Odpowiedź.** Zawiera listę źródeł i informację, kiedy dane były ostatnio odświeżane, a **Show query** wyświetla każde zapytanie wykonane przez Weave. Ikona kopiowania przy odpowiedzi kopiuje jej tekst, bez formatowania. Dostęp do niej zapewnia klawisz Tab, a naciska się ją klawiszem Enter lub spacją. W aplikacji Dash po naciśnięciu jej podpowiedź i nazwa dla czytnika ekranu zmieniają się na **Copied** na około dwie sekundy.
 - **Wybór modelu.** Gdy aplikacja na to pozwala, a obszar roboczy ma modele premium, z których osoba przeglądająca może korzystać, selektor w polu, w którym pisze, wyświetla je po pozycji **Default**, czyli modelu dołączonym do Weave. Wybór jest przekazywany z każdym pytaniem. Osoba przeglądająca, która nie ma modelu do wyboru, nie widzi selektora.
 - **Gdy wybrany model nie został uruchomiony.** Weave odpowiada modelem dołączonym, a komunikat nad odpowiedzią wyjaśnia dlaczego, na przykład *The workspace's premium AI budget for this month is used, so Weave used the included model. A workspace administrator can raise the budget.*
 - **Wyłączone.** Jeśli administrator obszaru roboczego wyłączył czat Weave w [Funkcjach AI](/pl/guides/ai-assistant/weave-ai-features/), pole informuje: *Weave is turned off for this workspace.*
