@@ -153,7 +153,7 @@ PlaidCloud 目前尚未提供高级模型，因此在提供之前，没有查看
 
 - **第一个问题之前。** 除非查看者已接受（例如在移动应用中），否则聊天框会显示关于 Weave 如何使用其数据的通知，并带有 **Accept** 按钮。查看者对通知的每个版本接受一次。请参阅 [Weave 如何使用您的数据](/zh-cn/guides/ai-assistant/weave-data-use/)。
 - **Weave 工作时。** 聊天框会显示其进度和一个 **Stop waiting** 按钮。Weave 会继续处理该问题，最长约 250 秒，因此下一个问题可能会遇到*Weave is busy. Try again in a moment.*
-- **回答。** 回答会列出其来源以及数据上次刷新的时间，**Show query** 会显示 Weave 运行的每个查询。回答上的复制图标会复制其文本，而不是其格式。键盘可以用 Tab 键到达它，按 Enter 或空格键即可触发。在 Dash 应用中，之后约两秒内其工具提示和屏幕阅读器名称会变为 **Copied**。
+- **回答。** 回答会列出其来源以及数据上次刷新的时间，**Show query** 会显示 Weave 运行的每个查询。回答上的复制图标会复制其文本：在 Panel 应用中复制为 Markdown，在 Dash 应用中按显示的样子复制。键盘可以用 Tab 键到达它，按 Enter 或空格键即可触发。在 Dash 应用中，之后约两秒内其工具提示和屏幕阅读器名称会变为 **Copied**。
 - **选择模型。** 当应用允许且工作区有查看者可以使用的高级模型时，查看者输入的框中会有一个选择器，在 **Default**（即 Weave 附带的模型）之后列出这些模型。所做的选择会随每个问题一起发送。没有可选模型的查看者看不到选择器。
 - **所选模型未运行时。** Weave 会使用附带的模型作答，并在回答上方显示通知说明原因，例如*The workspace's premium AI budget for this month is used, so Weave used the included model. A workspace administrator can raise the budget.*
 - **已关闭。** 如果工作区管理员已在 [AI 功能](/zh-cn/guides/ai-assistant/weave-ai-features/)中关闭 Weave 聊天，聊天框会显示*Weave is turned off for this workspace.*

@@ -153,7 +153,7 @@ PlaidCloud는 아직 프리미엄 모델을 제공하지 않으므로, 제공되
 
 - **첫 질문 전에.** 이미 수락한 경우(예: 모바일 앱에서)가 아니라면 채팅이 Weave의 데이터 사용 방식에 대한 안내와 함께 **Accept** 단추를 표시합니다. 보기 사용자는 안내의 버전마다 한 번 수락합니다. [Weave의 고객 데이터 사용 방식](/ko/guides/ai-assistant/weave-data-use/)을 참조하십시오.
 - **Weave가 작업하는 동안.** 상자에 진행 상황과 **Stop waiting** 단추가 표시됩니다. Weave는 그 질문을 최대 약 250초 동안 계속 처리하므로, 다음 질문에서 *Weave is busy. Try again in a moment.* 가 표시될 수 있습니다.
-- **답변.** 답변에는 출처와 데이터를 마지막으로 새로 고친 시점이 나열되며, **Show query**를 선택하면 Weave가 실행한 각 쿼리가 표시됩니다. 답변의 복사 아이콘은 서식이 아닌 답변 텍스트를 복사합니다. 키보드에서는 Tab으로 이동하고 Enter 또는 Space로 누릅니다. Dash 앱에서는 누른 뒤 약 2초 동안 도구 설명과 화면 낭독기용 이름이 **Copied**로 바뀝니다.
+- **답변.** 답변에는 출처와 데이터를 마지막으로 새로 고친 시점이 나열되며, **Show query**를 선택하면 Weave가 실행한 각 쿼리가 표시됩니다. 답변의 복사 아이콘은 답변 텍스트를 복사합니다. Panel 앱에서는 Markdown으로, Dash 앱에서는 표시된 그대로 복사합니다. 키보드에서는 Tab으로 이동하고 Enter 또는 Space로 누릅니다. Dash 앱에서는 누른 뒤 약 2초 동안 도구 설명과 화면 낭독기용 이름이 **Copied**로 바뀝니다.
 - **모델 선택.** 앱이 허용하고 워크스페이스에 보기 사용자가 사용할 수 있는 프리미엄 모델이 있으면, 입력하는 상자의 선택기에 Weave에 포함된 모델인 **Default** 다음으로 그 모델이 나열됩니다. 선택은 질문마다 함께 전달됩니다. 선택할 모델이 없는 보기 사용자에게는 선택기가 표시되지 않습니다.
 - **선택한 모델이 실행되지 않은 경우.** Weave는 포함된 모델로 답하며, 답변 위의 안내가 그 이유를 알려 줍니다. 예를 들면 *The workspace's premium AI budget for this month is used, so Weave used the included model. A workspace administrator can raise the budget.* 와 같습니다.
 - **꺼진 경우.** 워크스페이스 관리자가 [AI 기능](/ko/guides/ai-assistant/weave-ai-features/)에서 Weave 채팅을 끄면 상자에 *Weave is turned off for this workspace.* 라고 표시됩니다.
