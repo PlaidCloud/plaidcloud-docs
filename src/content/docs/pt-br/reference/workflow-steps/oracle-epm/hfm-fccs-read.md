@@ -43,7 +43,7 @@ Monte a fatia a partir das dimensões do FCCS. Nos pods compatíveis, as listas 
 
 Uma dimensão opcional não definida não aplica nenhum filtro nesse eixo (o membro padrão do FCCS é usado).
 
-Um valor em **Aplicativo**, em qualquer dimensão ou na marca as-of pode nomear uma variável da execução entre chaves, como `{fiscal_period}`; a etapa usa o valor da variável quando é executada. Chaves que não nomeiam uma das variáveis da execução são enviadas como escritas.
+**Aplicativo** pode nomear uma variável da execução entre chaves, como `{fiscal_period}`; a etapa usa o valor da variável quando é executada. Um membro de dimensão ou a marca as-of também podem, quando a configuração da etapa é definida por REST ou MCP; as listas de dimensões do formulário oferecem apenas membros descobertos. Chaves que não nomeiam uma das variáveis da execução são enviadas como escritas.
 
 ### Destino vinculado
 

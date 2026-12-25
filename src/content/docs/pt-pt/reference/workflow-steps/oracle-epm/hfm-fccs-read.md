@@ -43,7 +43,7 @@ Construa o segmento a partir das dimensões do FCCS. Nos pods suportados, as lis
 
 Uma dimensão opcional por definir não aplica qualquer filtro nesse eixo (é utilizado o membro predefinido do FCCS).
 
-Um valor em **Aplicação**, em qualquer dimensão ou na etiqueta as-of pode indicar uma variável da execução entre chavetas, como `{fiscal_period}`; o passo utiliza o valor da variável quando é executado. As chavetas que não indicam uma das variáveis da execução são enviadas tal como estão escritas.
+**Aplicação** pode indicar uma variável da execução entre chavetas, como `{fiscal_period}`; o passo utiliza o valor da variável quando é executado. Um membro de dimensão ou a etiqueta as-of também podem, quando a configuração do passo é definida através de REST ou MCP; as listas de dimensões do formulário só oferecem os membros descobertos. As chavetas que não indicam uma das variáveis da execução são enviadas tal como estão escritas.
 
 ### Destino associado
 

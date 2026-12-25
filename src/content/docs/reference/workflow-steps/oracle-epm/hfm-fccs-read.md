@@ -42,7 +42,7 @@ Build the slice from the FCCS dimensions. On supported pods the member lists aut
 
 An unset optional dimension applies no filter on that axis (FCCS's default member is used).
 
-A value in **Application**, any dimension or the as-of tag can name a variable of the run in braces, such as `{fiscal_period}`; the step uses the variable's value when it runs. Braces that don't name one of the run's variables are sent as written.
+**Application** can name a variable of the run in braces, such as `{fiscal_period}`; the step uses the variable's value when it runs. A dimension member or the as-of tag can too when the step's configuration is set over REST or MCP; the form's dimension lists offer only discovered members. Braces that don't name one of the run's variables are sent as written.
 
 ### Bound Target
 

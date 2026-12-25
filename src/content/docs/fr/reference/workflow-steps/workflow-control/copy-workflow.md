@@ -22,7 +22,7 @@ Sélectionnez d'abord le projet qui contient le workflow à copier dans la liste
 
 Sélectionnez ensuite le workflow à copier dans la liste déroulante **Workflow**.
 
-Si le workflow que vous avez choisi a été supprimé depuis, le formulaire le signale, affiche *Ce workflow n'existe plus. Choisissez-en un autre.* et n'enregistre rien tant que vous n'en avez pas choisi un autre.
+Si le workflow que vous avez choisi a été supprimé depuis, le formulaire le signale, affiche *Ce workflow n’existe plus. Choisissez-en un autre.* et n'enregistre rien tant que vous n'en avez pas choisi un autre.
 
 
 

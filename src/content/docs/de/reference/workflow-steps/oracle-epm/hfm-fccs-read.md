@@ -43,7 +43,7 @@ Bauen Sie den Ausschnitt aus den FCCS-Dimensionen auf. Auf unterstützten Pods w
 
 Eine nicht gesetzte optionale Dimension wendet auf dieser Achse keinen Filter an (der Standard-Member von FCCS wird verwendet).
 
-Ein Wert in **Anwendung**, einer beliebigen Dimension oder dem As-of-Tag kann eine Variable der Ausführung in geschweiften Klammern benennen, etwa `{fiscal_period}`; der Schritt verwendet den Wert der Variablen, wenn er ausgeführt wird. Geschweifte Klammern, die keine Variable der Ausführung benennen, werden unverändert gesendet.
+**Anwendung** kann eine Variable der Ausführung in geschweiften Klammern benennen, etwa `{fiscal_period}`; der Schritt verwendet den Wert der Variablen, wenn er ausgeführt wird. Ein Dimensions-Member oder der As-of-Tag können das ebenfalls, wenn die Konfiguration des Schritts über REST oder MCP festgelegt wird; die Dimensionslisten des Formulars bieten nur erkannte Member an. Geschweifte Klammern, die keine Variable der Ausführung benennen, werden unverändert gesendet.
 
 ### Gebundenes Ziel
 

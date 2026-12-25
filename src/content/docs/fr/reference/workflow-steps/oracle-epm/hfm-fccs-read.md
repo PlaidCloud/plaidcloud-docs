@@ -43,7 +43,7 @@ Construisez la tranche à partir des dimensions FCCS. Sur les pods pris en charg
 
 Une dimension facultative non définie n'applique aucun filtre sur cet axe (le membre par défaut de FCCS est utilisé).
 
-Une valeur dans **Application**, dans n'importe quelle dimension ou dans l'étiquette as-of peut nommer une variable de l'exécution entre accolades, par exemple `{fiscal_period}` ; l'étape utilise la valeur de la variable lors de son exécution. Les accolades qui ne nomment pas l'une des variables de l'exécution sont envoyées telles quelles.
+**Application** peut nommer une variable de l'exécution entre accolades, par exemple `{fiscal_period}` ; l'étape utilise la valeur de la variable lors de son exécution. Un membre de dimension ou l'étiquette as-of le peuvent aussi lorsque la configuration de l'étape est définie via REST ou MCP ; les listes de dimensions du formulaire ne proposent que les membres découverts. Les accolades qui ne nomment pas l'une des variables de l'exécution sont envoyées telles quelles.
 
 ### Cible liée
 

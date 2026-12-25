@@ -43,7 +43,7 @@ Cree el segmento a partir de las dimensiones de FCCS. En los pods compatibles, l
 
 Una dimensión opcional sin definir no aplica ningún filtro en ese eje (se usa el miembro predeterminado de FCCS).
 
-Un valor en **Aplicación**, en cualquier dimensión o en la etiqueta de fecha de corte puede nombrar una variable de la ejecución entre llaves, como `{fiscal_period}`; el paso usa el valor de la variable cuando se ejecuta. Las llaves que no nombran una de las variables de la ejecución se envían tal cual.
+**Aplicación** puede nombrar una variable de la ejecución entre llaves, como `{fiscal_period}`; el paso usa el valor de la variable cuando se ejecuta. Un miembro de dimensión o la etiqueta de fecha de corte también pueden hacerlo cuando la configuración del paso se define mediante REST o MCP; las listas de dimensiones del formulario solo ofrecen los miembros descubiertos. Las llaves que no nombran una de las variables de la ejecución se envían tal cual.
 
 ### Destino vinculado
 
