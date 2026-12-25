@@ -152,7 +152,7 @@ Pushed commits to the `main` branch trigger CF Workers Builds:
 
 - Build command: `npm ci && npm run build`
 - Deploy command: `npx wrangler deploy`
-- Wrangler config: `wrangler.jsonc` at repo root (assets: `./dist`, 404 handling: `404-page`)
+- Wrangler config: `wrangler.jsonc` at repo root (assets: `./dist`, 404 handling: `404-page`, and `src/worker.js` for what neither a page nor `_redirects` answers)
 
 **Don't push casually.** Each push runs through CF's build minutes (3,000/month free). Stage changes locally with `npm run build` first.
 
@@ -273,7 +273,7 @@ If you add a new section that should get per-page OG images, update the **`hasGe
 ## Don't touch
 
 - **Hugo files are gone** (deleted in Phase 7 cleanup). Don't re-introduce `content/en/`, `static/`, `themes/`, `layouts/`, `config.toml`, or related infrastructure. The current source of truth is `src/content/docs/`.
-- **`public/_redirects`** has ~1,680 static entries mapping legacy Hugo URLs to current Astro URLs — the Era-B `/docs/<area>/` generation as exact rules, plus the older Era-A `/docs/plaidcloud/**`, `/docs/assignments/**` and Docsy `_print` generation via slug-preserving area splats and a final `/docs/*` catch-all. Don't delete entries — they protect inbound links from the old site. Cloudflare caps this file at ~2,000 static + ~100 dynamic (splat) rules; stay under both.
+- **`public/_redirects`** has ~1,680 static entries mapping legacy Hugo URLs to current Astro URLs — the Era-B `/docs/<area>/` generation as exact rules, plus the older Era-A `/docs/plaidcloud/**`, `/docs/assignments/**` and Docsy `_print` generation. Any other `/docs/` path goes to `src/worker.js`, which sends it to its area or to the home page. Don't delete entries — they protect inbound links from the old site. Cloudflare caps this file at ~2,000 static rules. **Don't add a splat that overlaps another one**: the live site applied `/docs/*` before the longer patterns listed above it, although `wrangler dev` keeps the file's order.
 - **`public/images/`** holds shared image assets at stable paths. New page-specific images can go alongside the page for `astro:assets` optimization, but shared images should stay where they are so existing references work.
 - **`scripts/migrate.py`** is a one-shot migration tool retained for reference. Don't re-run it; it's idempotent but would no-op or duplicate work depending on current state.
 
