@@ -23,7 +23,7 @@ Un PDF compressé au chemin de sortie. Pour un dossier, chaque PDF est écrit so
 
 ## Remarques
 
-- Le chemin de sortie ne peut pas être le chemin d'entrée, de sorte que la source n'est jamais écrasée.
+- Le chemin de sortie ne peut pas être le chemin d'entrée, de sorte que la source n'est jamais écrasée. Les fichiers déjà présents dans le dossier qui reçoit les résultats sont écartés lorsque ce dossier se trouve à l'intérieur du dossier d'entrée.
 - Si le chemin d'entrée n'existe pas ou ne contient aucun fichier, l'étape se termine avec un avertissement qui nomme le chemin et ne traite rien, et le workflow se poursuit.
 - Un PDF qui ne peut pas être compressé fait échouer l'étape, en nommant le fichier et la raison.
 

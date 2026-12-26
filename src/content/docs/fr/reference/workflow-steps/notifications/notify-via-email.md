@@ -49,7 +49,7 @@ De plus, le code HTML standard est autorisé dans le corps pour personnaliser da
 ### Pièces jointes
 
 
-Joindre des fichiers aux e-mails est très simple. Sélectionnez un fichier ou un dossier dans Document pour le joindre. Si vous sélectionnez un dossier, son contenu est joint sous forme de fichiers individuels. La substitution de variables fonctionne avec les chemins, pour mieux contrôler les pièces jointes lors de l'envoi d'e-mails personnalisés.
+Joindre des fichiers aux e-mails est très simple. Sélectionnez un fichier ou un dossier dans Document pour le joindre. Si vous sélectionnez un dossier, chaque fichier qu'il contient, sous-dossiers compris, est joint sous forme de fichier individuel. La substitution de variables fonctionne avec les chemins, pour mieux contrôler les pièces jointes lors de l'envoi d'e-mails personnalisés.
 
 
 

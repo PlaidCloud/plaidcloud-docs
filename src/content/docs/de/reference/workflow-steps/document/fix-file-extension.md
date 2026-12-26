@@ -10,7 +10,7 @@ Liest, was eine Datei tatsächlich enthält, und benennt sie, wo dies ihrer Erwe
 
 ## Eingaben
 
-- **Eingabedatei oder -verzeichnis** – eine Datei oder ein Ordner, dessen Dateien jeweils geprüft werden, in einem Dokumentenkonto. Dateien werden an Ort und Stelle umbenannt, daher gibt es keinen Ausgabeort.
+- **Eingabedatei oder -verzeichnis** – eine Datei oder ein Ordner, dessen Dateien jeweils geprüft werden, einschließlich derer in seinen Unterordnern, in einem Dokumentenkonto. Dateien werden an Ort und Stelle umbenannt, daher gibt es keinen Ausgabeort.
 
 ## Funktionsweise
 

@@ -6,18 +6,16 @@ sidebar:
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/general/deactivate-workspace-members.md
 ---
 
-import { Aside } from '@astrojs/starlight/components';
-
 ## 설명
 
 소스 테이블에 지정된 워크스페이스 멤버를 비활성화합니다. 사람을 일일이 비활성화하는 대신, 인사 데이터 추출이나 액세스 검토 같은 신뢰할 수 있는 목록을 기준으로 퇴사 처리를 자동화할 때 사용합니다.
 
 [Get Workspace Members 단계](/ko/reference/workflow-steps/general/get-workspace-members/)와 함께 사용하면 더 이상 액세스 권한이 없어야 하는 사람의 목록을 만들 수 있습니다.
 
-<Aside type="caution" title="액세스가 취소됩니다">
-  단계가 실행되면 일치하는 모든 멤버가 액세스 권한을 잃습니다. 이 단계를
-  일정에 등록하기 전에 소스 테이블에 의도한 사람만 포함되어 있는지 확인하십시오.
-</Aside>
+:::caution[액세스가 취소됩니다]
+단계가 실행되면 일치하는 모든 멤버가 액세스 권한을 잃습니다. 이 단계를
+일정에 등록하기 전에 소스 테이블에 의도한 사람만 포함되어 있는지 확인하십시오.
+:::
 
 ## 단계 실행 기준 사용자
 

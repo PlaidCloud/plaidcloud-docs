@@ -10,7 +10,7 @@ Lit le contenu réel d'un fichier et, lorsqu'il contredit son extension, le reno
 
 ## Entrées
 
-- **Fichier ou répertoire d'entrée** — un fichier, ou un dossier dont chaque fichier est contrôlé, dans un compte de documents. Les fichiers sont renommés sur place ; il n'y a donc pas d'emplacement de sortie.
+- **Fichier ou répertoire d'entrée** — un fichier, ou un dossier dont chaque fichier est contrôlé, y compris ceux de ses sous-dossiers, dans un compte de documents. Les fichiers sont renommés sur place ; il n'y a donc pas d'emplacement de sortie.
 
 ## Fonctionnement
 

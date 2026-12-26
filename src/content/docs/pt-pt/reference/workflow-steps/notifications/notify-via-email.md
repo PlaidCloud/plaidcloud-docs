@@ -49,7 +49,7 @@ Além disso, é permitido código HTML normal no corpo para personalizar ainda m
 ### Anexos
 
 
-Anexar ficheiros a mensagens de correio eletrónico é muito simples. Selecione um ficheiro ou uma pasta de Documento para anexar. Se selecionar uma pasta, o conteúdo da pasta é anexado como ficheiros individuais. A substituição de variáveis funciona com os caminhos, para um melhor controlo dos anexos ao enviar mensagens personalizadas.
+Anexar ficheiros a mensagens de correio eletrónico é muito simples. Selecione um ficheiro ou uma pasta de Documento para anexar. Se selecionar uma pasta, cada ficheiro nela e nas respetivas subpastas é anexado como um ficheiro individual. A substituição de variáveis funciona com os caminhos, para um melhor controlo dos anexos ao enviar mensagens personalizadas.
 
 
 

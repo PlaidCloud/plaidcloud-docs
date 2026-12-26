@@ -20,6 +20,7 @@ Um JPEG por ficheiro de entrada. No caso de uma pasta, o JPEG de cada ficheiro �
 ## Notas
 
 - Um ficheiro de qualquer outro tipo faz o passo falhar, indicando os tipos que aceita.
+- Os ficheiros em subpastas são incluídos. Quando vários têm o mesmo nome, o passo trabalha com o que está mais próximo do topo da pasta, e o respetivo aviso indica até cinco dos restantes. Os ficheiros que já estejam na pasta para onde vão os resultados são excluídos quando essa pasta está dentro da pasta de entrada.
 - Se o caminho de entrada não existir ou não tiver ficheiros, o passo termina com um aviso que indica o caminho e não processa nada, e o fluxo de trabalho continua.
 - O caminho de saída não pode ser o caminho de entrada.
 

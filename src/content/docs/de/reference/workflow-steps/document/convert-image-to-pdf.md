@@ -27,6 +27,7 @@ Eine PDF pro Eingabedatei. Bei einem Ordner wird die PDF jeder Datei unter dem e
 
 ## Hinweise
 
+- Dateien in Unterordnern werden einbezogen. Tragen mehrere denselben Namen, bearbeitet der Schritt diejenige, die der obersten Ebene des Ordners am nächsten liegt, und seine Warnung nennt bis zu fünf der anderen. Dateien, die sich bereits im Ordner für die Ergebnisse befinden, werden ausgelassen, wenn dieser Ordner innerhalb des Eingabeordners liegt.
 - Wenn der Eingabepfad nicht existiert oder keine Dateien enthält, wird der Schritt mit einer Warnung beendet, die den Pfad nennt, und verarbeitet nichts; der Workflow wird fortgesetzt.
 - Das Ziel darf nicht der Eingabepfad sein.
 

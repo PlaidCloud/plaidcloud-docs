@@ -25,6 +25,7 @@ Działa na plikach tekstowych UTF-8 (TXT, CSV, JSON, XML, HTML, RML) o dowolnym 
 - Dopasowanie jest dokładne i uwzględnia wielkość liter, a zamieniane jest każde wystąpienie.
 - Wiersz z pustym oryginalnym tekstem jest ignorowany.
 - Dla folderu każdy plik jest zapisywany w folderze nazwanym jak miejsce docelowe, bez jego rozszerzenia, pod własną nazwą pliku.
+- Pliki w podfolderach są uwzględniane. Gdy kilka ma tę samą nazwę, krok przetwarza ten, który leży najbliżej szczytu folderu, a jego ostrzeżenie wymienia do pięciu pozostałych. Pliki znajdujące się już w folderze, do którego trafiają wyniki, są pomijane, gdy ten folder leży wewnątrz folderu wejściowego.
 - Jeśli ścieżka wejściowa nie istnieje lub nie zawiera plików, krok kończy się ostrzeżeniem ze wskazaniem ścieżki, niczego nie przetwarza, a przepływ pracy jest kontynuowany.
 
 ## Przykłady
