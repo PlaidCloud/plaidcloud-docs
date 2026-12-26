@@ -88,6 +88,8 @@ Wenn die Funktion, die die Ansicht zurückgibt, einen Fehler auslöst, wird die 
 
 Weave ist für eine App ausgeschaltet, bis jemand mit Bearbeitungszugriff auf ihr Projekt und der Rolle zum Bearbeiten von Apps es einschaltet. Die Einstellungen gehören zu einer App, die bereits existiert, veröffentlichen Sie die App also zuerst und ordnen Sie sie einem Projekt zu. Eine App, die zu keinem Projekt gehört, kann Weave nicht verwenden.
 
+Eine App, die Sie aus dem [App-Katalog](/de/guides/projects/app-catalog/#was-die-installation-bewirkt) installiert haben, kommt mit eingeschaltetem Weave an, wenn ihr Herausgeber es eingeschaltet hatte, mit den Einstellungen des Herausgebers, abgesehen von den Limits. Weave bleibt aus, wenn sich keine dieser Einstellungen im neuen Projekt zuordnen ließ oder wenn die Installation warnt, dass Weave nicht eingeschaltet werden konnte. Die folgenden Schritte ändern sie.
+
 1. Öffnen Sie **Apps** und klicken Sie in der Zeile der App auf das **Stift**-Symbol.
 2. Aktivieren Sie im Abschnitt **Weave** das Kontrollkästchen **Betrachtern erlauben, Weave zu dieser App zu befragen**.
 3. Legen Sie fest, was Weave lesen darf, und setzen Sie die Limits, wie unten beschrieben.

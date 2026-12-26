@@ -88,6 +88,8 @@ Se a função que retorna a visão gerar um erro, a pergunta é enviada sem a vi
 
 O Weave fica desativado para um aplicativo até que alguém com acesso de edição ao projeto dele, e a função para editar aplicativos, o ative. As configurações pertencem a um aplicativo que já existe, portanto publique o aplicativo primeiro e atribua-o a um projeto. Um aplicativo que não pertence a nenhum projeto não pode usar o Weave.
 
+Um aplicativo instalado pelo [Catálogo de aplicativos](/pt-br/guides/projects/app-catalog/#o-que-a-instalação-faz) chega com o Weave ativado quando o publicador o tinha ativado, com as configurações do publicador, exceto os limites. O Weave permanece desativado quando nenhuma dessas configurações pôde ser associada no novo projeto, ou quando a instalação avisa que não conseguiu ativar o Weave. As etapas a seguir as alteram.
+
 1. Abra **Aplicativos** e clique no ícone de **lápis** na linha do aplicativo.
 2. Na seção **Weave**, marque **Permitir que os visualizadores perguntem ao Weave sobre este aplicativo**.
 3. Escolha o que o Weave pode ler e defina os limites, conforme descrito a seguir.
