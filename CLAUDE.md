@@ -152,7 +152,7 @@ Pushed commits to the `main` branch trigger CF Workers Builds:
 
 - Build command: `npm ci && npm run build`
 - Deploy command: `npx wrangler deploy`
-- Wrangler config: `wrangler.jsonc` at repo root (assets: `./dist`, 404 handling: `404-page`)
+- Wrangler config: `wrangler.jsonc` at repo root (assets: `./dist`, 404 handling: `404-page`, and `src/worker.js` for what neither a page nor `_redirects` answers)
 
 **Don't push casually.** Each push runs through CF's build minutes (3,000/month free). Stage changes locally with `npm run build` first.
 
@@ -273,7 +273,7 @@ If you add a new section that should get per-page OG images, update the **`hasGe
 ## Don't touch
 
 - **Hugo files are gone** (deleted in Phase 7 cleanup). Don't re-introduce `content/en/`, `static/`, `themes/`, `layouts/`, `config.toml`, or related infrastructure. The current source of truth is `src/content/docs/`.
-- **`public/_redirects`** has ~1,680 static entries mapping legacy Hugo URLs to current Astro URLs — the Era-B `/docs/<area>/` generation as exact rules, plus the older Era-A `/docs/plaidcloud/**`, `/docs/assignments/**` and Docsy `_print` generation via slug-preserving area splats and a final `/docs/*` catch-all. Don't delete entries — they protect inbound links from the old site. Cloudflare caps this file at ~2,000 static + ~100 dynamic (splat) rules; stay under both.
+- **`public/_redirects`** has ~1,680 static entries mapping legacy Hugo URLs to current Astro URLs — the Era-B `/docs/<area>/` generation as exact rules, plus the older Era-A `/docs/plaidcloud/**`, `/docs/assignments/**` and Docsy `_print` generation. Any other `/docs/` path goes to `src/worker.js`, which sends it to its area or to the home page. Don't delete entries — they protect inbound links from the old site. Cloudflare caps this file at ~2,000 static rules. **Don't add a splat that overlaps another one**: the live site applied `/docs/*` before the longer patterns listed above it, although `wrangler dev` keeps the file's order.
 - **`public/images/`** holds shared image assets at stable paths. New page-specific images can go alongside the page for `astro:assets` optimization, but shared images should stay where they are so existing references work.
 - **`scripts/migrate.py`** is a one-shot migration tool retained for reference. Don't re-run it; it's idempotent but would no-op or duplicate work depending on current state.
 
@@ -331,7 +331,7 @@ If a check fails, fix it before merge — don't disable the rule unless there's 
 
 ## Open items
 
-- **PR preview deployments**: Cloudflare Workers Builds supports per-PR previews via the CF dashboard (toggle "Preview branches" → All non-production branches). Currently disabled to conserve build minutes; enable when team review of doc PRs becomes a bottleneck.
+- **PR preview deployments**: Cloudflare Workers Builds deploys every PR, drafts included, and comments its preview URL on the PR. Test a change to `_redirects`, `_headers`, `wrangler.jsonc` or `src/worker.js` there: `wrangler dev` does not order overlapping redirects as Cloudflare does.
 - **Feedback widget**: a "was this helpful?" widget at page bottom would feed signal on content quality. Requires GitHub PAT + Turnstile to keep it spam-free. Deferred until we have bandwidth to triage feedback.
 - **Search analytics**: Plausible or similar event tracking on Pagefind queries would surface what users search for but don't find. Deferred — install when we want to drive content priorities from real search misses.
 - **Description Zod schema tightening**: relaxed during migration; could re-enable `.min(20).max(160)` after a description audit pass on the corpus. Many pages have no description or one that's too short for SEO meta-description quality.

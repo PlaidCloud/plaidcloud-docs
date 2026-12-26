@@ -13,11 +13,11 @@ Eine Server-Panel-App oder eine Dash-App kann ein Weave-Chatfeld haben. Ihre Bet
 | Der Autor der App | Fügt der App das Chatfeld hinzu | Im Code der App |
 | Jemand mit Bearbeitungszugriff auf das Projekt der App und der Rolle zum Bearbeiten von Apps | Schaltet Weave für die App ein und legt fest, was es lesen darf und wie stark es genutzt werden darf | Im Abschnitt **Weave** des Bearbeitungsfensters der App |
 
-Weave antwortet erst, wenn beides erledigt ist: Ein Chatfeld in einer App, deren Abschnitt **Weave** ausgeschaltet ist, meldet *Weave ist für diese App nicht aktiviert.* Weave in einer App gibt es für Server-Panel-Apps und Dash-Apps. Eine App, die nur im Browser läuft (WASM), hat keinen Abschnitt **Weave**.
+Weave antwortet erst, wenn beides erledigt ist: Das Chatfeld bleibt in einer App, deren Abschnitt **Weave** ausgeschaltet ist, ausgeblendet. Weave in einer App gibt es für Server-Panel-Apps und Dash-Apps. Eine App, die nur im Browser läuft (WASM), hat keinen Abschnitt **Weave**.
 
 ## Das Chatfeld zu einer Panel-App hinzufügen
 
-Das Chatfeld heißt `WeaveChat` und befindet sich im Modul `plaidcloud_panel.weave` des Panel-Basis-Images (ab Version 0.11.6). Eine App, die das Modul nicht importiert, bleibt unverändert.
+Das Chatfeld heißt `WeaveChat` und befindet sich im Modul `plaidcloud_panel.weave` des Panel-Basis-Images (ab Version 0.11.6; die Modellauswahl braucht 0.11.7 oder höher, dass sich das Feld dort ausblendet, wo Weave ausgeschaltet ist, braucht 0.11.8, und das Kopiersymbol der Antwort braucht 0.11.9). Eine App, die das Modul nicht importiert, bleibt unverändert.
 
 ```python
 import panel as pn
@@ -32,14 +32,15 @@ pn.Row(region, chat).servable()
 ```
 
 - `app_view` ist optional: ein Dict oder eine Funktion, die eines zurückgibt, und es gibt an, was der Betrachter gerade ansieht. Siehe [Weave mitteilen, was der Betrachter sieht](#weave-mitteilen-was-der-betrachter-sieht).
-- `title` ist die Überschrift des Feldes. Sie lautet **Weave**, sofern Sie nichts anderes festlegen.
+- `title` ist, wenn Sie ihn festlegen, eine Überschrift über der Unterhaltung. Standardmäßig gibt es keine.
 - `inline=True` lässt das Feld seinen Container ausfüllen. Ohne diese Angabe ist das Feld 420 Pixel breit und 600 hoch.
+- `widgets` ersetzt die Eingabezeile des Feldes. Eine App, die eigene `widgets` übergibt, erhält keine Modellauswahl, unabhängig davon, was die Einstellungen der App erlauben. Siehe [Premium-Modelle](#premium-modelle).
 
 Erstellen Sie den Chat einmal pro Seite im Skript der App. Ein zweites `WeaveChat` auf derselben Seite ist ein zweites Chatfeld in einer App.
 
 ## Das Chatfeld zu einer Dash-App hinzufügen
 
-Das Chatfeld heißt `weave_chat` und befindet sich im Modul `plaidcloud_dash_weave` des Dash-Basis-Images (ab Version 0.3.8). Rufen Sie es einmal auf, wenn das Modul der App importiert wird: Es registriert Dash-Callbacks, sodass ein zweiter Aufruf mit derselben ID sie doppelt anlegen würde.
+Das Chatfeld heißt `weave_chat` und befindet sich im Modul `plaidcloud_dash_weave` des Dash-Basis-Images (ab Version 0.3.8; die Modellauswahl und die Kopierschaltfläche brauchen 0.3.9 oder höher, das Dash 3.4 oder höher mitbringt; dass sich das Feld dort ausblendet, wo Weave ausgeschaltet ist, braucht 0.3.10, und dass die Senden-Schaltfläche unten rechts bleibt, braucht 0.3.11). Der Chat braucht Dash 3.4 oder höher; eine App, die in ihren eigenen Anforderungen Dash unter 3.4 festlegt, muss diese Festlegung entfernen. Rufen Sie es einmal auf, wenn das Modul der App importiert wird: Es registriert Dash-Callbacks, sodass ein zweiter Aufruf mit derselben ID sie doppelt anlegen würde.
 
 ```python
 from dash import Dash, dcc, html
@@ -61,7 +62,7 @@ app.layout = html.Div([
 
 ## Das neue Basis-Image übernehmen
 
-Eine App erhält `WeaveChat` oder `weave_chat` aus ihrem Basis-Image, sodass eine App, die auf einem früheren Image aufbaut, einen Build auf dem neuen braucht. Pushen Sie auf den Branch der App oder klicken Sie in ihrer Zeile auf das Symbol **Neu erstellen**. Siehe [Eine Panel-App verwenden](/de/guides/panel-apps/using/#eine-server-app-neu-erstellen) und [Eine Dash-App verwenden](/de/guides/dash-apps/using/#eine-dash-app-neu-erstellen).
+Eine App erhält `WeaveChat` oder `weave_chat` aus ihrem Basis-Image, sodass eine App, die auf einem früheren Image aufbaut, einen Build auf dem neuen braucht. Pushen Sie auf den Branch der App oder klicken Sie in ihrer Zeile auf das Symbol **Neu erstellen**. Eine App übernimmt das aktuelle Basis-Image der Plattform beim nächsten Build oder bei der nächsten Veröffentlichung; eine laufende App wird dafür nicht neu erstellt. Siehe [Eine Panel-App verwenden](/de/guides/panel-apps/using/#eine-server-app-neu-erstellen) und [Eine Dash-App verwenden](/de/guides/dash-apps/using/#eine-dash-app-neu-erstellen).
 
 ## Weave mitteilen, was der Betrachter sieht
 
@@ -132,19 +133,31 @@ Beide Limits sind optional, und ein leeres Limit lässt die eigenen Limits des W
 | Feld | Limit |
 |---|---|
 | **Fragen pro Betrachter und Stunde** | Eine ganze Zahl von 1 bis 30. 30 ist das Maximum, das jemand in einer Stunde aus Apps und der Mobil-App zusammen an Weave stellen darf, sodass sich die Fragen eines Betrachters in allen diesen Wegen dieses Limit teilen. |
-| **Monatliches Budget für diese App (USD)** | Ein positiver Betrag, höchstens das monatliche KI-Limit des Workspace, falls es eines gibt. Es wird für den Kalendermonat in UTC gezählt. |
+| **Monatliches Budget für diese App (USD)** | Ein positiver Betrag, höchstens das monatliche KI-Limit des Workspace, falls es eines gibt. Kann der Workspace Premium-Modelle verwenden, ist das Höchstmaß dieses Limit plus sein Premium-Budget. Es wird für den Kalendermonat in UTC gezählt, und eine Premium-Antwort zählt mit dem Betrag, der dem Workspace dafür berechnet wird. |
 
 Ein Betrachter, der das eigene Stundenlimit der App erreicht, sieht *Sie haben das Stundenlimit für Weave-Fragen in dieser App erreicht. Versuchen Sie es später erneut.* Ein Betrachter, der das gemeinsame Limit von 30 Fragen pro Stunde erreicht, sieht *Sie haben das Stundenlimit für Weave-Fragen erreicht. Versuchen Sie es später erneut.* Eine App, die ihr Monatsbudget aufgebraucht hat, teilt ihren Betrachtern mit: *Weave ist für diese App in diesem Monat pausiert. Wenden Sie sich an den Besitzer der App.*
+
+### Premium-Modelle
+
+PlaidCloud bietet noch keine Premium-Modelle an, daher sieht kein Betrachter eine Auswahl, bis es so weit ist. Siehe [KI-Modelle](/de/guides/ai-assistant/weave-ai-models/).
+
+**Viewer können ein Premium-Modell auswählen** ist für eine App angekreuzt, bis Sie es abwählen. Solange es angekreuzt ist, kann ein Betrachter, der ein Premium-Modell verwenden darf, es für eine Frage wählen, wie unter [Was Betrachter sehen](#was-betrachter-sehen) beschrieben. Wählen Sie es ab und speichern Sie, erhalten die Betrachter der App nur das in Weave enthaltene Modell, was auch immer sie anfordern.
+
+Die Premium-Nutzung in einer App wird auf das Premium-Budget des Workspace, festgelegt unter [KI-Modelle](/de/guides/ai-assistant/weave-ai-models/), und auf das Monatsbudget dieser App angerechnet. Ein Betrachter sieht nur die Modelle, die er verwenden darf. Ein Workspace ohne Premium-Modelle oder ein Betrachter, für den keine eingeschaltet sind, zeigt daher in beiden Fällen keine Auswahl.
 
 ## Was Betrachter sehen
 
 Jeder angemeldete Betrachter, der Mitglied des Projekts der App ist, kann in ihr Weave fragen. Ein Besucher einer öffentlichen App, der nicht angemeldet ist, kann es nicht. Der Chat begrüßt ihn mit dem Zweck der App und ihren Starter-Prompts.
 
+Mit dem neuen Basis-Image (Panel 0.11.9 oder höher, Dash 0.3.11 oder höher) sieht der Chat aus wie ein schlichtes Chatfenster. Die Fragen eines Betrachters erscheinen als graue Sprechblase rechts, und die Antworten von Weave laufen über die volle Breite. Das Feld, in dem der Betrachter tippt, hat den Sendepfeil in seinem Inneren unten rechts, und die Starter-Prompts stehen als Pillen darüber. Eine Panel-App, die eigene `widgets` übergibt, behält die eigene Eingabezeile von Panel.
+
 Die hier zitierten Schaltflächen und Meldungen sind die eines Panel-Chats auf Deutsch (mit `?lang=de` in der URL der Seite; `?lang=fr` wählt Französisch); ein Dash-Chat zeigt sie immer auf Englisch.
 
 - **Vor der ersten Frage.** Sofern er ihn nicht schon akzeptiert hat, zum Beispiel in der Mobil-App, zeigt der Chat den Hinweis dazu, wie Weave seine Daten verwendet, mit der Schaltfläche **Akzeptieren**. Ein Betrachter akzeptiert ihn einmal für jede Version des Hinweises. Siehe [So verwendet Weave Ihre Daten](/de/guides/ai-assistant/weave-data-use/).
 - **Während Weave arbeitet.** Das Feld zeigt den Fortschritt und die Schaltfläche **Nicht mehr warten**. Weave führt diese Frage noch bis zu etwa 250 Sekunden weiter aus, sodass die nächste Frage auf *Weave ist ausgelastet. Versuchen Sie es gleich erneut.* stoßen kann.
-- **Die Antwort.** Sie führt ihre Quellen auf und nennt, wann die Daten zuletzt aktualisiert wurden, und **Abfrage anzeigen** zeigt jede Abfrage, die Weave ausgeführt hat.
+- **Die Antwort.** Sie führt ihre Quellen auf und nennt, wann die Daten zuletzt aktualisiert wurden, und **Abfrage anzeigen** zeigt jede Abfrage, die Weave ausgeführt hat. Ein Kopiersymbol an der Antwort kopiert ihren Text: in einer Panel-App als Markdown, in einer Dash-App, wie er angezeigt wird. Per Tastatur erreichen Sie es mit der Tabulatortaste, und die Eingabe- oder Leertaste betätigt es. In einer Dash-App wechseln sein Tooltip und sein Name für Screenreader danach etwa zwei Sekunden lang zu **Copied**.
+- **Ein Modell wählen.** Erlaubt die App es und hat der Workspace Premium-Modelle, die der Betrachter verwenden darf, listet eine Auswahl in dem Feld, in dem er tippt, sie nach **Standard** (in einer Dash-App **Default**) auf, dem in Weave enthaltenen Modell. Die Wahl gilt für jede einzelne Frage. Ein Betrachter, der kein Modell wählen kann, sieht keine Auswahl.
+- **Wenn das gewählte Modell nicht ausgeführt wurde.** Weave antwortet mit dem enthaltenen Modell, und ein Hinweis über der Antwort nennt den Grund, zum Beispiel *The workspace's premium AI budget for this month is used, so Weave used the included model. A workspace administrator can raise the budget.*
 - **Ausgeschaltet.** Wenn ein Workspace-Administrator den Weave-Chat in den [KI-Funktionen](/de/guides/ai-assistant/weave-ai-features/) ausgeschaltet hat, meldet das Feld *Weave ist für diesen Arbeitsbereich ausgeschaltet.*
 - **Themenfremd.** Weave antwortet *That's outside what this app's Weave can help with.* und führt, wenn die App Starter-Prompts hat, danach *Try asking, for example:* auf.
 

@@ -13,11 +13,11 @@ Um aplicativo Panel de servidor ou um aplicativo Dash pode ter uma caixa de chat
 | O autor do aplicativo | Adiciona a caixa de chat ao aplicativo | O código do aplicativo |
 | Alguém com acesso de edição ao projeto do aplicativo e a função para editar aplicativos | Ativa o Weave para o aplicativo e escolhe o que ele pode ler e quanto pode ser usado | A seção **Weave** da janela de edição do aplicativo |
 
-O Weave não responde até que as duas etapas sejam concluídas: uma caixa de chat em um aplicativo cuja seção **Weave** está desativada diz *Weave isn't enabled for this app.* O Weave em um aplicativo é para aplicativos Panel de servidor e aplicativos Dash. Um aplicativo somente de navegador (WASM) não tem a seção **Weave**.
+O Weave não responde até que as duas etapas sejam concluídas: a caixa de chat permanece oculta em um aplicativo cuja seção **Weave** está desativada. O Weave em um aplicativo é para aplicativos Panel de servidor e aplicativos Dash. Um aplicativo somente de navegador (WASM) não tem a seção **Weave**.
 
 ## Adicionar o chat a um aplicativo Panel
 
-A caixa de chat é `WeaveChat`, no módulo `plaidcloud_panel.weave` da imagem base do Panel (versão 0.11.6 ou posterior). Um aplicativo que não importa o módulo permanece inalterado.
+A caixa de chat é `WeaveChat`, no módulo `plaidcloud_panel.weave` da imagem base do Panel (versão 0.11.6 ou posterior; o seletor de modelo exige a 0.11.7 ou posterior, a caixa que se oculta sozinha onde o Weave está desativado exige a 0.11.8, e o ícone de cópia da resposta exige a 0.11.9). Um aplicativo que não importa o módulo permanece inalterado.
 
 ```python
 import panel as pn
@@ -32,14 +32,15 @@ pn.Row(region, chat).servable()
 ```
 
 - `app_view` é opcional: um dict, ou uma função que retorna um, dizendo o que o visualizador está vendo. Consulte [Informe ao Weave o que o visualizador vê](#informe-ao-weave-o-que-o-visualizador-vê).
-- `title` dá o título da caixa. Ele é **Weave**, a menos que você defina outro.
+- `title`, quando você o define, é um cabeçalho acima da conversa. Não há nenhum por padrão.
 - `inline=True` faz a caixa preencher o contêiner dela. Sem isso, a caixa tem 420 pixels de largura e 600 de altura.
+- `widgets` substitui a linha de entrada da caixa. Um aplicativo que passa os próprios `widgets` não tem seletor de modelo, seja o que for que as configurações do aplicativo permitam. Consulte [Modelos premium](#modelos-premium).
 
 Crie o chat uma vez por página, no script do aplicativo. Um segundo `WeaveChat` na mesma página é uma segunda caixa de chat em um único aplicativo.
 
 ## Adicionar o chat a um aplicativo Dash
 
-A caixa de chat é `weave_chat`, no módulo `plaidcloud_dash_weave` da imagem base do Dash (versão 0.3.8 ou posterior). Chame-a uma vez, quando o módulo do aplicativo for importado: ela registra callbacks do Dash, portanto uma segunda chamada com o mesmo id os duplicaria.
+A caixa de chat é `weave_chat`, no módulo `plaidcloud_dash_weave` da imagem base do Dash (versão 0.3.8 ou posterior; o seletor de modelo e o botão de cópia exigem a 0.3.9 ou posterior, que traz o Dash 3.4 ou posterior; a caixa que se oculta sozinha onde o Weave está desativado exige a 0.3.10, e o botão de envio que permanece na parte inferior direita exige a 0.3.11). O chat exige o Dash 3.4 ou posterior; um aplicativo que fixa o Dash abaixo da 3.4 nos próprios requisitos deve remover a fixação. Chame-a uma vez, quando o módulo do aplicativo for importado: ela registra callbacks do Dash, portanto uma segunda chamada com o mesmo id os duplicaria.
 
 ```python
 from dash import Dash, dcc, html
@@ -61,7 +62,7 @@ app.layout = html.Div([
 
 ## Incorporar a nova imagem base
 
-Um aplicativo recebe `WeaveChat` ou `weave_chat` da imagem base dele, portanto um aplicativo compilado em uma imagem anterior precisa ser compilado na nova. Faça um push no branch do aplicativo ou clique no ícone **Recompilar** na linha dele. Consulte [Como usar um aplicativo Panel](/pt-br/guides/panel-apps/using/#como-recompilar-um-aplicativo-de-servidor) e [Como usar um aplicativo Dash](/pt-br/guides/dash-apps/using/#como-recompilar-um-aplicativo-dash).
+Um aplicativo recebe `WeaveChat` ou `weave_chat` da imagem base dele, portanto um aplicativo compilado em uma imagem anterior precisa ser compilado na nova. Faça um push no branch do aplicativo ou clique no ícone **Recompilar** na linha dele. Um aplicativo recebe a imagem base atual da plataforma na próxima vez que é compilado ou publicado; um aplicativo em execução não é recompilado por causa dela. Consulte [Como usar um aplicativo Panel](/pt-br/guides/panel-apps/using/#como-recompilar-um-aplicativo-de-servidor) e [Como usar um aplicativo Dash](/pt-br/guides/dash-apps/using/#como-recompilar-um-aplicativo-dash).
 
 ## Informe ao Weave o que o visualizador vê
 
@@ -132,19 +133,31 @@ Os dois limites são opcionais, e um limite em branco mantém em vigor os limite
 | Campo | Limite |
 |---|---|
 | **Perguntas por visualizador por hora** | Um número inteiro de 1 a 30. 30 é o máximo que qualquer pessoa pode perguntar ao Weave em uma hora, somando os aplicativos e o aplicativo móvel, portanto as perguntas de um visualizador em todos eles compartilham esse valor. |
-| **Orçamento mensal deste aplicativo (USD)** | Um valor positivo, no máximo o limite mensal de IA do espaço de trabalho, se ele tiver um. Ele é contado no mês do calendário em UTC. |
+| **Orçamento mensal deste aplicativo (USD)** | Um valor positivo, no máximo o limite mensal de IA do espaço de trabalho, se ele tiver um. Quando o espaço de trabalho pode usar modelos premium, o máximo é esse limite mais o orçamento premium dele. Ele é contado no mês do calendário em UTC, e uma resposta premium conta pelo valor cobrado do espaço de trabalho por ela. |
 
 Um visualizador que atinge o limite por hora do próprio aplicativo vê *You've reached the hourly limit for Weave questions in this app. Try again later.* Um visualizador que atinge o limite compartilhado de 30 perguntas por hora vê *You've reached the hourly limit for Weave questions. Try again later.* Um aplicativo que usou todo o orçamento mensal informa aos visualizadores *Weave is paused for this app this month. Contact the app's owner.*
+
+### Modelos premium
+
+A PlaidCloud ainda não oferece modelos premium, portanto nenhum visualizador vê um seletor até que ofereça. Consulte [Modelos de IA](/pt-br/guides/ai-assistant/weave-ai-models/).
+
+**Os visualizadores podem escolher um modelo premium** fica marcado em um aplicativo até que você o desmarque. Enquanto estiver marcado, um visualizador que pode usar um modelo premium pode escolhê-lo para uma pergunta, como descrito em [O que os visualizadores veem](#o-que-os-visualizadores-veem). Desmarque e salve, e os visualizadores do aplicativo recebem somente o modelo incluído do Weave, seja o que for que peçam.
+
+O uso premium em um aplicativo conta para o orçamento premium do espaço de trabalho, definido em [Modelos de IA](/pt-br/guides/ai-assistant/weave-ai-models/), e para o orçamento mensal deste aplicativo. Um visualizador vê somente os modelos que tem permissão para usar, portanto um espaço de trabalho sem modelos premium, ou um visualizador sem nenhum ativado para ele, não mostra seletor de qualquer forma.
 
 ## O que os visualizadores veem
 
 Qualquer pessoa conectada que seja membro do projeto do aplicativo pode perguntar ao Weave nele. Um visitante de um aplicativo público que não esteja conectado não pode. O chat os recebe com a finalidade do aplicativo e os prompts iniciais dele.
 
+Com a nova imagem base (Panel 0.11.9 ou posterior, Dash 0.3.11 ou posterior), o chat tem a aparência de um painel de chat simples. As perguntas do visualizador aparecem em um balão cinza à direita, e as respostas do Weave ocupam toda a largura. A caixa em que o visualizador digita tem a seta de envio dentro dela, na parte inferior direita, e os prompts iniciais ficam acima dela como pílulas. Um aplicativo Panel que passa os próprios `widgets` mantém a linha de entrada do próprio Panel.
+
 Os botões e as mensagens do próprio chat, citados nesta página, estão em inglês. A exceção é um aplicativo Panel, em que ficam em alemão ou francês quando o idioma do navegador do visualizador, ou `?lang=de` ou `?lang=fr` na URL da página, o pede. O chat de um aplicativo Dash está sempre em inglês.
 
 - **Antes da primeira pergunta.** A menos que já o tenham aceitado, por exemplo no aplicativo móvel, o chat mostra o aviso sobre como o Weave usa os dados deles, com um botão **Accept**. Um visualizador o aceita uma vez para cada versão do aviso. Consulte [Como o Weave usa seus dados](/pt-br/guides/ai-assistant/weave-data-use/).
 - **Enquanto o Weave trabalha.** A caixa mostra o progresso dele e um botão **Stop waiting**. O Weave continua executando essa pergunta por até cerca de 250 segundos, então a pergunta seguinte pode encontrar *Weave is busy. Try again in a moment.*
-- **A resposta.** Ela lista as fontes e quando os dados foram atualizados pela última vez, e **Show query** exibe cada consulta que o Weave executou.
+- **A resposta.** Ela lista as fontes e quando os dados foram atualizados pela última vez, e **Show query** exibe cada consulta que o Weave executou. Um ícone de cópia na resposta copia o texto dela: em um aplicativo Panel como Markdown, em um aplicativo Dash como é exibido. O teclado o alcança com Tab, e Enter ou Espaço o aciona. Em um aplicativo Dash, a dica de ferramenta e o nome dele para leitores de tela mudam para **Copied** por cerca de dois segundos depois.
+- **Escolha de um modelo.** Quando o aplicativo permite e o espaço de trabalho tem modelos premium que o visualizador pode usar, um seletor na caixa em que ele digita os lista depois de **Default**, que é o modelo incluído do Weave. A escolha acompanha cada pergunta. Um visualizador sem modelo para escolher não vê seletor.
+- **Quando o modelo escolhido não foi executado.** O Weave responde com o modelo incluído e um aviso acima da resposta diz o motivo, por exemplo *The workspace's premium AI budget for this month is used, so Weave used the included model. A workspace administrator can raise the budget.*
 - **Desativado.** Se um administrador do espaço de trabalho desativou o chat do Weave em [Recursos de IA](/pt-br/guides/ai-assistant/weave-ai-features/), a caixa diz *Weave is turned off for this workspace.*
 - **Fora do assunto.** O Weave responde *That's outside what this app's Weave can help with.* e, se o aplicativo tiver prompts iniciais, os lista depois de *Try asking, for example:*.
 
