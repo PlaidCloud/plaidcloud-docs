@@ -6,17 +6,15 @@ sidebar:
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/general/deactivate-workspace-members.md
 ---
 
-import { Aside } from '@astrojs/starlight/components';
-
 ## 説明
 
 ソーステーブルに記載されたワークスペースのメンバーを無効化します。人事データの抽出やアクセスレビューなど、信頼できる一覧に基づいて退職・異動時の手続きを自動化する場合に使用します。手作業で一人ずつ無効化する必要はありません。
 
 [Get Workspace Members](/ja/reference/workflow-steps/general/get-workspace-members/) ステップと組み合わせると、アクセス権を失うべきメンバーの一覧を作成できます。
 
-<Aside type="caution" title="アクセス権が取り消されます">
-  ステップが実行されると、一致したすべてのメンバーがアクセス権を失います。このステップをスケジュールする前に、ソーステーブルに対象とするメンバーだけが含まれていることを確認してください。
-</Aside>
+:::caution[アクセス権が取り消されます]
+ステップが実行されると、一致したすべてのメンバーがアクセス権を失います。このステップをスケジュールする前に、ソーステーブルに対象とするメンバーだけが含まれていることを確認してください。
+:::
 
 ## ステップが誰の権限で実行されるか
 

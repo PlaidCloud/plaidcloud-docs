@@ -6,8 +6,6 @@ sidebar:
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/document/document-delete-old-files.md
 ---
 
-import { Aside } from '@astrojs/starlight/components';
-
 ## Opis
 
 Usuwa pliki na koncie dokumentów na podstawie wieku. Użyj go, aby folder eksportu lub folder wejściowy nie rósł bez końca — usuń wczorajsze wyodrębnienia lub wyczyść archiwa starsze niż rok.
@@ -18,12 +16,12 @@ Usuwa pliki na koncie dokumentów na podstawie wieku. Użyj go, aby folder ekspo
 
 - **Plik źródłowy** — konto dokumentów i folder, w którym krok działa. **Użyj wyszukiwania** ogranicza krok do plików, których nazwy pasują do wpisanego tekstu. Aby usunąć to ograniczenie, opróżnij pole tekstowe: wyczyszczenie **Użyj wyszukiwania** ukrywa je, ale krok nadal kieruje się nazwą.
 - **Zmodyfikowano** — **Przed** usuwa pliki zmodyfikowane ostatnio przed datą graniczną (zwykły kierunek czyszczenia), a **Po** usuwa te zmodyfikowane od tej daty. Data graniczna to podana liczba jednostek wstecz: **Minuty**, **Godziny**, **Dni**, **Miesiące** lub **Lata**. Miesiąc liczy się jako 4 tygodnie, a rok jako 52 tygodnie.
-- **Rekurencyjnie** — domyślnie wyłączone. Włącz, aby objąć podfoldery.
+- **Rekurencyjnie** — domyślnie wyłączone. Włącz, aby objąć podfoldery. Pole **Uwzględnij podfoldery**, które wyświetla **Użyj wyszukiwania**, nie ma wpływu na ten krok.
 - **Podgląd** — wyświetla pliki, które pasują w tej chwili, każdy z czasem **Ostatnia modyfikacja** i **Ścieżka pliku**. Niczego nie usuwa.
 
-<Aside type="caution" title="Użyj podglądu przed uruchomieniem kroku">
-  Uruchomienie kroku zawsze usuwa pliki: nie ma on trybu próbnego, a usunięcia nie można cofnąć. Błędna ścieżka przy włączonej opcji **Rekurencyjnie** sięga dalej, niż się spodziewasz, więc sprawdź **Podgląd**, zanim ustawisz harmonogram kroku. **Podgląd** używa ścieżki i nazwy dokładnie we wpisanej postaci i nie podstawia zmiennych.
-</Aside>
+:::caution[Użyj podglądu przed uruchomieniem kroku]
+Uruchomienie kroku zawsze usuwa pliki: nie ma on trybu próbnego, a usunięcia nie można cofnąć. Błędna ścieżka przy włączonej opcji **Rekurencyjnie** sięga dalej, niż się spodziewasz, więc sprawdź **Podgląd**, zanim ustawisz harmonogram kroku. **Podgląd** używa ścieżki i nazwy dokładnie we wpisanej postaci i nie podstawia zmiennych.
+:::
 
 ## Czego krok nie rusza
 

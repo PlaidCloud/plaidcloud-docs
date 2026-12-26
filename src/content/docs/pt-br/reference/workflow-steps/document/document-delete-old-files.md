@@ -6,8 +6,6 @@ sidebar:
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/document/document-delete-old-files.md
 ---
 
-import { Aside } from '@astrojs/starlight/components';
-
 ## Descrição
 
 Exclui arquivos de uma conta de documentos com base na idade. Use-a para impedir que uma pasta de exportação ou de recebimento cresça sem limite: descarte os extratos de ontem ou limpe arquivos com mais de um ano.
@@ -18,12 +16,12 @@ Exclui arquivos de uma conta de documentos com base na idade. Use-a para impedir
 
 - **Arquivo de origem** — a conta de documentos e a pasta em que trabalhar. **Usar pesquisa** limita a etapa aos arquivos cujos nomes correspondem ao seu texto. Para remover esse limite, esvazie a caixa de texto: desmarcar **Usar pesquisa** a oculta, mas a etapa continua filtrando pelo nome.
 - **Modificado** — **Antes** exclui os arquivos modificados pela última vez antes da data de corte, a direção usual de limpeza, e **Depois** exclui os modificados desde então. A data de corte é um número de **Minutos**, **Horas**, **Dias**, **Meses** ou **Anos** atrás. Um mês conta como 4 semanas e um ano como 52 semanas.
-- **Recursivo** — desativado por padrão. Ative para incluir as subpastas.
+- **Recursivo** — desativado por padrão. Ative para incluir as subpastas. A caixa **Incluir subpastas** que **Usar pesquisa** exibe não tem efeito nesta etapa.
 - **Pré-visualização** — lista os arquivos que correspondem agora, cada um com o horário de **Última modificação** e o **Caminho do arquivo**. Não exclui nada.
 
-<Aside type="caution" title="Use a Pré-visualização antes de executar a etapa">
-  Executar a etapa sempre exclui: não existe modo de simulação, e a exclusão não é reversível. Um caminho errado com **Recursivo** ativado alcança mais arquivos do que você espera, portanto confira a **Pré-visualização** antes de agendar a etapa. A **Pré-visualização** usa o caminho e o nome como você os digitou e não preenche variáveis.
-</Aside>
+:::caution[Use a Pré-visualização antes de executar a etapa]
+Executar a etapa sempre exclui: não existe modo de simulação, e a exclusão não é reversível. Um caminho errado com **Recursivo** ativado alcança mais arquivos do que você espera, portanto confira a **Pré-visualização** antes de agendar a etapa. A **Pré-visualização** usa o caminho e o nome como você os digitou e não preenche variáveis.
+:::
 
 ## O que a etapa não toca
 

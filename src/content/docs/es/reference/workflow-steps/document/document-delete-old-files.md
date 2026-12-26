@@ -6,8 +6,6 @@ sidebar:
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/document/document-delete-old-files.md
 ---
 
-import { Aside } from '@astrojs/starlight/components';
-
 ## Descripción
 
 Elimina archivos de una cuenta de documentos según su antigüedad. Úselo para evitar que una carpeta de exportación o de recepción crezca sin límite: descarte los extractos de ayer o limpie los archivos de más de un año.
@@ -18,12 +16,12 @@ Elimina archivos de una cuenta de documentos según su antigüedad. Úselo para 
 
 - **Archivo de origen**: la cuenta de documentos y la carpeta en las que se trabaja. **Usar búsqueda** limita el paso a los archivos cuyos nombres coinciden con su texto. Para quitar ese límite, vacíe el cuadro de texto: al desmarcar **Usar búsqueda** el cuadro se oculta, pero el paso sigue guiándose por el nombre.
 - **Modificado**: **Antes de** elimina los archivos modificados por última vez antes de la fecha límite, el sentido habitual de limpieza, y **Después de** elimina los modificados desde entonces. La fecha límite es un número de **Minutos**, **Horas**, **Días**, **Meses** o **Años** atrás. Un mes cuenta como 4 semanas y un año como 52 semanas.
-- **Recursivo**: desactivado de forma predeterminada. Actívelo para incluir las subcarpetas.
+- **Recursivo**: desactivado de forma predeterminada. Actívelo para incluir las subcarpetas. La casilla **Incluir subcarpetas** que muestra **Usar búsqueda** no tiene efecto en este paso.
 - **Vista previa**: lista los archivos que coinciden en este momento, cada uno con su hora de **Última modificación** y su **Ruta del archivo**. No elimina nada.
 
-<Aside type="caution" title="Use Vista previa antes de ejecutar el paso">
-  Ejecutar el paso siempre elimina: no hay modo de prueba y la eliminación no es reversible. Una ruta incorrecta con **Recursivo** activado llega más lejos de lo que cabe esperar, así que revise la **Vista previa** antes de programar el paso. La **Vista previa** usa la ruta y el nombre tal como los escribió, y no sustituye las variables.
-</Aside>
+:::caution[Use Vista previa antes de ejecutar el paso]
+Ejecutar el paso siempre elimina: no hay modo de prueba y la eliminación no es reversible. Una ruta incorrecta con **Recursivo** activado llega más lejos de lo que cabe esperar, así que revise la **Vista previa** antes de programar el paso. La **Vista previa** usa la ruta y el nombre tal como los escribió, y no sustituye las variables.
+:::
 
 ## Lo que el paso deja intacto
 

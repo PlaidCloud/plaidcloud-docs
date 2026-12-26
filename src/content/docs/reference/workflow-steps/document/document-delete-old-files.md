@@ -5,8 +5,6 @@ sidebar:
   order: 23
 ---
 
-import { Aside } from '@astrojs/starlight/components';
-
 ## Description
 
 Deletes files in a document account based on age. Use it to keep an export or landing folder from growing without bound — drop yesterday's extracts, or clear archives older than a year.
@@ -17,15 +15,15 @@ Deletes files in a document account based on age. Use it to keep an export or la
 
 - **Source File** — the document account and folder to work in. **Use Search** limits the step to files whose names match your text. To remove that limit, empty the text box: clearing **Use Search** hides it, but the step still goes by the name.
 - **Modified** — **Before** deletes files last modified before the cutoff, the usual clean-up direction, and **After** deletes those modified since. The cutoff is a number of **Minutes**, **Hours**, **Days**, **Months** or **Years** ago. A month counts as 4 weeks and a year as 52 weeks.
-- **Recursive** — off by default. Turn it on to include subfolders.
+- **Recursive** — off by default. Turn it on to include subfolders. The **Include sub-folders** box that **Use Search** shows has no effect on this step.
 - **Preview** — lists the files that match now, each with its **Last Modified** time and **File Path**. It deletes nothing.
 
-<Aside type="caution" title="Use Preview Before You Run the Step">
-  Running the step always deletes: it has no dry-run mode, and deletion is not
-  reversible. A wrong path with **Recursive** on reaches further than you expect,
-  so check **Preview** before you schedule the step. **Preview** uses the path and
-  name as you typed them, and doesn't fill in variables.
-</Aside>
+:::caution[Use Preview Before You Run the Step]
+Running the step always deletes: it has no dry-run mode, and deletion is not
+reversible. A wrong path with **Recursive** on reaches further than you expect,
+so check **Preview** before you schedule the step. **Preview** uses the path and
+name as you typed them, and doesn't fill in variables.
+:::
 
 ## What the Step Leaves Alone
 

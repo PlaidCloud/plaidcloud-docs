@@ -6,17 +6,15 @@ sidebar:
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/general/deactivate-workspace-members.md
 ---
 
-import { Aside } from '@astrojs/starlight/components';
-
 ## 说明
 
 停用源表中指定的工作区成员。可用于根据权威名单（如 HR 提取或访问审查）自动执行离职处理，而无需手动逐个停用。
 
 可与 [Get Workspace Members](/zh-cn/reference/workflow-steps/general/get-workspace-members/) 配合使用，生成不应再拥有访问权限的人员名单。
 
-<Aside type="caution" title="此操作会撤销访问权限">
-  步骤运行时，每个匹配到的成员都会失去访问权限。计划运行此步骤之前，请检查源表只包含您要处理的人员。
-</Aside>
+:::caution[此操作会撤销访问权限]
+步骤运行时，每个匹配到的成员都会失去访问权限。计划运行此步骤之前，请检查源表只包含您要处理的人员。
+:::
 
 ## 步骤为谁运行
 

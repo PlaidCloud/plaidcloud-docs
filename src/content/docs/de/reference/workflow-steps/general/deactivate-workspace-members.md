@@ -6,19 +6,17 @@ sidebar:
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/general/deactivate-workspace-members.md
 ---
 
-import { Aside } from '@astrojs/starlight/components';
-
 ## Beschreibung
 
 Deaktiviert die Workspace-Mitglieder, die in einer Quelltabelle genannt sind. Verwenden Sie den Schritt, um das Offboarding anhand einer maßgeblichen Liste zu automatisieren — etwa einem HR-Extrakt oder einer Zugriffsprüfung —, anstatt Personen von Hand zu deaktivieren.
 
 Kombinieren Sie ihn mit [Get Workspace Members](/de/reference/workflow-steps/general/get-workspace-members/), um die Liste derjenigen zu erstellen, die keinen Zugriff mehr haben sollen.
 
-<Aside type="caution" title="Dies entzieht den Zugriff">
-  Jedes übereinstimmende Mitglied verliert den Zugriff, sobald der Schritt
-  ausgeführt wird. Prüfen Sie vor dem Planen dieses Schritts, dass die
-  Quelltabelle nur die Personen enthält, die Sie beabsichtigen.
-</Aside>
+:::caution[Dies entzieht den Zugriff]
+Jedes übereinstimmende Mitglied verliert den Zugriff, sobald der Schritt
+ausgeführt wird. Prüfen Sie vor dem Planen dieses Schritts, dass die
+Quelltabelle nur die Personen enthält, die Sie beabsichtigen.
+:::
 
 ## Für wen der Schritt ausgeführt wird
 

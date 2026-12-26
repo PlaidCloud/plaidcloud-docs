@@ -6,8 +6,6 @@ sidebar:
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/document/document-delete-old-files.md
 ---
 
-import { Aside } from '@astrojs/starlight/components';
-
 ## Descrição
 
 Elimina ficheiros de uma conta de documentos com base na idade. Utilize-o para evitar que uma pasta de exportação ou de receção cresça sem limite — descarte as extrações de ontem ou limpe arquivos com mais de um ano.
@@ -18,12 +16,12 @@ Elimina ficheiros de uma conta de documentos com base na idade. Utilize-o para e
 
 - **Ficheiro de origem** — a conta de documentos e a pasta onde trabalhar. **Usar pesquisa** limita o passo aos ficheiros cujos nomes correspondem ao seu texto. Para remover esse limite, esvazie a caixa de texto: desmarcar **Usar pesquisa** oculta-a, mas o passo continua a seguir o nome.
 - **Modificado** — **Antes** elimina os ficheiros modificados pela última vez antes da data-limite, o sentido habitual de limpeza, e **Depois** elimina os modificados desde então. A data-limite é um número de **Minutos**, **Horas**, **Dias**, **Meses** ou **Anos** atrás. Um mês conta como 4 semanas e um ano como 52 semanas.
-- **Recursivo** — desativado por predefinição. Ative-o para incluir as subpastas.
+- **Recursivo** — desativado por predefinição. Ative-o para incluir as subpastas. A caixa **Incluir subpastas** que **Usar pesquisa** apresenta não tem efeito neste passo.
 - **Pré-visualização** — lista os ficheiros que correspondem neste momento, cada um com a sua hora de **Última modificação** e o **Caminho do ficheiro**. Não elimina nada.
 
-<Aside type="caution" title="Consulte a pré-visualização antes de executar o passo">
-  A execução do passo elimina sempre: não existe modo de ensaio, e a eliminação não é reversível. Um caminho errado com **Recursivo** ativado alcança mais do que seria de esperar, por isso verifique a **Pré-visualização** antes de agendar o passo. A **Pré-visualização** utiliza o caminho e o nome tal como os escreveu, e não preenche variáveis.
-</Aside>
+:::caution[Consulte a pré-visualização antes de executar o passo]
+A execução do passo elimina sempre: não existe modo de ensaio, e a eliminação não é reversível. Um caminho errado com **Recursivo** ativado alcança mais do que seria de esperar, por isso verifique a **Pré-visualização** antes de agendar o passo. A **Pré-visualização** utiliza o caminho e o nome tal como os escreveu, e não preenche variáveis.
+:::
 
 ## O que o passo não toca
 
