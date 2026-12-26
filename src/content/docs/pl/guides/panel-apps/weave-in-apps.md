@@ -40,7 +40,7 @@ Twórz czat raz na stronę, w skrypcie aplikacji. Drugi `WeaveChat` na tej samej
 
 ## Dodawanie czatu do aplikacji Dash
 
-Pole czatu to `weave_chat` w module `plaidcloud_dash_weave` obrazu bazowego Dash (wersja 0.3.8 lub nowsza; selektor modelu i przycisk kopiowania wymagają wersji 0.3.9 lub nowszej, która zawiera Dash 3.4 lub nowszy; samoczynne ukrywanie pola tam, gdzie Weave jest wyłączony, wymaga wersji 0.3.10, a pozostawanie przycisku wysyłania w prawym dolnym rogu wymaga wersji 0.3.11). Aplikacja, która we własnych wymaganiach przypina Dash poniżej 3.4, nie ma przycisku kopiowania; usuń to przypięcie. Wywołaj je raz, podczas importowania modułu aplikacji: rejestruje wywołania zwrotne Dash, więc drugie wywołanie z tym samym identyfikatorem zdublowałoby je.
+Pole czatu to `weave_chat` w module `plaidcloud_dash_weave` obrazu bazowego Dash (wersja 0.3.8 lub nowsza; selektor modelu i przycisk kopiowania wymagają wersji 0.3.9 lub nowszej, która zawiera Dash 3.4 lub nowszy; samoczynne ukrywanie pola tam, gdzie Weave jest wyłączony, wymaga wersji 0.3.10, a pozostawanie przycisku wysyłania w prawym dolnym rogu wymaga wersji 0.3.11). Czat wymaga Dash 3.4 lub nowszego, więc aplikacja, która we własnych wymaganiach przypina Dash poniżej 3.4, musi usunąć to przypięcie. Wywołaj je raz, podczas importowania modułu aplikacji: rejestruje wywołania zwrotne Dash, więc drugie wywołanie z tym samym identyfikatorem zdublowałoby je.
 
 ```python
 from dash import Dash, dcc, html
@@ -147,7 +147,7 @@ Użycie modeli premium w aplikacji wlicza się do budżetu premium obszaru roboc
 
 Pytać w niej Weave może każdy zalogowany członek projektu aplikacji. Osoba odwiedzająca aplikację publiczną, która nie jest zalogowana, nie może. Czat wita osobę przeglądającą celem aplikacji i jej podpowiedziami początkowymi.
 
-Na nowym obrazie bazowym (Panel 0.11.7 lub nowszy, Dash 0.3.9 lub nowszy) czat wygląda jak zwykły panel czatu. Pytania osoby przeglądającej są szarym dymkiem po prawej stronie, a odpowiedzi Weave zajmują całą szerokość. Pole, w którym osoba przeglądająca pisze, ma strzałkę wysyłania w środku, w prawym dolnym rogu, a podpowiedzi początkowe znajdują się nad nim jako przyciski w kształcie pigułek. Aplikacja Panel, która przekazuje własne `widgets`, zachowuje własny wiersz wprowadzania Panel.
+Na nowym obrazie bazowym (Panel 0.11.9 lub nowszy, Dash 0.3.11 lub nowszy) czat wygląda jak zwykły panel czatu. Pytania osoby przeglądającej są szarym dymkiem po prawej stronie, a odpowiedzi Weave zajmują całą szerokość. Pole, w którym osoba przeglądająca pisze, ma strzałkę wysyłania w środku, w prawym dolnym rogu, a podpowiedzi początkowe znajdują się nad nim jako przyciski w kształcie pigułek. Aplikacja Panel, która przekazuje własne `widgets`, zachowuje własny wiersz wprowadzania Panel.
 
 Własne przyciski i komunikaty czatu, cytowane na tej stronie, są po angielsku. Wyjątkiem jest aplikacja Panel, w której są po niemiecku lub francusku, gdy o to poprosi język przeglądarki osoby przeglądającej albo `?lang=de` lub `?lang=fr` w adresie URL strony. Czat aplikacji Dash jest zawsze po angielsku.
 

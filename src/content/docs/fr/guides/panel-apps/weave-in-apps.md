@@ -40,7 +40,7 @@ Créez le chat une seule fois par page, dans le script de l'application. Un deux
 
 ## Ajouter le chat à une application Dash
 
-La zone de chat est `weave_chat`, dans le module `plaidcloud_dash_weave` de l'image de base Dash (version 0.3.8 ou ultérieure ; le sélecteur de modèle et le bouton de copie nécessitent la version 0.3.9 ou ultérieure, qui embarque Dash 3.4 ou ultérieur ; le masquage automatique de la zone là où Weave est désactivé nécessite la version 0.3.10, et le maintien du bouton d'envoi en bas à droite la version 0.3.11). Une application qui épingle Dash en dessous de la version 3.4 dans ses propres dépendances n'a pas de bouton de copie ; supprimez cette contrainte. Appelez-la une seule fois, à l'importation du module de l'application : elle enregistre des callbacks Dash, si bien qu'un deuxième appel avec le même identifiant les dupliquerait.
+La zone de chat est `weave_chat`, dans le module `plaidcloud_dash_weave` de l'image de base Dash (version 0.3.8 ou ultérieure ; le sélecteur de modèle et le bouton de copie nécessitent la version 0.3.9 ou ultérieure, qui embarque Dash 3.4 ou ultérieur ; le masquage automatique de la zone là où Weave est désactivé nécessite la version 0.3.10, et le maintien du bouton d'envoi en bas à droite la version 0.3.11). Le chat nécessite Dash 3.4 ou ultérieur ; une application qui épingle Dash en dessous de la version 3.4 dans ses propres dépendances doit supprimer cette contrainte. Appelez-la une seule fois, à l'importation du module de l'application : elle enregistre des callbacks Dash, si bien qu'un deuxième appel avec le même identifiant les dupliquerait.
 
 ```python
 from dash import Dash, dcc, html
@@ -147,7 +147,7 @@ L'usage premium dans une application est compté dans le budget premium de l'esp
 
 Toute personne connectée qui est membre du projet de l'application peut interroger Weave dedans. Un visiteur d'une application publique qui n'est pas connecté ne le peut pas. Le chat l'accueille avec l'objectif de l'application et ses questions de départ.
 
-Avec la nouvelle image de base (Panel 0.11.7 ou ultérieur, Dash 0.3.9 ou ultérieur), le chat ressemble à un simple panneau de discussion. Les questions du lecteur apparaissent dans une bulle grise à droite, et les réponses de Weave occupent toute la largeur. La zone où le lecteur saisit sa question contient la flèche d'envoi en bas à droite, et les invites de départ se trouvent au-dessus sous forme de pastilles. Une application Panel qui transmet ses propres `widgets` conserve la ligne de saisie de Panel.
+Avec la nouvelle image de base (Panel 0.11.9 ou ultérieur, Dash 0.3.11 ou ultérieur), le chat ressemble à un simple panneau de discussion. Les questions du lecteur apparaissent dans une bulle grise à droite, et les réponses de Weave occupent toute la largeur. La zone où le lecteur saisit sa question contient la flèche d'envoi en bas à droite, et les invites de départ se trouvent au-dessus sous forme de pastilles. Une application Panel qui transmet ses propres `widgets` conserve la ligne de saisie de Panel.
 
 Les boutons et les messages cités ici sont ceux d'un chat Panel en français (avec `?lang=fr` dans l'URL de la page ; `?lang=de` choisit l'allemand) ; un chat Dash les affiche toujours en anglais.
 

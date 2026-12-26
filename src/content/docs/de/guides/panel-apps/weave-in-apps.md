@@ -40,7 +40,7 @@ Erstellen Sie den Chat einmal pro Seite im Skript der App. Ein zweites `WeaveCha
 
 ## Das Chatfeld zu einer Dash-App hinzufügen
 
-Das Chatfeld heißt `weave_chat` und befindet sich im Modul `plaidcloud_dash_weave` des Dash-Basis-Images (ab Version 0.3.8; die Modellauswahl und die Kopierschaltfläche brauchen 0.3.9 oder höher, das Dash 3.4 oder höher mitbringt; dass sich das Feld dort ausblendet, wo Weave ausgeschaltet ist, braucht 0.3.10, und dass die Senden-Schaltfläche unten rechts bleibt, braucht 0.3.11). Eine App, die in ihren eigenen Anforderungen Dash unter 3.4 festlegt, hat keine Kopierschaltfläche; entfernen Sie die Festlegung. Rufen Sie es einmal auf, wenn das Modul der App importiert wird: Es registriert Dash-Callbacks, sodass ein zweiter Aufruf mit derselben ID sie doppelt anlegen würde.
+Das Chatfeld heißt `weave_chat` und befindet sich im Modul `plaidcloud_dash_weave` des Dash-Basis-Images (ab Version 0.3.8; die Modellauswahl und die Kopierschaltfläche brauchen 0.3.9 oder höher, das Dash 3.4 oder höher mitbringt; dass sich das Feld dort ausblendet, wo Weave ausgeschaltet ist, braucht 0.3.10, und dass die Senden-Schaltfläche unten rechts bleibt, braucht 0.3.11). Der Chat braucht Dash 3.4 oder höher; eine App, die in ihren eigenen Anforderungen Dash unter 3.4 festlegt, muss diese Festlegung entfernen. Rufen Sie es einmal auf, wenn das Modul der App importiert wird: Es registriert Dash-Callbacks, sodass ein zweiter Aufruf mit derselben ID sie doppelt anlegen würde.
 
 ```python
 from dash import Dash, dcc, html
@@ -147,7 +147,7 @@ Die Premium-Nutzung in einer App wird auf das Premium-Budget des Workspace, fest
 
 Jeder angemeldete Betrachter, der Mitglied des Projekts der App ist, kann in ihr Weave fragen. Ein Besucher einer öffentlichen App, der nicht angemeldet ist, kann es nicht. Der Chat begrüßt ihn mit dem Zweck der App und ihren Starter-Prompts.
 
-Mit dem neuen Basis-Image (Panel 0.11.7 oder höher, Dash 0.3.9 oder höher) sieht der Chat aus wie ein schlichtes Chatfenster. Die Fragen eines Betrachters erscheinen als graue Sprechblase rechts, und die Antworten von Weave laufen über die volle Breite. Das Feld, in dem der Betrachter tippt, hat den Sendepfeil in seinem Inneren unten rechts, und die Starter-Prompts stehen als Pillen darüber. Eine Panel-App, die eigene `widgets` übergibt, behält die eigene Eingabezeile von Panel.
+Mit dem neuen Basis-Image (Panel 0.11.9 oder höher, Dash 0.3.11 oder höher) sieht der Chat aus wie ein schlichtes Chatfenster. Die Fragen eines Betrachters erscheinen als graue Sprechblase rechts, und die Antworten von Weave laufen über die volle Breite. Das Feld, in dem der Betrachter tippt, hat den Sendepfeil in seinem Inneren unten rechts, und die Starter-Prompts stehen als Pillen darüber. Eine Panel-App, die eigene `widgets` übergibt, behält die eigene Eingabezeile von Panel.
 
 Die hier zitierten Schaltflächen und Meldungen sind die eines Panel-Chats auf Deutsch (mit `?lang=de` in der URL der Seite; `?lang=fr` wählt Französisch); ein Dash-Chat zeigt sie immer auf Englisch.
 
