@@ -49,7 +49,7 @@ Dodatkowo w treści dozwolony jest standardowy kod HTML, aby dostosować wygląd
 ### Załączniki
 
 
-Dołączanie plików do wiadomości e-mail jest bardzo proste. Wybierz plik lub folder z Dokumentów, aby go dołączyć. Jeśli wybierzesz folder, jego zawartość zostanie dołączona jako osobne pliki. Podstawianie zmiennych działa w ścieżkach, co daje większą kontrolę nad załącznikami przy wysyłaniu spersonalizowanych wiadomości.
+Dołączanie plików do wiadomości e-mail jest bardzo proste. Wybierz plik lub folder z Dokumentów, aby go dołączyć. Jeśli wybierzesz folder, każdy plik w nim i w jego podfolderach zostanie dołączony jako osobny plik. Podstawianie zmiennych działa w ścieżkach, co daje większą kontrolę nad załącznikami przy wysyłaniu spersonalizowanych wiadomości.
 
 
 

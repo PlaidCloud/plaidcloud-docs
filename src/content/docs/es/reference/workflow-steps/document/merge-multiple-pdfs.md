@@ -17,7 +17,7 @@ Une los PDF de una carpeta en un único PDF. A diferencia de [Concatenate Files]
 
 - Los PDF se combinan según el orden de su ruta, y los números se toman por su valor (`page2.pdf` va antes que `page10.pdf`), así que numérelos para controlar el orden. Cada uno conserva sus propias páginas en orden.
 - Solo se combinan los archivos con nombre `.pdf`. Todo lo demás de la carpeta se deja fuera, y un archivo comprimido de la carpeta no se abre.
-- Los archivos de las subcarpetas se incluyen cuando la cuenta de documentos los lista: las cuentas de S3, Wasabi y Google Cloud Storage listan todo el árbol de carpetas, mientras que las de OneDrive, SFTP y Azure listan solo el nivel superior.
+- Los PDF de las subcarpetas se incluyen. Cuando el archivo combinado se escribe en la carpeta de entrada, el de una ejecución anterior se omite en la siguiente combinación.
 - Se combinan como máximo 100 PDF; si hay más, el paso falla.
 
 ## Salida

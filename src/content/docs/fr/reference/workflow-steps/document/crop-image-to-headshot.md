@@ -21,6 +21,7 @@ Un JPEG de 500 × 500 recadré au centre de la source. Pour un dossier, le portr
 
 - Le recadrage est effectué au centre de l'image ; il ne cherche pas de visage, donc cadrez les photos source avec le sujet au centre.
 - Un fichier qui ne peut pas être lu comme une image est copié tel quel vers la sortie au lieu de faire échouer l'étape.
+- Les fichiers des sous-dossiers sont inclus. Lorsque plusieurs portent le même nom, l'étape traite celui qui est le plus proche de la racine du dossier, et son avertissement en nomme jusqu'à cinq autres. Les fichiers déjà présents dans le dossier qui reçoit les résultats sont écartés lorsque ce dossier se trouve à l'intérieur du dossier d'entrée.
 - Si le chemin d'entrée n'existe pas ou ne contient aucun fichier, l'étape se termine avec un avertissement qui nomme le chemin et ne traite rien, et le workflow se poursuit.
 - Le chemin de sortie ne peut pas être le chemin d'entrée.
 

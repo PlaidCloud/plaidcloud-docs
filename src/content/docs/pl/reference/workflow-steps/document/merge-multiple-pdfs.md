@@ -17,7 +17,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 - Pliki PDF są scalane w kolejności ich ścieżek, z liczbami traktowanymi według wartości — `page2.pdf` jest przed `page10.pdf` — więc numeruj je, aby sterować kolejnością. Każdy zachowuje własne strony w ich kolejności.
 - Scalane są tylko pliki o nazwie `.pdf`. Wszystko inne w folderze jest pomijane, a archiwum w folderze nie jest otwierane.
-- Pliki w podfolderach są uwzględniane tam, gdzie konto dokumentów je wyświetla: konta S3, Wasabi i Google Cloud Storage wyświetlają całe drzewo folderów, a konta OneDrive, SFTP i Azure tylko najwyższy poziom.
+- Pliki PDF w podfolderach są uwzględniane. Gdy scalony plik jest zapisywany w folderze wejściowym, plik z wcześniejszego uruchomienia jest pomijany przy następnym scalaniu.
 - Scalanych jest co najwyżej 100 plików PDF; więcej powoduje niepowodzenie kroku.
 
 ## Dane wyjściowe

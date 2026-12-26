@@ -20,6 +20,7 @@ Un JPEG por cada archivo de entrada. En el caso de una carpeta, el JPEG de cada 
 ## Notas
 
 - Un archivo de cualquier otro tipo hace que el paso falle, indicando los tipos que acepta.
+- Los archivos de las subcarpetas se incluyen. Cuando varios comparten un nombre, el paso trabaja con el más cercano al nivel superior de la carpeta, y su advertencia nombra hasta cinco de los demás. Los archivos que ya están en la carpeta de destino de los resultados se omiten cuando esa carpeta está dentro de la carpeta de entrada.
 - Si la ruta de entrada no existe o no contiene archivos, el paso termina con una advertencia que indica la ruta y no procesa nada, y el flujo de trabajo continúa.
 - La ruta de salida no puede ser la ruta de entrada.
 

@@ -23,7 +23,7 @@ Um PDF compactado no caminho de saída. No caso de uma pasta, cada PDF é gravad
 
 ## Observações
 
-- O caminho de saída não pode ser o caminho de entrada, de modo que a origem nunca é sobrescrita.
+- O caminho de saída não pode ser o caminho de entrada, de modo que a origem nunca é sobrescrita. Os arquivos que já estão na pasta de destino dos resultados ficam de fora quando essa pasta está dentro da pasta de entrada.
 - Se o caminho de entrada não existir ou não tiver arquivos, a etapa termina com um aviso que informa o caminho e não processa nada, e o fluxo de trabalho continua.
 - Um PDF que não pode ser compactado faz a etapa falhar, informando o arquivo e o motivo.
 

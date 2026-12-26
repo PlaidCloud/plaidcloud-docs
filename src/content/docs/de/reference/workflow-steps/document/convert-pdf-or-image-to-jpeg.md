@@ -20,6 +20,7 @@ Ein JPEG pro Eingabedatei. Bei einem Ordner wird das JPEG jeder Datei unter dem 
 ## Hinweise
 
 - Eine Datei eines anderen Typs lässt den Schritt fehlschlagen, unter Nennung der akzeptierten Typen.
+- Dateien in Unterordnern werden einbezogen. Tragen mehrere denselben Namen, bearbeitet der Schritt diejenige, die der obersten Ebene des Ordners am nächsten liegt, und seine Warnung nennt bis zu fünf der anderen. Dateien, die sich bereits im Ordner für die Ergebnisse befinden, werden ausgelassen, wenn dieser Ordner innerhalb des Eingabeordners liegt.
 - Wenn der Eingabepfad nicht existiert oder keine Dateien enthält, wird der Schritt mit einer Warnung beendet, die den Pfad nennt, und verarbeitet nichts; der Workflow wird fortgesetzt.
 - Der Ausgabepfad darf nicht der Eingabepfad sein.
 

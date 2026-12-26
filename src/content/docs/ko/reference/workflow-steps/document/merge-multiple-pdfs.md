@@ -17,7 +17,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 - PDF는 경로 순서로 병합되며 숫자는 값으로 비교됩니다. 따라서 `page2.pdf`가 `page10.pdf`보다 앞에 오므로 순서를 제어하려면 번호를 붙이십시오. 각 PDF는 자체 페이지 순서를 유지합니다.
 - 이름이 `.pdf`인 파일만 병합됩니다. 폴더의 다른 파일은 제외되며 폴더에 있는 아카이브는 열지 않습니다.
-- 하위 폴더의 파일은 문서 계정이 나열하는 경우에 포함됩니다. S3, Wasabi, Google Cloud Storage 계정은 전체 폴더 트리를 나열하지만 OneDrive, SFTP, Azure 계정은 최상위 수준만 나열합니다.
+- 하위 폴더의 PDF도 포함됩니다. 병합한 파일을 입력 폴더에 저장하는 경우, 이전 실행에서 만든 파일은 다음 병합에서 제외됩니다.
 - 최대 100개의 PDF가 병합되며 그보다 많으면 단계가 실패합니다.
 
 ## 출력

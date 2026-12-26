@@ -49,7 +49,7 @@ Zusätzlich ist im Body Standard-HTML-Code zulässig, um das Aussehen der E-Mail
 ### Anhänge
 
 
-Das Anhängen von Dateien an E-Mails ist sehr einfach. Wählen Sie eine Datei oder einen Ordner aus Document zum Anhängen aus. Wird ein Ordner ausgewählt, wird der Inhalt des Ordners als einzelne Dateien angehängt. Die Variablensubstitution funktioniert mit Pfaden, um beim Versand personalisierter E-Mails die Dateianhänge besser zu steuern.
+Das Anhängen von Dateien an E-Mails ist sehr einfach. Wählen Sie eine Datei oder einen Ordner aus Document zum Anhängen aus. Wird ein Ordner ausgewählt, wird jede Datei darin und in seinen Unterordnern als einzelne Datei angehängt. Die Variablensubstitution funktioniert mit Pfaden, um beim Versand personalisierter E-Mails die Dateianhänge besser zu steuern.
 
 
 

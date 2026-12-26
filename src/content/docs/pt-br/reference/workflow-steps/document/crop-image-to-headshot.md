@@ -21,6 +21,7 @@ Um JPEG de 500 × 500 recortado a partir do centro da origem. No caso de uma pas
 
 - O recorte é feito a partir do centro da imagem; a etapa não procura um rosto, portanto enquadre as fotos de origem com o assunto centralizado.
 - Um arquivo que não pode ser lido como imagem é copiado para a saída sem alterações, em vez de fazer a etapa falhar.
+- Os arquivos em subpastas são incluídos. Quando vários têm o mesmo nome, a etapa trabalha com o que está mais próximo do topo da pasta, e o aviso dela cita até cinco dos outros. Os arquivos que já estão na pasta de destino dos resultados ficam de fora quando essa pasta está dentro da pasta de entrada.
 - Se o caminho de entrada não existir ou não tiver arquivos, a etapa termina com um aviso que informa o caminho e não processa nada, e o fluxo de trabalho continua.
 - O caminho de saída não pode ser o caminho de entrada.
 

@@ -1,12 +1,10 @@
 ---
 title: Delete Old Files
-description: Löschen Sie Dateien in einem Dokumentenkonto, die älter oder neuer als ein gewähltes Alter sind – mit einer Probelauf-Liste, bevor etwas entfernt wird.
+description: Löschen Sie Dateien in einem Dokumentenkonto, die älter oder neuer als ein gewähltes Alter sind – mit einer Vorschau der Dateien, bevor etwas entfernt wird.
 sidebar:
   order: 23
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/document/document-delete-old-files.md
 ---
-
-import { Aside } from '@astrojs/starlight/components';
 
 ## Beschreibung
 
@@ -16,20 +14,22 @@ Löscht Dateien in einem Dokumentenkonto anhand ihres Alters. Damit verhindern S
 
 ### Zu löschende Dateien
 
-- **Dateipfad** – das Dokumentenkonto und der Ordner, in dem gearbeitet wird.
-- **Alter** – eine Zahl plus eine Einheit: Minuten, Stunden, Tage, Monate oder Jahre.
-- **Vor oder nach** – löscht Dateien, die zuletzt **vor** dem Stichtag (die übliche Richtung beim Aufräumen) oder **nach** ihm geändert wurden.
-- **Rekursiv** – standardmäßig aus. Aktivieren Sie die Option, um Unterordner einzuschließen.
-- **Tabelle für Testergebnisse** – die Tabelle, in die die Schaltfläche **Testen** des Schritt-Editors ihre
-  Vorschau der passenden Dateien schreibt.
+- **Quelldatei** – das Dokumentenkonto und der Ordner, in dem gearbeitet wird. **Suche verwenden** beschränkt den Schritt auf Dateien, deren Namen zu Ihrem Text passen. Um diese Beschränkung aufzuheben, leeren Sie das Textfeld: Wenn Sie **Suche verwenden** deaktivieren, wird es ausgeblendet, der Schritt richtet sich aber weiterhin nach dem Namen.
+- **Geändert** – **Vor** löscht Dateien, die zuletzt vor dem Stichtag geändert wurden, die übliche Richtung beim Aufräumen, und **Nach** löscht die seitdem geänderten. Der Stichtag liegt eine Anzahl von **Minuten**, **Stunden**, **Tage**, **Monate** oder **Jahre** zurück. Ein Monat zählt als 4 Wochen und ein Jahr als 52 Wochen.
+- **Rekursiv** – standardmäßig aus. Aktivieren Sie die Option, um Unterordner einzuschließen. Das Kästchen **Unterordner einbeziehen**, das **Suche verwenden** einblendet, hat auf diesen Schritt keine Auswirkung.
+- **Vorschau** – listet die Dateien auf, die jetzt passen, jeweils mit ihrer Zeit **Zuletzt geändert** und ihrem **Dateipfad**. Dabei wird nichts gelöscht.
 
-<Aside type="caution" title="Vorschau mit Testen, nicht durch Ausführen des Schritts">
-  Die Vorschau stammt von der Schaltfläche **Testen**, während Sie den Schritt bearbeiten.
-  Das Ausführen des Schritts in einem Workflow löscht immer – es gibt keinen Probelauf-Modus,
-  und die Tabelle für Testergebnisse lenkt ihn nicht um. Das Löschen lässt sich nicht rückgängig machen,
-  und ein falscher Pfad mit aktivierter Option **Rekursiv** reicht weiter, als Sie erwarten. Prüfen Sie daher
-  die Vorschau, bevor Sie den Schritt auf einen Zeitplan setzen.
-</Aside>
+:::caution[Vor dem Ausführen des Schritts die Vorschau nutzen]
+Das Ausführen des Schritts löscht immer: Er hat keinen Probelauf-Modus, und das Löschen lässt sich nicht rückgängig machen. Ein falscher Pfad mit aktivierter Option **Rekursiv** reicht weiter, als Sie erwarten. Prüfen Sie daher die **Vorschau**, bevor Sie den Schritt auf einen Zeitplan setzen. Die **Vorschau** verwendet den Pfad und den Namen so, wie Sie sie eingegeben haben, und setzt keine Variablen ein.
+:::
+
+## Was der Schritt unberührt lässt
+
+- Ordner. Es werden nur Dateien gelöscht.
+- Das gesamte Konto. Mit aktivierter Option **Rekursiv** wird die oberste Ebene eines Dokumentenkontos abgelehnt, sofern der Schritt nicht nach Namen filtert, sodass eine Pfadvariable, die leer ausfällt, nicht alles löschen kann.
+- Eine Datei, für die das Konto keinen Zeitpunkt der letzten Änderung angibt.
+- Eine Datei, deren Pfad auch eine andere Datei bezeichnen könnte. Tragen beispielsweise Dateien in einem Google-Drive-Ordner denselben Namen, wird keine davon gelöscht.
+- Bei einem SFTP-Konto Dateien in einem Ordner, auf den dieser nur verlinkt.
 
 ## Verwandte Themen
 

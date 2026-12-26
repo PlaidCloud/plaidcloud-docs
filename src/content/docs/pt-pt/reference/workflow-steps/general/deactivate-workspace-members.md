@@ -6,18 +6,16 @@ sidebar:
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/general/deactivate-workspace-members.md
 ---
 
-import { Aside } from '@astrojs/starlight/components';
-
 ## Descrição
 
 Desativa os membros da área de trabalho indicados numa tabela de origem. Utilize-o para automatizar a saída de pessoas a partir de uma lista de referência — uma extração de RH ou uma revisão de acessos — em vez de desativar as pessoas manualmente.
 
 Combine-o com [Get Workspace Members](/pt-pt/reference/workflow-steps/general/get-workspace-members/) para construir a lista de quem deixa de ter acesso.
 
-<Aside type="caution" title="Isto revoga o acesso">
-  Todos os membros correspondentes perdem o acesso quando o passo é executado. Verifique se a tabela
-  de origem contém apenas quem pretende antes de agendar este passo.
-</Aside>
+:::caution[Isto revoga o acesso]
+Todos os membros correspondentes perdem o acesso quando o passo é executado. Verifique se a tabela
+de origem contém apenas quem pretende antes de agendar este passo.
+:::
 
 ## Para quem o passo é executado
 

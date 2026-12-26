@@ -24,6 +24,7 @@ Works on UTF-8 text files (TXT, CSV, JSON, XML, HTML, RML) of any size. A file t
 - Matching is exact and case-sensitive, and every occurrence is replaced.
 - A row whose original text is empty is ignored.
 - For a folder, each file is written into a folder named after the destination, without its extension, under the file's own name.
+- Files in subfolders are included. When several share a name, the step works on the one nearest the top of the folder, and its warning names up to five of the others. Files already in the folder the results go to are left out when that folder is inside the input folder.
 - If the input path does not exist or has no files in it, the step finishes with a warning that names the path and processes nothing, and the workflow continues.
 
 ## Examples

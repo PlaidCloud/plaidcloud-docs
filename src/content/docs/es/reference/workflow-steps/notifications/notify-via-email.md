@@ -49,7 +49,7 @@ Además, se permite código HTML estándar en el cuerpo para personalizar aún m
 ### Archivos adjuntos
 
 
-Adjuntar archivos a los correos electrónicos es muy sencillo. Seleccione un archivo o una carpeta de Documento para adjuntar. Si selecciona una carpeta, el contenido de la carpeta se adjuntará como archivos individuales. La sustitución de variables funciona con las rutas para un mejor control de los archivos adjuntos al enviar correos personalizados.
+Adjuntar archivos a los correos electrónicos es muy sencillo. Seleccione un archivo o una carpeta de Documento para adjuntar. Si selecciona una carpeta, cada archivo que hay en ella y en sus subcarpetas se adjunta como archivo individual. La sustitución de variables funciona con las rutas para un mejor control de los archivos adjuntos al enviar correos personalizados.
 
 
 

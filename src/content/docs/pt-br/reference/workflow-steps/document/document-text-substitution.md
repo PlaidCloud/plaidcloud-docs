@@ -25,6 +25,7 @@ Funciona com arquivos de texto UTF-8 (TXT, CSV, JSON, XML, HTML, RML) de qualque
 - A correspondência é exata e diferencia maiúsculas de minúsculas, e todas as ocorrências são substituídas.
 - Uma linha cujo texto original esteja vazio é ignorada.
 - No caso de uma pasta, cada arquivo é gravado em uma pasta com o nome do destino, sem a extensão, com o próprio nome do arquivo.
+- Os arquivos em subpastas são incluídos. Quando vários têm o mesmo nome, a etapa trabalha com o que está mais próximo do topo da pasta, e o aviso dela cita até cinco dos outros. Os arquivos que já estão na pasta de destino dos resultados ficam de fora quando essa pasta está dentro da pasta de entrada.
 - Se o caminho de entrada não existir ou não tiver arquivos, a etapa termina com um aviso que informa o caminho e não processa nada, e o fluxo de trabalho continua.
 
 ## Exemplos

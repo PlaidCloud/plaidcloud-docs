@@ -27,6 +27,7 @@ Un PDF par fichier d'entrée. Pour un dossier, le PDF de chaque fichier est écr
 
 ## Remarques
 
+- Les fichiers des sous-dossiers sont inclus. Lorsque plusieurs portent le même nom, l'étape traite celui qui est le plus proche de la racine du dossier, et son avertissement en nomme jusqu'à cinq autres. Les fichiers déjà présents dans le dossier qui reçoit les résultats sont écartés lorsque ce dossier se trouve à l'intérieur du dossier d'entrée.
 - Si le chemin d'entrée n'existe pas ou ne contient aucun fichier, l'étape se termine avec un avertissement qui nomme le chemin et ne traite rien, et le workflow se poursuit.
 - La destination ne peut pas être le chemin d'entrée.
 
