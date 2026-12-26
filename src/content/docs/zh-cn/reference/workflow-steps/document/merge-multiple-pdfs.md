@@ -17,7 +17,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 - PDF 按路径顺序合并，其中的数字按数值比较 — `page2.pdf` 排在 `page10.pdf` 之前 — 因此请为文件编号以控制顺序。每个 PDF 保持其自身页面的顺序。
 - 只合并名称为 `.pdf` 的文件。文件夹中的其他内容会被排除，文件夹中的归档不会被打开。
-- 子文件夹中的文件按文档账户的列出方式包含：S3、Wasabi 和 Google Cloud Storage 账户会列出整个文件夹树，而 OneDrive、SFTP 和 Azure 账户只列出顶层。
+- 子文件夹中的 PDF 也包括在内。当合并后的文件写入输入文件夹时，先前运行生成的那个文件会从下一次合并中排除。
 - 最多合并 100 个 PDF；超过则步骤失败。
 
 ## 输出

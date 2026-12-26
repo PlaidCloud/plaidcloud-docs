@@ -20,6 +20,7 @@ Jeden plik JPEG na plik wejściowy. W przypadku folderu plik JPEG każdego pliku
 ## Uwagi
 
 - Plik dowolnego innego typu powoduje niepowodzenie kroku z wymienieniem akceptowanych typów.
+- Pliki w podfolderach są uwzględniane. Gdy kilka ma tę samą nazwę, krok przetwarza ten, który leży najbliżej szczytu folderu, a jego ostrzeżenie wymienia do pięciu pozostałych. Pliki znajdujące się już w folderze, do którego trafiają wyniki, są pomijane, gdy ten folder leży wewnątrz folderu wejściowego.
 - Jeśli ścieżka wejściowa nie istnieje lub nie zawiera plików, krok kończy się ostrzeżeniem wskazującym ścieżkę, nic nie przetwarza, a przepływ pracy jest kontynuowany.
 - Ścieżka wyjściowa nie może być ścieżką wejściową.
 

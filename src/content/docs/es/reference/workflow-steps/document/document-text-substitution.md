@@ -25,6 +25,7 @@ Funciona con archivos de texto UTF-8 (TXT, CSV, JSON, XML, HTML, RML) de cualqui
 - La coincidencia es exacta y distingue mayúsculas de minúsculas, y se reemplaza cada aparición.
 - Se ignora una fila cuyo texto original está vacío.
 - En el caso de una carpeta, cada archivo se escribe en una carpeta con el nombre del destino, sin su extensión, con el nombre propio del archivo.
+- Los archivos de las subcarpetas se incluyen. Cuando varios comparten un nombre, el paso trabaja con el más cercano al nivel superior de la carpeta, y su advertencia nombra hasta cinco de los demás. Los archivos que ya están en la carpeta de destino de los resultados se omiten cuando esa carpeta está dentro de la carpeta de entrada.
 - Si la ruta de entrada no existe o no contiene archivos, el paso termina con una advertencia que indica la ruta y no procesa nada, y el flujo de trabajo continúa.
 
 ## Ejemplos

@@ -27,6 +27,7 @@ Un PDF por cada archivo de entrada. En el caso de una carpeta, el PDF de cada ar
 
 ## Notas
 
+- Los archivos de las subcarpetas se incluyen. Cuando varios comparten un nombre, el paso trabaja con el más cercano al nivel superior de la carpeta, y su advertencia nombra hasta cinco de los demás. Los archivos que ya están en la carpeta de destino de los resultados se omiten cuando esa carpeta está dentro de la carpeta de entrada.
 - Si la ruta de entrada no existe o no contiene archivos, el paso termina con una advertencia que indica la ruta y no procesa nada, y el flujo de trabajo continúa.
 - El destino no puede ser la ruta de entrada.
 

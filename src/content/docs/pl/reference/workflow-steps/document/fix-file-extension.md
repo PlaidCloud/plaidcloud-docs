@@ -10,7 +10,7 @@ Odczytuje, co plik faktycznie zawiera, i tam, gdzie przeczy to jego rozszerzeniu
 
 ## Dane wejściowe
 
-- **Plik lub katalog wejściowy** — plik albo folder, którego pliki są sprawdzane po kolei, na koncie dokumentów. Nazwy plików są zmieniane w miejscu, więc nie ma lokalizacji wyjściowej.
+- **Plik lub katalog wejściowy** — plik albo folder, którego pliki, także te w podfolderach, są sprawdzane po kolei, na koncie dokumentów. Nazwy plików są zmieniane w miejscu, więc nie ma lokalizacji wyjściowej.
 
 ## Jak to działa
 

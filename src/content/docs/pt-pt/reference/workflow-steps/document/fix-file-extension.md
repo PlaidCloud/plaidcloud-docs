@@ -10,7 +10,7 @@ Lê o que um ficheiro realmente contém e, quando isso contradiz a sua extensão
 
 ## Entradas
 
-- **Ficheiro ou diretório de entrada** — um ficheiro, ou uma pasta cujos ficheiros são verificados um a um, numa conta de documentos. Os ficheiros são renomeados no local onde estão, pelo que não existe localização de saída.
+- **Ficheiro ou diretório de entrada** — um ficheiro, ou uma pasta cujos ficheiros são verificados um a um, incluindo os das respetivas subpastas, numa conta de documentos. Os ficheiros são renomeados no local onde estão, pelo que não existe localização de saída.
 
 ## Como funciona
 

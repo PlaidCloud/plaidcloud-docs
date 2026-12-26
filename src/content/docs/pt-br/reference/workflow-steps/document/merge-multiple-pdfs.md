@@ -17,7 +17,7 @@ Une os PDFs de uma pasta em um único PDF. Ao contrário de [Concatenate files](
 
 - Os PDFs são mesclados na ordem do caminho, com os números tomados pelo valor (`page2.pdf` vem antes de `page10.pdf`), portanto numere-os para controlar a ordem. Cada um mantém suas próprias páginas em ordem.
 - Somente arquivos com nome `.pdf` são mesclados. Qualquer outra coisa na pasta fica de fora, e um arquivo compactado na pasta não é aberto.
-- Os arquivos em subpastas são incluídos quando a conta de documentos os lista: as contas S3, Wasabi e Google Cloud Storage listam toda a árvore de pastas, enquanto as contas OneDrive, SFTP e Azure listam apenas o nível superior.
+- Os PDFs em subpastas são incluídos. Quando o arquivo mesclado é gravado na pasta de entrada, o de uma execução anterior fica de fora da próxima mesclagem.
 - No máximo 100 PDFs são mesclados; mais que isso faz a etapa falhar.
 
 ## Saída

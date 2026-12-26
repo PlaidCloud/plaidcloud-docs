@@ -21,6 +21,7 @@ Un JPEG de 500 × 500 recortado desde el centro del origen. En el caso de una ca
 
 - El recorte se toma desde el centro de la imagen; no busca un rostro, así que encuadre las fotos de origen con el sujeto centrado.
 - Un archivo que no se puede leer como imagen se copia a la salida sin cambios en lugar de hacer que el paso falle.
+- Los archivos de las subcarpetas se incluyen. Cuando varios comparten un nombre, el paso trabaja con el más cercano al nivel superior de la carpeta, y su advertencia nombra hasta cinco de los demás. Los archivos que ya están en la carpeta de destino de los resultados se omiten cuando esa carpeta está dentro de la carpeta de entrada.
 - Si la ruta de entrada no existe o no contiene archivos, el paso termina con una advertencia que indica la ruta y no procesa nada, y el flujo de trabajo continúa.
 - La ruta de salida no puede ser la ruta de entrada.
 

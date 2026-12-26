@@ -23,7 +23,7 @@ Eine komprimierte PDF am Ausgabepfad. Bei einem Ordner wird jede PDF unterhalb d
 
 ## Hinweise
 
-- Der Ausgabepfad darf nicht der Eingabepfad sein, sodass die Quelle nie überschrieben wird.
+- Der Ausgabepfad darf nicht der Eingabepfad sein, sodass die Quelle nie überschrieben wird. Dateien, die sich bereits im Ordner für die Ergebnisse befinden, werden ausgelassen, wenn dieser Ordner innerhalb des Eingabeordners liegt.
 - Wenn der Eingabepfad nicht existiert oder keine Dateien enthält, wird der Schritt mit einer Warnung beendet, die den Pfad nennt, und verarbeitet nichts; der Workflow wird fortgesetzt.
 - Eine PDF, die sich nicht komprimieren lässt, lässt den Schritt fehlschlagen, unter Nennung der Datei und des Grundes.
 

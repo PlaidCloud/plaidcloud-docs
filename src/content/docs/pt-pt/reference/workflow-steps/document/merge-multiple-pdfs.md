@@ -17,7 +17,7 @@ Junta os PDF de uma pasta num único PDF. Ao contrário de [Concatenar ficheiros
 
 - Os PDF são combinados pela ordem do respetivo caminho, com os números considerados pelo valor — `page2.pdf` vem antes de `page10.pdf` — pelo que deve numerá-los para controlar a ordem. Cada um mantém as suas próprias páginas pela mesma ordem.
 - Apenas os ficheiros com o nome `.pdf` são combinados. Tudo o resto na pasta é excluído, e um arquivo na pasta não é aberto.
-- Os ficheiros em subpastas são incluídos quando a conta de documentos os lista: as contas S3, Wasabi e Google Cloud Storage listam toda a árvore de pastas, enquanto as contas OneDrive, SFTP e Azure listam apenas o nível superior.
+- Os PDF em subpastas são incluídos. Quando o ficheiro combinado é escrito na pasta de entrada, o de uma execução anterior é excluído da combinação seguinte.
 - São combinados no máximo 100 PDF; um número superior faz o passo falhar.
 
 ## Saída
