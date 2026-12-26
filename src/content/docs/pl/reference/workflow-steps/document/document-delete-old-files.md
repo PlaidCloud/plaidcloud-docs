@@ -1,6 +1,6 @@
 ---
 title: Delete Old Files (krok)
-description: Usuń pliki na koncie dokumentów starsze lub nowsze niż wybrany wiek, z listą podglądową przed usunięciem czegokolwiek.
+description: Usuń pliki na koncie dokumentów starsze lub nowsze niż wybrany wiek, z podglądem plików przed usunięciem czegokolwiek.
 sidebar:
   order: 23
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/document/document-delete-old-files.md
@@ -16,20 +16,22 @@ Usuwa pliki na koncie dokumentów na podstawie wieku. Użyj go, aby folder ekspo
 
 ### Pliki do usunięcia
 
-- **Ścieżka pliku** — konto dokumentów i folder, w którym krok działa.
-- **Wiek** — liczba oraz jednostka: minuty, godziny, dni, miesiące lub lata.
-- **Przed lub po** — usuń pliki zmodyfikowane ostatnio **przed** datą graniczną (zwykły kierunek czyszczenia) lub **po** niej.
+- **Plik źródłowy** — konto dokumentów i folder, w którym krok działa. **Użyj wyszukiwania** ogranicza krok do plików, których nazwy pasują do wpisanego tekstu. Aby usunąć to ograniczenie, opróżnij pole tekstowe: wyczyszczenie **Użyj wyszukiwania** ukrywa je, ale krok nadal kieruje się nazwą.
+- **Zmodyfikowano** — **Przed** usuwa pliki zmodyfikowane ostatnio przed datą graniczną (zwykły kierunek czyszczenia), a **Po** usuwa te zmodyfikowane od tej daty. Data graniczna to podana liczba jednostek wstecz: **Minuty**, **Godziny**, **Dni**, **Miesiące** lub **Lata**. Miesiąc liczy się jako 4 tygodnie, a rok jako 52 tygodnie.
 - **Rekurencyjnie** — domyślnie wyłączone. Włącz, aby objąć podfoldery.
-- **Tabela wyników testu** — tabela, do której przycisk **Testuj** w edytorze kroku zapisuje
-  podgląd pasujących plików.
+- **Podgląd** — wyświetla pliki, które pasują w tej chwili, każdy z czasem **Ostatnia modyfikacja** i **Ścieżka pliku**. Niczego nie usuwa.
 
-<Aside type="caution" title="Podgląd przez Testuj, a nie przez uruchomienie kroku">
-  Podgląd pochodzi z przycisku **Testuj** podczas edycji kroku.
-  Uruchomienie kroku w przepływie pracy zawsze usuwa pliki — nie ma trybu próbnego,
-  a tabela wyników testu nie zmienia tego zachowania. Usunięcia nie można cofnąć,
-  a błędna ścieżka przy włączonej opcji **Rekurencyjnie** sięga dalej, niż się spodziewasz, więc sprawdź
-  podgląd, zanim ustawisz harmonogram.
+<Aside type="caution" title="Użyj podglądu przed uruchomieniem kroku">
+  Uruchomienie kroku zawsze usuwa pliki: nie ma on trybu próbnego, a usunięcia nie można cofnąć. Błędna ścieżka przy włączonej opcji **Rekurencyjnie** sięga dalej, niż się spodziewasz, więc sprawdź **Podgląd**, zanim ustawisz harmonogram kroku. **Podgląd** używa ścieżki i nazwy dokładnie we wpisanej postaci i nie podstawia zmiennych.
 </Aside>
+
+## Czego krok nie rusza
+
+- Folderów. Usuwane są tylko pliki.
+- Całego konta. Przy włączonej opcji **Rekurencyjnie** najwyższy poziom konta dokumentów jest odrzucany, chyba że krok filtruje po nazwie, więc zmienna ścieżki, która okaże się pusta, nie może wyczyścić wszystkiego.
+- Pliku, dla którego konto nie podaje czasu ostatniej modyfikacji.
+- Pliku, którego ścieżka może oznaczać także inny plik. Na przykład gdy pliki w folderze Google Drive mają tę samą nazwę, żaden z nich nie jest usuwany.
+- Na koncie SFTP: plików w folderze, do którego ten folder jedynie prowadzi dowiązaniem.
 
 ## Powiązane
 

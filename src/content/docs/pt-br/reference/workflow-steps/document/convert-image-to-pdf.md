@@ -27,6 +27,7 @@ Um PDF por arquivo de entrada. No caso de uma pasta, o PDF de cada arquivo é gr
 
 ## Observações
 
+- Os arquivos em subpastas são incluídos. Quando vários têm o mesmo nome, a etapa trabalha com o que está mais próximo do topo da pasta, e o aviso dela cita até cinco dos outros. Os arquivos que já estão na pasta de destino dos resultados ficam de fora quando essa pasta está dentro da pasta de entrada.
 - Se o caminho de entrada não existir ou não tiver arquivos, a etapa termina com um aviso que informa o caminho e não processa nada, e o fluxo de trabalho continua.
 - O destino não pode ser o caminho de entrada.
 

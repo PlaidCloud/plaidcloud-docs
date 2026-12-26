@@ -1,6 +1,6 @@
 ---
 title: Delete Old Files
-description: Elimine los archivos de una cuenta de documentos que sean más antiguos o más recientes que una antigüedad elegida, con un listado de prueba antes de quitar nada.
+description: Elimine los archivos de una cuenta de documentos que sean más antiguos o más recientes que una antigüedad elegida, con una vista previa de los archivos antes de quitar nada.
 sidebar:
   order: 23
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/document/document-delete-old-files.md
@@ -16,20 +16,22 @@ Elimina archivos de una cuenta de documentos según su antigüedad. Úselo para 
 
 ### Archivos que eliminar
 
-- **Ruta del archivo**: la cuenta de documentos y la carpeta en las que se trabaja.
-- **Antigüedad**: un número más una unidad: minutos, horas, días, meses o años.
-- **Antes o después**: elimina los archivos modificados por última vez **antes** de la fecha límite (el sentido habitual de limpieza) o **después** de ella.
+- **Archivo de origen**: la cuenta de documentos y la carpeta en las que se trabaja. **Usar búsqueda** limita el paso a los archivos cuyos nombres coinciden con su texto. Para quitar ese límite, vacíe el cuadro de texto: al desmarcar **Usar búsqueda** el cuadro se oculta, pero el paso sigue guiándose por el nombre.
+- **Modificado**: **Antes de** elimina los archivos modificados por última vez antes de la fecha límite, el sentido habitual de limpieza, y **Después de** elimina los modificados desde entonces. La fecha límite es un número de **Minutos**, **Horas**, **Días**, **Meses** o **Años** atrás. Un mes cuenta como 4 semanas y un año como 52 semanas.
 - **Recursivo**: desactivado de forma predeterminada. Actívelo para incluir las subcarpetas.
-- **Tabla de resultados de la prueba**: la tabla en la que el botón **Probar** del editor del paso escribe
-  su vista previa de los archivos coincidentes.
+- **Vista previa**: lista los archivos que coinciden en este momento, cada uno con su hora de **Última modificación** y su **Ruta del archivo**. No elimina nada.
 
-<Aside type="caution" title="Vista previa con Probar, no ejecutando el paso">
-  La vista previa procede del botón **Probar** mientras edita el paso.
-  Ejecutar el paso en un flujo de trabajo siempre elimina: no hay modo de prueba
-  y la tabla de resultados de la prueba no lo desvía. La eliminación no es reversible,
-  y una ruta incorrecta con **Recursivo** activado llega más lejos de lo que cabe esperar, así que revise la
-  vista previa antes de programar el paso.
+<Aside type="caution" title="Use Vista previa antes de ejecutar el paso">
+  Ejecutar el paso siempre elimina: no hay modo de prueba y la eliminación no es reversible. Una ruta incorrecta con **Recursivo** activado llega más lejos de lo que cabe esperar, así que revise la **Vista previa** antes de programar el paso. La **Vista previa** usa la ruta y el nombre tal como los escribió, y no sustituye las variables.
 </Aside>
+
+## Lo que el paso deja intacto
+
+- Las carpetas. Solo se eliminan archivos.
+- La cuenta completa. Con **Recursivo** activado, el nivel superior de una cuenta de documentos se rechaza a menos que el paso filtre por nombre, de modo que una variable de ruta que resulte vacía no pueda borrarlo todo.
+- Un archivo del que la cuenta no indica la hora de última modificación.
+- Un archivo cuya ruta también podría referirse a otro archivo. Por ejemplo, cuando varios archivos de una carpeta de Google Drive comparten un nombre, no se elimina ninguno.
+- En una cuenta SFTP, los archivos de una carpeta a la que esta solo apunta mediante un enlace.
 
 ## Relacionado
 

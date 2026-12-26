@@ -17,7 +17,7 @@ Fügt die PDFs in einem Ordner zu einem einzigen PDF zusammen. Anders als [Conca
 
 - Die PDFs werden in der Reihenfolge ihres Pfads zusammengeführt, wobei Zahlen nach ihrem Wert behandelt werden – `page2.pdf` steht vor `page10.pdf` –, nummerieren Sie sie also, um die Reihenfolge zu steuern. Jedes behält seine eigenen Seiten in ihrer Reihenfolge.
 - Nur Dateien mit der Endung `.pdf` werden zusammengeführt. Alles andere im Ordner bleibt außen vor, und ein Archiv im Ordner wird nicht geöffnet.
-- Dateien in Unterordnern werden einbezogen, soweit das Dokumentenkonto sie auflistet: Konten für S3, Wasabi und Google Cloud Storage listen den gesamten Ordnerbaum auf, während OneDrive-, SFTP- und Azure-Konten nur die oberste Ebene auflisten.
+- PDFs in Unterordnern werden einbezogen. Wird die zusammengeführte Datei in den Eingabeordner geschrieben, wird die aus einer früheren Ausführung bei der nächsten Zusammenführung ausgelassen.
 - Es werden höchstens 100 PDFs zusammengeführt; bei mehr schlägt der Schritt fehl.
 
 ## Ausgabe

@@ -10,7 +10,7 @@ Lê o que um arquivo realmente contém e, quando isso contradiz a extensão, ren
 
 ## Entradas
 
-- **Arquivo ou diretório de entrada** — um arquivo, ou uma pasta cujos arquivos são verificados um a um, em uma conta de documentos. Os arquivos são renomeados onde estão, portanto não há local de saída.
+- **Arquivo ou diretório de entrada** — um arquivo, ou uma pasta cujos arquivos são verificados um a um, inclusive os das subpastas, em uma conta de documentos. Os arquivos são renomeados onde estão, portanto não há local de saída.
 
 ## Como funciona
 

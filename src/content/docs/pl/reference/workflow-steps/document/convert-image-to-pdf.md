@@ -27,6 +27,7 @@ Jeden plik PDF na plik wejściowy. W przypadku folderu plik PDF każdego pliku j
 
 ## Uwagi
 
+- Pliki w podfolderach są uwzględniane. Gdy kilka ma tę samą nazwę, krok przetwarza ten, który leży najbliżej szczytu folderu, a jego ostrzeżenie wymienia do pięciu pozostałych. Pliki znajdujące się już w folderze, do którego trafiają wyniki, są pomijane, gdy ten folder leży wewnątrz folderu wejściowego.
 - Jeśli ścieżka wejściowa nie istnieje lub nie zawiera plików, krok kończy się ostrzeżeniem wskazującym ścieżkę, nic nie przetwarza, a przepływ pracy jest kontynuowany.
 - Miejsce docelowe nie może być ścieżką wejściową.
 

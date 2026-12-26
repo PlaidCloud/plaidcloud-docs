@@ -17,7 +17,7 @@ Réunit les PDF d'un dossier en un seul PDF. Contrairement à [Concatenate files
 
 - Les PDF sont fusionnés dans l'ordre de leur chemin, les nombres étant pris selon leur valeur (`page2.pdf` précède `page10.pdf`) ; numérotez-les donc pour contrôler l'ordre. Chacun conserve ses propres pages dans l'ordre.
 - Seuls les fichiers nommés `.pdf` sont fusionnés. Tout le reste du dossier est ignoré, et une archive présente dans le dossier n'est pas ouverte.
-- Les fichiers des sous-dossiers sont inclus lorsque le compte de documents les liste : les comptes S3, Wasabi et Google Cloud Storage listent toute l'arborescence du dossier, tandis que les comptes OneDrive, SFTP et Azure ne listent que le premier niveau.
+- Les PDF des sous-dossiers sont inclus. Lorsque le fichier fusionné est écrit dans le dossier d'entrée, celui d'une exécution précédente est écarté de la fusion suivante.
 - 100 PDF au maximum sont fusionnés ; au-delà, l'étape échoue.
 
 ## Sortie

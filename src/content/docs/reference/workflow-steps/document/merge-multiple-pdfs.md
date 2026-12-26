@@ -16,7 +16,7 @@ Joins the PDFs in a folder into a single PDF. Unlike [Concatenate files](/refere
 
 - The PDFs are merged in order of their path, with numbers taken by value — `page2.pdf` comes before `page10.pdf` — so number them to control the order. Each keeps its own pages in order.
 - Only files named `.pdf` are merged. Anything else in the folder is left out, and an archive in the folder is not opened.
-- Files in subfolders are included where the document account lists them: S3, Wasabi and Google Cloud Storage accounts list the whole folder tree, while OneDrive, SFTP and Azure accounts list the top level only.
+- PDFs in subfolders are included. When the merged file is written into the input folder, the one from an earlier run is left out of the next merge.
 - At most 100 PDFs are merged; more fails the step.
 
 ## Output

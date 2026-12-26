@@ -25,6 +25,7 @@ Fonctionne sur des fichiers texte UTF-8 (TXT, CSV, JSON, XML, HTML, RML) de tout
 - La correspondance est exacte et sensible à la casse, et chaque occurrence est remplacée.
 - Une ligne dont le texte d'origine est vide est ignorée.
 - Pour un dossier, chaque fichier est écrit dans un dossier portant le nom de la destination, sans son extension, sous le nom propre du fichier.
+- Les fichiers des sous-dossiers sont inclus. Lorsque plusieurs portent le même nom, l'étape traite celui qui est le plus proche de la racine du dossier, et son avertissement en nomme jusqu'à cinq autres. Les fichiers déjà présents dans le dossier qui reçoit les résultats sont écartés lorsque ce dossier se trouve à l'intérieur du dossier d'entrée.
 - Si le chemin d'entrée n'existe pas ou ne contient aucun fichier, l'étape se termine par un avertissement indiquant le chemin, ne traite rien, et le workflow continue.
 
 ## Exemples

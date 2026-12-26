@@ -23,7 +23,7 @@ Un PDF comprimido en la ruta de salida. En el caso de una carpeta, cada PDF se e
 
 ## Notas
 
-- La ruta de salida no puede ser la ruta de entrada, de modo que el origen nunca se sobrescribe.
+- La ruta de salida no puede ser la ruta de entrada, de modo que el origen nunca se sobrescribe. Los archivos que ya están en la carpeta de destino de los resultados se omiten cuando esa carpeta está dentro de la carpeta de entrada.
 - Si la ruta de entrada no existe o no contiene archivos, el paso termina con una advertencia que indica la ruta y no procesa nada, y el flujo de trabajo continúa.
 - Un PDF que no se puede comprimir hace que el paso falle, indicando el archivo y el motivo.
 

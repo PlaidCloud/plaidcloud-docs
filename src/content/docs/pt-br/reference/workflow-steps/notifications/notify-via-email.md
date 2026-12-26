@@ -49,7 +49,7 @@ Além disso, é permitido usar código HTML padrão no corpo para personalizar a
 ### Anexos
 
 
-Anexar arquivos a e-mails é muito simples. Selecione um arquivo ou uma pasta do Document para anexar. Se uma pasta for selecionada, o conteúdo da pasta será anexado como arquivos individuais. A substituição de variáveis funciona com os caminhos, para dar mais controle sobre os anexos ao enviar e-mails personalizados.
+Anexar arquivos a e-mails é muito simples. Selecione um arquivo ou uma pasta do Document para anexar. Se uma pasta for selecionada, cada arquivo dela e das subpastas é anexado como um arquivo individual. A substituição de variáveis funciona com os caminhos, para dar mais controle sobre os anexos ao enviar e-mails personalizados.
 
 
 

@@ -9,7 +9,7 @@ Reads what a file actually contains and, where that contradicts its extension, r
 
 ## Inputs
 
-- **Input File or Directory** — a file, or a folder whose files are each checked, in a document account. Files are renamed where they are, so there is no output location.
+- **Input File or Directory** — a file, or a folder whose files are each checked, those in its subfolders included, in a document account. Files are renamed where they are, so there is no output location.
 
 ## How It Works
 

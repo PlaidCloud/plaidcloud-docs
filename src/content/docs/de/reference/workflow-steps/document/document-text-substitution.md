@@ -25,6 +25,7 @@ Funktioniert mit UTF-8-Textdateien (TXT, CSV, JSON, XML, HTML, RML) beliebiger G
 - Der Abgleich ist exakt und unterscheidet Groß- und Kleinschreibung; jedes Vorkommen wird ersetzt.
 - Eine Zeile mit leerem Originaltext wird ignoriert.
 - Bei einem Ordner wird jede Datei unter ihrem eigenen Namen in einen Ordner geschrieben, der nach dem Ziel benannt ist, ohne dessen Erweiterung.
+- Dateien in Unterordnern werden einbezogen. Tragen mehrere denselben Namen, bearbeitet der Schritt diejenige, die der obersten Ebene des Ordners am nächsten liegt, und seine Warnung nennt bis zu fünf der anderen. Dateien, die sich bereits im Ordner für die Ergebnisse befinden, werden ausgelassen, wenn dieser Ordner innerhalb des Eingabeordners liegt.
 - Wenn der Eingabepfad nicht existiert oder keine Dateien enthält, endet der Schritt mit einer Warnung, die den Pfad nennt, verarbeitet nichts, und der Workflow läuft weiter.
 
 ## Beispiele

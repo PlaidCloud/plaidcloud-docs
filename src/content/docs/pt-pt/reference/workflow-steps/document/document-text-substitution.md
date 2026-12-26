@@ -25,6 +25,7 @@ Funciona com ficheiros de texto UTF-8 (TXT, CSV, JSON, XML, HTML, RML) de qualqu
 - A correspondência é exata e distingue maiúsculas de minúsculas, e todas as ocorrências são substituídas.
 - Uma linha cujo texto original esteja vazio é ignorada.
 - No caso de uma pasta, cada ficheiro é escrito numa pasta com o nome do destino, sem a extensão, com o nome do próprio ficheiro.
+- Os ficheiros em subpastas são incluídos. Quando vários têm o mesmo nome, o passo trabalha com o que está mais próximo do topo da pasta, e o respetivo aviso indica até cinco dos restantes. Os ficheiros que já estejam na pasta para onde vão os resultados são excluídos quando essa pasta está dentro da pasta de entrada.
 - Se o caminho de entrada não existir ou não tiver ficheiros, o passo termina com um aviso que indica o caminho e não processa nada, e o fluxo de trabalho continua.
 
 ## Exemplos
