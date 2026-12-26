@@ -33,13 +33,13 @@ pn.Row(region, chat).servable()
 - `app_view` is optional: a dict, or a function that returns one, saying what the viewer is looking at. See [Tell Weave What the Viewer Sees](#tell-weave-what-the-viewer-sees).
 - `title`, when you set it, is a header above the conversation. There is none by default.
 - `inline=True` makes the box fill its container. Without it the box is 420 pixels wide and 600 tall.
-- `widgets` replaces the box's input row. An app that passes its own `widgets` gets no model picker, whatever the app's settings allow, though an answer still shows a notice. See [Premium Models](#premium-models).
+- `widgets` replaces the box's input row. An app that passes its own `widgets` gets no model picker, whatever the app's settings allow. See [Premium Models](#premium-models).
 
 Create the chat once per page, in the app script. A second `WeaveChat` on the same page is a second chat box on one app.
 
 ## Add the Chat to a Dash App
 
-The chat box is `weave_chat`, in the `plaidcloud_dash_weave` module of the Dash base image (version 0.3.8 or later; the model picker and the copy button need 0.3.9 or later, which carries Dash 3.4 or later; the box hiding itself where Weave is off needs 0.3.10, and the send button staying at the bottom right needs 0.3.11). Call it once, when the app's module is imported: it registers Dash callbacks, so a second call with the same id would duplicate them.
+The chat box is `weave_chat`, in the `plaidcloud_dash_weave` module of the Dash base image (version 0.3.8 or later; the model picker and the copy button need 0.3.9 or later, which carries Dash 3.4 or later; the box hiding itself where Weave is off needs 0.3.10, and the send button staying at the bottom right needs 0.3.11). An app that pins Dash below 3.4 in its own requirements has no copy button; remove the pin. Call it once, when the app's module is imported: it registers Dash callbacks, so a second call with the same id would duplicate them.
 
 ```python
 from dash import Dash, dcc, html
@@ -146,7 +146,7 @@ Premium use in an app counts against the workspace's premium budget, set in [AI 
 
 Anyone signed in who is a member of the app's project can ask Weave in it. A visitor to a public app who isn't signed in can't. The chat greets them with the app's purpose and its starter prompts.
 
-The chat looks like a plain chat panel. A viewer's questions are a gray bubble on the right, and Weave's answers run the full width. The box where the viewer types has the send arrow inside it at the bottom right, and the starter prompts sit above it as pills. A Panel app that passes its own `widgets` keeps Panel's own input row.
+On the new base image (Panel 0.11.7 or later, Dash 0.3.9 or later), the chat looks like a plain chat panel. A viewer's questions are a gray bubble on the right, and Weave's answers run the full width. The box where the viewer types has the send arrow inside it at the bottom right, and the starter prompts sit above it as pills. A Panel app that passes its own `widgets` keeps Panel's own input row.
 
 The chat's own buttons and messages, quoted on this page, are in English. The exception is a Panel app, where they are in German or French when the viewer's browser language, or `?lang=de` or `?lang=fr` on the page URL, asks for it. A Dash app's chat is always in English.
 

@@ -34,13 +34,13 @@ pn.Row(region, chat).servable()
 - `app_view` es opcional: un diccionario, o una función que devuelve uno, que indica lo que está viendo el espectador. Consulte [Indicar a Weave lo que ve el espectador](#indicar-a-weave-lo-que-ve-el-espectador).
 - `title`, si lo establece, es un encabezado sobre la conversación. No hay ninguno de forma predeterminada.
 - `inline=True` hace que el cuadro ocupe todo su contenedor. Sin él, el cuadro mide 420 píxeles de ancho y 600 de alto.
-- `widgets` reemplaza la fila de entrada del cuadro. Una aplicación que pasa sus propios `widgets` no tiene selector de modelo, sea cual sea lo que permita la configuración de la aplicación, aunque una respuesta sigue mostrando un aviso. Consulte [Modelos premium](#modelos-premium).
+- `widgets` reemplaza la fila de entrada del cuadro. Una aplicación que pasa sus propios `widgets` no tiene selector de modelo, sea cual sea lo que permita la configuración de la aplicación. Consulte [Modelos premium](#modelos-premium).
 
 Cree el chat una sola vez por página, en el script de la aplicación. Un segundo `WeaveChat` en la misma página es un segundo cuadro de chat en una misma aplicación.
 
 ## Agregar el chat a una aplicación de Dash
 
-El cuadro de chat es `weave_chat`, del módulo `plaidcloud_dash_weave` de la imagen base de Dash (versión 0.3.8 o posterior; el selector de modelo y el botón de copia necesitan la 0.3.9 o posterior, que incluye Dash 3.4 o posterior; que el cuadro se oculte por sí mismo donde Weave está desactivado necesita la 0.3.10, y que el botón de envío permanezca abajo a la derecha necesita la 0.3.11). Llámelo una sola vez, cuando se importe el módulo de la aplicación: registra callbacks de Dash, por lo que una segunda llamada con el mismo id los duplicaría.
+El cuadro de chat es `weave_chat`, del módulo `plaidcloud_dash_weave` de la imagen base de Dash (versión 0.3.8 o posterior; el selector de modelo y el botón de copia necesitan la 0.3.9 o posterior, que incluye Dash 3.4 o posterior; que el cuadro se oculte por sí mismo donde Weave está desactivado necesita la 0.3.10, y que el botón de envío permanezca abajo a la derecha necesita la 0.3.11). Una aplicación que fija Dash por debajo de la 3.4 en sus propios requisitos no tiene botón de copia; quite esa fijación. Llámelo una sola vez, cuando se importe el módulo de la aplicación: registra callbacks de Dash, por lo que una segunda llamada con el mismo id los duplicaría.
 
 ```python
 from dash import Dash, dcc, html
@@ -147,7 +147,7 @@ El uso premium en una aplicación cuenta para el presupuesto premium del espacio
 
 Cualquier persona con sesión iniciada que sea miembro del proyecto de la aplicación puede preguntar a Weave en ella. Un visitante de una aplicación pública que no ha iniciado sesión no puede. El chat la recibe con la finalidad de la aplicación y sus mensajes iniciales.
 
-El chat tiene el aspecto de un panel de chat sencillo. Las preguntas del espectador aparecen en una burbuja gris a la derecha, y las respuestas de Weave ocupan todo el ancho. El cuadro donde escribe el espectador tiene la flecha de envío dentro, abajo a la derecha, y las preguntas iniciales aparecen sobre él como píldoras. Una aplicación de Panel que pasa sus propios `widgets` conserva la fila de entrada propia de Panel.
+Con la nueva imagen base (Panel 0.11.7 o posterior, Dash 0.3.9 o posterior), el chat tiene el aspecto de un panel de chat sencillo. Las preguntas del espectador aparecen en una burbuja gris a la derecha, y las respuestas de Weave ocupan todo el ancho. El cuadro donde escribe el espectador tiene la flecha de envío dentro, abajo a la derecha, y las preguntas iniciales aparecen sobre él como píldoras. Una aplicación de Panel que pasa sus propios `widgets` conserva la fila de entrada propia de Panel.
 
 Los botones y mensajes propios del chat, citados en esta página, están en inglés. La excepción es una aplicación de Panel, donde aparecen en alemán o en francés cuando lo pide el idioma del navegador del espectador, o `?lang=de` o `?lang=fr` en la URL de la página. El chat de una aplicación de Dash siempre está en inglés.
 

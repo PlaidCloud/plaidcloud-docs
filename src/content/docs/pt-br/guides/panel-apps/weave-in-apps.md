@@ -34,13 +34,13 @@ pn.Row(region, chat).servable()
 - `app_view` é opcional: um dict, ou uma função que retorna um, dizendo o que o visualizador está vendo. Consulte [Informe ao Weave o que o visualizador vê](#informe-ao-weave-o-que-o-visualizador-vê).
 - `title`, quando você o define, é um cabeçalho acima da conversa. Não há nenhum por padrão.
 - `inline=True` faz a caixa preencher o contêiner dela. Sem isso, a caixa tem 420 pixels de largura e 600 de altura.
-- `widgets` substitui a linha de entrada da caixa. Um aplicativo que passa os próprios `widgets` não tem seletor de modelo, seja o que for que as configurações do aplicativo permitam, embora uma resposta ainda mostre um aviso. Consulte [Modelos premium](#modelos-premium).
+- `widgets` substitui a linha de entrada da caixa. Um aplicativo que passa os próprios `widgets` não tem seletor de modelo, seja o que for que as configurações do aplicativo permitam. Consulte [Modelos premium](#modelos-premium).
 
 Crie o chat uma vez por página, no script do aplicativo. Um segundo `WeaveChat` na mesma página é uma segunda caixa de chat em um único aplicativo.
 
 ## Adicionar o chat a um aplicativo Dash
 
-A caixa de chat é `weave_chat`, no módulo `plaidcloud_dash_weave` da imagem base do Dash (versão 0.3.8 ou posterior; o seletor de modelo e o botão de cópia exigem a 0.3.9 ou posterior, que traz o Dash 3.4 ou posterior; a caixa que se oculta sozinha onde o Weave está desativado exige a 0.3.10, e o botão de envio que permanece na parte inferior direita exige a 0.3.11). Chame-a uma vez, quando o módulo do aplicativo for importado: ela registra callbacks do Dash, portanto uma segunda chamada com o mesmo id os duplicaria.
+A caixa de chat é `weave_chat`, no módulo `plaidcloud_dash_weave` da imagem base do Dash (versão 0.3.8 ou posterior; o seletor de modelo e o botão de cópia exigem a 0.3.9 ou posterior, que traz o Dash 3.4 ou posterior; a caixa que se oculta sozinha onde o Weave está desativado exige a 0.3.10, e o botão de envio que permanece na parte inferior direita exige a 0.3.11). Um aplicativo que fixa o Dash abaixo da 3.4 nos próprios requisitos não tem botão de cópia; remova a fixação. Chame-a uma vez, quando o módulo do aplicativo for importado: ela registra callbacks do Dash, portanto uma segunda chamada com o mesmo id os duplicaria.
 
 ```python
 from dash import Dash, dcc, html
@@ -147,7 +147,7 @@ O uso premium em um aplicativo conta para o orçamento premium do espaço de tra
 
 Qualquer pessoa conectada que seja membro do projeto do aplicativo pode perguntar ao Weave nele. Um visitante de um aplicativo público que não esteja conectado não pode. O chat os recebe com a finalidade do aplicativo e os prompts iniciais dele.
 
-O chat tem a aparência de um painel de chat simples. As perguntas do visualizador aparecem em um balão cinza à direita, e as respostas do Weave ocupam toda a largura. A caixa em que o visualizador digita tem a seta de envio dentro dela, na parte inferior direita, e os prompts iniciais ficam acima dela como pílulas. Um aplicativo Panel que passa os próprios `widgets` mantém a linha de entrada do próprio Panel.
+Com a nova imagem base (Panel 0.11.7 ou posterior, Dash 0.3.9 ou posterior), o chat tem a aparência de um painel de chat simples. As perguntas do visualizador aparecem em um balão cinza à direita, e as respostas do Weave ocupam toda a largura. A caixa em que o visualizador digita tem a seta de envio dentro dela, na parte inferior direita, e os prompts iniciais ficam acima dela como pílulas. Um aplicativo Panel que passa os próprios `widgets` mantém a linha de entrada do próprio Panel.
 
 Os botões e as mensagens do próprio chat, citados nesta página, estão em inglês. A exceção é um aplicativo Panel, em que ficam em alemão ou francês quando o idioma do navegador do visualizador, ou `?lang=de` ou `?lang=fr` na URL da página, o pede. O chat de um aplicativo Dash está sempre em inglês.
 
