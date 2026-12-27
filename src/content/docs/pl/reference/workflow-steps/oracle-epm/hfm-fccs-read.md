@@ -43,6 +43,8 @@ Zbuduj wycinek z wymiarów FCCS. Na obsługiwanych instancjach listy członków 
 
 Nieustawiony opcjonalny wymiar nie stosuje filtra na tej osi (używany jest domyślny członek FCCS).
 
+Pole **Aplikacja** może wskazywać zmienną uruchomienia w nawiasach klamrowych, na przykład `{fiscal_period}`; krok używa wartości tej zmiennej podczas uruchomienia. Element wymiaru lub znacznik „na dzień” mogą to samo, gdy konfigurację kroku ustawiono przez REST lub MCP; listy wymiarów w formularzu oferują tylko wykryte elementy. Nawiasy klamrowe, które nie wskazują żadnej ze zmiennych uruchomienia, są wysyłane tak, jak zapisano.
+
 ### Ogranicz cel
 
 Domyślnie wyłączone — każde uruchomienie ładuje wycinek ad hoc, który nadpisuje tabelę docelową.

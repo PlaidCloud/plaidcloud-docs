@@ -22,6 +22,8 @@ Najpierw wybierz Projekt zawierający przepływ pracy do skopiowania z listy roz
 
 Następnie wybierz konkretny przepływ pracy do skopiowania z listy rozwijanej **Przepływ pracy**.
 
+Jeśli wybrany przepływ pracy został w międzyczasie usunięty, formularz oznacza go, wyświetla komunikat *Ten przepływ pracy już nie istnieje. Wybierz inny.* i nie zapisuje zmian, dopóki nie wybierzesz innego.
+
 
 
 Następnie wpisz nazwę nowego przepływu pracy w polu **Nowy przepływ pracy**. Pamiętaj: nazwa powinna być unikatowa w obrębie Projektu.
