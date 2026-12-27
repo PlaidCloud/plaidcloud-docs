@@ -116,6 +116,12 @@ Zbiór danych bez powiązania staje się krokiem importu bez danych, a raport z 
 
 Prześlij plik pod tę ścieżkę i uruchom przepływ pracy. Dopóki pliku nie ma, krok importu kończy się z ostrzeżeniem i tworzy pustą tabelę, a przepływ pracy jest kontynuowany. Raport wymienia każdą ścieżkę w sekcji **Pliki źródłowe do przesłania**.
 
+### Pliki seed
+
+Pliki `seeds/*.csv` projektu SQL są odczytywane z archiwum projektu i udostępniane jako zbiory danych seed. Każda kolumna otrzymuje typ, do którego pasują jej wartości: boolean, bigint, numeric, date lub timestamp, a w przeciwnym razie tekst. Wartości z zerem na początku, takie jak kody pocztowe, pozostają tekstem. Seed, który nie jest poprawnym UTF-8, pozostaje niepowiązany z ostrzeżeniem, a seed przekraczający limit rozmiaru nie jest odczytywany; zaimportuj go z pliku. Seed z więcej niż 10 000 wierszy również pozostaje niepowiązany z ostrzeżeniem.
+
+Ponowna konwersja do `document_account_path`, który już zawiera plik seed, jest odrzucana, a istniejący plik nigdy nie jest nadpisywany. Usuń plik lub skonwertuj do innej ścieżki.
+
 ### Wiązanie operacji na tabelach i plikach
 
 Gemy zmieniające tabele lub pliki, takie jak Table Operations (update, delete, drop) i File Operation (copy), działają tylko na danych utworzonych przez konwersję. Aby jeden z nich mógł działać na danych, które już istnieją, powiąż je kluczem w postaci `operation:<pipeline>/<id>`, gdzie `<pipeline>` to nazwa potoku, a `<id>` to identyfikator gema. Raport z konwersji podaje klucz dla każdego takiego gema.

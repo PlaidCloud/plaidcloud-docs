@@ -32,7 +32,7 @@ Verwenden Sie ihn, um einen bestimmten Ausschnitt eines Cubes – eine Reihe von
 - **Verbindung** – eine Oracle-Essbase-Verbindung. Die Bearbeiten-Verknüpfung neben der Auswahl öffnet den Verbindungseditor zum Ansehen oder Bearbeiten.
 - **Anwendung** – die Essbase-Anwendung, die abgefragt wird. Die Auswahl listet die Anwendungen auf, die das Servicekonto der Verbindung sehen kann; legt die Verbindung eine Standardanwendung fest, ist sie vorausgewählt.
 - **Cube (Database)** – der Cube innerhalb der gewählten Anwendung, gegen den abgefragt wird.
-- **MDX** – das MDX-`SELECT`-Statement, das ausgeführt wird. Erstellen Sie es mit der geführten Mitgliederauswahl oder schreiben Sie es direkt (siehe unten).
+- **MDX** – das MDX-`SELECT`-Statement, das ausgeführt wird. Erstellen Sie es mit der geführten Mitgliederauswahl oder schreiben Sie es direkt (siehe unten). Ein Statement mit einer `INSERT`-Klausel wird beim Ausführen des Schritts abgelehnt, weil es in den Cube schreiben würde und eine Wiederholung doppelt schreiben würde; führen Sie hier ein `SELECT` aus und schreiben Sie in Essbase.
 - **Zieltabelle** – die Tabelle, in die das zurückgegebene Raster geschrieben wird.
 
 ## Die Abfrage erstellen

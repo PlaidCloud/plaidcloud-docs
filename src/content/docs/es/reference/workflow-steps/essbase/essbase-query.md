@@ -32,7 +32,7 @@ El paso **Essbase: consultar cubo** ejecuta un `SELECT` de MDX contra un cubo de
 - **Conexión**: una conexión de Oracle Essbase. El acceso directo de edición junto al selector abre el editor de conexiones para verla o editarla.
 - **Aplicación**: la aplicación de Essbase que se consulta. El selector enumera las aplicaciones que puede ver la cuenta de servicio de la conexión; si la conexión define una aplicación predeterminada, aparece preseleccionada.
 - **Cubo (base de datos)**: el cubo de la aplicación elegida contra el que se consulta.
-- **MDX**: la instrucción `SELECT` de MDX que se ejecuta. Créela con la selección guiada de miembros o escríbala directamente (véase más abajo).
+- **MDX**: la instrucción `SELECT` de MDX que se ejecuta. Créela con la selección guiada de miembros o escríbala directamente (véase más abajo). Una instrucción con una cláusula `INSERT` se rechaza cuando se ejecuta el paso, porque escribiría en el cubo y un reintento escribiría dos veces; ejecute aquí un `SELECT` y haga la escritura en Essbase.
 - **Tabla de destino**: la tabla en la que se escribe la cuadrícula devuelta.
 
 ## Creación de la consulta

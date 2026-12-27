@@ -31,7 +31,7 @@ Use it to pull a specific slice of a cube — a set of accounts by period, a sce
 - **Connection** — an Oracle Essbase connection. The edit shortcut beside the picker opens the connection editor for viewing or editing.
 - **Application** — the Essbase application to query. The picker lists the applications the connection's service account can see; if the connection sets a default application, it is pre-selected.
 - **Cube (Database)** — the cube within the chosen application to query against.
-- **MDX** — the MDX `SELECT` statement to run. Build it with the guided member selection, or write it directly (see below).
+- **MDX** — the MDX `SELECT` statement to run. Build it with the guided member selection, or write it directly (see below). A statement with an `INSERT` clause is refused when the step runs, because it would write to the cube and a retry would write twice; run a `SELECT` here and make the write in Essbase.
 - **Target Table** — the table the returned grid is written to.
 
 ## Building the Query

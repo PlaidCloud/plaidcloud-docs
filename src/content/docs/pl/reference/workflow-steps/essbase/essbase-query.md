@@ -32,7 +32,7 @@ Użyj go, aby pobrać konkretny wycinek kostki — zestaw kont według okresów,
 - **Połączenie** — połączenie Oracle Essbase. Skrót edycji obok selektora otwiera edytor połączenia do wyświetlenia lub edycji.
 - **Aplikacja** — aplikacja Essbase, o którą pytasz. Selektor wyświetla aplikacje widoczne dla konta usługi połączenia; jeśli połączenie ustawia aplikację domyślną, jest ona wstępnie wybrana.
 - **Cube (Database)** — kostka w wybranej aplikacji, na której wykonywane jest zapytanie.
-- **MDX** — instrukcja MDX `SELECT` do uruchomienia. Zbuduj ją za pomocą kierowanego wyboru członków lub napisz bezpośrednio (patrz niżej).
+- **MDX** — instrukcja MDX `SELECT` do uruchomienia. Zbuduj ją za pomocą kierowanego wyboru członków lub napisz bezpośrednio (patrz niżej). Instrukcja z klauzulą `INSERT` jest odrzucana podczas uruchomienia kroku, ponieważ zapisywałaby dane w kostce, a ponowienie zapisałoby je dwukrotnie; uruchom tutaj `SELECT`, a zapis wykonaj w Essbase.
 - **Tabela docelowa** — tabela, do której zapisywana jest zwrócona siatka.
 
 ## Budowanie zapytania

@@ -116,6 +116,12 @@ Un conjunto de datos sin vinculación se convierte en un paso de importación qu
 
 Cargue el archivo en esa ruta y ejecute el flujo de trabajo. Hasta que el archivo esté allí, el paso de importación termina con una advertencia y crea una tabla vacía, y el flujo de trabajo continúa. El informe enumera cada ruta en **Archivos de origen que se deben cargar**.
 
+### Archivos semilla
+
+Los archivos `seeds/*.csv` de un proyecto SQL se leen del archivo del proyecto y se preparan como conjuntos de datos semilla. Cada columna toma el tipo que encajan sus valores: booleano, bigint, numérico, fecha o marca de tiempo, y texto en caso contrario. Los valores con un cero inicial, como los códigos postales, siguen siendo texto. Una semilla que no es UTF-8 válido queda sin vincular con una advertencia, y una que supera el límite de tamaño no se lee; impórtela desde un archivo. Una semilla con más de 10 000 filas también queda sin vincular con una advertencia.
+
+Convertir de nuevo en un `document_account_path` que ya contiene el archivo de semilla se rechaza, y el archivo existente nunca se sobrescribe. Quite el archivo o convierta en otra ruta.
+
 ### Vincular operaciones de tablas y archivos
 
 Los gems que modifican tablas o archivos, como Table Operations (update, delete, drop) y File Operation (copy), actúan solo sobre los datos que creó la conversión. Para que uno trabaje con datos que ya existen, vincúlelo con una clave con el formato `operation:<pipeline>/<id>`, donde `<pipeline>` es el nombre del pipeline y `<id>` es el ID del gem. El informe de conversión indica la clave de cada uno de esos gems.

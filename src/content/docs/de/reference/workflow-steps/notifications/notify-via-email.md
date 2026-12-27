@@ -55,7 +55,7 @@ Das Anhängen von Dateien an E-Mails ist sehr einfach. Wählen Sie eine Datei od
 
 Um mehrere Dokumente anzuhängen, aktivieren Sie **Anhang zur E-Mail hinzufügen** und führen Sie sie unter **Weitere Anhänge** (`attachments`) in **Weitere E-Mail-Optionen** auf, jeweils mit einer **Konto-ID** und einem **Dokumentpfad**; sie werden zusammen mit dem von Ihnen ausgewählten Anhang gesendet, und ein Pfad kann Variablen und Zeilen-Token auf dieselbe Weise verwenden.
 
-Wird eine einzelne E-Mail gesendet statt einer pro Zeile, wird ein Anhangspfad, der weder eine Datei noch ein Ordner mit Dateien ist, weggelassen: Die E-Mail wird ohne ihn gesendet, und der Schritt endet mit einer Warnung, die den Pfad nennt. Eine E-Mail, die mit dem MCP-Werkzeug `email_send` gesendet wird, wird immer mit `sent` und `warnings` beantwortet, mit einer Warnung, wenn ihr Anhang nicht vorhanden ist.
+Wird eine einzelne E-Mail gesendet statt einer pro Zeile, wird ein Anhangspfad, der weder eine Datei noch ein Ordner mit Dateien ist, weggelassen: Die E-Mail wird ohne ihn gesendet, und der Schritt endet mit einer Warnung, die den Pfad nennt. Ein leerer Anhang (0 Byte) wird bei einer E-Mail mit reinem Text-Body weggelassen, ob sie einmal oder pro Zeile gesendet wird: Die E-Mail wird ohne ihn gesendet, und der Schritt endet mit einer Warnung, die die Datei nennt. Eine E-Mail, die mit dem MCP-Werkzeug `email_send` gesendet wird, wird immer mit `sent` und `warnings` beantwortet, mit einer Warnung, wenn ihr Anhang nicht vorhanden ist.
 
 ### Priorität und Nur-Text
 

@@ -115,6 +115,12 @@ A dataset with no binding becomes an import step with no data yet, and the conve
 
 Upload the file to that path and run the workflow. Until the file is there, the import step finishes with a warning and creates an empty table, and the workflow continues. The report lists each path under **Source files to upload**.
 
+### Seed Files
+
+A SQL project's `seeds/*.csv` files are read from the project archive and staged as seed datasets. Each column takes the type its values fit: boolean, bigint, numeric, date or timestamp, and text otherwise. Values with a leading zero, such as zip codes, stay text. A seed that is not valid UTF-8 is left unbound with a warning, and one over the size cap is not read; import it from a file instead. A seed with more than 10,000 rows is also left unbound with a warning.
+
+Converting again into a `document_account_path` that already holds the seed file is refused, and the existing file is never overwritten. Remove the file or convert into another path.
+
 ### Bind Table and File Operations
 
 Gems that change tables or files, such as Table Operations (update, delete, drop) and File Operation (copy), act only on data the conversion created. To let one work on data that already exists, bind it with a key of the form `operation:<pipeline>/<id>`, where `<pipeline>` is the pipeline's name and `<id>` is the gem's id. The conversion report names the key for each such gem.

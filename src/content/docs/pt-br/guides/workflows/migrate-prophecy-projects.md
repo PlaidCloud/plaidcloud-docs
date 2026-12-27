@@ -116,6 +116,12 @@ Um conjunto de dados sem vinculação se torna uma etapa de importação ainda s
 
 Carregue o arquivo nesse caminho e execute o fluxo de trabalho. Enquanto o arquivo não estiver lá, a etapa de importação termina com um aviso e cria uma tabela vazia, e o fluxo de trabalho continua. O relatório lista cada caminho em **Arquivos de origem a carregar**.
 
+### Arquivos de seed
+
+Os arquivos `seeds/*.csv` de um projeto SQL são lidos do arquivo de projeto e preparados como datasets de seed. Cada coluna recebe o tipo que seus valores comportam: booleano, bigint, numérico, data ou timestamp, e texto nos demais casos. Valores com zero à esquerda, como CEPs, permanecem texto. Um seed que não seja UTF-8 válido fica sem vinculação, com um aviso, e um acima do limite de tamanho não é lido; importe-o a partir de um arquivo. Um seed com mais de 10.000 linhas também fica sem vinculação, com um aviso.
+
+Converter novamente em um `document_account_path` que já contém o arquivo de seed é recusado, e o arquivo existente nunca é substituído. Remova o arquivo ou converta em outro caminho.
+
 ### Vincular operações de tabela e de arquivo
 
 Gems que alteram tabelas ou arquivos, como Table Operations (update, delete, drop) e File Operation (copy), atuam somente sobre dados que a conversão criou. Para fazer um deles atuar sobre dados que já existem, vincule-os com uma chave no formato `operation:<pipeline>/<id>`, em que `<pipeline>` é o nome do pipeline e `<id>` é o ID do gem. O relatório de conversão informa a chave de cada um desses gems.

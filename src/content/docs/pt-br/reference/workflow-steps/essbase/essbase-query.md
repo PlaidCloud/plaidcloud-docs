@@ -32,7 +32,7 @@ Use-a para trazer uma fatia específica de um cubo (um conjunto de contas por pe
 - **Conexão** — uma conexão do Oracle Essbase. O atalho de edição ao lado do seletor abre o editor de conexão para visualizar ou editar.
 - **Aplicativo** — o aplicativo Essbase a consultar. O seletor lista os aplicativos que a conta de serviço da conexão consegue ver; se a conexão define um aplicativo padrão, ele já vem selecionado.
 - **Cubo (banco de dados)** — o cubo, dentro do aplicativo escolhido, em que a consulta será executada.
-- **MDX** — a instrução `SELECT` MDX a executar. Monte-a com a seleção guiada de membros ou escreva-a diretamente (veja abaixo).
+- **MDX** — a instrução `SELECT` MDX a executar. Monte-a com a seleção guiada de membros ou escreva-a diretamente (veja abaixo). Uma instrução com uma cláusula `INSERT` é recusada quando a etapa é executada, porque gravaria no cubo e uma nova tentativa gravaria duas vezes; execute um `SELECT` aqui e faça a gravação no Essbase.
 - **Tabela de destino** — a tabela em que a grade retornada é gravada.
 
 ## Montando a consulta
