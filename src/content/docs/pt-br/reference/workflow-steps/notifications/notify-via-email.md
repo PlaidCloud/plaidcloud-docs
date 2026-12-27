@@ -55,7 +55,7 @@ Anexar arquivos a e-mails é muito simples. Selecione um arquivo ou uma pasta do
 
 Para anexar vários documentos, marque **Adicionar anexo ao e-mail** e liste-os em **Mais anexos** (`attachments`), em **Mais opções de e-mail**, cada um com um **ID da conta** e um **Caminho do documento**; eles são enviados junto com o anexo que você selecionar, e um caminho pode usar variáveis e tokens de linha da mesma forma.
 
-Quando um único e-mail é enviado, em vez de um para cada linha, um caminho de anexo que não é um arquivo nem uma pasta com arquivos fica de fora: o e-mail é enviado sem ele, e a etapa termina com um aviso que nomeia o caminho. Um anexo vazio (0 bytes) fica de fora de um e-mail com corpo simples, enviado uma vez ou para cada linha: o e-mail é enviado sem ele, e a etapa termina com um aviso que nomeia o arquivo. Um e-mail enviado com a ferramenta MCP `email_send` sempre responde com `sent` e `warnings`, com um aviso se o anexo dele não estiver lá.
+Quando um único e-mail é enviado, em vez de um para cada linha, um caminho de anexo que não é um arquivo nem uma pasta com arquivos fica de fora: o e-mail é enviado sem ele, e a etapa termina com um aviso que nomeia o caminho. Um anexo vazio (0 bytes) fica de fora de um e-mail cuja mensagem é digitada na etapa, e não um corpo de modelo, enviado uma vez ou para cada linha: o e-mail é enviado sem ele, e a etapa termina com um aviso que nomeia o arquivo. Um e-mail enviado com a ferramenta MCP `email_send` sempre responde com `sent` e `warnings`, com um aviso se o anexo dele não estiver lá.
 
 ### Prioridade e texto simples
 
