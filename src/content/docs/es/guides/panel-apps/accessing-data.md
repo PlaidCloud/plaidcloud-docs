@@ -79,4 +79,4 @@ Como la conexión ya aplica los permisos del visualizador sobre el proyecto, est
 
 ## Aplicaciones públicas
 
-**Permitir acceso público** no abre una aplicación de servidor a quienes no han iniciado sesión: todos los visualizadores inician sesión, y solo los miembros del proyecto de la aplicación pueden abrirla. El modelo por usuario descrito arriba se aplica esté o no marcada esa opción.
+**Permitir acceso público** no abre una aplicación de servidor a quienes no han iniciado sesión: todos los visualizadores inician sesión. El modelo por usuario descrito arriba se aplica esté o no marcada esa opción.

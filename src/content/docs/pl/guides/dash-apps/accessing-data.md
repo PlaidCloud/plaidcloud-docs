@@ -108,4 +108,4 @@ Ponieważ połączenie już wymusza uprawnienia projektu przeglądającego, to f
 
 ## Aplikacje publiczne
 
-Opcja **Zezwól na dostęp publiczny** nie otwiera aplikacji Dash dla osób, które nie są zalogowane: każdy przeglądający się loguje, a otworzyć ją mogą tylko członkowie projektu aplikacji. Opisany wyżej model per użytkownik obowiązuje niezależnie od tego, czy opcja jest zaznaczona.
+Opcja **Zezwól na dostęp publiczny** nie otwiera aplikacji Dash dla osób, które nie są zalogowane: każdy przeglądający się loguje. Opisany wyżej model per użytkownik obowiązuje niezależnie od tego, czy opcja jest zaznaczona.

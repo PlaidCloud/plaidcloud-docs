@@ -108,4 +108,4 @@ Como la conexión ya aplica los permisos de proyecto del espectador, este filtra
 
 ## Aplicaciones públicas
 
-**Permitir acceso público** no abre una aplicación de Dash a quienes no han iniciado sesión: todos los espectadores inician sesión, y solo los miembros del proyecto de la aplicación pueden abrirla. El modelo por usuario descrito arriba se aplica esté o no marcada esa opción.
+**Permitir acceso público** no abre una aplicación de Dash a quienes no han iniciado sesión: todos los espectadores inician sesión. El modelo por usuario descrito arriba se aplica esté o no marcada esa opción.

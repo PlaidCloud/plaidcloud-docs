@@ -108,4 +108,4 @@ Como a ligação já impõe as permissões de projeto do leitor, esta filtragem 
 
 ## Aplicações públicas
 
-**Permitir acesso público** não abre uma aplicação Dash a pessoas que não iniciaram sessão: todos os leitores iniciam sessão e só os membros do projeto da aplicação a podem abrir. O modelo por utilizador descrito acima aplica-se esteja ou não assinalada.
+**Permitir acesso público** não abre uma aplicação Dash a pessoas que não iniciaram sessão: todos os leitores iniciam sessão. O modelo por utilizador descrito acima aplica-se esteja ou não assinalada.

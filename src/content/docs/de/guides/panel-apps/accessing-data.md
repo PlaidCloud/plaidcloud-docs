@@ -79,4 +79,4 @@ Da die Verbindung bereits die Projektberechtigungen des Betrachters durchsetzt, 
 
 ## Öffentliche Apps
 
-**Öffentlichen Zugriff zulassen** öffnet eine Server-App nicht für Personen, die nicht angemeldet sind: Jeder Betrachter meldet sich an, und nur Mitglieder des Projekts der App können sie öffnen. Das oben beschriebene benutzerbezogene Modell gilt unabhängig davon, ob das Kontrollkästchen aktiviert ist.
+**Öffentlichen Zugriff zulassen** öffnet eine Server-App nicht für Personen, die nicht angemeldet sind: Jeder Betrachter meldet sich an. Das oben beschriebene benutzerbezogene Modell gilt unabhängig davon, ob das Kontrollkästchen aktiviert ist.

@@ -79,4 +79,4 @@ Ponieważ połączenie już egzekwuje uprawnienia przeglądającego do projektu,
 
 ## Aplikacje publiczne
 
-Opcja **Zezwól na dostęp publiczny** nie otwiera aplikacji serwerowej dla osób, które nie są zalogowane: każdy przeglądający się loguje, a otworzyć ją mogą tylko członkowie projektu aplikacji. Opisany wyżej model per użytkownik obowiązuje niezależnie od tego, czy opcja jest zaznaczona.
+Opcja **Zezwól na dostęp publiczny** nie otwiera aplikacji serwerowej dla osób, które nie są zalogowane: każdy przeglądający się loguje. Opisany wyżej model per użytkownik obowiązuje niezależnie od tego, czy opcja jest zaznaczona.

@@ -79,4 +79,4 @@ Como a ligação já impõe as permissões do projeto do visualizador, esta filt
 
 ## Aplicações públicas
 
-**Permitir acesso público** não abre uma aplicação de servidor a pessoas que não iniciaram sessão: todos os visualizadores iniciam sessão e só os membros do projeto da aplicação a podem abrir. O modelo por utilizador descrito acima aplica-se esteja ou não assinalada.
+**Permitir acesso público** não abre uma aplicação de servidor a pessoas que não iniciaram sessão: todos os visualizadores iniciam sessão. O modelo por utilizador descrito acima aplica-se esteja ou não assinalada.

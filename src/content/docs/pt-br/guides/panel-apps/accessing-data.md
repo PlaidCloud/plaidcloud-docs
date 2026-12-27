@@ -79,4 +79,4 @@ Como a conexão já aplica as permissões de projeto do visualizador, essa filtr
 
 ## Aplicativos públicos
 
-**Permitir acesso público** não abre um aplicativo de servidor para quem não fez login: todo visualizador faz login, e somente os membros do projeto do aplicativo podem abri-lo. O modelo por usuário descrito acima se aplica com a opção marcada ou não.
+**Permitir acesso público** não abre um aplicativo de servidor para quem não fez login: todo visualizador faz login. O modelo por usuário descrito acima se aplica com a opção marcada ou não.

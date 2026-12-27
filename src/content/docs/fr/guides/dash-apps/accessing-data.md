@@ -108,4 +108,4 @@ Comme la connexion applique déjà les autorisations du lecteur sur le projet, c
 
 ## Applications publiques
 
-**Autoriser l'accès public** n'ouvre pas une appli Dash aux personnes qui ne sont pas connectées : chaque lecteur se connecte, et seuls les membres du projet de l'application peuvent l'ouvrir. Le modèle par utilisateur décrit ci-dessus s'applique, que cette option soit cochée ou non.
+**Autoriser l'accès public** n'ouvre pas une appli Dash aux personnes qui ne sont pas connectées : chaque lecteur se connecte. Le modèle par utilisateur décrit ci-dessus s'applique, que cette option soit cochée ou non.

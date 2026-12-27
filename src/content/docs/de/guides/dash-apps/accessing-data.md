@@ -108,4 +108,4 @@ Da die Verbindung die Projektberechtigungen des Betrachters bereits durchsetzt, 
 
 ## Öffentliche Apps
 
-**Öffentlichen Zugriff zulassen** öffnet eine Dash-App nicht für Personen, die nicht angemeldet sind: Jeder Betrachter meldet sich an, und nur Mitglieder des Projekts der App können sie öffnen. Das oben beschriebene benutzerspezifische Modell gilt unabhängig davon, ob das Kontrollkästchen aktiviert ist.
+**Öffentlichen Zugriff zulassen** öffnet eine Dash-App nicht für Personen, die nicht angemeldet sind: Jeder Betrachter meldet sich an. Das oben beschriebene benutzerspezifische Modell gilt unabhängig davon, ob das Kontrollkästchen aktiviert ist.
