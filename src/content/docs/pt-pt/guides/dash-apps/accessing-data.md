@@ -108,4 +108,4 @@ Como a ligação já impõe as permissões de projeto do leitor, esta filtragem 
 
 ## Aplicações públicas
 
-Se publicou com **Permitir acesso público**, a aplicação é servida sem início de sessão, pelo que não existe nenhum leitor como quem agir — `current_user()` devolve uma cadeia vazia e `get_connection()` não tem nenhum token de sessão com que se autenticar, pelo que gera um erro. Limite as aplicações públicas a dados que sejam seguros para qualquer pessoa ou deixe o acesso público desativado, para que os leitores iniciem sessão e se aplique o modelo por utilizador descrito acima.
+**Permitir acesso público** não abre uma aplicação Dash a pessoas que não iniciaram sessão: todos os leitores iniciam sessão. O modelo por utilizador descrito acima aplica-se esteja ou não assinalada.

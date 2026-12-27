@@ -87,7 +87,7 @@ Lassen Sie nun eine Server-Bereitstellung auf diese Verbindung verweisen.
    - **Git-Verbindung** – die PlaidCloud-Git-Verbindung, die Sie in Schritt 3 erstellt haben.
    - **Branch** – `main`. Pushes in diesen Branch erstellen die App automatisch neu und stellen sie erneut bereit.
    - **Einstiegspunkt** – `app.py`.
-4. Wählen Sie unter **Laufzeit** die Werte für **CPU**, **Arbeitsspeicher**, **Design** (**FAST** für den modernen Look von PlaidCloud) und das **Leerlauf**-Zeitfenster. Aktivieren Sie **Öffentlichen Zugriff zulassen** nur, wenn die App ohne Anmeldung erreichbar sein soll.
+4. Wählen Sie unter **Laufzeit** die Werte für **CPU**, **Arbeitsspeicher**, **Design** (**FAST** für den modernen Look von PlaidCloud) und das **Leerlauf**-Zeitfenster. **Öffentlichen Zugriff zulassen** ändert nichts daran, wer die App öffnen kann: Betrachter melden sich immer an.
 5. Klicken Sie auf **Veröffentlichen**.
 
 Jedes Feld in diesem Dialogfeld ist unter [Eine Panel-App erstellen](/de/guides/panel-apps/creating/#die-app-veröffentlichen) beschrieben.

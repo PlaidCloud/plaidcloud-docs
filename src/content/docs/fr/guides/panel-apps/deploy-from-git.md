@@ -87,7 +87,7 @@ Dirigez maintenant un déploiement serveur vers cette connexion.
    - **Connexion Git** : la connexion PlaidCloud Git que vous avez créée à l'étape 3.
    - **Branche** : `main`. Les push sur cette branche reconstruisent et redéploient automatiquement l'application.
    - **Point d'entrée** : `app.py`.
-4. Sous **Exécution**, choisissez le **CPU**, la **Mémoire**, la **Conception** (**FAST** pour le look moderne de PlaidCloud) et la fenêtre d'**Inactivité**. Cochez **Autoriser l'accès public** uniquement si l'application doit être accessible sans connexion.
+4. Sous **Exécution**, choisissez le **CPU**, la **Mémoire**, la **Conception** (**FAST** pour le look moderne de PlaidCloud) et la fenêtre d'**Inactivité**. **Autoriser l'accès public** ne change pas qui peut ouvrir l'application : les lecteurs se connectent toujours.
 5. Cliquez sur **Publier**.
 
 Chaque champ de cette boîte de dialogue est décrit dans [Créer une application Panel](/fr/guides/panel-apps/creating/#publier-lapplication).

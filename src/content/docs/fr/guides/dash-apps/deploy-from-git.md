@@ -104,7 +104,7 @@ Faites maintenant pointer un déploiement Dash vers cette connexion.
    - **Connexion Git** : la connexion PlaidCloud Git que vous avez créée à l'étape 3.
    - **Branche** : `main`. Les push vers cette branche reconstruisent et redéploient automatiquement l'application.
    - **Point d'entrée** : `app.py`.
-4. Sous **Exécution**, choisissez le **CPU**, la **Mémoire** et la fenêtre d'**Inactivité (minutes)**. Cochez **Autoriser l'accès public** uniquement si l'application doit être accessible sans connexion. Il n'y a pas de paramètre **Conception** : c'est une option propre à Panel.
+4. Sous **Exécution**, choisissez le **CPU**, la **Mémoire** et la fenêtre d'**Inactivité (minutes)**. **Autoriser l'accès public** ne change pas qui peut ouvrir l'application : les lecteurs se connectent toujours. Il n'y a pas de paramètre **Conception** : c'est une option propre à Panel.
 5. Sous **Avancé (diffusion intégrée)**, facultatif : laissez ce champ vide, sauf si vous intégrez l'application dans un autre site.
 6. Cliquez sur **Publier**.
 

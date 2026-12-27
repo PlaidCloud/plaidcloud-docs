@@ -74,7 +74,7 @@ Przegląd niczego nie zmienia. Kolumna **Projekt** w **Aplikacje** pokazuje proj
 
 ### Dostęp
 
-Aplikacja w projekcie otwiera się tylko dla członków tego projektu lub dla każdego, jeśli włączono **Zezwól na dostęp publiczny**. **Przegląd** wymienia członków obszaru roboczego, którzy nie należą do projektu, abyś mógł ich dodać, zanim przypiszesz aplikację.
+Aplikacja w projekcie otwiera się tylko dla członków tego projektu. **Przegląd** wymienia członków obszaru roboczego, którzy nie należą do projektu, abyś mógł ich dodać, zanim przypiszesz aplikację.
 
 ## Następne kroki
 

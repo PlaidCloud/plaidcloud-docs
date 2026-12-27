@@ -13,11 +13,11 @@ Une application Panel serveur ou une application Dash peut avoir une zone de cha
 | L'auteur de l'application | Ajoute la zone de chat à l'application | Le code de l'application |
 | Une personne ayant un accès en modification au projet de l'application et le rôle permettant de modifier les applications | Active Weave pour l'application et choisit ce qu'il peut lire et dans quelle mesure il peut être utilisé | La section **Weave** de la fenêtre de modification de l'application |
 
-Weave ne répond pas tant que les deux étapes ne sont pas faites : la zone de chat reste masquée dans une application dont la section **Weave** est désactivée. Weave dans une application s'adresse aux applications Panel serveur et aux applications Dash. Une application uniquement navigateur (WASM) n'a pas de section **Weave**.
+Weave ne répond pas tant que les deux étapes ne sont pas faites : avec la nouvelle image de base (Panel 0.11.8 ou ultérieur, Dash 0.3.10 ou ultérieur), la zone de chat reste masquée dans une application dont la section **Weave** est désactivée. Weave dans une application s'adresse aux applications Panel serveur et aux applications Dash. Une application uniquement navigateur (WASM) n'a pas de section **Weave**, et un aperçu Studio non plus, qui n'affiche aucun chat : le serveur refuse les paramètres Weave pour un aperçu avec *A preview is managed by Studio and cannot use Weave.*
 
 ## Ajouter le chat à une application Panel
 
-La zone de chat est `WeaveChat`, dans le module `plaidcloud_panel.weave` de l'image de base Panel (version 0.11.6 ou ultérieure ; le sélecteur de modèle nécessite la version 0.11.7 ou ultérieure, le masquage automatique de la zone là où Weave est désactivé la version 0.11.8, et l'icône de copie de la réponse la version 0.11.9). Une application qui n'importe pas le module reste inchangée.
+La zone de chat est `WeaveChat`, dans le module `plaidcloud_panel.weave` de l'image de base Panel (version 0.11.6 ou ultérieure ; le sélecteur de modèle nécessite la version 0.11.7 ou ultérieure, le masquage automatique de la zone là où Weave est désactivé la version 0.11.8, l'icône de copie de la réponse la version 0.11.9, et la flèche d'envoi qui reste désactivée après une réponse tant que la zone est vide, le message adressé à un lecteur sans accès aux données et le nom de l'icône de copie en allemand et en français la version 0.11.11). Une application qui n'importe pas le module reste inchangée.
 
 ```python
 import panel as pn
@@ -40,7 +40,7 @@ Créez le chat une seule fois par page, dans le script de l'application. Un deux
 
 ## Ajouter le chat à une application Dash
 
-La zone de chat est `weave_chat`, dans le module `plaidcloud_dash_weave` de l'image de base Dash (version 0.3.8 ou ultérieure ; le sélecteur de modèle et le bouton de copie nécessitent la version 0.3.9 ou ultérieure, qui embarque Dash 3.4 ou ultérieur ; le masquage automatique de la zone là où Weave est désactivé nécessite la version 0.3.10, et le maintien du bouton d'envoi en bas à droite la version 0.3.11). Le chat nécessite Dash 3.4 ou ultérieur ; une application qui épingle Dash en dessous de la version 3.4 dans ses propres dépendances doit supprimer cette contrainte. Appelez-la une seule fois, à l'importation du module de l'application : elle enregistre des callbacks Dash, si bien qu'un deuxième appel avec le même identifiant les dupliquerait.
+La zone de chat est `weave_chat`, dans le module `plaidcloud_dash_weave` de l'image de base Dash (version 0.3.8 ou ultérieure ; le sélecteur de modèle et le bouton de copie nécessitent la version 0.3.9 ou ultérieure, qui embarque Dash 3.4 ou ultérieur ; le masquage automatique de la zone là où Weave est désactivé nécessite la version 0.3.10, le maintien du bouton d'envoi en bas à droite la version 0.3.11, et le message adressé à un lecteur sans accès aux données la version 0.3.12). À partir de la version 0.3.9, le chat nécessite Dash 3.4 ou ultérieur ; une application qui épingle Dash en dessous de la version 3.4 dans ses propres dépendances doit supprimer cette contrainte. Appelez-la une seule fois, à l'importation du module de l'application : elle enregistre des callbacks Dash, si bien qu'un deuxième appel avec le même identifiant les dupliquerait.
 
 ```python
 from dash import Dash, dcc, html
@@ -72,15 +72,9 @@ La vue n'est qu'une indication, pour que « cette région » ou « les lignes
 - `filters` — le nom de chaque filtre et sa valeur, ou sa liste de valeurs.
 - `selection` — une liste des valeurs que le lecteur a sélectionnées.
 
-Une valeur est du texte, un nombre, un booléen ou rien. Dans une application Panel, une date ou une heure fonctionne aussi, de même que les valeurs NumPy et pandas et les décimaux. Dans une application Dash, une date doit déjà être du texte. Tout le reste est écarté, avec un avertissement dans le journal de l'application. Weave conserve :
+Une valeur est du texte, un nombre, un booléen ou rien. Dans une application Panel, une date ou une heure fonctionne aussi, de même que les valeurs NumPy et pandas et les décimaux. Dans une application Dash, une date doit déjà être du texte. Tout le reste est écarté, avec un avertissement dans le journal de l'application.
 
-| Partie | Conservé |
-|---|---|
-| `tab` | Les 100 premiers caractères |
-| Une valeur de texte ou le nom d'un filtre | Les 200 premiers caractères |
-| `filters` | Les 50 premiers filtres |
-| Les valeurs d'un filtre, et `selection` | Les 100 premières de chacun |
-| La vue entière | 8 Ko au maximum. Une vue plus grande est refusée, et le chat indique *Cette application a envoyé à Weave des paramètres illisibles. Prévenez l'auteur de l'application.* |
+Limitez la vue à ce dont une question a besoin. Weave n'en conserve qu'une quantité limitée, car un texte long est tronqué, de même qu'une longue liste de filtres et une longue liste de valeurs. Une vue beaucoup trop grande est refusée, et le chat demande au lecteur de prévenir l'auteur de l'application.
 
 Si la fonction qui renvoie la vue lève une erreur, la question est envoyée sans la vue.
 
@@ -101,7 +95,7 @@ Déplacer l'application vers un autre projet, avec l'icône en forme de crayon e
 
 ### Qui peut modifier les paramètres
 
-Seule une personne ayant un accès en modification au projet de l'application et le rôle permettant de modifier les applications peut modifier les paramètres, et seulement tant que le projet n'est ni verrouillé ni dans la corbeille. Les paramètres Weave de l'application ne sont envoyés qu'à cette personne. Pour tous les autres, la case est désactivée et la section indique *Vous ne pouvez pas modifier les paramètres de Weave pour cette application.*
+Seule une personne ayant un accès en modification au projet de l'application et le rôle permettant de modifier les applications peut voir et modifier les paramètres, et seulement tant que le projet n'est ni verrouillé ni dans la corbeille. Les paramètres Weave de l'application ne sont envoyés qu'à cette personne. Pour tous les autres, la section **Weave** est masquée.
 
 Le verrou de l'application n'affecte pas la section. Une application serveur ou Dash verrouillée s'ouvre en lecture seule depuis son icône en forme de **crayon**, et une personne qui peut modifier ses paramètres Weave peut toujours les enregistrer. Seule cette personne voit *Les paramètres de Weave sont enregistrés séparément et le verrou ne les affecte pas.* Voir [Verrouiller une application](/fr/guides/panel-apps/using/#verrouiller-une-application).
 
@@ -114,15 +108,15 @@ Le verrou de l'application n'affecte pas la section. Une application serveur ou 
 | **Tables** | D'autres tables du projet que Weave peut lire. |
 | **Métriques** | Les métriques du projet que Weave peut utiliser. Laissez vide pour autoriser toutes les métriques qui ne lisent que les tables du périmètre. Une métrique construite sur d'autres métriques n'est prise en compte que si celles-ci font aussi partie du périmètre. |
 
-Chaque liste contient 100 éléments au maximum. Les listes montrent le projet de l'application elle-même : une table, une métrique ou un chemin d'un autre projet ne peut pas être ajouté.
+Chaque liste contient 100 éléments au maximum. Les listes montrent le projet de l'application elle-même : une table, une métrique ou un chemin d'un autre projet ne peut pas être ajouté. Chaque liste s'ouvre sur un champ de filtre : saisissez du texte pour la réduire aux éléments dont le nom le contient, puis cliquez sur un élément pour l'ajouter ou le retirer. Un clic ne modifie que cet élément, et les éléments que le filtre masque conservent leur sélection.
 
 Le périmètre ne fait que restreindre. Chaque lecteur ne voit toujours que ce que son propre accès au projet et la sécurité au niveau des lignes autorisent, et rien ici n'élargit cela. Weave dans une application peut lire et interroger des données, et il ne modifie rien. Weave ne peut pas exécuter sa propre requête sur une table hors du périmètre, ni la décrire. Une métrique que vous choisissez peut lire ses propres tables.
 
-Un élément enregistré qui a été supprimé par la suite, ou déplacé hors du projet, n'est plus proposé à Weave. Un élément que vous ne pouvez pas voir (parce que votre accès le masque, ou parce qu'il a été supprimé ou déplacé depuis) reste enregistré, et la section indique combien il y en a (par exemple, *1 élément enregistré que vous ne pouvez pas voir est conservé.*).
+Un élément enregistré qui a été supprimé par la suite, ou déplacé hors du projet, n'est plus proposé à Weave. Un élément que vous ne pouvez pas voir (parce que votre accès le masque, ou parce qu'il a été supprimé ou déplacé depuis) reste enregistré, et la section indique combien il y en a (par exemple, *1 élément enregistré que vous ne pouvez pas voir est conservé.*). Une liste que votre rôle ne peut pas lire est désactivée et vide, avec l'infobulle *Votre rôle ne peut pas les lister. Les éléments enregistrés sont conservés.* Tout ce qui y était enregistré le reste.
 
 ### Questions de départ
 
-**Questions de départ (jusqu'à 6)** sont les questions que le chat propose sous forme de boutons : six au maximum, de 120 caractères au plus chacune. **Suggérer à partir des données** remplit les champs vides avec les questions de départ du résumé Data Foundation du projet. Un projet qui n'en a pas indique *Ce projet n'a aucune question suggérée.*
+**Questions de départ (jusqu'à 6)** sont les questions que le chat propose sous forme de boutons : six au maximum, de 120 caractères au plus chacune. **Suggérer à partir des données** remplit les champs vides avec les questions de départ du résumé Data Foundation du projet, en omettant celles de plus de 120 caractères et celles qui figurent déjà dans un champ. Lorsque tous les champs sont remplis, la section indique *Toutes les questions de départ sont renseignées. Videz-en une pour obtenir une suggestion.* Un projet sans résumé, ou dont le résumé n'a pas de questions de départ, indique *Ce projet n'a aucune question suggérée.*
 
 ### Limites
 
@@ -141,19 +135,19 @@ PlaidCloud ne propose pas encore de modèles premium ; aucun lecteur ne voit don
 
 **Les lecteurs peuvent choisir un modèle premium** est coché pour une application tant que vous ne le décochez pas. Tant que la case est cochée, un lecteur autorisé à utiliser un modèle premium peut le choisir pour une question, comme décrit dans [Ce que voient les lecteurs](#ce-que-voient-les-lecteurs). Décochez-la et enregistrez : les lecteurs de l'application n'obtiennent que le modèle inclus de Weave, quoi qu'ils demandent.
 
-L'usage premium dans une application est compté dans le budget premium de l'espace de travail, défini dans [Modèles d’IA](/fr/guides/ai-assistant/weave-ai-models/), et dans le budget mensuel de cette application. Un lecteur ne voit que les modèles qu'il est autorisé à utiliser : un espace de travail sans modèles premium, ou un lecteur pour qui aucun n'est activé, n'affiche donc aucun sélecteur dans les deux cas.
+L'usage premium dans une application est compté dans le budget premium de l'espace de travail, défini dans [Modèles d’IA](/fr/guides/ai-assistant/weave-ai-models/), et dans le budget mensuel de cette application. La remarque sous la case qui l'indique ne s'affiche que lorsque la case est cochée. Un lecteur ne voit que les modèles qu'il est autorisé à utiliser : un espace de travail sans modèles premium, ou un lecteur pour qui aucun n'est activé, n'affiche donc aucun sélecteur dans les deux cas. Il n'y en a pas non plus dans un espace de travail dont l'autorisation de facturation premium est manquante ou ne porte pas sur les conditions et les tarifs actuels de PlaidCloud.
 
 ## Ce que voient les lecteurs
 
-Toute personne connectée qui est membre du projet de l'application peut interroger Weave dedans. Un visiteur d'une application publique qui n'est pas connecté ne le peut pas. Le chat l'accueille avec l'objectif de l'application et ses questions de départ.
+Toute personne connectée qui est membre du projet de l'application et détient l'autorisation `analyze.connection.read` peut interroger Weave dedans. Le chat l'accueille avec l'objectif de l'application et ses questions de départ. Un membre sans cette autorisation voit à la place *Vous n'avez pas accès aux données derrière Weave dans cette application. Contactez le propriétaire de l'application.* ; avec une image de base antérieure à Panel 0.11.11 ou Dash 0.3.12, il voit *Une erreur s'est produite. Réessayez.* ou *Weave n'a pas pu se charger. Rechargez la page et réessayez.*
 
-Avec la nouvelle image de base (Panel 0.11.9 ou ultérieur, Dash 0.3.11 ou ultérieur), le chat ressemble à un simple panneau de discussion. Les questions du lecteur apparaissent dans une bulle grise à droite, et les réponses de Weave occupent toute la largeur. La zone où le lecteur saisit sa question contient la flèche d'envoi en bas à droite, et les invites de départ se trouvent au-dessus sous forme de pastilles. Une application Panel qui transmet ses propres `widgets` conserve la ligne de saisie de Panel.
+Avec l'image de base au style remanié (Panel 0.11.9 ou ultérieur, Dash 0.3.11 ou ultérieur), le chat ressemble à un simple panneau de discussion. Les questions du lecteur apparaissent dans une bulle grise à droite, et les réponses de Weave occupent toute la largeur. La zone où le lecteur saisit sa question contient la flèche d'envoi en bas à droite, et les invites de départ se trouvent au-dessus sous forme de pastilles. Dans une application Panel (0.11.11 ou ultérieur), la flèche reste désactivée tant que la zone est vide, y compris juste après une réponse. Une application Panel qui transmet ses propres `widgets` conserve la ligne de saisie de Panel.
 
 Les boutons et les messages cités ici sont ceux d'un chat Panel en français (avec `?lang=fr` dans l'URL de la page ; `?lang=de` choisit l'allemand) ; un chat Dash les affiche toujours en anglais.
 
 - **Avant la première question.** À moins qu'il ne l'ait déjà accepté, par exemple dans l'application mobile, le chat affiche l'avis sur la façon dont Weave utilise ses données, avec un bouton **Accepter**. Un lecteur l'accepte une fois pour chaque version de l'avis. Voir [Comment Weave utilise vos données](/fr/guides/ai-assistant/weave-data-use/).
 - **Pendant que Weave travaille.** La zone affiche sa progression et un bouton **Arrêter d'attendre**. Weave continue d'exécuter cette question pendant environ 250 secondes au maximum, si bien que la question suivante peut rencontrer *Weave est occupé. Réessayez dans un instant.*
-- **La réponse.** Elle liste ses sources et la date de la dernière actualisation des données, et **Afficher la requête** affiche chaque requête exécutée par Weave. Une icône de copie sur la réponse en copie le texte : dans une application Panel au format Markdown, dans une application Dash tel qu'il est affiché. Un clavier y accède avec Tab, et Entrée ou Espace l'actionne. Dans une application Dash, son infobulle et son nom pour les lecteurs d'écran deviennent **Copied** pendant environ deux secondes ensuite.
+- **La réponse.** Elle liste ses sources et la date de la dernière actualisation des données, et **Afficher la requête** affiche chaque requête exécutée par Weave. Une icône de copie sur la réponse en copie le texte : dans une application Panel au format Markdown, dans une application Dash tel qu'il est affiché. Un clavier y accède avec Tab, et Entrée ou Espace l'actionne. Dans une application Dash, son infobulle et son nom pour les lecteurs d'écran deviennent **Copied** pendant environ deux secondes ensuite. Dans une application Panel (0.11.11 ou ultérieur), son infobulle et son nom pour les lecteurs d'écran sont en allemand ou en français lorsque le chat l'est.
 - **Choix d'un modèle.** Lorsque l'application l'autorise et que l'espace de travail a des modèles premium que le lecteur peut utiliser, un sélecteur dans la zone de saisie les liste après **Par défaut** (**Default** dans une application Dash), qui est le modèle inclus de Weave. Le choix accompagne chaque question. Un lecteur qui n'a aucun modèle à choisir ne voit aucun sélecteur.
 - **Quand le modèle choisi n'a pas été exécuté.** Weave répond avec le modèle inclus et un avis au-dessus de la réponse en donne la raison, par exemple *The workspace's premium AI budget for this month is used, so Weave used the included model. A workspace administrator can raise the budget.*
 - **Désactivé.** Si un administrateur de l'espace de travail a désactivé le chat Weave dans [Fonctionnalités IA](/fr/guides/ai-assistant/weave-ai-features/), la zone indique *Weave est désactivé pour cet espace de travail.*
@@ -161,9 +155,9 @@ Les boutons et les messages cités ici sont ceux d'un chat Panel en français (a
 
 ## Voir comment une application est utilisée
 
-Une fois Weave activé, la section **Weave** affiche une ligne telle que *30 derniers jours : 12 questions, 2 refusées. Ce mois-ci : 0,84 $ dépensés.* au-dessus de **Enregistrer les paramètres de Weave**. Une question refusée est une question que Weave a écartée comme sans rapport avec l'application. La dépense correspond au mois calendaire en UTC, le mois auquel le budget mensuel est limité.
+Une fois Weave activé, la section **Weave** affiche une ligne telle que *30 derniers jours : 12 questions, 2 refusées. Ce mois-ci : 0,84 $ dépensés.* au-dessus de **Enregistrer les paramètres de Weave**. Les questions sont celles auxquelles Weave a répondu. Une question refusée est une question que Weave a écartée comme sans rapport avec l'application, et elle n'est comptée qu'ici : cette ligne signifie donc 12 réponses et 2 refus. La dépense correspond au mois calendaire en UTC, le mois auquel le budget mensuel est limité.
 
-Le rapport d'activité de l'espace de travail liste chaque question sous **Asked Weave in an app**, avec le nom de l'application. Voir [Get Workspace Usage](/fr/reference/workflow-steps/general/get-workspace-usage/).
+Le rapport d'activité de l'espace de travail liste chaque question posée par un membre et ayant reçu une réponse sous **Asked Weave in an app**, avec le nom de l'application, et ne liste pas les questions refusées. Voir [Get Workspace Usage](/fr/reference/workflow-steps/general/get-workspace-usage/).
 
 ## Étapes suivantes
 
