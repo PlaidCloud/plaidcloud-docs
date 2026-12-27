@@ -73,7 +73,7 @@ Review changes nothing. The **Project** column in **Apps** shows each app's proj
 
 ### Access
 
-An app in a project opens only for members of that project, or for anyone if **Allow Public Access** is on. **Review** lists the workspace members who aren't in the project, so you can add them before you assign the app.
+An app in a project opens only for members of that project. **Review** lists the workspace members who aren't in the project, so you can add them before you assign the app.
 
 ## Next Steps
 

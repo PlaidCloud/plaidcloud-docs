@@ -22,6 +22,8 @@ Wählen Sie zuerst im Dropdown-Menü **Projekt** das Projekt aus, das den zu kop
 
 Wählen Sie anschließend im Dropdown-Menü **Workflow** den bestimmten Workflow aus, der kopiert werden soll.
 
+Wenn der gewählte Workflow inzwischen gelöscht wurde, markiert das Formular ihn, zeigt *Dieser Workflow existiert nicht mehr. Wählen Sie einen anderen aus.* an und speichert erst, wenn Sie einen anderen wählen.
+
 
 
 Geben Sie dann den neuen Workflow-Namen in das Feld **Neuer Workflow** ein. Beachten Sie: Der Name muss innerhalb des Projekts eindeutig sein.

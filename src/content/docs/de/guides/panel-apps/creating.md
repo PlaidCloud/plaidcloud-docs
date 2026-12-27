@@ -195,7 +195,7 @@ Ihr Repository muss über eine **Git-Verbindung** in PlaidCloud erreichbar sein.
 
    - **Design** – wählen Sie **FAST** für das moderne Design von PlaidCloud oder **Standard**, wenn das CSS der App das Standard-Styling von Panel erwartet.
    - **Leerlauf (Minuten)** – wie lange die App ohne Datenverkehr warm bleibt, bevor sie auf null herunterskaliert wird. Der Standard sind 5 Minuten.
-   - **Öffentlichen Zugriff zulassen** – aktivieren Sie das Kontrollkästchen, um unauthentifizierten Zugriff zu erlauben; andernfalls müssen sich Betrachter an Ihrem Mandanten anmelden.
+   - **Öffentlichen Zugriff zulassen** – ändert nichts daran, wer die App öffnen kann: Betrachter melden sich immer an Ihrem Mandanten an.
 5. Unter **Erweitert (eingebettete Bereitstellung)** – optional. Standardmäßig wird die App nur von Ihrem PlaidCloud-Mandanten bereitgestellt. Um sie in eine andere Website einzubetten, klicken Sie auf **Domäne hinzufügen** und geben Sie jede Domäne ein, die sie laden darf, eine pro Zeile – nur ein Host, ohne Schema oder Pfad (zum Beispiel `example.com` oder `app.example.com:8443`). Lassen Sie die Liste leer, es sei denn, Sie betten die App anderswo ein.
 6. Klicken Sie auf **Veröffentlichen**.
 

@@ -79,4 +79,4 @@ Ponieważ połączenie już egzekwuje uprawnienia przeglądającego do projektu,
 
 ## Aplikacje publiczne
 
-Jeśli opublikujesz aplikację z opcją **Zezwól na dostęp publiczny**, jest ona udostępniana bez logowania, więc nie ma przeglądającego, w imieniu którego można działać — `pn.state.user` jest puste, a `PlaidConnection()` nie ma kogo uwierzytelnić. Ogranicz aplikacje publiczne do danych, które są bezpieczne dla każdego, lub pozostaw dostęp publiczny wyłączony, aby przeglądający logowali się i obowiązywał opisany wyżej model per użytkownik.
+Opcja **Zezwól na dostęp publiczny** nie otwiera aplikacji serwerowej dla osób, które nie są zalogowane: każdy przeglądający się loguje. Opisany wyżej model per użytkownik obowiązuje niezależnie od tego, czy opcja jest zaznaczona.

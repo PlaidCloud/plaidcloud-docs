@@ -22,6 +22,8 @@ Primeiro, selecione no menu suspenso **Projeto** o projeto que contém o fluxo d
 
 Em seguida, selecione no menu suspenso **Fluxo de trabalho** o fluxo de trabalho específico a ser copiado.
 
+Se o fluxo de trabalho escolhido tiver sido excluído desde então, o formulário o marca, exibe *Este fluxo de trabalho não existe mais. Escolha outro.* e não salva até que você escolha outro.
+
 
 
 Em seguida, insira o nome do novo fluxo de trabalho no campo **Novo fluxo de trabalho**. Lembre-se: o nome deve ser exclusivo no projeto.

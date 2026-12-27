@@ -74,7 +74,7 @@ L'examen ne modifie rien. La colonne **Projet** de **Applications** indique le p
 
 ### Accès
 
-Une application d'un projet ne s'ouvre que pour les membres de ce projet, ou pour tout le monde si **Autoriser l'accès public** est activé. **À examiner** énumère les membres de l'espace de travail qui ne sont pas dans le projet, afin que vous puissiez les y ajouter avant d'affecter l'application.
+Une application d'un projet ne s'ouvre que pour les membres de ce projet. **À examiner** énumère les membres de l'espace de travail qui ne sont pas dans le projet, afin que vous puissiez les y ajouter avant d'affecter l'application.
 
 ## Étapes suivantes
 

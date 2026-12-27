@@ -195,7 +195,7 @@ O seu repositório tem de estar acessível através de uma **ligação git** no 
 
    - **Design** — escolha **FAST** para o design moderno do PlaidCloud ou **Predefinição** se o CSS da aplicação esperar o estilo predefinido do Panel.
    - **Inatividade (minutos)** — durante quanto tempo a aplicação se mantém ativa sem tráfego antes de voltar a escalar para zero. A predefinição é 5 minutos.
-   - **Permitir acesso público** — assinale para permitir acesso não autenticado; caso contrário, os espectadores têm de iniciar sessão no seu tenant.
+   - **Permitir acesso público** — não altera quem pode abrir a aplicação: os espectadores iniciam sempre sessão no seu tenant.
 5. Em **Avançado (disponibilização incorporada)** — opcional. Por predefinição, a aplicação é disponibilizada apenas a partir do seu tenant do PlaidCloud. Para a incorporar noutro site, clique em **Adicionar domínio** e introduza cada domínio autorizado a carregá-la, um por linha — apenas o anfitrião, sem esquema nem caminho (por exemplo, `example.com` ou `app.example.com:8443`). Deixe a lista vazia, a menos que esteja a incorporar a aplicação noutro local.
 6. Clique em **Publicar**.
 

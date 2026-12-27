@@ -26,6 +26,8 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 然后，在 **新建工作流** 字段中输入新的工作流名称。请记住：名称在项目中必须唯一。
 
+如果您所选的工作流此后已被删除，表单会将其标出，提示*此工作流已不存在。请选择其他工作流。*，并在您另选一个之前不会保存。
+
 
 ## 示例
 

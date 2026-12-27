@@ -104,7 +104,7 @@ Teraz wskaż wdrożeniu Dash to połączenie.
    - **Połączenie Git** — połączenie PlaidCloud Git utworzone w kroku 3.
    - **Gałąź** — `main`. Wypchnięcia do tej gałęzi automatycznie przebudowują i ponownie wdrażają aplikację.
    - **Punkt wejścia** — `app.py`.
-4. W sekcji **Środowisko uruchomieniowe** wybierz **CPU**, **Pamięć** i okno **Bezczynność (minuty)**. Zaznacz **Zezwól na dostęp publiczny** tylko wtedy, gdy aplikacja ma być dostępna bez logowania. Nie ma ustawienia **Projekt** — to opcja specyficzna dla aplikacji Panel.
+4. W sekcji **Środowisko uruchomieniowe** wybierz **CPU**, **Pamięć** i okno **Bezczynność (minuty)**. Opcja **Zezwól na dostęp publiczny** nie zmienia tego, kto może otworzyć aplikację: przeglądający zawsze się logują. Nie ma ustawienia **Projekt** — to opcja specyficzna dla aplikacji Panel.
 5. W sekcji **Zaawansowane (osadzone udostępnianie)** — opcjonalnie. Pozostaw ją pustą, chyba że osadzasz aplikację w innej witrynie.
 6. Kliknij **Opublikuj**.
 

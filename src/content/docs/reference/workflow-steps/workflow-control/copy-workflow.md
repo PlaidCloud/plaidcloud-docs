@@ -21,6 +21,8 @@ First, select the Project which contains the workflow to be copied from the **Pr
 
 Next, select the particular workflow to be copied from the **Workflow** dropdown menu.
 
+If the workflow you chose has since been deleted, the form marks it, says *This workflow no longer exists. Choose another.* and doesn't save until you choose another.
+
 
 
 Next, enter the new workflow name into the **New Workflow** field. Remember: the name should be unique to the Project.
