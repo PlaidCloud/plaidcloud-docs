@@ -32,7 +32,7 @@ Utilize-o para obter uma fatia específica de um cubo — um conjunto de contas 
 - **Ligação** — uma ligação Oracle Essbase. O atalho de edição junto ao seletor abre o editor de ligações para consulta ou edição.
 - **Aplicação** — a aplicação Essbase a consultar. O seletor lista as aplicações que a conta de serviço da ligação consegue ver; se a ligação definir uma aplicação predefinida, esta fica pré-selecionada.
 - **Cubo (base de dados)** — o cubo, dentro da aplicação escolhida, sobre o qual consultar.
-- **MDX** — a instrução `SELECT` MDX a executar. Crie-a com a seleção guiada de membros ou escreva-a diretamente (ver abaixo).
+- **MDX** — a instrução `SELECT` MDX a executar. Crie-a com a seleção guiada de membros ou escreva-a diretamente (ver abaixo). Uma instrução com uma cláusula `INSERT` é recusada quando o passo é executado, porque escreveria no cubo e uma nova tentativa escreveria duas vezes; execute aqui um `SELECT` e faça a escrita no Essbase.
 - **Tabela de destino** — a tabela para onde a grelha devolvida é escrita.
 
 ## Criar a consulta

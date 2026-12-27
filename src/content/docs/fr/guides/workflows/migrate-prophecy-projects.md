@@ -116,6 +116,12 @@ Un jeu de données sans liaison devient une étape d'importation sans données p
 
 Téléversez le fichier à cet emplacement, puis exécutez le workflow. Tant que le fichier n'y est pas, l'étape d'importation se termine par un avertissement et crée une table vide, et le workflow se poursuit. Le rapport indique chaque chemin sous **Fichiers sources à téléverser**.
 
+### Fichiers seed
+
+Les fichiers `seeds/*.csv` d'un projet SQL sont lus depuis l'archive du projet et préparés comme jeux de données seed. Chaque colonne prend le type que ses valeurs respectent : booléen, bigint, numérique, date ou horodatage, et texte dans les autres cas. Les valeurs avec un zéro initial, comme les codes postaux, restent du texte. Un seed qui n'est pas de l'UTF-8 valide est laissé non lié avec un avertissement, et un seed qui dépasse la taille maximale n'est pas lu ; importez-le plutôt depuis un fichier. Un seed de plus de 10 000 lignes est également laissé non lié avec un avertissement.
+
+Une nouvelle conversion vers un `document_account_path` qui contient déjà le fichier seed est refusée, et le fichier existant n'est jamais écrasé. Supprimez le fichier ou convertissez vers un autre chemin.
+
 ### Lier les opérations sur les tables et les fichiers
 
 Les gems qui modifient des tables ou des fichiers, tels que Table Operations (mise à jour, suppression, drop) et File Operation (copie), n'agissent que sur les données créées par la conversion. Pour qu'un gem agisse sur des données qui existent déjà, liez-les avec une clé de la forme `operation:<pipeline>/<id>`, où `<pipeline>` est le nom du pipeline et `<id>` l'identifiant du gem. Le rapport de conversion indique la clé de chaque gem concerné.

@@ -32,7 +32,7 @@ Utilisez-la pour récupérer une tranche précise d'un cube (un ensemble de comp
 - **Connexion** : une connexion Oracle Essbase. Le raccourci de modification à côté du sélecteur ouvre l'éditeur de connexion pour la consulter ou la modifier.
 - **Application** : l'application Essbase à interroger. Le sélecteur liste les applications que le compte de service de la connexion peut voir ; si la connexion définit une application par défaut, elle est présélectionnée.
 - **Cube (Database)** : le cube de l'application choisie sur lequel exécuter la requête.
-- **MDX** : l'instruction `SELECT` MDX à exécuter. Construisez-la avec la sélection guidée des membres ou écrivez-la directement (voir ci-dessous).
+- **MDX** : l'instruction `SELECT` MDX à exécuter. Construisez-la avec la sélection guidée des membres ou écrivez-la directement (voir ci-dessous). Une instruction avec une clause `INSERT` est refusée à l'exécution de l'étape, car elle écrirait dans le cube et une nouvelle tentative écrirait deux fois ; exécutez un `SELECT` ici et effectuez l'écriture dans Essbase.
 - **Table cible** : la table dans laquelle la grille renvoyée est écrite.
 
 ## Construire la requête

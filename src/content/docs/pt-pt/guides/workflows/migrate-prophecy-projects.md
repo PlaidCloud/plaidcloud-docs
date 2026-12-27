@@ -116,6 +116,12 @@ Um conjunto de dados sem associação torna-se um passo de importação ainda se
 
 Carregue o ficheiro para esse caminho e execute o fluxo de trabalho. Enquanto o ficheiro não estiver lá, o passo de importação termina com um aviso e cria uma tabela vazia, e o fluxo de trabalho continua. O relatório lista cada caminho em **Ficheiros de origem a carregar**.
 
+### Ficheiros seed
+
+Os ficheiros `seeds/*.csv` de um projeto SQL são lidos a partir do arquivo de projeto e preparados como conjuntos de dados seed. Cada coluna assume o tipo que os seus valores permitem: booleano, bigint, numérico, data ou carimbo de data/hora, e texto nos restantes casos. Os valores com um zero à esquerda, como códigos postais, permanecem texto. Um seed que não seja UTF-8 válido fica por associar, com um aviso, e um acima do limite de tamanho não é lido; importe-o a partir de um ficheiro. Um seed com mais de 10 000 linhas também fica por associar, com um aviso.
+
+Converter novamente para um `document_account_path` que já contém o ficheiro seed é recusado, e o ficheiro existente nunca é substituído. Remova o ficheiro ou converta para outro caminho.
+
 ### Associar operações de tabelas e de ficheiros
 
 Os gems que alteram tabelas ou ficheiros, como Table Operations (update, delete, drop) e File Operation (copy), atuam apenas sobre dados criados pela conversão. Para que um deles trabalhe sobre dados já existentes, associe-os com uma chave da forma `operation:<pipeline>/<id>`, em que `<pipeline>` é o nome do pipeline e `<id>` é o ID do gem. O relatório de conversão indica a chave de cada um desses gems.

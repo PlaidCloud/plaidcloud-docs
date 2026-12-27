@@ -116,6 +116,12 @@ Ein Dataset ohne Bindung wird zu einem Import-Schritt ohne Daten, und der Konver
 
 Laden Sie die Datei in diesen Pfad hoch und führen Sie den Workflow aus. Solange die Datei nicht vorhanden ist, endet der Import-Schritt mit einer Warnung und erstellt eine leere Tabelle, und der Workflow läuft weiter. Der Bericht führt jeden Pfad unter **Hochzuladende Quelldateien** auf.
 
+### Seed-Dateien
+
+Die Dateien `seeds/*.csv` eines SQL-Projekts werden aus dem Projektarchiv gelesen und als Seed-Datasets bereitgestellt. Jede Spalte erhält den Typ, den ihre Werte erfüllen: boolean, bigint, numeric, date oder timestamp, sonst Text. Werte mit führender Null, etwa Postleitzahlen, bleiben Text. Ein Seed, der kein gültiges UTF-8 ist, bleibt mit einer Warnung ungebunden, und einer über der Größenobergrenze wird nicht gelesen; importieren Sie ihn stattdessen aus einer Datei. Ein Seed mit mehr als 10.000 Zeilen bleibt ebenfalls mit einer Warnung ungebunden.
+
+Eine erneute Konvertierung in einen `document_account_path`, der die Seed-Datei bereits enthält, wird abgelehnt, und die vorhandene Datei wird nie überschrieben. Entfernen Sie die Datei oder konvertieren Sie in einen anderen Pfad.
+
 ### Tabellen- und Dateioperationen binden
 
 Gems, die Tabellen oder Dateien ändern, etwa Table Operations (Aktualisieren, Löschen, Verwerfen) und File Operation (Kopieren), wirken nur auf Daten, die die Konvertierung erstellt hat. Damit eines auf bereits vorhandene Daten wirkt, binden Sie diese mit einem Schlüssel der Form `operation:<pipeline>/<id>`, wobei `<pipeline>` der Name der Pipeline und `<id>` die ID des Gems ist. Der Konvertierungsbericht nennt den Schlüssel für jedes solche Gem.
