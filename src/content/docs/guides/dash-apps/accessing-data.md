@@ -107,4 +107,4 @@ Because the connection already enforces the viewer's project permissions, this f
 
 ## Public Apps
 
-**Allow Public Access** doesn't open a Dash app to people who aren't signed in: every viewer signs in, and only members of the app's project can open it. The per-user model above applies whether or not it is ticked.
+**Allow Public Access** doesn't open a Dash app to people who aren't signed in: every viewer signs in. The per-user model above applies whether or not it is ticked.
