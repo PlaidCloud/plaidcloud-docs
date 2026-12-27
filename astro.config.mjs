@@ -335,6 +335,7 @@ export default defineConfig({
 										'guides/connections/workday-access-for-data-foundation',
 										'guides/connections/salesforce-access-for-data-foundation',
 										'guides/connections/servicenow-access-for-data-foundation',
+										'guides/connections/ramp-access-for-data-foundation',
 										'guides/connections/google-cloud-billing-access-for-data-foundation',
 									],
 								},

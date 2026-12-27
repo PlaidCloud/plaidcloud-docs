@@ -1,0 +1,78 @@
+---
+title: Ramp Access for Data Foundation
+description: What a Ramp administrator sets up so PlaidCloud Data Foundation can read your card transactions, reimbursements and receipts from Ramp — a read-only app with three scopes — and what to send back.
+sidebar:
+  label: Ramp Access for Data Foundation
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+[Data Foundation](/guides/projects/data-foundation/) brings data from every system you connect into one Common Finance Model. Ramp is one of the systems it reads directly. Ramp is not a ledger: it supplies employee expenses, which Data Foundation keeps as detail of spend the ledger books as expense. This page is for the Ramp administrator who sets up the access, and for the PlaidCloud user who asks them to.
+
+PlaidCloud only reads data, through Ramp's developer API. Of a card transaction's cardholder, it keeps only the user id and the department name: not the name or email address. It reads no memo and no receipt image. Nobody sends a secret by email.
+
+## What the Ramp Administrator Sets Up
+
+<Steps>
+
+1. **Create an app** in Ramp, under **Settings** and **Developer**, with the client credentials grant type. PlaidCloud signs in with the app's client id and secret (OAuth 2).
+
+2. **Give the app these scopes, and no others:**
+
+   | Scope | What PlaidCloud reads it for |
+   |---|---|
+   | `transactions:read` | Card transactions. |
+   | `reimbursements:read` | Reimbursements. |
+   | `receipts:read` | The receipts that support a transaction. |
+
+   Grant no scope that can write.
+
+</Steps>
+
+## Finish on the Setup Link
+
+With the [setup link](/guides/projects/data-foundation/#on-the-setup-link) the PlaidCloud user sends you, you enter the access details yourself, check them with **Test connection** and click **Finish setup**. Nothing goes by email. Send the PlaidCloud user the entity the expenses belong to.
+
+## What to Send Back
+
+Without the setup link, reply to the PlaidCloud user with the values in the left column. They enter them on the page of a setup link they open themselves, under the label in the right column.
+
+| The administrator sends | Entered on the setup link as |
+|---|---|
+| The API host, `api.ramp.com` | **API host (api.ramp.com)** |
+| The app's client id | **Client id** |
+| The scopes you granted | **Scopes (transactions:read reimbursements:read receipts:read)** |
+| The app's client secret, through the secure form, not by email | **Client secret** |
+
+Under **Options**, **Companies**, enter the entity the expenses are counted in, as your project's entities name it. Ramp has no entities to list, so you enter it, and only the first one you enter is used. Two Ramp businesses are added as two systems.
+
+**Months of history** limits how far back Data Foundation reads, 13 months until you change it, from 1 to 120.
+
+## Check the Access
+
+**Test connection**, on the setup link or on the project's **Systems** page, reads card transactions. When Ramp refuses it, the **Systems** page shows **Missing permission** and names the access to ask for: the `transactions:read` scope. A refused sign-in shows the same way, so check the client id and secret too.
+
+The test doesn't read the other two. If Ramp refuses reimbursements or receipts, or the business has none to give, the load still completes. After the next load, the [readiness checks](/guides/projects/data-foundation/#readiness-checks) name the read that was refused and what is left out:
+
+| Scope refused | What isn't loaded |
+|---|---|
+| `transactions:read` | Card transactions. |
+| `reimbursements:read` | Reimbursements, as expenses and as expense reports. |
+| `receipts:read` | Receipts. |
+
+Ask the administrator to add the scope to the app and load again. A sign-in Ramp refuses with the wrong secret fails the load instead of being left out.
+
+## What Data Foundation Reads
+
+| Table in the model | What it holds from Ramp |
+|---|---|
+| `cfm_expense_line` | One row per expense: a cleared card transaction, or a reimbursement. A card transaction that is still pending is left out, because it can still change. Each row has the date, merchant, category, status, currency and amount, the cardholder's or claimant's Ramp user id as `employee` and, for a card transaction, the cardholder's department. A reimbursement has no department. |
+| `cfm_expense_report` | Each reimbursement as an expense report of one expense. A card transaction is on no report. |
+| `cfm_expense_receipt` | One row for each receipt, naming the transaction it supports. The receipt image isn't kept. |
+
+The amounts are in the currency Ramp reports them in. Data Foundation's currency translation works out the amount in the group currency. An expense is placed in the month of its date, and every row lands in the entity you named. The tables are detail of spend the ledger books as expense: never add them to the ledger. A Data Foundation project whose tables predate the expense tables can't attach Ramp until you run **Load** as an Architect to install the update. See [Common Finance Model Tables](/guides/projects/data-foundation/#common-finance-model-tables).
+
+## Related
+
+- [Data Foundation](/guides/projects/data-foundation/)
+- [ServiceNow Access for Data Foundation](/guides/connections/servicenow-access-for-data-foundation/)
