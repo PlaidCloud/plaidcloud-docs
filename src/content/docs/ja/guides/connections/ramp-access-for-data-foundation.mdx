@@ -1,0 +1,79 @@
+---
+title: Data Foundation 向け Ramp アクセス
+description: PlaidCloud の Data Foundation が Ramp からカード取引、払い戻し、領収書を読み取れるように、Ramp 管理者が設定する内容（3 つのスコープを持つ読み取り専用のアプリ）と、返送する情報を説明します。
+sidebar:
+  label: Data Foundation 向け Ramp アクセス
+editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/connections/ramp-access-for-data-foundation.mdx
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+[Data Foundation](/ja/guides/projects/data-foundation/) は、接続したすべてのシステムのデータを 1 つの Common Finance Model に集約します。Ramp は、Data Foundation が直接読み取るシステムの 1 つです。Ramp は元帳ではなく、従業員の経費を提供します。Data Foundation はこれを、元帳が経費として計上する支出の明細として保持します。このページは、アクセスを設定する Ramp 管理者と、その設定を依頼する PlaidCloud ユーザー向けです。
+
+PlaidCloud は Ramp のデベロッパー API を通じてデータを読み取るだけです。カード取引のカード保有者については、ユーザー ID と部門名だけを保持し、名前やメールアドレスは保持しません。メモと領収書の画像は読み取りません。シークレットをメールで送らないでください。
+
+## Ramp 管理者が設定する内容
+
+<Steps>
+
+1. Ramp の **Settings** の **Developer** で、クライアント認証情報の付与タイプを指定して**アプリを作成**します。PlaidCloud は、そのアプリのクライアント ID とシークレット（OAuth 2）でサインインします。
+
+2. **アプリに次のスコープを付与し、それ以外は付与しません。**
+
+   | スコープ | PlaidCloud が読み取る目的 |
+   |---|---|
+   | `transactions:read` | カード取引。 |
+   | `reimbursements:read` | 払い戻し。 |
+   | `receipts:read` | 取引を裏付ける領収書。 |
+
+   書き込みが可能なスコープは付与しないでください。
+
+</Steps>
+
+## セットアップリンクで完了する
+
+PlaidCloud ユーザーから送られた[セットアップリンク](/ja/guides/projects/data-foundation/#セットアップリンクでの操作)で、アクセスの詳細をご自身で入力し、**接続をテスト**で確認して、**セットアップを完了**をクリックします。メールで送るものはありません。経費が属するエンティティを PlaidCloud ユーザーに送ってください。
+
+## 返送する内容
+
+セットアップリンクを使わない場合は、左の列の値を PlaidCloud ユーザーに返信します。ユーザーは、ご自身で開いたセットアップリンクのページで、右の列のラベルの欄にそれらを入力します。
+
+| 管理者が送る内容 | セットアップリンクでの入力先 |
+|---|---|
+| API ホスト `api.ramp.com` | **API host (api.ramp.com)** |
+| アプリのクライアント ID | **Client id** |
+| 付与したスコープ | **Scopes (transactions:read reimbursements:read receipts:read)** |
+| アプリのクライアントシークレット（メールではなく、安全なフォーム経由） | **クライアントシークレット** |
+
+プロジェクトの**システム**ページで、**オプション**の**会社**には、経費を集計するエンティティを、お使いのプロジェクトのエンティティ名で入力します。Ramp にはリストするエンティティがないため、ご自身で入力し、最初に入力した 1 つだけが使用されます。2 つの Ramp ビジネスは、2 つのシステムとして追加します。
+
+**履歴の月数**は、Data Foundation が読み取る期間を制限します。変更するまでは 24 か月で、1 から 120 の範囲で指定できます。
+
+## アクセスを確認する
+
+セットアップリンク上、またはプロジェクトの**システム**ページの**接続をテスト**は、カード取引を読み取ります。Ramp がそれを拒否すると、**接続をテスト**ウィンドウに**権限が不足しています**と表示され、依頼すべきアクセスとして `transactions:read` スコープが示されます。クライアント ID やシークレットの誤りなど、Ramp に拒否されたサインインは、資格情報が拒否されたことを示すエラーとして表示されます。接続で資格情報を入力し直してください。
+
+このテストは、ほかの 2 つを読み取りません。Ramp が払い戻しや領収書を拒否した場合や、ビジネスがその読み取りを提供していない場合も、ロードは完了します。次のロードの後、[準備状況チェック](/ja/guides/projects/data-foundation/#準備状況チェック)に、拒否された読み取りと、ロードされなかった内容が表示されます。
+
+| 拒否されたスコープ | ロードされない内容 |
+|---|---|
+| `transactions:read` | カード取引。 |
+| `reimbursements:read` | 経費および経費精算書としての払い戻し。 |
+| `receipts:read` | 領収書。 |
+
+管理者にアプリへそのスコープを追加してもらい、再度ロードしてください。間違ったシークレットで Ramp に拒否されたサインインは、除外されるのではなく、エラーとともにその読み取りが停止します。
+
+## Data Foundation が読み取る内容
+
+| モデルのテーブル | Ramp から保持する内容 |
+|---|---|
+| `cfm_expense_line` | 1 件の経費につき 1 行で、清算済みのカード取引または払い戻しです。保持されるのは清算済みのカード取引のみです。まだ保留中のものは変更される可能性があります。各行には、日付、加盟店、カテゴリー、ステータス、通貨と金額、カード保有者または申請者の Ramp ユーザー ID（`employee`）が含まれ、カード取引の場合はカード保有者の部門も含まれます。払い戻しには部門がなく、加盟店のない払い戻しは、その精算書上で *Reimbursement* という名前になります。 |
+| `cfm_expense_report` | 1 件の経費からなる経費精算書としての各払い戻しで、精算書が作成された月に置かれます。部門と、承認日および支払日は空です。カード取引はどの精算書にも含まれません。 |
+| `cfm_expense_receipt` | 領収書 1 件につき 1 行で、その領収書が裏付ける取引を示します。領収書の画像は保持されず、領収書にはファイル名もコンテンツタイプもありません。 |
+
+金額は、Ramp が報告する通貨のままです。グループ通貨での金額は、Data Foundation の通貨換算で算出されます。経費は、その日付の月に配置され、すべての行は指定したエンティティに入ります。これらのテーブルは、元帳が経費として計上する支出の明細であり、元帳には決して加算しないでください。テーブルが経費テーブルの追加より前のものである Data Foundation プロジェクトでは、アーキテクトとして**ロード**を実行して更新をインストールするまで、Ramp を接続できません。[Common Finance Model のテーブル](/ja/guides/projects/data-foundation/#common-finance-model-のテーブル)を参照してください。
+
+## 関連項目
+
+- [Data Foundation](/ja/guides/projects/data-foundation/)
+- [Data Foundation 向け ServiceNow アクセス](/ja/guides/connections/servicenow-access-for-data-foundation/)

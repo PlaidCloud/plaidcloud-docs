@@ -1,0 +1,79 @@
+---
+title: Acceso a Ramp para Data Foundation
+description: Qué configura un administrador de Ramp para que PlaidCloud Data Foundation pueda leer sus transacciones con tarjeta, reembolsos y recibos desde Ramp (una aplicación de solo lectura con tres ámbitos) y qué debe enviar de vuelta.
+sidebar:
+  label: Acceso a Ramp para Data Foundation
+editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/connections/ramp-access-for-data-foundation.mdx
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+[Data Foundation](/es/guides/projects/data-foundation/) reúne los datos de cada sistema que usted conecta en un único Common Finance Model. Ramp es uno de los sistemas que lee directamente. Ramp no es un libro contable: aporta los gastos de los empleados, que Data Foundation conserva como detalle del gasto que el libro mayor registra como gasto. Esta página está dirigida al administrador de Ramp que configura el acceso y al usuario de PlaidCloud que se lo solicita.
+
+PlaidCloud solo lee datos, a través de la API para desarrolladores de Ramp. Del titular de una transacción con tarjeta, conserva solo el identificador de usuario y el nombre del departamento: no el nombre ni la dirección de correo electrónico. No lee ninguna nota ni ninguna imagen de recibo. Nadie envía un secreto por correo electrónico.
+
+## Qué configura el administrador de Ramp
+
+<Steps>
+
+1. **Cree una aplicación** en Ramp, en **Settings** y **Developer**, con el tipo de concesión de credenciales de cliente. PlaidCloud inicia sesión con el ID de cliente y el secreto de la aplicación (OAuth 2).
+
+2. **Dé a la aplicación estos ámbitos, y ningún otro:**
+
+   | Ámbito | Para qué lo lee PlaidCloud |
+   |---|---|
+   | `transactions:read` | Transacciones con tarjeta. |
+   | `reimbursements:read` | Reembolsos. |
+   | `receipts:read` | Los recibos que respaldan una transacción. |
+
+   No conceda ningún ámbito que pueda escribir.
+
+</Steps>
+
+## Terminar en el enlace de configuración
+
+Con el [enlace de configuración](/es/guides/projects/data-foundation/#en-el-enlace-de-configuración) que le envía el usuario de PlaidCloud, usted mismo introduce los datos de acceso, los comprueba con **Probar conexión** y hace clic en **Finalizar configuración**. Nada se envía por correo electrónico. Envíe al usuario de PlaidCloud la entidad a la que pertenecen los gastos.
+
+## Qué debe enviar de vuelta
+
+Sin el enlace de configuración, responda al usuario de PlaidCloud con los valores de la columna izquierda. Ellos los introducen en la página de un enlace de configuración que abren por su cuenta, bajo la etiqueta de la columna derecha.
+
+| El administrador envía | Se introduce en el enlace de configuración como |
+|---|---|
+| El host de la API, `api.ramp.com` | **API host (api.ramp.com)** |
+| El ID de cliente de la aplicación | **Client id** |
+| Los ámbitos que concedió | **Scopes (transactions:read reimbursements:read receipts:read)** |
+| El secreto de cliente de la aplicación, mediante el formulario seguro, no por correo electrónico | **Secreto de cliente** |
+
+En la página **Sistemas** del proyecto, en **Opciones**, **Empresas**, introduzca la entidad en la que se cuentan los gastos, tal como la nombran las entidades de su proyecto. Ramp no tiene entidades que listar, de modo que usted la introduce, y solo se usa la primera que introduzca. Dos negocios de Ramp se agregan como dos sistemas.
+
+**Meses de historial** limita hasta cuándo atrás lee Data Foundation: 24 meses hasta que usted lo cambie, de 1 a 120.
+
+## Comprobar el acceso
+
+**Probar conexión**, en el enlace de configuración o en la página **Sistemas** del proyecto, lee transacciones con tarjeta. Cuando Ramp la rechaza, la ventana **Probar conexión** muestra **Falta un permiso** e indica el acceso que debe solicitar: el ámbito `transactions:read`. Un inicio de sesión que Ramp rechaza, como un ID de cliente o un secreto incorrecto, se muestra como un error que indica que las credenciales fueron rechazadas: vuelva a introducirlas en la conexión.
+
+La prueba no lee los otros dos. Si Ramp rechaza los reembolsos o los recibos, o el negocio no ofrece esa lectura, la carga se completa igualmente. Después de la siguiente carga, las [comprobaciones de preparación](/es/guides/projects/data-foundation/#comprobaciones-de-preparación) indican qué lectura se rechazó y qué queda fuera:
+
+| Ámbito rechazado | Qué no se carga |
+|---|---|
+| `transactions:read` | Las transacciones con tarjeta. |
+| `reimbursements:read` | Los reembolsos, como gastos y como informes de gastos. |
+| `receipts:read` | Los recibos. |
+
+Pida al administrador que agregue el ámbito a la aplicación y vuelva a cargar. Un inicio de sesión que Ramp rechaza por un secreto incorrecto detiene esa lectura con un error en lugar de quedar fuera.
+
+## Qué lee Data Foundation
+
+| Tabla del modelo | Qué contiene de Ramp |
+|---|---|
+| `cfm_expense_line` | Una fila por gasto: una transacción con tarjeta liquidada o un reembolso. Solo se conservan las transacciones con tarjeta liquidadas: una que sigue pendiente puede cambiar. Cada fila tiene la fecha, el comercio, la categoría, el estado, la moneda y el importe, el identificador de usuario de Ramp del titular de la tarjeta o del solicitante como `employee` y, en una transacción con tarjeta, el departamento del titular. Un reembolso no tiene departamento, y un reembolso sin comercio se llama *Reimbursement* en su informe. |
+| `cfm_expense_report` | Cada reembolso como un informe de gastos de un solo gasto, colocado en el mes en que se creó el informe. Su departamento y las fechas de aprobación y de pago están vacíos. Una transacción con tarjeta no está en ningún informe. |
+| `cfm_expense_receipt` | Una fila por cada recibo, con la transacción a la que respalda. La imagen del recibo no se conserva, y un recibo no tiene nombre de archivo ni tipo de contenido. |
+
+Los importes están en la moneda en que los informa Ramp. La conversión de divisas de Data Foundation calcula el importe en la moneda del grupo. Un gasto se coloca en el mes de su fecha, y cada fila queda en la entidad que usted nombró. Las tablas son el detalle del gasto que el libro mayor registra como gasto: nunca las sume al libro mayor. Un proyecto de Data Foundation cuyas tablas son anteriores a las tablas de gastos no puede conectar Ramp hasta que usted ejecute **Cargar** como Arquitecto para instalar la actualización. Consulte [Tablas del Common Finance Model](/es/guides/projects/data-foundation/#tablas-del-common-finance-model).
+
+## Relacionado
+
+- [Data Foundation](/es/guides/projects/data-foundation/)
+- [Acceso a ServiceNow para Data Foundation](/es/guides/connections/servicenow-access-for-data-foundation/)
