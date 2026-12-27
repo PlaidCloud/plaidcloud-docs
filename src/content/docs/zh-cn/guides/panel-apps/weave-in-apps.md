@@ -13,11 +13,11 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 | 应用的作者 | 将聊天框添加到应用中 | 应用的代码 |
 | 对应用所在项目拥有编辑权限且拥有编辑应用角色的人 | 为应用开启 Weave，并选择它可以读取的内容及使用额度 | 应用编辑窗口的 **Weave** 部分 |
 
-两项都完成之前，Weave 不会作答：在新基础映像（Panel 0.11.8 或更高版本，Dash 0.3.10 或更高版本）上，如果应用的 **Weave** 部分处于关闭状态，聊天框会保持隐藏。Weave 适用于服务器 Panel 应用和 Dash 应用。仅在浏览器中运行的（WASM）应用没有 **Weave** 部分，Studio 预览也没有，它跟随其应用：服务器会拒绝对其设置 Weave，并返回*A preview is managed by Studio and cannot use Weave.*
+两项都完成之前，Weave 不会作答：在新基础映像（Panel 0.11.8 或更高版本，Dash 0.3.10 或更高版本）上，如果应用的 **Weave** 部分处于关闭状态，聊天框会保持隐藏。Weave 适用于服务器 Panel 应用和 Dash 应用。仅在浏览器中运行的（WASM）应用没有 **Weave** 部分，Studio 预览也没有，它不显示聊天：服务器会拒绝对其设置 Weave，并返回*A preview is managed by Studio and cannot use Weave.*
 
 ## 在 Panel 应用中添加聊天框
 
-聊天框是 `WeaveChat`，位于 Panel 基础映像（0.11.6 或更高版本；模型选择器需要 0.11.7 或更高版本，聊天框在 Weave 关闭时自行隐藏需要 0.11.8，回答的复制图标需要 0.11.9，发送箭头在空输入框时保持禁用、向无权访问数据的查看者显示的消息以及复制图标的德语和法语名称需要 0.11.11）的 `plaidcloud_panel.weave` 模块中。未导入该模块的应用不受影响。
+聊天框是 `WeaveChat`，位于 Panel 基础映像（0.11.6 或更高版本；模型选择器需要 0.11.7 或更高版本，聊天框在 Weave 关闭时自行隐藏需要 0.11.8，回答的复制图标需要 0.11.9，发送箭头在回答之后输入框为空时保持禁用、向无权访问数据的查看者显示的消息以及复制图标的德语和法语名称需要 0.11.11）的 `plaidcloud_panel.weave` 模块中。未导入该模块的应用不受影响。
 
 ```python
 import panel as pn
@@ -116,7 +116,7 @@ app.layout = html.Div([
 
 ### 起始提示
 
-**初始问题（最多 6 个）** 是聊天框以按钮形式提供的问题：最多六个，每个最多 120 个字符。**根据数据建议**会用项目的 Data Foundation 摘要中的起始问题填充空字段，跳过超过 120 个字符的问题以及已在某个字段中的问题。所有字段都已填写时，会显示*初始问题已全部填写。清除其中一个即可获得建议。* 没有该摘要的项目会显示*此项目没有建议的问题。*
+**初始问题（最多 6 个）** 是聊天框以按钮形式提供的问题：最多六个，每个最多 120 个字符。**根据数据建议**会用项目的 Data Foundation 摘要中的起始问题填充空字段，跳过超过 120 个字符的问题以及已在某个字段中的问题。所有字段都已填写时，会显示*初始问题已全部填写。清除其中一个即可获得建议。* 没有摘要或摘要中没有起始问题的项目会显示*此项目没有建议的问题。*
 
 ### 限额
 
@@ -141,7 +141,7 @@ PlaidCloud 目前尚未提供高级模型，因此在提供之前，没有查看
 
 任何已登录、是应用所在项目成员且拥有 `analyze.connection.read` 权限的人都可以在其中向 Weave 提问。聊天框会向他们显示应用的用途及其起始提示。没有该权限的成员会看到*You don't have access to the data behind Weave in this app. Ask the app owner.*；在 Panel 0.11.11 之前或 Dash 0.3.12 之前的基础映像上，他们看到的是*Something went wrong. Try again.* 或 *Weave didn't load. Reload the page to try again.*
 
-使用新的基础映像（Panel 0.11.9 或更高版本，Dash 0.3.11 或更高版本）时，聊天框看起来就像一个普通的聊天面板。查看者的问题显示为右侧的灰色气泡，Weave 的回答占满整个宽度。查看者输入的框内右下角带有发送箭头，起始提示以胶囊按钮的形式显示在其上方。在 Panel 应用（0.11.11 或更高版本）中，输入框为空时发送箭头保持禁用，回答之后也是如此。传入自己的 `widgets` 的 Panel 应用会保留 Panel 自己的输入行。
+使用重新设计样式的基础映像（Panel 0.11.9 或更高版本，Dash 0.3.11 或更高版本）时，聊天框看起来就像一个普通的聊天面板。查看者的问题显示为右侧的灰色气泡，Weave 的回答占满整个宽度。查看者输入的框内右下角带有发送箭头，起始提示以胶囊按钮的形式显示在其上方。在 Panel 应用（0.11.11 或更高版本）中，输入框为空时发送箭头保持禁用，回答之后也是如此。传入自己的 `widgets` 的 Panel 应用会保留 Panel 自己的输入行。
 
 本页引用的聊天框自带按钮和消息均为英文。Panel 应用例外：当查看者的浏览器语言，或页面 URL 上的 `?lang=de` 或 `?lang=fr` 提出要求时，它们会显示为德语或法语。Dash 应用的聊天框始终为英文。
 
@@ -157,7 +157,7 @@ PlaidCloud 目前尚未提供高级模型，因此在提供之前，没有查看
 
 开启 Weave 后，**Weave** 部分会在**保存 Weave 设置**上方显示一行，例如*最近 30 天：12 个问题，2 个被拒绝。本月：已花费 $0.84。* 这里的问题是 Weave 已回答的问题。被拒绝的问题是 Weave 因与应用无关而拒绝回答的问题，只在这里统计，因此该行表示 12 个已回答、2 个被拒绝。花费按 UTC 日历月计算，每月预算也按该月计算。
 
-工作区的活动报表会将每个已回答的问题列为**Asked Weave in an app**，并附上应用的名称，不列出被拒绝的问题。请参阅[Get Workspace Usage 步骤](/zh-cn/reference/workflow-steps/general/get-workspace-usage/)。
+工作区的活动报表会将成员提出的每个已回答的问题列为**Asked Weave in an app**，并附上应用的名称，不列出被拒绝的问题。请参阅[Get Workspace Usage 步骤](/zh-cn/reference/workflow-steps/general/get-workspace-usage/)。
 
 ## 后续步骤
 

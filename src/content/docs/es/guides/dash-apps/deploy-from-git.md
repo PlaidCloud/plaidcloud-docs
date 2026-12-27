@@ -104,7 +104,7 @@ Ahora haga que una implementación de Dash apunte a esa conexión.
    - **Conexión de Git**: la conexión de PlaidCloud Git que creó en el paso 3.
    - **Rama**: `main`. Los envíos a esta rama recompilan y vuelven a implementar la aplicación de forma automática.
    - **Punto de entrada**: `app.py`.
-4. En **Tiempo de ejecución**, elija la **CPU**, la **Memoria** y el intervalo de **Inactividad (minutos)**. Marque **Permitir acceso público** solo si la aplicación debe ser accesible sin iniciar sesión. No existe la opción **Diseño**; es una opción exclusiva de Panel.
+4. En **Tiempo de ejecución**, elija la **CPU**, la **Memoria** y el intervalo de **Inactividad (minutos)**. **Permitir acceso público** no cambia quién puede abrir la aplicación: los espectadores siempre inician sesión. No existe la opción **Diseño**; es una opción exclusiva de Panel.
 5. En **Avanzado (servicio incrustado)**, opcional. Déjelo vacío, salvo que vaya a incrustar la aplicación en otro sitio.
 6. Haga clic en **Publicar**.
 

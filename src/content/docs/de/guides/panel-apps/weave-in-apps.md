@@ -13,11 +13,11 @@ Eine Server-Panel-App oder eine Dash-App kann ein Weave-Chatfeld haben. Ihre Bet
 | Der Autor der App | Fügt der App das Chatfeld hinzu | Im Code der App |
 | Jemand mit Bearbeitungszugriff auf das Projekt der App und der Rolle zum Bearbeiten von Apps | Schaltet Weave für die App ein und legt fest, was es lesen darf und wie stark es genutzt werden darf | Im Abschnitt **Weave** des Bearbeitungsfensters der App |
 
-Weave antwortet erst, wenn beides erledigt ist: Mit dem neuen Basis-Image (Panel 0.11.8 oder höher, Dash 0.3.10 oder höher) bleibt das Chatfeld in einer App, deren Abschnitt **Weave** ausgeschaltet ist, ausgeblendet. Weave in einer App gibt es für Server-Panel-Apps und Dash-Apps. Eine App, die nur im Browser läuft (WASM), hat keinen Abschnitt **Weave**, und eine Studio-Vorschau auch nicht, die ihrer App folgt: Der Server lehnt Weave-Einstellungen für eine solche ab mit *A preview is managed by Studio and cannot use Weave.*
+Weave antwortet erst, wenn beides erledigt ist: Mit dem neuen Basis-Image (Panel 0.11.8 oder höher, Dash 0.3.10 oder höher) bleibt das Chatfeld in einer App, deren Abschnitt **Weave** ausgeschaltet ist, ausgeblendet. Weave in einer App gibt es für Server-Panel-Apps und Dash-Apps. Eine App, die nur im Browser läuft (WASM), hat keinen Abschnitt **Weave**, und eine Studio-Vorschau auch nicht, die keinen Chat zeigt: Der Server lehnt Weave-Einstellungen für eine solche ab mit *A preview is managed by Studio and cannot use Weave.*
 
 ## Das Chatfeld zu einer Panel-App hinzufügen
 
-Das Chatfeld heißt `WeaveChat` und befindet sich im Modul `plaidcloud_panel.weave` des Panel-Basis-Images (ab Version 0.11.6; die Modellauswahl braucht 0.11.7 oder höher, dass sich das Feld dort ausblendet, wo Weave ausgeschaltet ist, braucht 0.11.8, das Kopiersymbol der Antwort braucht 0.11.9, und dass der Sendepfeil bei leerem Feld deaktiviert bleibt, die Meldung an einen Betrachter ohne Zugriff auf die Daten und der Name des Kopiersymbols auf Deutsch und Französisch brauchen 0.11.11). Eine App, die das Modul nicht importiert, bleibt unverändert.
+Das Chatfeld heißt `WeaveChat` und befindet sich im Modul `plaidcloud_panel.weave` des Panel-Basis-Images (ab Version 0.11.6; die Modellauswahl braucht 0.11.7 oder höher, dass sich das Feld dort ausblendet, wo Weave ausgeschaltet ist, braucht 0.11.8, das Kopiersymbol der Antwort braucht 0.11.9, und dass der Sendepfeil nach einer Antwort deaktiviert bleibt, solange das Feld leer ist, die Meldung an einen Betrachter ohne Zugriff auf die Daten und der Name des Kopiersymbols auf Deutsch und Französisch brauchen 0.11.11). Eine App, die das Modul nicht importiert, bleibt unverändert.
 
 ```python
 import panel as pn
@@ -116,7 +116,7 @@ Ein gespeicherter Eintrag, der später gelöscht oder aus dem Projekt verschoben
 
 ### Starter-Prompts
 
-**Startfragen (bis zu 6)** sind die Fragen, die der Chat als Schaltflächen anbietet: bis zu sechs, jede höchstens 120 Zeichen lang. **Aus den Daten vorschlagen** füllt die leeren Felder mit den Starterfragen aus der Data-Foundation-Zusammenfassung des Projekts, wobei es solche auslässt, die länger als 120 Zeichen sind oder schon in einem Feld stehen. Sind alle Felder ausgefüllt, meldet es *Alle Startfragen sind ausgefüllt. Leeren Sie eine, um einen Vorschlag zu erhalten.* Ein Projekt ohne Zusammenfassung meldet *Für dieses Projekt gibt es keine vorgeschlagenen Fragen.*
+**Startfragen (bis zu 6)** sind die Fragen, die der Chat als Schaltflächen anbietet: bis zu sechs, jede höchstens 120 Zeichen lang. **Aus den Daten vorschlagen** füllt die leeren Felder mit den Starterfragen aus der Data-Foundation-Zusammenfassung des Projekts, wobei es solche auslässt, die länger als 120 Zeichen sind oder schon in einem Feld stehen. Sind alle Felder ausgefüllt, meldet es *Alle Startfragen sind ausgefüllt. Leeren Sie eine, um einen Vorschlag zu erhalten.* Ein Projekt ohne Zusammenfassung oder mit einer Zusammenfassung ohne Starterfragen meldet *Für dieses Projekt gibt es keine vorgeschlagenen Fragen.*
 
 ### Limits
 
@@ -141,7 +141,7 @@ Die Premium-Nutzung in einer App wird auf das Premium-Budget des Workspace, fest
 
 Jeder angemeldete Betrachter, der Mitglied des Projekts der App ist und die Berechtigung `analyze.connection.read` hat, kann in ihr Weave fragen. Der Chat begrüßt ihn mit dem Zweck der App und ihren Starter-Prompts. Ein Mitglied ohne diese Berechtigung sieht stattdessen *Sie haben keinen Zugriff auf die Daten hinter Weave in dieser App. Wenden Sie sich an den App-Eigentümer.*; auf einem Basis-Image vor Panel 0.11.11 oder Dash 0.3.12 sieht es *Etwas ist schiefgelaufen. Versuchen Sie es erneut.* oder *Weave konnte nicht geladen werden. Laden Sie die Seite neu und versuchen Sie es erneut.*
 
-Mit dem neuen Basis-Image (Panel 0.11.9 oder höher, Dash 0.3.11 oder höher) sieht der Chat aus wie ein schlichtes Chatfenster. Die Fragen eines Betrachters erscheinen als graue Sprechblase rechts, und die Antworten von Weave laufen über die volle Breite. Das Feld, in dem der Betrachter tippt, hat den Sendepfeil in seinem Inneren unten rechts, und die Starter-Prompts stehen als Pillen darüber. In einer Panel-App (ab 0.11.11) bleibt der Pfeil deaktiviert, solange das Feld leer ist, auch direkt nach einer Antwort. Eine Panel-App, die eigene `widgets` übergibt, behält die eigene Eingabezeile von Panel.
+Mit dem überarbeiteten Basis-Image (Panel 0.11.9 oder höher, Dash 0.3.11 oder höher) sieht der Chat aus wie ein schlichtes Chatfenster. Die Fragen eines Betrachters erscheinen als graue Sprechblase rechts, und die Antworten von Weave laufen über die volle Breite. Das Feld, in dem der Betrachter tippt, hat den Sendepfeil in seinem Inneren unten rechts, und die Starter-Prompts stehen als Pillen darüber. In einer Panel-App (ab 0.11.11) bleibt der Pfeil deaktiviert, solange das Feld leer ist, auch direkt nach einer Antwort. Eine Panel-App, die eigene `widgets` übergibt, behält die eigene Eingabezeile von Panel.
 
 Die hier zitierten Schaltflächen und Meldungen sind die eines Panel-Chats auf Deutsch (mit `?lang=de` in der URL der Seite; `?lang=fr` wählt Französisch); ein Dash-Chat zeigt sie immer auf Englisch.
 
@@ -157,7 +157,7 @@ Die hier zitierten Schaltflächen und Meldungen sind die eines Panel-Chats auf D
 
 Sobald Weave eingeschaltet ist, zeigt der Abschnitt **Weave** über **Weave-Einstellungen speichern** eine Zeile wie *Letzte 30 Tage: 12 Fragen, 2 abgelehnt. In diesem Monat: 0,84 $ ausgegeben.* Die Fragen sind die, die Weave beantwortet hat. Eine abgelehnte Frage ist eine, die Weave als nicht zur App gehörend abgewiesen hat, und sie wird nur hier gezählt, sodass diese Zeile 12 beantwortete und 2 abgelehnte bedeutet. Die Ausgaben beziehen sich auf den Kalendermonat in UTC, den Monat, auf den das Monatsbudget begrenzt ist.
 
-Der Aktivitätsbericht des Workspace führt jede beantwortete Frage als **Asked Weave in an app** mit dem Namen der App auf und führt die abgelehnten nicht auf. Siehe [Get Workspace Usage](/de/reference/workflow-steps/general/get-workspace-usage/).
+Der Aktivitätsbericht des Workspace führt jede beantwortete Frage, die ein Mitglied gestellt hat, als **Asked Weave in an app** mit dem Namen der App auf und führt die abgelehnten nicht auf. Siehe [Get Workspace Usage](/de/reference/workflow-steps/general/get-workspace-usage/).
 
 ## Nächste Schritte
 

@@ -195,7 +195,7 @@ Votre dépôt doit être accessible via une **connexion git** dans PlaidCloud. S
 
    - **Conception** : choisissez **FAST** pour le design moderne de PlaidCloud, ou **Par défaut** si le CSS de l'application attend le style par défaut de Panel.
    - **Inactivité (minutes)** : la durée pendant laquelle l'application reste active sans trafic avant de revenir à zéro. La valeur par défaut est de 5 minutes.
-   - **Autoriser l'accès public** : cochez pour autoriser l'accès sans authentification ; sinon, les lecteurs doivent se connecter à votre tenant.
+   - **Autoriser l'accès public** : ne change pas qui peut ouvrir l'application, car les lecteurs se connectent toujours à votre tenant.
 5. Sous **Avancé (diffusion intégrée)** : facultatif. Par défaut, l'application n'est servie que depuis votre tenant PlaidCloud. Pour l'intégrer dans un autre site, cliquez sur **Ajouter un domaine** et saisissez chaque domaine autorisé à la charger, un par ligne : un hôte uniquement, sans schéma ni chemin (par exemple `example.com` ou `app.example.com:8443`). Laissez la liste vide, sauf si vous intégrez l'application ailleurs.
 6. Cliquez sur **Publier**.
 

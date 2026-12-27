@@ -108,4 +108,4 @@ Como a conexão já aplica as permissões de projeto do visualizador, essa filtr
 
 ## Aplicativos públicos
 
-Se você publicou com **Permitir acesso público**, o aplicativo é servido sem logon, portanto não há visualizador a representar — `current_user()` retorna uma string vazia e `get_connection()` não tem token de sessão com o qual se autenticar, então gera um erro. Limite os aplicativos públicos a dados seguros para qualquer pessoa ou deixe o acesso público desativado, para que os visualizadores se conectem e o modelo por usuário descrito acima se aplique.
+**Permitir acesso público** não abre um aplicativo Dash para quem não fez login: todo visualizador faz login, e somente os membros do projeto do aplicativo podem abri-lo. O modelo por usuário descrito acima se aplica com a opção marcada ou não.

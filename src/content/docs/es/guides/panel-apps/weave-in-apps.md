@@ -13,11 +13,11 @@ Una aplicación de Panel de servidor o una aplicación de Dash puede tener un cu
 | El autor de la aplicación | Agrega el cuadro de chat a la aplicación | El código de la aplicación |
 | Alguien con acceso de edición al proyecto de la aplicación y con el rol para editar aplicaciones | Activa Weave para la aplicación y elige qué puede leer y cuánto se puede usar | La sección **Weave** de la ventana de edición de la aplicación |
 
-Weave no responde hasta que se hacen ambas cosas: con la nueva imagen base (Panel 0.11.8 o posterior, Dash 0.3.10 o posterior), el cuadro de chat permanece oculto en una aplicación cuya sección **Weave** está desactivada. Weave en una aplicación es para las aplicaciones de Panel de servidor y las aplicaciones de Dash. Una aplicación que se ejecuta solo en el navegador (WASM) no tiene sección **Weave**, y tampoco la tiene una vista previa de Studio, que sigue a su aplicación: el servidor rechaza la configuración de Weave de una vista previa con *A preview is managed by Studio and cannot use Weave.*
+Weave no responde hasta que se hacen ambas cosas: con la nueva imagen base (Panel 0.11.8 o posterior, Dash 0.3.10 o posterior), el cuadro de chat permanece oculto en una aplicación cuya sección **Weave** está desactivada. Weave en una aplicación es para las aplicaciones de Panel de servidor y las aplicaciones de Dash. Una aplicación que se ejecuta solo en el navegador (WASM) no tiene sección **Weave**, y tampoco la tiene una vista previa de Studio, que no muestra ningún chat: el servidor rechaza la configuración de Weave de una vista previa con *A preview is managed by Studio and cannot use Weave.*
 
 ## Agregar el chat a una aplicación de Panel
 
-El cuadro de chat es `WeaveChat`, del módulo `plaidcloud_panel.weave` de la imagen base de Panel (versión 0.11.6 o posterior; el selector de modelo necesita la 0.11.7 o posterior, que el cuadro se oculte por sí mismo donde Weave está desactivado necesita la 0.11.8, el icono de copia de la respuesta necesita la 0.11.9, y que la flecha de envío permanezca deshabilitada con el cuadro vacío, el mensaje para un espectador sin acceso a los datos y el nombre del icono de copia en alemán y en francés necesitan la 0.11.11). Una aplicación que no importa el módulo no cambia.
+El cuadro de chat es `WeaveChat`, del módulo `plaidcloud_panel.weave` de la imagen base de Panel (versión 0.11.6 o posterior; el selector de modelo necesita la 0.11.7 o posterior, que el cuadro se oculte por sí mismo donde Weave está desactivado necesita la 0.11.8, el icono de copia de la respuesta necesita la 0.11.9, y que la flecha de envío permanezca deshabilitada después de una respuesta mientras el cuadro está vacío, el mensaje para un espectador sin acceso a los datos y el nombre del icono de copia en alemán y en francés necesitan la 0.11.11). Una aplicación que no importa el módulo no cambia.
 
 ```python
 import panel as pn
@@ -116,7 +116,7 @@ Un elemento guardado que se eliminó más tarde, o que se movió fuera del proye
 
 ### Mensajes iniciales
 
-**Preguntas iniciales (hasta 6)** son las preguntas que ofrece el chat como botones: hasta seis, de 120 caracteres como máximo cada una. **Sugerir a partir de los datos** rellena los campos vacíos con las preguntas iniciales del resumen de Data Foundation del proyecto, y omite las que superan los 120 caracteres y las que ya están en un campo. Cuando todos los campos están rellenos, indica *Todas las preguntas iniciales están completas. Borre una para obtener una sugerencia.* Un proyecto que no tiene resumen indica *Este proyecto no tiene preguntas sugeridas.*
+**Preguntas iniciales (hasta 6)** son las preguntas que ofrece el chat como botones: hasta seis, de 120 caracteres como máximo cada una. **Sugerir a partir de los datos** rellena los campos vacíos con las preguntas iniciales del resumen de Data Foundation del proyecto, y omite las que superan los 120 caracteres y las que ya están en un campo. Cuando todos los campos están rellenos, indica *Todas las preguntas iniciales están completas. Borre una para obtener una sugerencia.* Un proyecto sin resumen, o con un resumen sin preguntas iniciales, indica *Este proyecto no tiene preguntas sugeridas.*
 
 ### Límites
 
@@ -141,7 +141,7 @@ El uso premium en una aplicación cuenta para el presupuesto premium del espacio
 
 Cualquier persona con sesión iniciada que sea miembro del proyecto de la aplicación y tenga el permiso `analyze.connection.read` puede preguntar a Weave en ella. El chat la recibe con la finalidad de la aplicación y sus mensajes iniciales. Un miembro sin ese permiso ve en su lugar *You don't have access to the data behind Weave in this app. Ask the app owner.*; con una imagen base anterior a Panel 0.11.11 o Dash 0.3.12 ve *Something went wrong. Try again.* o *Weave didn't load. Reload the page to try again.*
 
-Con la nueva imagen base (Panel 0.11.9 o posterior, Dash 0.3.11 o posterior), el chat tiene el aspecto de un panel de chat sencillo. Las preguntas del espectador aparecen en una burbuja gris a la derecha, y las respuestas de Weave ocupan todo el ancho. El cuadro donde escribe el espectador tiene la flecha de envío dentro, abajo a la derecha, y las preguntas iniciales aparecen sobre él como píldoras. En una aplicación de Panel (0.11.11 o posterior) la flecha permanece deshabilitada mientras el cuadro está vacío, también justo después de una respuesta. Una aplicación de Panel que pasa sus propios `widgets` conserva la fila de entrada propia de Panel.
+Con la imagen base rediseñada (Panel 0.11.9 o posterior, Dash 0.3.11 o posterior), el chat tiene el aspecto de un panel de chat sencillo. Las preguntas del espectador aparecen en una burbuja gris a la derecha, y las respuestas de Weave ocupan todo el ancho. El cuadro donde escribe el espectador tiene la flecha de envío dentro, abajo a la derecha, y las preguntas iniciales aparecen sobre él como píldoras. En una aplicación de Panel (0.11.11 o posterior) la flecha permanece deshabilitada mientras el cuadro está vacío, también justo después de una respuesta. Una aplicación de Panel que pasa sus propios `widgets` conserva la fila de entrada propia de Panel.
 
 Los botones y mensajes propios del chat, citados en esta página, están en inglés. La excepción es una aplicación de Panel, donde aparecen en alemán o en francés cuando lo pide el idioma del navegador del espectador, o `?lang=de` o `?lang=fr` en la URL de la página. El chat de una aplicación de Dash siempre está en inglés.
 
@@ -157,7 +157,7 @@ Los botones y mensajes propios del chat, citados en esta página, están en ingl
 
 Una vez activado Weave, la sección **Weave** muestra una línea como *Últimos 30 días: 12 preguntas, 2 rechazadas. Este mes: 0,84 USD gastados.* encima de **Guardar configuración de Weave**. Las preguntas son las que Weave respondió. Una pregunta rechazada es una que Weave desestimó por no estar relacionada con la aplicación, y solo se cuenta aquí, de modo que esa línea significa 12 respondidas y 2 rechazadas. El gasto corresponde al mes natural en UTC, el mes al que se ciñe el presupuesto mensual.
 
-El informe de actividad del espacio de trabajo enumera cada pregunta respondida como **Asked Weave in an app**, con el nombre de la aplicación, y no enumera las rechazadas. Consulte el paso [Get Workspace Usage](/es/reference/workflow-steps/general/get-workspace-usage/).
+El informe de actividad del espacio de trabajo enumera cada pregunta respondida que hizo un miembro como **Asked Weave in an app**, con el nombre de la aplicación, y no enumera las rechazadas. Consulte el paso [Get Workspace Usage](/es/reference/workflow-steps/general/get-workspace-usage/).
 
 ## Pasos siguientes
 

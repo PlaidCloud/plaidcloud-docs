@@ -108,4 +108,4 @@ Comme la connexion applique déjà les autorisations du lecteur sur le projet, c
 
 ## Applications publiques
 
-Si vous avez publié avec **Autoriser l'accès public**, l'application est servie sans connexion : il n'y a donc aucun lecteur au nom duquel agir. `current_user()` renvoie une chaîne vide et `get_connection()` n'a aucun jeton de session avec lequel s'authentifier, si bien qu'elle lève une exception. Limitez les applications publiques à des données sans risque pour tout le monde, ou laissez l'accès public désactivé afin que les lecteurs se connectent et que le modèle par utilisateur décrit ci-dessus s'applique.
+**Autoriser l'accès public** n'ouvre pas une appli Dash aux personnes qui ne sont pas connectées : chaque lecteur se connecte, et seuls les membres du projet de l'application peuvent l'ouvrir. Le modèle par utilisateur décrit ci-dessus s'applique, que cette option soit cochée ou non.

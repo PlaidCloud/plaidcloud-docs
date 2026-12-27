@@ -108,4 +108,4 @@ Como la conexión ya aplica los permisos de proyecto del espectador, este filtra
 
 ## Aplicaciones públicas
 
-Si publicó con **Permitir acceso público**, la aplicación se sirve sin inicio de sesión, por lo que no hay ningún espectador como el cual actuar: `current_user()` devuelve una cadena vacía y `get_connection()` no tiene ningún token de sesión con el que autenticarse, por lo que genera un error. Limite las aplicaciones públicas a datos que sean seguros para cualquier persona, o deje desactivado el acceso público para que los espectadores inicien sesión y se aplique el modelo por usuario descrito arriba.
+**Permitir acceso público** no abre una aplicación de Dash a quienes no han iniciado sesión: todos los espectadores inician sesión, y solo los miembros del proyecto de la aplicación pueden abrirla. El modelo por usuario descrito arriba se aplica esté o no marcada esa opción.

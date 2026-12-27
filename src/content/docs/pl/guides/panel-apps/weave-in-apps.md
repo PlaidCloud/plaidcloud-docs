@@ -13,11 +13,11 @@ Serwerowa aplikacja Panel lub aplikacja Dash może mieć pole czatu Weave. Osoby
 | Autor aplikacji | Dodaje pole czatu do aplikacji | Kod aplikacji |
 | Osoba z dostępem do edycji projektu aplikacji i uprawnieniem do edytowania aplikacji | Włącza Weave dla aplikacji i wybiera, co może odczytywać i w jakim stopniu może być używany | Sekcja **Weave** okna edycji aplikacji |
 
-Weave nie odpowiada, dopóki obie czynności nie zostaną wykonane: na nowym obrazie bazowym (Panel 0.11.8 lub nowszy, Dash 0.3.10 lub nowszy) pole czatu pozostaje ukryte w aplikacji, której sekcja **Weave** jest wyłączona. Weave w aplikacji jest przeznaczony dla serwerowych aplikacji Panel i aplikacji Dash. Aplikacja działająca wyłącznie w przeglądarce (WASM) nie ma sekcji **Weave**, podobnie jak podgląd Studio, który podąża za swoją aplikacją: serwer odrzuca ustawienia Weave dla podglądu komunikatem *A preview is managed by Studio and cannot use Weave.*
+Weave nie odpowiada, dopóki obie czynności nie zostaną wykonane: na nowym obrazie bazowym (Panel 0.11.8 lub nowszy, Dash 0.3.10 lub nowszy) pole czatu pozostaje ukryte w aplikacji, której sekcja **Weave** jest wyłączona. Weave w aplikacji jest przeznaczony dla serwerowych aplikacji Panel i aplikacji Dash. Aplikacja działająca wyłącznie w przeglądarce (WASM) nie ma sekcji **Weave**, podobnie jak podgląd Studio, który nie pokazuje czatu: serwer odrzuca ustawienia Weave dla podglądu komunikatem *A preview is managed by Studio and cannot use Weave.*
 
 ## Dodawanie czatu do aplikacji Panel
 
-Pole czatu to `WeaveChat` w module `plaidcloud_panel.weave` obrazu bazowego Panel (wersja 0.11.6 lub nowsza; selektor modelu wymaga wersji 0.11.7 lub nowszej, samoczynne ukrywanie pola tam, gdzie Weave jest wyłączony, wymaga wersji 0.11.8, ikona kopiowania odpowiedzi wymaga wersji 0.11.9, a pozostawanie strzałki wysyłania wyłączonej przy pustym polu, komunikat dla osoby przeglądającej bez dostępu do danych oraz nazwa ikony kopiowania po niemiecku i francusku wymagają wersji 0.11.11). Aplikacja, która nie importuje tego modułu, pozostaje bez zmian.
+Pole czatu to `WeaveChat` w module `plaidcloud_panel.weave` obrazu bazowego Panel (wersja 0.11.6 lub nowsza; selektor modelu wymaga wersji 0.11.7 lub nowszej, samoczynne ukrywanie pola tam, gdzie Weave jest wyłączony, wymaga wersji 0.11.8, ikona kopiowania odpowiedzi wymaga wersji 0.11.9, a pozostawanie strzałki wysyłania wyłączonej po odpowiedzi, gdy pole jest puste, komunikat dla osoby przeglądającej bez dostępu do danych oraz nazwa ikony kopiowania po niemiecku i francusku wymagają wersji 0.11.11). Aplikacja, która nie importuje tego modułu, pozostaje bez zmian.
 
 ```python
 import panel as pn
@@ -116,7 +116,7 @@ Zapisany element, który później usunięto lub przeniesiono poza projekt, nie 
 
 ### Podpowiedzi początkowe
 
-**Pytania startowe (do 6)** to pytania, które czat oferuje jako przyciski: do sześciu, każde mające najwyżej 120 znaków. **Zasugeruj na podstawie danych** wypełnia puste pola pytaniami początkowymi z podsumowania Data Foundation projektu, pomijając te dłuższe niż 120 znaków i te, które już są w którymś polu. Gdy wszystkie pola są wypełnione, pojawia się komunikat *Wszystkie pytania startowe są wypełnione. Wyczyść jedno, aby uzyskać sugestię.* Projekt bez podsumowania informuje: *Ten projekt nie ma sugerowanych pytań.*
+**Pytania startowe (do 6)** to pytania, które czat oferuje jako przyciski: do sześciu, każde mające najwyżej 120 znaków. **Zasugeruj na podstawie danych** wypełnia puste pola pytaniami początkowymi z podsumowania Data Foundation projektu, pomijając te dłuższe niż 120 znaków i te, które już są w którymś polu. Gdy wszystkie pola są wypełnione, pojawia się komunikat *Wszystkie pytania startowe są wypełnione. Wyczyść jedno, aby uzyskać sugestię.* Projekt bez podsumowania lub z podsumowaniem bez pytań startowych informuje: *Ten projekt nie ma sugerowanych pytań.*
 
 ### Limity
 
@@ -141,7 +141,7 @@ Użycie modeli premium w aplikacji wlicza się do budżetu premium obszaru roboc
 
 Pytać w niej Weave może każdy zalogowany członek projektu aplikacji, który ma uprawnienie `analyze.connection.read`. Czat wita osobę przeglądającą celem aplikacji i jej podpowiedziami początkowymi. Członek bez tego uprawnienia widzi zamiast tego *You don't have access to the data behind Weave in this app. Ask the app owner.*; na obrazie bazowym starszym niż Panel 0.11.11 lub Dash 0.3.12 widzi *Something went wrong. Try again.* lub *Weave didn't load. Reload the page to try again.*
 
-Na nowym obrazie bazowym (Panel 0.11.9 lub nowszy, Dash 0.3.11 lub nowszy) czat wygląda jak zwykły panel czatu. Pytania osoby przeglądającej są szarym dymkiem po prawej stronie, a odpowiedzi Weave zajmują całą szerokość. Pole, w którym osoba przeglądająca pisze, ma strzałkę wysyłania w środku, w prawym dolnym rogu, a podpowiedzi początkowe znajdują się nad nim jako przyciski w kształcie pigułek. W aplikacji Panel (0.11.11 lub nowszy) strzałka pozostaje wyłączona, dopóki pole jest puste, także zaraz po odpowiedzi. Aplikacja Panel, która przekazuje własne `widgets`, zachowuje własny wiersz wprowadzania Panel.
+Na obrazie bazowym ze zmienionym wyglądem (Panel 0.11.9 lub nowszy, Dash 0.3.11 lub nowszy) czat wygląda jak zwykły panel czatu. Pytania osoby przeglądającej są szarym dymkiem po prawej stronie, a odpowiedzi Weave zajmują całą szerokość. Pole, w którym osoba przeglądająca pisze, ma strzałkę wysyłania w środku, w prawym dolnym rogu, a podpowiedzi początkowe znajdują się nad nim jako przyciski w kształcie pigułek. W aplikacji Panel (0.11.11 lub nowszy) strzałka pozostaje wyłączona, dopóki pole jest puste, także zaraz po odpowiedzi. Aplikacja Panel, która przekazuje własne `widgets`, zachowuje własny wiersz wprowadzania Panel.
 
 Własne przyciski i komunikaty czatu, cytowane na tej stronie, są po angielsku. Wyjątkiem jest aplikacja Panel, w której są po niemiecku lub francusku, gdy o to poprosi język przeglądarki osoby przeglądającej albo `?lang=de` lub `?lang=fr` w adresie URL strony. Czat aplikacji Dash jest zawsze po angielsku.
 
@@ -157,7 +157,7 @@ Własne przyciski i komunikaty czatu, cytowane na tej stronie, są po angielsku.
 
 Gdy Weave jest włączony, sekcja **Weave** pokazuje wiersz w rodzaju *Ostatnie 30 dni: 12 pytania, 2 odrzuconych. W tym miesiącu: wydano 0,84 USD.* nad przyciskiem **Zapisz ustawienia Weave**. Pytania to te, na które Weave odpowiedział. Odrzucone pytanie to takie, które Weave odrzucił jako niezwiązane z aplikacją, i jest liczone tylko tutaj, więc ten wiersz oznacza 12 odpowiedzianych i 2 odrzucone. Wydatki dotyczą miesiąca kalendarzowego w UTC, czyli miesiąca, do którego odnosi się miesięczny budżet.
 
-Raport aktywności obszaru roboczego pokazuje każde pytanie, na które odpowiedziano, jako **Asked Weave in an app**, z nazwą aplikacji, a odrzuconych nie wymienia. Zobacz [Get Workspace Usage (krok)](/pl/reference/workflow-steps/general/get-workspace-usage/).
+Raport aktywności obszaru roboczego pokazuje każde pytanie zadane przez członka, na które odpowiedziano, jako **Asked Weave in an app**, z nazwą aplikacji, a odrzuconych nie wymienia. Zobacz [Get Workspace Usage (krok)](/pl/reference/workflow-steps/general/get-workspace-usage/).
 
 ## Następne kroki
 
