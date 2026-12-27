@@ -107,4 +107,4 @@ Because the connection already enforces the viewer's project permissions, this f
 
 ## Public Apps
 
-If you published with **Allow Public Access**, the app serves without a sign-in, so there is no viewer to act as — `current_user()` returns an empty string and `get_connection()` has no session token to authenticate with, so it raises. Keep public apps to data that's safe for anyone, or leave public access off so viewers sign in and the per-user model above applies.
+**Allow Public Access** doesn't open a Dash app to people who aren't signed in: every viewer signs in, and only members of the app's project can open it. The per-user model above applies whether or not it is ticked.

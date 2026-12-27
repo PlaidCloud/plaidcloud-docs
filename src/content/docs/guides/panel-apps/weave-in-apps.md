@@ -12,11 +12,11 @@ A server Panel app or a Dash app can have a Weave chat box. Its viewers ask ques
 | The app's author | Adds the chat box to the app | The app's code |
 | Someone with edit access to the app's project and the role to edit apps | Turns Weave on for the app and chooses what it may read and how much it may be used | The **Weave** section of the app's edit window |
 
-Weave doesn't answer until both are done: on the new base image (Panel 0.11.8 or later, Dash 0.3.10 or later), the chat box stays hidden in an app whose **Weave** section is off. Weave in an app is for server Panel apps and Dash apps. A browser-only (WASM) app has no **Weave** section, and neither has a Studio preview, which follows its app: the server refuses Weave settings for one with *A preview is managed by Studio and cannot use Weave.*
+Weave doesn't answer until both are done: on the new base image (Panel 0.11.8 or later, Dash 0.3.10 or later), the chat box stays hidden in an app whose **Weave** section is off. Weave in an app is for server Panel apps and Dash apps. A browser-only (WASM) app has no **Weave** section, and neither has a Studio preview, which shows no chat: the server refuses Weave settings for one with *A preview is managed by Studio and cannot use Weave.*
 
 ## Add the Chat to a Panel App
 
-The chat box is `WeaveChat`, in the `plaidcloud_panel.weave` module of the Panel base image (version 0.11.6 or later; the model picker needs 0.11.7 or later, the box hiding itself where Weave is off needs 0.11.8, the answer's copy icon needs 0.11.9, and the send arrow staying disabled on an empty box, the message to a viewer without access to the data and the copy icon's name in German and French need 0.11.11). An app that doesn't import the module is unchanged.
+The chat box is `WeaveChat`, in the `plaidcloud_panel.weave` module of the Panel base image (version 0.11.6 or later; the model picker needs 0.11.7 or later, the box hiding itself where Weave is off needs 0.11.8, the answer's copy icon needs 0.11.9, and the send arrow staying disabled after an answer while the box is empty, the message to a viewer without access to the data and the copy icon's name in German and French need 0.11.11). An app that doesn't import the module is unchanged.
 
 ```python
 import panel as pn
@@ -115,7 +115,7 @@ A saved item that was later deleted, or moved out of the project, is no longer o
 
 ### Starter Prompts
 
-**Starter prompts (up to 6)** are the questions the chat offers as buttons: up to six, each at most 120 characters. **Suggest from the data** fills the empty fields with the starter questions of the project's Data Foundation summary, leaving out any longer than 120 characters and any already in a field. When every field is filled it says *All the starter prompts are filled in. Clear one to get a suggestion.* A project without a summary says *This project has no suggested questions.*
+**Starter prompts (up to 6)** are the questions the chat offers as buttons: up to six, each at most 120 characters. **Suggest from the data** fills the empty fields with the starter questions of the project's Data Foundation summary, leaving out any longer than 120 characters and any already in a field. When every field is filled it says *All the starter prompts are filled in. Clear one to get a suggestion.* A project with no summary, or a summary without starter questions, says *This project has no suggested questions.*
 
 ### Limits
 
@@ -140,7 +140,7 @@ Premium use in an app counts against the workspace's premium budget, set in [AI 
 
 Anyone signed in who is a member of the app's project and holds the `analyze.connection.read` permission can ask Weave in it. The chat greets them with the app's purpose and its starter prompts. A member without that permission sees *You don't have access to the data behind Weave in this app. Ask the app owner.* instead; on a base image before Panel 0.11.11 or Dash 0.3.12 they see *Something went wrong. Try again.* or *Weave didn't load. Reload the page to try again.*
 
-On the new base image (Panel 0.11.9 or later, Dash 0.3.11 or later), the chat looks like a plain chat panel. A viewer's questions are a gray bubble on the right, and Weave's answers run the full width. The box where the viewer types has the send arrow inside it at the bottom right, and the starter prompts sit above it as pills. In a Panel app (0.11.11 or later) the arrow stays disabled while the box is empty, also right after an answer. A Panel app that passes its own `widgets` keeps Panel's own input row.
+On the restyled base image (Panel 0.11.9 or later, Dash 0.3.11 or later), the chat looks like a plain chat panel. A viewer's questions are a gray bubble on the right, and Weave's answers run the full width. The box where the viewer types has the send arrow inside it at the bottom right, and the starter prompts sit above it as pills. In a Panel app (0.11.11 or later) the arrow stays disabled while the box is empty, also right after an answer. A Panel app that passes its own `widgets` keeps Panel's own input row.
 
 The chat's own buttons and messages, quoted on this page, are in English. The exception is a Panel app, where they are in German or French when the viewer's browser language, or `?lang=de` or `?lang=fr` on the page URL, asks for it. A Dash app's chat is always in English.
 
@@ -156,7 +156,7 @@ The chat's own buttons and messages, quoted on this page, are in English. The ex
 
 Once Weave is on, the **Weave** section shows a line such as *Last 30 days: 12 questions, 2 declined. This month: $0.84 spent.* above **Save Weave settings**. The questions are the ones Weave answered. A declined question is one Weave turned away as unrelated to the app, and it is counted only here, so that line means 12 answered and 2 declined. The spend is the calendar month in UTC, the month the monthly budget is held to.
 
-The workspace's activity report lists each answered question as **Asked Weave in an app**, with the app's name, and doesn't list the declined ones. See [Get Workspace Usage](/reference/workflow-steps/general/get-workspace-usage/).
+The workspace's activity report lists each answered question a member asked as **Asked Weave in an app**, with the app's name, and doesn't list the declined ones. See [Get Workspace Usage](/reference/workflow-steps/general/get-workspace-usage/).
 
 ## Next Steps
 
