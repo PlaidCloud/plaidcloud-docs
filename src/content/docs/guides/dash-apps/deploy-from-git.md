@@ -103,7 +103,7 @@ Now point a Dash deployment at that connection.
    - **Git Connection** — the PlaidCloud Git connection you created in step 3.
    - **Branch** — `main`. Pushes to this branch rebuild and redeploy the app automatically.
    - **Entry Point** — `app.py`.
-4. Under **Runtime**, choose the **CPU**, **Memory**, and **Idle (minutes)** window. Tick **Allow Public Access** only if the app should be reachable without signing in. There's no **Design** setting — that's a Panel-specific option.
+4. Under **Runtime**, choose the **CPU**, **Memory**, and **Idle (minutes)** window. **Allow Public Access** doesn't change who can open the app: viewers always sign in. There's no **Design** setting — that's a Panel-specific option.
 5. Under **Advanced (Embedded Serving)** — optional. Leave it empty unless you're embedding the app in another site.
 6. Click **Publish**.
 

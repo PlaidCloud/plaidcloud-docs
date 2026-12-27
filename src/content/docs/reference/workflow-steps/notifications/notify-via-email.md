@@ -48,7 +48,7 @@ Additionally, standard HTML code is permitted in the body to further customize t
 ### Attachments
 
 
-Attaching files to emails is very simple. Select a file or folder from Document to attach. If a folder is selected, the contents of the folder will be attached as individual files. Variable substitution works with paths for better control of file attachments when sending out personalized emails.
+Attaching files to emails is very simple. Select a file or folder from Document to attach. If a folder is selected, every file in it and its subfolders is attached as an individual file. Variable substitution works with paths for better control of file attachments when sending out personalized emails.
 
 
 

@@ -26,6 +26,7 @@ One PDF per input file. For a folder, each file's PDF is written into a folder n
 
 ## Notes
 
+- Files in subfolders are included. When several share a name, the step works on the one nearest the top of the folder, and its warning names up to five of the others. Files already in the folder the results go to are left out when that folder is inside the input folder.
 - If the input path does not exist or has no files in it, the step finishes with a warning that names the path and processes nothing, and the workflow continues.
 - The destination cannot be the input path.
 

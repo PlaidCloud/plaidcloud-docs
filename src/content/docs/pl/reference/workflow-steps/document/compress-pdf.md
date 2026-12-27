@@ -23,7 +23,7 @@ Skompresowany plik PDF w ścieżce wyjściowej. W przypadku folderu każdy plik 
 
 ## Uwagi
 
-- Ścieżka wyjściowa nie może być ścieżką wejściową, więc źródło nigdy nie jest nadpisywane.
+- Ścieżka wyjściowa nie może być ścieżką wejściową, więc źródło nigdy nie jest nadpisywane. Pliki znajdujące się już w folderze, do którego trafiają wyniki, są pomijane, gdy ten folder leży wewnątrz folderu wejściowego.
 - Jeśli ścieżka wejściowa nie istnieje lub nie zawiera plików, krok kończy się ostrzeżeniem wskazującym ścieżkę, nic nie przetwarza, a przepływ pracy jest kontynuowany.
 - Plik PDF, którego nie można skompresować, powoduje niepowodzenie kroku z podaniem pliku i przyczyny.
 

@@ -108,4 +108,4 @@ Da die Verbindung die Projektberechtigungen des Betrachters bereits durchsetzt, 
 
 ## Öffentliche Apps
 
-Wenn Sie mit **Öffentlichen Zugriff zulassen** veröffentlicht haben, wird die App ohne Anmeldung bereitgestellt. Es gibt also keinen Betrachter, als den sie handeln könnte – `current_user()` gibt eine leere Zeichenfolge zurück, und `get_connection()` hat kein Sitzungstoken zur Authentifizierung und löst daher eine Ausnahme aus. Beschränken Sie öffentliche Apps auf Daten, die für jeden unbedenklich sind, oder lassen Sie den öffentlichen Zugriff deaktiviert, damit sich Betrachter anmelden und das oben beschriebene benutzerspezifische Modell gilt.
+**Öffentlichen Zugriff zulassen** öffnet eine Dash-App nicht für Personen, die nicht angemeldet sind: Jeder Betrachter meldet sich an. Das oben beschriebene benutzerspezifische Modell gilt unabhängig davon, ob das Kontrollkästchen aktiviert ist.

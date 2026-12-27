@@ -21,6 +21,7 @@ Ein JPEG mit 500 × 500 Pixeln, aus der Mitte der Quelle beschnitten. Bei einem 
 
 - Der Ausschnitt wird aus der Bildmitte genommen; es wird kein Gesicht gesucht, daher sollten Sie Quellfotos so wählen, dass die Person zentriert ist.
 - Eine Datei, die sich nicht als Bild lesen lässt, wird unverändert in die Ausgabe kopiert, statt den Schritt fehlschlagen zu lassen.
+- Dateien in Unterordnern werden einbezogen. Tragen mehrere denselben Namen, bearbeitet der Schritt diejenige, die der obersten Ebene des Ordners am nächsten liegt, und seine Warnung nennt bis zu fünf der anderen. Dateien, die sich bereits im Ordner für die Ergebnisse befinden, werden ausgelassen, wenn dieser Ordner innerhalb des Eingabeordners liegt.
 - Wenn der Eingabepfad nicht existiert oder keine Dateien enthält, wird der Schritt mit einer Warnung beendet, die den Pfad nennt, und verarbeitet nichts; der Workflow wird fortgesetzt.
 - Der Ausgabepfad darf nicht der Eingabepfad sein.
 

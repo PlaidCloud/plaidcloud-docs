@@ -23,7 +23,7 @@ Um PDF comprimido no caminho de saída. No caso de uma pasta, cada PDF é escrit
 
 ## Notas
 
-- O caminho de saída não pode ser o caminho de entrada, pelo que a origem nunca é substituída.
+- O caminho de saída não pode ser o caminho de entrada, pelo que a origem nunca é substituída. Os ficheiros que já estejam na pasta para onde vão os resultados são excluídos quando essa pasta está dentro da pasta de entrada.
 - Se o caminho de entrada não existir ou não tiver ficheiros, o passo termina com um aviso que indica o caminho e não processa nada, e o fluxo de trabalho continua.
 - Um PDF que não possa ser comprimido faz o passo falhar, indicando o ficheiro e o motivo.
 

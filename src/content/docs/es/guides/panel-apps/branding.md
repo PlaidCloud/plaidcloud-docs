@@ -74,7 +74,7 @@ Revisar no cambia nada. La columna **Proyecto** de **Aplicaciones** muestra el p
 
 ### Acceso
 
-Una aplicación de un proyecto solo se abre para los miembros de ese proyecto, o para cualquier persona si **Permitir acceso público** está activado. **Revisar** enumera los miembros del espacio de trabajo que no están en el proyecto, para que pueda agregarlos antes de asignar la aplicación.
+Una aplicación de un proyecto solo se abre para los miembros de ese proyecto. **Revisar** enumera los miembros del espacio de trabajo que no están en el proyecto, para que pueda agregarlos antes de asignar la aplicación.
 
 ## Siguientes pasos
 

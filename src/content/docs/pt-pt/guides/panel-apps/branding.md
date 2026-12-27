@@ -74,7 +74,7 @@ Rever não altera nada. A coluna **Projeto** em **Aplicações** mostra o projet
 
 ### Acesso
 
-Uma aplicação num projeto só abre para os membros desse projeto, ou para qualquer pessoa se **Permitir acesso público** estiver ativado. **Rever** lista os membros da área de trabalho que não estão no projeto, para que os possa adicionar antes de atribuir a aplicação.
+Uma aplicação num projeto só abre para os membros desse projeto. **Rever** lista os membros da área de trabalho que não estão no projeto, para que os possa adicionar antes de atribuir a aplicação.
 
 ## Passos seguintes
 

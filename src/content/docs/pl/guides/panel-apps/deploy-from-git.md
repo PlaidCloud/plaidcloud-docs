@@ -87,7 +87,7 @@ Teraz skieruj wdrożenie serwerowe na to połączenie.
    - **Połączenie Git** — połączenie PlaidCloud Git utworzone w kroku 3.
    - **Gałąź** — `main`. Wypchnięcia do tej gałęzi automatycznie przebudowują i ponownie wdrażają aplikację.
    - **Punkt wejścia** — `app.py`.
-4. W sekcji **Środowisko uruchomieniowe** wybierz **CPU**, **Pamięć**, **Projekt** (**FAST** dla nowoczesnego wyglądu PlaidCloud) oraz okno **Bezczynność**. Zaznacz **Zezwól na dostęp publiczny** tylko wtedy, gdy aplikacja ma być dostępna bez logowania.
+4. W sekcji **Środowisko uruchomieniowe** wybierz **CPU**, **Pamięć**, **Projekt** (**FAST** dla nowoczesnego wyglądu PlaidCloud) oraz okno **Bezczynność**. Opcja **Zezwól na dostęp publiczny** nie zmienia tego, kto może otworzyć aplikację: przeglądający zawsze się logują.
 5. Kliknij **Opublikuj**.
 
 Każde pole w tym oknie jest opisane w [Tworzenie aplikacji Panel](/pl/guides/panel-apps/creating/#publikowanie-aplikacji).

@@ -1,0 +1,79 @@
+---
+title: Dostęp do Ramp dla Data Foundation
+description: Co administrator Ramp konfiguruje, aby PlaidCloud Data Foundation mogło odczytywać z Ramp Twoje transakcje kartowe, zwroty kosztów i paragony — aplikacja tylko do odczytu z trzema zakresami — oraz co należy odesłać.
+sidebar:
+  label: Dostęp do Ramp dla Data Foundation
+editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/connections/ramp-access-for-data-foundation.mdx
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+[Data Foundation](/pl/guides/projects/data-foundation/) łączy dane ze wszystkich podłączonych systemów w jeden Common Finance Model. Ramp to jeden z systemów, które odczytuje bezpośrednio. Ramp nie jest księgą: dostarcza wydatki pracowników, które Data Foundation przechowuje jako szczegóły wydatków księgowanych w księdze jako koszt. Ta strona jest przeznaczona dla administratora Ramp, który konfiguruje dostęp, oraz dla użytkownika PlaidCloud, który go o to prosi.
+
+PlaidCloud tylko odczytuje dane, przez interfejs API dla deweloperów Ramp. Z danych posiadacza karty przy transakcji kartowej zachowuje wyłącznie identyfikator użytkownika i nazwę działu: nie imię i nazwisko ani adres e-mail. Nie odczytuje notatek ani obrazów paragonów. Nikt nie wysyła sekretu e-mailem.
+
+## Co konfiguruje administrator Ramp
+
+<Steps>
+
+1. **Utwórz aplikację** w Ramp, w sekcjach **Settings** i **Developer**, z typem uprawnienia client credentials. PlaidCloud loguje się za pomocą identyfikatora klienta i sekretu aplikacji (OAuth 2).
+
+2. **Nadaj aplikacji te zakresy i żadnych innych:**
+
+   | Zakres | Do czego PlaidCloud go odczytuje |
+   |---|---|
+   | `transactions:read` | Transakcje kartowe. |
+   | `reimbursements:read` | Zwroty kosztów. |
+   | `receipts:read` | Paragony potwierdzające transakcję. |
+
+   Nie nadawaj żadnego zakresu, który może zapisywać.
+
+</Steps>
+
+## Zakończenie na linku konfiguracyjnym
+
+Za pomocą [linku konfiguracyjnego](/pl/guides/projects/data-foundation/#na-linku-konfiguracyjnym), który wysyła Ci użytkownik PlaidCloud, samodzielnie wpisujesz dane dostępu, sprawdzasz je przyciskiem **Testuj połączenie** i klikasz **Zakończ konfigurację**. Nic nie jest wysyłane e-mailem. Użytkownikowi PlaidCloud prześlij jednostkę, do której należą wydatki.
+
+## Co odesłać
+
+Bez linku konfiguracyjnego odpowiedz użytkownikowi PlaidCloud, podając wartości z lewej kolumny. Wprowadza je na stronie linku konfiguracyjnego, który otwiera samodzielnie, pod etykietą z prawej kolumny.
+
+| Administrator przesyła | Wprowadzane na linku konfiguracyjnym jako |
+|---|---|
+| Host API, `api.ramp.com` | **API host (api.ramp.com)** |
+| Identyfikator klienta aplikacji | **Client id** |
+| Nadane zakresy | **Scopes (transactions:read reimbursements:read receipts:read)** |
+| Sekret klienta aplikacji, przez bezpieczny formularz, nie e-mailem | **Sekret klienta** |
+
+Na stronie projektu **Systemy**, w sekcji **Opcje**, w polu **Spółki**, wpisz jednostkę, w której liczone są wydatki, tak jak nazywają ją jednostki Twojego projektu. Ramp nie ma jednostek do wylistowania, więc wpisujesz ją samodzielnie, a używana jest tylko pierwsza wpisana. Dwie firmy w Ramp to dwa systemy.
+
+**Miesiące historii** ograniczają, jak daleko wstecz Data Foundation odczytuje dane: domyślnie 24 miesiące, do czasu zmiany, od 1 do 120.
+
+## Sprawdź dostęp
+
+**Testuj połączenie**, na linku konfiguracyjnym lub na stronie projektu **Systemy**, odczytuje transakcje kartowe. Gdy Ramp odmawia odczytu, okno **Testuj połączenie** pokazuje **Brak uprawnienia** i wskazuje, o jaki dostęp poprosić: zakres `transactions:read`. Logowanie odrzucone przez Ramp, na przykład z powodu błędnego identyfikatora klienta lub sekretu, jest pokazywane jako błąd z informacją, że poświadczenia zostały odrzucone: wprowadź je ponownie w połączeniu.
+
+Test nie odczytuje pozostałych dwóch. Jeśli Ramp odmówi odczytu zwrotów kosztów lub paragonów albo firma nie oferuje tego odczytu, ładowanie mimo to się kończy. Po następnym ładowaniu [sprawdzenia gotowości](/pl/guides/projects/data-foundation/#sprawdzenia-gotowości) wskażą, który odczyt został odrzucony i czego brakuje:
+
+| Odrzucony zakres | Co nie jest ładowane |
+|---|---|
+| `transactions:read` | Transakcje kartowe. |
+| `reimbursements:read` | Zwroty kosztów, jako wydatki i jako raporty wydatków. |
+| `receipts:read` | Paragony. |
+
+Poproś administratora o dodanie zakresu do aplikacji i załaduj ponownie. Logowanie, które Ramp odrzuca z powodu błędnego sekretu, przerywa ten odczyt z błędem, zamiast zostać pominięte.
+
+## Co odczytuje Data Foundation
+
+| Tabela w modelu | Co zawiera z Ramp |
+|---|---|
+| `cfm_expense_line` | Jeden wiersz na wydatek: rozliczona transakcja kartowa lub zwrot kosztów. Zachowywane są tylko rozliczone transakcje kartowe: oczekująca może się jeszcze zmienić. Każdy wiersz zawiera datę, sprzedawcę, kategorię, status, walutę i kwotę, identyfikator użytkownika Ramp posiadacza karty lub wnioskodawcy jako `employee` oraz, dla transakcji kartowej, dział posiadacza karty. Zwrot kosztów nie ma działu, a zwrot kosztów bez sprzedawcy nosi w swoim raporcie nazwę *Reimbursement*. |
+| `cfm_expense_report` | Każdy zwrot kosztów jako raport wydatków z jednym wydatkiem, umieszczony w miesiącu utworzenia raportu. Jego dział oraz daty zatwierdzenia i zapłaty są puste. Transakcja kartowa nie należy do żadnego raportu. |
+| `cfm_expense_receipt` | Jeden wiersz na każdy paragon, wskazujący transakcję, którą potwierdza. Obraz paragonu nie jest przechowywany, a paragon nie ma nazwy pliku ani typu zawartości. |
+
+Kwoty są w walucie, w której zgłasza je Ramp. Przeliczanie walut w Data Foundation wylicza kwotę w walucie grupy. Wydatek trafia do miesiąca swojej daty, a każdy wiersz trafia do podanej przez Ciebie jednostki. Tabele zawierają szczegóły wydatków księgowanych w księdze jako koszt: nigdy nie dodawaj ich do księgi. Projekt Data Foundation, którego tabele powstały przed tabelami wydatków, nie może podłączyć Ramp, dopóki jako Architekt nie uruchomisz **Załaduj**, aby zainstalować aktualizację. Zobacz [Tabele Common Finance Model](/pl/guides/projects/data-foundation/#tabele-common-finance-model).
+
+## Powiązane
+
+- [Data Foundation](/pl/guides/projects/data-foundation/)
+- [Dostęp do ServiceNow dla Data Foundation](/pl/guides/connections/servicenow-access-for-data-foundation/)

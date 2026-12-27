@@ -40,7 +40,7 @@ Dans le répertoire `.plaid`, créez un fichier nommé `plaid.conf` et collez-y 
 
 ## Remplacer le secret d'un système enregistré
 
-Si le secret d'un système enregistré a pu être exposé, remplacez-le. Dans **Identité**, ouvrez **Clients API**, choisissez **Régénérer le secret** sur la ligne du client, puis **Régénérer**. Une fenêtre affiche le nouveau secret à copier. L'action n'apparaît que si vous avez l'autorisation de modifier les groupes de sécurité.
+Si le secret d'un système enregistré a pu être exposé, remplacez-le. Seul le propriétaire du système enregistré peut le faire. Dans **Identité**, ouvrez **Clients API**, choisissez **Régénérer le secret** sur la ligne du client, puis **Régénérer**. Une fenêtre affiche le nouveau secret à copier. L'action n'apparaît que si vous avez l'autorisation de modifier les groupes de sécurité.
 
 Pour le remplacer via l'API REST, utilisez l'ID client figurant dans sa configuration :
 
@@ -48,7 +48,7 @@ Pour le remplacer via l'API REST, utilisez l'ID client figurant dans sa configur
 POST /rest/v1/analyze/oauth/client/rotate-secret?clientid=<client id>
 ```
 
-Seul le propriétaire du système enregistré peut remplacer son secret. La réponse contient le nouveau secret. L'ancien ne permet plus d'obtenir de jeton, et les jetons déjà émis fonctionnent jusqu'à leur expiration. Mettez donc à jour chaque fichier `plaid.conf` qui l'utilise.
+La réponse contient le nouveau secret. L'ancien ne permet plus d'obtenir de jeton, et les jetons déjà émis fonctionnent jusqu'à leur expiration. Mettez donc à jour chaque fichier `plaid.conf` qui l'utilise.
 
 
 ## Utilisations avancées

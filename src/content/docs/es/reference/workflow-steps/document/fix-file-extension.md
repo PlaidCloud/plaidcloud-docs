@@ -10,7 +10,7 @@ Lee lo que un archivo contiene realmente y, cuando eso contradice su extensión,
 
 ## Entradas
 
-- **Archivo o directorio de entrada**: un archivo, o una carpeta cuyos archivos se comprueban uno por uno, en una cuenta de documentos. Los archivos cambian de nombre donde están, por lo que no hay ubicación de salida.
+- **Archivo o directorio de entrada**: un archivo, o una carpeta cuyos archivos se comprueban uno por uno, incluidos los de sus subcarpetas, en una cuenta de documentos. Los archivos cambian de nombre donde están, por lo que no hay ubicación de salida.
 
 ## Cómo funciona
 

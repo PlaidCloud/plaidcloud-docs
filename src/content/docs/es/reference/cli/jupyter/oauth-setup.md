@@ -40,7 +40,7 @@ Desde la versión 1.29.0, `plaidcloud-rpc` comprueba de forma predeterminada el 
 
 ## Sustituir el secreto de un sistema registrado
 
-Si el secreto de un sistema registrado puede haber quedado expuesto, sustitúyalo. En **Identidad**, abra **Clientes de API**, elija **Regenerar secreto** en la fila del cliente y luego **Regenerar**. Una ventana muestra el secreto nuevo para copiarlo. La acción solo aparece si tiene permiso para cambiar los grupos de seguridad.
+Si el secreto de un sistema registrado puede haber quedado expuesto, sustitúyalo. Solo puede hacerlo el propietario del sistema registrado. En **Identidad**, abra **Clientes de API**, elija **Regenerar secreto** en la fila del cliente y luego **Regenerar**. Una ventana muestra el secreto nuevo para copiarlo. La acción solo aparece si tiene permiso para cambiar los grupos de seguridad.
 
 Para sustituirlo a través de la API REST, use el ID de cliente de su configuración:
 
@@ -48,7 +48,7 @@ Para sustituirlo a través de la API REST, use el ID de cliente de su configurac
 POST /rest/v1/analyze/oauth/client/rotate-secret?clientid=<client id>
 ```
 
-Solo el propietario del sistema registrado puede sustituir su secreto. La respuesta contiene el secreto nuevo. El anterior ya no sirve para obtener un token, y los tokens ya emitidos funcionan hasta que caducan, así que actualice todos los archivos `plaid.conf` que lo usen.
+La respuesta contiene el secreto nuevo. El anterior ya no sirve para obtener un token, y los tokens ya emitidos funcionan hasta que caducan, así que actualice todos los archivos `plaid.conf` que lo usen.
 
 
 ## Usos avanzados
