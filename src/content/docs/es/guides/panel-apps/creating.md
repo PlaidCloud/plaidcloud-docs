@@ -195,7 +195,7 @@ Su repositorio debe ser accesible mediante una **conexión de git** en PlaidClou
 
    - **Diseño**: elija **FAST** para el diseño moderno de PlaidCloud, o **Predeterminado** si el CSS de la aplicación espera el estilo predeterminado de Panel.
    - **Inactividad (minutos)**: cuánto tiempo permanece activa la aplicación sin tráfico antes de reducirse a cero. El valor predeterminado es 5 minutos.
-   - **Permitir acceso público**: márquelo para permitir el acceso sin autenticación; de lo contrario, quienes visualizan deben iniciar sesión en su inquilino.
+   - **Permitir acceso público**: no cambia quién puede abrir la aplicación: quienes visualizan siempre inician sesión en su inquilino.
 5. En **Avanzado (servicio incrustado)**, opcional. De forma predeterminada, la aplicación se sirve solo desde su inquilino de PlaidCloud. Para incrustarla en otro sitio, haga clic en **Agregar dominio** e introduzca cada dominio al que se permite cargarla, uno por fila: solo el host, sin esquema ni ruta (por ejemplo, `example.com` o `app.example.com:8443`). Deje la lista vacía a menos que vaya a incrustar la aplicación en otro lugar.
 6. Haga clic en **Publicar**.
 

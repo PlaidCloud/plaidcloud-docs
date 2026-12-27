@@ -87,7 +87,7 @@ Ahora apunte una implementación de servidor a esa conexión.
    - **Conexión de Git**: la conexión de PlaidCloud Git que creó en el paso 3.
    - **Rama**: `main`. Los envíos a esta rama vuelven a compilar y a implementar la aplicación automáticamente.
    - **Punto de entrada**: `app.py`.
-4. En **Tiempo de ejecución**, elija la **CPU**, la **Memoria**, el **Diseño** (**FAST** para el aspecto moderno de PlaidCloud) y la ventana de **Idle**. Marque **Permitir acceso público** solo si la aplicación debe ser accesible sin iniciar sesión.
+4. En **Tiempo de ejecución**, elija la **CPU**, la **Memoria**, el **Diseño** (**FAST** para el aspecto moderno de PlaidCloud) y la ventana de **Idle**. **Permitir acceso público** no cambia quién puede abrir la aplicación: los visualizadores siempre inician sesión.
 5. Haga clic en **Publicar**.
 
 Todos los campos de este cuadro de diálogo se describen en [Creación de una aplicación de Panel](/es/guides/panel-apps/creating/#publicación-de-la-aplicación).

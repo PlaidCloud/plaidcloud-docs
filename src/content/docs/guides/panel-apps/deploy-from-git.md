@@ -86,7 +86,7 @@ Now point a server deployment at that connection.
    - **Git Connection** — the PlaidCloud Git connection you created in step 3.
    - **Branch** — `main`. Pushes to this branch rebuild and redeploy the app automatically.
    - **Entry Point** — `app.py`.
-4. Under **Runtime**, choose the **CPU**, **Memory**, **Design** (**FAST** for PlaidCloud's modern look), and **Idle** window. Tick **Allow Public Access** only if the app should be reachable without signing in.
+4. Under **Runtime**, choose the **CPU**, **Memory**, **Design** (**FAST** for PlaidCloud's modern look), and **Idle** window. **Allow Public Access** doesn't change who can open the app: viewers always sign in.
 5. Click **Publish**.
 
 Every field in this dialog is described in [Creating a Panel App](/guides/panel-apps/creating/#publish-the-app).

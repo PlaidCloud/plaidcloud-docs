@@ -74,7 +74,7 @@ Prüfen ändert nichts. Die Spalte **Projekt** in **Apps** zeigt das Projekt jed
 
 ### Zugriff
 
-Eine App in einem Projekt öffnet sich nur für Mitglieder dieses Projekts oder für alle, wenn **Öffentlichen Zugriff zulassen** eingeschaltet ist. **Prüfen** listet die Workspace-Mitglieder auf, die nicht im Projekt sind, damit Sie sie hinzufügen können, bevor Sie die App zuweisen.
+Eine App in einem Projekt öffnet sich nur für Mitglieder dieses Projekts. **Prüfen** listet die Workspace-Mitglieder auf, die nicht im Projekt sind, damit Sie sie hinzufügen können, bevor Sie die App zuweisen.
 
 ## Nächste Schritte
 

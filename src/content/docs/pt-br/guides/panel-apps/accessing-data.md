@@ -79,4 +79,4 @@ Como a conexão já aplica as permissões de projeto do visualizador, essa filtr
 
 ## Aplicativos públicos
 
-Se você publicou com **Permitir acesso público**, o aplicativo é servido sem logon, então não há visualizador para representar — `pn.state.user` fica vazio e um `PlaidConnection()` não tem ninguém para autenticar. Limite os aplicativos públicos a dados que sejam seguros para qualquer pessoa, ou deixe o acesso público desativado para que os visualizadores façam logon e o modelo por usuário descrito acima se aplique.
+**Permitir acesso público** não abre um aplicativo de servidor para quem não fez login: todo visualizador faz login. O modelo por usuário descrito acima se aplica com a opção marcada ou não.

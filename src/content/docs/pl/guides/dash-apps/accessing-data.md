@@ -108,4 +108,4 @@ Ponieważ połączenie już wymusza uprawnienia projektu przeglądającego, to f
 
 ## Aplikacje publiczne
 
-Jeśli opublikujesz aplikację z opcją **Zezwól na dostęp publiczny**, jest ona udostępniana bez logowania, więc nie ma przeglądającego, jako którego można działać — `current_user()` zwraca pusty ciąg, a `get_connection()` nie ma tokenu sesji do uwierzytelnienia, więc zgłasza błąd. Ogranicz aplikacje publiczne do danych, które są bezpieczne dla każdego, lub pozostaw dostęp publiczny wyłączony, aby przeglądający logowali się i obowiązywał opisany wyżej model per użytkownik.
+Opcja **Zezwól na dostęp publiczny** nie otwiera aplikacji Dash dla osób, które nie są zalogowane: każdy przeglądający się loguje. Opisany wyżej model per użytkownik obowiązuje niezależnie od tego, czy opcja jest zaznaczona.

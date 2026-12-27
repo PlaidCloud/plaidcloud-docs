@@ -79,4 +79,4 @@ Da die Verbindung bereits die Projektberechtigungen des Betrachters durchsetzt, 
 
 ## Öffentliche Apps
 
-Wenn Sie mit **Öffentlichen Zugriff zulassen** veröffentlicht haben, wird die App ohne Anmeldung bereitgestellt. Es gibt dann keinen Betrachter, als der gehandelt werden könnte – `pn.state.user` ist leer, und eine `PlaidConnection()` hat niemanden, als den sie sich authentifizieren könnte. Beschränken Sie öffentliche Apps auf Daten, die für jeden unbedenklich sind, oder lassen Sie den öffentlichen Zugriff deaktiviert, damit sich Betrachter anmelden und das oben beschriebene benutzerbezogene Modell gilt.
+**Öffentlichen Zugriff zulassen** öffnet eine Server-App nicht für Personen, die nicht angemeldet sind: Jeder Betrachter meldet sich an. Das oben beschriebene benutzerbezogene Modell gilt unabhängig davon, ob das Kontrollkästchen aktiviert ist.

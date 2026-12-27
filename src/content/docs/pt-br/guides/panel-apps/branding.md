@@ -74,7 +74,7 @@ Revisar não altera nada. A coluna **Projeto** em **Aplicativos** mostra o proje
 
 ### Acesso
 
-Um aplicativo em um projeto só abre para os membros desse projeto, ou para qualquer pessoa se **Permitir acesso público** estiver ativado. **Revisar** lista os membros do espaço de trabalho que não estão no projeto, para que você possa adicioná-los antes de atribuir o aplicativo.
+Um aplicativo em um projeto só abre para os membros desse projeto. **Revisar** lista os membros do espaço de trabalho que não estão no projeto, para que você possa adicioná-los antes de atribuir o aplicativo.
 
 ## Próximas etapas
 

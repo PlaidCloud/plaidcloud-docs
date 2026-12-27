@@ -104,7 +104,7 @@ Lassen Sie nun eine Dash-Bereitstellung auf diese Verbindung verweisen.
    - **Git-Verbindung** – die PlaidCloud-Git-Verbindung, die Sie in Schritt 3 erstellt haben.
    - **Branch** – `main`. Pushes auf diesen Branch erstellen die App neu und stellen sie automatisch erneut bereit.
    - **Einstiegspunkt** – `app.py`.
-4. Wählen Sie unter **Laufzeit** **CPU**, **Arbeitsspeicher** und das Zeitfenster **Leerlauf (Minuten)**. Aktivieren Sie **Öffentlichen Zugriff zulassen** nur, wenn die App ohne Anmeldung erreichbar sein soll. Eine Einstellung **Design** gibt es nicht – das ist eine Panel-spezifische Option.
+4. Wählen Sie unter **Laufzeit** **CPU**, **Arbeitsspeicher** und das Zeitfenster **Leerlauf (Minuten)**. **Öffentlichen Zugriff zulassen** ändert nichts daran, wer die App öffnen kann: Betrachter melden sich immer an. Eine Einstellung **Design** gibt es nicht – das ist eine Panel-spezifische Option.
 5. Unter **Erweitert (eingebettete Bereitstellung)** – optional. Lassen Sie den Bereich leer, es sei denn, Sie betten die App in eine andere Website ein.
 6. Klicken Sie auf **Veröffentlichen**.
 

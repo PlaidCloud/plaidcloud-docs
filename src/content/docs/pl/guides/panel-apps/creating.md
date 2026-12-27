@@ -195,7 +195,7 @@ Repozytorium musi być dostępne przez **połączenie git** w PlaidCloud. Jeśli
 
    - **Projekt** — wybierz **FAST** dla nowoczesnego projektu PlaidCloud lub **Domyślny**, jeśli CSS aplikacji oczekuje domyślnej stylizacji Panel.
    - **Bezczynność (minuty)** — jak długo aplikacja pozostaje rozgrzana bez ruchu, zanim zostanie skalowana z powrotem do zera. Domyślnie 5 minut.
-   - **Zezwól na dostęp publiczny** — zaznacz, aby zezwolić na dostęp bez uwierzytelniania; w przeciwnym razie przeglądający muszą zalogować się do Twojej dzierżawy.
+   - **Zezwól na dostęp publiczny** — nie zmienia tego, kto może otworzyć aplikację: przeglądający zawsze logują się do Twojej dzierżawy.
 5. W sekcji **Zaawansowane (osadzone udostępnianie)** — opcjonalnie. Domyślnie aplikacja jest udostępniana tylko z Twojej dzierżawy PlaidCloud. Aby osadzić ją w innej witrynie, kliknij **Dodaj domenę** i wprowadź każdą domenę, która może ją ładować, po jednej w wierszu — tylko host, bez schematu ani ścieżki (na przykład `example.com` lub `app.example.com:8443`). Pozostaw listę pustą, chyba że osadzasz aplikację gdzie indziej.
 6. Kliknij **Opublikuj**.
 

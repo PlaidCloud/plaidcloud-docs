@@ -104,7 +104,7 @@ Agora aponte uma implantação do Dash para essa conexão.
    - **Conexão Git** — a conexão do PlaidCloud Git que você criou na etapa 3.
    - **Branch** — `main`. Os envios para essa branch recriam e reimplantam o aplicativo automaticamente.
    - **Ponto de entrada** — `app.py`.
-4. Em **Tempo de execução**, escolha **CPU**, **Memória** e a janela de **Inatividade (minutos)**. Marque **Permitir acesso público** somente se o aplicativo deve ficar acessível sem login. Não há configuração de **Design** — essa é uma opção específica do Panel.
+4. Em **Tempo de execução**, escolha **CPU**, **Memória** e a janela de **Inatividade (minutos)**. **Permitir acesso público** não altera quem pode abrir o aplicativo: os visualizadores sempre fazem login. Não há configuração de **Design** — essa é uma opção específica do Panel.
 5. Em **Avançado (exibição incorporada)** — opcional. Deixe vazio, a menos que você esteja incorporando o aplicativo em outro site.
 6. Clique em **Publicar**.
 

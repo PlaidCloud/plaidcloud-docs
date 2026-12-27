@@ -79,4 +79,4 @@ Como a ligação já impõe as permissões do projeto do visualizador, esta filt
 
 ## Aplicações públicas
 
-Se publicou com **Permitir acesso público**, a aplicação é disponibilizada sem início de sessão, pelo que não há nenhum visualizador a representar — `pn.state.user` está vazio e um `PlaidConnection()` não tem ninguém para autenticar. Limite as aplicações públicas a dados que sejam seguros para qualquer pessoa, ou deixe o acesso público desativado para que os visualizadores iniciem sessão e se aplique o modelo por utilizador descrito acima.
+**Permitir acesso público** não abre uma aplicação de servidor a pessoas que não iniciaram sessão: todos os visualizadores iniciam sessão. O modelo por utilizador descrito acima aplica-se esteja ou não assinalada.
