@@ -1,0 +1,79 @@
+---
+title: Acesso ao Ramp para o Data Foundation
+description: O que um administrador do Ramp configura para que o PlaidCloud Data Foundation possa ler as suas transações de cartão, reembolsos e recibos a partir do Ramp — uma aplicação só de leitura com três âmbitos — e o que enviar de volta.
+sidebar:
+  label: Acesso ao Ramp para o Data Foundation
+editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/connections/ramp-access-for-data-foundation.mdx
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+O [Data Foundation](/pt-pt/guides/projects/data-foundation/) reúne os dados de todos os sistemas que ligar num único Common Finance Model. O Ramp é um dos sistemas que lê diretamente. O Ramp não é um razão: fornece as despesas dos colaboradores, que o Data Foundation guarda como detalhe da despesa que o razão contabiliza como gasto. Esta página destina-se ao administrador do Ramp que configura o acesso e ao utilizador do PlaidCloud que lho pede.
+
+O PlaidCloud só lê dados, através da API para programadores do Ramp. Do titular de uma transação de cartão, guarda apenas o ID de utilizador e o nome do departamento: não o nome nem o endereço de email. Não lê nenhuma nota nem nenhuma imagem de recibo. Ninguém envia um segredo por email.
+
+## O que o administrador do Ramp configura
+
+<Steps>
+
+1. **Criar uma aplicação** no Ramp, em **Settings** e **Developer**, com o tipo de concessão de credenciais de cliente. O PlaidCloud inicia sessão com o ID e o segredo do cliente da aplicação (OAuth 2).
+
+2. **Dar à aplicação estes âmbitos, e nenhum outro:**
+
+   | Âmbito | Para que o PlaidCloud o lê |
+   |---|---|
+   | `transactions:read` | Transações de cartão. |
+   | `reimbursements:read` | Reembolsos. |
+   | `receipts:read` | Os recibos que suportam uma transação. |
+
+   Não conceda nenhum âmbito que permita escrever.
+
+</Steps>
+
+## Concluir na ligação de configuração
+
+Na [ligação de configuração](/pt-pt/guides/projects/data-foundation/#na-ligação-de-configuração) que o utilizador do PlaidCloud lhe envia, introduza os dados de acesso, verifique-os com **Testar ligação** e clique em **Concluir configuração**. Nada é enviado por email. Envie ao utilizador do PlaidCloud a entidade a que pertencem as despesas.
+
+## O que enviar de volta
+
+Sem a ligação de configuração, responda ao utilizador do PlaidCloud com os valores da coluna da esquerda. Introduz-os na página de uma ligação de configuração que abre por si, sob a etiqueta da coluna da direita.
+
+| O administrador envia | Introduzido na ligação de configuração como |
+|---|---|
+| O anfitrião da API, `api.ramp.com` | **API host (api.ramp.com)** |
+| O ID do cliente da aplicação | **Client id** |
+| Os âmbitos que concedeu | **Scopes (transactions:read reimbursements:read receipts:read)** |
+| O segredo do cliente da aplicação, através do formulário seguro, não por email | **Segredo do cliente** |
+
+Em **Opções**, **Empresas**, introduza a entidade em que as despesas são contadas, tal como as entidades do seu projeto lhe chamam. O Ramp não tem entidades para listar, pelo que a introduz, e só a primeira que introduzir é usada. Duas empresas do Ramp são adicionadas como dois sistemas.
+
+**Meses de histórico** limita quanto tempo atrás o Data Foundation lê, 13 meses até que o altere, de 1 a 120.
+
+## Verificar o acesso
+
+**Testar ligação**, na ligação de configuração ou na página **Sistemas** do projeto, lê transações de cartão. Quando o Ramp a recusa, a página **Sistemas** mostra **Permissão em falta** e indica o acesso a pedir: o âmbito `transactions:read`. Um início de sessão recusado aparece da mesma forma, pelo que verifique também o ID e o segredo do cliente.
+
+O teste não lê os outros dois. Se o Ramp recusar os reembolsos ou os recibos, ou a empresa não tiver nenhum para dar, o carregamento conclui-se na mesma. Depois do carregamento seguinte, as [verificações de prontidão](/pt-pt/guides/projects/data-foundation/#verificações-de-prontidão) indicam a leitura que foi recusada e o que ficou de fora:
+
+| Âmbito recusado | O que não é carregado |
+|---|---|
+| `transactions:read` | Transações de cartão. |
+| `reimbursements:read` | Reembolsos, como despesas e como relatórios de despesas. |
+| `receipts:read` | Recibos. |
+
+Peça ao administrador que acrescente o âmbito à aplicação e carregue de novo. Um início de sessão que o Ramp recusa por causa de um segredo errado faz falhar o carregamento em vez de ficar de fora.
+
+## O que o Data Foundation lê
+
+| Tabela do modelo | O que contém do Ramp |
+|---|---|
+| `cfm_expense_line` | Uma linha por despesa: uma transação de cartão compensada ou um reembolso. Uma transação de cartão que ainda está pendente fica de fora, porque ainda pode mudar. Cada linha tem a data, o comerciante, a categoria, o estado, a moeda e o montante, o ID de utilizador do Ramp do titular do cartão ou do requerente como `employee` e, no caso de uma transação de cartão, o departamento do titular. Um reembolso não tem departamento. |
+| `cfm_expense_report` | Cada reembolso como um relatório de despesas de uma só despesa. Uma transação de cartão não consta de nenhum relatório. |
+| `cfm_expense_receipt` | Uma linha por cada recibo, que indica a transação que suporta. A imagem do recibo não é guardada. |
+
+Os montantes estão na moeda em que o Ramp os indica. A conversão de moedas do Data Foundation calcula o montante na moeda do grupo. Uma despesa é colocada no mês da sua data, e cada linha fica na entidade que indicou. As tabelas são detalhe da despesa que o razão contabiliza como gasto: nunca as some ao razão. Um projeto do Data Foundation cujas tabelas são anteriores às tabelas de despesas não pode associar o Ramp até que execute **Carregar** como Arquiteto para instalar a atualização. Consulte [Tabelas do Common Finance Model](/pt-pt/guides/projects/data-foundation/#tabelas-do-common-finance-model).
+
+## Relacionados
+
+- [Data Foundation](/pt-pt/guides/projects/data-foundation/)
+- [Acesso ao ServiceNow para o Data Foundation](/pt-pt/guides/connections/servicenow-access-for-data-foundation/)

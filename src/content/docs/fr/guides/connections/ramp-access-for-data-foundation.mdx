@@ -1,0 +1,79 @@
+---
+title: Accès à Ramp pour Data Foundation
+description: Ce qu'un administrateur Ramp configure pour que PlaidCloud Data Foundation puisse lire vos transactions par carte, vos remboursements et vos justificatifs depuis Ramp (une application en lecture seule avec trois portées), et ce qu'il faut renvoyer.
+sidebar:
+  label: Accès à Ramp pour Data Foundation
+editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/connections/ramp-access-for-data-foundation.mdx
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+[Data Foundation](/fr/guides/projects/data-foundation/) rassemble dans un seul Common Finance Model les données de chaque système que vous connectez. Ramp fait partie des systèmes qu'il lit directement. Ramp n'est pas un grand livre : il fournit les notes de frais des employés, que Data Foundation conserve comme détail des dépenses que le grand livre comptabilise en charges. Cette page s'adresse à l'administrateur Ramp qui configure l'accès, et à l'utilisateur PlaidCloud qui le lui demande.
+
+PlaidCloud ne fait que lire les données, via l'API pour développeurs de Ramp. Pour le titulaire d'une transaction par carte, il ne conserve que l'identifiant d'utilisateur et le nom du département : ni le nom ni l'adresse e-mail. Il ne lit aucune note ni aucune image de justificatif. Personne n'envoie de secret par e-mail.
+
+## Ce que l'administrateur Ramp configure
+
+<Steps>
+
+1. **Créez une application** dans Ramp, sous **Settings** puis **Developer**, avec le type d'octroi « client credentials ». PlaidCloud se connecte avec l'identifiant client et le secret de l'application (OAuth 2).
+
+2. **Donnez à l'application ces portées, et aucune autre :**
+
+   | Portée | Pourquoi PlaidCloud la lit |
+   |---|---|
+   | `transactions:read` | Les transactions par carte. |
+   | `reimbursements:read` | Les remboursements. |
+   | `receipts:read` | Les justificatifs qui appuient une transaction. |
+
+   N'accordez aucune portée qui permette d'écrire.
+
+</Steps>
+
+## Terminer sur le lien de configuration
+
+Avec le [lien de configuration](/fr/guides/projects/data-foundation/#sur-le-lien-de-configuration) que l'utilisateur PlaidCloud vous envoie, vous saisissez vous-même les informations d'accès, vous les vérifiez avec **Tester la connexion** et vous cliquez sur **Terminer la configuration**. Rien ne passe par e-mail. Envoyez à l'utilisateur PlaidCloud l'entité à laquelle appartiennent les notes de frais.
+
+## Ce qu'il faut renvoyer
+
+Sans le lien de configuration, répondez à l'utilisateur PlaidCloud avec les valeurs de la colonne de gauche. Il les saisit sur la page d'un lien de configuration qu'il ouvre lui-même, sous le libellé de la colonne de droite.
+
+| L'administrateur envoie | Saisi sur le lien de configuration comme |
+|---|---|
+| L'hôte de l'API, `api.ramp.com` | **API host (api.ramp.com)** |
+| L'identifiant client de l'application | **Client id** |
+| Les portées que vous avez accordées | **Scopes (transactions:read reimbursements:read receipts:read)** |
+| Le secret client de l'application, via le formulaire sécurisé et non par e-mail | **Secret client** |
+
+Sous **Options**, **Sociétés**, saisissez l'entité dans laquelle les notes de frais sont comptées, telle que les entités de votre projet la nomment. Ramp n'a aucune entité à lister : vous la saisissez donc, et seule la première saisie est utilisée. Deux entreprises Ramp s'ajoutent comme deux systèmes.
+
+**Mois d'historique** limite la profondeur de lecture de Data Foundation, 13 mois tant que vous ne la modifiez pas, de 1 à 120.
+
+## Vérifier l'accès
+
+**Tester la connexion**, sur le lien de configuration ou sur la page **Systèmes** du projet, lit les transactions par carte. Lorsque Ramp le refuse, la page **Systèmes** affiche **Autorisation manquante** et nomme l'accès à demander : la portée `transactions:read`. Une connexion refusée s'affiche de la même façon ; vérifiez donc aussi l'identifiant client et le secret.
+
+Le test ne lit pas les deux autres. Si Ramp refuse les remboursements ou les justificatifs, ou si l'entreprise n'en a aucun à fournir, le chargement se termine tout de même. Après le chargement suivant, les [contrôles de préparation](/fr/guides/projects/data-foundation/#contrôles-de-préparation) indiquent quelle lecture a été refusée et ce qui n'est pas chargé :
+
+| Portée refusée | Ce qui n'est pas chargé |
+|---|---|
+| `transactions:read` | Les transactions par carte. |
+| `reimbursements:read` | Les remboursements, comme notes de frais et comme rapports de frais. |
+| `receipts:read` | Les justificatifs. |
+
+Demandez à l'administrateur d'ajouter la portée à l'application, puis rechargez. Une connexion que Ramp refuse à cause d'un mauvais secret fait échouer le chargement au lieu d'être ignorée.
+
+## Ce que Data Foundation lit
+
+| Table du modèle | Ce qu'elle contient depuis Ramp |
+|---|---|
+| `cfm_expense_line` | Une ligne par note de frais : une transaction par carte réglée, ou un remboursement. Une transaction par carte encore en attente est ignorée, car elle peut encore changer. Chaque ligne porte la date, le fournisseur, la catégorie, le statut, la devise et le montant, l'identifiant d'utilisateur Ramp du titulaire de la carte ou du demandeur dans `employee` et, pour une transaction par carte, le département du titulaire. Un remboursement n'a pas de département. |
+| `cfm_expense_report` | Chaque remboursement comme un rapport de frais d'une seule note de frais. Une transaction par carte ne figure sur aucun rapport. |
+| `cfm_expense_receipt` | Une ligne par justificatif, qui nomme la transaction qu'il appuie. L'image du justificatif n'est pas conservée. |
+
+Les montants sont dans la devise dans laquelle Ramp les indique. La conversion de devises de Data Foundation calcule le montant dans la devise du groupe. Une note de frais est placée dans le mois de sa date, et chaque ligne arrive dans l'entité que vous avez nommée. Les tables sont le détail des dépenses que le grand livre comptabilise en charges : ne les ajoutez jamais au grand livre. Un projet Data Foundation dont les tables sont antérieures aux tables de notes de frais ne peut pas rattacher Ramp tant que vous n'avez pas exécuté **Charger** en tant qu'Architecte pour installer la mise à jour. Consultez [Tables du Common Finance Model](/fr/guides/projects/data-foundation/#tables-du-common-finance-model).
+
+## Voir aussi
+
+- [Data Foundation](/fr/guides/projects/data-foundation/)
+- [Accès à ServiceNow pour Data Foundation](/fr/guides/connections/servicenow-access-for-data-foundation/)
