@@ -16,7 +16,7 @@ Przy opcji **Wykryj automatycznie**, gdy plik źródłowy nie jest w UTF-8, jego
 
 **Kodowanie źródłowe** domyślnie ma wartość **Wykryj automatycznie**. Gdy znasz kodowanie pliku, wybierz je zamiast tego (UTF-8, UTF-16, stronę kodową Windows, ISO-8859 lub KOI8-R albo kodowanie wschodnioazjatyckie, takie jak Shift_JIS, GBK, Big5 lub EUC-KR), a cały plik zostanie odczytany w tym kodowaniu, bez wykrywania. Plik z bajtami, które nie są prawidłowe w wybranym kodowaniu, powoduje niepowodzenie kroku, z podaniem pliku, kodowania i pozycji bajtu.
 
-**Kodowanie docelowe** to **ASCII (bez akcentów)**, **UTF-8** lub **UTF-16**. W przypadku UTF-16 **Kolejność bajtów** ustawia **Little-endian** lub **Big-endian**. W przypadku UTF-8 i UTF-16 zaznacz **Najpierw zapisz znacznik kolejności bajtów (BOM)**, aby plik zaczynał się od znacznika kolejności bajtów.
+**Kodowanie docelowe** oferuje **ASCII (bez akcentów)**, **UTF-8**, **UTF-16** oraz te same strony kodowe co **Kodowanie źródłowe**. **Kolejność bajtów** jest widoczna tylko wtedy, gdy celem jest UTF-16, i ustawia **Little-endian** lub **Big-endian**. **Najpierw zapisz znacznik kolejności bajtów (BOM)** jest widoczne tylko wtedy, gdy celem jest UTF-8 lub UTF-16; zaznacz je, aby plik zaczynał się od znacznika kolejności bajtów.
 
 Znak, którego kodowanie docelowe nie może przechować, domyślnie powoduje niepowodzenie kroku. Zaznacz **Zastąp znakiem ? znaki, których kodowanie docelowe nie obsługuje**, aby zamiast tego zapisać w ich miejscu `?`, tak jak robi to moduł zapisu Javy, a krok zakończy się powodzeniem.
 

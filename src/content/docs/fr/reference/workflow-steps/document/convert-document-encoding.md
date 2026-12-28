@@ -16,7 +16,7 @@ Avec **Détecter automatiquement**, lorsque le fichier source n'est pas en UTF-8
 
 **Encodage source** est défini par défaut sur **Détecter automatiquement**. Lorsque vous connaissez l'encodage du fichier, choisissez-le plutôt (UTF-8, UTF-16, une page de codes Windows, ISO-8859 ou KOI8-R, ou un encodage d'Asie de l'Est tel que Shift_JIS, GBK, Big5 ou EUC-KR) et le fichier entier est lu avec cet encodage, sans détection. Un fichier contenant des octets non valides dans l'encodage choisi fait échouer l'étape, en nommant le fichier, l'encodage et la position de l'octet.
 
-**Encodage cible** vaut **ASCII (accents supprimés)**, **UTF-8** ou **UTF-16**. Pour UTF-16, **Ordre des octets** définit **Petit-boutiste (little-endian)** ou **Gros-boutiste (big-endian)**. Pour UTF-8 et UTF-16, cochez **Écrire d’abord une marque d’ordre des octets (BOM)** pour faire commencer le fichier par une marque d'ordre des octets.
+**Encodage cible** propose **ASCII (accents supprimés)**, **UTF-8**, **UTF-16** et les mêmes pages de codes que **Encodage source**. **Ordre des octets** n'apparaît que lorsque la cible est UTF-16, et définit **Petit-boutiste (little-endian)** ou **Gros-boutiste (big-endian)**. **Écrire d’abord une marque d’ordre des octets (BOM)** n'apparaît que lorsque la cible est UTF-8 ou UTF-16 ; cochez-la pour faire commencer le fichier par une marque d'ordre des octets.
 
 Un caractère que l'encodage cible ne peut pas représenter fait échouer l'étape par défaut. Sélectionnez **Remplacer par ? les caractères que l'encodage cible ne peut pas représenter** pour écrire un `?` à sa place, comme le fait un writer Java, et l'étape se termine.
 

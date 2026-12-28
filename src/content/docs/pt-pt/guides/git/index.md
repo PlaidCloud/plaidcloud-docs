@@ -15,7 +15,7 @@ Inicia sessão com a sua conta PlaidCloud, pelo que não há nenhum nome de util
 
 Selecione **Git** na lista de aplicações da sua área de trabalho. O separador **Git** abre com o anfitrião da área de trabalho, a sua função e uma lista de **Repositórios**. Utilize **View all in Git** para aceder à interface Web do Git, **Manage who can push** (se puder gerir grupos) para abrir a gestão de grupos e o botão de atualização para voltar a carregar. Utilize **← Back to** a sua área de trabalho no Git para regressar ao PlaidCloud.
 
-Um indicador de função mostra o seu nível: **Administrator**, **Contributor** ou **Leitor**, com uma linha a indicar o que esse nível lhe permite fazer. Cada linha de repositório mostra o nome, a descrição (quando existe), **Atualizado** com a data, um campo de clonagem só de leitura com um botão de cópia e **Abrir**, que abre o repositório no Git. A lista mostra os repositórios da organização da área de trabalho que não são privados e, em seguida, os que não são privados e pertencem à conta de serviço Git do próprio PlaidCloud, que contém o repositório `apps` das aplicações do Panel Studio e do App Runner (esta conta não é o grupo **Git Administration**); cada um aparece uma só vez. Quando duas linhas mostrariam o mesmo nome, mostram antes o proprietário e o nome, como `owner/name`. Os repositórios que criar como privados estão diretamente no Git, não nesta lista.
+Um indicador de função mostra o seu nível: **Administrador**, **Colaborador** ou **Leitor**, com uma linha a indicar o que esse nível lhe permite fazer. Cada linha de repositório mostra o nome, a descrição (quando existe), **Atualizado** com a data, um campo de clonagem só de leitura com um botão de cópia e **Abrir**, que abre o repositório no Git. A lista mostra os repositórios da organização da área de trabalho que não são privados e, em seguida, os que não são privados e pertencem à conta de serviço Git do próprio PlaidCloud, que contém os repositórios das aplicações do Panel Studio e do App Runner ainda não movidas para o repositório `apps` da área de trabalho (esta conta não é o grupo **Git Administration**); cada um aparece uma só vez. Quando duas linhas mostrariam o mesmo nome, mostram antes o proprietário e o nome, como `owner/name`. Os repositórios que criar como privados estão diretamente no Git, não nesta lista.
 
 Se o Git não estiver configurado para a sua área de trabalho, ou não for possível aceder-lhe, o separador **Git** mostra **Git is not available** com o motivo, e **Tentar novamente** volta a verificar.
 
@@ -37,8 +37,8 @@ Todos os que têm acesso ao Git podem ler os repositórios partilhados da área 
 | Função | O que pode fazer | Concedido por |
 |---|---|---|
 | **Leitor** | Ver e clonar os repositórios partilhados. | Predefinição para todos os membros. |
-| **Contributor** | Tudo o que o nível de leitura permite, e enviar para os repositórios `apps`, `udfs` e `reports`. O código das aplicações [Panel](/pt-pt/guides/panel-apps/deploy-from-git/) e [Dash](/pt-pt/guides/dash-apps/deploy-from-git/) reside em `apps`. | O grupo de segurança **Git Contributors**. |
-| **Administrator** | Tudo o que o nível Contributor permite, e enviar para todos os repositórios e criar organizações. | O grupo de segurança **Git Administration**. |
+| **Colaborador** | Tudo o que o nível de leitura permite, e enviar para os repositórios `apps`, `udfs` e `reports`. O código das aplicações [Panel](/pt-pt/guides/panel-apps/deploy-from-git/) e [Dash](/pt-pt/guides/dash-apps/deploy-from-git/) reside em `apps`. | O grupo de segurança **Git Contributors**. |
+| **Administrador** | Tudo o que o nível Colaborador permite, e enviar para todos os repositórios e criar organizações. | O grupo de segurança **Git Administration**. |
 
 Editar o código de uma UDF no PlaidCloud requer apenas a permissão para alterar a UDF no respetivo projeto; o PlaidCloud submete-o por si.
 

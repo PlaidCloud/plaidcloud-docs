@@ -123,7 +123,7 @@ Wynik pozostaje przy projekcie, dopóki ktoś go nie odrzuci lub dopóki nie zas
 
 ### Ponawianie tego, co się nie zaimportowało
 
-Kliknij **Ponów dla elementów z błędami** w oknie **Wynik importu**, aby ponownie zaimportować tylko elementy z grup **Nie zaimportowano** i **Utworzono bez danych**, z archiwum, które odczytał import. Przycisk ma etykietę **Ponów** z liczbą elementów, na przykład **Ponów 3 elementy z błędami**, albo **Ponów 3 wymienione elementy**, gdy okno wymienia tylko część niepowodzeń. Elementy, które wskazują całą część archiwum, a nie pojedynczy element, takie jak ścieżka analizy lub ustawienie projektu, nie są ponawiane, podobnie jak ostrzeżenia i zmienne, które zachowały wartość projektu.
+Kliknij **Ponów dla elementów z błędami** w oknie **Wynik importu**, aby ponownie zaimportować tylko elementy z grup **Nie zaimportowano** i **Utworzono bez danych**, z archiwum, które odczytał import. Przycisk pokazuje liczbę elementów, na przykład **Ponów nieudane elementy (3)**, albo **Ponów wymienione elementy (3)**, gdy okno wymienia tylko część niepowodzeń. Elementy, które wskazują całą część archiwum, a nie pojedynczy element, takie jak ścieżka analizy lub ustawienie projektu, nie są ponawiane, podobnie jak ostrzeżenia i zmienne, które zachowały wartość projektu.
 
 - Wymaga dostępu do zapisu w projekcie i roli innej niż Eksplorator (podpowiedź przycisku mówi o Architekcie lub Menedżerze), a projekt nie może być zablokowany. Gdy przycisk jest przyciemniony, najedź na niego, aby zobaczyć przyczynę.
 - Archiwum musi nadal znajdować się w ścieżce zapisanej przez import. Jeśli zostało przeniesione, okno o tym informuje; przywróć je na miejsce albo zaimportuj je ponownie.

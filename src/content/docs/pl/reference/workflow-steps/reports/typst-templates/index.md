@@ -68,7 +68,7 @@ Okno **Szablon raportu** zawiera Twoje pliki, pola kroku, podgląd i znalezione 
 
 ### Napraw za pomocą Weave
 
-Zaznacz błąd w sekcji **Problemy i ostrzeżenia**, a następnie **Napraw za pomocą Weave**. Weave otrzymuje plik widoczny na ekranie i błąd, a jego poprawiony plik zastępuje tekst edytora jako jeden krok cofania, z uwagą wyjaśniającą zmianę. Nic nie jest zapisywane: przejrzyj zmianę, a następnie wybierz **Zapisz**. Przycisk działa tylko dla błędu w otwartym pliku, nie dla ostrzeżenia, i wymaga uprawnienia, którego wymaga **Zapisz**. Jeśli edytujesz plik, gdy Weave pracuje, jego poprawka nie jest stosowana. *Weave is not available in this workspace.* pojawia się, gdy obszar roboczy nie ma Weave; każda inna awaria, na przykład wyłączone funkcje AI, limit wydatków lub błąd dostawcy, pokazuje *Weave could not fix this file.*
+Zaznacz błąd w sekcji **Problemy i ostrzeżenia**, a następnie **Napraw za pomocą Weave**. Weave otrzymuje plik widoczny na ekranie i błąd, a jego poprawiony plik zastępuje tekst edytora jako jeden krok cofania, z uwagą wyjaśniającą zmianę. Nic nie jest zapisywane: przejrzyj zmianę, a następnie wybierz **Zapisz**. Przycisk działa tylko dla błędu w otwartym pliku, nie dla ostrzeżenia, i wymaga uprawnienia, którego wymaga **Zapisz**. Jeśli edytujesz plik, gdy Weave pracuje, jego poprawka nie jest stosowana. *Weave jest niedostępny w tym obszarze roboczym.* pojawia się, gdy obszar roboczy nie ma Weave; każda inna awaria, na przykład wyłączone funkcje AI, limit wydatków lub błąd dostawcy, pokazuje *Weave nie mógł naprawić tego pliku.*
 
 ### Podgląd, renderowanie testowe i Wyślij mi test
 

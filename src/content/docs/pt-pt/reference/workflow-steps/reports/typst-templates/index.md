@@ -68,7 +68,7 @@ A janela **Modelo de relatório** contém os seus ficheiros, os campos do passo,
 
 ### Corrigir com o Weave
 
-Selecione um erro em **Problemas e avisos** e, em seguida, **Corrigir com o Weave**. O Weave recebe o ficheiro que está no ecrã e o erro, e o seu ficheiro corrigido substitui o texto do editor como um único passo de anulação, com uma nota a explicar a alteração. Nada é guardado: reveja a alteração e depois selecione **Guardar**. O botão só funciona para um erro no ficheiro que tem aberto, não para um aviso, e exige a permissão que **Guardar** exige. Se editar o ficheiro enquanto o Weave trabalha, a correção do Weave não é aplicada. *Weave is not available in this workspace.* aparece quando a área de trabalho não tem Weave; qualquer outra falha, como as funcionalidades de IA desativadas, um limite de despesa ou um erro do fornecedor, mostra *Weave could not fix this file.*
+Selecione um erro em **Problemas e avisos** e, em seguida, **Corrigir com o Weave**. O Weave recebe o ficheiro que está no ecrã e o erro, e o seu ficheiro corrigido substitui o texto do editor como um único passo de anulação, com uma nota a explicar a alteração. Nada é guardado: reveja a alteração e depois selecione **Guardar**. O botão só funciona para um erro no ficheiro que tem aberto, não para um aviso, e exige a permissão que **Guardar** exige. Se editar o ficheiro enquanto o Weave trabalha, a correção do Weave não é aplicada. *O Weave não está disponível neste workspace.* aparece quando a área de trabalho não tem Weave; qualquer outra falha, como as funcionalidades de IA desativadas, um limite de despesa ou um erro do fornecedor, mostra *O Weave não conseguiu corrigir este ficheiro.*
 
 ### Pré-visualização, processamento de teste e enviar-me um teste
 

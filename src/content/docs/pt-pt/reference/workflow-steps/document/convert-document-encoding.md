@@ -16,7 +16,7 @@ Com **Detetar automaticamente**, quando o ficheiro de origem não é UTF-8, a su
 
 A **Codificação de origem** é, por predefinição, **Detetar automaticamente**. Quando conhece a codificação do ficheiro, escolha-a em vez disso (UTF-8, UTF-16, uma página de códigos Windows, ISO-8859 ou KOI8-R, ou uma codificação do Leste Asiático como Shift_JIS, GBK, Big5 ou EUC-KR) e o ficheiro inteiro é lido como tal, sem deteção. Um ficheiro com bytes que não são válidos na codificação escolhida faz o passo falhar, indicando o ficheiro, a codificação e a posição do byte.
 
-A **Codificação de destino** é **ASCII (acentos removidos)**, **UTF-8** ou **UTF-16**. Para UTF-16, a **Ordem dos bytes** define **Little-endian** ou **Big-endian**. Para UTF-8 e UTF-16, assinale **Escrever primeiro uma marca de ordem de bytes** para que o ficheiro comece com uma marca de ordem de bytes.
+A **Codificação de destino** oferece **ASCII (acentos removidos)**, **UTF-8**, **UTF-16** e as mesmas páginas de códigos que a **Codificação de origem**. A **Ordem dos bytes** só aparece quando o destino é UTF-16, e define **Little-endian** ou **Big-endian**. **Escrever primeiro uma marca de ordem de bytes** só aparece quando o destino é UTF-8 ou UTF-16; assinale-a para que o ficheiro comece com uma marca de ordem de bytes.
 
 Um caráter que a codificação de destino não consiga representar faz o passo falhar por predefinição. Selecione **Substituir por ? os carateres que a codificação de destino não suporta** para escrever um `?` no seu lugar, como o faz um escritor Java, e o passo termina.
 

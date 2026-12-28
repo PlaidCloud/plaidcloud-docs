@@ -123,7 +123,7 @@ O resultado permanece no projeto até alguém o dispensar ou até uma importaç�
 
 ### Tentar novamente o que não foi importado
 
-Clique em **Tentar novamente os itens com falha** na janela **Resultado da importação** para importar de novo apenas os itens em **Não importado** e **Criadas sem dados**, a partir do arquivo que a importação leu. O botão indica **Tentar novamente** seguido do número de itens, como **Tentar novamente 3 itens com falha**, ou **Tentar novamente 3 itens listados** quando a janela lista apenas algumas das falhas. Os itens que designam uma parte inteira do arquivo e não um único item, como um caminho de análise ou uma definição do projeto, não são repetidos, e o mesmo se aplica aos avisos e às variáveis que mantiveram o valor do projeto.
+Clique em **Tentar novamente os itens com falha** na janela **Resultado da importação** para importar de novo apenas os itens em **Não importado** e **Criadas sem dados**, a partir do arquivo que a importação leu. O botão indica **Repetir** seguido do número de itens, como **Repetir 3 itens falhados**, ou **Repetir 3 itens listados** quando a janela lista apenas algumas das falhas. Os itens que designam uma parte inteira do arquivo e não um único item, como um caminho de análise ou uma definição do projeto, não são repetidos, e o mesmo se aplica aos avisos e às variáveis que mantiveram o valor do projeto.
 
 - Exige acesso de escrita ao projeto e uma função diferente de Explorador (a sugestão do botão indica Arquiteto ou Gestor), e o projeto não pode estar bloqueado. Quando o botão está esbatido, passe o rato por cima para ver porquê.
 - O arquivo tem de continuar no caminho que a importação registou. Se foi movido, a janela indica-o; volte a colocá-lo no local ou importe-o novamente.

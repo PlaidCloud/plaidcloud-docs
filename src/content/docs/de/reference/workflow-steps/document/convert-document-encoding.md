@@ -16,7 +16,7 @@ Bei **Automatisch erkennen** wird, wenn die Quelldatei nicht UTF-8 ist, ihre Kod
 
 **Quellkodierung** ist standardmäßig **Automatisch erkennen**. Wenn Sie die Kodierung der Datei kennen, wählen Sie sie stattdessen (UTF-8, UTF-16, eine Windows-, ISO-8859- oder KOI8-R-Codepage oder eine ostasiatische Kodierung wie Shift_JIS, GBK, Big5 oder EUC-KR), und die gesamte Datei wird ohne Erkennung als diese gelesen. Eine Datei mit Bytes, die in der gewählten Kodierung nicht gültig sind, lässt den Schritt fehlschlagen und nennt die Datei, die Kodierung und die Position des Bytes.
 
-**Zielkodierung** ist **ASCII (ohne Akzente)**, **UTF-8** oder **UTF-16**. Bei UTF-16 legt **Byte-Reihenfolge** **Little-Endian** oder **Big-Endian** fest. Aktivieren Sie bei UTF-8 und UTF-16 **Zuerst eine Byte-Order-Mark schreiben**, um die Datei mit einer Byte-Order-Mark zu beginnen.
+**Zielkodierung** bietet **ASCII (ohne Akzente)**, **UTF-8**, **UTF-16** und dieselben Codepages wie **Quellkodierung**. **Byte-Reihenfolge** wird nur angezeigt, wenn das Ziel UTF-16 ist, und legt **Little-Endian** oder **Big-Endian** fest. **Zuerst eine Byte-Order-Mark schreiben** wird nur angezeigt, wenn das Ziel UTF-8 oder UTF-16 ist; aktivieren Sie es, um die Datei mit einer Byte-Order-Mark zu beginnen.
 
 Ein Zeichen, das die Zielkodierung nicht darstellen kann, lässt den Schritt standardmäßig fehlschlagen. Wählen Sie **Zeichen, die die Zielkodierung nicht darstellen kann, durch ? ersetzen**, um stattdessen ein `?` an seine Stelle zu schreiben, wie es ein Java-Writer tut, und der Schritt wird beendet.
 
