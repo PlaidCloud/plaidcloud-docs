@@ -104,7 +104,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ### 300 dpi 프린터용 크기 조정
 
-300 dpi에서 점 하나는 0.085 mm이며, 막대는 점 몇 개의 너비일 때만 깔끔하게 인쇄됩니다. `width`에는 여백 영역이 포함되므로 값이 길수록 같은 상자 안에서 각 막대가 좁아집니다. 따라서 값에 맞춰 상자의 크기를 정하십시오.
+300 dpi에서 점 하나는 0.085 mm이며, 막대는 점 몇 개의 너비일 때만 깔끔하게 인쇄됩니다. `width`에는 여백 영역이 포함되므로 값이 길수록 같은 상자 안에서 각 막대가 좁아집니다. 따라서 값에 맞춰 상자의 크기를 정하십시오. 가장 좁은 막대가 0.17 mm 미만인 1D 바코드는 다음과 같이 경고합니다. *Make the barcode wider.*
 
 - **Code 128.** *n*자로 된 값은 약 11 × *n* + 35개 모듈이 필요하며, 여백 영역으로 양쪽에 10개씩 더해집니다. 각 모듈은 점 두 개 정도인 0.19 mm 이상으로 유지하십시오. *너비* ≥ 0.19 mm × (11 × *n* + 55): `PLAID-INV-2026-000123`의 21자는 55 mm, 40자는 95 mm입니다.
 - **짧을수록 쉽습니다.** EAN-13, UPC-A, ITF-14는 짧아서 38 mm에서 60 mm에서도 깔끔하게 인쇄됩니다. 상자를 더 넓힐 수 없으면 값을 줄이거나 `datamatrix`를 사용하십시오.
@@ -113,17 +113,17 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## 차트
 
-차트는 라이브러리가 템플릿의 글꼴로 `size`(8 pt)에 맞춰 그리며, 모든 차트의 데이터 형태가 같습니다. `width`는 길이 또는 공간에 대한 비율이며 기본값은 `100%`이고, 차트는 자신이 들어간 공간보다 높아지지 않습니다. 자리에 비해 너무 긴 레이블은 말줄임표로 끝나고, 범례는 이름에 필요한 만큼의 줄을 차지하며, 데이터가 비어 있으면 `empty-label`인 *No data*를 그립니다. 숫자가 아닌 값은 선 차트나 산점도에서 경고와 함께 제외되고, 없는 값(`none`)은 경고 없이 제외됩니다. 막대 차트나 원형 차트에서는 어느 쪽이든 경고와 함께 0으로 그려집니다.
+차트는 라이브러리가 템플릿의 글꼴로 `size`(8 pt)에 맞춰 그리며, 모든 차트의 데이터 형태가 같습니다. `width`는 길이 또는 공간에 대한 비율이며 기본값은 `100%`입니다. 차트는 자신이 들어간 공간보다 높아지지 않으며, 공간보다 넓은 차트는 페이지에서 잘리고 너비를 알려 주는 경고가 표시됩니다. 자리에 비해 너무 긴 레이블은 말줄임표로 끝나고, 범례는 이름에 필요한 만큼의 줄을 차지하며, 데이터가 비어 있으면 `empty-label`인 *No data*를 그립니다. 숫자가 아닌 값은 선 차트나 산점도에서 경고와 함께 제외되고, 없는 값(`none`)은 경고 없이 제외됩니다. 막대 차트나 원형 차트에서는 어느 쪽이든 경고와 함께 0으로 그려집니다.
 
 | 함수 | 데이터 | 참고 |
 |---|---|---|
-| `bar-chart(categories: (), series: (), ..)` | `series`는 `((name: "Sales", values: (..)), ..)`이며 범주마다 값 하나입니다. | `stacked: false`, `horizontal: false`, `height: 170pt`, `colors: palette`, `value-labels: auto`, 축에는 `format: fmt-compact`, 값 레이블에는 `label-format: fmt-compact`, `prefix: ""`, `legend: auto`, `empty-label: "No data"`. 세로 차트에서 `overlay: (name: "Margin", values: (..))`는 오른쪽의 두 번째 축에 선을 추가하며, 그 눈금은 `line-format`이 백분율로 씁니다. |
+| `bar-chart(categories: (), series: (), ..)` | `series`는 `((name: "Sales", values: (..)), ..)`이며 범주마다 값 하나입니다. | `stacked: false`, `horizontal: false`, `height: 170pt`, `colors`(테마의 색상, `palette` 참조), `value-labels: auto`, 축에는 `format: fmt-compact`, 값 레이블에는 `label-format: fmt-compact`, `prefix: ""`, `legend: auto`, `empty-label: "No data"`. 세로 차트에서 `overlay: (name: "Margin", values: (..))`는 오른쪽의 두 번째 축에 선을 추가하며, 그 눈금은 `line-format`이 백분율로 씁니다. |
 | `line-chart(x: (), series: (), ..)` | `x`는 숫자 또는 `YYYY-MM-DD` 텍스트이며, `series`는 `bar-chart`와 같습니다. | `height: 170pt`, `colors`, `format`, `prefix`, `legend: auto`, `markers: auto`. |
 | `pie-chart(labels: (), values: (), ..)` | 레이블마다 값 하나입니다. | `donut: false`, `height: 150pt`, `colors`, `format: fmt-full`. 음수 값은 0으로 그려집니다. |
 | `scatter-chart(series: (), ..)` | `series`는 `((name: "A", points: ((x, y), ..)), ..)`입니다. | `height: 170pt`, `colors`, `format`, `legend: auto`. |
 | `sparkline(values, ..)` | 테이블 셀이나 텍스트 한 줄에 들어갈 만큼 작은 숫자 배열입니다. | `width: 60pt`, `height: 12pt`, `color`, `dot: true`, `bars: false`. |
 | `fmt-compact(x, digits: 1)`, `fmt-full(x)` | 숫자 하나입니다. | `48.2M`, `-2.5M`, `12.3K`, `1,200`, `48,200,000`: 차트가 사용하는 형식입니다. `fmt-compact`는 10,000부터 K, 100만부터 M, 10억부터 B를 쓰며, 그보다 작은 숫자는 전체를 씁니다. |
-| `palette` | 색상 여덟 개의 배열입니다. | 기본 `colors`입니다. 직접 만든 배열이나 `(rgb(theme.primary), rgb(theme.accent))`를 전달하십시오. |
+| `palette` | 고정된 색상 여덟 개의 배열입니다. | 차트의 기본 `colors`는 테마의 기본 색상과 강조색에 이어 `palette`의 마지막 여섯 개이므로 기본값은 [워크스페이스 테마](/ko/reference/workflow-steps/reports/typst-templates/workspace-theme/)를 따르며, `sparkline`은 테마의 기본 색상으로 그립니다. 사용자가 전달하는 `colors`(`sparkline`은 `color`)는 지정한 그대로 사용됩니다. `palette`를 전달하거나 직접 만든 배열을 전달하십시오. |
 
 ```typ
 #bar-chart(

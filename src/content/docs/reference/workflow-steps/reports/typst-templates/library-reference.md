@@ -103,7 +103,7 @@ The starters use these. `break-long-words`, `break-long-word`, `ellipsized` and 
 
 ### Sizing for a 300 DPI Printer
 
-At 300 dpi one dot is 0.085 mm, and a bar only prints cleanly when it is several dots wide. Because `width` includes the quiet zone, a longer value makes each bar narrower in the same box, so size the box from the value:
+At 300 dpi one dot is 0.085 mm, and a bar only prints cleanly when it is several dots wide. Because `width` includes the quiet zone, a longer value makes each bar narrower in the same box, so size the box from the value. A 1D barcode whose narrowest bar is under 0.17 mm warns *Make the barcode wider.*:
 
 - **Code 128.** A value of *n* characters takes about 11 × *n* + 35 modules, plus 10 on each side for the quiet zone. Keep each module at least 0.19 mm, which is about two dots. *Width* ≥ 0.19 mm × (11 × *n* + 55): 55 mm for the 21 characters of `PLAID-INV-2026-000123`, and 95 mm for 40.
 - **Shorter is easier.** EAN-13, UPC-A and ITF-14 are short enough to print cleanly at 38 to 60 mm. When the box can't be wider, shorten the value or use `datamatrix`.
@@ -112,17 +112,17 @@ At 300 dpi one dot is 0.085 mm, and a bar only prints cleanly when it is several
 
 ## Charts
 
-The charts are drawn by the library, in the template's font at `size` (8 pt) and the same data shape for each. `width` is a length or a share of the space, `100%` by default, and a chart is never taller than the space it is in. A label too long for its place ends in an ellipsis, a legend takes as many lines as its names need, and empty data draws the `empty-label`, *No data*. A value that isn't a number is left out of a line or scatter chart, with a warning; a missing value (`none`) is left out without one. In a bar or pie chart either is drawn as 0, with a warning.
+The charts are drawn by the library, in the template's font at `size` (8 pt) and the same data shape for each. `width` is a length or a share of the space, `100%` by default. A chart is never taller than the space it is in, and one wider than it is cut off by the page, with a warning that gives the widths. A label too long for its place ends in an ellipsis, a legend takes as many lines as its names need, and empty data draws the `empty-label`, *No data*. A value that isn't a number is left out of a line or scatter chart, with a warning; a missing value (`none`) is left out without one. In a bar or pie chart either is drawn as 0, with a warning.
 
 | Function | Data | Notes |
 |---|---|---|
-| `bar-chart(categories: (), series: (), ..)` | `series` is `((name: "Sales", values: (..)), ..)`, one value for each category. | `stacked: false`, `horizontal: false`, `height: 170pt`, `colors: palette`, `value-labels: auto`, `format: fmt-compact` for the axis, `label-format: fmt-compact` for the value labels, `prefix: ""`, `legend: auto`, `empty-label: "No data"`. In a vertical chart, `overlay: (name: "Margin", values: (..))` adds a line on a second axis at the right, whose ticks `line-format` writes as percents. |
+| `bar-chart(categories: (), series: (), ..)` | `series` is `((name: "Sales", values: (..)), ..)`, one value for each category. | `stacked: false`, `horizontal: false`, `height: 170pt`, `colors` (the theme's colors, see `palette`), `value-labels: auto`, `format: fmt-compact` for the axis, `label-format: fmt-compact` for the value labels, `prefix: ""`, `legend: auto`, `empty-label: "No data"`. In a vertical chart, `overlay: (name: "Margin", values: (..))` adds a line on a second axis at the right, whose ticks `line-format` writes as percents. |
 | `line-chart(x: (), series: (), ..)` | `x` is numbers or `YYYY-MM-DD` text; `series` as for `bar-chart`. | `height: 170pt`, `colors`, `format`, `prefix`, `legend: auto`, `markers: auto`. |
 | `pie-chart(labels: (), values: (), ..)` | One value for each label. | `donut: false`, `height: 150pt`, `colors`, `format: fmt-full`. A negative value is drawn as 0. |
 | `scatter-chart(series: (), ..)` | `series` is `((name: "A", points: ((x, y), ..)), ..)`. | `height: 170pt`, `colors`, `format`, `legend: auto`. |
 | `sparkline(values, ..)` | An array of numbers, small enough for a table cell or a line of text. | `width: 60pt`, `height: 12pt`, `color`, `dot: true`, `bars: false`. |
 | `fmt-compact(x, digits: 1)`, `fmt-full(x)` | One number. | `48.2M`, `-2.5M`, `12.3K`, `1,200` and `48,200,000`: the formats the charts use. `fmt-compact` writes K from 10,000, M from a million and B from a billion, and a smaller number in full. |
-| `palette` | An array of eight colors. | The default `colors`. Pass your own array, or `(rgb(theme.primary), rgb(theme.accent))`. |
+| `palette` | An array of eight fixed colors. | A chart's default `colors` are the theme's primary and accent, then the last six of `palette`, so the default follows the [workspace theme](/reference/workflow-steps/reports/typst-templates/workspace-theme/); `sparkline` draws in the theme's primary. A `colors` (`color` for `sparkline`) you pass is used as given: pass `palette`, or your own array. |
 
 ```typ
 #bar-chart(

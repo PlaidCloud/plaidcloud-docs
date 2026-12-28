@@ -121,6 +121,17 @@ Die schwerwiegendsten Elemente stehen zuerst, und das Fenster weist darauf hin, 
 Das Ergebnis bleibt am Projekt, bis jemand es verwirft oder ein späterer Import in dasselbe Projekt es ersetzt. Klicken Sie auf **Ergebnis verwerfen**, um es für alle zu entfernen, die das Projekt öffnen können; im Projekt ändert sich dadurch nichts. Zum Verwerfen ist Bearbeitungszugriff auf das Projekt erforderlich, und das Projekt darf nicht gesperrt sein.
 
 
+### Nicht importierte Elemente wiederholen
+
+Klicken Sie im Fenster **Importergebnis** auf **Fehlgeschlagene Elemente wiederholen**, um nur die Elemente unter **Nicht importiert** und **Ohne Daten erstellt** erneut aus dem Archiv zu importieren, das der Import gelesen hat. Die Schaltfläche nennt die Anzahl der Elemente, etwa **3 fehlgeschlagene Elemente erneut versuchen**, oder **3 aufgeführte Elemente erneut versuchen**, wenn das Fenster nur einen Teil der Fehler auflistet. Elemente, die einen ganzen Teil des Archivs statt eines einzelnen Elements bezeichnen, etwa einen Analysepfad oder eine Projekteinstellung, werden nicht wiederholt, ebenso wenig Warnungen oder Variablen, die den Wert des Projekts behalten haben.
+
+- Es erfordert Schreibzugriff auf das Projekt und eine andere Rolle als Explorer (der Hinweis der Schaltfläche nennt Architect oder Manager), und das Projekt darf nicht gesperrt sein. Wo die Schaltfläche abgeblendet ist, zeigen Sie mit der Maus darauf, um den Grund zu sehen.
+- Das Archiv muss noch unter dem Pfad liegen, den der Import festgehalten hat. Wurde es verschoben, sagt das Fenster das; legen Sie es zurück oder importieren Sie es erneut.
+- Eine Bestätigung nennt, wie viele Elemente sie wiederholt. Sie sagt außerdem, dass die Wiederholung das, wovon diese Elemente abhängen und das bereits im Projekt ist, durch die Kopie des Archivs ersetzt und dass jede Projekt- und Workflow-Variable den Wert des Archivs übernimmt, sodass eine Variable, die beim Import den Wert des Projekts behalten hat, jetzt den Wert des Archivs übernimmt.
+- Fehlschläge, die der Import nicht festgehalten hat, werden nicht wiederholt; die Bestätigung nennt, wie viele es sind. Importieren Sie das Archiv erneut, um sie abzudecken.
+
+Das Ergebnis der Wiederholung ersetzt die Liste im Fenster.
+
 ### In ein neues Projekt wiederherstellen
 
 

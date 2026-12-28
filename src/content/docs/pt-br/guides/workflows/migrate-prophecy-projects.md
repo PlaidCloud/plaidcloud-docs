@@ -152,6 +152,7 @@ Uma chave é uma destas:
 | --- | --- | --- |
 | `connection:<name>` | A conexão do Prophecy que um gem ou conjunto de dados de banco de dados nomeia. Uma vinculação atende a todos os gems dessa conexão. Um gem que não nomeia nenhuma conexão usa `connection:<pipeline>/<gem id>`, e um conjunto de dados de banco de dados usa `connection:<dataset name>`. | Um ID de conexão do PlaidCloud: uma conexão de banco de dados (BigQuery e SAP HANA incluídos), uma conexão MongoDB ou Apache Kafka, uma conexão Salesforce para leituras e gravações do Salesforce, uma conexão Tableau para um gem do Tableau, uma conexão REST para Azure Cosmos DB, Pinecone, Power BI e gravações do Smartsheet e do Slack, ou uma conexão baseada em Singer para leituras do Smartsheet, do Slack e do Iceberg. Um ID de conta de documentos para um gem File Storage ou Directory. |
 | `operation:<pipeline>/<gem id>` | Um gem REST que envia qualquer método além de GET, HEAD ou OPTIONS, e todo gem Email. | Um ID de conexão. Para REST, uma conexão REST que contém a credencial. |
+| `crypt:<pipeline>/<gem id>` | A chave ou a senha da pasta de trabalho do arquivo criptografado que um gem File Storage lê ou grava. | O ID de uma conexão REST com autenticação por Token de portador cujo token é a chave ou a senha. |
 
 A vinculação é o seu consentimento para gems que alteram coisas fora da conversão:
 
@@ -275,7 +276,7 @@ Todo gem do Prophecy é convertido por completo em etapas nativas, variáveis de
 
 Um gem File Storage que lê um arquivo criptografado é convertido em [Documento: descriptografar arquivo](/pt-br/reference/workflow-steps/document/encrypt-decrypt-file/), que descriptografa o arquivo em uma pasta própria antes de a importação lê-lo; a cópia descriptografada é removida depois. Um gem que grava um arquivo criptografado exporta para essa pasta e depois criptografa o arquivo no destino com Documento: criptografar arquivo. Arquivos AES e Blowfish e pastas de trabalho do Excel protegidas por senha são cobertos.
 
-A exportação nunca traz uma chave; por isso, as etapas convertidas a leem de uma variável de fluxo de trabalho: `aes_key` para uma chave AES ou Blowfish, e `xlsx_password` para a senha de uma pasta de trabalho. Defina a variável antes de executar o fluxo de trabalho e use uma chave destinada somente a esses arquivos. Os campos de chave e de senha aceitam apenas uma referência de variável, de modo que uma chave nunca é digitada em uma etapa.
+A exportação nunca traz uma chave. Vincule a chave `crypt:<pipeline>/<gem id>` do gem, em `connection_bindings`, a uma conexão REST com autenticação por Token de portador cujo token é a chave, ou a senha da pasta de trabalho, e a etapa convertida a obtém dessa conexão, de modo que a etapa não cita nenhum segredo e você troca a chave alterando a conexão. Sem um vínculo, as etapas convertidas a leem de uma variável de fluxo de trabalho: `aes_key` para uma chave AES ou Blowfish, e `xlsx_password` para a senha de uma pasta de trabalho. Defina a variável antes de executar o fluxo de trabalho e use uma chave destinada somente a esses arquivos. O aviso de cada uma dessas etapas informa a chave `crypt:` a vincular. Os campos de chave e de senha aceitam apenas uma referência de variável, de modo que uma chave nunca é digitada em uma etapa.
 
 ## Casos extremos
 

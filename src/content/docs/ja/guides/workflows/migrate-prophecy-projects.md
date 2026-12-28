@@ -152,6 +152,7 @@ Prophecyプロジェクトは、接続を通じてデータベース、ファイ
 | --- | --- | --- |
 | `connection:<name>` | gemまたはデータベースデータセットが指定するProphecyの接続。1つのバインドで、その接続上のすべてのgemに対応します。接続を指定しないgemは`connection:<pipeline>/<gem id>`を使用し、データベースデータセットは`connection:<dataset name>`を使用します。 | PlaidCloudの接続ID。データベース接続（BigQueryとSAP HANAを含む）、MongoDBまたはApache Kafkaの接続、Salesforceの読み取りと書き込み用のSalesforce接続、Tableau gem用のTableau接続、Azure Cosmos DB、Pinecone、Power BI、およびSmartsheetとSlackの書き込み用のREST接続、またはSmartsheet、Slack、Icebergの読み取り用のSingerベースの接続。File StorageまたはDirectory gemの場合は、ドキュメントアカウントID。 |
 | `operation:<pipeline>/<gem id>` | GET、HEAD、OPTIONS以外を送信するREST gem、およびすべてのEmail gem。 | 接続ID。RESTの場合は、認証情報を保持するREST接続。 |
+| `crypt:<pipeline>/<gem id>` | File Storage gemが読み書きする暗号化ファイルのキーまたはワークブックのパスワード。 | ベアラートークン認証のREST接続のID。そのトークンがキーまたはパスワードです。 |
 
 バインドは、変換の外部に影響を及ぼすgemに対するユーザーの同意となります。
 
@@ -275,7 +276,7 @@ Prophecyのすべてのgemは、ネイティブステップ、プロジェクト
 
 暗号化されたファイルを読み取るFile Storage gemは[ドキュメント: ファイルを復号](/ja/reference/workflow-steps/document/encrypt-decrypt-file/)ステップに変換され、インポートが読み取る前にファイルを専用のフォルダーに復号します。復号されたコピーは後で削除されます。暗号化ファイルを書き込むgemは、そのフォルダーにエクスポートしてから、ドキュメント: ファイルを暗号化でファイルを暗号化して所定の場所に配置します。AESとBlowfishのファイル、およびパスワード保護されたExcelワークブックに対応しています。
 
-エクスポートにキーは含まれないため、変換後のステップはワークフロー変数からキーを読み取ります。AESまたはBlowfishのキーには`aes_key`、ワークブックのパスワードには`xlsx_password`を使用します。ワークフローを実行する前に変数を設定し、これらのファイル専用のキーを指定してください。キーとパスワードのフィールドは変数参照のみを受け付けるため、キーをステップに直接入力することはありません。
+エクスポートにキーは含まれません。gemの`crypt:<pipeline>/<gem id>`キーを、`connection_bindings`の下で、ベアラートークン認証のREST接続（そのトークンがキーまたはワークブックのパスワード）にバインドすると、変換後のステップはその接続からキーを取得します。そのためステップにはシークレットが含まれず、接続を変更するだけでキーをローテーションできます。バインドしない場合、変換後のステップはワークフロー変数からキーを読み取ります。AESまたはBlowfishのキーには`aes_key`、ワークブックのパスワードには`xlsx_password`を使用します。ワークフローを実行する前に変数を設定し、これらのファイル専用のキーを指定してください。そのようなステップごとの警告には、バインドする`crypt:`キーが示されます。キーとパスワードのフィールドは変数参照のみを受け付けるため、キーをステップに直接入力することはありません。
 
 ## エッジケース
 

@@ -152,6 +152,7 @@ Kluczem jest jedno z:
 | --- | --- | --- |
 | `connection:<name>` | Połączenie Prophecy, które nazywa gem lub zbiór danych bazy danych. Jedno powiązanie obsługuje każdy gem na tym połączeniu. Gem, który nie nazywa połączenia, używa `connection:<pipeline>/<gem id>`, a zbiór danych bazy danych używa `connection:<dataset name>`. | Identyfikator połączenia PlaidCloud: połączenie z bazą danych (w tym BigQuery i SAP HANA), połączenie MongoDB lub Apache Kafka, połączenie Salesforce dla odczytów i zapisów Salesforce, połączenie Tableau dla gema Tableau, połączenie REST dla Azure Cosmos DB, Pinecone, Power BI oraz zapisów Smartsheet i Slack lub połączenie oparte na Singer dla odczytów Smartsheet, Slack i Iceberg. Identyfikator konta dokumentów dla gema File Storage lub Directory. |
 | `operation:<pipeline>/<gem id>` | Gem REST wysyłający cokolwiek poza GET, HEAD lub OPTIONS oraz każdy gem Email. | Identyfikator połączenia. Dla REST jest to połączenie REST przechowujące poświadczenie. |
+| `crypt:<pipeline>/<gem id>` | Klucz lub hasło skoroszytu zaszyfrowanego pliku, który gem File Storage odczytuje lub zapisuje. | Identyfikator połączenia REST z uwierzytelnianiem typu Token okaziciela, którego tokenem jest klucz lub hasło. |
 
 Powiązanie jest Twoją zgodą dla gemów, które zmieniają rzeczy poza konwersją:
 
@@ -275,7 +276,7 @@ Każdy gem Prophecy jest konwertowany w pełni na natywne kroki, zmienne projekt
 
 Gem File Storage, który odczytuje zaszyfrowany plik, jest konwertowany na [Dokument: odszyfrowanie pliku](/pl/reference/workflow-steps/document/encrypt-decrypt-file/), który odszyfrowuje plik do własnego folderu, zanim import go odczyta; odszyfrowana kopia jest potem usuwana. Gem, który zapisuje zaszyfrowany plik, eksportuje do tego folderu, a następnie szyfruje plik na miejscu za pomocą Dokument: szyfrowanie pliku. Obsługiwane są pliki AES i Blowfish oraz skoroszyty Excela chronione hasłem.
 
-Eksport nigdy nie zawiera klucza, więc skonwertowane kroki odczytują go ze zmiennej przepływu pracy: `aes_key` dla klucza AES lub Blowfish i `xlsx_password` dla hasła skoroszytu. Ustaw zmienną przed uruchomieniem przepływu pracy i nadaj jej klucz przeznaczony wyłącznie dla tych plików. Pola klucza i hasła przyjmują wyłącznie odwołanie do zmiennej, więc klucz nigdy nie jest wpisywany w kroku.
+Eksport nigdy nie zawiera klucza. Powiąż klucz gema `crypt:<pipeline>/<gem id>` w sekcji `connection_bindings` z połączeniem REST z uwierzytelnianiem typu Token okaziciela, którego tokenem jest klucz lub hasło skoroszytu, a skonwertowany krok pobierze je z tego połączenia, więc krok nie zawiera żadnego sekretu, a klucz rotujesz, zmieniając połączenie. Bez powiązania skonwertowane kroki odczytują go ze zmiennej przepływu pracy: `aes_key` dla klucza AES lub Blowfish i `xlsx_password` dla hasła skoroszytu. Ustaw zmienną przed uruchomieniem przepływu pracy i nadaj jej klucz przeznaczony wyłącznie dla tych plików. Ostrzeżenie przy każdym takim kroku wskazuje klucz `crypt:` do powiązania. Pola klucza i hasła przyjmują wyłącznie odwołanie do zmiennej, więc klucz nigdy nie jest wpisywany w kroku.
 
 ## Przypadki brzegowe
 

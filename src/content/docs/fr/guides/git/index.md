@@ -15,7 +15,7 @@ Vous vous connectez avec votre compte PlaidCloud : il n'y a donc ni nom d'utili
 
 Sélectionnez **Git** dans la liste des applications de votre espace de travail. L'onglet **Git** s'ouvre avec l'hôte de l'espace de travail, votre rôle et une liste **Repositories**. Utilisez **View all in Git** pour accéder à l'interface web de Git, **Manage who can push** (si vous pouvez gérer les groupes) pour ouvrir la gestion des groupes, et le bouton d'actualisation pour recharger. Utilisez **← Back to** your workspace in Git pour revenir à PlaidCloud.
 
-Un indicateur de rôle affiche votre niveau : **Administrator**, **Contributor** ou **Lecteur**, avec une ligne précisant ce que cela vous permet de faire. Chaque ligne de dépôt affiche son nom, sa description (lorsqu'il en a une), **Mis à jour** avec la date, un champ de clonage en lecture seule avec un bouton de copie, et **Ouvrir**, qui ouvre le dépôt dans Git. Les dépôts que vous créez en privé se trouvent directement dans Git, pas dans cette liste.
+Un indicateur de rôle affiche votre niveau : **Administrateur**, **Contributeur** ou **Lecteur**, avec une ligne précisant ce que cela vous permet de faire. Chaque ligne de dépôt affiche son nom, sa description (lorsqu'il en a une), **Mis à jour** avec la date, un champ de clonage en lecture seule avec un bouton de copie, et **Ouvrir**, qui ouvre le dépôt dans Git. La liste affiche les dépôts de l'organisation de l'espace de travail qui ne sont pas privés, puis ceux qui ne sont pas privés et appartiennent au propre compte de service Git de PlaidCloud, qui contient les dépôts des applications Panel Studio et App Runner pas encore déplacées vers le dépôt `apps` de l'espace de travail (ce compte n'est pas le groupe **Git Administration**) ; chacun n'apparaît qu'une fois. Lorsque deux lignes afficheraient le même nom, elles affichent à la place le propriétaire et le nom, par exemple `owner/name`. Les dépôts que vous créez en privé se trouvent directement dans Git, pas dans cette liste.
 
 Si Git n'est pas configuré pour votre espace de travail, ou est inaccessible, l'onglet **Git** affiche **Git is not available** avec le motif, et **Réessayer** relance la vérification.
 
@@ -37,8 +37,8 @@ Toute personne ayant accès à Git peut lire les dépôts partagés de l'espace 
 | Rôle | Ce que vous pouvez faire | Accordé par |
 |---|---|---|
 | **Lecteur** | Consulter et cloner les dépôts partagés. | Par défaut pour chaque membre. |
-| **Contributor** | Tout ce que peut faire un lecteur, et effectuer des push vers les dépôts `apps`, `udfs` et `reports`. Le code des applications [Panel](/fr/guides/panel-apps/deploy-from-git/) et [Dash](/fr/guides/dash-apps/deploy-from-git/) se trouve dans `apps`. | Le groupe de sécurité **Git Contributors**. |
-| **Administrator** | Tout ce que peut faire un contributeur, effectuer des push vers tous les dépôts et créer des organisations. | Le groupe de sécurité **Git Administration**. |
+| **Contributeur** | Tout ce que peut faire un lecteur, et effectuer des push vers les dépôts `apps`, `udfs` et `reports`. Le code des applications [Panel](/fr/guides/panel-apps/deploy-from-git/) et [Dash](/fr/guides/dash-apps/deploy-from-git/) se trouve dans `apps`. | Le groupe de sécurité **Git Contributors**. |
+| **Administrateur** | Tout ce que peut faire un contributeur, effectuer des push vers tous les dépôts et créer des organisations. | Le groupe de sécurité **Git Administration**. |
 
 Modifier le code d'une UDF dans PlaidCloud exige uniquement l'autorisation de modifier l'UDF dans son projet ; PlaidCloud l'enregistre pour vous.
 

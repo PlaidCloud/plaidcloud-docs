@@ -71,6 +71,30 @@ Die Prüfung zeigt, ob PlaidCloud genügend aktuelle Aktivität hat, um eine Emp
 
 Die Prüfung selbst ändert nichts. In Snowflake, Databricks und Databend kann sie einen Clustering-Schlüssel empfehlen, und in Snowflake und Databricks können Sie diese Empfehlung über REST anwenden. Rufen Sie `GET /rest/v1/analyze/published-table-optimization/apply-preview` auf und dann `POST /rest/v1/analyze/published-table-optimization/apply` mit `expected_control_version`, `expected_publication_generation` und `expected_recommendation_fingerprint`, gesetzt auf die zurückgegebenen Werte `control_version`, `publication_generation` und `recommendation_fingerprint`. Eine Anfrage mit `dry_run` true, dem Standard, zeigt nur eine Vorschau; mit `dry_run` false setzt sie den Schlüssel, wie unter [Einen Clustering-Schlüssel festlegen](/de/guides/projects/managing-tables-and-views/#einen-clustering-schlüssel-festlegen). Sie wird nur angewendet, wenn die Richtlinie der Tabelle automatisch ist und keine manuelle Überschreibung besteht, das Projekt nicht gesperrt ist und Sie `analyze.table.read`, `analyze.table.write` und `analyze.published_table_optimization.write` besitzen. In Snowflake aktiviert oder setzt das Anwenden des Schlüssels Automatic Clustering fort, was Credits verbraucht. In Databricks gilt der Schlüssel für neue Schreibvorgänge und für das nächste `OPTIMIZE`, das die Predictive Optimization nur dort ausführt, wo sie aktiviert ist. Für jede andere Engine oder Art von Empfehlung erläutert die Prüfung, warum sie nicht angewendet wird, und Sie planen jede Änderung über Ihren üblichen Prozess. Für die Zukunft ist geplant, weitere Arten von Optimierungen automatisch anzuwenden.
 
+### Die Optimierungsrichtlinie einer Tabelle wählen
+
+Sie können die Prüfung auch auf der Registerkarte **Tabellen** des Projekts öffnen: Klicken Sie mit der rechten Maustaste auf eine veröffentlichte Tabelle und wählen Sie **Optimierung…**. Der Eintrag erscheint nur bei einer veröffentlichten Tabelle und nur, wenn Sie Tabellen lesen dürfen. Das Fenster **Tabellenoptimierung** zeigt den **Status** der Tabelle, ihre **Richtlinie**, **Worauf dies basiert** und jede **Empfehlung**.
+
+Die **Richtlinie** legt fest, was PlaidCloud für diese Tabelle tun darf. Wo die Optimierung verfügbar ist, beginnt eine veröffentlichte Tabelle mit **Automatisch**; in einem Workspace, der sie noch nicht hat, sagt das Fenster *Die Tabellenoptimierung ist für diesen Workspace noch nicht verfügbar. Es wurden keine Tabellenänderungen vorgenommen.*
+
+| Richtlinie | Was sie bewirkt |
+|---|---|
+| **Automatisch** | Beobachtet, wie die Tabelle abgefragt wird, und nimmt sichere Verbesserungen vor, sobald sie verfügbar sind. Derzeit beobachtet und empfiehlt sie; die einzige Änderung, die PlaidCloud anwendet, ist der oben genannte Clustering-Schlüssel, und nur, wenn Sie ihn anwenden. |
+| **Nur beobachten** | Beobachtet und empfiehlt. Die Tabelle wird nie geändert. |
+| **Aus** | Hört auf, die Tabelle zu beobachten, und schlägt nichts vor. |
+
+Der **Status** lautet **Lernen aus der Nutzung**, **Läuft effizient**, **Verbesserung geplant**, **Wird jetzt optimiert**, **Optimiert**, **Eingeschränkte Sichtbarkeit**, **Erfordert Aufmerksamkeit** oder **Optimierung ist aus**, jeweils mit einem Satz, der erklärt, was er bedeutet. **Eingeschränkte Sichtbarkeit** bedeutet, dass das Warehouse seinen Abfrageverlauf nicht mit PlaidCloud teilt, sodass die Prüfung nur aus Dashboard-Filtern lernt.
+
+Die Richtlinie zu ändern erfordert Schreibzugriff auf die Tabellenoptimierung, und das Projekt darf nicht gesperrt sein. Ohne den Zugriff sind die Auswahlmöglichkeiten abgeblendet, und das Fenster sagt, dass Sie einen Administrator fragen sollen. In einem gesperrten Projekt bleiben die Auswahlmöglichkeiten verfügbar, und das Speichern schlägt mit der Meldung des Servers fehl. Eine Richtlinie zu wählen speichert sie sofort und zeigt **Richtlinie gespeichert.** Eine andere Richtlinie als **Automatisch** ist eine manuelle Wahl: Das Fenster nennt, wann die Richtlinie von **Automatisch** geändert wurde, und bietet, wenn Sie die Richtlinie ändern können, **Auf Automatisch zurücksetzen** an. Der Wechsel zu **Automatisch** oder **Nur beobachten** setzt den Status auf **Lernen aus der Nutzung** zurück.
+
+Über REST bewirkt `PUT /rest/v1/analyze/published-table-optimization/policy` mit `project_id`, `table_id` und `policy` auf `automatic`, `observe_only` oder `off` dasselbe, und `GET /rest/v1/analyze/published-table-optimization/status` gibt die Richtlinie und den Status zurück. Die Änderung der Richtlinie erfordert `analyze.published_table_optimization.write`; zum Lesen ist `analyze.table.read` nötig.
+
+#### Über den KI-Assistenten oder MCP
+
+`table_optimization_status` gibt die Richtlinie und den Status einer veröffentlichten Tabelle als Satz zurück, etwa welche Richtlinie gilt und ob die Tabelle aus der Nutzung lernt. `table_optimization_policy_set` ändert die Richtlinie und erfordert `analyze.published_table_optimization.write` sowie `analyze.table.read`. Ohne `confirm` ändert es nichts und gibt eine Rückfrage zurück (*Switch* the table *to* the policy) mit den Optionen umzustellen oder abzubrechen; rufen Sie es erneut mit `confirm` auf true auf, sobald das Mitglied zustimmt. Eine Tabelle, die bereits diese Richtlinie hat, bleibt unverändert.
+
+Wenn Sie in Weave darum bitten, die Optimierung einer Tabelle zu ändern, erscheint eine Genehmigungskarte, **Switch table optimization**, die die **Table** und die **Policy** als aktuelle Richtlinie *to* die neue auflistet, mit einer Zeile, die sagt, was die neue Richtlinie bewirkt. Nichts ändert sich, bis Sie sie genehmigen. Die Änderung erfolgt mit Ihren eigenen Zugriffsrechten, und wenn das Projekt gesperrt ist, wird sie nicht angewendet und nichts ändert sich.
+
 Die Empfehlungen hängen von der Datenplattform und der aktuell verfügbaren Aktivität für diese veröffentlichte Tabelle ab. Wo PlaidCloud keine sichere Bewertung vornehmen kann, erläutert die Prüfung die Einschränkung, statt einen Vorschlag als sicher darzustellen.
 
 ## Veröffentlichung aufheben

@@ -15,7 +15,7 @@ PlaidCloud Git 是内置于工作区的私有 Git 服务。每个工作区都有
 
 在工作区的应用列表中选择 **Git**。**Git** 选项卡会显示工作区的主机、您的角色以及 **Repositories** 列表。使用 **View all in Git** 进入 Git 网页界面；如果您可以管理分组，使用 **Manage who can push** 打开分组管理；使用刷新按钮重新加载。使用 **← Back to** your workspace in Git 返回 PlaidCloud。
 
-角色标识会显示您的级别：**Administrator**、**Contributor** 或 **Viewer**，并附有一行说明该级别允许的操作。每个存储库行显示其名称、说明（如有）、带日期的 **已更新**、带复制按钮的只读克隆字段，以及 **打开**，用于在 Git 中打开该存储库。您以私有方式创建的存储库直接位于 Git 中，不在此列表内。
+角色标识会显示您的级别：**管理员**、**贡献者** 或 **查看者**，并附有一行说明该级别允许的操作。每个存储库行显示其名称、说明（如有）、带日期的 **已更新**、带复制按钮的只读克隆字段，以及 **打开**，用于在 Git 中打开该存储库。列表会先显示工作区组织中非私有的存储库，再显示非私有且属于 PlaidCloud 自身 Git 服务账户的存储库，后者存放着尚未移入工作区 `apps` 存储库的 Panel Studio 和 App Runner 应用的存储库（此账户不是 **Git Administration** 分组）；每个存储库只出现一次。当两行会显示相同的名称时，它们会改为显示所有者和名称，例如 `owner/name`。您以私有方式创建的存储库直接位于 Git 中，不在此列表内。
 
 如果工作区尚未设置 Git 或无法连接到 Git，**Git** 选项卡会显示 **Git is not available** 及原因，选择 **重试** 即可再次检查。
 
@@ -37,8 +37,8 @@ PlaidCloud Git 是内置于工作区的私有 Git 服务。每个工作区都有
 | 角色 | 可执行的操作 | 授予方式 |
 |---|---|---|
 | **查看者** | 查看和克隆共享存储库。 | 每位成员默认拥有。 |
-| **Contributor** | 具备读取的全部权限，并可推送到 `apps`、`udfs` 和 `reports` 存储库。[Panel](/zh-cn/guides/panel-apps/deploy-from-git/) 和 [Dash](/zh-cn/guides/dash-apps/deploy-from-git/) 应用代码存放在 `apps` 中。 | **Git Contributors** 安全组。 |
-| **Administrator** | 具备 Contributor 的全部权限，并可推送到所有存储库以及创建组织。 | **Git Administration** 安全组。 |
+| **贡献者** | 具备读取的全部权限，并可推送到 `apps`、`udfs` 和 `reports` 存储库。[Panel](/zh-cn/guides/panel-apps/deploy-from-git/) 和 [Dash](/zh-cn/guides/dash-apps/deploy-from-git/) 应用代码存放在 `apps` 中。 | **Git Contributors** 安全组。 |
+| **管理员** | 具备 贡献者 的全部权限，并可推送到所有存储库以及创建组织。 | **Git Administration** 安全组。 |
 
 在 PlaidCloud 中编辑 UDF 的代码只需要更改该 UDF 所在项目中 UDF 的权限；PlaidCloud 会替您提交。
 

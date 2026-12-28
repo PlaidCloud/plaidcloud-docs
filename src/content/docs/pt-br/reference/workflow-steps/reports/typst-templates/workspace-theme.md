@@ -6,7 +6,7 @@ sidebar:
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/reports/typst-templates/workspace-theme.md
 ---
 
-O tema do espaço de trabalho é um único arquivo, `_theme/theme.json`, no repositório de relatórios. Todo modelo que começa com `#show: themed` obtém dele o cabeçalho, o rodapé, as fontes, o papel e as margens, de modo que uma alteração chega a todos esses relatórios na próxima renderização. Todo modelo inicial faz isso.
+O tema do espaço de trabalho é um único arquivo, `_theme/theme.json`, no repositório de relatórios. Todo modelo que começa com `#show: themed` obtém dele o cabeçalho, o rodapé, as fontes, o papel e as margens, de modo que uma alteração chega a todos esses relatórios na próxima renderização. Todo modelo inicial faz isso, exceto **Rótulo** e **Dos dados deste passo**, que definem a própria página.
 
 Abra-o a partir do editor de modelos com **Tema do workspace**. A janela **Tema de relatório do workspace** mostra os campos à esquerda e uma **Página de exemplo** à direita. *Used by 4 templates. They pick up changes on their next render.* conta as pastas de modelo que têm um `main.typ`, com `themed` ou não. Em **Mostrar com**, escolha **Exemplo integrado** ou uma das pastas, como *statement (with no data)*, para ver o tema em um modelo seu.
 
@@ -18,6 +18,7 @@ Abra-o a partir do editor de modelos com **Tema do workspace**. A janela **Tema 
 | **Marca** | **Nome da empresa** | `company` | Vazio. Mostrado à direita do cabeçalho. |
 | **Cores** | **Primária** | `primary` | `#1f4e79`. Títulos e o nome da empresa. |
 | **Cores** | **Destaque** | `accent` | `#c55a11`. Para linhas e destaques que um modelo desenha. |
+| **Cores** | **Cores do gráfico** | Nenhuma | Não é um campo: uma fileira de oito amostras, uma pré-visualização das cores que os gráficos da biblioteca usam, uma para cada série. As séries 1 e 2 acompanham **Primária** e **Destaque** conforme você as altera; as séries 3 a 8 são fixas. |
 | **Cores** | **Texto** | `text` | `#222222`. Texto do corpo. |
 | **Tipo e página** | **Títulos** | `heading_font` | DejaVu Sans |
 | **Tipo e página** | **Corpo** | `body_font` | DejaVu Sans |
@@ -26,6 +27,7 @@ Abra-o a partir do editor de modelos com **Tema do workspace**. A janela **Tema 
 | **Rodapé** | **Texto do rodapé** | `footer_text` | Vazio. Mostrado à esquerda do rodapé. |
 | **Rodapé** | **Números de página** | `page_numbers` | Ativado: *Page 2 of 3* à direita do rodapé. |
 
+- Um gráfico em um modelo desenha a primeira série em **Primária** e a segunda em **Destaque**, depois seis cores fixas, de modo que uma alteração no tema recolore os gráficos também. Um gráfico que passa os próprios `colors` os mantém; consulte [Gráficos](/pt-br/reference/workflow-steps/reports/typst-templates/library-reference/#gráficos).
 - **Enviar logo** adiciona a imagem a `_theme` como uma versão imediatamente e preenche **Logotipo** com o nome dela. *Save the theme to use it.*
 - **Editar o theme.json diretamente** passa para o texto do arquivo, para as chaves sem campo, e volta. `page_label` e `page_of` não têm campo: são as palavras `Page` e `of` em *Page 2 of 3*, para um espaço de trabalho que as escreve em outro idioma. O arquivo abre como texto quando não é um JSON válido, não é um objeto ou tem um valor que um campo não consegue mostrar.
 - **Descartar** descarta as suas edições. **Salvar tema** confirma `theme.json` como uma versão.

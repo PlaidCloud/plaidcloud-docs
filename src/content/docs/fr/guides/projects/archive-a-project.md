@@ -103,6 +103,17 @@ Les éléments les plus graves sont listés en premier, et la fenêtre l'indique
 
 Le résultat reste attaché au projet jusqu'à ce que quelqu'un l'ignore, ou qu'une importation ultérieure dans le même projet le remplace. Cliquez sur **Ignorer le résultat** pour le supprimer pour toutes les personnes qui peuvent ouvrir le projet ; rien ne change dans le projet. Ignorer le résultat nécessite un accès en modification au projet, et le projet ne doit pas être verrouillé.
 
+### Réessayer ce qui n'a pas été importé
+
+Cliquez sur **Réessayer les éléments en échec** dans la fenêtre **Résultat de l'importation** pour importer de nouveau uniquement les éléments sous **Non importé** et **Créées sans données**, à partir de l'archive que l'importation a lue. Le bouton indique **Réessayer** suivi du nombre d'éléments, par exemple **Réessayer 3 éléments en échec**, ou **Réessayer 3 éléments listés** lorsque la fenêtre ne liste qu'une partie des échecs. Les éléments qui désignent une partie entière de l'archive plutôt qu'un seul élément, comme un chemin d'analyse ou un paramètre de projet, ne sont pas réessayés, pas plus que les avertissements ou les variables qui ont conservé la valeur du projet.
+
+- Il exige un accès en écriture au projet et un rôle autre qu'Explorateur (l'info-bulle du bouton indique Architecte ou Gestionnaire), et le projet ne doit pas être verrouillé. Lorsque le bouton est grisé, survolez-le pour en voir la raison.
+- L'archive doit toujours se trouver au chemin enregistré par l'importation. Si elle a été déplacée, la fenêtre l'indique ; remettez-la en place, ou importez-la de nouveau.
+- Une confirmation indique combien d'éléments seront réessayés. Elle précise aussi que la nouvelle tentative remplace ce dont ces éléments dépendent et qui se trouve déjà dans le projet par la copie de l'archive, et que chaque variable de projet et de workflow prend la valeur de l'archive : une variable qui avait conservé la valeur du projet lors de l'importation prend donc maintenant celle de l'archive.
+- Les échecs que l'importation n'a pas enregistrés ne sont pas réessayés ; la confirmation indique leur nombre. Importez de nouveau l'archive pour les couvrir.
+
+Le résultat de la nouvelle tentative remplace la liste dans la fenêtre.
+
 ### Restaurer dans un nouveau projet
 
 Un projet restauré dans un nouveau projet conserve les paramètres de l'archive : le compte de documents par défaut, le stockage de table par défaut, le nombre de jours de voyage dans le temps et l'environnement de connexion sont tous repris, de sorte que les étapes dont les sélecteurs de fichiers indiquent **Valeur par défaut du projet** lisent le compte qu'utilisait le projet source sans que personne ait à le redéfinir. Voir [Définir un compte de documents par défaut](/fr/guides/projects/managing-projects/#définir-un-compte-de-documents-par-défaut).

@@ -31,7 +31,7 @@ Eine Vorlage oder eine Datei, die sie liest, die nicht vorhanden ist, ist eine W
 
 ### Starter
 
-Jeder Starter außer **Aus den Daten dieses Schritts** verwendet das Design des Workspace, sodass Logo, Farben und Fußzeile bereits stimmen. [The Report Cookbook](/de/reference/workflow-steps/reports/typst-templates/cookbook/) zeigt die Idee hinter jedem.
+Jeder Starter außer **Aus den Daten dieses Schritts** verwendet das Design des Workspace, sodass Logo, Farben und Fußzeile bereits stimmen; **Bezeichnung** übernimmt nur die Schriftarten und Farben des Designs, weil ein Etikett eine eigene kleine Seite ist. Die Karte jedes Starters im Dialog, außer **Aus den Daten dieses Schritts**, die ihr Symbol behält, zeigt seine erste Seite, gezeichnet mit Beispieldaten im Design Ihres Workspace, und eine Änderung des Designs zeichnet sie neu. [The Report Cookbook](/de/reference/workflow-steps/reports/typst-templates/cookbook/) zeigt die Idee hinter jedem.
 
 | Starter | Was er Ihnen gibt |
 |---|---|
@@ -40,6 +40,8 @@ Jeder Starter außer **Aus den Daten dieses Schritts** verwendet das Design des 
 | **Brief** | Briefkopf, Adressblock, zusammengeführte Absätze. |
 | **Tabellenbericht** | Eine Tabelle mit Titel, die ihre Kopfzeile auf jeder Seite wiederholt. |
 | **Deckblatt** | Eine Titelseite, die jedem Paket vorangestellt werden kann. |
+| **Managementbericht** | Ein Deckblatt, dann eine Übersichtstabelle für jeden Abschnitt der Daten, mit einem Balkendiagramm unter jeder Tabelle, die eine Zahlenspalte und eine Textspalte hat. |
+| **Bezeichnung** | Ein Etikett von 100 × 60 mm für jede Zeile, mit Text und einem Barcode. |
 | **Leer** | Das Design, eine Überschrift und eine Zeile, die zeigt, wie Sie ein Feld lesen. |
 | **Aus den Daten dieses Schritts** | Legt jedes Feld der Daten des Schritts als ersten Entwurf aus, auf einer eigenen A4-Seite mit 2 cm Rändern. |
 
@@ -58,10 +60,15 @@ Das Fenster **Berichtsvorlage** enthält Ihre Dateien, die Felder des Schritts, 
 | **Speichern**, **Verlauf** | **Speichern** committet die geänderten Dateien. [**Verlauf**](/de/reference/workflow-steps/reports/typst-templates/files-in-git/#verlauf-vergleichen-und-wiederherstellen) listet Versionen auf. |
 | **Testrendering**, **Test an mich senden** | Rendern die Daten des Schritts in ein PDF, das Sie herunterladen oder nur an Sie mailen. |
 | **Design des Arbeitsbereichs** | Öffnet den [Design-Editor](/de/reference/workflow-steps/reports/typst-templates/workspace-theme/). |
-| **Dateien** | Der Ordner der Vorlage, mit **Neue Datei** und **Bild hochladen**. Die Dateien des Designs des Workspace werden ebenfalls aufgelistet, als *_theme/theme.json (workspace theme)*. |
+| **Einfügen** | Fügt am Cursor ein Snippet ein, auch mit Alt+I zu öffnen: **QR-Code**, **Barcode**, **Diagramm** (**Balkendiagramm**, **Liniendiagramm**, **Kreisdiagramm**, **Ringdiagramm** oder **Sparkline**), **Summentabelle** oder **Kopf- und Fußzeile**. Ein Snippet liest die Felder des Schritts, wenn dieser welche hat; ein Code übernimmt das erste Feld, das wie ein Link oder eine ID aussieht, und sonst das erste Feld. |
+| **Dateien** | Der Ordner der Vorlage, mit **Neue Datei**, **Bild hochladen** und **Herunterladen**. Die Dateien des Designs des Workspace werden ebenfalls aufgelistet, als *_theme/theme.json (workspace theme)*. **Herunterladen** bietet **Vorlage und Beispieldaten (.zip)** an: den gespeicherten Ordner mit der Bibliothek `plaid/v1` und `sample.json`, sodass er sich mit dem Standard-Typst-Kommandozeilenwerkzeug kompilieren lässt. |
 | **Felder** | Die Quellen, **Variablen** und **Konstanten** des Schritts, mit **Felder durchsuchen**. Klicken Sie auf ein Feld, um es an der Cursorposition einzufügen. |
-| **Vorschau** | Die ersten Seiten des Renderings, mit der Zeilenauswahl. |
-| **Probleme und Warnungen** | Eine Zeile pro Problem, mit seiner **Art** (**Fehler** oder **Warnung**), seinem **Speicherort** und seiner **Nachricht**. Öffnen Sie eine Zeile, um zu ihrer Stelle in der Datei zu springen. |
+| **Vorschau** | Die ersten Seiten des Renderings, mit der Zeilenauswahl. *Mit dem aktuellen Compiler geprüft* erscheint neben dem Titel, wenn das Rendering keinen Fehler hatte, und beim Daraufzeigen erscheint die Typst-Version. |
+| **Probleme und Warnungen** | Eine Zeile pro Problem, mit seiner **Art** (**Fehler** oder **Warnung**), seinem **Speicherort** und seiner **Nachricht**. Öffnen Sie eine Zeile, um zu ihrer Stelle in der Datei zu springen. **Mit Weave beheben** wirkt auf den ausgewählten Fehler. |
+
+### Mit Weave beheben
+
+Wählen Sie unter **Probleme und Warnungen** einen Fehler aus und dann **Mit Weave beheben**. Weave erhält die Datei auf dem Bildschirm und den Fehler, und seine korrigierte Datei ersetzt den Text des Editors als ein Rückgängig-Schritt, mit einem Hinweis, der die Änderung erklärt. Es wird nichts gespeichert: Prüfen Sie die Änderung und wählen Sie dann **Speichern**. Die Schaltfläche funktioniert nur für einen Fehler in der geöffneten Datei, nicht für eine Warnung, und erfordert die Berechtigung, die **Speichern** erfordert. Bearbeiten Sie die Datei, während Weave arbeitet, wird seine Korrektur nicht angewendet. *Weave ist in diesem Arbeitsbereich nicht verfügbar.* erscheint, wenn der Workspace kein Weave hat; jeder andere Fehler, etwa ausgeschaltete KI-Funktionen, ein Ausgabenlimit oder ein Anbieterfehler, zeigt *Weave konnte diese Datei nicht beheben.*
 
 ### Vorschau, Testrendering und Test an mich senden
 

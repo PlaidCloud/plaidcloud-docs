@@ -59,8 +59,8 @@ Dates and days land as timestamps at midnight UTC.
 | `item_id` | The item's ID. For a notebook, its path. |
 | `item_name` | The item's name: a screen or app area in words, such as `Members List`; the step type; the dashboard, chart or app name; the notebook's path; or, for an AI step, its project, workflow and step, such as `Finance › Month-End Close › Summarize Variances`. When a name can't be found, the item's ID. |
 | `events` | How many times the member did it that day. |
-| `source` | The area's key, as the [Usage Reports](/administration/access/usage-reports/) exports name it. |
-| `event` | The action's key, as the exports name it. |
+| `source` | The area's key, as the [Usage Reports](/administration/access/usage-reports/) summary files name it. |
+| `event` | The action's key, as the summary files name it. |
 
 `member` and the member columns depend on who did it:
 

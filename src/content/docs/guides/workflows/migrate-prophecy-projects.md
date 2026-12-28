@@ -151,6 +151,7 @@ A key is one of:
 | --- | --- | --- |
 | `connection:<name>` | The Prophecy connection a gem or database dataset names. One binding serves every gem on that connection. A gem that names no connection uses `connection:<pipeline>/<gem id>`, and a database dataset uses `connection:<dataset name>`. | A PlaidCloud connection id: a database connection (BigQuery and SAP HANA included), a MongoDB or Apache Kafka connection, a Salesforce connection for Salesforce reads and writes, a Tableau connection for a Tableau gem, a REST connection for Azure Cosmos DB, Pinecone, Power BI, and Smartsheet and Slack writes, or a Singer-backed connection for Smartsheet, Slack, and Iceberg reads. A Document account id for a File Storage or Directory gem. |
 | `operation:<pipeline>/<gem id>` | A REST gem that sends anything but GET, HEAD, or OPTIONS, and every Email gem. | A connection id. For REST, a REST connection that holds the credential. |
+| `crypt:<pipeline>/<gem id>` | The key or workbook password of the encrypted file a File Storage gem reads or writes. | The id of a REST connection with Bearer Token authentication whose token is the key or password. |
 
 The binding is your consent for gems that change things outside the conversion:
 
@@ -274,7 +275,7 @@ Every Prophecy gem converts fully to native steps, project variables, scheduled 
 
 A File Storage gem that reads an encrypted file converts to [Document: Decrypt File](/reference/workflow-steps/document/encrypt-decrypt-file/), which decrypts the file into a folder of its own before the import reads it; the decrypted copy is removed afterwards. A gem that writes an encrypted file exports into that folder and then encrypts the file into place with Document: Encrypt File. AES and Blowfish files and password-protected Excel workbooks are covered.
 
-The export never carries a key, so the converted steps read it from a workflow variable: `aes_key` for an AES or Blowfish key, and `xlsx_password` for a workbook password. Set the variable before you run the workflow, and give it a key meant for these files only. Key and password fields take only a variable reference, so a key is never typed into a step.
+The export never carries a key. Bind the gem's `crypt:<pipeline>/<gem id>` key under `connection_bindings` to a REST connection with Bearer Token authentication whose token is the key, or the workbook password, and the converted step takes it from that connection, so the step names no secret and you rotate the key by changing the connection. Without a binding the converted steps read it from a workflow variable: `aes_key` for an AES or Blowfish key, and `xlsx_password` for a workbook password. Set the variable before you run the workflow, and give it a key meant for these files only. The warning on each such step names the `crypt:` key to bind. Key and password fields take only a variable reference, so a key is never typed into a step.
 
 ## Edge Cases
 

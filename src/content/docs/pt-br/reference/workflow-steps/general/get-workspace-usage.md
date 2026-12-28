@@ -60,8 +60,8 @@ Datas e dias são gravados como carimbos de data e hora à meia-noite UTC.
 | `item_id` | O ID do item. Para um notebook, o caminho dele. |
 | `item_name` | O nome do item: uma tela ou área de aplicativo em palavras, como `Members List`; o tipo de etapa; o nome do painel, do gráfico ou do aplicativo; o caminho do notebook; ou, para uma etapa de IA, o projeto, o fluxo de trabalho e a etapa dela, como `Finance › Month-End Close › Summarize Variances`. Quando não é possível encontrar um nome, o ID do item. |
 | `events` | Quantas vezes o membro fez isso no dia. |
-| `source` | A chave da área, como as exportações de [Relatórios de uso](/pt-br/administration/access/usage-reports/) a nomeiam. |
-| `event` | A chave da ação, como as exportações a nomeiam. |
+| `source` | A chave da área, como os arquivos de resumo de [Relatórios de uso](/pt-br/administration/access/usage-reports/) a nomeiam. |
+| `event` | A chave da ação, como os arquivos de resumo a nomeiam. |
 
 `member` e as colunas de membro dependem de quem realizou a ação:
 

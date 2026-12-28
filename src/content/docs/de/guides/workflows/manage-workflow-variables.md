@@ -16,6 +16,17 @@ In der Variablentabelle können Sie die Variablen und ihre aktuellen Werte einse
 
 Eine Workflow-Variable mit demselben Namen wie eine Projektvariable überschreibt diese: Die Läufe des Workflows verwenden den Wert der Workflow-Variablen. Auf der Registerkarte **Variablen** des Workflows kennzeichnet ein Ausrufezeichensymbol jede solche Variable. Sein Tooltip lautet, wie der Tooltip der Spaltenüberschrift des Symbols, *Überschreibt die gleichnamige Projektvariable*. Wenn Sie die Variablen des Projekts nicht lesen können, listet die Registerkarte die Variablen des Workflows ohne die Symbole auf.
 
+## Variablen auf der Workflow-Arbeitsfläche
+
+Auf der Arbeitsfläche des Workflows öffnet die Schaltfläche **Variablen** der Symbolleiste, die die Anzahl der Variablen als **Variablen** gefolgt von der Zahl zeigt, sobald das Panel geöffnet wurde (in einer schmalen Symbolleiste ist die Schaltfläche nur ein Symbol), ein Panel **Variablen** am unteren Rand der Arbeitsfläche. Es listet die Variablen des Projekts und des Workflows gemeinsam auf, nach Namen, mit den Spalten **Status**, **Bereich** (**Projekt** oder **Workflow**) und **Wert**. Eine Projektvariable, die der Workflow überschreibt, zeigt in **Status** **Überschrieben**. Geben Sie in **Variablen filtern** Text ein, um die Liste nach Namen oder Wert einzugrenzen, und laden Sie das Panel mit seinen Schaltflächen zum Aktualisieren und Schließen neu oder blenden Sie es aus.
+
+- **Variable hinzufügen** öffnet eine Zeile, in der Sie den Bereich **Workflow** oder **Projekt** wählen, einen Namen (nur Buchstaben, Ziffern und Unterstriche) und einen Wert eingeben und **Speichern** wählen. Ein Name, der in diesem Bereich bereits existiert, wird abgelehnt.
+- Der Stift in einer Zeile bearbeitet ihren Wert; Name und Bereich bleiben unverändert. Das Minus-Symbol löscht die Variable nach einer Bestätigung. Das erste der drei Symbole der Zeile, **Namen kopieren**, kopiert den Namen der Variable.
+- Das Hinzufügen, Bearbeiten und Löschen einer Projektvariable erfordert Schreibzugriff auf das Projekt, eine Workflow-Variable erfordert Schreibzugriff auf den Workflow. Sie sind nicht verfügbar, solange der Workflow zum Bearbeiten gesperrt ist; ein gesperrtes Projekt wird erst beim Speichern abgelehnt.
+- Ohne die Berechtigung, die Variablen des Projekts zu lesen, listet das Panel nur die des Workflows auf und sagt das.
+
+Das Panel zeigt nur die gespeicherten Definitionen. Werte, die während einer Ausführung gesetzt werden, integrierte Variablen wie `{date}` und `{project}` sowie `trigger_`-Variablen werden nicht aufgelistet.
+
 ## Integrierte Variablen
 
 Schritteinstellungen und Ausdrücke können diese integrierten Variablen verwenden, ohne dass Sie sie definieren müssen:

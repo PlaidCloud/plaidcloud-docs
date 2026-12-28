@@ -31,7 +31,7 @@ Una plantilla, o un archivo que esta lee, que no existe es una advertencia, no u
 
 ### Modelos iniciales
 
-Todos los modelos iniciales, excepto **A partir de los datos de este paso**, usan el tema del espacio de trabajo, de modo que el logotipo, los colores y el pie de página ya son correctos. [Report Cookbook](/es/reference/workflow-steps/reports/typst-templates/cookbook/) muestra la idea detrás de cada uno.
+Todos los modelos iniciales, excepto **A partir de los datos de este paso**, usan el tema del espacio de trabajo, de modo que el logotipo, los colores y el pie de página ya son correctos; **Etiqueta** toma solo las fuentes y los colores del tema, porque una etiqueta es su propia página pequeña. La tarjeta de cada modelo inicial en el cuadro de diálogo, salvo **A partir de los datos de este paso**, que conserva su icono, muestra su primera página, dibujada con datos de ejemplo sobre el tema de su espacio de trabajo, y un cambio en el tema las vuelve a dibujar. [Report Cookbook](/es/reference/workflow-steps/reports/typst-templates/cookbook/) muestra la idea detrás de cada uno.
 
 | Modelo inicial | Qué le ofrece |
 |---|---|
@@ -40,6 +40,8 @@ Todos los modelos iniciales, excepto **A partir de los datos de este paso**, usa
 | **Carta** | Membrete, bloque de dirección, párrafos combinados. |
 | **Informe tabular** | Una tabla con título que repite su encabezado en cada página. |
 | **Portada** | Una página de título para colocar al frente de cualquier paquete. |
+| **Informe de gestión** | Una portada y, después, una tabla de resumen para cada sección de los datos, con un gráfico de barras debajo de cada tabla que tiene una columna numérica y una columna de texto. |
+| **Etiqueta** | Una etiqueta de 100 × 60 mm para cada fila, con texto y un código de barras. |
 | **En blanco** | El tema, un encabezado y una línea que muestra cómo leer un campo. |
 | **A partir de los datos de este paso** | Dispone todos los campos de los datos del paso como un primer borrador, en su propia página A4 con márgenes de 2 cm. |
 
@@ -58,10 +60,15 @@ La ventana **Plantilla de informe** contiene sus archivos, los campos del paso, 
 | **Guardar**, **Historial** | **Guardar** confirma los archivos modificados. [**Historial**](/es/reference/workflow-steps/reports/typst-templates/files-in-git/#historial-comparación-y-restauración) enumera las versiones. |
 | **Representación de prueba**, **Enviarme una prueba** | Generan los datos del paso en un PDF que usted descarga, o que se envía por correo solo a usted. |
 | **Tema del espacio de trabajo** | Abre el [editor del tema](/es/reference/workflow-steps/reports/typst-templates/workspace-theme/). |
-| **Archivos** | La carpeta de la plantilla, con **Nuevo archivo** y **Cargar imagen**. También se enumeran los archivos del tema del espacio de trabajo, como *_theme/theme.json (workspace theme)*. |
+| **Insertar** | Agrega un fragmento en el cursor, que también se abre con Alt+I: **Código QR**, **Código de barras**, **Gráfico** (**Gráfico de barras**, **Gráfico de líneas**, **Gráfico circular**, **Gráfico de anillo** o **Minigráfico**), **Tabla de totales** o **Encabezado y pie de página**. Un fragmento lee los campos del paso cuando tiene alguno; un código toma el primer campo que parece un vínculo o un ID y, si no hay ninguno, el primer campo. |
+| **Archivos** | La carpeta de la plantilla, con **Nuevo archivo**, **Cargar imagen** y **Descargar**. También se enumeran los archivos del tema del espacio de trabajo, como *_theme/theme.json (workspace theme)*. **Descargar** ofrece **Plantilla y datos de ejemplo (.zip)**: la carpeta guardada con la biblioteca `plaid/v1` y `sample.json`, de modo que se compila con la herramienta estándar de línea de comandos de Typst. |
 | **Campos** | Los orígenes del paso, **Variables** y **Constantes**, con **Buscar campos**. Haga clic en un campo para insertarlo en el cursor. |
-| **Vista previa** | Las primeras páginas de la generación, con el selector de filas. |
-| **Problemas y advertencias** | Una línea por cada problema, con su **Clase** (**Error** o **Advertencia**), **Ubicación** y **Mensaje**. Abra una línea para ir a su lugar en el archivo. |
+| **Vista previa** | Las primeras páginas de la generación, con el selector de filas. *Comprobado con el compilador actual* aparece junto al título cuando la generación no tuvo ningún error, y al pasar el cursor por encima se muestra la versión de Typst. |
+| **Problemas y advertencias** | Una línea por cada problema, con su **Clase** (**Error** o **Advertencia**), **Ubicación** y **Mensaje**. Abra una línea para ir a su lugar en el archivo. **Corregir con Weave** actúa sobre el error seleccionado. |
+
+### Corregir con Weave
+
+Seleccione un error en **Problemas y advertencias** y, después, **Corregir con Weave**. Weave recibe el archivo que está en pantalla y el error, y su archivo corregido reemplaza el texto del editor como un solo paso de deshacer, con una nota que explica el cambio. No se guarda nada: revise el cambio y, después, seleccione **Guardar**. El botón funciona solo para un error del archivo que tiene abierto, no para una advertencia, y requiere el permiso que necesita **Guardar**. Si edita el archivo mientras Weave trabaja, su corrección no se aplica. *Weave no está disponible en este espacio de trabajo.* aparece cuando el espacio de trabajo no tiene Weave; cualquier otro fallo, como las funciones de IA desactivadas, un límite de gasto o un error del proveedor, muestra *Weave no pudo corregir este archivo.*
 
 ### Vista previa, representación de prueba y Enviarme una prueba
 

@@ -104,7 +104,7 @@ Os modelos iniciais usam estes. `break-long-words`, `break-long-word`, `ellipsiz
 
 ### Dimensionamento para uma impressora de 300 dpi
 
-A 300 dpi, um ponto tem 0,085 mm, e uma barra só imprime com nitidez quando tem vários pontos de largura. Como `width` inclui a zona de silêncio, um valor mais longo deixa cada barra mais estreita na mesma caixa, então dimensione a caixa a partir do valor:
+A 300 dpi, um ponto tem 0,085 mm, e uma barra só imprime com nitidez quando tem vários pontos de largura. Como `width` inclui a zona de silêncio, um valor mais longo deixa cada barra mais estreita na mesma caixa, então dimensione a caixa a partir do valor. Um código de barras 1D cuja barra mais estreita tem menos de 0,17 mm emite o aviso *Make the barcode wider.*:
 
 - **Code 128.** Um valor de *n* caracteres ocupa cerca de 11 × *n* + 35 módulos, mais 10 de cada lado para a zona de silêncio. Mantenha cada módulo com pelo menos 0,19 mm, o que equivale a cerca de dois pontos. *Largura* ≥ 0,19 mm × (11 × *n* + 55): 55 mm para os 21 caracteres de `PLAID-INV-2026-000123` e 95 mm para 40.
 - **Mais curto é mais fácil.** EAN-13, UPC-A e ITF-14 são curtos o bastante para imprimir com nitidez em 38 a 60 mm. Quando a caixa não pode ser mais larga, encurte o valor ou use `datamatrix`.
@@ -113,17 +113,17 @@ A 300 dpi, um ponto tem 0,085 mm, e uma barra só imprime com nitidez quando tem
 
 ## Gráficos
 
-Os gráficos são desenhados pela biblioteca, na fonte do modelo em `size` (8 pt) e com o mesmo formato de dados para cada um. `width` é um comprimento ou uma fração do espaço, `100%` por padrão, e um gráfico nunca é mais alto que o espaço em que está. Um rótulo longo demais para o seu lugar termina em reticências, uma legenda ocupa quantas linhas os seus nomes precisarem, e dados vazios desenham o `empty-label`, *No data*. Um valor que não é um número é omitido de um gráfico de linhas ou de dispersão, com um aviso; um valor ausente (`none`) é omitido sem aviso. Em um gráfico de barras ou de pizza, qualquer um dos dois é desenhado como 0, com um aviso.
+Os gráficos são desenhados pela biblioteca, na fonte do modelo em `size` (8 pt) e com o mesmo formato de dados para cada um. `width` é um comprimento ou uma fração do espaço, `100%` por padrão. Um gráfico nunca é mais alto que o espaço em que está, e um mais largo que ele é cortado pela página, com um aviso que informa as larguras. Um rótulo longo demais para o seu lugar termina em reticências, uma legenda ocupa quantas linhas os seus nomes precisarem, e dados vazios desenham o `empty-label`, *No data*. Um valor que não é um número é omitido de um gráfico de linhas ou de dispersão, com um aviso; um valor ausente (`none`) é omitido sem aviso. Em um gráfico de barras ou de pizza, qualquer um dos dois é desenhado como 0, com um aviso.
 
 | Função | Dados | Observações |
 |---|---|---|
-| `bar-chart(categories: (), series: (), ..)` | `series` é `((name: "Sales", values: (..)), ..)`, um valor para cada categoria. | `stacked: false`, `horizontal: false`, `height: 170pt`, `colors: palette`, `value-labels: auto`, `format: fmt-compact` para o eixo, `label-format: fmt-compact` para os rótulos de valor, `prefix: ""`, `legend: auto`, `empty-label: "No data"`. Em um gráfico vertical, `overlay: (name: "Margin", values: (..))` acrescenta uma linha em um segundo eixo à direita, cujas marcas `line-format` escreve como percentuais. |
+| `bar-chart(categories: (), series: (), ..)` | `series` é `((name: "Sales", values: (..)), ..)`, um valor para cada categoria. | `stacked: false`, `horizontal: false`, `height: 170pt`, `colors` (as cores do tema, consulte `palette`), `value-labels: auto`, `format: fmt-compact` para o eixo, `label-format: fmt-compact` para os rótulos de valor, `prefix: ""`, `legend: auto`, `empty-label: "No data"`. Em um gráfico vertical, `overlay: (name: "Margin", values: (..))` acrescenta uma linha em um segundo eixo à direita, cujas marcas `line-format` escreve como percentuais. |
 | `line-chart(x: (), series: (), ..)` | `x` são números ou texto `YYYY-MM-DD`; `series` como em `bar-chart`. | `height: 170pt`, `colors`, `format`, `prefix`, `legend: auto`, `markers: auto`. |
 | `pie-chart(labels: (), values: (), ..)` | Um valor para cada rótulo. | `donut: false`, `height: 150pt`, `colors`, `format: fmt-full`. Um valor negativo é desenhado como 0. |
 | `scatter-chart(series: (), ..)` | `series` é `((name: "A", points: ((x, y), ..)), ..)`. | `height: 170pt`, `colors`, `format`, `legend: auto`. |
 | `sparkline(values, ..)` | Uma matriz de números, pequena o bastante para uma célula de tabela ou uma linha de texto. | `width: 60pt`, `height: 12pt`, `color`, `dot: true`, `bars: false`. |
 | `fmt-compact(x, digits: 1)`, `fmt-full(x)` | Um número. | `48.2M`, `-2.5M`, `12.3K`, `1,200` e `48,200,000`: os formatos que os gráficos usam. `fmt-compact` escreve K a partir de 10.000, M a partir de um milhão e B a partir de um bilhão, e um número menor por extenso. |
-| `palette` | Uma matriz de oito cores. | O `colors` padrão. Passe a sua própria matriz, ou `(rgb(theme.primary), rgb(theme.accent))`. |
+| `palette` | Uma matriz de oito cores fixas. | Os `colors` padrão de um gráfico são a cor primária e a de destaque do tema e, depois, as seis últimas de `palette`, de modo que o padrão acompanha o [tema do espaço de trabalho](/pt-br/reference/workflow-steps/reports/typst-templates/workspace-theme/); `sparkline` desenha na cor primária do tema. Um `colors` (`color` para `sparkline`) que você passa é usado como está: passe `palette` ou a sua própria matriz. |
 
 ```typ
 #bar-chart(

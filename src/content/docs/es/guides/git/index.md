@@ -15,7 +15,7 @@ Usted inicia sesión con su cuenta de PlaidCloud, por lo que no es necesario con
 
 Seleccione **Git** en la lista de aplicaciones de su espacio de trabajo. La pestaña **Git** se abre con el host del espacio de trabajo, su rol y una lista de **Repositories**. Use **View all in Git** para ir a la interfaz web de Git, **Manage who can push** (si puede administrar grupos) para abrir la administración de grupos, y el botón de actualizar para volver a cargar. Use **← Back to** su espacio de trabajo en Git para volver a PlaidCloud.
 
-Un indicador de rol muestra su nivel: **Administrator**, **Contributor** o **Visualizador**, con una línea que indica lo que ese nivel le permite hacer. Cada fila de repositorio muestra su nombre, su descripción (cuando la tiene), **Actualizado** con la fecha, un campo de clonación de solo lectura con un botón de copiar y **Abrir**, que abre el repositorio en Git. Los repositorios que usted crea como privados están directamente en Git, no en esta lista.
+Un indicador de rol muestra su nivel: **Administrador**, **Colaborador** o **Visualizador**, con una línea que indica lo que ese nivel le permite hacer. Cada fila de repositorio muestra su nombre, su descripción (cuando la tiene), **Actualizado** con la fecha, un campo de clonación de solo lectura con un botón de copiar y **Abrir**, que abre el repositorio en Git. La lista muestra los repositorios de la organización del espacio de trabajo que no son privados y, después, los que no son privados y pertenecen a la propia cuenta de servicio del servicio Git de PlaidCloud, que contiene los repositorios de las aplicaciones de Panel Studio y App Runner que aún no se han movido al repositorio `apps` del espacio de trabajo (esta cuenta no es el grupo **Git Administration**); cada uno aparece una sola vez. Cuando dos filas mostrarían el mismo nombre, muestran el propietario y el nombre, como `owner/name`. Los repositorios que usted crea como privados están directamente en Git, no en esta lista.
 
 Si Git no está configurado para su espacio de trabajo, o no se puede acceder a él, la pestaña **Git** muestra **Git is not available** con el motivo, y **Intentar de nuevo** vuelve a comprobarlo.
 
@@ -37,8 +37,8 @@ Todos los que tienen acceso a Git pueden leer los repositorios compartidos del e
 | Rol | Qué puede hacer | Lo concede |
 |---|---|---|
 | **Visualizador** | Ver y clonar los repositorios compartidos. | Predeterminado para todos los miembros. |
-| **Contributor** | Todo lo de Read, y enviar cambios a los repositorios `apps`, `udfs` y `reports`. El código de las aplicaciones de [Panel](/es/guides/panel-apps/deploy-from-git/) y [Dash](/es/guides/dash-apps/deploy-from-git/) reside en `apps`. | El grupo de seguridad **Git Contributors**. |
-| **Administrator** | Todo lo de Contributor, y enviar cambios a todos los repositorios y crear organizaciones. | El grupo de seguridad **Git Administration**. |
+| **Colaborador** | Todo lo de Read, y enviar cambios a los repositorios `apps`, `udfs` y `reports`. El código de las aplicaciones de [Panel](/es/guides/panel-apps/deploy-from-git/) y [Dash](/es/guides/dash-apps/deploy-from-git/) reside en `apps`. | El grupo de seguridad **Git Contributors**. |
+| **Administrador** | Todo lo de Colaborador, y enviar cambios a todos los repositorios y crear organizaciones. | El grupo de seguridad **Git Administration**. |
 
 Editar el código de una UDF en PlaidCloud solo requiere el permiso para cambiar la UDF en su proyecto; PlaidCloud lo confirma por usted.
 

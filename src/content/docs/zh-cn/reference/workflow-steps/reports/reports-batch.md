@@ -14,7 +14,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 常见用途：客户对账单（每个客户一份 PDF）、各业务单元财务报表（每个业务单元一份 PDF）、发票（每个订单一份 PDF）。如需一次性生成单份报表，请参阅 [Report Single 步骤](/zh-cn/reference/workflow-steps/reports/report-single/)。
 
-模板是工作区报表 Git 仓库中的一个文件夹。在**输出**选项卡的**报表模板**下选择模板，或选择**新建模板…** 从起始模板开始。**编辑模板**会打开编辑器，其中的**查找行**和行选择器可预览任意批处理行。编写模板请参阅[报表开发者指南](/zh-cn/reference/workflow-steps/reports/typst-templates/)，批处理行如何传递给模板请参阅 [What a Template Receives](/zh-cn/reference/workflow-steps/reports/typst-templates/what-a-template-receives/#每个批处理行一份报表)。
+模板是工作区报表 Git 仓库中的一个文件夹。在**输出**选项卡的**报表模板**下选择模板，或选择**新建模板…** 从起始模板开始。**编辑模板**会打开编辑器，其中的行菜单可预览任意批处理行。编写模板请参阅[报表开发者指南](/zh-cn/reference/workflow-steps/reports/typst-templates/)，批处理行如何传递给模板请参阅 [What a Template Receives](/zh-cn/reference/workflow-steps/reports/typst-templates/what-a-template-receives/#每个批处理行一份报表)。
 
 找不到模板，或找不到模板所读取的文件，只会产生警告，而不会报错：每一行都会尽可能渲染，步骤以指明路径的警告结束。模板在运行时构建的文件路径会以同样方式用替代内容代替。只有任何磁盘都无法容纳的路径（例如对文件来说过长的名称）才会中止渲染，模板把数据文件的空替代内容当作含有数据来读取时也会如此。
 

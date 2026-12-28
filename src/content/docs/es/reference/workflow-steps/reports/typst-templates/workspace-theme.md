@@ -6,7 +6,7 @@ sidebar:
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/reports/typst-templates/workspace-theme.md
 ---
 
-El tema del espacio de trabajo es un único archivo, `_theme/theme.json`, del repositorio de informes. Toda plantilla que comienza con `#show: themed` toma de él su encabezado, su pie de página, sus fuentes, su papel y sus márgenes, de modo que un cambio llega a todos esos informes en su siguiente generación. Todos los modelos iniciales lo hacen.
+El tema del espacio de trabajo es un único archivo, `_theme/theme.json`, del repositorio de informes. Toda plantilla que comienza con `#show: themed` toma de él su encabezado, su pie de página, sus fuentes, su papel y sus márgenes, de modo que un cambio llega a todos esos informes en su siguiente generación. Todos los modelos iniciales lo hacen, excepto **Etiqueta** y **A partir de los datos de este paso**, que definen su propia página.
 
 Ábralo desde el editor de plantillas con **Tema del espacio de trabajo**. La ventana **Tema de informes del espacio de trabajo** muestra los campos a la izquierda y una **Página de ejemplo** a la derecha. *Used by 4 templates. They pick up changes on their next render.* cuenta las carpetas de plantilla que contienen un `main.typ`, con `themed` o sin él. En **Mostrar con**, elija **Ejemplo integrado** o una de las carpetas, como *statement (with no data)*, para ver el tema en una plantilla suya.
 
@@ -18,6 +18,7 @@ El tema del espacio de trabajo es un único archivo, `_theme/theme.json`, del re
 | **Marca** | **Nombre de la empresa** | `company` | Vacío. Se muestra a la derecha del encabezado. |
 | **Colores** | **Principal** | `primary` | `#1f4e79`. Encabezados y nombre de la empresa. |
 | **Colores** | **Acento** | `accent` | `#c55a11`. Para las líneas y los resaltados que dibuja una plantilla. |
+| **Colores** | **Colores del gráfico** | Ninguna | No es un campo: una fila de ocho muestras, una vista previa de los colores que usan los gráficos de la biblioteca, uno para cada serie. Las series 1 y 2 siguen a **Principal** y **Acento** a medida que los cambia; las series 3 a 8 son fijas. |
 | **Colores** | **Texto** | `text` | `#222222`. Texto del cuerpo. |
 | **Tipografía y página** | **Encabezados** | `heading_font` | DejaVu Sans |
 | **Tipografía y página** | **Cuerpo** | `body_font` | DejaVu Sans |
@@ -26,6 +27,7 @@ El tema del espacio de trabajo es un único archivo, `_theme/theme.json`, del re
 | **Pie de página** | **Texto del pie de página** | `footer_text` | Vacío. Se muestra a la izquierda del pie de página. |
 | **Pie de página** | **Números de página** | `page_numbers` | Activado: *Page 2 of 3* a la derecha del pie de página. |
 
+- Un gráfico de una plantilla dibuja su primera serie en **Principal** y la segunda en **Acento**, y después seis colores fijos, de modo que un cambio en el tema también vuelve a colorear los gráficos. Un gráfico que pasa sus propios `colors` los conserva; consulte [Gráficos](/es/reference/workflow-steps/reports/typst-templates/library-reference/#gráficos).
 - **Cargar logotipo** agrega la imagen a `_theme` como una versión de inmediato y rellena **Logotipo** con su nombre. *Save the theme to use it.*
 - **Editar theme.json directamente** cambia al texto del archivo, para las claves que no tienen campo, y vuelve. `page_label` y `page_of` no lo tienen: son las palabras `Page` y `of` de *Page 2 of 3*, para un espacio de trabajo que las escribe en otro idioma. El archivo se abre como texto cuando no es JSON válido, no es un objeto o tiene un valor que un campo no puede mostrar.
 - **Descartar** elimina sus ediciones. **Guardar tema** confirma `theme.json` como una versión.

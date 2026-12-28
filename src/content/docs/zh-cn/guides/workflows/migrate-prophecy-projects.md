@@ -152,6 +152,7 @@ Prophecy 项目通过连接访问数据库、文件存储、REST API 和邮件�
 | --- | --- | --- |
 | `connection:<name>` | gem 或数据库数据集所指定的 Prophecy 连接。一个绑定适用于该连接上的每个 gem。未指定连接的 gem 使用 `connection:<pipeline>/<gem id>`，数据库数据集使用 `connection:<dataset name>`。 | PlaidCloud 连接 ID：数据库连接（包括 BigQuery 和 SAP HANA）、MongoDB 或 Apache Kafka 连接、用于 Salesforce 读写的 Salesforce 连接、用于 Tableau gem 的 Tableau 连接、用于 Azure Cosmos DB、Pinecone、Power BI 以及 Smartsheet 和 Slack 写入的 REST 连接，或用于 Smartsheet、Slack 和 Iceberg 读取的基于 Singer 的连接。File Storage 或 Directory gem 使用文档账户 ID。 |
 | `operation:<pipeline>/<gem id>` | 发送 GET、HEAD 或 OPTIONS 以外请求的 REST gem，以及每个 Email gem。 | 连接 ID。对于 REST，是保存凭据的 REST 连接。 |
+| `crypt:<pipeline>/<gem id>` | File Storage gem 读取或写入的加密文件的密钥或工作簿密码。 | 使用持有者令牌身份验证的 REST 连接的 ID，其令牌即为该密钥或密码。 |
 
 对于会更改转换范围之外内容的 gem，该绑定即表示您的同意：
 
@@ -275,7 +276,7 @@ Prophecy 项目携带代码：Script gem、SQL 语句、宏、动态输入、存
 
 读取加密文件的 File Storage gem 会转换为[文档：解密文件](/zh-cn/reference/workflow-steps/document/encrypt-decrypt-file/)，它会在导入读取之前把文件解密到其自有文件夹中；解密后的副本随后会被删除。写入加密文件的 gem 会导出到该文件夹，然后使用文档：加密文件将文件加密到位。涵盖 AES 和 Blowfish 文件以及受密码保护的 Excel 工作簿。
 
-导出文件从不携带密钥，因此已转换的步骤从工作流变量中读取：AES 或 Blowfish 密钥使用 `aes_key`，工作簿密码使用 `xlsx_password`。请在运行工作流之前设置该变量，并为这些文件使用专用密钥。密钥和密码字段只接受变量引用，因此密钥绝不会被键入步骤中。
+导出文件从不携带密钥。请在 `connection_bindings` 下，将该 gem 的 `crypt:<pipeline>/<gem id>` 键绑定到一个使用持有者令牌身份验证的 REST 连接，其令牌即为密钥或工作簿密码，已转换的步骤便会从该连接获取，这样步骤中不会写明任何密钥，更换密钥只需修改连接。没有绑定时，已转换的步骤会从工作流变量中读取：AES 或 Blowfish 密钥使用 `aes_key`，工作簿密码使用 `xlsx_password`。请在运行工作流之前设置该变量，并为这些文件使用专用密钥。每个此类步骤上的警告都会指出要绑定的 `crypt:` 键。密钥和密码字段只接受变量引用，因此密钥绝不会被键入步骤中。
 
 ## 边界情况
 

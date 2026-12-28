@@ -49,7 +49,7 @@ O Typst recorre à alternativa um caractere por vez. Use `"Noto Sans CJK JP"`, `
 
 ## Avisos
 
-Um aviso nunca interrompe o relatório. O editor lista cada um em **Problemas e avisos** como um **Aviso**, e uma etapa termina com eles. Um **Erro** interrompe: um modelo que não compila, como um campo com erro de grafia lido sem um padrão, mostra o arquivo, a linha e a coluna, e faz a linha dele falhar em uma execução.
+Um aviso nunca interrompe o relatório. O editor lista cada um em **Problemas e avisos** como um **Aviso**, e uma etapa termina com eles. As verificações de imagem e de fonte são executadas apenas no editor, na pré-visualização, em **Renderização de teste** e em **Enviar um teste para mim**, então corrija-as antes de a etapa ser executada; os outros avisos da tabela vêm de toda renderização. Um **Erro** interrompe: um modelo que não compila, como um campo com erro de grafia lido sem um padrão, mostra o arquivo, a linha e a coluna, e faz a linha dele falhar em uma execução.
 
 | Aviso | O que significa |
 |---|---|
@@ -60,6 +60,10 @@ Um aviso nunca interrompe o relatório. O editor lista cada um em **Problemas e 
 | *barcode: ean13 cannot encode this value, an empty box was drawn* | Um valor de `barcode` ou `qr` que o tipo recusa, ou um sem dados. Consulte [a tabela de códigos de barras da biblioteca](/pt-br/reference/workflow-steps/reports/typst-templates/library-reference/#códigos-de-barras). |
 | *a chart drew an empty or non-numeric value as 0* | Um gráfico de barras ou de pizza recebeu um valor que não é um número. |
 | *a pie chart drew a negative value as 0* | Uma fatia de pizza não pode ser negativa. |
+| *The chart is cut off by the page: it is 214 mm wide and the page has 110 mm. Reduce its width.* | O `width` de um gráfico é maior que o espaço em que ele está, então a página o corta. Use uma proporção, como `100%`, ou um comprimento menor. |
+| *The barcode's narrowest bar is 0.11 mm, under the 0.17 mm a 300 dpi printer can print. Make the barcode wider.* | Um código de barras 1D com `width` de comprimento fixo estreito demais para que o valor dele seja impresso com nitidez. Consulte [Dimensionamento para uma impressora de 300 dpi](/pt-br/reference/workflow-steps/reports/typst-templates/library-reference/#dimensionamento-para-uma-impressora-de-300-dpi). |
+| *logo.png is stretched: 300 x 150 pixels at 100 x 50 mm is 76 dpi, under the 150 a printer needs. Use a larger image or make it smaller.* | Uma imagem que o modelo desenha com um `width` ou `height` que a deixa com menos de 150 pixels por polegada. Somente uma chamada `img(..)` ou `image(..)` com tamanho fixo em milímetros, centímetros, pontos ou polegadas é verificada. |
+| *No installed font has the Thai text (for example "ก"). It will print as blanks. Ask an administrator to install a font for it.* | Texto no modelo ou nos dados dele em uma escrita que nenhuma das fontes do renderizador desenha. Apenas letras e marcas acima de U+024F são verificadas, então texto latino comum, símbolos e emojis não são, e a verificação é ignorada até que a varredura de fontes em segundo plano do renderizador termine. Consulte [Fontes](#fontes). |
 | *_theme/theme.json: "paper" must be a paper size Typst knows, …, so the default is used* | Um valor do tema que a biblioteca não pode usar. Consulte [The Workspace Theme](/pt-br/reference/workflow-steps/reports/typst-templates/workspace-theme/). |
 | *unknown font family: …* | O aviso do próprio Typst para uma fonte que o renderizador não tem. Consulte [Fontes](#fontes). |
 | *no PDF written: template not found: statement/main.typ* | O caminho do modelo da etapa nomeia um arquivo que não está no repositório. Nada foi gravado, e a etapa termina com um aviso. |

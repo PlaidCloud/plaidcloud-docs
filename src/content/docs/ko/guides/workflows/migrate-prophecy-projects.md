@@ -152,6 +152,7 @@ Prophecy 프로젝트는 연결을 통해 데이터베이스, 파일 저장소, 
 | --- | --- | --- |
 | `connection:<name>` | 젬 또는 데이터베이스 데이터 세트가 지정하는 Prophecy 연결입니다. 바인딩 하나로 해당 연결을 사용하는 모든 젬을 처리합니다. 연결을 지정하지 않은 젬은 `connection:<pipeline>/<gem id>`를 사용하고, 데이터베이스 데이터 세트는 `connection:<dataset name>`을 사용합니다. | PlaidCloud 연결 ID입니다. 데이터베이스 연결(BigQuery와 SAP HANA 포함), MongoDB 또는 Apache Kafka 연결, Salesforce 읽기 및 쓰기용 Salesforce 연결, Tableau 젬용 Tableau 연결, Azure Cosmos DB, Pinecone, Power BI 및 Smartsheet와 Slack 쓰기용 REST 연결, Smartsheet, Slack, Iceberg 읽기용 Singer 기반 연결이 해당합니다. File Storage 또는 Directory 젬에는 문서 계정 ID를 사용합니다. |
 | `operation:<pipeline>/<gem id>` | GET, HEAD, OPTIONS 이외의 요청을 보내는 REST 젬과 모든 Email 젬입니다. | 연결 ID입니다. REST의 경우 자격 증명을 보유한 REST 연결입니다. |
+| `crypt:<pipeline>/<gem id>` | File Storage 젬이 읽거나 쓰는 암호화된 파일의 키 또는 통합 문서 암호입니다. | 토큰이 키 또는 암호인 Bearer 토큰 인증 REST 연결의 ID입니다. |
 
 바인딩은 변환 범위 밖의 대상을 변경하는 젬에 대한 사용자의 동의로 간주됩니다.
 
@@ -275,7 +276,7 @@ Prophecy 일정에서 만들어진 예약된 이벤트는 Prophecy에서 사용 
 
 암호화된 파일을 읽는 File Storage 젬은 [문서: 파일 암호 해독](/ko/reference/workflow-steps/document/encrypt-decrypt-file/) 단계로 변환되며, 가져오기가 읽기 전에 파일을 전용 폴더에 암호 해독하고 이후에 암호 해독된 사본을 제거합니다. 암호화된 파일을 쓰는 젬은 해당 폴더로 내보낸 다음 문서: 파일 암호화 단계로 파일을 암호화하여 제자리에 둡니다. AES 및 Blowfish 파일과 암호로 보호된 Excel 통합 문서가 지원됩니다.
 
-내보내기 파일에는 키가 포함되지 않으므로 변환된 단계는 워크플로 변수에서 키를 읽습니다. AES 또는 Blowfish 키에는 `aes_key`, 통합 문서 암호에는 `xlsx_password`를 사용합니다. 워크플로를 실행하기 전에 변수를 설정하고, 이 파일 전용으로 사용할 키를 지정하십시오. 키와 암호 필드는 변수 참조만 허용하므로 키를 단계에 직접 입력하는 일이 없습니다.
+내보내기 파일에는 키가 포함되지 않습니다. 젬의 `crypt:<pipeline>/<gem id>` 키를 `connection_bindings`에서 토큰이 키 또는 통합 문서 암호인 Bearer 토큰 인증 REST 연결에 바인딩하면 변환된 단계가 그 연결에서 키를 가져오므로, 단계에 비밀 값이 지정되지 않고 연결을 변경하여 키를 교체할 수 있습니다. 바인딩하지 않으면 변환된 단계는 워크플로 변수에서 키를 읽습니다. AES 또는 Blowfish 키에는 `aes_key`, 통합 문서 암호에는 `xlsx_password`를 사용합니다. 워크플로를 실행하기 전에 변수를 설정하고, 이 파일 전용으로 사용할 키를 지정하십시오. 해당 단계마다 경고에 바인딩할 `crypt:` 키가 표시됩니다. 키와 암호 필드는 변수 참조만 허용하므로 키를 단계에 직접 입력하는 일이 없습니다.
 
 ## 예외 사항
 

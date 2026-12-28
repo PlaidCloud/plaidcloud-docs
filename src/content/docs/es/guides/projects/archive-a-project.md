@@ -121,6 +121,17 @@ Los elementos más graves aparecen primero, y la ventana lo indica cuando hay m�
 El resultado permanece en el proyecto hasta que alguien lo descarte o hasta que una importación posterior en el mismo proyecto lo reemplace. Haga clic en **Descartar resultado** para quitarlo para todos los que puedan abrir el proyecto; no cambia nada en el proyecto. Descartarlo requiere acceso de edición al proyecto, y el proyecto no debe estar bloqueado.
 
 
+### Reintentar lo que no se importó
+
+Haga clic en **Reintentar los elementos con error** en la ventana **Resultado de la importación** para importar de nuevo solo los elementos de **No importado** y de **Creadas sin datos**, desde el archivo que leyó la importación. El botón indica **Reintentar** seguido del número de elementos, como **Reintentar 3 elementos fallidos**, o **Reintentar 3 elementos de la lista** cuando la ventana enumera solo algunos de los errores. No se reintentan los elementos que nombran una parte completa del archivo en lugar de un solo elemento, como una ruta de análisis o una configuración del proyecto, ni tampoco las advertencias ni las variables que conservaron el valor del proyecto.
+
+- Requiere acceso de escritura al proyecto y un rol distinto de Explorador (la sugerencia del botón indica Arquitecto o Gerente), y el proyecto no debe estar bloqueado. Cuando el botón aparece atenuado, pase el cursor sobre él para ver el motivo.
+- El archivo debe seguir en la ruta que registró la importación. Si se movió, la ventana lo indica; vuelva a colocarlo o impórtelo de nuevo.
+- Una confirmación indica cuántos elementos se reintentarán. También indica que el reintento reemplaza por la copia del archivo lo que estos elementos necesitan y que ya está en el proyecto, y que cada variable del proyecto y del flujo de trabajo toma el valor del archivo, por lo que una variable que conservó el valor del proyecto en la importación toma ahora el del archivo.
+- No se reintentan los errores que la importación no registró; la confirmación indica cuántos son. Importe de nuevo el archivo para cubrirlos.
+
+El resultado del reintento reemplaza la lista de la ventana.
+
 ### Restauración en un proyecto nuevo
 
 

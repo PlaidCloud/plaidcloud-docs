@@ -39,7 +39,7 @@ Effectuez la conversion depuis l'application Analyze, l'API REST ou un agent IA 
 1. Ouvrez **Analyze** et choisissez **Outils → Importer un workflow KNIME**.
 2. Sous **Importer la source et la cible**, choisissez le **Projet cible** et l'**Archive KNIME (.knwf ou .knar)** dans un compte de documents. Sélectionnez **Parcourir** pour téléverser l'archive depuis votre ordinateur.
 3. Sous **Préfixes d'objets**, définissez éventuellement le **Préfixe de workflow**, le **Préfixe d'étape** et le **Préfixe de table**. Le préfixe de table correspond par défaut au nom du workflow.
-4. Sous **Liaisons de source (facultatif)**, liez éventuellement un lecteur à une table existante du projet cible : sélectionnez **Ajouter**, puis saisissez le **Lecteur KNIME** (son identifiant de nœud, tel que `12:3`, son nom de nœud ou son nom de fichier) et l'**ID de la table**. Pour lier des connexions, des documents ou des tables d'autres projets, utilisez l'API REST ou l'outil MCP. Consultez [Lier les sources](#lier-les-sources).
+4. Sous **Liaisons de source (facultatif)**, faites éventuellement pointer un lecteur vers des données qui existent déjà plutôt que vers la copie de l'archive : sélectionnez **Ajouter une liaison**, saisissez le lecteur (son identifiant de nœud, tel que `12:3`, son nom de nœud ou son nom de fichier) sous *ID de nœud, nom ou fichier*, puis choisissez ce qui l'alimente : **Table de ce projet**, **Table d’un autre projet**, **Document** ou **Connexion**, et sélectionnez la table, le document ou la connexion. Une liaison dont le lecteur ou le choix est manquant est signalée, et **Importer** vous demande de la terminer ou de la supprimer. Un document dont le chemin ne contient rien est tout de même importé, avec une note indiquant que le convertisseur le liste sous **Fichiers sources à téléverser**. Consultez [Lier les sources](#lier-les-sources).
 5. Sélectionnez **Importer**.
 
 La fenêtre affiche la progression pendant la conversion de l'archive, puis le rapport de conversion : le nombre d'étapes (**Étapes**, **Confiance élevée**, **Moyenne**, **Faible** et **Non convertis**), les nœuds qui n'ont pas pu être convertis et les étapes en aval, les conversions partielles, les avertissements, les fichiers sources à téléverser et les nœuds sans étape. Lorsqu'une conversion n'appelle aucune vérification, la fenêtre l'indique et se ferme d'elle-même.
@@ -85,7 +85,7 @@ Utilisez `source_bindings` pour diriger un lecteur KNIME vers des données qui e
 - `{"account": "<document account id>", "path": "/finance/budget.xlsx"}` pour un document que vous pouvez lire. Le lecteur l'importe.
 - `{"connection": "<connection id>"}` pour un nœud connecteur de base de données ou REST. Les étapes converties s'exécutent sur cette connexion.
 
-La fenêtre de l'application Analyze lie les lecteurs aux tables du projet cible par ID de table. Liez les connexions, les documents et les tables d'autres projets via l'API REST ou l'outil MCP.
+Les **Liaisons de source (facultatif)** de la fenêtre de l'application Analyze lient un lecteur à une table du projet cible ou d'un autre projet, à un document ou à une connexion. L'API REST et l'outil MCP acceptent les mêmes liaisons.
 
 ```json
 "source_bindings": {

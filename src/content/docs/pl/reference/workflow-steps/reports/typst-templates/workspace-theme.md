@@ -6,7 +6,7 @@ sidebar:
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/reports/typst-templates/workspace-theme.md
 ---
 
-Motyw obszaru roboczego to jeden plik, `_theme/theme.json`, w repozytorium raportów. Każdy szablon, który zaczyna się od `#show: themed`, bierze z niego nagłówek, stopkę, czcionki, papier i marginesy, więc zmiana trafia do każdego takiego raportu przy jego następnym renderowaniu. Robi tak każdy szablon startowy.
+Motyw obszaru roboczego to jeden plik, `_theme/theme.json`, w repozytorium raportów. Każdy szablon, który zaczyna się od `#show: themed`, bierze z niego nagłówek, stopkę, czcionki, papier i marginesy, więc zmiana trafia do każdego takiego raportu przy jego następnym renderowaniu. Robi tak każdy szablon startowy z wyjątkiem **Etykieta** i **Z danych tego kroku**, które ustawiają własną stronę.
 
 Otwórz go w edytorze szablonu przyciskiem **Motyw workspace**. Okno **Motyw raportów workspace** pokazuje pola po lewej i **Strona przykładowa** po prawej. *Used by 4 templates. They pick up changes on their next render.* zlicza foldery szablonów, które zawierają `main.typ`, z `themed` lub bez. W polu **Pokaż z** wybierz **Wbudowany przykład** lub jeden z folderów, jako *statement (with no data)*, aby zobaczyć motyw na swoim szablonie.
 
@@ -18,6 +18,7 @@ Otwórz go w edytorze szablonu przyciskiem **Motyw workspace**. Okno **Motyw rap
 | **Marka** | **Nazwa firmy** | `company` | Puste. Pokazywana po prawej stronie nagłówka. |
 | **Kolory** | **Podstawowy** | `primary` | `#1f4e79`. Nagłówki i nazwa firmy. |
 | **Kolory** | **Akcent** | `accent` | `#c55a11`. Dla linii i wyróżnień, które rysuje szablon. |
+| **Kolory** | **Kolory wykresu** | Brak | Nie pole: rząd ośmiu próbek, podgląd kolorów, których używają wykresy biblioteki, po jednym dla każdej serii. Serie 1 i 2 podążają za **Podstawowy** i **Akcent** podczas ich zmiany; serie od 3 do 8 są stałe. |
 | **Kolory** | **Tekst** | `text` | `#222222`. Tekst podstawowy. |
 | **Typ i strona** | **Nagłówki** | `heading_font` | DejaVu Sans |
 | **Typ i strona** | **Treść** | `body_font` | DejaVu Sans |
@@ -26,6 +27,7 @@ Otwórz go w edytorze szablonu przyciskiem **Motyw workspace**. Okno **Motyw rap
 | **Stopka** | **Tekst stopki** | `footer_text` | Puste. Pokazywany po lewej stronie stopki. |
 | **Stopka** | **Numery stron** | `page_numbers` | Włączone: *Page 2 of 3* po prawej stronie stopki. |
 
+- Wykres w szablonie rysuje pierwszą serię kolorem **Podstawowy**, a drugą kolorem **Akcent**, a potem sześcioma stałymi kolorami, więc zmiana motywu przekolorowuje także wykresy. Wykres, który przekazuje własne `colors`, zachowuje je; zobacz [Wykresy](/pl/reference/workflow-steps/reports/typst-templates/library-reference/#wykresy).
 - **Prześlij logo** od razu dodaje obraz do `_theme` jako wersję i wypełnia pole **Logo** jego nazwą. *Save the theme to use it.*
 - **Edytuj theme.json bezpośrednio** przełącza na tekst pliku, dla kluczy bez pola, i z powrotem. `page_label` i `page_of` go nie mają: to słowa `Page` i `of` w *Page 2 of 3*, dla obszaru roboczego, który zapisuje je w innym języku. Plik otwiera się jako tekst, gdy nie jest prawidłowym JSON, nie jest obiektem lub ma wartość, której pole nie potrafi pokazać.
 - **Odrzuć** porzuca Twoje edycje. **Zapisz motyw** zatwierdza `theme.json` jako jedną wersję.

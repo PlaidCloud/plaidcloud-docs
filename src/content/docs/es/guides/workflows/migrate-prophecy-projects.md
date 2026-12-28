@@ -152,6 +152,7 @@ Una clave es una de estas:
 | --- | --- | --- |
 | `connection:<name>` | La conexión de Prophecy que nombra un gem o un conjunto de datos de base de datos. Una vinculación sirve para todos los gems de esa conexión. Un gem que no nombra ninguna conexión usa `connection:<pipeline>/<gem id>`, y un conjunto de datos de base de datos usa `connection:<dataset name>`. | Un ID de conexión de PlaidCloud: una conexión de base de datos (incluidas BigQuery y SAP HANA), una conexión de MongoDB o Apache Kafka, una conexión de Salesforce para lecturas y escrituras de Salesforce, una conexión de Tableau para un gem de Tableau, una conexión REST para Azure Cosmos DB, Pinecone, Power BI y las escrituras de Smartsheet y Slack, o una conexión basada en Singer para las lecturas de Smartsheet, Slack e Iceberg. Un ID de cuenta de documentos para un gem File Storage o Directory. |
 | `operation:<pipeline>/<gem id>` | Un gem REST que envía algo distinto de GET, HEAD u OPTIONS, y todos los gems Email. | Un ID de conexión. Para REST, una conexión REST que contenga la credencial. |
+| `crypt:<pipeline>/<gem id>` | La clave o la contraseña del libro del archivo cifrado que lee o escribe un gem File Storage. | El ID de una conexión REST con autenticación Token de portador cuyo token es la clave o la contraseña. |
 
 La vinculación es su consentimiento para los gems que modifican elementos fuera de la conversión:
 
@@ -275,7 +276,7 @@ Cada gem de Prophecy se convierte por completo en pasos nativos, variables de pr
 
 Un gem File Storage que lee un archivo cifrado se convierte en [Documento: descifrar archivo](/es/reference/workflow-steps/document/encrypt-decrypt-file/), que descifra el archivo en una carpeta propia antes de que lo lea la importación; la copia descifrada se elimina después. Un gem que escribe un archivo cifrado exporta a esa carpeta y luego cifra el archivo en su lugar con Documento: cifrar archivo. Se admiten archivos AES y Blowfish y libros de Excel protegidos con contraseña.
 
-La exportación nunca contiene una clave, por lo que los pasos convertidos la leen de una variable de flujo de trabajo: `aes_key` para una clave AES o Blowfish, y `xlsx_password` para la contraseña de un libro. Defina la variable antes de ejecutar el flujo de trabajo y asígnele una clave destinada solo a estos archivos. Los campos de clave y de contraseña aceptan únicamente una referencia a una variable, de modo que nunca se escribe una clave en un paso.
+La exportación nunca contiene una clave. Vincule la clave `crypt:<pipeline>/<gem id>` del gem en `connection_bindings` a una conexión REST con autenticación Token de portador cuyo token sea la clave, o la contraseña del libro, y el paso convertido la toma de esa conexión, de modo que el paso no nombra ningún secreto y usted rota la clave cambiando la conexión. Sin un vínculo, los pasos convertidos la leen de una variable de flujo de trabajo: `aes_key` para una clave AES o Blowfish, y `xlsx_password` para la contraseña de un libro. Defina la variable antes de ejecutar el flujo de trabajo y asígnele una clave destinada solo a estos archivos. La advertencia de cada uno de esos pasos nombra la clave `crypt:` que se debe vincular. Los campos de clave y de contraseña aceptan únicamente una referencia a una variable, de modo que nunca se escribe una clave en un paso.
 
 ## Casos límite
 

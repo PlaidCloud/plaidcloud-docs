@@ -39,7 +39,7 @@ Converta a partir da aplicação Analyze, da API REST ou de um agente de IA liga
 1. Abra **Analyze** e escolha **Ferramentas → Importar fluxo de trabalho KNIME**.
 2. Em **Importar origem e destino**, escolha o **Projeto de destino** e o **Arquivo KNIME (.knwf ou .knar)** numa conta de documentos. Selecione **Procurar** para carregar o arquivo a partir do seu computador.
 3. Em **Prefixos de objetos**, defina opcionalmente o **Prefixo do fluxo de trabalho**, o **Prefixo do passo** e o **Prefixo da tabela**. O prefixo da tabela assume por predefinição o nome do fluxo de trabalho.
-4. Em **Ligações de origem (opcional)**, associe opcionalmente um leitor a uma tabela existente no projeto de destino: selecione **Adicionar** e introduza o **Leitor KNIME** (o respetivo ID de nó, como `12:3`, o nome do nó ou o nome do ficheiro) e o **ID da tabela**. Para associar ligações, documentos ou tabelas de outros projetos, utilize a API REST ou a ferramenta MCP. Consulte [Associar origens](#associar-origens).
+4. Em **Ligações de origem (opcional)**, aponte opcionalmente um leitor para dados que já existem, em vez da cópia no arquivo: selecione **Adicionar associação**, introduza o leitor (o respetivo ID de nó, como `12:3`, o nome do nó ou o nome do ficheiro) em *ID do nó, nome ou ficheiro* e escolha o que o alimenta: **Tabela neste projeto**, **Tabela noutro projeto**, **Documento** ou **Ligação**, e depois selecione a tabela, o documento ou a ligação. Uma associação a que falta um leitor ou uma escolha é assinalada, e **Importar** pede-lhe que a conclua ou a remova. Um documento sem nada armazenado no seu caminho é importado na mesma, com uma nota de que o conversor o lista em **Ficheiros de origem a carregar**. Consulte [Associar origens](#associar-origens).
 5. Selecione **Importar**.
 
 A janela mostra o progresso enquanto converte o arquivo e, em seguida, o relatório de conversão: contagens de passos (**Passos**, **Confiança alta**, **Média**, **Baixa** e **Não convertidos**), os nós que não foi possível converter e os passos a jusante dos mesmos, as conversões parciais, os avisos, os ficheiros de origem a carregar e os nós sem passo. Uma conversão sem nada para rever indica-o e a janela fecha-se automaticamente.
@@ -85,7 +85,7 @@ Utilize `source_bindings` para apontar um leitor KNIME para dados que já existe
 - `{"account": "<document account id>", "path": "/finance/budget.xlsx"}` para um documento que possa ler. O leitor importa-o.
 - `{"connection": "<connection id>"}` para um nó de conetor de base de dados ou REST. Os passos convertidos são executados nessa ligação.
 
-A janela da aplicação Analyze associa leitores a tabelas do projeto de destino através do ID da tabela. Associe ligações, documentos e tabelas de outros projetos através da API REST ou da ferramenta MCP.
+As **Ligações de origem (opcional)** da janela da aplicação Analyze associam um leitor a uma tabela do projeto de destino ou de outro projeto, a um documento ou a uma ligação. A API REST e a ferramenta MCP aceitam as mesmas associações.
 
 ```json
 "source_bindings": {

@@ -14,7 +14,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 主な用途は、顧客ごとの明細書（顧客ごとに 1 つの PDF）、事業部門ごとの財務諸表（事業部門ごとに 1 つの PDF）、請求書（注文ごとに 1 つの PDF）です。単発のレポートを生成する場合は、[Report Singleステップ](/ja/reference/workflow-steps/reports/report-single/)と比較してください。
 
-テンプレートは、ワークスペースのレポート用 Git リポジトリ内のフォルダーです。**出力**タブの**レポートテンプレート**でテンプレートを選択するか、**新規テンプレート…** オプションを選択してスターターから作成します。**テンプレートを編集**を選択するとエディターが開き、**行を検索**と行ピッカーで任意のバッチ行をプレビューできます。テンプレートの作成方法は [レポート開発者ガイド](/ja/reference/workflow-steps/reports/typst-templates/)を、バッチ行がテンプレートに渡される仕組みは [What a Template Receives](/ja/reference/workflow-steps/reports/typst-templates/what-a-template-receives/#バッチの行ごとに-1-つのレポート)を参照してください。
+テンプレートは、ワークスペースのレポート用 Git リポジトリ内のフォルダーです。**出力**タブの**レポートテンプレート**でテンプレートを選択するか、**新規テンプレート…** オプションを選択してスターターから作成します。**テンプレートを編集**を選択するとエディターが開き、行メニューで任意のバッチ行をプレビューできます。テンプレートの作成方法は [レポート開発者ガイド](/ja/reference/workflow-steps/reports/typst-templates/)を、バッチ行がテンプレートに渡される仕組みは [What a Template Receives](/ja/reference/workflow-steps/reports/typst-templates/what-a-template-receives/#バッチの行ごとに-1-つのレポート)を参照してください。
 
 存在しないテンプレート、またはテンプレートが読み取るファイルがない場合は、エラーではなく警告になります。各行は可能な範囲でレンダリングされ、ステップはそのパスを示す警告とともに終了します。テンプレートが実行中に組み立てるファイルパスも、同じように代替で置き換えられます。ディスクに保持できないパス（ファイル名が長すぎる場合など）だけがレンダリングを停止させ、データファイルの空の代替の中を、データがあるものとして読み取るテンプレートも同様です。
 

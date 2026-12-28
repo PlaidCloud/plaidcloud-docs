@@ -49,7 +49,7 @@ Typst는 문자 하나씩 대체 글꼴을 적용합니다. 공통 문자를 일
 
 ## 경고
 
-경고는 보고서를 중단시키지 않습니다. 편집기는 각 경고를 **문제 및 경고** 아래에 **경고**로 나열하고, 단계는 경고와 함께 완료됩니다. **오류**는 보고서를 중단시킵니다. 기본값 없이 읽은 필드의 철자가 틀린 것처럼 컴파일되지 않는 템플릿은 파일, 줄, 열이 표시되며 실행에서 해당 행이 실패합니다.
+경고는 보고서를 중단시키지 않습니다. 편집기는 각 경고를 **문제 및 경고** 아래에 **경고**로 나열하고, 단계는 경고와 함께 완료됩니다. 이미지와 글꼴 검사는 편집기, 미리 보기, **테스트 렌더링**, **테스트 메일 받기**에서만 실행되므로 단계를 실행하기 전에 수정하십시오. 표의 다른 경고는 모든 렌더링에서 발생합니다. **오류**는 보고서를 중단시킵니다. 기본값 없이 읽은 필드의 철자가 틀린 것처럼 컴파일되지 않는 템플릿은 파일, 줄, 열이 표시되며 실행에서 해당 행이 실패합니다.
 
 | 경고 | 의미 |
 |---|---|
@@ -60,6 +60,10 @@ Typst는 문자 하나씩 대체 글꼴을 적용합니다. 공통 문자를 일
 | *barcode: ean13 cannot encode this value, an empty box was drawn* | 해당 종류가 거부하는 `barcode` 또는 `qr` 값이거나 데이터가 없는 값입니다. [라이브러리의 바코드 표](/ko/reference/workflow-steps/reports/typst-templates/library-reference/#바코드)를 참고하십시오. |
 | *a chart drew an empty or non-numeric value as 0* | 막대 차트나 원형 차트가 숫자가 아닌 값을 받았습니다. |
 | *a pie chart drew a negative value as 0* | 원형 차트의 조각은 음수가 될 수 없습니다. |
+| *The chart is cut off by the page: it is 214 mm wide and the page has 110 mm. Reduce its width.* | 차트의 `width`가 들어갈 공간보다 커서 페이지에서 잘립니다. `100%` 같은 비율이나 더 짧은 길이를 사용하십시오. |
+| *The barcode's narrowest bar is 0.11 mm, under the 0.17 mm a 300 dpi printer can print. Make the barcode wider.* | 값을 깔끔하게 인쇄하기에는 고정 길이 `width`가 너무 좁은 1D 바코드입니다. [300 dpi 프린터용 크기 조정](/ko/reference/workflow-steps/reports/typst-templates/library-reference/#300-dpi-프린터용-크기-조정)을 참고하십시오. |
+| *logo.png is stretched: 300 x 150 pixels at 100 x 50 mm is 76 dpi, under the 150 a printer needs. Use a larger image or make it smaller.* | 템플릿이 `width` 또는 `height`로 그려서 인치당 150픽셀 미만이 되는 이미지입니다. 크기가 밀리미터, 센티미터, 포인트 또는 인치로 고정된 `img(..)` 또는 `image(..)` 호출만 검사합니다. |
+| *No installed font has the Thai text (for example "ก"). It will print as blanks. Ask an administrator to install a font for it.* | 템플릿이나 그 데이터에 있는 텍스트가 렌더러의 어떤 글꼴로도 그려지지 않는 문자 체계입니다. U+024F보다 위의 문자와 표시만 검사하므로 일반 라틴 문자 텍스트, 기호, 이모지는 검사하지 않으며, 렌더러의 백그라운드 글꼴 검색이 끝날 때까지는 검사를 건너뜁니다. [글꼴](#글꼴)을 참고하십시오. |
 | *_theme/theme.json: "paper" must be a paper size Typst knows, …, so the default is used* | 라이브러리가 사용할 수 없는 테마 값입니다. [The Workspace Theme](/ko/reference/workflow-steps/reports/typst-templates/workspace-theme/)을 참고하십시오. |
 | *unknown font family: …* | 렌더러에 없는 글꼴에 대한 Typst 자체의 경고입니다. [글꼴](#글꼴)을 참고하십시오. |
 | *no PDF written: template not found: statement/main.typ* | 단계의 템플릿 경로가 저장소에 없는 파일을 가리킵니다. 아무것도 기록되지 않았으며, 단계는 경고와 함께 완료됩니다. |

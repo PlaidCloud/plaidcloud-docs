@@ -49,7 +49,7 @@ Typst greift zeichenweise auf den Ersatz zurück. Verwenden Sie `"Noto Sans CJK 
 
 ## Warnungen
 
-Eine Warnung stoppt den Bericht nie. Der Editor listet jede unter **Probleme und Warnungen** als **Warnung** auf, und ein Schritt endet mit ihnen. Ein **Fehler** stoppt ihn: Eine Vorlage, die sich nicht kompilieren lässt, etwa wegen eines falsch geschriebenen Feldes, das ohne Standardwert gelesen wird, zeigt ihre Datei, Zeile und Spalte und lässt ihre Zeile in einer Ausführung fehlschlagen.
+Eine Warnung stoppt den Bericht nie. Der Editor listet jede unter **Probleme und Warnungen** als **Warnung** auf, und ein Schritt endet mit ihnen. Die Prüfungen von Bildern und Schriftarten laufen nur im Editor, in der Vorschau, bei **Testrendering** und **Test an mich senden**, beheben Sie sie also, bevor der Schritt läuft; die anderen Warnungen in der Tabelle stammen von jedem Rendering. Ein **Fehler** stoppt ihn: Eine Vorlage, die sich nicht kompilieren lässt, etwa wegen eines falsch geschriebenen Feldes, das ohne Standardwert gelesen wird, zeigt ihre Datei, Zeile und Spalte und lässt ihre Zeile in einer Ausführung fehlschlagen.
 
 | Warnung | Bedeutung |
 |---|---|
@@ -60,6 +60,10 @@ Eine Warnung stoppt den Bericht nie. Der Editor listet jede unter **Probleme und
 | *barcode: ean13 cannot encode this value, an empty box was drawn* | Ein Wert für `barcode` oder `qr`, den die Art ablehnt, oder einer ohne Daten. Siehe [die Barcode-Tabelle der Bibliothek](/de/reference/workflow-steps/reports/typst-templates/library-reference/#barcodes). |
 | *a chart drew an empty or non-numeric value as 0* | Ein Balken- oder Kreisdiagramm erhielt einen Wert, der keine Zahl ist. |
 | *a pie chart drew a negative value as 0* | Ein Kreissegment kann nicht negativ sein. |
+| *The chart is cut off by the page: it is 214 mm wide and the page has 110 mm. Reduce its width.* | Das `width` eines Diagramms ist größer als der Platz, in dem es steht, sodass die Seite es abschneidet. Verwenden Sie einen Anteil wie `100%` oder eine kürzere Länge. |
+| *The barcode's narrowest bar is 0.11 mm, under the 0.17 mm a 300 dpi printer can print. Make the barcode wider.* | Ein 1D-Barcode mit einer `width` fester Länge, der für seinen Wert zu schmal ist, um sauber zu drucken. Siehe [Bemessung für einen 300-dpi-Drucker](/de/reference/workflow-steps/reports/typst-templates/library-reference/#bemessung-für-einen-300-dpi-drucker). |
+| *logo.png is stretched: 300 x 150 pixels at 100 x 50 mm is 76 dpi, under the 150 a printer needs. Use a larger image or make it smaller.* | Ein Bild, das die Vorlage mit einem `width` oder `height` zeichnet, bei dem weniger als 150 Pixel pro Zoll bleiben. Geprüft wird nur ein Aufruf von `img(..)` oder `image(..)` mit fester Größe in Millimetern, Zentimetern, Punkten oder Zoll. |
+| *No installed font has the Thai text (for example "ก"). It will print as blanks. Ask an administrator to install a font for it.* | Text in der Vorlage oder ihren Daten in einer Schrift, die keine der Schriftarten des Renderers zeichnet. Nur Buchstaben und Zeichen oberhalb von U+024F werden geprüft, gewöhnlicher lateinischer Text, Symbole und Emoji also nicht, und die Prüfung entfällt, bis der Schriftarten-Scan des Renderers im Hintergrund abgeschlossen ist. Siehe [Schriftarten](#schriftarten). |
 | *_theme/theme.json: "paper" must be a paper size Typst knows, …, so the default is used* | Ein Wert des Designs, den die Bibliothek nicht verwenden kann. Siehe [The Workspace Theme](/de/reference/workflow-steps/reports/typst-templates/workspace-theme/). |
 | *unknown font family: …* | Die eigene Warnung von Typst für eine Schriftart, die der Renderer nicht hat. Siehe [Schriftarten](#schriftarten). |
 | *no PDF written: template not found: statement/main.typ* | Der Vorlagenpfad des Schritts nennt eine Datei, die nicht im Repository liegt. Es wurde nichts geschrieben, und der Schritt endet mit einer Warnung. |

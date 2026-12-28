@@ -104,7 +104,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ### 为 300 dpi 打印机确定尺寸
 
-在 300 dpi 下，一个点是 0.085 mm，条必须有几个点宽才能清晰打印。由于 `width` 包含静区，值越长，同一个框中每个条就越窄，因此请根据值来确定框的尺寸：
+在 300 dpi 下，一个点是 0.085 mm，条必须有几个点宽才能清晰打印。由于 `width` 包含静区，值越长，同一个框中每个条就越窄，因此请根据值来确定框的尺寸。最窄的条小于 0.17 mm 的一维条形码会发出警告 *Make the barcode wider.*：
 
 - **Code 128。** 长度为 *n* 个字符的值约占 11 × *n* + 35 个模块，静区每侧另加 10 个。每个模块至少保持 0.19 mm，约为两个点。*宽度* ≥ 0.19 mm × (11 × *n* + 55)：`PLAID-INV-2026-000123` 的 21 个字符需要 55 mm，40 个字符需要 95 mm。
 - **越短越容易。** EAN-13、UPC-A 和 ITF-14 足够短，可在 38 至 60 mm 下清晰打印。框无法再加宽时，请缩短值或使用 `datamatrix`。
@@ -113,17 +113,17 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## 图表
 
-图表由报表库绘制，使用模板的字体，字号为 `size`（8 pt），各图表的数据形状相同。`width` 是长度或空间占比，默认 `100%`，图表的高度绝不会超过其所在空间。过长而放不下的标签以省略号结尾，图例按名称所需占用多行，空数据会绘制 `empty-label`，即 *No data*。不是数字的值在折线图或散点图中会被省略，并发出警告；缺失的值（`none`）会被省略，不发出警告。在条形图或饼图中，二者都按 0 绘制，并发出警告。
+图表由报表库绘制，使用模板的字体，字号为 `size`（8 pt），各图表的数据形状相同。`width` 是长度或空间占比，默认 `100%`。图表的高度绝不会超过其所在空间，比所在空间更宽的图表会被页面截断，并发出给出宽度的警告。过长而放不下的标签以省略号结尾，图例按名称所需占用多行，空数据会绘制 `empty-label`，即 *No data*。不是数字的值在折线图或散点图中会被省略，并发出警告；缺失的值（`none`）会被省略，不发出警告。在条形图或饼图中，二者都按 0 绘制，并发出警告。
 
 | 函数 | 数据 | 备注 |
 |---|---|---|
-| `bar-chart(categories: (), series: (), ..)` | `series` 是 `((name: "Sales", values: (..)), ..)`，每个类别一个值。 | `stacked: false`、`horizontal: false`、`height: 170pt`、`colors: palette`、`value-labels: auto`、用于坐标轴的 `format: fmt-compact`、用于值标签的 `label-format: fmt-compact`、`prefix: ""`、`legend: auto`、`empty-label: "No data"`。在纵向图表中，`overlay: (name: "Margin", values: (..))` 会在右侧的第二个坐标轴上添加一条线，其刻度由 `line-format` 写为百分比。 |
+| `bar-chart(categories: (), series: (), ..)` | `series` 是 `((name: "Sales", values: (..)), ..)`，每个类别一个值。 | `stacked: false`、`horizontal: false`、`height: 170pt`、`colors`（主题的颜色，请参阅 `palette`）、`value-labels: auto`、用于坐标轴的 `format: fmt-compact`、用于值标签的 `label-format: fmt-compact`、`prefix: ""`、`legend: auto`、`empty-label: "No data"`。在纵向图表中，`overlay: (name: "Margin", values: (..))` 会在右侧的第二个坐标轴上添加一条线，其刻度由 `line-format` 写为百分比。 |
 | `line-chart(x: (), series: (), ..)` | `x` 是数字或 `YYYY-MM-DD` 文本；`series` 与 `bar-chart` 相同。 | `height: 170pt`、`colors`、`format`、`prefix`、`legend: auto`、`markers: auto`。 |
 | `pie-chart(labels: (), values: (), ..)` | 每个标签一个值。 | `donut: false`、`height: 150pt`、`colors`、`format: fmt-full`。负值按 0 绘制。 |
 | `scatter-chart(series: (), ..)` | `series` 是 `((name: "A", points: ((x, y), ..)), ..)`。 | `height: 170pt`、`colors`、`format`、`legend: auto`。 |
 | `sparkline(values, ..)` | 一个数字数组，小到可放入表格单元格或一行文本。 | `width: 60pt`、`height: 12pt`、`color`、`dot: true`、`bars: false`。 |
 | `fmt-compact(x, digits: 1)`, `fmt-full(x)` | 一个数字。 | `48.2M`、`-2.5M`、`12.3K`、`1,200` 和 `48,200,000`：图表使用的格式。`fmt-compact` 从 10,000 起写 K，从一百万起写 M，从十亿起写 B，更小的数字按完整形式写出。 |
-| `palette` | 由八种颜色组成的数组。 | 默认的 `colors`。可传入您自己的数组，或 `(rgb(theme.primary), rgb(theme.accent))`。 |
+| `palette` | 由八种固定颜色组成的数组。 | 图表默认的 `colors` 是主题的主色和强调色，再加上 `palette` 的最后六种，因此默认值会跟随[工作区主题](/zh-cn/reference/workflow-steps/reports/typst-templates/workspace-theme/)；`sparkline` 使用主题的主色绘制。您传入的 `colors`（`sparkline` 为 `color`）会按原样使用：可传入 `palette`，或您自己的数组。 |
 
 ```typ
 #bar-chart(

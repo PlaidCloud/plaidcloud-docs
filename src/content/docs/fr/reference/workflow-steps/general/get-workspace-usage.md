@@ -60,8 +60,8 @@ Les dates et les jours sont écrits sous forme d'horodatages à minuit UTC.
 | `item_id` | L'ID de l'élément. Pour un notebook, son chemin. |
 | `item_name` | Le nom de l'élément : un écran ou un domaine de l'application en toutes lettres, comme `Members List` ; le type d'étape ; le nom du tableau de bord, du graphique ou de l'application ; le chemin du notebook ; ou, pour une étape IA, son projet, son workflow et son étape, comme `Finance › Month-End Close › Summarize Variances`. Lorsqu'un nom est introuvable, l'ID de l'élément. |
 | `events` | Le nombre de fois où le membre l'a fait ce jour-là. |
-| `source` | La clé du domaine, telle que la nomment les exportations des [Rapports d'utilisation](/fr/administration/access/usage-reports/). |
-| `event` | La clé de l'action, telle que la nomment les exportations. |
+| `source` | La clé du domaine, telle que la nomment les fichiers récapitulatifs des [Rapports d'utilisation](/fr/administration/access/usage-reports/). |
+| `event` | La clé de l'action, telle que la nomment les fichiers récapitulatifs. |
 
 `member` et les colonnes des membres dépendent de l'auteur de l'action :
 

@@ -15,7 +15,7 @@ Sie melden sich mit Ihrem PlaidCloud-Konto an, sodass Sie keinen separaten Benut
 
 Wählen Sie **Git** in der App-Liste Ihres Workspace. Die Registerkarte **Git** öffnet sich mit dem Host des Workspace, Ihrer Rolle und einer Liste **Repositories**. Mit **View all in Git** gelangen Sie zur Git-Weboberfläche, mit **Manage who can push** (wenn Sie Gruppen verwalten können) öffnen Sie die Gruppenverwaltung, und mit der Schaltfläche „Aktualisieren“ laden Sie die Ansicht neu. Mit **← Back to** your workspace in Git kehren Sie zu PlaidCloud zurück.
 
-Eine Rollenanzeige zeigt Ihre Stufe: **Administrator**, **Contributor** oder **Viewer**, mit einer Zeile dazu, was Sie damit tun können. Jede Repository-Zeile zeigt den Namen, die Beschreibung (sofern vorhanden), **Aktualisiert** mit dem Datum, ein schreibgeschütztes Klonfeld mit einer Schaltfläche zum Kopieren und **Öffnen**, womit das Repository in Git geöffnet wird. Repositorys, die Sie privat erstellen, finden Sie direkt in Git, nicht in dieser Liste.
+Eine Rollenanzeige zeigt Ihre Stufe: **Administrator**, **Mitwirkender** oder **Viewer**, mit einer Zeile dazu, was Sie damit tun können. Jede Repository-Zeile zeigt den Namen, die Beschreibung (sofern vorhanden), **Aktualisiert** mit dem Datum, ein schreibgeschütztes Klonfeld mit einer Schaltfläche zum Kopieren und **Öffnen**, womit das Repository in Git geöffnet wird. Die Liste zeigt zuerst die nicht privaten Repositorys der Workspace-Organisation, dann die nicht privaten Repositorys des eigenen Git-Dienstkontos von PlaidCloud, das die Repositorys der Panel-Studio- und App-Runner-Apps enthält, die noch nicht in das Repository `apps` des Workspace verschoben wurden (dieses Konto ist nicht die Gruppe **Git Administration**); jedes erscheint nur einmal. Würden zwei Zeilen denselben Namen zeigen, zeigen sie stattdessen Eigentümer und Namen, etwa `owner/name`. Repositorys, die Sie privat erstellen, finden Sie direkt in Git, nicht in dieser Liste.
 
 Wenn Git für Ihren Workspace nicht eingerichtet ist oder nicht erreicht werden kann, zeigt die Registerkarte **Git** die Meldung **Git is not available** mit der Ursache an, und **Erneut versuchen** prüft erneut.
 
@@ -37,8 +37,8 @@ Jeder mit Git-Zugriff kann die gemeinsam genutzten Repositorys des Workspace les
 | Rolle | Was Sie tun können | Vergeben durch |
 |---|---|---|
 | **Viewer** | Die gemeinsam genutzten Repositorys ansehen und klonen. | Standard für jedes Mitglied. |
-| **Contributor** | Alles, was Lesezugriff erlaubt, und Pushen in die Repositorys `apps`, `udfs` und `reports`. Der Code von [Panel](/de/guides/panel-apps/deploy-from-git/)- und [Dash](/de/guides/dash-apps/deploy-from-git/)-Apps liegt in `apps`. | Die Sicherheitsgruppe **Git Contributors**. |
-| **Administrator** | Alles, was ein Contributor darf, und Pushen in alle Repositorys sowie das Erstellen von Organisationen. | Die Sicherheitsgruppe **Git Administration**. |
+| **Mitwirkender** | Alles, was Lesezugriff erlaubt, und Pushen in die Repositorys `apps`, `udfs` und `reports`. Der Code von [Panel](/de/guides/panel-apps/deploy-from-git/)- und [Dash](/de/guides/dash-apps/deploy-from-git/)-Apps liegt in `apps`. | Die Sicherheitsgruppe **Git Contributors**. |
+| **Administrator** | Alles, was ein Mitwirkender darf, und Pushen in alle Repositorys sowie das Erstellen von Organisationen. | Die Sicherheitsgruppe **Git Administration**. |
 
 Das Bearbeiten des Codes einer UDF in PlaidCloud erfordert nur die Berechtigung zum Ändern der UDF in ihrem Projekt; PlaidCloud committet ihn für Sie.
 
