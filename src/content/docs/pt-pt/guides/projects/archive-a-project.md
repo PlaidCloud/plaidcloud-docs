@@ -132,7 +132,6 @@ Clique em **Tentar novamente os itens com falha** na janela **Resultado da impor
 
 O resultado da repetição substitui a lista na janela.
 
-
 ### Restaurar para um novo projeto
 
 

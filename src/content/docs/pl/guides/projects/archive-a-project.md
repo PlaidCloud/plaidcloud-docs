@@ -132,7 +132,6 @@ Kliknij **Ponów dla elementów z błędami** w oknie **Wynik importu**, aby pon
 
 Wynik ponowienia zastępuje listę w oknie.
 
-
 ### Przywracanie do nowego projektu
 
 

@@ -63,7 +63,7 @@ Typst 逐个字符回退。若文本需要共用字符的日文、韩文或繁�
 | *The chart is cut off by the page: it is 214 mm wide and the page has 110 mm. Reduce its width.* | 图表的 `width` 超过了它所在位置的可用空间，因此被页面截断。请使用 `100%` 这样的比例，或更短的长度。 |
 | *The barcode's narrowest bar is 0.11 mm, under the 0.17 mm a 300 dpi printer can print. Make the barcode wider.* | 具有固定长度 `width` 的一维条形码过窄，其值无法清晰打印。请参阅[为 300 dpi 打印机确定尺寸](/zh-cn/reference/workflow-steps/reports/typst-templates/library-reference/#为-300-dpi-打印机确定尺寸)。 |
 | *logo.png is stretched: 300 x 150 pixels at 100 x 50 mm is 76 dpi, under the 150 a printer needs. Use a larger image or make it smaller.* | 模板绘制图像时所用的 `width` 或 `height` 使其低于每英寸 150 像素。只有以毫米、厘米、点或英寸为单位指定固定尺寸的 `img(..)` 或 `image(..)` 调用才会被检查。 |
-| *No installed font has the Thai text (for example "ก"). It will print as blanks. Ask an administrator to install a font for it.* | 模板或其数据中的文本所用的文字，渲染器的字体都无法绘制。只检查 U+024F 以上的字母和标记，因此拉丁文本、符号和表情符号不会被检查，并且在渲染器的后台字体扫描完成之前会跳过该检查。请参阅[字体](#字体)。 |
+| *No installed font has the Thai text (for example "ก"). It will print as blanks. Ask an administrator to install a font for it.* | 模板或其数据中的文本所用的文字，渲染器的字体都无法绘制。只检查 U+024F 以上的字母和标记，因此普通拉丁文本、符号和表情符号不会被检查，并且在渲染器的后台字体扫描完成之前会跳过该检查。请参阅[字体](#字体)。 |
 | *_theme/theme.json: "paper" must be a paper size Typst knows, …, so the default is used* | 报表库无法使用的主题值。请参阅 [The Workspace Theme](/zh-cn/reference/workflow-steps/reports/typst-templates/workspace-theme/)。 |
 | *unknown font family: …* | Typst 自身对渲染器没有的字体发出的警告。请参阅[字体](#字体)。 |
 | *no PDF written: template not found: statement/main.typ* | 步骤的模板路径指向仓库中没有的文件。未写入任何内容，步骤以警告结束。 |
