@@ -20,7 +20,7 @@ Die Spalte **Status** einer Server-App verfolgt ihren Build, und die Liste aktua
 
 WASM-Apps haben keinen Build-Schritt und sind verfügbar, sobald sie veröffentlicht sind.
 
-Auf einem Board **Startseite** zeigt die Kachel einer Server- oder Dash-App **Wird aufgebaut**, während die App neu erstellt wird, und **Build fehlgeschlagen** nach einem fehlgeschlagenen Build, und die Kachel öffnet die App weiterhin. Die Kachel einer neuen App zeigt **Noch nicht bereit**, bis ihr erster Build aktiv ist.
+Auf einem Board **Startseite** zeigt die Kachel einer Server- oder Dash-App **Wird aufgebaut**, während die App neu erstellt wird, und **Build fehlgeschlagen** nach einem fehlgeschlagenen Build, und die Kachel öffnet die App weiterhin. Die Kachel einer neuen App zeigt **Noch nicht bereit**, solange ihr erster Build läuft.
 
 ## Eine Server-App neu erstellen
 

@@ -20,7 +20,7 @@ La columna **Estado** de una aplicación de servidor muestra el progreso de su c
 
 Las aplicaciones WASM no tienen fase de compilación y están disponibles en cuanto se publican.
 
-En un tablero **Inicio**, el icono de una aplicación de servidor o de Dash dice **Generando** mientras la aplicación se recompila y **Error de compilación** tras una compilación fallida, y el icono sigue abriendo la aplicación. El icono de una aplicación nueva dice **Aún no está listo** hasta que su primera compilación esté activa.
+En un tablero **Inicio**, el icono de una aplicación de servidor o de Dash dice **Generando** mientras la aplicación se recompila y **Error de compilación** tras una compilación fallida, y el icono sigue abriendo la aplicación. El icono de una aplicación nueva dice **Aún no está listo** mientras se ejecuta su primera compilación.
 
 ## Recompilar una aplicación de servidor
 

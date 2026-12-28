@@ -20,7 +20,7 @@ A coluna **Estado** de uma aplicação de servidor acompanha a respetiva compila
 
 As aplicações WASM não têm fase de compilação e ficam disponíveis assim que são publicadas.
 
-Num quadro **Início**, o mosaico de uma aplicação de servidor ou Dash indica **A construir** enquanto a aplicação é recompilada e **Falha na compilação** após uma compilação falhada, e o mosaico continua a abrir a aplicação. O mosaico de uma aplicação nova indica **Ainda não está pronto** até a primeira compilação estar ativa.
+Num quadro **Início**, o mosaico de uma aplicação de servidor ou Dash indica **A construir** enquanto a aplicação é recompilada e **Falha na compilação** após uma compilação falhada, e o mosaico continua a abrir a aplicação. O mosaico de uma aplicação nova indica **Ainda não está pronto** enquanto a primeira compilação está em execução.
 
 ## Recompilar uma aplicação de servidor
 

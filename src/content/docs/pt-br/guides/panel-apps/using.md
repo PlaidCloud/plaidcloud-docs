@@ -20,7 +20,7 @@ A coluna **Status** de um aplicativo de servidor acompanha sua compilação, e a
 
 Os aplicativos WASM não têm etapa de compilação e ficam disponíveis assim que são publicados.
 
-Em um painel **Início**, o bloco de um aplicativo de servidor ou Dash mostra **Construindo** enquanto o aplicativo é recompilado e **Falha na compilação** depois de uma compilação que falhou, e o bloco continua abrindo o aplicativo. O bloco de um aplicativo novo mostra **Ainda não está pronto** até que sua primeira compilação esteja ativa.
+Em um painel **Início**, o bloco de um aplicativo de servidor ou Dash mostra **Construindo** enquanto o aplicativo é recompilado e **Falha na compilação** depois de uma compilação que falhou, e o bloco continua abrindo o aplicativo. O bloco de um aplicativo novo mostra **Ainda não está pronto** enquanto sua primeira compilação é executada.
 
 ## Como recompilar um aplicativo de servidor
 

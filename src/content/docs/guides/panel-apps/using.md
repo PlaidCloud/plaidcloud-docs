@@ -19,7 +19,7 @@ A server app's **Status** column tracks its build, and the list refreshes on its
 
 WASM apps have no build step and are available as soon as they are published.
 
-On a **Home** board, a server or Dash app's tile says **Building** while the app rebuilds and **Build failed** after a failed build, and the tile still opens the app. A new app's tile says **Not ready yet** until its first build is live.
+On a **Home** board, a server or Dash app's tile says **Building** while the app rebuilds and **Build failed** after a failed build, and the tile still opens the app. A new app's tile says **Not ready yet** while its first build runs.
 
 ## Rebuilding a Server App
 

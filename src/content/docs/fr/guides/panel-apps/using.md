@@ -20,7 +20,7 @@ La colonne **Statut** d'une application serveur suit sa génération, et la list
 
 Les applications WASM n'ont pas d'étape de génération et sont disponibles dès leur publication.
 
-Sur un tableau **Accueil**, la vignette d'une application serveur ou Dash indique **Construction en cours** pendant que l'application est régénérée et **Échec de la compilation** après une génération en échec, et la vignette ouvre toujours l'application. La vignette d'une nouvelle application indique **Pas encore prêt** tant que sa première génération n'est pas en ligne.
+Sur un tableau **Accueil**, la vignette d'une application serveur ou Dash indique **Construction en cours** pendant que l'application est régénérée et **Échec de la compilation** après une génération en échec, et la vignette ouvre toujours l'application. La vignette d'une nouvelle application indique **Pas encore prêt** pendant que sa première génération s'exécute.
 
 ## Régénérer une application serveur
 

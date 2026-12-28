@@ -20,7 +20,7 @@ Kolumna **Stan** aplikacji serwerowej śledzi jej budowanie, a lista odświeża 
 
 Aplikacje WASM nie mają etapu budowania i są dostępne od razu po opublikowaniu.
 
-Na tablicy **Strona główna** kafelek aplikacji serwerowej lub Dash pokazuje **Budowanie**, gdy aplikacja jest budowana ponownie, oraz **Kompilacja nie powiodła się** po nieudanym budowaniu, a kafelek nadal otwiera aplikację. Kafelek nowej aplikacji pokazuje **Jeszcze nie gotowe**, dopóki jej pierwsze budowanie nie zostanie uruchomione.
+Na tablicy **Strona główna** kafelek aplikacji serwerowej lub Dash pokazuje **Budowanie**, gdy aplikacja jest budowana ponownie, oraz **Kompilacja nie powiodła się** po nieudanym budowaniu, a kafelek nadal otwiera aplikację. Kafelek nowej aplikacji pokazuje **Jeszcze nie gotowe**, gdy trwa jej pierwsze budowanie.
 
 ## Ponowne budowanie aplikacji serwerowej
 
