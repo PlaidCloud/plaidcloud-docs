@@ -31,7 +31,7 @@ Um modelo, ou um arquivo que ele lê, que não existe é um aviso, não um erro:
 
 ### Modelos iniciais
 
-Todo modelo inicial, exceto **Dos dados deste passo**, usa o tema do espaço de trabalho, de modo que o logotipo, as cores e o rodapé já estão certos; **Rótulo** usa apenas as fontes e as cores do tema, porque um rótulo é a própria página pequena. O cartão de cada modelo inicial na caixa de diálogo mostra a primeira página dele, desenhada com dados de exemplo no tema do seu espaço de trabalho, e uma alteração no tema as redesenha. [The Report Cookbook](/pt-br/reference/workflow-steps/reports/typst-templates/cookbook/) mostra a ideia por trás de cada um.
+Todo modelo inicial, exceto **Dos dados deste passo**, usa o tema do espaço de trabalho, de modo que o logotipo, as cores e o rodapé já estão certos; **Rótulo** usa apenas as fontes e as cores do tema, porque um rótulo é a própria página pequena. O cartão de cada modelo inicial na caixa de diálogo, exceto **Dos dados deste passo**, que mantém o ícone, mostra a primeira página dele, desenhada com dados de exemplo no tema do seu espaço de trabalho, e uma alteração no tema as redesenha. [The Report Cookbook](/pt-br/reference/workflow-steps/reports/typst-templates/cookbook/) mostra a ideia por trás de cada um.
 
 | Modelo inicial | O que ele oferece |
 |---|---|
@@ -60,7 +60,7 @@ A janela **Modelo de relatório** contém os seus arquivos, os campos da etapa, 
 | **Salvar**, **Histórico** | **Salvar** confirma os arquivos alterados. [**Histórico**](/pt-br/reference/workflow-steps/reports/typst-templates/files-in-git/#histórico-comparação-e-restauração) lista as versões. |
 | **Renderização de teste**, **Enviar um teste para mim** | Renderizam os dados da etapa em um PDF que você baixa, ou que é enviado por e-mail somente para você. |
 | **Tema do workspace** | Abre o [editor de tema](/pt-br/reference/workflow-steps/reports/typst-templates/workspace-theme/). |
-| **Inserir** | Adiciona um trecho no cursor, que também se abre com Alt+I: **Código QR**, **Código de barras**, **Gráfico** (**Gráfico de barras**, **Gráfico de linhas**, **Gráfico de pizza**, **Gráfico de rosca** ou **Minigráfico**), **Tabela de totais** ou **Cabeçalho e rodapé**. Um trecho lê os campos da etapa quando ela os tem; um código usa o primeiro campo que parece um link ou um ID. |
+| **Inserir** | Adiciona um trecho no cursor, que também se abre com Alt+I: **Código QR**, **Código de barras**, **Gráfico** (**Gráfico de barras**, **Gráfico de linhas**, **Gráfico de pizza**, **Gráfico de rosca** ou **Minigráfico**), **Tabela de totais** ou **Cabeçalho e rodapé**. Um trecho lê os campos da etapa quando ela os tem; um código usa o primeiro campo que parece um link ou um ID e, caso contrário, o primeiro campo. |
 | **Arquivos** | A pasta do modelo, com **Novo arquivo**, **Enviar imagem** e **Baixar**. Os arquivos do tema do espaço de trabalho também são listados, como *_theme/theme.json (workspace theme)*. **Baixar** oferece **Modelo e dados de exemplo (.zip)**: a pasta salva com a biblioteca `plaid/v1` e `sample.json`, de modo que ela compila com a ferramenta de linha de comando padrão do Typst. |
 | **Campos** | As origens da etapa, **Variáveis** e **Constantes**, com **Pesquisar campos**. Clique em um campo para inseri-lo no cursor. |
 | **Pré-visualização** | As primeiras páginas da renderização, com o seletor de linhas. *Verificado com o compilador atual* aparece ao lado do título quando a renderização não teve erro, e passar o mouse sobre ele mostra a versão do Typst. |
@@ -68,7 +68,7 @@ A janela **Modelo de relatório** contém os seus arquivos, os campos da etapa, 
 
 ### Corrigir com o Weave
 
-Selecione um erro em **Problemas e avisos** e, em seguida, **Corrigir com o Weave**. O Weave recebe o arquivo na tela e o erro, e o arquivo corrigido por ele substitui o texto do editor como uma única etapa de desfazer, com uma observação que explica a alteração. Nada é salvo: revise a alteração e, em seguida, selecione **Salvar**. O botão funciona apenas para um erro no arquivo que você tem aberto, não para um aviso, e exige a permissão de que **Salvar** precisa. Se você editar o arquivo enquanto o Weave trabalha, a correção dele não é aplicada. *O Weave não está disponível neste espaço de trabalho.* aparece quando o espaço de trabalho não tem o Weave.
+Selecione um erro em **Problemas e avisos** e, em seguida, **Corrigir com o Weave**. O Weave recebe o arquivo na tela e o erro, e o arquivo corrigido por ele substitui o texto do editor como uma única etapa de desfazer, com uma observação que explica a alteração. Nada é salvo: revise a alteração e, em seguida, selecione **Salvar**. O botão funciona apenas para um erro no arquivo que você tem aberto, não para um aviso, e exige a permissão de que **Salvar** precisa. Se você editar o arquivo enquanto o Weave trabalha, a correção dele não é aplicada. *O Weave não está disponível neste espaço de trabalho.* aparece quando o espaço de trabalho não tem o Weave; qualquer outra falha, como recursos de IA desativados, um limite de gastos ou um erro do provedor, mostra *O Weave não conseguiu corrigir este arquivo.*
 
 ### Pré-visualização, renderização de teste e enviar um teste para mim
 

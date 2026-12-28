@@ -60,7 +60,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 | `item_id` | 項目の ID。ノートブックの場合はそのパス。 |
 | `item_name` | 項目の名前。画面またはアプリ領域は `Members List` のような言葉、ステップはステップタイプ、ダッシュボード、グラフ、アプリはその名前、ノートブックはそのパス。AI ステップの場合は、`Finance › Month-End Close › Summarize Variances` のように、そのプロジェクト、ワークフロー、ステップ。名前が見つからない場合は項目の ID。 |
 | `events` | その日にメンバーがそれを行った回数。 |
-| `source` | 領域のキー。[利用状況レポート](/ja/administration/access/usage-reports/)のエクスポートでの名前と同じ。 |
+| `source` | 領域のキー。[利用状況レポート](/ja/administration/access/usage-reports/)のサマリーファイルでの名前と同じ。 |
 | `event` | アクションのキー。エクスポートでの名前と同じ。 |
 
 `member` とメンバー列は、操作した主体によって異なります。

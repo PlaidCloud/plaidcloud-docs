@@ -15,7 +15,7 @@ PlaidCloud Git 是内置于工作区的私有 Git 服务。每个工作区都有
 
 在工作区的应用列表中选择 **Git**。**Git** 选项卡会显示工作区的主机、您的角色以及 **Repositories** 列表。使用 **View all in Git** 进入 Git 网页界面；如果您可以管理分组，使用 **Manage who can push** 打开分组管理；使用刷新按钮重新加载。使用 **← Back to** your workspace in Git 返回 PlaidCloud。
 
-角色标识会显示您的级别：**Administrator**、**Contributor** 或 **Viewer**，并附有一行说明该级别允许的操作。每个存储库行显示其名称、说明（如有）、带日期的 **已更新**、带复制按钮的只读克隆字段，以及 **打开**，用于在 Git 中打开该存储库。列表会先显示工作区组织中非私有的存储库，再显示非私有且属于 Git 管理员账户的存储库，后者存放着 Panel Studio 和 App Runner 应用的源代码；每个存储库只出现一次。当两行会显示相同的名称时，它们会改为显示所有者和名称，例如 `owner/name`。您以私有方式创建的存储库直接位于 Git 中，不在此列表内。
+角色标识会显示您的级别：**Administrator**、**Contributor** 或 **Viewer**，并附有一行说明该级别允许的操作。每个存储库行显示其名称、说明（如有）、带日期的 **已更新**、带复制按钮的只读克隆字段，以及 **打开**，用于在 Git 中打开该存储库。列表会先显示工作区组织中非私有的存储库，再显示非私有且属于 PlaidCloud 自身 Git 服务账户的存储库，后者存放着 Panel Studio 和 App Runner 应用的 `apps` 存储库（此账户不是 **Git Administration** 分组）；每个存储库只出现一次。当两行会显示相同的名称时，它们会改为显示所有者和名称，例如 `owner/name`。您以私有方式创建的存储库直接位于 Git 中，不在此列表内。
 
 如果工作区尚未设置 Git 或无法连接到 Git，**Git** 选项卡会显示 **Git is not available** 及原因，选择 **重试** 即可再次检查。
 

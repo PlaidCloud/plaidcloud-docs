@@ -60,7 +60,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 | `item_id` | 项目的 ID。笔记本则为其路径。 |
 | `item_name` | 项目的名称：屏幕或应用区域的文字名称，例如 `Members List`；步骤类型；仪表板、图表或应用的名称；笔记本的路径；或对于 AI 步骤，为其项目、工作流和步骤，例如 `Finance › Month-End Close › Summarize Variances`。找不到名称时为项目的 ID。 |
 | `events` | 成员当天执行该操作的次数。 |
-| `source` | 领域的键，与[使用情况报告](/zh-cn/administration/access/usage-reports/)导出中的名称相同。 |
+| `source` | 领域的键，与[使用情况报告](/zh-cn/administration/access/usage-reports/)汇总文件中的名称相同。 |
 | `event` | 操作的键，与导出中的名称相同。 |
 
 `member` 和成员列取决于操作者：

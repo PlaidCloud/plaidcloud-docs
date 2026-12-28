@@ -60,7 +60,7 @@ Las fechas y los días se escriben como marcas de tiempo a medianoche UTC.
 | `item_id` | El ID del elemento. Para un notebook, su ruta. |
 | `item_name` | El nombre del elemento: una pantalla o área de la aplicación en palabras, como `Members List`; el tipo de paso; el nombre del panel de control, del gráfico o de la aplicación; la ruta del notebook; o, para un paso de IA, su proyecto, flujo de trabajo y paso, como `Finance › Month-End Close › Summarize Variances`. Cuando no se encuentra un nombre, el ID del elemento. |
 | `events` | Cuántas veces lo hizo el miembro ese día. |
-| `source` | La clave del área, tal como la nombran las exportaciones de [Informes de uso](/es/administration/access/usage-reports/). |
+| `source` | La clave del área, tal como la nombran los archivos de resumen de [Informes de uso](/es/administration/access/usage-reports/). |
 | `event` | La clave de la acción, tal como la nombran las exportaciones. |
 
 `member` y las columnas de miembros dependen de quién lo hizo:

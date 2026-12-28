@@ -18,11 +18,11 @@ Zmienna przepływu pracy o tej samej nazwie co zmienna projektu zastępuje ją: 
 
 ## Zmienne na kanwie przepływu pracy
 
-Na kanwie przepływu pracy przycisk **Zmienne** na pasku narzędzi, który pokazuje liczbę zmiennych jako **Zmienne** z liczbą, otwiera panel **Zmienne** wzdłuż dolnej krawędzi kanwy. Wymienia razem zmienne projektu i przepływu pracy, według nazwy, z kolumnami **Stan**, **Zakres** (**Projekt** lub **Przepływ pracy**) i **Wartość**. Zmienna projektu, którą przepływ pracy zastępuje, ma w kolumnie **Stan** wartość **Nadpisana**. Wpisz tekst w polu **Filtruj zmienne**, aby zawęzić listę według nazwy lub wartości, a przyciskami odświeżania i zamykania panelu załaduj go ponownie lub zamknij.
+Na kanwie przepływu pracy przycisk **Zmienne** na pasku narzędzi, który pokazuje liczbę zmiennych jako **Zmienne** z liczbą po otwarciu panelu (na wąskim pasku narzędzi przycisk jest tylko ikoną), otwiera panel **Zmienne** wzdłuż dolnej krawędzi kanwy. Wymienia razem zmienne projektu i przepływu pracy, według nazwy, z kolumnami **Stan**, **Zakres** (**Projekt** lub **Przepływ pracy**) i **Wartość**. Zmienna projektu, którą przepływ pracy zastępuje, ma w kolumnie **Stan** wartość **Nadpisana**. Wpisz tekst w polu **Filtruj zmienne**, aby zawęzić listę według nazwy lub wartości, a przyciskami odświeżania i zamykania panelu załaduj go ponownie lub zamknij.
 
 - **Dodaj zmienną** otwiera wiersz, w którym wybierasz zakres **Przepływ pracy** lub **Projekt**, wpisujesz nazwę (tylko litery, cyfry i podkreślenia) oraz wartość i wybierasz **Zapisz**. Nazwa, która już istnieje w tym zakresie, jest odrzucana.
-- Ołówek w wierszu edytuje jego wartość; nazwa i zakres pozostają bez zmian. Ikona minusa usuwa zmienną po potwierdzeniu. Trzecia ikona kopiuje nazwę zmiennej.
-- Dodawanie, edytowanie i usuwanie zmiennej projektu wymaga dostępu do zapisu w projekcie, a zmiennej przepływu pracy — dostępu do zapisu w przepływie pracy. Są niedostępne, gdy przepływ pracy jest zablokowany.
+- Ołówek w wierszu edytuje jego wartość; nazwa i zakres pozostają bez zmian. Ikona minusa usuwa zmienną po potwierdzeniu. Pierwsza z trzech ikon wiersza, **Kopiuj nazwę**, kopiuje nazwę zmiennej.
+- Dodawanie, edytowanie i usuwanie zmiennej projektu wymaga dostępu do zapisu w projekcie, a zmiennej przepływu pracy — dostępu do zapisu w przepływie pracy. Są niedostępne, gdy przepływ pracy jest zablokowany do edycji; zablokowany projekt jest odrzucany dopiero przy zapisie.
 - Bez uprawnienia do odczytu zmiennych projektu panel wymienia tylko zmienne przepływu pracy i informuje o tym.
 
 Panel pokazuje wyłącznie zapisane definicje. Wartości ustawione w trakcie uruchomienia, zmienne wbudowane, takie jak `{date}` i `{project}`, oraz zmienne `trigger_` nie są wyświetlane.

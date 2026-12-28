@@ -125,7 +125,7 @@ Wynik pozostaje przy projekcie, dopóki ktoś go nie odrzuci lub dopóki nie zas
 
 Kliknij **Ponów dla elementów z błędami** w oknie **Wynik importu**, aby ponownie zaimportować tylko elementy z grup **Nie zaimportowano** i **Utworzono bez danych**, z archiwum, które odczytał import. Przycisk ma etykietę **Ponów** z liczbą elementów, na przykład **Ponów 3 elementy z błędami**, albo **Ponów 3 wymienione elementy**, gdy okno wymienia tylko część niepowodzeń. Elementy, które wskazują całą część archiwum, a nie pojedynczy element, takie jak ścieżka analizy lub ustawienie projektu, nie są ponawiane, podobnie jak ostrzeżenia i zmienne, które zachowały wartość projektu.
 
-- Wymaga roli Architekta lub Menedżera projektu, a projekt nie może być zablokowany. Gdy przycisk jest przyciemniony, najedź na niego, aby zobaczyć przyczynę.
+- Wymaga dostępu do zapisu w projekcie i roli innej niż Eksplorator (podpowiedź przycisku mówi o Architekcie lub Menedżerze), a projekt nie może być zablokowany. Gdy przycisk jest przyciemniony, najedź na niego, aby zobaczyć przyczynę.
 - Archiwum musi nadal znajdować się w ścieżce zapisanej przez import. Jeśli zostało przeniesione, okno o tym informuje; przywróć je na miejsce albo zaimportuj je ponownie.
 - Potwierdzenie podaje, ile elementów zostanie ponowionych. Informuje też, że ponowienie zastępuje kopią z archiwum to, od czego te elementy zależą i co jest już w projekcie, oraz że każda zmienna projektu i przepływu pracy przyjmuje wartość z archiwum, więc zmienna, która podczas importu zachowała wartość projektu, przyjmie teraz wartość z archiwum.
 - Niepowodzenia, których import nie zapisał, nie są ponawiane; potwierdzenie podaje, ile ich jest. Zaimportuj archiwum ponownie, aby je objąć.

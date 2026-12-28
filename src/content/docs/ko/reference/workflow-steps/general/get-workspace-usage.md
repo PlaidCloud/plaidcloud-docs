@@ -60,7 +60,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 | `item_id` | 항목의 ID입니다. 노트북의 경우 해당 경로입니다. |
 | `item_name` | 항목의 이름입니다. 화면 또는 앱 영역은 `Members List`와 같이 풀어쓴 이름, 단계는 단계 유형, 대시보드·차트·앱은 해당 이름, 노트북은 해당 경로, AI 단계는 `Finance › Month-End Close › Summarize Variances`와 같이 프로젝트, 워크플로, 단계입니다. 이름을 찾을 수 없으면 항목의 ID입니다. |
 | `events` | 멤버가 그날 해당 작업을 수행한 횟수입니다. |
-| `source` | 영역의 키이며 [사용 현황 보고서](/ko/administration/access/usage-reports/) 내보내기에서 사용하는 이름과 같습니다. |
+| `source` | 영역의 키이며 [사용 현황 보고서](/ko/administration/access/usage-reports/) 요약 파일에서 사용하는 이름과 같습니다. |
 | `event` | 작업의 키이며 내보내기에서 사용하는 이름과 같습니다. |
 
 `member`와 멤버 열은 작업을 수행한 주체에 따라 달라집니다.

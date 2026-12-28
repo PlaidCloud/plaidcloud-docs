@@ -30,7 +30,7 @@ A template or a file it reads that isn't there is a warning, not an error: the s
 
 ### Starters
 
-Every starter except **From this step's data** uses the workspace theme, so the logo, colors and footer are already right; **Label** takes only the theme's fonts and colors, because a label is its own small page. Each starter's card in the dialog shows its first page, drawn with sample data on your workspace theme, and a change to the theme redraws them. [The Report Cookbook](/reference/workflow-steps/reports/typst-templates/cookbook/) shows the idea behind each one.
+Every starter except **From this step's data** uses the workspace theme, so the logo, colors and footer are already right; **Label** takes only the theme's fonts and colors, because a label is its own small page. Each starter's card in the dialog, except **From this step's data**, which keeps its icon, shows its first page, drawn with sample data on your workspace theme, and a change to the theme redraws them. [The Report Cookbook](/reference/workflow-steps/reports/typst-templates/cookbook/) shows the idea behind each one.
 
 | Starter | What it gives you |
 |---|---|
@@ -59,7 +59,7 @@ The **Report Template** window holds your files, the step's fields, a preview an
 | **Save**, **History** | **Save** commits the changed files. [**History**](/reference/workflow-steps/reports/typst-templates/files-in-git/#history-compare-and-restore) lists versions. |
 | **Test render**, **Send me a test** | Render the step's data into a PDF you download, or email to you only. |
 | **Workspace theme** | Opens the [theme editor](/reference/workflow-steps/reports/typst-templates/workspace-theme/). |
-| **Insert** | Adds a snippet at the cursor, also opened with Alt+I: **QR code**, **Barcode**, **Chart** (**Bar chart**, **Line chart**, **Pie chart**, **Donut chart** or **Sparkline**), **Totals table** or **Header and footer**. A snippet reads the step's fields when it has any; a code takes the first field that looks like a link or an ID. |
+| **Insert** | Adds a snippet at the cursor, also opened with Alt+I: **QR code**, **Barcode**, **Chart** (**Bar chart**, **Line chart**, **Pie chart**, **Donut chart** or **Sparkline**), **Totals table** or **Header and footer**. A snippet reads the step's fields when it has any; a code takes the first field that looks like a link or an ID, and otherwise the first field. |
 | **Files** | The template's folder, with **New file**, **Upload image** and **Download**. The workspace theme's files are listed too, as *_theme/theme.json (workspace theme)*. **Download** offers **Template and sample data (.zip)**: the saved folder with the `plaid/v1` library and `sample.json`, so it compiles with the standard Typst command line tool. |
 | **Fields** | The step's sources, **Variables** and **Constants**, with **Search fields**. Click a field to insert it at the cursor. |
 | **Preview** | The first pages of the render, with the row picker. *Checked on the current compiler* appears beside the title when the render had no error, and hovering it shows the Typst version. |
@@ -67,7 +67,7 @@ The **Report Template** window holds your files, the step's fields, a preview an
 
 ### Fix with Weave
 
-Select an error under **Problems and warnings**, then **Fix with Weave**. Weave gets the file on screen and the error, and its corrected file replaces the editor's text as one undo step, with a note explaining the change. Nothing is saved: review the change, then select **Save**. The button works only for an error in the file you have open, not for a warning, and needs the permission that **Save** needs. If you edit the file while Weave works, its fix isn't applied. *Weave is not available in this workspace.* appears when the workspace has no Weave.
+Select an error under **Problems and warnings**, then **Fix with Weave**. Weave gets the file on screen and the error, and its corrected file replaces the editor's text as one undo step, with a note explaining the change. Nothing is saved: review the change, then select **Save**. The button works only for an error in the file you have open, not for a warning, and needs the permission that **Save** needs. If you edit the file while Weave works, its fix isn't applied. *Weave is not available in this workspace.* appears when the workspace has no Weave; any other failure, such as AI features turned off, a spend limit or a provider error, shows *Weave could not fix this file.*
 
 ### Preview, Test Render and Send Me a Test
 

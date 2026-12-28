@@ -31,7 +31,7 @@ Um modelo, ou um ficheiro que ele lê, que não exista é um aviso, não um erro
 
 ### Modelos iniciais
 
-Todos os modelos iniciais, exceto **Dos dados deste passo**, utilizam o tema da área de trabalho, pelo que o logótipo, as cores e o rodapé já estão certos; **Etiqueta** só utiliza os tipos de letra e as cores do tema, porque uma etiqueta é a sua própria pequena página. O cartão de cada modelo inicial na caixa de diálogo mostra a sua primeira página, desenhada com dados de exemplo no tema da área de trabalho, e uma alteração ao tema volta a desenhá-los. [The Report Cookbook](/pt-pt/reference/workflow-steps/reports/typst-templates/cookbook/) mostra a ideia por trás de cada um.
+Todos os modelos iniciais, exceto **Dos dados deste passo**, utilizam o tema da área de trabalho, pelo que o logótipo, as cores e o rodapé já estão certos; **Etiqueta** só utiliza os tipos de letra e as cores do tema, porque uma etiqueta é a sua própria pequena página. O cartão de cada modelo inicial na caixa de diálogo, exceto **Dos dados deste passo**, que mantém o seu ícone, mostra a sua primeira página, desenhada com dados de exemplo no tema da área de trabalho, e uma alteração ao tema volta a desenhá-los. [The Report Cookbook](/pt-pt/reference/workflow-steps/reports/typst-templates/cookbook/) mostra a ideia por trás de cada um.
 
 | Modelo inicial | O que lhe dá |
 |---|---|
@@ -60,7 +60,7 @@ A janela **Modelo de relatório** contém os seus ficheiros, os campos do passo,
 | **Guardar**, **Histórico** | **Guardar** submete os ficheiros alterados. [**Histórico**](/pt-pt/reference/workflow-steps/reports/typst-templates/files-in-git/#histórico-comparação-e-restauro) lista as versões. |
 | **Processamento de teste**, **Enviar-me um teste** | Geram os dados do passo num PDF que transfere, ou que é enviado só para si por correio eletrónico. |
 | **Tema do workspace** | Abre o [editor de temas](/pt-pt/reference/workflow-steps/reports/typst-templates/workspace-theme/). |
-| **Inserir** | Acrescenta um fragmento no cursor, que também se abre com Alt+I: **Código QR**, **Código de barras**, **Gráfico** (**Gráfico de barras**, **Gráfico de linhas**, **Gráfico circular**, **Gráfico em anel** ou **Gráfico de tendência**), **Tabela de totais** ou **Cabeçalho e rodapé**. Um fragmento lê os campos do passo quando este tem algum; um código utiliza o primeiro campo que parece uma ligação ou um ID. |
+| **Inserir** | Acrescenta um fragmento no cursor, que também se abre com Alt+I: **Código QR**, **Código de barras**, **Gráfico** (**Gráfico de barras**, **Gráfico de linhas**, **Gráfico circular**, **Gráfico em anel** ou **Gráfico de tendência**), **Tabela de totais** ou **Cabeçalho e rodapé**. Um fragmento lê os campos do passo quando este tem algum; um código utiliza o primeiro campo que parece uma ligação ou um ID e, caso contrário, o primeiro campo. |
 | **Ficheiros** | A pasta do modelo, com **Novo ficheiro**, **Carregar imagem** e **Transferir**. Os ficheiros do tema da área de trabalho também são listados, como *_theme/theme.json (workspace theme)*. **Transferir** oferece **Modelo e dados de exemplo (.zip)**: a pasta guardada com a biblioteca `plaid/v1` e o `sample.json`, para que compile com a ferramenta de linha de comandos padrão do Typst. |
 | **Campos** | As origens do passo, **Variáveis** e **Constantes**, com **Pesquisar campos**. Clique num campo para o inserir no cursor. |
 | **Pré-visualização** | As primeiras páginas da geração, com o seletor de linhas. *Verificado com o compilador atual* aparece junto ao título quando a geração não teve erros, e passar o rato por cima mostra a versão do Typst. |
@@ -68,7 +68,7 @@ A janela **Modelo de relatório** contém os seus ficheiros, os campos do passo,
 
 ### Corrigir com o Weave
 
-Selecione um erro em **Problemas e avisos** e, em seguida, **Corrigir com o Weave**. O Weave recebe o ficheiro que está no ecrã e o erro, e o seu ficheiro corrigido substitui o texto do editor como um único passo de anulação, com uma nota a explicar a alteração. Nada é guardado: reveja a alteração e depois selecione **Guardar**. O botão só funciona para um erro no ficheiro que tem aberto, não para um aviso, e exige a permissão que **Guardar** exige. Se editar o ficheiro enquanto o Weave trabalha, a correção do Weave não é aplicada. *Weave is not available in this workspace.* aparece quando a área de trabalho não tem Weave.
+Selecione um erro em **Problemas e avisos** e, em seguida, **Corrigir com o Weave**. O Weave recebe o ficheiro que está no ecrã e o erro, e o seu ficheiro corrigido substitui o texto do editor como um único passo de anulação, com uma nota a explicar a alteração. Nada é guardado: reveja a alteração e depois selecione **Guardar**. O botão só funciona para um erro no ficheiro que tem aberto, não para um aviso, e exige a permissão que **Guardar** exige. Se editar o ficheiro enquanto o Weave trabalha, a correção do Weave não é aplicada. *Weave is not available in this workspace.* aparece quando a área de trabalho não tem Weave; qualquer outra falha, como as funcionalidades de IA desativadas, um limite de despesa ou um erro do fornecedor, mostra *Weave could not fix this file.*
 
 ### Pré-visualização, processamento de teste e enviar-me um teste
 

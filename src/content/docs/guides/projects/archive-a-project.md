@@ -124,7 +124,7 @@ The result stays on the project until someone dismisses it, or a later import in
 
 Click **Retry failed items** in the **Import Result** window to import again just the items under **Not imported** and **Created without data**, from the archive the import read. The button reads **Retry** followed by the number of items, such as **Retry 3 failed items**, or **Retry 3 listed items** when the window lists only some of the failures. Items that name a whole part of the archive rather than one item, such as an analysis path or a project setting, are not retried, and neither are warnings or variables that kept the project's value.
 
-- It needs an Architect or Manager of the project, and the project must not be locked. Where the button is dimmed, hover over it to see why.
+- It needs write access to the project and a role other than Explorer (the button's hint says Architect or Manager), and the project must not be locked. Where the button is dimmed, hover over it to see why.
 - The archive must still be at the path the import recorded. If it has moved, the window says so; put it back, or import it again.
 - A confirmation says how many items it will retry. It also says that the retry replaces what these items depend on that is already in the project with the archive's copy, and that every project and workflow variable takes the archive's value, so a variable that kept the project's value at import takes the archive's value now.
 - Failures the import did not record are not retried; the confirmation says how many. Import the archive again to cover them.
