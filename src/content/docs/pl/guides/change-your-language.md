@@ -70,7 +70,7 @@ Tekst, który PlaidCloud wysyła Ci z serwera, również odpowiada Twojemu języ
 | W PlaidCloud | Język wybrany przyciskiem **Język**. Strona logowania i e-maile odpowiadają temu samemu wyborowi. |
 | Control plane i jego strona logowania | Język wybrany jego przyciskiem **Język** w tej przeglądarce. English (US), dopóki nie dokonasz wyboru. Ekran hasła lub logowania jednokrotnego po kliknięciu **Zaloguj się** używa języka przeglądarki. |
 | Logowanie i inne ekrany przed zalogowaniem | Język przeglądarki. |
-| Rejestracja | Język wybrany w control plane w tej przeglądarce, w przeciwnym razie English (US). Język zapisany w Twojej organizacji, którego używają e-maile dotyczące rozliczeń i konta, to język przeglądarki. |
+| Rejestracja | Język wybrany w control plane w tej przeglądarce, w przeciwnym razie English (US). Język zapisany w Twojej organizacji, którego używają e-maile dotyczące rozliczeń i konta, to język przeglądarki. E-maile podczas rejestracji używają języka przeglądarki. |
 
 Jeśli Twoja przeglądarka lub profil używa języka, którego PlaidCloud nie oferuje, tekst jest wyświetlany w języku angielskim (USA). Przeglądarki ustawione na chiński tradycyjny (zh-TW lub zh-HK) w przypadku tekstów z serwera wracają do języka angielskiego (USA).
 
