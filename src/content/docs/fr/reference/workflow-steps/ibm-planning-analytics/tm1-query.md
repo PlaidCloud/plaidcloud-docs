@@ -51,7 +51,7 @@ Une exécution qui ne renvoie aucune donnée (par exemple, une période pour laq
 
 ## Aperçu
 
-Avant l'enregistrement, **Aperçu** exécute la tranche actuelle sur TM1 et affiche les premières lignes ainsi que le nombre de cellules, plafonnés à une petite limite de lignes indépendante de la Limite de lignes configurée dans l'étape.
+Avant l'enregistrement, **Aperçu** exécute la tranche actuelle sur TM1 et affiche ses 100 premières cellules ainsi que le nombre de cellules que la tranche renvoie. Il n'utilise pas la Limite de lignes de l'étape, comparez donc ce nombre avec elle : une exécution qui en renvoie davantage est refusée. La limite compte aussi les cellules à zéro, même lorsque **Supprimer les cellules nulles/vides** les écarte. Une tranche de plus de 250 000 cellules ne peut pas être prévisualisée.
 
 ## Lorsque Value est enregistrée en texte
 

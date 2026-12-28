@@ -51,7 +51,7 @@ Uruchomienie, które nie zwraca danych — na przykład okres, dla którego nic 
 
 ## Podgląd
 
-Przed zapisem **Podgląd** uruchamia bieżący wycinek w TM1 i pokazuje pierwsze wiersze oraz liczbę komórek, ograniczone do niewielkiego limitu wierszy, niezależnego od Limitu wierszy skonfigurowanego w samym kroku.
+Przed zapisem **Podgląd** uruchamia bieżący wycinek w TM1 i pokazuje jego pierwsze 100 komórek oraz liczbę komórek zwracanych przez wycinek. Nie używa Limitu wierszy kroku, więc porównaj z nim tę liczbę: uruchomienie, które zwróci więcej, zostanie odrzucone. Limit obejmuje również komórki zerowe, nawet gdy **Pomijaj komórki zerowe/puste** je usuwa. Wycinka o więcej niż 250 000 komórek nie można wyświetlić w podglądzie.
 
 ## Gdy wartość trafia jako tekst
 

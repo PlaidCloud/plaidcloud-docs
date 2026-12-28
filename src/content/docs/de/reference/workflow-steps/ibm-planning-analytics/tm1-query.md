@@ -51,7 +51,7 @@ Eine Ausführung, die keine Daten zurückgibt – etwa weil für eine Periode no
 
 ## Vorschau
 
-Vor dem Speichern führt die **Vorschau** den aktuellen Ausschnitt gegen TM1 aus und zeigt die ersten Zeilen sowie die Zellenanzahl, begrenzt auf ein kleines Zeilenlimit, das unabhängig vom im Schritt konfigurierten Zeilenlimit gilt.
+Vor dem Speichern führt die **Vorschau** den aktuellen Ausschnitt gegen TM1 aus und zeigt seine ersten 100 Zellen sowie die Anzahl der Zellen, die der Ausschnitt zurückgibt. Sie verwendet nicht das Zeilenlimit des Schritts, vergleichen Sie die Anzahl daher damit: Eine Ausführung, die mehr zurückgibt, wird abgelehnt. Das Limit zählt auch Nullzellen mit, selbst wenn **Null-/Leerzellen unterdrücken** sie weglässt. Für einen Ausschnitt mit mehr als 250.000 Zellen ist keine Vorschau möglich.
 
 ## Wenn Value als Text landet
 
