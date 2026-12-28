@@ -20,6 +20,8 @@ La colonne **Statut** d'une application serveur suit sa génération, et la list
 
 Les applications WASM n'ont pas d'étape de génération et sont disponibles dès leur publication.
 
+Sur un tableau **Accueil**, la vignette d'une application serveur ou Dash indique **Construction en cours** pendant que l'application est régénérée et **Échec de la compilation** après une génération en échec, et la vignette ouvre toujours l'application. La vignette d'une nouvelle application indique **Pas encore prêt** pendant que sa première génération s'exécute.
+
 ## Régénérer une application serveur
 
 Cliquez sur l'icône **Régénérer** de la ligne d'une application serveur pour la régénérer et la redéployer sans modifier ses paramètres. Le statut de l'application repasse à **Génération en cours…** pendant que PlaidCloud génère à nouveau la même branche et le même point d'entrée, puis revient à **Prêt** lorsque la nouvelle génération est en ligne. Si l'application était déjà en cours d'exécution, elle continue de servir sa version actuelle et peut toujours être ouverte d'ici là, et si la régénération échoue, elle conserve cette version.
