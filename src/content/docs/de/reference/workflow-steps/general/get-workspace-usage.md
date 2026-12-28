@@ -62,7 +62,7 @@ Daten und Tage landen als Zeitstempel um Mitternacht UTC.
 | `item_name` | Der Name des Elements: ein Bildschirm oder App-Bereich in Worten, etwa `Members List`; der Schritttyp; der Name des Dashboards, des Diagramms oder der App; der Pfad des Notebooks; oder bei einem KI-Schritt sein Projekt, Workflow und Schritt, etwa `Finance › Month-End Close › Summarize Variances`. Wenn sich kein Name finden lässt, die ID des Elements. |
 | `events` | Wie oft das Mitglied es an diesem Tag getan hat. |
 | `source` | Der Schlüssel des Bereichs, wie ihn die Übersichtsdateien der [Nutzungsberichte](/de/administration/access/usage-reports/) nennen. |
-| `event` | Der Schlüssel der Aktion, wie ihn die Exporte nennen. |
+| `event` | Der Schlüssel der Aktion, wie ihn die Übersichtsdateien nennen. |
 
 `member` und die Mitgliederspalten hängen davon ab, wer die Aktion ausgeführt hat:
 

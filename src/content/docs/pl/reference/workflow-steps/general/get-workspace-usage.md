@@ -61,7 +61,7 @@ Kolumna `groups` zawiera grupy najwyższego poziomu, do których członek należ
 | `item_name` | Nazwa elementu: ekran lub obszar aplikacji słownie, na przykład `Members List`; typ kroku; nazwa pulpitu, wykresu lub aplikacji; ścieżka notebooka; albo, dla kroku AI, jego projekt, przepływ pracy i krok, na przykład `Finance › Month-End Close › Summarize Variances`. Gdy nazwy nie można znaleźć, identyfikator elementu. |
 | `events` | Ile razy członek wykonał to danego dnia. |
 | `source` | Klucz obszaru, tak jak nazywają go pliki podsumowań [Raportów użycia](/pl/administration/access/usage-reports/). |
-| `event` | Klucz działania, tak jak nazywają go eksporty. |
+| `event` | Klucz działania, tak jak nazywają go pliki podsumowań. |
 
 Kolumna `member` i kolumny członków zależą od tego, kto to zrobił:
 

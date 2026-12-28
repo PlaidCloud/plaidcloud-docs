@@ -61,7 +61,7 @@ As datas e os dias são guardados como carimbos de data/hora à meia-noite UTC.
 | `item_name` | O nome do item: um ecrã ou uma área da aplicação por extenso, como `Members List`; o tipo de passo; o nome do painel de controlo, do gráfico ou da aplicação; o caminho do notebook; ou, para um passo de IA, o respetivo projeto, fluxo de trabalho e passo, como `Finance › Month-End Close › Summarize Variances`. Quando não é possível encontrar um nome, o ID do item. |
 | `events` | Quantas vezes o membro o fez nesse dia. |
 | `source` | A chave da área, tal como a designam os ficheiros de resumo dos [Relatórios de utilização](/pt-pt/administration/access/usage-reports/). |
-| `event` | A chave da ação, tal como a designam as exportações. |
+| `event` | A chave da ação, tal como a designam os ficheiros de resumo. |
 
 `member` e as colunas de membros dependem de quem a realizou:
 
