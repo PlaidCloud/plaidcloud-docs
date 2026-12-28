@@ -16,6 +16,17 @@ Depuis la table des variables, vous pouvez consulter les variables et leurs vale
 
 Une variable de workflow portant le même nom qu'une variable de projet la remplace : les exécutions du workflow utilisent la valeur de la variable de workflow. Dans l'onglet **Variables** du workflow, une icône en forme de point d'exclamation signale chacune de ces variables, et son info-bulle, comme celle de l'en-tête de colonne de l'icône, indique *Remplace la variable de projet du même nom*. Si vous ne pouvez pas lire les variables du projet, l'onglet liste les variables du workflow sans les icônes.
 
+## Variables sur le canevas du workflow
+
+Sur le canevas du workflow, le bouton **Variables** de la barre d'outils, qui affiche le nombre de variables sous la forme **Variables** suivi du nombre, ouvre un panneau **Variables** en bas du canevas. Il liste ensemble les variables du projet et celles du workflow, par nom, avec les colonnes **Statut**, **Portée** (**Projet** ou **Workflow**) et **Valeur**. Une variable de projet que le workflow remplace affiche **Remplacé** dans **Statut**. Saisissez du texte dans **Filtrer les variables** pour restreindre la liste par nom ou par valeur, et utilisez les boutons d'actualisation et de fermeture du panneau pour le recharger ou le masquer.
+
+- **Ajouter une variable** ouvre une ligne où vous choisissez la portée **Workflow** ou **Projet**, saisissez un nom (lettres, chiffres et traits de soulignement uniquement) et une valeur, puis choisissez **Enregistrer**. Un nom qui existe déjà dans cette portée est refusé.
+- Le crayon sur une ligne modifie sa valeur ; le nom et la portée restent inchangés. L'icône moins supprime la variable après confirmation. Une troisième icône copie le nom de la variable.
+- Ajouter, modifier et supprimer une variable de projet exige un accès en écriture au projet, et une variable de workflow exige un accès en écriture au workflow. Ces actions sont indisponibles tant que le workflow est verrouillé.
+- Sans l'autorisation de lire les variables du projet, le panneau ne liste que celles du workflow et l'indique.
+
+Le panneau n'affiche que les définitions enregistrées. Les valeurs définies pendant une exécution, les variables intégrées comme `{date}` et `{project}`, et les variables `trigger_` ne sont pas listées.
+
 ## Variables intégrées
 
 Les paramètres et expressions des étapes peuvent utiliser ces variables intégrées sans les définir :

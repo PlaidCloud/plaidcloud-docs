@@ -49,7 +49,7 @@ Typst sięga po czcionkę zapasową znak po znaku. Użyj `"Noto Sans CJK JP"`, `
 
 ## Ostrzeżenia
 
-Ostrzeżenie nigdy nie zatrzymuje raportu. Edytor wymienia każde w sekcji **Problemy i ostrzeżenia** jako **Ostrzeżenie**, a krok kończy się z nimi. **Błąd** go zatrzymuje: szablon, który się nie kompiluje, na przykład z błędnie zapisanym polem odczytanym bez wartości domyślnej, pokazuje swój plik, wiersz i kolumnę, a w uruchomieniu powoduje niepowodzenie swojego wiersza.
+Ostrzeżenie nigdy nie zatrzymuje raportu. Edytor wymienia każde w sekcji **Problemy i ostrzeżenia** jako **Ostrzeżenie**, a krok kończy się z nimi. Sprawdzenia obrazów i czcionek działają tylko w edytorze, w podglądzie, w **Renderowanie testowe** i **Wyślij mi test**, więc popraw je, zanim krok się uruchomi; pozostałe ostrzeżenia z tabeli pochodzą z każdego renderowania. **Błąd** go zatrzymuje: szablon, który się nie kompiluje, na przykład z błędnie zapisanym polem odczytanym bez wartości domyślnej, pokazuje swój plik, wiersz i kolumnę, a w uruchomieniu powoduje niepowodzenie swojego wiersza.
 
 | Ostrzeżenie | Co oznacza |
 |---|---|
@@ -60,6 +60,10 @@ Ostrzeżenie nigdy nie zatrzymuje raportu. Edytor wymienia każde w sekcji **Pro
 | *barcode: ean13 cannot encode this value, an empty box was drawn* | Wartość `barcode` lub `qr`, której dany rodzaj nie przyjmuje, albo brak danych. Zobacz [tabelę kodów kreskowych biblioteki](/pl/reference/workflow-steps/reports/typst-templates/library-reference/#kody-kreskowe). |
 | *a chart drew an empty or non-numeric value as 0* | Wykres słupkowy lub kołowy otrzymał wartość, która nie jest liczbą. |
 | *a pie chart drew a negative value as 0* | Wycinek koła nie może być ujemny. |
+| *The chart is cut off by the page: it is 214 mm wide and the page has 110 mm. Reduce its width.* | `width` wykresu jest większe niż miejsce, w którym się znajduje, więc strona go obcina. Użyj udziału, takiego jak `100%`, lub krótszej długości. |
+| *The barcode's narrowest bar is 0.11 mm, under the 0.17 mm a 300 dpi printer can print. Make the barcode wider.* | Kod kreskowy 1D zbyt wąski, aby jego wartość wydrukowała się czysto. Zobacz [Dopasowanie do drukarki 300 dpi](/pl/reference/workflow-steps/reports/typst-templates/library-reference/#dopasowanie-do-drukarki-300-dpi). |
+| *logo.png is stretched: 300 x 150 pixels at 100 x 50 mm is 76 dpi, under the 150 a printer needs. Use a larger image or make it smaller.* | Obraz, który szablon rysuje z `width` lub `height` dającym mniej niż 150 pikseli na cal. Sprawdzane jest tylko wywołanie `img(..)` lub `image(..)` ze stałym rozmiarem w milimetrach, centymetrach, punktach lub calach. |
+| *No installed font has the Thai text (for example "ก"). It will print as blanks. Ask an administrator to install a font for it.* | Tekst w szablonie lub jego danych w piśmie, którego nie rysuje żadna czcionka renderera. Tekst łaciński nie jest sprawdzany. Zobacz [Czcionki](#czcionki). |
 | *_theme/theme.json: "paper" must be a paper size Typst knows, …, so the default is used* | Wartość motywu, której biblioteka nie może użyć. Zobacz [The Workspace Theme](/pl/reference/workflow-steps/reports/typst-templates/workspace-theme/). |
 | *unknown font family: …* | Własne ostrzeżenie Typst o czcionce, której renderer nie ma. Zobacz [Czcionki](#czcionki). |
 | *no PDF written: template not found: statement/main.typ* | Ścieżka szablonu kroku wskazuje plik, którego nie ma w repozytorium. Nic nie zapisano, a krok kończy się ostrzeżeniem. |

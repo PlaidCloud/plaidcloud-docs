@@ -38,7 +38,7 @@ Convert from the Analyze app, the REST API or an MCP-connected AI agent. The RES
 1. Open **Analyze** and choose **Tools → Import KNIME Workflow**.
 2. Under **Import Source and Target**, choose the **Target Project** and the **KNIME Archive (.knwf or .knar)** in a Document account. Select **Browse** to upload the archive from your computer.
 3. Under **Object Prefixes**, optionally set the **Workflow Prefix**, **Step Prefix** and **Table Prefix**. The table prefix defaults to the workflow's name.
-4. Under **Source Bindings (optional)**, optionally bind a reader to an existing table in the target project: select **Add**, then enter the **KNIME Reader** (its node id, such as `12:3`, its node name or its file name) and the **Table ID**. To bind connections, documents or tables in other projects, use the REST API or the MCP tool. See [Bind Sources](#bind-sources).
+4. Under **Source Bindings (optional)**, optionally point a reader at data that already exists instead of the copy in the archive: select **Add binding**, enter the reader (its node id, such as `12:3`, its node name or its file name) under *Node ID, name or file*, and choose what feeds it: **Table in this project**, **Table in another project**, **Document** or **Connection**, then pick the table, the document or the connection. A binding with a reader or a choice missing is marked, and **Import** asks you to finish or remove it. A document with nothing stored at its path still imports, with a note that the converter lists it under **Source files to upload**. See [Bind Sources](#bind-sources).
 5. Select **Import**.
 
 The window shows progress while it converts the archive, then the conversion report: step counts (**Steps**, **High confidence**, **Medium**, **Low** and **Not converted**), the nodes that could not be converted and the steps downstream of them, partial conversions, warnings, the source files to upload, and the nodes with no step. A conversion with nothing to review says so and the window closes on its own.
@@ -84,7 +84,7 @@ Use `source_bindings` to point a KNIME reader at data that already exists in Pla
 - `{"account": "<document account id>", "path": "/finance/budget.xlsx"}` for a document you can read. The reader imports it.
 - `{"connection": "<connection id>"}` for a database or REST connector node. The converted steps run on that connection.
 
-The Analyze app window binds readers to tables in the target project by table id. Bind connections, documents and tables in other projects through the REST API or the MCP tool.
+The Analyze app window's **Source Bindings (optional)** binds a reader to a table in the target project or in another project, to a document, or to a connection. The REST API and the MCP tool take the same bindings.
 
 ```json
 "source_bindings": {

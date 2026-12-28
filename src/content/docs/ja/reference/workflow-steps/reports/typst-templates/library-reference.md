@@ -104,7 +104,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ### 300 dpi のプリンター向けのサイズ設定
 
-300 dpi では、1 ドットは 0.085 mm で、バーがきれいに印刷されるのは、数ドット分の幅がある場合だけです。`width` にはクワイエットゾーンが含まれるため、値が長いほど、同じボックスの中で各バーが細くなります。そのため、値に合わせてボックスのサイズを決めてください。
+300 dpi では、1 ドットは 0.085 mm で、バーがきれいに印刷されるのは、数ドット分の幅がある場合だけです。`width` にはクワイエットゾーンが含まれるため、値が長いほど、同じボックスの中で各バーが細くなります。そのため、値に合わせてボックスのサイズを決めてください。最も細いバーが 0.17 mm 未満の 1D バーコードは、*Make the barcode wider.* と警告されます。
 
 - **Code 128**：*n* 文字の値には、約 11 × *n* + 35 モジュールが必要で、これに両側のクワイエットゾーンとして 10 ずつが加わります。各モジュールは、約 2 ドット分にあたる 0.19 mm 以上にしてください。*幅* ≥ 0.19 mm × (11 × *n* + 55): `PLAID-INV-2026-000123` の 21 文字では 55 mm、40 文字では 95 mm です。
 - **短いほど簡単です**：EAN-13、UPC-A、ITF-14 は短いため、38 mm から 60 mm できれいに印刷できます。ボックスをこれ以上広げられない場合は、値を短くするか、`datamatrix` を使用してください。
@@ -113,17 +113,17 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## グラフ
 
-グラフはライブラリが描画します。フォントはテンプレートのフォントで、`size`（8 pt）で表示され、どのグラフも同じデータ形式を使用します。`width` は長さまたはスペースに対する割合で、デフォルトは `100%` です。グラフが、配置されているスペースより高くなることはありません。場所に収まらないラベルは省略記号で終わり、凡例は名前に必要な行数だけ使用し、データが空の場合は `empty-label`（*No data*）が描画されます。数値ではない値は、折れ線グラフと散布図では除外され、警告されます。値がない場合（`none`）は、警告なしで除外されます。棒グラフと円グラフでは、どちらも 0 として描画され、警告されます。
+グラフはライブラリが描画します。フォントはテンプレートのフォントで、`size`（8 pt）で表示され、どのグラフも同じデータ形式を使用します。`width` は長さまたはスペースに対する割合で、デフォルトは `100%` です。グラフが、配置されているスペースより高くなることはなく、幅が超える場合はページで切り取られ、幅を示す警告が表示されます。場所に収まらないラベルは省略記号で終わり、凡例は名前に必要な行数だけ使用し、データが空の場合は `empty-label`（*No data*）が描画されます。数値ではない値は、折れ線グラフと散布図では除外され、警告されます。値がない場合（`none`）は、警告なしで除外されます。棒グラフと円グラフでは、どちらも 0 として描画され、警告されます。
 
 | 関数 | データ | 備考 |
 |---|---|---|
-| `bar-chart(categories: (), series: (), ..)` | `series` は `((name: "Sales", values: (..)), ..)` で、カテゴリごとに 1 つの値を持ちます。 | `stacked: false`、`horizontal: false`、`height: 170pt`、`colors: palette`、`value-labels: auto`、軸用の `format: fmt-compact`、値ラベル用の `label-format: fmt-compact`、`prefix: ""`、`legend: auto`、`empty-label: "No data"`。縦向きのグラフでは、`overlay: (name: "Margin", values: (..))` を指定すると、右側の第 2 軸に折れ線が追加され、その目盛りは `line-format` によってパーセントで書かれます。 |
+| `bar-chart(categories: (), series: (), ..)` | `series` は `((name: "Sales", values: (..)), ..)` で、カテゴリごとに 1 つの値を持ちます。 | `stacked: false`、`horizontal: false`、`height: 170pt`、`colors`（テーマの色。`palette` を参照）、`value-labels: auto`、軸用の `format: fmt-compact`、値ラベル用の `label-format: fmt-compact`、`prefix: ""`、`legend: auto`、`empty-label: "No data"`。縦向きのグラフでは、`overlay: (name: "Margin", values: (..))` を指定すると、右側の第 2 軸に折れ線が追加され、その目盛りは `line-format` によってパーセントで書かれます。 |
 | `line-chart(x: (), series: (), ..)` | `x` は数値または `YYYY-MM-DD` 形式のテキストで、`series` は `bar-chart` と同じです。 | `height: 170pt`、`colors`、`format`、`prefix`、`legend: auto`、`markers: auto`。 |
 | `pie-chart(labels: (), values: (), ..)` | ラベルごとに 1 つの値です。 | `donut: false`、`height: 150pt`、`colors`、`format: fmt-full`。負の値は 0 として描画されます。 |
 | `scatter-chart(series: (), ..)` | `series` は `((name: "A", points: ((x, y), ..)), ..)` です。 | `height: 170pt`、`colors`、`format`、`legend: auto`。 |
 | `sparkline(values, ..)` | 数値の配列で、テーブルのセルやテキストの 1 行に収まるほど小さく描画されます。 | `width: 60pt`、`height: 12pt`、`color`、`dot: true`、`bars: false`。 |
 | `fmt-compact(x, digits: 1)`、`fmt-full(x)` | 1 つの数値です。 | `48.2M`、`-2.5M`、`12.3K`、`1,200`、`48,200,000`。グラフが使用する書式です。`fmt-compact` は、10,000 以上で K、100 万以上で M、10 億以上で B を使い、それより小さい数はそのまま表記します。 |
-| `palette` | 8 色の配列です。 | `colors` のデフォルトです。独自の配列、または `(rgb(theme.primary), rgb(theme.accent))` を渡すこともできます。 |
+| `palette` | 8 色の固定色の配列です。 | グラフの `colors` のデフォルトは、テーマのプライマリとアクセント、続いて `palette` の最後の 6 色であるため、デフォルトは[ワークスペーステーマ](/ja/reference/workflow-steps/reports/typst-templates/workspace-theme/)に従います。`sparkline` はテーマのプライマリで描画します。渡した `colors`（`sparkline` では `color`）はそのまま使用されます。`palette` または独自の配列を渡してください。 |
 
 ```typ
 #bar-chart(

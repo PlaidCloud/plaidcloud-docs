@@ -5,7 +5,7 @@ sidebar:
   order: 6
 ---
 
-The workspace theme is one file, `_theme/theme.json`, in the reports repository. Every template that starts with `#show: themed` takes its header, footer, fonts, paper and margins from it, so a change reaches every such report on its next render. Every starter does this.
+The workspace theme is one file, `_theme/theme.json`, in the reports repository. Every template that starts with `#show: themed` takes its header, footer, fonts, paper and margins from it, so a change reaches every such report on its next render. Every starter does this except **Label** and **From this step's data**, which set their own page.
 
 Open it from the template editor with **Workspace theme**. The **Workspace report theme** window shows the fields on the left and a **Sample page** on the right. *Used by 4 templates. They pick up changes on their next render.* counts the template folders that hold a `main.typ`, `themed` or not. Under **Show with**, choose **Built-in sample** or one of the folders, as *statement (with no data)*, to see the theme on a template of yours.
 
@@ -17,6 +17,7 @@ Open it from the template editor with **Workspace theme**. The **Workspace repor
 | **Brand** | **Company name** | `company` | Empty. Shown at the right of the header. |
 | **Colours** | **Primary** | `primary` | `#1f4e79`. Headings and the company name. |
 | **Colours** | **Accent** | `accent` | `#c55a11`. For rules and highlights a template draws. |
+| **Colours** | **Chart colours** | None | Not a field: a row of eight swatches, a preview of the colors the library's charts use, one for each series. Series 1 and 2 follow **Primary** and **Accent** as you change them; series 3 to 8 are fixed. |
 | **Colours** | **Text** | `text` | `#222222`. Body text. |
 | **Type and page** | **Headings** | `heading_font` | DejaVu Sans |
 | **Type and page** | **Body** | `body_font` | DejaVu Sans |
@@ -25,6 +26,7 @@ Open it from the template editor with **Workspace theme**. The **Workspace repor
 | **Footer** | **Footer text** | `footer_text` | Empty. Shown at the left of the footer. |
 | **Footer** | **Page numbers** | `page_numbers` | On: *Page 2 of 3* at the right of the footer. |
 
+- A chart in a template draws its first series in **Primary** and its second in **Accent**, then six fixed colors, so a theme change recolors charts too. A chart that passes its own `colors` keeps them; see [Charts](/reference/workflow-steps/reports/typst-templates/library-reference/#charts).
 - **Upload logo** adds the image to `_theme` as a version at once and fills **Logo** with its name. *Save the theme to use it.*
 - **Edit theme.json directly** switches to the text of the file, for the keys with no field, and back. `page_label` and `page_of` have none: they are the words `Page` and `of` in *Page 2 of 3*, for a workspace that writes them in another language. The file opens as text when it isn't valid JSON, isn't an object, or has a value a field can't show.
 - **Discard** drops your edits. **Save theme** commits `theme.json` as one version.

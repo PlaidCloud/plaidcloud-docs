@@ -104,7 +104,7 @@ Używają ich szablony startowe. `break-long-words`, `break-long-word`, `ellipsi
 
 ### Dopasowanie do drukarki 300 dpi
 
-Przy 300 dpi jeden punkt to 0,085 mm, a kreska drukuje się czysto tylko wtedy, gdy ma kilka punktów szerokości. Ponieważ `width` obejmuje strefę ciszy, dłuższa wartość zwęża każdą kreskę w tym samym obszarze, więc dobierz obszar do wartości:
+Przy 300 dpi jeden punkt to 0,085 mm, a kreska drukuje się czysto tylko wtedy, gdy ma kilka punktów szerokości. Ponieważ `width` obejmuje strefę ciszy, dłuższa wartość zwęża każdą kreskę w tym samym obszarze, więc dobierz obszar do wartości. Kod kreskowy 1D, którego najwęższa kreska ma poniżej 0,17 mm, ostrzega *Make the barcode wider.*:
 
 - **Code 128.** Wartość o *n* znakach zajmuje około 11 × *n* + 35 modułów, plus po 10 z każdej strony na strefę ciszy. Utrzymuj każdy moduł na poziomie co najmniej 0,19 mm, czyli około dwóch punktów. *Szerokość* ≥ 0,19 mm × (11 × *n* + 55): 55 mm dla 21 znaków `PLAID-INV-2026-000123` i 95 mm dla 40.
 - **Krótsze jest łatwiejsze.** EAN-13, UPC-A i ITF-14 są na tyle krótkie, że drukują się czysto przy 38 do 60 mm. Gdy obszaru nie można poszerzyć, skróć wartość lub użyj `datamatrix`.
@@ -113,17 +113,17 @@ Przy 300 dpi jeden punkt to 0,085 mm, a kreska drukuje się czysto tylko wtedy, 
 
 ## Wykresy
 
-Wykresy rysuje biblioteka, czcionką szablonu w rozmiarze `size` (8 pt) i z tym samym kształtem danych dla każdego. `width` to długość lub część dostępnego miejsca, domyślnie `100%`, a wykres nigdy nie jest wyższy niż miejsce, w którym się znajduje. Etykieta zbyt długa jak na swoje miejsce kończy się wielokropkiem, legenda zajmuje tyle wierszy, ile potrzebują jej nazwy, a puste dane rysują `empty-label`, *No data*. Wartość, która nie jest liczbą, jest pomijana w wykresie liniowym lub punktowym, z ostrzeżeniem; brakująca wartość (`none`) jest pomijana bez ostrzeżenia. W wykresie słupkowym lub kołowym obie są rysowane jako 0, z ostrzeżeniem.
+Wykresy rysuje biblioteka, czcionką szablonu w rozmiarze `size` (8 pt) i z tym samym kształtem danych dla każdego. `width` to długość lub część dostępnego miejsca, domyślnie `100%`. Wykres nigdy nie jest wyższy niż miejsce, w którym się znajduje, a szerszy od niego jest obcinany przez stronę, z ostrzeżeniem podającym szerokości. Etykieta zbyt długa jak na swoje miejsce kończy się wielokropkiem, legenda zajmuje tyle wierszy, ile potrzebują jej nazwy, a puste dane rysują `empty-label`, *No data*. Wartość, która nie jest liczbą, jest pomijana w wykresie liniowym lub punktowym, z ostrzeżeniem; brakująca wartość (`none`) jest pomijana bez ostrzeżenia. W wykresie słupkowym lub kołowym obie są rysowane jako 0, z ostrzeżeniem.
 
 | Funkcja | Dane | Uwagi |
 |---|---|---|
-| `bar-chart(categories: (), series: (), ..)` | `series` to `((name: "Sales", values: (..)), ..)`, po jednej wartości na kategorię. | `stacked: false`, `horizontal: false`, `height: 170pt`, `colors: palette`, `value-labels: auto`, `format: fmt-compact` dla osi, `label-format: fmt-compact` dla etykiet wartości, `prefix: ""`, `legend: auto`, `empty-label: "No data"`. W wykresie pionowym `overlay: (name: "Margin", values: (..))` dodaje linię na drugiej osi po prawej, której podziałki `line-format` zapisuje jako procenty. |
+| `bar-chart(categories: (), series: (), ..)` | `series` to `((name: "Sales", values: (..)), ..)`, po jednej wartości na kategorię. | `stacked: false`, `horizontal: false`, `height: 170pt`, `colors` (kolory motywu, zobacz `palette`), `value-labels: auto`, `format: fmt-compact` dla osi, `label-format: fmt-compact` dla etykiet wartości, `prefix: ""`, `legend: auto`, `empty-label: "No data"`. W wykresie pionowym `overlay: (name: "Margin", values: (..))` dodaje linię na drugiej osi po prawej, której podziałki `line-format` zapisuje jako procenty. |
 | `line-chart(x: (), series: (), ..)` | `x` to liczby lub tekst `YYYY-MM-DD`; `series` jak w `bar-chart`. | `height: 170pt`, `colors`, `format`, `prefix`, `legend: auto`, `markers: auto`. |
 | `pie-chart(labels: (), values: (), ..)` | Jedna wartość na każdą etykietę. | `donut: false`, `height: 150pt`, `colors`, `format: fmt-full`. Wartość ujemna jest rysowana jako 0. |
 | `scatter-chart(series: (), ..)` | `series` to `((name: "A", points: ((x, y), ..)), ..)`. | `height: 170pt`, `colors`, `format`, `legend: auto`. |
 | `sparkline(values, ..)` | Tablica liczb, na tyle mała, by zmieścić się w komórce tabeli lub wierszu tekstu. | `width: 60pt`, `height: 12pt`, `color`, `dot: true`, `bars: false`. |
 | `fmt-compact(x, digits: 1)`, `fmt-full(x)` | Jedna liczba. | `48.2M`, `-2.5M`, `12.3K`, `1,200` i `48,200,000`: formaty używane przez wykresy. `fmt-compact` zapisuje K od 10 000, M od miliona i B od miliarda, a mniejszą liczbę w całości. |
-| `palette` | Tablica ośmiu kolorów. | Domyślne `colors`. Przekaż własną tablicę lub `(rgb(theme.primary), rgb(theme.accent))`. |
+| `palette` | Tablica ośmiu stałych kolorów. | Domyślne `colors` wykresu to kolory podstawowy i akcentowy motywu, a następnie ostatnie sześć z `palette`, więc domyślne kolory podążają za [motywem obszaru roboczego](/pl/reference/workflow-steps/reports/typst-templates/workspace-theme/); `sparkline` rysuje kolorem podstawowym motywu. Przekazane `colors` (`color` dla `sparkline`) są używane bez zmian: przekaż `palette` lub własną tablicę. |
 
 ```typ
 #bar-chart(

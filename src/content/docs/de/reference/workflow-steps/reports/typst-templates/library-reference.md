@@ -104,7 +104,7 @@ Die Starter verwenden diese. `break-long-words`, `break-long-word`, `ellipsized`
 
 ### Bemessung für einen 300-dpi-Drucker
 
-Bei 300 dpi ist ein Punkt 0,085 mm groß, und ein Balken druckt nur dann sauber, wenn er mehrere Punkte breit ist. Da `width` die Ruhezone einschließt, macht ein längerer Wert jeden Balken im selben Feld schmaler, bemessen Sie das Feld also nach dem Wert:
+Bei 300 dpi ist ein Punkt 0,085 mm groß, und ein Balken druckt nur dann sauber, wenn er mehrere Punkte breit ist. Da `width` die Ruhezone einschließt, macht ein längerer Wert jeden Balken im selben Feld schmaler, bemessen Sie das Feld also nach dem Wert. Ein 1D-Barcode, dessen schmalster Balken unter 0,17 mm liegt, warnt mit *Make the barcode wider.*:
 
 - **Code 128.** Ein Wert aus *n* Zeichen braucht etwa 11 × *n* + 35 Module, plus 10 auf jeder Seite für die Ruhezone. Halten Sie jedes Modul mindestens 0,19 mm breit, etwa zwei Punkte. *Breite* ≥ 0,19 mm × (11 × *n* + 55): 55 mm für die 21 Zeichen von `PLAID-INV-2026-000123` und 95 mm für 40.
 - **Kürzer ist einfacher.** EAN-13, UPC-A und ITF-14 sind kurz genug, um bei 38 bis 60 mm sauber zu drucken. Kann das Feld nicht breiter sein, kürzen Sie den Wert oder verwenden Sie `datamatrix`.
@@ -113,17 +113,17 @@ Bei 300 dpi ist ein Punkt 0,085 mm groß, und ein Balken druckt nur dann sauber,
 
 ## Diagramme
 
-Die Diagramme werden von der Bibliothek gezeichnet, in der Schriftart der Vorlage mit `size` (8 pt) und derselben Datenform für jedes. `width` ist eine Länge oder ein Anteil des Platzes, standardmäßig `100%`, und ein Diagramm ist nie höher als der Platz, in dem es steht. Eine Beschriftung, die für ihren Platz zu lang ist, endet mit einer Ellipse, eine Legende nimmt so viele Zeilen, wie ihre Namen brauchen, und leere Daten zeichnen das `empty-label`, *No data*. Ein Wert, der keine Zahl ist, wird in einem Linien- oder Streudiagramm mit einer Warnung weggelassen; ein fehlender Wert (`none`) wird ohne Warnung weggelassen. In einem Balken- oder Kreisdiagramm wird beides als 0 gezeichnet, mit einer Warnung.
+Die Diagramme werden von der Bibliothek gezeichnet, in der Schriftart der Vorlage mit `size` (8 pt) und derselben Datenform für jedes. `width` ist eine Länge oder ein Anteil des Platzes, standardmäßig `100%`. Ein Diagramm ist nie höher als der Platz, in dem es steht, und eines, das breiter ist, wird von der Seite abgeschnitten, mit einer Warnung, die die Breiten nennt. Eine Beschriftung, die für ihren Platz zu lang ist, endet mit einer Ellipse, eine Legende nimmt so viele Zeilen, wie ihre Namen brauchen, und leere Daten zeichnen das `empty-label`, *No data*. Ein Wert, der keine Zahl ist, wird in einem Linien- oder Streudiagramm mit einer Warnung weggelassen; ein fehlender Wert (`none`) wird ohne Warnung weggelassen. In einem Balken- oder Kreisdiagramm wird beides als 0 gezeichnet, mit einer Warnung.
 
 | Funktion | Daten | Hinweise |
 |---|---|---|
-| `bar-chart(categories: (), series: (), ..)` | `series` ist `((name: "Sales", values: (..)), ..)`, ein Wert für jede Kategorie. | `stacked: false`, `horizontal: false`, `height: 170pt`, `colors: palette`, `value-labels: auto`, `format: fmt-compact` für die Achse, `label-format: fmt-compact` für die Wertbeschriftungen, `prefix: ""`, `legend: auto`, `empty-label: "No data"`. In einem vertikalen Diagramm fügt `overlay: (name: "Margin", values: (..))` eine Linie auf einer zweiten Achse rechts hinzu, deren Teilstriche `line-format` als Prozentwerte schreibt. |
+| `bar-chart(categories: (), series: (), ..)` | `series` ist `((name: "Sales", values: (..)), ..)`, ein Wert für jede Kategorie. | `stacked: false`, `horizontal: false`, `height: 170pt`, `colors` (die Farben des Designs, siehe `palette`), `value-labels: auto`, `format: fmt-compact` für die Achse, `label-format: fmt-compact` für die Wertbeschriftungen, `prefix: ""`, `legend: auto`, `empty-label: "No data"`. In einem vertikalen Diagramm fügt `overlay: (name: "Margin", values: (..))` eine Linie auf einer zweiten Achse rechts hinzu, deren Teilstriche `line-format` als Prozentwerte schreibt. |
 | `line-chart(x: (), series: (), ..)` | `x` sind Zahlen oder Text im Format `YYYY-MM-DD`; `series` wie bei `bar-chart`. | `height: 170pt`, `colors`, `format`, `prefix`, `legend: auto`, `markers: auto`. |
 | `pie-chart(labels: (), values: (), ..)` | Ein Wert für jede Beschriftung. | `donut: false`, `height: 150pt`, `colors`, `format: fmt-full`. Ein negativer Wert wird als 0 gezeichnet. |
 | `scatter-chart(series: (), ..)` | `series` ist `((name: "A", points: ((x, y), ..)), ..)`. | `height: 170pt`, `colors`, `format`, `legend: auto`. |
 | `sparkline(values, ..)` | Ein Array von Zahlen, klein genug für eine Tabellenzelle oder eine Textzeile. | `width: 60pt`, `height: 12pt`, `color`, `dot: true`, `bars: false`. |
 | `fmt-compact(x, digits: 1)`, `fmt-full(x)` | Eine Zahl. | `48.2M`, `-2.5M`, `12.3K`, `1,200` und `48,200,000`: die Formate, die die Diagramme verwenden. `fmt-compact` schreibt K ab 10.000, M ab einer Million und B ab einer Milliarde, eine kleinere Zahl ungekürzt. |
-| `palette` | Ein Array aus acht Farben. | Die Standardfarben für `colors`. Übergeben Sie ein eigenes Array oder `(rgb(theme.primary), rgb(theme.accent))`. |
+| `palette` | Ein Array aus acht festen Farben. | Die Standardfarben `colors` eines Diagramms sind die Primär- und die Akzentfarbe des Designs, dann die letzten sechs von `palette`, sodass der Standard dem [Design des Workspace](/de/reference/workflow-steps/reports/typst-templates/workspace-theme/) folgt; `sparkline` zeichnet in der Primärfarbe des Designs. Ein von Ihnen übergebenes `colors` (`color` bei `sparkline`) wird unverändert verwendet: Übergeben Sie `palette` oder ein eigenes Array. |
 
 ```typ
 #bar-chart(

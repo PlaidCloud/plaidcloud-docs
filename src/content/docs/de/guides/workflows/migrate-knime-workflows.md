@@ -39,7 +39,7 @@ Konvertieren Sie über die Analyze-App, die REST-API oder einen per MCP verbunde
 1. Öffnen Sie **Analyze** und wählen Sie **Tools → KNIME-Workflow importieren**.
 2. Wählen Sie unter **Importquelle und -ziel** das **Zielprojekt** und das **KNIME-Archiv (.knwf oder .knar)** in einem Dokumentenkonto aus. Wählen Sie **Durchsuchen**, um das Archiv von Ihrem Computer hochzuladen.
 3. Legen Sie unter **Objektpräfixe** optional das **Workflow-Präfix**, das **Schrittpräfix** und das **Tabellenpräfix** fest. Das Tabellenpräfix ist standardmäßig der Name des Workflows.
-4. Binden Sie unter **Quellbindungen (optional)** optional einen Reader an eine vorhandene Tabelle im Zielprojekt: Wählen Sie **Hinzufügen** und geben Sie dann den **KNIME-Reader** (seine Knoten-ID, etwa `12:3`, seinen Knotennamen oder seinen Dateinamen) und die **Tabellen-ID** ein. Um Verbindungen, Dokumente oder Tabellen in anderen Projekten zu binden, verwenden Sie die REST-API oder das MCP-Tool. Siehe [Quellen binden](#quellen-binden).
+4. Binden Sie unter **Quellbindungen (optional)** optional einen Reader auf Daten, die bereits existieren, statt auf die Kopie im Archiv: Wählen Sie **Zuordnung hinzufügen**, geben Sie den Reader (seine Knoten-ID, etwa `12:3`, seinen Knotennamen oder seinen Dateinamen) unter *Knoten-ID, Name oder Datei* ein und wählen Sie, was ihn speist: **Tabelle in diesem Projekt**, **Tabelle in einem anderen Projekt**, **Dokument** oder **Verbindung**, und wählen Sie dann die Tabelle, das Dokument oder die Verbindung aus. Eine Bindung, bei der ein Reader oder eine Auswahl fehlt, wird markiert, und **Importieren** fordert Sie auf, sie zu vervollständigen oder zu entfernen. Ein Dokument, unter dessen Pfad nichts gespeichert ist, wird trotzdem importiert, mit einem Hinweis, dass der Konverter es unter **Hochzuladende Quelldateien** auflistet. Siehe [Quellen binden](#quellen-binden).
 5. Wählen Sie **Importieren**.
 
 Das Fenster zeigt den Fortschritt, während es das Archiv konvertiert, und danach den Konvertierungsbericht: Schrittanzahlen (**Schritte**, **Hohe Konfidenz**, **Mittel**, **Niedrig** und **Nicht konvertiert**), die Knoten, die nicht konvertiert werden konnten, und die ihnen nachgelagerten Schritte, teilweise Konvertierungen, Warnungen, die hochzuladenden Quelldateien und die Knoten ohne Schritt. Wenn bei einer Konvertierung nichts zu prüfen ist, wird dies angezeigt, und das Fenster schließt sich von selbst.
@@ -85,7 +85,7 @@ Verwenden Sie `source_bindings`, um einen KNIME-Reader auf Daten zu richten, die
 - `{"account": "<document account id>", "path": "/finance/budget.xlsx"}` für ein Dokument, auf das Sie lesend zugreifen können. Der Reader importiert es.
 - `{"connection": "<connection id>"}` für einen Datenbank- oder REST-Connector-Knoten. Die konvertierten Schritte werden über diese Verbindung ausgeführt.
 
-Das Fenster der Analyze-App bindet Reader per Tabellen-ID an Tabellen im Zielprojekt. Binden Sie Verbindungen, Dokumente und Tabellen in anderen Projekten über die REST-API oder das MCP-Tool.
+Die **Quellbindungen (optional)** im Fenster der Analyze-App binden einen Reader an eine Tabelle im Zielprojekt oder in einem anderen Projekt, an ein Dokument oder an eine Verbindung. Die REST-API und das MCP-Tool nehmen dieselben Bindungen entgegen.
 
 ```json
 "source_bindings": {

@@ -15,6 +15,17 @@ From the variables table you can view the variables, the current values, and edi
 
 A workflow variable with the same name as a project variable overrides it: the workflow's runs use the workflow variable's value. On the workflow's **Variables** tab, an exclamation-mark icon marks each such variable, and its tooltip, like the tooltip of the icon's column header, reads *Overrides the project variable of the same name*. If you can't read the project's variables, the tab lists the workflow's variables without the icons.
 
+## Variables on the Workflow Canvas
+
+On the workflow canvas, the **Variables** toolbar button, which shows the number of variables as **Variables** followed by the count, opens a **Variables** panel along the bottom of the canvas. It lists the project's and the workflow's variables together, by name, with a **Status**, **Scope** (**Project** or **Workflow**) and **Value** column. A project variable that the workflow overrides shows **Overridden** in **Status**. Type in **Filter variables** to narrow the list by name or value, and use the panel's refresh and close buttons to reload or dismiss it.
+
+- **Add variable** opens a row where you pick the **Workflow** or **Project** scope, type a name (letters, numbers and underscores only) and a value, and choose **Save**. A name that already exists in that scope is refused.
+- The pencil on a row edits its value; the name and scope stay as they are. The minus icon deletes the variable after a confirmation. A third icon copies the variable's name.
+- Adding, editing and deleting a project variable needs write access to the project, and a workflow variable needs write access to the workflow. They are unavailable while the workflow is locked.
+- Without permission to read the project's variables, the panel lists only the workflow's and says so.
+
+The panel shows the saved definitions only. Values set while a run is going, built-in variables such as `{date}` and `{project}`, and `trigger_` variables are not listed.
+
 ## Built-in Variables
 
 Step settings and expressions can use these built-in variables without defining them:

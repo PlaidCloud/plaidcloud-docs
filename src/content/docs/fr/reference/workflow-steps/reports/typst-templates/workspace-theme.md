@@ -6,7 +6,7 @@ sidebar:
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/reports/typst-templates/workspace-theme.md
 ---
 
-Le thème de l'espace de travail est un seul fichier, `_theme/theme.json`, dans le dépôt des rapports. Tout modèle qui commence par `#show: themed` en tire son en-tête, son pied de page, ses polices, son papier et ses marges : une modification atteint donc chacun de ces rapports à son prochain rendu. Chaque modèle de départ procède ainsi.
+Le thème de l'espace de travail est un seul fichier, `_theme/theme.json`, dans le dépôt des rapports. Tout modèle qui commence par `#show: themed` en tire son en-tête, son pied de page, ses polices, son papier et ses marges : une modification atteint donc chacun de ces rapports à son prochain rendu. Chaque modèle de départ procède ainsi, sauf **Libellé** et **À partir des données de cette étape**, qui définissent leur propre page.
 
 Ouvrez-le depuis l'éditeur de modèles avec **Thème de l'espace de travail**. La fenêtre **Thème de rapport de l'espace de travail** affiche les champs à gauche et une **Page d'exemple** à droite. *Used by 4 templates. They pick up changes on their next render.* compte les dossiers de modèle qui contiennent un `main.typ`, `themed` ou non. Sous **Afficher avec**, choisissez **Exemple intégré** ou l'un des dossiers, sous la forme *statement (with no data)*, pour voir le thème sur l'un de vos modèles.
 
@@ -18,6 +18,7 @@ Ouvrez-le depuis l'éditeur de modèles avec **Thème de l'espace de travail**. 
 | **Marque** | **Nom de l'entreprise** | `company` | Vide. Affiché à droite de l'en-tête. |
 | **Couleurs** | **Principale** | `primary` | `#1f4e79`. Les titres et le nom de l'entreprise. |
 | **Couleurs** | **Accent** | `accent` | `#c55a11`. Pour les filets et les mises en valeur qu'un modèle dessine. |
+| **Couleurs** | **Couleurs du graphique** | Aucun | Pas un champ : une rangée de huit échantillons, un aperçu des couleurs qu'utilisent les graphiques de la bibliothèque, une pour chaque série. Les séries 1 et 2 suivent **Principale** et **Accent** quand vous les modifiez ; les séries 3 à 8 sont fixes. |
 | **Couleurs** | **Texte** | `text` | `#222222`. Le corps du texte. |
 | **Police et page** | **Titres** | `heading_font` | DejaVu Sans |
 | **Police et page** | **Corps** | `body_font` | DejaVu Sans |
@@ -26,6 +27,7 @@ Ouvrez-le depuis l'éditeur de modèles avec **Thème de l'espace de travail**. 
 | **Pied de page** | **Texte du pied de page** | `footer_text` | Vide. Affiché à gauche du pied de page. |
 | **Pied de page** | **Numéros de page** | `page_numbers` | Activé : *Page 2 of 3* à droite du pied de page. |
 
+- Un graphique d'un modèle dessine sa première série avec **Principale** et sa deuxième avec **Accent**, puis six couleurs fixes : une modification du thème recolore donc aussi les graphiques. Un graphique qui transmet ses propres `colors` les conserve ; voir [Graphiques](/fr/reference/workflow-steps/reports/typst-templates/library-reference/#graphiques).
 - **Téléverser un logo** ajoute l'image à `_theme` sous forme de version immédiate et renseigne **Logo** avec son nom. *Save the theme to use it.*
 - **Modifier theme.json directement** bascule vers le texte du fichier, pour les clés qui n'ont pas de champ, et inversement. `page_label` et `page_of` n'en ont pas : ce sont les mots `Page` et `of` de *Page 2 of 3*, pour un espace de travail qui les écrit dans une autre langue. Le fichier s'ouvre en texte lorsqu'il n'est pas du JSON valide, n'est pas un objet ou contient une valeur qu'un champ ne peut pas afficher.
 - **Ignorer** abandonne vos modifications. **Enregistrer le thème** valide `theme.json` en une seule version.

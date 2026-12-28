@@ -70,6 +70,30 @@ PlaidCloud 提供 `Publish` 流程，以减少构建仪表板或在 PlaidXL 中�
 
 评审本身不会更改任何内容。在 Snowflake、Databricks 和 Databend 上，评审可以推荐聚类键，在 Snowflake 和 Databricks 上，您可以通过 REST 应用该推荐。先调用 `GET /rest/v1/analyze/published-table-optimization/apply-preview`，再将 `expected_control_version`、`expected_publication_generation` 和 `expected_recommendation_fingerprint` 设为其返回的 `control_version`、`publication_generation` 和 `recommendation_fingerprint`，调用 `POST /rest/v1/analyze/published-table-optimization/apply`。`dry_run` 为 true（默认值）的请求只做预览；`dry_run` 为 false 时才会设置该键，方式与[设置聚类键](/zh-cn/guides/projects/managing-tables-and-views/#设置聚类键)中相同。仅当表的策略为自动且没有手动覆盖、项目未锁定，并且您拥有 `analyze.table.read`、`analyze.table.write` 和 `analyze.published_table_optimization.write` 时才会应用。在 Snowflake 上，应用该键会启用或恢复自动聚类，这会消耗额度。在 Databricks 上，该键适用于新的写入和下一次 `OPTIMIZE`，而预测性优化仅在已启用的地方运行它。对于任何其他引擎或推荐类型，评审会说明为何不予应用，您可通过常规流程规划任何更改。计划在将来的版本中自动应用更多类型的优化。
 
+### 选择表的优化策略
+
+您也可以从项目的**表**选项卡打开评审：右键单击已发布的表，然后选择**优化…**。该菜单项仅对已发布的表显示，并且只有在您能读取表时才会出现。**表优化**窗口会显示该表的**状态**、**策略**、**依据**和任何**建议**。
+
+**策略**说明 PlaidCloud 可以为这个表做什么。已发布的表默认为**自动**。
+
+| 策略 | 功能 |
+|---|---|
+| **自动** | 监控表的查询方式，并在有安全的改进可用时进行改进。目前它只监控并给出建议；PlaidCloud 唯一会应用的更改是上述聚类键，且仅在您应用时才会生效。 |
+| **仅观察** | 监控并给出建议，绝不更改表。 |
+| **关闭** | 停止监控该表，也不给出任何建议。 |
+
+**状态**显示以下之一：**正在从使用中学习**、**运行高效**、**优化已排期**、**正在优化**、**已优化**、**可见性受限**、**需要关注**或**优化已关闭**，每一项都附有一句话说明其含义。**可见性受限**表示数据仓库没有向 PlaidCloud 共享其查询历史记录，因此评审只能从仪表板筛选器中学习。
+
+更改策略需要表优化的写入权限，并且项目不能被锁定。没有该权限时，各选项会变暗，窗口会提示向管理员申请。选择某个策略会立即保存，并显示**策略已保存。** 除**自动**之外的策略都属于手动选择：窗口会说明该策略是何时从**自动**更改而来，并提供**重置为自动**。切换到**自动**或**仅观察**会将状态重置为**正在从使用中学习**。
+
+通过 REST，对 `PUT /rest/v1/analyze/published-table-optimization/policy` 传入 `project_id`、`table_id`，并将 `policy` 设为 `automatic`、`observe_only` 或 `off`，可执行同样的操作；`GET /rest/v1/analyze/published-table-optimization/status` 会返回策略和状态。更改策略需要 `analyze.published_table_optimization.write`；读取需要 `analyze.table.read`。
+
+#### 通过 AI 助手或 MCP
+
+`table_optimization_status` 以一句话返回已发布表的策略和状态，例如它采用的是哪种策略，以及是否正在从使用中学习。`table_optimization_policy_set` 用于更改策略，需要 `analyze.published_table_optimization.write`。不带 `confirm` 调用时，它不会更改任何内容，而是返回一个问题：*将*该表*切换到*该策略，并提供切换或取消两个选项；成员同意后，再以 `confirm` 为 true 调用一次。已经采用该策略的表保持不变。
+
+在 Weave 中，请求更改表的优化会显示一张审批卡片**切换表优化**，其中列出**表**和**策略**，策略显示为从当前策略*到*新策略，并附有一行说明新策略的作用。在您批准之前不会有任何更改。更改以您自己的访问权限进行，如果项目被锁定，则不会应用，也不会有任何更改。
+
 指导内容取决于数据平台以及该已发布表可用的当前活动。如果 PlaidCloud 无法做出安全的评估，评审会说明这一限制，而不会把建议当作确定的结论。
 
 ## 取消发布

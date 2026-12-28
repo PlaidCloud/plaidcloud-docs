@@ -49,7 +49,7 @@ Typst se replie caractère par caractère. Utilisez `"Noto Sans CJK JP"`, `"KR"`
 
 ## Avertissements
 
-Un avertissement n'arrête jamais le rapport. L'éditeur liste chacun sous **Problèmes et avertissements** comme **Avertissement**, et une étape se termine avec eux. Une **Erreur** l'arrête : un modèle qui ne compile pas, comme un champ mal orthographié lu sans valeur par défaut, affiche son fichier, sa ligne et sa colonne, et fait échouer sa ligne dans une exécution.
+Un avertissement n'arrête jamais le rapport. L'éditeur liste chacun sous **Problèmes et avertissements** comme **Avertissement**, et une étape se termine avec eux. Les contrôles des images et des polices ne s'exécutent que dans l'éditeur, dans l'aperçu, **Rendu de test** et **M'envoyer un test** : corrigez-les donc avant l'exécution de l'étape ; les autres avertissements du tableau proviennent de chaque rendu. Une **Erreur** l'arrête : un modèle qui ne compile pas, comme un champ mal orthographié lu sans valeur par défaut, affiche son fichier, sa ligne et sa colonne, et fait échouer sa ligne dans une exécution.
 
 | Avertissement | Signification |
 |---|---|
@@ -60,6 +60,10 @@ Un avertissement n'arrête jamais le rapport. L'éditeur liste chacun sous **Pro
 | *barcode: ean13 cannot encode this value, an empty box was drawn* | Une valeur de `barcode` ou de `qr` que ce type refuse, ou une valeur sans donnée. Voir [le tableau des codes-barres de la bibliothèque](/fr/reference/workflow-steps/reports/typst-templates/library-reference/#codes-barres). |
 | *a chart drew an empty or non-numeric value as 0* | Un histogramme ou un graphique en secteurs a reçu une valeur qui n'est pas un nombre. |
 | *a pie chart drew a negative value as 0* | Un secteur ne peut pas être négatif. |
+| *The chart is cut off by the page: it is 214 mm wide and the page has 110 mm. Reduce its width.* | La `width` d'un graphique dépasse la place dont il dispose : la page le coupe donc. Utilisez une part comme `100%`, ou une longueur plus courte. |
+| *The barcode's narrowest bar is 0.11 mm, under the 0.17 mm a 300 dpi printer can print. Make the barcode wider.* | Un code-barres 1D trop étroit pour que sa valeur s'imprime proprement. Voir [Dimensionner pour une imprimante 300 dpi](/fr/reference/workflow-steps/reports/typst-templates/library-reference/#dimensionner-pour-une-imprimante-300-dpi). |
+| *logo.png is stretched: 300 x 150 pixels at 100 x 50 mm is 76 dpi, under the 150 a printer needs. Use a larger image or make it smaller.* | Une image que le modèle dessine avec une `width` ou une `height` qui la laisse sous 150 pixels par pouce. Seul un appel `img(..)` ou `image(..)` de taille fixe en millimètres, centimètres, points ou pouces est contrôlé. |
+| *No installed font has the Thai text (for example "ก"). It will print as blanks. Ask an administrator to install a font for it.* | Du texte du modèle ou de ses données dans une écriture qu'aucune des polices du moteur de rendu ne dessine. Le texte latin n'est pas contrôlé. Voir [Polices](#polices). |
 | *_theme/theme.json: "paper" must be a paper size Typst knows, …, so the default is used* | Une valeur de thème que la bibliothèque ne peut pas utiliser. Voir [The Workspace Theme](/fr/reference/workflow-steps/reports/typst-templates/workspace-theme/). |
 | *unknown font family: …* | L'avertissement propre à Typst pour une police dont le moteur de rendu ne dispose pas. Voir [Polices](#polices). |
 | *no PDF written: template not found: statement/main.typ* | Le chemin de modèle de l'étape nomme un fichier qui n'est pas dans le dépôt. Rien n'a été écrit, et l'étape se termine avec un avertissement. |

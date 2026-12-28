@@ -13,6 +13,10 @@ Re-encodes a text file from one character encoding to another. Useful when sourc
 
 When the source file isn't UTF-8, its encoding is worked out from the file's content. A file that is plain ASCII apart from a few Windows characters — dashes, curly quotes or accented letters, no more than two side by side and under 1% of the text around the first of them — is read as Windows-1252, wherever in the file they are. A very short or highly repetitive file gives too little to go on and can be read wrongly, so check the converted output of a file like that.
 
+**Source encoding** defaults to **Detect automatically**. When you know the file's encoding, choose it instead (UTF-8, UTF-16, a Windows, ISO-8859 or KOI8-R code page, or an East Asian encoding such as Shift_JIS, GBK, Big5 or EUC-KR) and the whole file is read as that, without detection. A file with bytes that aren't valid in the chosen encoding fails the step, naming the file, the encoding and the position of the byte.
+
+**Target encoding** is **ASCII (accents removed)**, **UTF-8** or **UTF-16**. For UTF-16, **Byte order** sets **Little-endian** or **Big-endian**. For UTF-8 and UTF-16, tick **Write a byte-order mark first** to start the file with a byte-order mark.
+
 A character the target encoding can't hold fails the step by default. Select **Replace characters the target encoding cannot hold with ?** to write a `?` in its place instead, as a Java writer does, and the step finishes.
 
 A compressed file is expanded first, and each file in it is converted. For a folder, each file is written into the destination under its own name. Tick **Keep Subfolders** to write a file from a subfolder into the matching subfolder of the destination instead; the contents of a compressed file then go into the subfolder the compressed file was in. Files already in the folder the results go to are left out when that folder is inside the input folder. If two files would be written to the same place, the step fails before writing the second, rather than letting it replace the first, and says whether ticking **Keep Subfolders** would keep them apart.

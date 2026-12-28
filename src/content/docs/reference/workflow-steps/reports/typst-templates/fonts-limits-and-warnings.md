@@ -48,7 +48,7 @@ Typst falls back one character at a time. Use `"Noto Sans CJK JP"`, `"KR"` or `"
 
 ## Warnings
 
-A warning never stops the report. The editor lists each under **Problems and warnings** as a **Warning**, and a step finishes with them. An **Error** does stop it: a template that doesn't compile, such as a misspelled field read without a default, shows its file, line and column, and fails its row in a run.
+A warning never stops the report. The editor lists each under **Problems and warnings** as a **Warning**, and a step finishes with them. The image and font checks run only in the editor, in the preview, **Test render** and **Send me a test**, so fix them before the step runs; the other warnings in the table come from every render. An **Error** does stop it: a template that doesn't compile, such as a misspelled field read without a default, shows its file, line and column, and fails its row in a run.
 
 | Warning | What it means |
 |---|---|
@@ -59,6 +59,10 @@ A warning never stops the report. The editor lists each under **Problems and war
 | *barcode: ean13 cannot encode this value, an empty box was drawn* | A `barcode` or `qr` value the kind refuses, or one with no data. See [the library's barcode table](/reference/workflow-steps/reports/typst-templates/library-reference/#barcodes). |
 | *a chart drew an empty or non-numeric value as 0* | A bar or pie chart got a value that isn't a number. |
 | *a pie chart drew a negative value as 0* | A pie slice can't be negative. |
+| *The chart is cut off by the page: it is 214 mm wide and the page has 110 mm. Reduce its width.* | A chart's `width` is more than the room it is in, so the page cuts it off. Use a share such as `100%`, or a shorter length. |
+| *The barcode's narrowest bar is 0.11 mm, under the 0.17 mm a 300 dpi printer can print. Make the barcode wider.* | A 1D barcode too narrow for its value to print cleanly. See [Sizing for a 300 DPI Printer](/reference/workflow-steps/reports/typst-templates/library-reference/#sizing-for-a-300-dpi-printer). |
+| *logo.png is stretched: 300 x 150 pixels at 100 x 50 mm is 76 dpi, under the 150 a printer needs. Use a larger image or make it smaller.* | An image the template draws at a `width` or `height` that leaves it under 150 pixels to the inch. Only an `img(..)` or `image(..)` call with a fixed size in millimeters, centimeters, points or inches is checked. |
+| *No installed font has the Thai text (for example "ก"). It will print as blanks. Ask an administrator to install a font for it.* | Text in the template or its data in a script none of the renderer's fonts draw. Latin text isn't checked. See [Fonts](#fonts). |
 | *_theme/theme.json: "paper" must be a paper size Typst knows, …, so the default is used* | A theme value the library can't use. See [The Workspace Theme](/reference/workflow-steps/reports/typst-templates/workspace-theme/). |
 | *unknown font family: …* | Typst's own warning for a font the renderer doesn't have. See [Fonts](#fonts). |
 | *no PDF written: template not found: statement/main.typ* | The step's template path names a file that isn't in the repository. Nothing was written, and the step finishes with a warning. |

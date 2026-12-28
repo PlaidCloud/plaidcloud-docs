@@ -71,6 +71,30 @@ L'examen indique si PlaidCloud dispose d'une activité récente suffisante pour 
 
 L'examen lui-même ne modifie rien. Sur Snowflake, Databricks et Databend, il peut recommander une clé de clustering, et sur Snowflake et Databricks vous pouvez appliquer cette recommandation via REST. Appelez `GET /rest/v1/analyze/published-table-optimization/apply-preview`, puis `POST /rest/v1/analyze/published-table-optimization/apply` avec `expected_control_version`, `expected_publication_generation` et `expected_recommendation_fingerprint` définis sur les valeurs `control_version`, `publication_generation` et `recommendation_fingerprint` qu'il a renvoyées. Une requête avec `dry_run` à true, valeur par défaut, ne fait qu'un aperçu ; avec `dry_run` à false, elle définit la clé, comme dans [Définir une clé de clustering](/fr/guides/projects/managing-tables-and-views/#définir-une-clé-de-clustering). Elle ne s'applique que si la politique de la table est automatique sans remplacement manuel, si le projet n'est pas verrouillé et si vous détenez `analyze.table.read`, `analyze.table.write` et `analyze.published_table_optimization.write`. Sur Snowflake, l'application de la clé active ou reprend Automatic Clustering, qui consomme des crédits. Sur Databricks, la clé s'applique aux nouvelles écritures et au prochain `OPTIMIZE`, que l'optimisation prédictive n'exécute que là où elle est activée. Pour tout autre moteur ou type de recommandation, l'examen explique pourquoi elle n'est pas appliquée, et vous planifiez toute modification dans le cadre de votre processus habituel. Une future version est prévue pour appliquer automatiquement davantage de types d'optimisation.
 
+### Choisir la politique d'optimisation d'une table
+
+Vous pouvez aussi ouvrir l'examen depuis l'onglet **Tables** du projet : cliquez avec le bouton droit sur une table publiée et choisissez **Optimisation…**. L'élément ne s'affiche que pour une table publiée, et seulement si vous pouvez lire les tables. La fenêtre **Optimisation des tables** affiche le **Statut** de la table, sa **Politique**, **Sur quoi cela repose** et toute **Recommandation**.
+
+La **Politique** indique ce que PlaidCloud peut faire pour cette table. Une table publiée démarre sur **Automatique**.
+
+| Politique | Fonction |
+|---|---|
+| **Automatique** | Surveille la façon dont la table est interrogée et apporte des améliorations sûres dès qu'elles sont disponibles. Aujourd'hui, elle surveille et recommande ; la seule modification que PlaidCloud applique est la clé de clustering ci-dessus, et uniquement lorsque vous l'appliquez. |
+| **Observation seule** | Surveille et recommande. Elle ne modifie jamais la table. |
+| **Désactivé** | Cesse de surveiller la table et ne suggère rien. |
+
+Le **Statut** indique l'un des états suivants : **Apprentissage à partir de l'usage**, **Fonctionne efficacement**, **Amélioration planifiée**, **Optimisation en cours**, **Optimisé**, **Visibilité limitée**, **Nécessite une attention** ou **L’optimisation est désactivée**, chacun accompagné d'une phrase qui en précise le sens. **Visibilité limitée** signifie que l'entrepôt de données ne partage pas son historique de requêtes avec PlaidCloud : l'examen n'apprend alors que des filtres des tableaux de bord.
+
+Modifier la politique exige un accès en écriture à l'optimisation des tables, et le projet ne doit pas être verrouillé. Sans cet accès, les choix sont grisés et la fenêtre invite à demander à un administrateur. Choisir une politique l'enregistre immédiatement et affiche **Politique enregistrée.** Une politique autre que **Automatique** est un choix manuel : la fenêtre indique quand la politique a été changée depuis **Automatique** et propose **Revenir à Automatique**. Passer à **Automatique** ou à **Observation seule** rétablit le statut **Apprentissage à partir de l'usage**.
+
+Via REST, `PUT /rest/v1/analyze/published-table-optimization/policy` avec `project_id`, `table_id` et `policy` défini sur `automatic`, `observe_only` ou `off` produit le même effet, et `GET /rest/v1/analyze/published-table-optimization/status` renvoie la politique et le statut. La modification de la politique exige `analyze.published_table_optimization.write` ; la lecture exige `analyze.table.read`.
+
+#### Via l'assistant IA ou MCP
+
+`table_optimization_status` renvoie la politique et le statut d'une table publiée sous forme de phrase, par exemple la politique en vigueur et si la table apprend à partir de l'usage. `table_optimization_policy_set` modifie la politique et exige `analyze.published_table_optimization.write`. Appelé sans `confirm`, il ne modifie rien et renvoie une question, *Basculer* la table *vers* la politique, avec les options de basculer ou d'annuler ; appelez-le de nouveau avec `confirm` à true une fois que le membre a donné son accord. Une table déjà sur cette politique reste telle quelle.
+
+Dans Weave, demander de modifier l'optimisation d'une table affiche une carte d'approbation, **Switch table optimization**, qui liste la **Table** et la **Politique** sous la forme de la politique actuelle *vers* la nouvelle, avec une ligne indiquant ce que fait la nouvelle politique. Rien ne change tant que vous ne l'avez pas approuvée. La modification est effectuée avec vos propres droits d'accès, et si le projet est verrouillé, elle n'est pas appliquée et rien ne change.
+
 Les recommandations dépendent de la plateforme de données et de l'activité actuelle disponible pour cette table publiée. Lorsque PlaidCloud ne peut pas effectuer d'évaluation fiable, l'examen explique la limite au lieu de présenter une suggestion comme certaine.
 
 ## Annuler la publication

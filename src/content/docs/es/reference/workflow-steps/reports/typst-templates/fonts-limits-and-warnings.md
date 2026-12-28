@@ -49,7 +49,7 @@ Typst recurre a la fuente de reserva carácter por carácter. Use `"Noto Sans CJ
 
 ## Advertencias
 
-Una advertencia nunca detiene el informe. El editor enumera cada una en **Problemas y advertencias** como una **Advertencia**, y un paso finaliza con ellas. Un **Error** sí lo detiene: una plantilla que no se compila, como un campo mal escrito que se lee sin valor predeterminado, muestra su archivo, línea y columna, y hace fallar su fila en una ejecución.
+Una advertencia nunca detiene el informe. El editor enumera cada una en **Problemas y advertencias** como una **Advertencia**, y un paso finaliza con ellas. Las comprobaciones de imágenes y fuentes se ejecutan solo en el editor, en la vista previa, en **Representación de prueba** y en **Enviarme una prueba**, así que corríjalas antes de que se ejecute el paso; las demás advertencias de la tabla provienen de cada generación. Un **Error** sí lo detiene: una plantilla que no se compila, como un campo mal escrito que se lee sin valor predeterminado, muestra su archivo, línea y columna, y hace fallar su fila en una ejecución.
 
 | Advertencia | Qué significa |
 |---|---|
@@ -60,6 +60,10 @@ Una advertencia nunca detiene el informe. El editor enumera cada una en **Proble
 | *barcode: ean13 cannot encode this value, an empty box was drawn* | Un valor de `barcode` o `qr` que el tipo rechaza, o uno sin datos. Consulte [la tabla de códigos de barras de la biblioteca](/es/reference/workflow-steps/reports/typst-templates/library-reference/#códigos-de-barras). |
 | *a chart drew an empty or non-numeric value as 0* | Un gráfico de barras o circular recibió un valor que no es un número. |
 | *a pie chart drew a negative value as 0* | Un sector de un gráfico circular no puede ser negativo. |
+| *The chart is cut off by the page: it is 214 mm wide and the page has 110 mm. Reduce its width.* | El `width` de un gráfico es mayor que el espacio en el que está, por lo que la página lo recorta. Use una proporción como `100%`, o una longitud menor. |
+| *The barcode's narrowest bar is 0.11 mm, under the 0.17 mm a 300 dpi printer can print. Make the barcode wider.* | Un código de barras 1D demasiado estrecho para que su valor se imprima con nitidez. Consulte [Dimensionamiento para una impresora de 300 ppp](/es/reference/workflow-steps/reports/typst-templates/library-reference/#dimensionamiento-para-una-impresora-de-300-ppp). |
+| *logo.png is stretched: 300 x 150 pixels at 100 x 50 mm is 76 dpi, under the 150 a printer needs. Use a larger image or make it smaller.* | Una imagen que la plantilla dibuja con un `width` o `height` que la deja por debajo de 150 píxeles por pulgada. Solo se comprueba una llamada `img(..)` o `image(..)` con un tamaño fijo en milímetros, centímetros, puntos o pulgadas. |
+| *No installed font has the Thai text (for example "ก"). It will print as blanks. Ask an administrator to install a font for it.* | Texto de la plantilla o de sus datos en una escritura que ninguna de las fuentes del generador dibuja. El texto latino no se comprueba. Consulte [Fuentes](#fuentes). |
 | *_theme/theme.json: "paper" must be a paper size Typst knows, …, so the default is used* | Un valor del tema que la biblioteca no puede usar. Consulte [The Workspace Theme](/es/reference/workflow-steps/reports/typst-templates/workspace-theme/). |
 | *unknown font family: …* | La advertencia propia de Typst para una fuente que el generador no tiene. Consulte [Fuentes](#fuentes). |
 | *no PDF written: template not found: statement/main.typ* | La ruta de la plantilla del paso nombra un archivo que no está en el repositorio. No se escribió nada, y el paso finaliza con una advertencia. |

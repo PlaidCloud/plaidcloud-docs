@@ -103,6 +103,17 @@ Os itens mais graves são listados primeiro, e a janela informa quando há mais 
 
 O resultado permanece no projeto até alguém dispensá-lo ou até uma importação posterior no mesmo projeto substituí-lo. Clique em **Dispensar resultado** para removê-lo para todos que podem abrir o projeto; nada no projeto é alterado. Dispensar exige acesso de edição ao projeto, e o projeto não pode estar bloqueado.
 
+### Tentar novamente o que não foi importado
+
+Clique em **Tentar novamente os itens com falha** na janela **Resultado da importação** para importar de novo apenas os itens em **Não importado** e **Criadas sem dados**, a partir do arquivo que a importação leu. O botão mostra **Tentar novamente** seguido do número de itens, como **Tentar novamente 3 itens com falha**, ou **Tentar novamente 3 itens listados** quando a janela lista apenas algumas das falhas. Os itens que se referem a uma parte inteira do arquivo, e não a um item, como um caminho de análise ou uma configuração do projeto, não são repetidos, nem os avisos ou as variáveis que mantiveram o valor do projeto.
+
+- Exige um Arquiteto ou Gerente do projeto, e o projeto não pode estar bloqueado. Onde o botão estiver esmaecido, passe o mouse sobre ele para ver o motivo.
+- O arquivo ainda precisa estar no caminho que a importação registrou. Se ele foi movido, a janela informa; coloque-o de volta ou importe-o de novo.
+- Uma confirmação informa quantos itens serão repetidos. Ela também informa que a nova tentativa substitui pela cópia do arquivo o que esses itens usam e já está no projeto, e que toda variável de projeto e de fluxo de trabalho assume o valor do arquivo, então uma variável que manteve o valor do projeto na importação assume agora o valor do arquivo.
+- As falhas que a importação não registrou não são repetidas; a confirmação informa quantas são. Importe o arquivo de novo para cobri-las.
+
+O resultado da nova tentativa substitui a lista na janela.
+
 ### Restaurar em um novo projeto
 
 Um projeto restaurado em um novo projeto mantém as configurações do arquivo: a conta de documentos padrão, o armazenamento de tabelas padrão, os dias de viagem no tempo e o ambiente de conexão são todos trazidos, de modo que as etapas cujos seletores de arquivo indicam **Padrão do projeto** leem a conta que o projeto de origem usava sem que ninguém precise defini-la novamente. Consulte [Definir uma conta de documentos padrão](/pt-br/guides/projects/managing-projects/#definir-uma-conta-de-documentos-padrão).

@@ -70,6 +70,30 @@ The review shows whether PlaidCloud has enough current activity to offer guidanc
 
 The review itself changes nothing. On Snowflake, Databricks and Databend it can recommend a clustering key, and on Snowflake and Databricks you can apply that recommendation over REST. Call `GET /rest/v1/analyze/published-table-optimization/apply-preview`, then `POST /rest/v1/analyze/published-table-optimization/apply` with `expected_control_version`, `expected_publication_generation` and `expected_recommendation_fingerprint` set to the `control_version`, `publication_generation` and `recommendation_fingerprint` it returned. A request with `dry_run` true, the default, only previews; with `dry_run` false it sets the key, as in [Set a Clustering Key](/guides/projects/managing-tables-and-views/#set-a-clustering-key). It applies only when the table's policy is automatic with no manual override, the project isn't locked, and you hold `analyze.table.read`, `analyze.table.write` and `analyze.published_table_optimization.write`. On Snowflake, applying the key enables or resumes Automatic Clustering, which uses credits. On Databricks, the key applies to new writes and to the next `OPTIMIZE`, which predictive optimization runs only where it is enabled. For any other engine or kind of recommendation, the review says why it isn't applied, and you plan any change through your normal process. A future release is planned to apply more kinds of optimization automatically.
 
+### Choose a Table's Optimization Policy
+
+You can also open the review from the project's **Tables** tab: right-click a published table and choose **Optimization…**. The item shows only for a published table, and only if you can read tables. The **Table optimization** window shows the table's **Status**, its **Policy**, **What this is based on** and any **Recommendation**.
+
+The **Policy** says what PlaidCloud may do for this table. A published table starts on **Automatic**.
+
+| Policy | What it does |
+|---|---|
+| **Automatic** | Watches how the table is queried and makes safe improvements as they become available. Today it watches and recommends; the only change PlaidCloud applies is the clustering key above, and only when you apply it. |
+| **Observe only** | Watches and recommends. It never changes the table. |
+| **Off** | Stops watching the table and suggests nothing. |
+
+The **Status** reads one of **Learning from use**, **Running efficiently**, **Improvement scheduled**, **Optimizing now**, **Optimized**, **Limited visibility**, **Needs attention** or **Optimization is off**, each with a sentence saying what it means. **Limited visibility** means the warehouse isn't sharing its query history with PlaidCloud, so the review learns only from dashboard filters.
+
+Changing the policy needs write access to table optimization, and the project must not be locked. Without the access, the choices are dimmed and the window says to ask an administrator. Choosing a policy saves it at once and shows **Policy saved.** A policy other than **Automatic** is a manual choice: the window says when the policy was changed from **Automatic** and offers **Reset to Automatic**. Switching to **Automatic** or **Observe only** sets the status back to **Learning from use**.
+
+Over REST, `PUT /rest/v1/analyze/published-table-optimization/policy` with `project_id`, `table_id` and `policy` set to `automatic`, `observe_only` or `off` does the same, and `GET /rest/v1/analyze/published-table-optimization/status` returns the policy and status. The policy change needs `analyze.published_table_optimization.write`; reading needs `analyze.table.read`.
+
+#### Through the AI Assistant or MCP
+
+`table_optimization_status` returns a published table's policy and status as a sentence, such as which policy it is on and whether it is learning from use. `table_optimization_policy_set` changes the policy and needs `analyze.published_table_optimization.write`. Called without `confirm`, it changes nothing and returns a question, *Switch* the table *to* the policy, with the options to switch or cancel; call it again with `confirm` true once the member agrees. A table already on that policy is left as it is.
+
+In Weave, asking to change a table's optimization shows an approval card, **Switch table optimization**, listing the **Table** and the **Policy** as the current policy *to* the new one, with a line saying what the new policy does. Nothing changes until you approve it. The change is made with your own access rights, and if the project is locked it isn't applied and nothing changes.
+
 Guidance depends on the data platform and the current activity available for that published table. Where PlaidCloud cannot make a safe assessment, the review explains the limitation instead of presenting a suggestion as certain.
 
 ## Unpublish

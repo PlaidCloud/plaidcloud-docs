@@ -121,6 +121,18 @@ Os itens mais graves são listados primeiro, e a janela indica-o quando existem 
 O resultado permanece no projeto até alguém o dispensar ou até uma importação posterior para o mesmo projeto o substituir. Clique em **Dispensar resultado** para o remover para todos os que podem abrir o projeto; nada no projeto é alterado. Dispensar exige acesso de edição ao projeto, e o projeto não pode estar bloqueado.
 
 
+### Tentar novamente o que não foi importado
+
+Clique em **Tentar novamente os itens com falha** na janela **Resultado da importação** para importar de novo apenas os itens em **Não importado** e **Criadas sem dados**, a partir do arquivo que a importação leu. O botão indica **Tentar novamente** seguido do número de itens, como **Tentar novamente 3 itens com falha**, ou **Tentar novamente 3 itens listados** quando a janela lista apenas algumas das falhas. Os itens que designam uma parte inteira do arquivo e não um único item, como um caminho de análise ou uma definição do projeto, não são repetidos, e o mesmo se aplica aos avisos e às variáveis que mantiveram o valor do projeto.
+
+- Exige um Arquiteto ou Gestor do projeto, e o projeto não pode estar bloqueado. Quando o botão está esbatido, passe o rato por cima para ver porquê.
+- O arquivo tem de continuar no caminho que a importação registou. Se foi movido, a janela indica-o; volte a colocá-lo no local ou importe-o novamente.
+- Uma confirmação indica quantos itens vai repetir. Indica também que a repetição substitui pela cópia do arquivo aquilo de que estes itens dependem e que já está no projeto, e que todas as variáveis de projeto e de fluxo de trabalho assumem o valor do arquivo, pelo que uma variável que manteve o valor do projeto na importação assume agora o valor do arquivo.
+- As falhas que a importação não registou não são repetidas; a confirmação indica quantas são. Importe o arquivo novamente para as abranger.
+
+O resultado da repetição substitui a lista na janela.
+
+
 ### Restaurar para um novo projeto
 
 

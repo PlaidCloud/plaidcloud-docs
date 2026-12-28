@@ -49,7 +49,7 @@ Typst は 1 文字ずつフォールバックします。共通する文字の�
 
 ## 警告
 
-警告でレポートが停止することはありません。エディターでは、各警告が**問題と警告**に**警告**として一覧表示され、ステップは警告とともに終了します。**エラー**はレポートを停止します。たとえば、デフォルトを指定せずに読み取ったフィールド名のつづりの誤りなど、コンパイルできないテンプレートは、ファイル、行、列が表示され、実行ではその行が失敗します。
+警告でレポートが停止することはありません。エディターでは、各警告が**問題と警告**に**警告**として一覧表示され、ステップは警告とともに終了します。画像とフォントのチェックは、エディター、プレビュー、**テストレンダリング**、**テストを自分に送信**でのみ実行されるため、ステップを実行する前に修正してください。表にあるその他の警告は、すべての描画で発生します。**エラー**はレポートを停止します。たとえば、デフォルトを指定せずに読み取ったフィールド名のつづりの誤りなど、コンパイルできないテンプレートは、ファイル、行、列が表示され、実行ではその行が失敗します。
 
 | 警告 | 意味 |
 |---|---|
@@ -60,6 +60,10 @@ Typst は 1 文字ずつフォールバックします。共通する文字の�
 | *barcode: ean13 cannot encode this value, an empty box was drawn* | `barcode` または `qr` の値が、その種類では受け付けられないか、データがありません。[ライブラリのバーコードの表](/ja/reference/workflow-steps/reports/typst-templates/library-reference/#バーコード)を参照してください。 |
 | *a chart drew an empty or non-numeric value as 0* | 棒グラフまたは円グラフが、数値ではない値を受け取りました。 |
 | *a pie chart drew a negative value as 0* | 円グラフのスライスは負の値にできません。 |
+| *The chart is cut off by the page: it is 214 mm wide and the page has 110 mm. Reduce its width.* | グラフの `width` が配置されているスペースより大きいため、ページで切り取られます。`100%` のような割合か、より短い長さを使用してください。 |
+| *The barcode's narrowest bar is 0.11 mm, under the 0.17 mm a 300 dpi printer can print. Make the barcode wider.* | 1D バーコードが、値をきれいに印刷するには細すぎます。[300 dpi のプリンター向けのサイズ設定](/ja/reference/workflow-steps/reports/typst-templates/library-reference/#300-dpi-のプリンター向けのサイズ設定)を参照してください。 |
+| *logo.png is stretched: 300 x 150 pixels at 100 x 50 mm is 76 dpi, under the 150 a printer needs. Use a larger image or make it smaller.* | テンプレートが `width` または `height` で描画した結果、1 インチあたり 150 ピクセルを下回る画像です。ミリメートル、センチメートル、ポイント、インチで固定サイズを指定した `img(..)` または `image(..)` の呼び出しのみがチェックされます。 |
+| *No installed font has the Thai text (for example "ก"). It will print as blanks. Ask an administrator to install a font for it.* | テンプレートまたはそのデータに、レンダラーのどのフォントでも描画できない文字体系のテキストがあります。ラテン文字はチェックされません。[フォント](#フォント)を参照してください。 |
 | *_theme/theme.json: "paper" must be a paper size Typst knows, …, so the default is used* | ライブラリが使用できないテーマの値です。[The Workspace Theme](/ja/reference/workflow-steps/reports/typst-templates/workspace-theme/)を参照してください。 |
 | *unknown font family: …* | レンダラーにないフォントに対する Typst 自身の警告です。[フォント](#フォント)を参照してください。 |
 | *no PDF written: template not found: statement/main.typ* | ステップのテンプレートのパスが、リポジトリにないファイルを指しています。何も書き込まれず、ステップは警告とともに終了します。 |

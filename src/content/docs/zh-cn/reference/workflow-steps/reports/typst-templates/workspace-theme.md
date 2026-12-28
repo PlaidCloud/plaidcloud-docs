@@ -6,7 +6,7 @@ sidebar:
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/reports/typst-templates/workspace-theme.md
 ---
 
-工作区主题是报表仓库中的一个文件 `_theme/theme.json`。每个以 `#show: themed` 开头的模板都从中获取页眉、页脚、字体、纸张和页边距，因此更改会在每份此类报表下次渲染时生效。每个起始模板都是这样做的。
+工作区主题是报表仓库中的一个文件 `_theme/theme.json`。每个以 `#show: themed` 开头的模板都从中获取页眉、页脚、字体、纸张和页边距，因此更改会在每份此类报表下次渲染时生效。除**标签**和**来自此步骤的数据**（它们自行设置页面）外，每个起始模板都是这样做的。
 
 通过模板编辑器中的**工作区主题**打开它。**工作区报表主题**窗口左侧显示字段，右侧是**示例页**。*Used by 4 templates. They pick up changes on their next render.* 统计的是包含 `main.typ` 的模板文件夹，无论是否使用 `themed`。在**显示时使用**下选择**内置示例**或某个文件夹（如 *statement (with no data)*），即可在您自己的模板上查看主题。
 
@@ -18,6 +18,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 | **品牌** | **公司名称** | `company` | 空。显示在页眉右侧。 |
 | **颜色** | **主色** | `primary` | `#1f4e79`。标题和公司名称。 |
 | **颜色** | **强调色** | `accent` | `#c55a11`。用于模板绘制的线条和高亮。 |
+| **颜色** | **图表颜色** | 无 | 不是字段：一排八个色板，预览报表库图表所用的颜色，每个系列一种。系列 1 和 2 会随您更改**主色**和**强调色**而变化；系列 3 到 8 是固定的。 |
 | **颜色** | **文本** | `text` | `#222222`。正文文字。 |
 | **类型和页面** | **标题** | `heading_font` | DejaVu Sans |
 | **类型和页面** | **正文** | `body_font` | DejaVu Sans |
@@ -26,6 +27,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 | **页脚** | **页脚文字** | `footer_text` | 空。显示在页脚左侧。 |
 | **页脚** | **页码** | `page_numbers` | 开启：页脚右侧显示 *Page 2 of 3*。 |
 
+- 模板中的图表用**主色**绘制第一个系列，用**强调色**绘制第二个系列，其余六个系列使用固定颜色，因此更改主题也会为图表重新着色。传入自己的 `colors` 的图表会保留这些颜色；请参阅[图表](/zh-cn/reference/workflow-steps/reports/typst-templates/library-reference/#图表)。
 - **上传徽标**会立即将图像作为一个版本添加到 `_theme`，并用其名称填充**徽标**。*Save the theme to use it.*
 - **直接编辑 theme.json** 可切换到文件的文本（用于没有对应字段的键），也可切换回来。`page_label` 和 `page_of` 没有字段：它们是 *Page 2 of 3* 中的 `Page` 和 `of` 这两个词，供用另一种语言书写它们的工作区使用。当文件不是有效的 JSON、不是对象，或含有字段无法显示的值时，文件会以文本方式打开。
 - **放弃**会丢弃您的编辑。**保存主题**会将 `theme.json` 提交为一个版本。

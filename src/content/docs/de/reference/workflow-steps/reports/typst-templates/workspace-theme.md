@@ -6,7 +6,7 @@ sidebar:
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/reports/typst-templates/workspace-theme.md
 ---
 
-Das Design des Workspace ist eine Datei, `_theme/theme.json`, im Berichts-Repository. Jede Vorlage, die mit `#show: themed` beginnt, übernimmt daraus Kopfzeile, Fußzeile, Schriftarten, Papier und Ränder, sodass eine Änderung jeden solchen Bericht beim nächsten Rendering erreicht. Jeder Starter tut das.
+Das Design des Workspace ist eine Datei, `_theme/theme.json`, im Berichts-Repository. Jede Vorlage, die mit `#show: themed` beginnt, übernimmt daraus Kopfzeile, Fußzeile, Schriftarten, Papier und Ränder, sodass eine Änderung jeden solchen Bericht beim nächsten Rendering erreicht. Jeder Starter tut das, außer **Bezeichnung** und **Aus den Daten dieses Schritts**, die ihre eigene Seite festlegen.
 
 Öffnen Sie es im Vorlageneditor mit **Design des Arbeitsbereichs**. Das Fenster **Berichtsdesign des Arbeitsbereichs** zeigt links die Felder und rechts eine **Beispielseite**. *Used by 4 templates. They pick up changes on their next render.* zählt die Vorlagenordner, die eine `main.typ` enthalten, ob mit `themed` oder nicht. Wählen Sie unter **Anzeigen mit** **Integriertes Beispiel** oder einen der Ordner, als *statement (with no data)*, um das Design an einer Ihrer Vorlagen zu sehen.
 
@@ -18,6 +18,7 @@ Das Design des Workspace ist eine Datei, `_theme/theme.json`, im Berichts-Reposi
 | **Marke** | **Firmenname** | `company` | Leer. Wird rechts in der Kopfzeile angezeigt. |
 | **Farben** | **Primär** | `primary` | `#1f4e79`. Überschriften und der Firmenname. |
 | **Farben** | **Akzent** | `accent` | `#c55a11`. Für Linien und Hervorhebungen, die eine Vorlage zeichnet. |
+| **Farben** | **Diagrammfarben** | Keine | Kein Feld: eine Reihe aus acht Farbfeldern, eine Vorschau der Farben, die die Diagramme der Bibliothek verwenden, eine für jede Reihe. Reihe 1 und 2 folgen **Primär** und **Akzent**, wenn Sie diese ändern; Reihe 3 bis 8 sind fest. |
 | **Farben** | **Text** | `text` | `#222222`. Fließtext. |
 | **Schrift und Seite** | **Überschriften** | `heading_font` | DejaVu Sans |
 | **Schrift und Seite** | **Body** | `body_font` | DejaVu Sans |
@@ -26,6 +27,7 @@ Das Design des Workspace ist eine Datei, `_theme/theme.json`, im Berichts-Reposi
 | **Fußzeile** | **Fußzeilentext** | `footer_text` | Leer. Wird links in der Fußzeile angezeigt. |
 | **Fußzeile** | **Seitenzahlen** | `page_numbers` | Ein: *Page 2 of 3* rechts in der Fußzeile. |
 
+- Ein Diagramm in einer Vorlage zeichnet seine erste Reihe in **Primär** und seine zweite in **Akzent**, dann sechs feste Farben, sodass eine Änderung des Designs auch Diagramme umfärbt. Ein Diagramm, das eigene `colors` übergibt, behält sie; siehe [Diagramme](/de/reference/workflow-steps/reports/typst-templates/library-reference/#diagramme).
 - **Logo hochladen** fügt das Bild sofort als Version zu `_theme` hinzu und füllt **Logo** mit seinem Namen. *Save the theme to use it.*
 - **theme.json direkt bearbeiten** wechselt zum Text der Datei, für die Schlüssel ohne Feld, und zurück. `page_label` und `page_of` haben keines: Sie sind die Wörter `Page` und `of` in *Page 2 of 3*, für einen Workspace, der sie in einer anderen Sprache schreibt. Die Datei öffnet sich als Text, wenn sie kein gültiges JSON ist, kein Objekt ist oder einen Wert enthält, den ein Feld nicht anzeigen kann.
 - **Verwerfen** verwirft Ihre Änderungen. **Design speichern** committet `theme.json` als eine Version.

@@ -39,7 +39,7 @@ Konwertuj z aplikacji Analyze, interfejsu REST API lub agenta AI połączonego p
 1. Otwórz **Analyze** i wybierz **Tools → Importuj przepływ pracy KNIME**.
 2. W sekcji **Importuj źródło i cel** wybierz **Projekt docelowy** oraz **Archiwum KNIME (.knwf lub .knar)** na koncie dokumentów. Wybierz **Przeglądaj**, aby przesłać archiwum ze swojego komputera.
 3. W sekcji **Prefiksy obiektów** opcjonalnie ustaw **Prefiks przepływu pracy**, **Prefiks kroku** i **Prefiks tabeli**. Prefiks tabeli domyślnie przyjmuje nazwę przepływu pracy.
-4. W sekcji **Powiązania źródeł (opcjonalne)** opcjonalnie powiąż czytnik z istniejącą tabelą w projekcie docelowym: wybierz **Dodaj**, a następnie wprowadź **Czytnik KNIME** (jego identyfikator węzła, taki jak `12:3`, nazwę węzła lub nazwę pliku) i **ID tabeli**. Aby powiązać połączenia, dokumenty lub tabele w innych projektach, użyj interfejsu REST API lub narzędzia MCP. Zobacz [Powiązywanie źródeł](#powiązywanie-źródeł).
+4. W sekcji **Powiązania źródeł (opcjonalne)** opcjonalnie skieruj czytnik na dane, które już istnieją, zamiast na kopię w archiwum: wybierz **Dodaj powiązanie**, wprowadź czytnik (jego identyfikator węzła, taki jak `12:3`, nazwę węzła lub nazwę pliku) w polu *ID węzła, nazwa lub plik* i wybierz, co go zasila: **Tabela w tym projekcie**, **Tabela w innym projekcie**, **Dokument** lub **Połączenie**, a następnie wskaż tabelę, dokument lub połączenie. Powiązanie bez czytnika lub bez wyboru jest oznaczone, a **Importuj** prosi o jego dokończenie lub usunięcie. Dokument, pod którego ścieżką nic nie jest zapisane, nadal jest importowany, z uwagą, że konwerter wymienia go w sekcji **Pliki źródłowe do przesłania**. Zobacz [Powiązywanie źródeł](#powiązywanie-źródeł).
 5. Wybierz **Importuj**.
 
 Okno pokazuje postęp konwersji archiwum, a następnie raport z konwersji: liczby kroków (**Kroki**, **Wysoka pewność**, **Średnia**, **Niska** i **Nieprzekonwertowane**), węzły, których nie udało się skonwertować, oraz kroki znajdujące się za nimi, konwersje częściowe, ostrzeżenia, pliki źródłowe do przesłania i węzły bez kroku. Jeśli konwersja nie ma niczego do przejrzenia, okno informuje o tym i zamyka się samo.
@@ -85,7 +85,7 @@ Użyj `source_bindings`, aby wskazać czytnikowi KNIME dane, które już istniej
 - `{"account": "<document account id>", "path": "/finance/budget.xlsx"}` dla dokumentu, który możesz odczytać. Czytnik go importuje.
 - `{"connection": "<connection id>"}` dla węzła łącznika bazy danych lub REST. Skonwertowane kroki działają na tym połączeniu.
 
-Okno aplikacji Analyze wiąże czytniki z tabelami w projekcie docelowym według identyfikatora tabeli. Połączenia, dokumenty i tabele w innych projektach wiąż za pomocą interfejsu REST API lub narzędzia MCP.
+Sekcja **Powiązania źródeł (opcjonalne)** okna aplikacji Analyze wiąże czytnik z tabelą w projekcie docelowym lub w innym projekcie, z dokumentem albo z połączeniem. Interfejs REST API i narzędzie MCP przyjmują te same powiązania.
 
 ```json
 "source_bindings": {
