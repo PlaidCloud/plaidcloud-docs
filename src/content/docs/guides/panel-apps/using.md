@@ -19,6 +19,8 @@ A server app's **Status** column tracks its build, and the list refreshes on its
 
 WASM apps have no build step and are available as soon as they are published.
 
+On a **Home** board, a server or Dash app's tile says **Building** while the app rebuilds and **Build failed** after a failed build, and the tile still opens the app. A new app's tile says **Not ready yet** while its first build runs.
+
 ## Rebuilding a Server App
 
 Click the **Rebuild** icon on a server app's row to rebuild and redeploy it without changing its settings. The app's status returns to **Building…** while PlaidCloud builds the same branch and entry point again, then switches back to **Ready** when the new build is live. If the app was already running, it keeps serving its current version and can still be opened until then, and if the rebuild fails it keeps that version.
