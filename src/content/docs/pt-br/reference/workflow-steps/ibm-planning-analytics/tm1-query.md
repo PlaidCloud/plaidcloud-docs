@@ -51,7 +51,7 @@ Uma execução que não retorna dados (por exemplo, um período em que nada foi 
 
 ## Pré-visualização
 
-Antes de salvar, **Pré-visualização** executa o recorte atual no TM1 e mostra as primeiras linhas e a contagem de células, limitadas a um pequeno número de linhas, independentemente do Limite de linhas configurado na própria etapa.
+Antes de salvar, **Pré-visualização** executa o recorte atual no TM1 e mostra as primeiras 100 células e quantas células o recorte retorna. Ela não usa o Limite de linhas da etapa, portanto compare a contagem com ele: uma execução que retorna mais é recusada. O limite também conta as células zeradas, mesmo quando **Suprimir células zeradas/vazias** as descarta. Um recorte com mais de 250.000 células não pode ser pré-visualizado.
 
 ## Quando Value é gravado como texto
 

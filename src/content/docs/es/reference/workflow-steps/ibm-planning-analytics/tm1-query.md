@@ -51,7 +51,7 @@ Una ejecución que no devuelve datos (por ejemplo, un período en el que aún no
 
 ## Vista previa
 
-Antes de guardar, **Vista previa** ejecuta el segmento actual en TM1 y muestra las primeras filas y un recuento de celdas, limitado a un número reducido de filas, independientemente del Límite de filas configurado en el propio paso.
+Antes de guardar, **Vista previa** ejecuta el segmento actual en TM1 y muestra sus primeras 100 celdas y cuántas celdas devuelve el segmento. No usa el Límite de filas del paso, así que compare el recuento con él: una ejecución que devuelva más se rechaza. El límite también cuenta las celdas con cero, incluso cuando **Suprimir celdas con cero o vacías** las descarta. No se puede obtener la vista previa de un segmento de más de 250,000 celdas.
 
 ## Cuando Value se guarda como texto
 

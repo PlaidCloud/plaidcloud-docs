@@ -50,7 +50,7 @@ A run that returns no data — a period with nothing posted yet, say — empties
 
 ## Preview
 
-Before saving, **Preview** runs the current slice against TM1 and shows the first rows and a cell count, capped to a small row limit independent of whatever Row Limit the step itself is configured with.
+Before saving, **Preview** runs the current slice against TM1 and shows its first 100 cells and how many cells the slice returns. It doesn't use the step's Row Limit, so check the count against it: a run that returns more is refused. The limit counts zero cells too, even where **Suppress Zero/Empty Cells** drops them. A slice of more than 250,000 cells can't be previewed.
 
 ## When Value Lands as Text
 

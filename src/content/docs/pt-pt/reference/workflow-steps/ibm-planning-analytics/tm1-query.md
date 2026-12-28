@@ -51,7 +51,7 @@ Uma execução que não devolve dados (por exemplo, um período em que ainda nad
 
 ## Pré-visualização
 
-Antes de guardar, a **Pré-visualização** executa o corte atual no TM1 e mostra as primeiras linhas e uma contagem de células, limitada a um pequeno número de linhas, independente do Limite de linhas com que o próprio passo está configurado.
+Antes de guardar, a **Pré-visualização** executa o corte atual no TM1 e mostra as primeiras 100 células e quantas células o corte devolve. Não utiliza o Limite de linhas do passo, por isso compare a contagem com ele: uma execução que devolva mais é recusada. O limite também conta as células com zero, mesmo quando **Suprimir células com zero/vazias** as elimina. Não é possível pré-visualizar um corte com mais de 250 000 células.
 
 ## Quando o valor é colocado como texto
 
