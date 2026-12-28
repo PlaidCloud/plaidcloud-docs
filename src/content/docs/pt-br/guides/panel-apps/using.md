@@ -20,6 +20,8 @@ A coluna **Status** de um aplicativo de servidor acompanha sua compilação, e a
 
 Os aplicativos WASM não têm etapa de compilação e ficam disponíveis assim que são publicados.
 
+Em um painel **Início**, o bloco de um aplicativo de servidor ou Dash mostra **Construindo** enquanto o aplicativo é recompilado e **Falha na compilação** depois de uma compilação que falhou, e o bloco continua abrindo o aplicativo. O bloco de um aplicativo novo mostra **Ainda não está pronto** até que sua primeira compilação esteja ativa.
+
 ## Como recompilar um aplicativo de servidor
 
 Clique no ícone **Recompilar** na linha de um aplicativo de servidor para recompilá-lo e reimplantá-lo sem alterar suas configurações. O status do aplicativo volta para **Compilando…** enquanto o PlaidCloud compila novamente o mesmo branch e ponto de entrada e, depois, muda de volta para **Pronto** quando a nova compilação estiver ativa. Se o aplicativo já estava em execução, ele continua servindo a versão atual e ainda pode ser aberto até lá e, se a recompilação falhar, ele mantém essa versão.

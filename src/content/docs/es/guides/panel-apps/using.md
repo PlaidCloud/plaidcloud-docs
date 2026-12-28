@@ -20,6 +20,8 @@ La columna **Estado** de una aplicación de servidor muestra el progreso de su c
 
 Las aplicaciones WASM no tienen fase de compilación y están disponibles en cuanto se publican.
 
+En un tablero **Inicio**, el icono de una aplicación de servidor o de Dash dice **Generando** mientras la aplicación se recompila y **Error de compilación** tras una compilación fallida, y el icono sigue abriendo la aplicación. El icono de una aplicación nueva dice **Aún no está listo** hasta que su primera compilación esté activa.
+
 ## Recompilar una aplicación de servidor
 
 Haga clic en el icono **Recompilar** de la fila de una aplicación de servidor para recompilarla y volver a implementarla sin cambiar su configuración. El estado de la aplicación vuelve a **Compilando…** mientras PlaidCloud compila de nuevo la misma rama y el mismo punto de entrada, y cambia otra vez a **Lista** cuando la nueva compilación está activa. Si la aplicación ya estaba en ejecución, sigue sirviendo su versión actual y se puede abrir hasta entonces, y si la recompilación falla, conserva esa versión.

@@ -20,6 +20,8 @@ Kolumna **Stan** aplikacji serwerowej śledzi jej budowanie, a lista odświeża 
 
 Aplikacje WASM nie mają etapu budowania i są dostępne od razu po opublikowaniu.
 
+Na tablicy **Strona główna** kafelek aplikacji serwerowej lub Dash pokazuje **Budowanie**, gdy aplikacja jest budowana ponownie, oraz **Kompilacja nie powiodła się** po nieudanym budowaniu, a kafelek nadal otwiera aplikację. Kafelek nowej aplikacji pokazuje **Jeszcze nie gotowe**, dopóki jej pierwsze budowanie nie zostanie uruchomione.
+
 ## Ponowne budowanie aplikacji serwerowej
 
 Kliknij ikonę **Zbuduj ponownie** w wierszu aplikacji serwerowej, aby ponownie ją zbudować i wdrożyć bez zmieniania jej ustawień. Stan aplikacji wraca do **Budowanie…**, gdy PlaidCloud ponownie buduje tę samą gałąź i ten sam punkt wejścia, a po uruchomieniu nowej wersji zmienia się z powrotem na **Gotowe**. Jeśli aplikacja już działała, do tego czasu nadal udostępnia swoją bieżącą wersję i można ją otworzyć, a jeśli ponowne budowanie się nie powiedzie, zachowuje tę wersję.

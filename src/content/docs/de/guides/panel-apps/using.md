@@ -20,6 +20,8 @@ Die Spalte **Status** einer Server-App verfolgt ihren Build, und die Liste aktua
 
 WASM-Apps haben keinen Build-Schritt und sind verfügbar, sobald sie veröffentlicht sind.
 
+Auf einem Board **Startseite** zeigt die Kachel einer Server- oder Dash-App **Wird aufgebaut**, während die App neu erstellt wird, und **Build fehlgeschlagen** nach einem fehlgeschlagenen Build, und die Kachel öffnet die App weiterhin. Die Kachel einer neuen App zeigt **Noch nicht bereit**, bis ihr erster Build aktiv ist.
+
 ## Eine Server-App neu erstellen
 
 Klicken Sie in der Zeile einer Server-App auf das Symbol **Neu erstellen**, um sie ohne Änderung ihrer Einstellungen neu zu erstellen und erneut bereitzustellen. Der Status der App wechselt zurück zu **Wird erstellt…**, während PlaidCloud denselben Branch und Einstiegspunkt erneut erstellt, und dann wieder zu **Bereit**, sobald der neue Build aktiv ist. Wenn die App bereits lief, stellt sie bis dahin weiterhin ihre aktuelle Version bereit und lässt sich weiterhin öffnen; schlägt das Neuerstellen fehl, behält sie diese Version.

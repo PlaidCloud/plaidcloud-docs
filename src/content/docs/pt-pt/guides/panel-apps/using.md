@@ -20,6 +20,8 @@ A coluna **Estado** de uma aplicação de servidor acompanha a respetiva compila
 
 As aplicações WASM não têm fase de compilação e ficam disponíveis assim que são publicadas.
 
+Num quadro **Início**, o mosaico de uma aplicação de servidor ou Dash indica **A construir** enquanto a aplicação é recompilada e **Falha na compilação** após uma compilação falhada, e o mosaico continua a abrir a aplicação. O mosaico de uma aplicação nova indica **Ainda não está pronto** até a primeira compilação estar ativa.
+
 ## Recompilar uma aplicação de servidor
 
 Clique no ícone **Recompilar** na linha de uma aplicação de servidor para a recompilar e voltar a implementar sem alterar as respetivas definições. O estado da aplicação volta a **A compilar…** enquanto o PlaidCloud compila novamente o mesmo ramo e ponto de entrada, e passa de novo a **Pronta** quando a nova compilação estiver ativa. Se a aplicação já estava em execução, continua a servir a versão atual e ainda pode ser aberta até lá e, se a recompilação falhar, mantém essa versão.
