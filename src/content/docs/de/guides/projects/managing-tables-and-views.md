@@ -286,8 +286,10 @@ Der Schlüssel wird sofort auf der Tabelle im Warehouse gesetzt. Eine Tabelle, d
 **So duplizieren Sie eine Tabelle:**
 
 
-1. Wählen Sie die Tabelle aus
-2. Klicken Sie in der oberen Symbolleiste auf die Schaltfläche „Duplizieren“.
+1. Wählen Sie die Tabelle aus.
+2. Klicken Sie in der Symbolleiste auf **Aktionen** › **Ausgewählte Tabellen duplizieren**.
+
+Die Kopie ist vom Original unabhängig: Sie übernimmt weder dessen Schritte noch dessen veröffentlichten Namen.
 
 
 ## Panel-App aus einer Tabelle erstellen
