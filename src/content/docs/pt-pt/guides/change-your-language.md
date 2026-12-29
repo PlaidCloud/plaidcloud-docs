@@ -70,7 +70,7 @@ O texto que o PlaidCloud envia a partir do servidor também acompanha o idioma, 
 | Dentro do PlaidCloud | O idioma escolhido com o botão **Idioma**. A página de início de sessão e as mensagens de correio eletrónico seguem a mesma escolha. |
 | O control plane e a respetiva página de início de sessão | O idioma escolhido com o respetivo botão **Idioma** neste navegador. English (US) até escolher. O ecrã de palavra-passe ou de início de sessão único depois de clicar em **Iniciar sessão** utiliza o idioma do navegador. |
 | Início de sessão e outros ecrãs antes de iniciar sessão | O idioma do navegador. |
-| Inscrição | O idioma escolhido no control plane neste navegador; caso contrário, English (US). O idioma guardado na organização, que as mensagens de faturação e de conta utilizam, é o do navegador. |
+| Inscrição | O idioma escolhido no control plane neste navegador; caso contrário, English (US). O idioma guardado na organização, que as mensagens de faturação e de conta utilizam, é o do navegador. As mensagens de registo usam o idioma do navegador. |
 
 Se o navegador ou o perfil utilizar um idioma que o PlaidCloud não oferece, o texto aparece em English (US). Os navegadores configurados para chinês tradicional (zh-TW ou zh-HK) recorrem a English (US) para o texto do servidor.
 

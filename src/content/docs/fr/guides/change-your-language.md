@@ -70,7 +70,7 @@ Le texte que PlaidCloud vous envoie depuis le serveur suit lui aussi votre langu
 | Dans PlaidCloud | La langue que vous avez choisie avec le bouton **Langue**. Votre page de connexion et vos e-mails suivent le même choix. |
 | Le plan de contrôle et sa page de connexion | La langue que vous avez choisie avec son bouton **Langue** dans ce navigateur. English (US) tant que vous n'avez pas choisi. L'écran de mot de passe ou d'authentification unique qui suit un clic sur **Se connecter** utilise la langue de votre navigateur. |
 | Connexion et autres écrans avant de vous connecter | La langue de votre navigateur. |
-| Inscription | La langue que vous avez choisie sur le plan de contrôle dans ce navigateur, sinon English (US). La langue enregistrée sur votre organisation, qu'utilisent les e-mails de facturation et de compte, est celle de votre navigateur. |
+| Inscription | La langue que vous avez choisie sur le plan de contrôle dans ce navigateur, sinon English (US). La langue enregistrée sur votre organisation, qu'utilisent les e-mails de facturation et de compte, est celle de votre navigateur. Les e-mails d'inscription utilisent la langue de votre navigateur. |
 
 Si votre navigateur ou votre profil utilise une langue que PlaidCloud ne propose pas, le texte apparaît en English (US). Les navigateurs configurés en chinois traditionnel (zh-TW ou zh-HK) basculent sur English (US) pour le texte du serveur.
 

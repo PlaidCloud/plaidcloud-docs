@@ -69,7 +69,7 @@ The text PlaidCloud sends you from the server follows your language too, in ever
 | Inside PlaidCloud | The language you chose with the **Language** button. Your sign-in page and emails follow the same choice. |
 | The control plane and its sign-in page | The language you chose with its **Language** button in this browser. English (US) until you choose. The password or single sign-on screen after you click **Sign in** uses your browser's language. |
 | Sign-in and other screens before you sign in | Your browser's language. |
-| Signing up | The language you chose on the control plane in this browser, else English (US). The language stored on your organization, which billing and account emails use, is your browser's. |
+| Signing up | The language you chose on the control plane in this browser, else English (US). The language stored on your organization, which billing and account emails use, is your browser's. Sign-up emails use your browser's language. |
 
 If your browser or profile uses a language PlaidCloud doesn't offer, the text appears in English (US). Browsers set to Traditional Chinese (zh-TW or zh-HK) fall back to English (US) for server text.
 

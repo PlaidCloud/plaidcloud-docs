@@ -70,7 +70,7 @@ Auch die Texte, die PlaidCloud Ihnen vom Server sendet, folgen Ihrer Sprache, un
 | In PlaidCloud | Die Sprache, die Sie mit der Schaltfläche **Sprache** gewählt haben. Ihre Anmeldeseite und Ihre E-Mails folgen derselben Auswahl. |
 | Die Control Plane und ihre Anmeldeseite | Die Sprache, die Sie in diesem Browser mit ihrer Schaltfläche **Sprache** gewählt haben. Englisch (US), bis Sie wählen. Der Bildschirm für Passwort oder Single Sign-on nach einem Klick auf **Anmelden** verwendet die Sprache Ihres Browsers. |
 | Anmeldung und andere Bildschirme vor der Anmeldung | Die Sprache Ihres Browsers. |
-| Registrierung | Die Sprache, die Sie in diesem Browser in der Control Plane gewählt haben, sonst Englisch (US). Die bei Ihrer Organisation gespeicherte Sprache, die Abrechnungs- und Konto-E-Mails verwenden, ist die Sprache Ihres Browsers. |
+| Registrierung | Die Sprache, die Sie in diesem Browser in der Control Plane gewählt haben, sonst Englisch (US). Die bei Ihrer Organisation gespeicherte Sprache, die Abrechnungs- und Konto-E-Mails verwenden, ist die Sprache Ihres Browsers. E-Mails bei der Registrierung verwenden die Sprache Ihres Browsers. |
 
 Wenn Ihr Browser oder Profil eine Sprache verwendet, die PlaidCloud nicht anbietet, erscheint der Text auf Englisch (US). Browser, die auf Traditionelles Chinesisch (zh-TW oder zh-HK) eingestellt sind, greifen bei Servertexten auf Englisch (US) zurück.
 
