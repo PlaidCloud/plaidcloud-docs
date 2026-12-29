@@ -70,7 +70,7 @@ O texto que o PlaidCloud envia a você a partir do servidor também segue o seu 
 | Dentro do PlaidCloud | O idioma que você escolheu com o botão **Idioma**. Sua página de login e seus e-mails seguem a mesma escolha. |
 | O control plane e a página de login | O idioma que você escolheu com o botão **Idioma** dele neste navegador. English (US) até você escolher. A tela de senha ou de login único depois de clicar em **Entrar** usa o idioma do seu navegador. |
 | Login e outras telas antes de você entrar | O idioma do seu navegador. |
-| Cadastro | O idioma que você escolheu no control plane neste navegador; se não, English (US). O idioma armazenado na sua organização, que os e-mails de cobrança e de conta usam, é o do seu navegador. |
+| Cadastro | O idioma que você escolheu no control plane neste navegador; se não, English (US). O idioma armazenado na sua organização, que os e-mails de cobrança e de conta usam, é o do seu navegador. Os e-mails de cadastro usam o idioma do seu navegador. |
 
 Se o seu navegador ou perfil usar um idioma que o PlaidCloud não oferece, o texto aparece em inglês (EUA). Navegadores configurados para chinês tradicional (zh-TW ou zh-HK) usam o inglês (EUA) como alternativa para o texto do servidor.
 
