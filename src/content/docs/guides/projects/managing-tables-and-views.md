@@ -285,8 +285,8 @@ Over REST, `PUT /rest/v1/analyze/table/cluster-by` takes `project_id`, `table_id
 **To duplicate a table:**
 
 
-1. Selecting the table
-2. Click on the duplicate button on the top toolbar.
+1. Select the table.
+2. Click **Actions** › **Duplicate Selected Tables** on the toolbar.
 
 The copy is independent of the original: it doesn't take the original's steps or its published name.
 

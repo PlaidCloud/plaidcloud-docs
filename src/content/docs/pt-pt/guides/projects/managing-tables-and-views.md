@@ -286,8 +286,8 @@ Através de REST, `PUT /rest/v1/analyze/table/cluster-by` recebe `project_id`, `
 **Para duplicar uma tabela:**
 
 
-1. Selecione a tabela
-2. Clique no botão Duplicar na barra de ferramentas superior.
+1. Selecione a tabela.
+2. Clique em **Ações** › **Duplicar tabelas selecionadas** na barra de ferramentas.
 
 A cópia é independente do original: não herda os passos do original nem o nome publicado dele.
 
