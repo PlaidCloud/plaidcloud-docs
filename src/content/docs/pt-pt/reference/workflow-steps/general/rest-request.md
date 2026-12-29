@@ -77,3 +77,14 @@ As **Novas tentativas** aplicam-se apenas a métodos idempotentes (GET/HEAD/OPTI
 
 * No modo de variáveis, o passo faz um único pedido; a paginação e a análise de linhas não se aplicam.
 * As variáveis capturadas são referenciadas a jusante pelo nome, por exemplo `{my_call_status}`.
+
+## O passo Pedido Postman
+
+O passo mais antigo **Pedido Postman**, em **Sistemas externos** e depois **REST** na lista de passos, envia um pedido de uma coleção do Postman. Para trabalho novo, use Pedido REST, que também pode carregar uma coleção do Postman.
+
+* **Ligação**, **Coleção** e **Operação** — a ligação do Postman, uma das coleções que a respetiva chave de API consegue ler e um pedido dessa coleção. Escolher o pedido preenche o endpoint, os parâmetros, os cabeçalhos e o corpo.
+* **Predefinição de autenticação** — a ligação REST que autentica o pedido, ou `None`. Só se autentica no seu próprio anfitrião, por `https`: qualquer outro endpoint é recusado e nada é enviado.
+* **Endpoint** — um URL completo ou um caminho no anfitrião da predefinição.
+* **Parâmetros de caminho** e **Parâmetros de consulta** — um valor ocupa o lugar do parâmetro com o mesmo nome no endpoint. Um valor em branco deixa o endpoint como está, pelo que um `{{name}}` nele continua a precisar de um valor.
+* **Modo de streaming** — `Single Request`, `Offset Paging` ou `Next Page URL Paging`. O caminho dos itens e os campos de paginação são escritos em JSON, como `["items"]`.
+* **Tabela de destino** *(opcional)* — recebe o pedido numa coluna `Request JSON` e a resposta numa coluna `Response JSON`. Quando a resposta não tem nada no caminho dos itens, a tabela mantém as suas linhas e o passo termina com um aviso. Sem tabela de destino, o passo apenas envia o pedido.

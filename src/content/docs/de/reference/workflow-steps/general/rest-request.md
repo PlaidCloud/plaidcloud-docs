@@ -77,3 +77,14 @@ Der Editor hebt erkannte `{{...}}`-Token im Endpunkt, in den Header- und Abfrage
 
 * Im Variablenmodus sendet der Schritt eine einzelne Anfrage. Paginierung und Zeilen-Parsing gelten nicht.
 * Erfasste Variablen werden nachgelagert über ihren Namen referenziert, z. B. `{my_call_status}`.
+
+## Der Schritt Postman-Anfrage
+
+Der ältere Schritt **Postman-Anfrage**, in der Schrittliste unter **Externe Systeme** und dann **REST**, sendet eine Anfrage aus einer Postman-Sammlung. Verwenden Sie für neue Arbeiten den Schritt REST-Anfrage, der ebenfalls eine Postman-Sammlung laden kann.
+
+* **Verbindung**, **Sammlung** und **Vorgang** — die Postman-Verbindung, eine der Sammlungen, die ihr API-Schlüssel lesen kann, und eine Anfrage in dieser Sammlung. Wenn Sie die Anfrage auswählen, werden Endpunkt, Parameter, Header und Text ausgefüllt.
+* **Authentifizierungsvorgabe** — die REST-Verbindung, die die Anfrage authentifiziert, oder `None`. Sie authentifiziert nur bei ihrem eigenen Host und nur über `https`: Jeder andere Endpunkt wird abgelehnt, und es wird nichts gesendet.
+* **Endpunkt** — eine vollständige URL oder ein Pfad auf dem Host der Vorgabe.
+* **Pfadparameter** und **Abfrageparameter** — ein Wert ersetzt den gleichnamigen Parameter des Endpunkts. Ein leerer Wert lässt den Endpunkt unverändert, sodass ein darin enthaltenes `{{name}}` trotzdem einen Wert braucht.
+* **Streaming-Modus** — `Single Request`, `Offset Paging` oder `Next Page URL Paging`. Der Elementpfad und die Paginierungsfelder werden als JSON geschrieben, etwa `["items"]`.
+* **Zieltabelle** *(optional)* — erhält die Anfrage in einer Spalte `Request JSON` und die Antwort in einer Spalte `Response JSON`. Enthält die Antwort am Elementpfad nichts, behält die Tabelle ihre Zeilen und der Schritt endet mit einer Warnung. Ohne Zieltabelle sendet der Schritt nur die Anfrage.
