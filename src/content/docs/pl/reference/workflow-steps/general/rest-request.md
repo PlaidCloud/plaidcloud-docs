@@ -80,11 +80,11 @@ Edytor podświetla wykryte tokeny `{{...}}` w tabelach punktu końcowego, nagł�
 
 ## Krok Żądanie Postman
 
-Starszy krok **Żądanie Postman**, w sekcji **Systemy zewnętrzne**, a następnie **REST** na liście kroków, wysyła jedno żądanie z kolekcji Postman. Do nowych zadań używaj kroku Żądanie REST, który także może wczytać kolekcję Postman.
+Starszy krok **Żądanie Postman**, w sekcji **Systemy zewnętrzne**, a następnie **REST** na liście kroków, wysyła żądanie z kolekcji Postman. Do nowych zadań używaj kroku Żądanie REST, który także może wczytać kolekcję Postman.
 
 * **Połączenie**, **Kolekcja** i **Operacja** — połączenie Postman, jedna z kolekcji, które może odczytać jego klucz API, oraz żądanie z tej kolekcji. Wybranie żądania wypełnia punkt końcowy, parametry, nagłówki i treść.
-* **Ustawienie wstępne uwierzytelniania** — połączenie REST, które uwierzytelnia żądanie, albo `None`. Uwierzytelnia się tylko na własnym hoście i tylko przez `https`: każdy inny punkt końcowy jest odrzucany i nic nie zostaje wysłane.
+* **Ustawienie wstępne uwierzytelniania** — połączenie REST, które uwierzytelnia żądanie, albo `None`. Ustawienie, które uwierzytelnia, robi to tylko na własnym hoście i tylko przez `https`: każdy inny punkt końcowy jest odrzucany i nic nie zostaje wysłane.
 * **Punkt końcowy** — pełny adres URL albo ścieżka na hoście ustawienia wstępnego.
-* **Parametry ścieżki** i **Parametry zapytania** — wartość zastępuje parametr punktu końcowego o tej samej nazwie. Pusta wartość pozostawia punkt końcowy bez zmian, więc zawarte w nim `{{name}}` nadal wymaga wartości.
+* **Parametry ścieżki** i **Parametry zapytania** — wartość zastępuje parametr punktu końcowego o tej samej nazwie, a parametr zapytania, którego punkt końcowy nie ma, jest dodawany. Pusta wartość pozostawia własny parametr punktu końcowego bez zmian, więc zawarte w nim `{{name}}` nadal wymaga wartości.
 * **Tryb strumieniowania** — `Single Request`, `Offset Paging` lub `Next Page URL Paging`. Ścieżkę elementów i pola stronicowania zapisuje się jako JSON, na przykład `["items"]`.
 * **Tabela docelowa** *(opcjonalne)* — otrzymuje żądanie w kolumnie `Request JSON` i odpowiedź w kolumnie `Response JSON`. Gdy odpowiedź nie zawiera nic pod ścieżką elementów, tabela zachowuje swoje wiersze, a krok kończy się ostrzeżeniem. Bez tabeli docelowej krok tylko wysyła żądanie.

@@ -83,8 +83,8 @@ O editor destaca os tokens `{{...}}` detectados no endpoint, nas tabelas de cabe
 A etapa mais antiga **Solicitação Postman**, em **Sistemas externos** e depois **REST** na lista de etapas, envia uma solicitação de uma coleção do Postman. Para trabalhos novos, use Solicitação REST, que também pode carregar uma coleção do Postman.
 
 * **Conexão**, **Coleção** e **Operação** — a conexão do Postman, uma das coleções que a chave de API dela pode ler e uma solicitação dessa coleção. Escolher a solicitação preenche o endpoint, os parâmetros, os cabeçalhos e o corpo.
-* **Predefinição de autenticação** — a conexão REST que autentica a solicitação, ou `None`. Ela só se autentica no próprio host, por `https`: qualquer outro endpoint é recusado, e nada é enviado.
+* **Predefinição de autenticação** — a conexão REST que autentica a solicitação, ou `None`. Uma predefinição que se autentica só o faz no próprio host, por `https`: qualquer outro endpoint é recusado, e nada é enviado.
 * **Endpoint** — uma URL completa ou um caminho no host da predefinição.
-* **Parâmetros de caminho** e **Parâmetros de consulta** — um valor ocupa o lugar do parâmetro de mesmo nome no endpoint. Um valor em branco deixa o endpoint como está, então um `{{name}}` nele ainda precisa de um valor.
+* **Parâmetros de caminho** e **Parâmetros de consulta** — um valor ocupa o lugar do parâmetro de mesmo nome no endpoint, e um parâmetro de consulta que o endpoint não tem é adicionado. Um valor em branco deixa o parâmetro do próprio endpoint como está, então um `{{name}}` nele ainda precisa de um valor.
 * **Modo de streaming** — `Single Request`, `Offset Paging` ou `Next Page URL Paging`. O caminho dos itens e os campos de paginação são escritos em JSON, como `["items"]`.
 * **Tabela de destino** *(opcional)* — recebe a solicitação em uma coluna `Request JSON` e a resposta em uma coluna `Response JSON`. Quando a resposta não tem nada no caminho dos itens, a tabela mantém suas linhas e a etapa termina com um aviso. Sem tabela de destino, a etapa apenas envia a solicitação.
