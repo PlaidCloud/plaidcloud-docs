@@ -44,6 +44,8 @@ Um ficheiro que o modelo pede e que não está no repositório, ou um caminho qu
 
 Antes de um relatório ser processado, o passo remove o ficheiro que a última execução deixou no mesmo caminho. Um relatório que falha, ou que nunca arranca, não deixa nenhum PDF antigo para um passo posterior entregar como se fosse desta execução. Um ficheiro que não pode ser removido é substituído pelo novo. [Reports Batch](/pt-pt/reference/workflow-steps/reports/reports-batch/) faz o mesmo para cada linha.
 
+Um passo sem um modelo para gerar também remove o ficheiro antigo: nenhum foi escolhido, o caminho não pode ser resolvido com as variáveis desta execução, não é um modelo Typst ou não está no repositório. O passo não gera nada e termina com um aviso. Como não há um PDF novo que o substitua, um ficheiro antigo que não possa ser removido faz o passo falhar.
+
 ## Quando a execução para antes de terminar
 
 Quando a execução do passo para antes de terminar e volta a parar quando é repetida, por exemplo por ficar sem memória, o erro indica o motivo, tal como em [Reports Batch](/pt-pt/reference/workflow-steps/reports/reports-batch/#quando-uma-linha-falha).

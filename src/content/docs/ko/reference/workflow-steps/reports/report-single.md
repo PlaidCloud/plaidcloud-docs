@@ -44,6 +44,8 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 보고서를 렌더링하기 전에 단계는 지난 실행이 같은 경로에 남긴 파일을 제거합니다. 실패했거나 시작되지 않은 보고서는 이후 단계가 이번 실행의 결과로 전달할 이전 PDF를 남기지 않습니다. 제거할 수 없는 파일은 새 파일로 덮어씁니다. [Reports Batch](/ko/reference/workflow-steps/reports/reports-batch/)도 행마다 같은 작업을 합니다.
 
+렌더링할 템플릿이 없는 단계도 이전 파일을 제거합니다. 템플릿을 선택하지 않았거나, 이번 실행의 변수로 경로를 확인할 수 없거나, Typst 템플릿이 아니거나, 저장소에 없는 경우입니다. 단계는 아무것도 렌더링하지 않고 경고와 함께 완료됩니다. 덮어쓸 새 PDF가 없으므로 이전 파일을 제거할 수 없으면 단계가 실패합니다.
+
 ## 실행이 일찍 중단될 때
 
 단계의 실행이 끝나기 전에 중단되고 다시 시도해도 다시 중단되면(예: 메모리 부족), [Reports Batch](/ko/reference/workflow-steps/reports/reports-batch/#행이-실패할-때)와 마찬가지로 오류가 그 사유를 알려 줍니다.

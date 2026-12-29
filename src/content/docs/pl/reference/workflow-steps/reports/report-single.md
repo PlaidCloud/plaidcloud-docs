@@ -44,6 +44,8 @@ Plik, o który prosi szablon, a którego nie ma w repozytorium, albo ścieżka, 
 
 Przed renderowaniem raportu krok usuwa plik, który poprzednie uruchomienie zostawiło pod tym samym adresem. Raport, który się nie powiedzie lub w ogóle się nie rozpocznie, nie zostawia starego pliku PDF, który kolejny krok mógłby dostarczyć jako wynik tego uruchomienia. Plik, którego nie można usunąć, jest nadpisywany nowym. [Reports Batch](/pl/reference/workflow-steps/reports/reports-batch/) robi to samo dla każdego wiersza.
 
+Krok bez szablonu do wyrenderowania również usuwa stary plik: nie wybrano szablonu, nie można ustalić jego ścieżki na podstawie zmiennych tego uruchomienia, nie jest to szablon Typst albo nie ma go w repozytorium. Krok niczego nie renderuje i kończy się ostrzeżeniem. Nowy plik PDF nie nadpisze wtedy starego, więc jeśli starego pliku nie można usunąć, krok kończy się niepowodzeniem.
+
 ## Gdy uruchomienie zatrzyma się przed zakończeniem
 
 Gdy uruchomienie kroku zatrzyma się przed zakończeniem i zatrzyma się ponownie przy ponownej próbie, na przykład z powodu braku pamięci, błąd podaje przyczynę, tak jak w [Reports Batch](/pl/reference/workflow-steps/reports/reports-batch/#gdy-wiersz-się-nie-powiedzie).

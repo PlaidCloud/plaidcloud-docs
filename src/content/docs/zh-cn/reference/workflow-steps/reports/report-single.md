@@ -44,6 +44,8 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 报表渲染之前，步骤会删除上一次运行在同一路径留下的文件。失败或从未启动的报表不会留下旧的 PDF，以免后续步骤将其当作本次运行的结果投递。无法删除的文件会被新文件覆盖。[Reports Batch](/zh-cn/reference/workflow-steps/reports/reports-batch/) 对每一行也是如此。
 
+没有可渲染模板的步骤也会删除旧文件：未选择模板、无法用本次运行的变量解析其路径、它不是 Typst 模板，或它不在仓库中。步骤不会渲染任何内容，并以警告结束。由于没有新的 PDF 覆盖旧文件，如果旧文件无法删除，步骤就会失败。
+
 ## 运行提前停止时
 
 当步骤的运行在完成前停止，且重试后再次停止时，例如内存不足，错误会给出原因，与 [Reports Batch 步骤](/zh-cn/reference/workflow-steps/reports/reports-batch/#行失败时)相同。

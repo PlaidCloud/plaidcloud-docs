@@ -83,7 +83,7 @@ Les **Nouvelles tentatives** ne s'appliquent qu'aux méthodes idempotentes (GET/
 L'ancienne étape **Requête Postman**, sous **Systèmes externes** puis **REST** dans la liste des étapes, envoie une requête d'une collection Postman. Pour tout nouveau travail, utilisez Requête REST, qui peut aussi charger une collection Postman.
 
 * **Connexion**, **Collection** et **Opération** — la connexion Postman, l'une des collections que sa clé d'API peut lire et une requête de cette collection. Choisir la requête remplit le point de terminaison, les paramètres, les en-têtes et le corps.
-* **Préréglage d'authentification** — la connexion REST qui authentifie la requête, ou `None`. Un préréglage qui s'authentifie ne le fait qu'auprès de son propre hôte, en `https` : tout autre point de terminaison est refusé et rien n'est envoyé.
+* **Préréglage d'authentification** — la connexion REST qui authentifie la requête, ou `None`. Un préréglage qui s'authentifie, ou qui contient des identifiants sous **En-têtes par défaut**, n'est utilisé que pour son propre hôte, en `https` : tout autre point de terminaison est refusé et rien n'est envoyé.
 * **Point de terminaison** — une URL complète, ou un chemin sur l'hôte du préréglage.
 * **Paramètres de chemin** et **Paramètres de requête** — une valeur prend la place du paramètre du même nom dans le point de terminaison, et un paramètre de requête absent du point de terminaison y est ajouté. Une valeur vide laisse tel quel le paramètre du point de terminaison, donc un `{{name}}` qu'il contient a toujours besoin d'une valeur.
 * **Mode de diffusion en continu** — `Single Request`, `Offset Paging` ou `Next Page URL Paging`. Le chemin des éléments et les champs de pagination s'écrivent en JSON, par exemple `["items"]`.
