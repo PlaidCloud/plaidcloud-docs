@@ -65,16 +65,16 @@ Uma aplicação publicada com um projeto lê por predefinição as tabelas desse
 ### Para aplicações existentes
 
 1. Abra **Aplicações**.
-2. Clique no ícone de lápis e régua (Atribuir a projeto…) na linha da aplicação que pretende mover.
-3. Escolha o **Projeto** e clique em **Rever**.
-4. Leia o resultado. Lista os membros da área de trabalho que podem abrir hoje a aplicação mas não são membros do projeto.
+2. Clique no ícone de lápis e régua (Atribuir a projeto…) na linha da aplicação que pretende mover, ou escolha **Atribuir a projeto…** no Panel Studio.
+3. Em **Atribuir a projeto**, **Projeto atual** indica o projeto da aplicação, ou **Sem projeto**. Para uma aplicação num projeto, **Projeto** começa nesse projeto. Escolha o projeto para onde mover a aplicação.
+4. Após uma breve pausa, a caixa de diálogo mostra quantas pessoas perdem acesso e quantas o ganham, como em *2 perdem o acesso · 5 ganham acesso*. Quando consegue ver os membros da área de trabalho, indica também os nomes, até 25 de cada, seguidos de *e mais N*; caso contrário, mostra apenas as contagens. Quando ninguém é afetado, indica *Ninguém perde nem ganha acesso.*
 5. Clique em **Atribuir**.
 
-Rever não altera nada. A coluna **Projeto** em **Aplicações** mostra o projeto de cada aplicação.
+Se escolher o próprio projeto da aplicação, é mostrado *Sem alterações: … já está em ….* e **Atribuir** fica desativado. Se o PlaidCloud não conseguir verificar quem tem acesso durante a pré-visualização, a caixa de diálogo indica-o e oferece **Tentar novamente**, e **Atribuir** continua desativado. Se a verificação falhar ao clicar em **Atribuir**, a caixa de diálogo indica-o e pode clicar em **Atribuir** novamente. Escolher um projeto não altera nada até clicar em **Atribuir**. A coluna **Projeto** em **Aplicações** mostra o projeto de cada aplicação.
 
 ### Acesso
 
-Uma aplicação num projeto só abre para os membros desse projeto. **Rever** lista os membros da área de trabalho que não estão no projeto, para que os possa adicionar antes de atribuir a aplicação.
+Uma aplicação num projeto só abre para os membros desse projeto. Uma aplicação num projeto instalado a partir do Catálogo de aplicações com funções da aplicação abre, em vez disso, para as pessoas que tenham uma das funções da aplicação dessa instalação; as funções de projeto não concedem nada nela. Consulte [Funções da aplicação](/pt-pt/guides/projects/app-catalog/#funções-da-aplicação). Uma aplicação sem projeto abre para todos os membros da área de trabalho. As contagens em **Atribuir a projeto** resultam da mesma regra que o PlaidCloud usa quando alguém abre a aplicação, pelo que mostram quem pode abrir a aplicação hoje e quem a pode abrir depois da mudança.
 
 ## Passos seguintes
 

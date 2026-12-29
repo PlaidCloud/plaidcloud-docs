@@ -65,16 +65,16 @@ Eine App, die mit einem Projekt veröffentlicht wurde, liest standardmäßig die
 ### Für vorhandene Apps
 
 1. Öffnen Sie **Apps**.
-2. Klicken Sie in der Zeile der App, die Sie verschieben möchten, auf das Stift-und-Lineal-Symbol (Projekt zuweisen…).
-3. Wählen Sie das **Projekt** und klicken Sie auf **Prüfen**.
-4. Lesen Sie das Ergebnis. Es listet die Workspace-Mitglieder auf, die die App heute öffnen können, aber keine Mitglieder des Projekts sind.
+2. Klicken Sie in der Zeile der App, die Sie verschieben möchten, auf das Stift-und-Lineal-Symbol (Projekt zuweisen…) oder wählen Sie in Panel Studio **Projekt zuweisen…**.
+3. Im Dialog **Projekt zuweisen** nennt **Aktuelles Projekt** das Projekt der App oder **Kein Projekt**. Bei einer App in einem Projekt steht **Projekt** zunächst auf diesem Projekt. Wählen Sie das Projekt, in das Sie die App verschieben möchten.
+4. Nach einer kurzen Pause zeigt der Dialog, wie viele Personen den Zugriff verlieren und wie viele ihn erhalten, etwa *2 verlieren den Zugriff · 5 erhalten Zugriff*. Wenn Sie Workspace-Mitglieder sehen können, nennt er sie auch, jeweils bis zu 25, danach *und N weitere*; andernfalls zeigt er nur die Anzahl. Ist niemand betroffen, steht dort *Niemand verliert oder erhält Zugriff.*
 5. Klicken Sie auf **Zuweisen**.
 
-Prüfen ändert nichts. Die Spalte **Projekt** in **Apps** zeigt das Projekt jeder App.
+Wenn Sie das eigene Projekt der App wählen, erscheint *Keine Änderung: … ist bereits in ….*, und **Zuweisen** bleibt ausgeschaltet. Kann PlaidCloud in der Vorschau nicht prüfen, wer Zugriff hat, sagt der Dialog das und bietet **Erneut versuchen** an, und **Zuweisen** bleibt ausgeschaltet. Schlägt die Prüfung beim Klicken auf **Zuweisen** fehl, sagt der Dialog das, und Sie können erneut auf **Zuweisen** klicken. Die Auswahl eines Projekts ändert nichts, bis Sie auf **Zuweisen** klicken. Die Spalte **Projekt** in **Apps** zeigt das Projekt jeder App.
 
 ### Zugriff
 
-Eine App in einem Projekt öffnet sich nur für Mitglieder dieses Projekts. **Prüfen** listet die Workspace-Mitglieder auf, die nicht im Projekt sind, damit Sie sie hinzufügen können, bevor Sie die App zuweisen.
+Eine App in einem Projekt öffnet sich nur für Mitglieder dieses Projekts. Eine App in einem aus dem App-Katalog installierten Projekt mit App-Rollen öffnet sich stattdessen für Personen, die eine der App-Rollen dieser Installation innehaben; Projektrollen gewähren darin nichts. Siehe [App-Rollen](/de/guides/projects/app-catalog/#app-rollen). Eine App ohne Projekt öffnet sich für jedes Workspace-Mitglied. Die Zahlen in **Projekt zuweisen** folgen derselben Regel, die PlaidCloud anwendet, wenn jemand die App öffnet; sie zeigen also, wer die App heute öffnen kann und wer nach dem Verschieben.
 
 ## Nächste Schritte
 

@@ -64,16 +64,16 @@ An app published with a project reads that project's tables by default, so `tabl
 ### For Existing Apps
 
 1. Open **Apps**.
-2. Click the pencil-and-ruler icon (Assign to project…) on the row of the app you want to move.
-3. Choose the **Project** and click **Review**.
-4. Read the result. It lists the workspace members who can open the app today but are not members of the project.
+2. Click the pencil-and-ruler icon (Assign to project…) on the row of the app you want to move, or choose **Assign to project…** in Panel Studio.
+3. In **Assign to Project**, **Current project** names the app's project, or **No project**. For an app in a project, **Project** starts on that project. Choose the project to move the app to.
+4. After a short pause the dialog shows how many people lose access and how many gain it, as in *2 lose access · 5 gain access*. When you can see workspace members it names them too, up to 25 each, then *and N more*; otherwise it gives the counts only. When no one is affected it says *No one loses or gains access.*
 5. Click **Assign**.
 
-Review changes nothing. The **Project** column in **Apps** shows each app's project.
+Choosing the app's own project shows *No change: … is already in …* and leaves **Assign** off. If PlaidCloud can't check who has access while previewing, the dialog says so and offers **Try again**, and **Assign** stays off. If the check fails when you click **Assign**, the dialog says so and you can click **Assign** again. Choosing a project changes nothing until you click **Assign**. The **Project** column in **Apps** shows each app's project.
 
 ### Access
 
-An app in a project opens only for members of that project. **Review** lists the workspace members who aren't in the project, so you can add them before you assign the app.
+An app in a project opens only for members of that project. An app in a project installed from the App Catalog with app roles opens for the people who hold one of the app roles of that install instead; project roles grant nothing in it. See [App Roles](/guides/projects/app-catalog/#app-roles). An app with no project opens for every workspace member. The counts in **Assign to Project** come from the same rule PlaidCloud uses when someone opens the app, so they show who can open the app today and who can after the move.
 
 ## Next Steps
 
