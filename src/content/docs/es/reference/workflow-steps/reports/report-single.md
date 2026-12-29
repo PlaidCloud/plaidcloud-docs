@@ -44,6 +44,8 @@ Un archivo que la plantilla pide y que no está en el repositorio, o una ruta qu
 
 Antes de generar un informe, el paso elimina el archivo que la última ejecución dejó en la misma ruta. Un informe que falla, o que nunca se inicia, no deja un PDF antiguo que un paso posterior entregue como el de esta ejecución. Un archivo que no se puede eliminar lo sobrescribe el nuevo. [Reports Batch](/es/reference/workflow-steps/reports/reports-batch/) hace lo mismo con cada fila.
 
+Un paso sin una plantilla que generar también elimina el archivo antiguo: no hay ninguna seleccionada, su ruta no se puede resolver con las variables de esta ejecución, no es una plantilla de Typst o no está en el repositorio. El paso no genera nada y finaliza con una advertencia. Como no hay un PDF nuevo que lo reemplace, un archivo antiguo que no se puede eliminar hace que el paso falle.
+
 ## Cuando la ejecución se detiene antes de tiempo
 
 Cuando la ejecución del paso se detiene antes de terminar y vuelve a detenerse al reintentarla, por ejemplo porque se quedó sin memoria, el error indica el motivo, como en [Reports Batch](/es/reference/workflow-steps/reports/reports-batch/#cuando-falla-una-fila).

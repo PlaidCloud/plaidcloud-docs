@@ -83,7 +83,7 @@ Der Editor hebt erkannte `{{...}}`-Token im Endpunkt, in den Header- und Abfrage
 Der ältere Schritt **Postman-Anfrage**, in der Schrittliste unter **Externe Systeme** und dann **REST**, sendet eine Anfrage aus einer Postman-Sammlung. Verwenden Sie für neue Arbeiten den Schritt REST-Anfrage, der ebenfalls eine Postman-Sammlung laden kann.
 
 * **Verbindung**, **Sammlung** und **Vorgang** — die Postman-Verbindung, eine der Sammlungen, die ihr API-Schlüssel lesen kann, und eine Anfrage in dieser Sammlung. Wenn Sie die Anfrage auswählen, werden Endpunkt, Parameter, Header und Text ausgefüllt.
-* **Authentifizierungsvorgabe** — die REST-Verbindung, die die Anfrage authentifiziert, oder `None`. Eine Vorgabe, die authentifiziert, tut dies nur bei ihrem eigenen Host und nur über `https`: Jeder andere Endpunkt wird abgelehnt, und es wird nichts gesendet.
+* **Authentifizierungsvorgabe** — die REST-Verbindung, die die Anfrage authentifiziert, oder `None`. Eine Vorgabe, die authentifiziert oder unter **Standard-Header** Zugangsdaten enthält, wird nur für ihren eigenen Host und nur über `https` verwendet: Jeder andere Endpunkt wird abgelehnt, und es wird nichts gesendet.
 * **Endpunkt** — eine vollständige URL oder ein Pfad auf dem Host der Vorgabe.
 * **Pfadparameter** und **Abfrageparameter** — ein Wert ersetzt den gleichnamigen Parameter des Endpunkts, und ein Abfrageparameter, den der Endpunkt nicht hat, wird hinzugefügt. Ein leerer Wert lässt den Parameter des Endpunkts unverändert, sodass ein darin enthaltenes `{{name}}` trotzdem einen Wert braucht.
 * **Streaming-Modus** — `Single Request`, `Offset Paging` oder `Next Page URL Paging`. Der Elementpfad und die Paginierungsfelder werden als JSON geschrieben, etwa `["items"]`.
