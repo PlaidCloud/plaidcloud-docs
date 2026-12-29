@@ -76,3 +76,14 @@ The editor highlights detected `{{...}}` tokens in the endpoint, header and quer
 
 * In variable mode the step makes a single request; pagination and row parsing don't apply.
 * Captured variables are referenced downstream by name, e.g. `{my_call_status}`.
+
+## The Postman Request Step
+
+The older **Postman Request** step, under **External Systems** and then **REST** in the step list, sends one request from a Postman collection. For new work, use REST Request, which can load a Postman collection too.
+
+* **Connection**, **Collection** and **Operation** — the Postman connection, one of the collections its API key can read, and a request in that collection. Picking the request fills in the endpoint, parameters, headers and body.
+* **Authentication preset** — the REST connection that signs the request in, or `None`. It signs in to its own host only, over `https`: an endpoint anywhere else is refused, and nothing is sent.
+* **Endpoint** — a full URL, or a path on the preset's host.
+* **Path Parameters** and **Query Parameters** — a value takes the place of the endpoint's parameter of the same name. A blank value leaves the endpoint as it is, so a `{{name}}` in it still needs a value.
+* **Streaming Mode** — `Single Request`, `Offset Paging` or `Next Page URL Paging`. The items path and the paging fields are written as JSON, such as `["items"]`.
+* **Target Table** *(optional)* — gets the request in a `Request JSON` column and the response in a `Response JSON` column. When the response has nothing at the items path, the table keeps its rows and the step ends with a warning. With no target table, the step only sends the request.
