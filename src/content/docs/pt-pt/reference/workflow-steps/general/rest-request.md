@@ -83,7 +83,7 @@ As **Novas tentativas** aplicam-se apenas a métodos idempotentes (GET/HEAD/OPTI
 O passo mais antigo **Pedido Postman**, em **Sistemas externos** e depois **REST** na lista de passos, envia um pedido de uma coleção do Postman. Para trabalho novo, use Pedido REST, que também pode carregar uma coleção do Postman.
 
 * **Ligação**, **Coleção** e **Operação** — a ligação do Postman, uma das coleções que a respetiva chave de API consegue ler e um pedido dessa coleção. Escolher o pedido preenche o endpoint, os parâmetros, os cabeçalhos e o corpo.
-* **Predefinição de autenticação** — a ligação REST que autentica o pedido, ou `None`. Uma predefinição que se autentica só o faz no seu próprio anfitrião, por `https`: qualquer outro endpoint é recusado e nada é enviado.
+* **Predefinição de autenticação** — a ligação REST que autentica o pedido, ou `None`. Uma predefinição que se autentica, ou que tem uma credencial em **Cabeçalhos predefinidos**, só é usada para o seu próprio anfitrião, por `https`: qualquer outro endpoint é recusado e nada é enviado.
 * **Endpoint** — um URL completo ou um caminho no anfitrião da predefinição.
 * **Parâmetros de caminho** e **Parâmetros de consulta** — um valor ocupa o lugar do parâmetro com o mesmo nome no endpoint, e um parâmetro de consulta que o endpoint não tenha é adicionado. Um valor em branco deixa o parâmetro do próprio endpoint como está, pelo que um `{{name}}` nele continua a precisar de um valor.
 * **Modo de streaming** — `Single Request`, `Offset Paging` ou `Next Page URL Paging`. O caminho dos itens e os campos de paginação são escritos em JSON, como `["items"]`.
