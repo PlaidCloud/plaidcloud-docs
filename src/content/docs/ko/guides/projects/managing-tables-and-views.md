@@ -288,6 +288,8 @@ REST에서는 `PUT /rest/v1/analyze/table/cluster-by`가 `project_id`, `table_id
 1. 테이블을 선택합니다.
 2. 상단 도구 모음에서 복제 버튼을 클릭합니다.
 
+복사본은 원본과 독립적이며, 원본의 단계나 게시된 이름을 가져오지 않습니다.
+
 
 ## 테이블에서 Panel 앱 만들기
 

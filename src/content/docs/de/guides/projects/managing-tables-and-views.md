@@ -289,6 +289,8 @@ Der Schlüssel wird sofort auf der Tabelle im Warehouse gesetzt. Eine Tabelle, d
 1. Wählen Sie die Tabelle aus
 2. Klicken Sie in der oberen Symbolleiste auf die Schaltfläche „Duplizieren“.
 
+Die Kopie ist vom Original unabhängig: Sie übernimmt weder dessen Schritte noch dessen veröffentlichten Namen.
+
 
 ## Panel-App aus einer Tabelle erstellen
 

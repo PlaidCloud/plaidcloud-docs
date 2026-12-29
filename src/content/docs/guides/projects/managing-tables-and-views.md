@@ -288,6 +288,8 @@ Over REST, `PUT /rest/v1/analyze/table/cluster-by` takes `project_id`, `table_id
 1. Selecting the table
 2. Click on the duplicate button on the top toolbar.
 
+The copy is independent of the original: it doesn't take the original's steps or its published name.
+
 
 ## Create a Panel App From a Table
 

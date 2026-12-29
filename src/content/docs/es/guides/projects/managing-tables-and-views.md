@@ -288,6 +288,8 @@ Mediante REST, `PUT /rest/v1/analyze/table/cluster-by` recibe `project_id`, `tab
 1. Seleccione la tabla
 2. Haga clic en el botón de duplicar de la barra de herramientas superior.
 
+La copia es independiente del original: no toma los pasos del original ni su nombre publicado.
+
 
 ## Crear una aplicación Panel a partir de una tabla
 

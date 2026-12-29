@@ -292,6 +292,8 @@ Przez REST `PUT /rest/v1/analyze/table/cluster-by` przyjmuje `project_id`, `tabl
 1. Zaznacz tabelę
 2. Kliknij przycisk duplikowania na górnym pasku narzędzi.
 
+Kopia jest niezależna od oryginału: nie przejmuje kroków oryginału ani jego opublikowanej nazwy.
+
 
 ## Tworzenie aplikacji Panel z tabeli
 
