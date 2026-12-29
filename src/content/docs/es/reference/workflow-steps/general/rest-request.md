@@ -77,3 +77,14 @@ Los **Reintentos** se aplican solo a los métodos idempotentes (GET/HEAD/OPTIONS
 
 * En el modo de variables, el paso realiza una sola solicitud; la paginación y el análisis de filas no se aplican.
 * Las variables capturadas se referencian más adelante por su nombre, por ejemplo `{my_call_status}`.
+
+## El paso Solicitud de Postman
+
+El paso más antiguo **Solicitud de Postman**, en **Sistemas externos** y luego **REST** en la lista de pasos, envía una solicitud de una colección de Postman. Para trabajo nuevo, use Solicitud REST, que también puede cargar una colección de Postman.
+
+* **Conexión**, **Colección** y **Operación**: la conexión de Postman, una de las colecciones que su clave de API puede leer y una solicitud de esa colección. Al elegir la solicitud se rellenan el punto de conexión, los parámetros, los encabezados y el cuerpo.
+* **Preajuste de autenticación**: la conexión REST que autentica la solicitud, o `None`. Un preajuste que se autentica lo hace solo en su propio host y mediante `https`: cualquier otro punto de conexión se rechaza y no se envía nada.
+* **Punto de conexión**: una URL completa o una ruta en el host del preajuste.
+* **Parámetros de ruta** y **Parámetros de consulta**: un valor ocupa el lugar del parámetro del punto de conexión con el mismo nombre, y un parámetro de consulta que el punto de conexión no tenga se añade. Un valor en blanco deja como está el parámetro del propio punto de conexión, así que un `{{name}}` que contenga sigue necesitando un valor.
+* **Modo de transmisión**: `Single Request`, `Offset Paging` o `Next Page URL Paging`. La ruta de elementos y los campos de paginación se escriben en JSON, como `["items"]`.
+* **Tabla de destino** *(opcional)*: recibe la solicitud en una columna `Request JSON` y la respuesta en una columna `Response JSON`. Cuando la respuesta no tiene nada en la ruta de elementos, la tabla conserva sus filas y el paso termina con una advertencia. Sin tabla de destino, el paso solo envía la solicitud.
