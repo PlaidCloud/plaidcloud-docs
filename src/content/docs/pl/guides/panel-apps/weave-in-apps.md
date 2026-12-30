@@ -19,7 +19,7 @@ Weave nie odpowiada, dopóki czat nie znajdzie się w aplikacji (dodany przez je
 
 ## Ask Weave w aplikacji zbudowanej na powłoce Mission Control
 
-Powłoka Mission Control to `plaidcloud_panel.shell`, którą aplikacja uruchamia za pomocą `serve()` w swoim `app.py` i którą Studio kopiuje dla nowej aplikacji. Zapewnia aplikacji **Mission Control**, **Setup** i jej własne strony oraz ma Ask Weave na każdej stronie jako panel po prawej stronie. Autor aplikacji niczego nie dodaje i nie powinien dodawać drugiego czatu. Aplikacja, która buduje własny układ za pomocą `pcp.App`, nie jest zbudowana na powłoce i nadal dodaje `WeaveChat`. Panel, przywrócona rozmowa i **New conversation** wymagają obrazu bazowego Panel 0.12.4 lub nowszego, a logo Weave na przycisku wymaga wersji 0.12.5.
+Powłoka Mission Control to `plaidcloud_panel.shell`, którą aplikacja uruchamia za pomocą `serve()` w swoim `app.py`. Zapewnia aplikacji **Mission Control**, **Setup** i jej własne strony oraz ma Ask Weave na każdej stronie jako panel po prawej stronie. Autor aplikacji niczego nie dodaje i nie powinien dodawać drugiego czatu. Aplikacja, która buduje własny układ za pomocą `pcp.App`, nie jest zbudowana na powłoce i nadal dodaje `WeaveChat`. Nowa aplikacja Studio zaczyna od `pcp.App`, więc także dodaje `WeaveChat`. Panel, przywrócona rozmowa i **New conversation** wymagają obrazu bazowego Panel 0.12.4 lub nowszego, a logo Weave na przycisku wymaga wersji 0.12.5.
 
 - **Otwieranie.** Kliknij logo Weave w nagłówku aplikacji albo naciśnij **Ctrl+J** (**Cmd+J** na komputerze Mac), aby otworzyć panel **Ask Weave**. Kursor trafia do pola, w którym piszesz. Naciśnij te same klawisze lub kliknij logo, aby zamknąć panel. **Mission Control** nie ma karty **Ask Weave**.
 - **Gdzie Weave jest wyłączony.** Przycisku i panelu nie ma, a Ctrl+J lub Cmd+J robi to, co robi Twoja przeglądarka. Włącz Weave zgodnie z opisem w sekcji [Włączanie Weave dla aplikacji](#włączanie-weave-dla-aplikacji).
@@ -27,7 +27,7 @@ Powłoka Mission Control to `plaidcloud_panel.shell`, którą aplikacja uruchami
 - **Gdzie się otwiera.** Panel startuje zamknięty. Na ekranie szerszym niż 768 pikseli otwiera się ponownie tak, jak go zostawiono, co PlaidCloud zapisuje dla każdej osoby w danej aplikacji. Na telefonie zawsze startuje zamknięty.
 - **Ostatnia rozmowa.** Gdy otworzysz aplikację ponownie, panel pokazuje Twoją ostatnią rozmowę w tej aplikacji, do jej 20 ostatnich wiadomości, a odpowiedź, która wciąż była pisana, jest kontynuowana. To tylko Twoja własna rozmowa w tej aplikacji, i to dopiero po zaakceptowaniu informacji o tym, jak Weave wykorzystuje Twoje dane. Jest pamiętana przez 90 dni od Twojego ostatniego pytania w aplikacji. Jeśli aplikacja została w międzyczasie przeniesiona do innego projektu lub usunięto rozmowę z czatu Weave w samym PlaidCloud, rozmowa nie wraca. Jej odpowiedzi wracają jako tekst, bez źródeł i zapytań.
 - **Zacznij od nowa.** Przycisk z ikoną **New conversation** w nagłówku panelu czyści rozmowę, a Twoje następne pytanie rozpoczyna nową. Wyczyszczona rozmowa nie wraca po ponownym otwarciu aplikacji. Przycisk nic nie robi, gdy Weave wciąż odpowiada na ostatnie pytanie, i informuje o tym; nic nie robi także wtedy, gdy informacja o tym, jak Weave wykorzystuje Twoje dane, czeka na zaakceptowanie, lub gdy czatu nie można używać.
-- **Zmiana strony.** Rozmowa należy do panelu, a nie do strony, więc zostaje po przejściu na inną stronę, po odświeżeniu aplikacji i po zakończeniu uruchomienia. Każde pytanie informuje Weave, na której stronie jesteś.
+- **Zmiana strony.** Rozmowa należy do panelu, a nie do strony, więc zostaje po przejściu na inną stronę, po naciśnięciu **Refresh** i po zakończeniu uruchomienia. Każde pytanie informuje Weave, na której stronie jesteś.
 - **Drukowanie.** Przycisk i panel nie są drukowane.
 
 Własne przyciski i komunikaty panelu są po niemiecku lub francusku, gdy o to poprosi język przeglądarki osoby przeglądającej, tak jak w sekcji [Co widzą osoby przeglądające](#co-widzą-osoby-przeglądające). Aplikacja Dash nie zmienia się w żaden sposób.
@@ -55,7 +55,7 @@ pn.Row(region, chat).servable()
 
 Twórz czat raz na stronę, w skrypcie aplikacji. Drugi `WeaveChat` na tej samej stronie to drugie pole czatu w jednej aplikacji.
 
-Na obrazie bazowym 0.12.4 lub nowszym `WeaveChat`, który umieścisz samodzielnie, także pokazuje przy otwarciu strony ostatnią rozmowę osoby przeglądającej w aplikacji, na tych samych warunkach co w [panelu](#ask-weave-w-aplikacji-zbudowanej-na-powłoce-mission-control). Nie ma własnego przycisku **New conversation**.
+Na obrazie bazowym 0.12.4 lub nowszym `WeaveChat`, który umieścisz samodzielnie, także pokazuje przy otwarciu strony ostatnią rozmowę osoby przeglądającej w aplikacji, na tych samych warunkach co w [panelu](#ask-weave-w-aplikacji-zbudowanej-na-powłoce-mission-control). Nie ma własnego przycisku **New conversation**; możesz wywołać `new_conversation()` czatu z własnego przycisku.
 
 ## Dodawanie czatu do aplikacji Dash
 

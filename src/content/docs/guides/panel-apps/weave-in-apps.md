@@ -18,7 +18,7 @@ Weave doesn't answer until the chat is in the app (added by its author, or built
 
 ## Ask Weave in an App Built on the Mission Control Shell
 
-The Mission Control shell is `plaidcloud_panel.shell`, which an app starts with `serve()` in its `app.py` and which Studio copies for a new app. It gives an app **Mission Control**, **Setup** and its own pages, and has Ask Weave on every page as a panel on the right. The app's author adds nothing and shouldn't add a second chat. An app that builds its own layout with `pcp.App` isn't built on the shell and still adds `WeaveChat`. The panel, the restored conversation and **New conversation** need the Panel base image 0.12.4 or later, and the Weave logo on the button needs 0.12.5.
+The Mission Control shell is `plaidcloud_panel.shell`, which an app starts with `serve()` in its `app.py`. It gives an app **Mission Control**, **Setup** and its own pages, and has Ask Weave on every page as a panel on the right. The app's author adds nothing and shouldn't add a second chat. An app that builds its own layout with `pcp.App` isn't built on the shell and still adds `WeaveChat`. A new Studio app starts from `pcp.App`, so it adds `WeaveChat` as well. The panel, the restored conversation and **New conversation** need the Panel base image 0.12.4 or later, and the Weave logo on the button needs 0.12.5.
 
 - **Open it.** Click the Weave logo in the app's header, or press **Ctrl+J** (**Cmd+J** on a Mac), to open the **Ask Weave** panel. The cursor goes to the box where you type. Press the same keys, or click the logo, to close it. **Mission Control** has no **Ask Weave** card.
 - **Where Weave is off.** The button and the panel aren't there, and Ctrl+J or Cmd+J does what your browser does. Turn Weave on as described in [Turn Weave On for the App](#turn-weave-on-for-the-app).
@@ -26,7 +26,7 @@ The Mission Control shell is `plaidcloud_panel.shell`, which an app starts with 
 - **Where it opens.** The panel starts closed. On a screen wider than 768 pixels it reopens the way you left it, which PlaidCloud saves for each person in that app. On a phone it always starts closed.
 - **Your last conversation.** When you open the app again, the panel shows your last conversation in that app, up to its last 20 messages, and an answer that was still being written carries on. It is only your own conversation in that app, and only after you have accepted the notice on how Weave uses your data. It is remembered for 90 days after your last question in the app. If the app has since moved to another project, or you deleted the conversation from the Weave chat in PlaidCloud itself, it doesn't come back. Its answers come back as text, without their sources or queries.
 - **Start again.** The **New conversation** icon button in the panel's header clears the conversation, and your next question starts a new one. A conversation you cleared doesn't come back when you open the app again. The button does nothing while Weave is still answering your last question, and says so; it also does nothing while the notice on how Weave uses your data waits to be accepted, or when the chat can't be used.
-- **Changing page.** The conversation belongs to the panel, not to a page, so it stays when you go to another page, when the app refreshes and when a run finishes. Each question tells Weave which page you are on.
+- **Changing page.** The conversation belongs to the panel, not to a page, so it stays when you go to another page, when you press **Refresh** and when a run finishes. Each question tells Weave which page you are on.
 - **Printing.** The button and the panel aren't printed.
 
 The panel's own buttons and messages are in German or French when the viewer's browser language asks for it, as in [What Viewers See](#what-viewers-see). A Dash app is not changed by any of this.
@@ -54,7 +54,7 @@ pn.Row(region, chat).servable()
 
 Create the chat once per page, in the app script. A second `WeaveChat` on the same page is a second chat box on one app.
 
-On the base image 0.12.4 or later, a `WeaveChat` you place yourself also shows the viewer's last conversation in the app when the page opens, with the same conditions as in the [panel](#ask-weave-in-an-app-built-on-the-mission-control-shell). It has no **New conversation** button of its own.
+On the base image 0.12.4 or later, a `WeaveChat` you place yourself also shows the viewer's last conversation in the app when the page opens, with the same conditions as in the [panel](#ask-weave-in-an-app-built-on-the-mission-control-shell). It has no **New conversation** button of its own; you can call the chat's `new_conversation()` from a button of your own.
 
 ## Add the Chat to a Dash App
 

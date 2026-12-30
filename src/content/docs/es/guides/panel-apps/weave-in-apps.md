@@ -19,7 +19,7 @@ Weave no responde hasta que el chat está en la aplicación (lo agrega su autor 
 
 ## Ask Weave en una aplicación creada con el shell de Mission Control
 
-El shell de Mission Control es `plaidcloud_panel.shell`, que una aplicación inicia con `serve()` en su `app.py` y que Studio copia para una aplicación nueva. Le da a una aplicación **Mission Control**, **Setup** y sus propias páginas, y tiene Ask Weave en cada página como un panel a la derecha. El autor de la aplicación no agrega nada y no debería agregar un segundo chat. Una aplicación que crea su propio diseño con `pcp.App` no está creada con el shell y sigue agregando `WeaveChat`. El panel, la conversación restaurada y **New conversation** necesitan la imagen base de Panel 0.12.4 o posterior, y el logotipo de Weave en el botón necesita la 0.12.5.
+El shell de Mission Control es `plaidcloud_panel.shell`, que una aplicación inicia con `serve()` en su `app.py`. Le da a una aplicación **Mission Control**, **Setup** y sus propias páginas, y tiene Ask Weave en cada página como un panel a la derecha. El autor de la aplicación no agrega nada y no debería agregar un segundo chat. Una aplicación que crea su propio diseño con `pcp.App` no está creada con el shell y sigue agregando `WeaveChat`. Una aplicación nueva de Studio parte de `pcp.App`, por lo que también agrega `WeaveChat`. El panel, la conversación restaurada y **New conversation** necesitan la imagen base de Panel 0.12.4 o posterior, y el logotipo de Weave en el botón necesita la 0.12.5.
 
 - **Abrirlo.** Haga clic en el logotipo de Weave del encabezado de la aplicación, o pulse **Ctrl+J** (**Cmd+J** en un Mac), para abrir el panel **Ask Weave**. El cursor pasa al cuadro donde escribe. Pulse las mismas teclas, o haga clic en el logotipo, para cerrarlo. **Mission Control** no tiene tarjeta **Ask Weave**.
 - **Donde Weave está desactivado.** El botón y el panel no aparecen, y Ctrl+J o Cmd+J hace lo que hace su navegador. Active Weave como se describe en [Activar Weave para la aplicación](#activar-weave-para-la-aplicación).
@@ -27,7 +27,7 @@ El shell de Mission Control es `plaidcloud_panel.shell`, que una aplicación ini
 - **Dónde se abre.** El panel empieza cerrado. En una pantalla de más de 768 píxeles de ancho se vuelve a abrir como usted lo dejó, lo que PlaidCloud guarda para cada persona en esa aplicación. En un teléfono siempre empieza cerrado.
 - **Su última conversación.** Cuando vuelve a abrir la aplicación, el panel muestra su última conversación en esa aplicación, hasta sus últimos 20 mensajes, y una respuesta que aún se estaba escribiendo continúa. Es solo su propia conversación en esa aplicación, y solo después de que haya aceptado el aviso sobre cómo usa Weave sus datos. Se recuerda durante 90 días después de su última pregunta en la aplicación. Si la aplicación se ha movido desde entonces a otro proyecto, o usted eliminó la conversación desde el chat de Weave en el propio PlaidCloud, no vuelve. Sus respuestas vuelven como texto, sin sus fuentes ni consultas.
 - **Empezar de nuevo.** El botón de icono **New conversation** del encabezado del panel borra la conversación, y su siguiente pregunta inicia una nueva. Una conversación que borró no vuelve cuando abre la aplicación otra vez. El botón no hace nada mientras Weave aún responde a su última pregunta, y lo indica; tampoco hace nada mientras el aviso sobre cómo usa Weave sus datos espera a ser aceptado, ni cuando el chat no se puede usar.
-- **Cambiar de página.** La conversación pertenece al panel, no a una página, por lo que permanece cuando va a otra página, cuando la aplicación se actualiza y cuando termina una ejecución. Cada pregunta indica a Weave en qué página está usted.
+- **Cambiar de página.** La conversación pertenece al panel, no a una página, por lo que permanece cuando va a otra página, cuando pulsa **Refresh** y cuando termina una ejecución. Cada pregunta indica a Weave en qué página está usted.
 - **Impresión.** El botón y el panel no se imprimen.
 
 Los botones y mensajes propios del panel están en alemán o en francés cuando lo pide el idioma del navegador del espectador, como en [Qué ven los espectadores](#qué-ven-los-espectadores). Una aplicación de Dash no cambia por nada de esto.
@@ -55,7 +55,7 @@ pn.Row(region, chat).servable()
 
 Cree el chat una sola vez por página, en el script de la aplicación. Un segundo `WeaveChat` en la misma página es un segundo cuadro de chat en una misma aplicación.
 
-Con la imagen base 0.12.4 o posterior, un `WeaveChat` que usted mismo coloca también muestra la última conversación del espectador en la aplicación cuando se abre la página, con las mismas condiciones que en el [panel](#ask-weave-en-una-aplicación-creada-con-el-shell-de-mission-control). No tiene botón **New conversation** propio.
+Con la imagen base 0.12.4 o posterior, un `WeaveChat` que usted mismo coloca también muestra la última conversación del espectador en la aplicación cuando se abre la página, con las mismas condiciones que en el [panel](#ask-weave-en-una-aplicación-creada-con-el-shell-de-mission-control). No tiene botón **New conversation** propio; puede llamar a `new_conversation()` del chat desde un botón suyo.
 
 ## Agregar el chat a una aplicación de Dash
 
