@@ -23,11 +23,11 @@ Połączenie uwierzytelnia się jako aplikacja przy użyciu **poświadczeń klie
 | Identyfikator klienta | Tekst | Identyfikator aplikacji (klienta) rejestracji aplikacji Entra. |
 | Klucz tajny klienta | Tekst | Klucz tajny klienta rejestracji aplikacji. Przechowywany w postaci zaszyfrowanej. |
 | ID tenanta | Tekst | Identyfikator Twojego tenanta Azure AD. |
-| Zasób/zakres | Tekst | Żądany zakres OAuth2, zwykle adres URL środowiska z dodanym `/.default`. |
+| Podmiot prawny / firma (dataAreaId) | Tekst | Firma, której używają księgowanie dzienników i eksporty zbiorcze, np. `USMF`. Pobranie OData jej nie używa. |
 
 ## Encje dostępne do importu
 
-Krok **Import D365 F&O Entity** obejmuje sześć encji: `main_accounts`, `currencies`, `customers`, `vendors`, `released_products`, `ledger_journal_headers`. Każde pobranie działa w trybie synchronizacji `odata` (wywołanie bezpośrednie, do rutynowych pobrań) lub w trybie zbiorczym `dmf` (asynchroniczne zadanie eksportu Data Management Framework, do dużych wyodrębnień) i obsługuje filtry po stronie serwera dla poszczególnych encji, w tym zakresy dat, kont i wymiarów. Pełny opis pól znajdziesz w opisie kroku [Import D365 F&O Entity](/pl/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity/).
+Krok **Import D365 F&O Entity** obejmuje 15 encji, od kont głównych i klientów po wiersze faktur klienta i transakcje magazynowe. Każde pobranie wywołuje OData bezpośrednio, z filtrami na polach swojej encji, lub uruchamia eksport zbiorczy przez Data Management Framework. Pełny opis pól znajdziesz w opisie kroku [Import D365 F&O Entity](/pl/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity/).
 
 ## Księgowanie zapisów dziennika
 
@@ -37,8 +37,8 @@ Krok **D365 F&O: Post Journal Entry** księguje zapisy dziennika księgi główn
 
 | Ograniczenie | Co to oznacza |
 |---|---|
-| Tryb synchronizacji DMF ma opóźnienie wyodrębniania | Pobranie w trybie `dmf` czeka na asynchroniczne zadanie eksportu — jest wyraźnie wolniejsze niż pobranie `odata` o tym samym rozmiarze. |
-| Filtrowanie według wymiarów zależy od struktury | Wymiaru finansowego, który nie należy do struktury kont, nie można filtrować po stronie serwera; ogranicz go w przepływie pracy po pobraniu. |
+| Eksport zbiorczy wolniej się rozpoczyna | Czeka na zadanie w D365 F&O, więc trwa znacznie dłużej niż pobranie OData o tym samym rozmiarze. |
+| Nagłówków dziennika księgi głównej nie można filtrować według daty ani wymiaru finansowego | Przychodzą bez obu tych danych, więc przepływ pracy też nie może ich później według nich przefiltrować. |
 ## Powiązane
 
 - [Połączenie z Dynamics 365 Finance & Operations (przewodnik)](/pl/guides/connections/dynamics-365-fo/) — krok po kroku: utwórz połączenie, przetestuj je, zaimportuj encję i zaksięguj dziennik.

@@ -8,7 +8,7 @@ Pasos de flujo de trabajo que leen y escriben en Dynamics 365 Finance & Operatio
 
 ## Pasos
 
-- [Import D365 F&O Entity](/es/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity/): datos maestros y encabezados de diarios, en modo OData o masivo de DMF, con filtros en el servidor.
+- [Import D365 F&O Entity](/es/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity/): datos de referencia, encabezados de diarios, líneas de facturas, movimientos de inventario y de presupuesto, mediante OData o como exportación masiva.
 - [D365 F&O: Post Journal Entry](/es/reference/workflow-steps/dynamics-365-fo/dynamics-365-fo-post/): contabiliza asientos de diario del libro mayor, con un asiento de reversión contabilizado para las correcciones.
 
 ## Relacionado

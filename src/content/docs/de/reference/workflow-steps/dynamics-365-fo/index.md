@@ -8,7 +8,7 @@ Workflow-Schritte, die über Ihre [D365-F&O-Verbindung](/de/guides/connections/d
 
 ## Schritte
 
-- [Import D365 F&O Entity](/de/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity/) – Stammdaten und Journalköpfe, im OData- oder DMF-Bulk-Modus, mit serverseitigen Filtern.
+- [Import D365 F&O Entity](/de/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity/) – Referenzdaten, Journalköpfe, Rechnungszeilen, Lager- und Budgetposten, über OData oder als Massenexport.
 - [D365 F&O: Post Journal Entry](/de/reference/workflow-steps/dynamics-365-fo/dynamics-365-fo-post/) – bucht Hauptbuch-Journalbuchungen, mit einer gebuchten Stornobuchung für Korrekturen.
 
 ## Verwandte Themen

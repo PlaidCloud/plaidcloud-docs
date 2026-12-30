@@ -21,7 +21,7 @@ import { Aside, Steps } from '@astrojs/starlight/components';
 - 为 PlaidCloud 创建的 **Entra ID (Azure AD) 应用注册**，带有**客户端密钥**，并已被授予对 D365 F&O 资源的应用程序权限（或经管理员同意的委派权限）。
 - 您的 Azure AD **租户 ID**。
 - PlaidCloud 应调用的 D365 F&O 环境的**环境 URL**（例如 `https://yourorg.operations.dynamics.com`）。
-- **资源/范围**值：通常是环境 URL 本身再加上 `/.default`，应用注册据此请求令牌。
+- 日记账过账到的**公司**的 `dataAreaId`（例如 `USMF`）。
 
 <Aside type="note">
 该连接以应用程序而不是用户的身份进行身份验证，即 Entra ID **客户端凭据**流程，与 PlaidCloud 用于其他 Microsoft REST 连接的 OAuth2 机制相同。没有交互式登录。
@@ -44,7 +44,7 @@ import { Aside, Steps } from '@astrojs/starlight/components';
    | 客户端 ID | Entra 应用注册的应用程序（客户端）ID。 |
    | 客户端密钥 | 应用注册的客户端密钥。 |
    | 租户 ID | 您的 Azure AD 租户 ID。 |
-   | 资源/范围 | 要请求的 OAuth2 范围，通常是环境 URL 加上 `/.default`。 |
+   | 法人实体/公司 (dataAreaId) | 日记账过账和批量导出使用的公司，例如 `USMF`。OData 拉取不使用它。 |
 
 4. 单击 `Create`。
 
@@ -58,7 +58,7 @@ Dynamics 连接保存为 REST 连接。如需更改其标头、身份验证或�
 
 1. 将 **Import D365 F&O Entity** 步骤添加到工作流。
 
-2. 将 **D365 F&O 连接**设置为您的连接，将**实体类型**设置为 `main_accounts`，将**目标表**设置为一个临时表。
+2. 将 **Dynamics 365 F&O 连接**设置为您的连接，将**目标表**设置为一个临时表。将**实体类型**保留为**会计科目表**。
 
 3. 运行该步骤（请参阅[在工作流中运行单个步骤](/zh-cn/guides/workflows/running-one-step-in-a-workflow/)）。
 
@@ -70,11 +70,11 @@ Dynamics 连接保存为 REST 连接。如需更改其标头、身份验证或�
 
 <Steps>
 
-1. 添加 **Import D365 F&O Entity** 步骤，并设置 **D365 F&O 连接**和**目标表**。
+1. 添加 **Import D365 F&O Entity** 步骤，并设置 **Dynamics 365 F&O 连接**和**目标表**。
 
-2. 将**实体类型**设置为您想要的记录，并将**同步模式**设置为：常规规模的提取用 `odata`，大型实体的批量提取用 `dmf`。
+2. 将**实体类型**设置为您想要的记录。如果提取量对 OData 来说过大，请勾选**批量导出（数据管理框架，适用于大批量拉取）**，并在**导出项目 (definitionGroupId)** 下指定一个现有的导出项目。
 
-3. 添加**筛选器**以限定提取范围：日期、科目和维度范围会被转换为请求的 OData `$filter`，并按实体限定为 D365 F&O 实际能够在服务器端筛选的字段。
+3. 添加筛选器，将提取限定为您需要的记录。每个实体都有自己的字段列表。批量导出不使用筛选器。
 
 4. 运行该步骤并检查目标表。
 
@@ -82,18 +82,7 @@ Dynamics 连接保存为 REST 连接。如需更改其标头、身份验证或�
 
 ### 实体与筛选器
 
-| 实体类型 | 提取内容 | 可筛选的字段 |
-|---|---|---|
-| `main_accounts` | 会计科目表 | 科目范围、维度 |
-| `currencies` | 货币主数据 | — |
-| `customers` | 客户主数据 | 科目范围 |
-| `vendors` | 供应商主数据 | 科目范围 |
-| `released_products` | 已发布产品主数据 | — |
-| `ledger_journal_headers` | 未过账和已过账的日记账标题 | 日期范围、科目范围、维度 |
-
-<Aside type="note">
-**同步模式：OData 与 DMF。**`odata` 直接调用 D365 F&O 的标准 OData 实体端点，这是最简单的路径，适合常规提取。`dmf` 提交异步的数据管理框架导出作业，并在其完成后下载生成的包，适用于大型实体（例如完整的 `ledger_journal_headers` 历史记录）的批量提取，这类提取通过普通 OData 分页会很慢或被截断。
-</Aside>
+该步骤涵盖 15 个实体。有关每个实体的提取内容以及可用于筛选的字段，请参阅[实体和可筛选字段](/zh-cn/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity/#实体和可筛选字段)。
 
 ## 过账日记账分录
 
@@ -105,7 +94,7 @@ Dynamics 连接保存为 REST 连接。如需更改其标头、身份验证或�
 
 2. 构建**行表**，每个 `journal_id` 有一行或多行，包含 `account`、`debit`、`credit`，以及您的分类账所需的任何维度列。
 
-3. 添加 **D365 F&O: Post Journal Entry** 步骤，设置 **D365 F&O 连接**、**标题表**、**行表**以及**结果表**。
+3. 添加 **D365 F&O: Post Journal Entry** 步骤，设置 **Dynamics 365 F&O 连接**、**总账日记账标题表**、**总账日记账行表**以及**过账结果表**。
 
 4. 保持勾选 **Validate Only** 并运行该步骤，PlaidCloud 会构建并检查每个分录，既不占用总账声明，也不过账任何内容。
 
@@ -126,8 +115,8 @@ PlaidCloud 将每个日记账分录提交给 D365 F&O 的异步自定义服务�
 ### 能力限制：实际过账前请阅读
 
 <Aside type="caution">
-- **DMF 同步模式存在提取延迟。**`dmf` 提取要等待异步导出作业，预计耗时会明显长于相同规模的 `odata` 提取，请勿将其用于小型的、对延迟敏感的读取。
-- **维度筛选取决于您的分类账维度设置。**不属于您科目结构的财务维度无法在服务器端筛选，请改为在提取之后于工作流中限定其范围。
+- **批量导出启动较慢。** 它要等待 D365 F&O 中的作业，因此耗时远长于相同规模的 OData 提取。请勿将其用于小规模提取。
+- **无法按日期或财务维度筛选总账日记账标题。** 它们到达时不包含这两项，因此之后也无法在工作流中按其筛选。预算登记分录可以在步骤中按 `AccountingDate` 筛选，并带有 `cost_center` 列，您的工作流可以按该列筛选。
 - **此连接器有别于通用的 [Dynamics REST 连接器](/zh-cn/reference/connectors/rest/dynamics/)。**后者面向其他 Dynamics 365 应用程序（例如销售/CRM），仅当您不是连接到 Finance & Operations 时才使用它。
 </Aside>
 

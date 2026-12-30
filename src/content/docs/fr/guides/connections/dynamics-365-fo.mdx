@@ -21,7 +21,7 @@ Dans Azure AD et D365 F&O, vous avez besoin des éléments suivants :
 - Un **enregistrement d'application Entra ID (Azure AD)** pour PlaidCloud avec un **secret client**, disposant d'une autorisation d'application (ou d'une autorisation déléguée consentie par un administrateur) sur la ressource D365 F&O.
 - L'**ID du locataire** Azure AD.
 - L'**URL de l'environnement** D365 F&O que PlaidCloud doit appeler (par exemple `https://yourorg.operations.dynamics.com`).
-- Une valeur de **ressource/portée** (scope), généralement l'URL de l'environnement elle-même suivie de `/.default`, pour laquelle l'enregistrement d'application demande un jeton.
+- Le `dataAreaId` de la **société** dans laquelle les journaux sont comptabilisés (par exemple `USMF`).
 
 <Aside type="note">
 La connexion s'authentifie en tant qu'application et non en tant qu'utilisateur : flux d'**identifiants client** d'Entra ID, le même mécanisme OAuth2 que PlaidCloud utilise pour d'autres connexions REST Microsoft. Il n'y a aucune connexion interactive.
@@ -44,7 +44,7 @@ La connexion s'authentifie en tant qu'application et non en tant qu'utilisateur�
    | ID client | L'ID d'application (client) de l'enregistrement d'application Entra. |
    | Secret client | Le secret client de l'enregistrement d'application. |
    | ID du locataire | L'ID de votre locataire Azure AD. |
-   | Ressource/portée | La portée OAuth2 à demander, généralement l'URL de l'environnement suivie de `/.default`. |
+   | Entité juridique / société (dataAreaId) | La société utilisée par la comptabilisation des journaux et les exportations en bloc, par ex. `USMF`. Une récupération OData ne l'utilise pas. |
 
 4. Cliquez sur `Create`.
 
@@ -58,7 +58,7 @@ Les connexions Dynamics sont enregistrées en tant que connexions REST. Faites u
 
 1. Ajoutez une étape **Import D365 F&O Entity** à un workflow.
 
-2. Définissez **Connexion D365 F&O** sur votre connexion, **Type d'entité** sur `main_accounts` et **Table cible** sur une table temporaire.
+2. Définissez **Connexion Dynamics 365 F&O** sur votre connexion et **Table cible** sur une table temporaire. Laissez **Type d'entité** sur **Plan comptable**.
 
 3. Exécutez l'étape (consultez [Exécuter une seule étape dans un workflow](/fr/guides/workflows/running-one-step-in-a-workflow/)).
 
@@ -70,11 +70,11 @@ Une table cible remplie confirme que le locataire, les identifiants et l'URL de 
 
 <Steps>
 
-1. Ajoutez une étape **Import D365 F&O Entity** et définissez **Connexion D365 F&O** et **Table cible**.
+1. Ajoutez une étape **Import D365 F&O Entity** et définissez **Connexion Dynamics 365 F&O** et **Table cible**.
 
-2. Définissez **Type d'entité** sur l'enregistrement souhaité, et **Mode de synchronisation** sur `odata` pour une récupération de taille normale ou sur `dmf` pour une extraction en masse d'une grande entité.
+2. Définissez **Type d'entité** sur les enregistrements souhaités. Pour une récupération trop volumineuse pour OData, cochez **Exportation en bloc (Data Management Framework — pour une extraction à gros volume)** et indiquez un projet d'exportation existant sous **Projet d'exportation (definitionGroupId)**.
 
-3. Ajoutez des **Filtres** pour borner la récupération : les plages de dates, de comptes et de dimensions sont traduites dans le `$filter` OData de la requête, limitées pour chaque entité aux champs que D365 F&O peut réellement filtrer côté serveur.
+3. Ajoutez des filtres pour limiter la récupération aux enregistrements dont vous avez besoin. Chaque entité a sa propre liste de champs. Une exportation en bloc ne les utilise pas.
 
 4. Exécutez l'étape et vérifiez la table cible.
 
@@ -82,18 +82,7 @@ Une table cible remplie confirme que le locataire, les identifiants et l'URL de 
 
 ### Entités et filtres
 
-| Type d'entité | Ce qu'il récupère | Champs filtrables |
-|---|---|---|
-| `main_accounts` | Le plan comptable | plage de comptes, dimension |
-| `currencies` | Données de base des devises | — |
-| `customers` | Données de base des clients | plage de comptes |
-| `vendors` | Données de base des fournisseurs | plage de comptes |
-| `released_products` | Données de base des produits libérés | — |
-| `ledger_journal_headers` | En-têtes de journal non comptabilisés et comptabilisés | plage de dates, plage de comptes, dimension |
-
-<Aside type="note">
-**Mode de synchronisation : OData ou DMF.** `odata` appelle directement les points de terminaison d'entités OData standard de D365 F&O : le chemin le plus simple, adapté aux récupérations courantes. `dmf` soumet une tâche d'export asynchrone du Data Management Framework et télécharge le paquet obtenu une fois celle-ci terminée : le chemin pour une extraction en masse d'une grande entité (par exemple tout l'historique de `ledger_journal_headers`) qui serait lente ou tronquée avec la pagination OData simple.
-</Aside>
+L'étape couvre 15 entités. Consultez [Entités et champs filtrables](/fr/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity/#entités-et-champs-filtrables) pour savoir ce que chacune récupère et selon quels champs elle peut filtrer.
 
 ## Comptabiliser des écritures de journal
 
@@ -105,7 +94,7 @@ L'étape **D365 F&O: Post Journal Entry** comptabilise des écritures de journal
 
 2. Créez une **table des lignes** (une ou plusieurs lignes par `journal_id`) avec `account`, `debit`, `credit` et toutes les colonnes de dimensions exigées par votre grand livre.
 
-3. Ajoutez une étape **D365 F&O: Post Journal Entry**, puis définissez **Connexion D365 F&O**, **Table d'en-tête**, **Table des lignes** et une **Table de résultat**.
+3. Ajoutez une étape **D365 F&O: Post Journal Entry**, puis définissez **Connexion Dynamics 365 F&O**, **Table d'en-têtes du journal général**, **Table de lignes du journal général** et une **Table de résultat de comptabilisation**.
 
 4. Laissez **Validate Only** coché et exécutez l'étape : PlaidCloud construit et contrôle chaque écriture sans réservation dans le registre et sans rien comptabiliser.
 
@@ -126,8 +115,8 @@ Cette étape ne supprime ni ne réécrit jamais une écriture comptabilisée. Po
 ### Limites de capacités : à lire avant de comptabiliser en production
 
 <Aside type="caution">
-- **Le mode de synchronisation DMF a une latence d'extraction.** Une récupération `dmf` attend une tâche d'export asynchrone ; comptez un délai nettement plus long qu'une récupération `odata` de même taille, et ne l'utilisez pas pour une lecture de petite taille sensible à la latence.
-- **Le filtrage par dimension dépend de la configuration des dimensions de votre grand livre.** Une dimension financière qui ne fait pas partie de votre structure de comptes n'est pas filtrable côté serveur ; restreignez-la plutôt dans votre workflow après la récupération.
+- **Une exportation en bloc est plus lente à démarrer.** Elle attend une tâche dans D365 F&O et prend donc beaucoup plus de temps qu'une récupération OData de même taille. Ne l'utilisez pas pour une petite récupération.
+- **Les en-têtes de journal du grand livre ne peuvent pas être filtrés par date ni par dimension financière.** Ils arrivent sans l'une ni l'autre, si bien qu'un workflow ne peut pas non plus les filtrer ensuite. Les écritures du registre budgétaire peuvent être filtrées par `AccountingDate` dans l'étape, et arrivent avec une colonne `cost_center` sur laquelle votre workflow peut filtrer.
 - **Ce connecteur est distinct du [connecteur Dynamics REST](/fr/reference/connectors/rest/dynamics/) générique.** Ce dernier cible d'autres applications Dynamics 365 (par exemple Sales/CRM) ; n'y recourez que si vous ne vous connectez pas à Finance & Operations.
 </Aside>
 

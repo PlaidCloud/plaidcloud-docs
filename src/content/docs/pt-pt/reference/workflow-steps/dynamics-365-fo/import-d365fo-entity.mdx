@@ -1,6 +1,6 @@
 ---
 title: "Import D365 F&O Entity (passo)"
-description: Obtenha uma entidade OData do Dynamics 365 Finance & Operations ou uma extração em massa DMF para uma tabela de projeto, com filtros de intervalo de datas, contas e dimensões aplicados no servidor.
+description: Obtenha uma entidade do Dynamics 365 Finance & Operations para uma tabela de projeto, por OData ou como exportação em massa, com filtros aplicados pelo D365 F&O.
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity.mdx
 ---
 
@@ -8,37 +8,46 @@ import { Aside } from '@astrojs/starlight/components';
 
 ## Descrição
 
-Importa uma entidade do Dynamics 365 Finance & Operations através da sua [ligação D365 F&O](/pt-pt/guides/connections/dynamics-365-fo/) para uma tabela de projeto. Escolha a ligação, o tipo de entidade, o modo de sincronização e quaisquer filtros; o passo obtém os registos correspondentes e escreve-os, sem necessidade de criar uma consulta OData.
+Importa uma entidade do Dynamics 365 Finance & Operations através da sua [ligação D365 F&O](/pt-pt/guides/connections/dynamics-365-fo/) para uma tabela de projeto. Escolha a ligação, o tipo de entidade e quaisquer filtros; o passo obtém os registos correspondentes e escreve-os, sem necessidade de criar uma consulta OData.
 
-Este é um passo genérico pré-definido — um único tipo de passo abrange seis entidades, desde dados mestre/de referência (contas principais, moedas, clientes, fornecedores, produtos lançados) a registos transacionais (cabeçalhos de diário do razão), quer numa chamada OData direta quer numa extração em massa DMF assíncrona.
+Um único tipo de passo abrange 15 entidades, desde dados de referência, como contas principais e clientes, a registos como linhas de faturas de cliente. Chama diretamente o OData ou executa uma exportação em massa através da Data Management Framework (DMF).
 
 ## Configuração
 
 | Campo | Obrigatório | Notas |
 |---|---|---|
-| Ligação D365 F&O | Sim | A ligação D365 F&O através da qual ler. |
+| Ligação Dynamics 365 F&O | Sim | A ligação D365 F&O através da qual ler. |
 | Tabela de destino | Sim | A tabela de projeto para onde os resultados são escritos. É totalmente sobrescrita em cada execução. |
-| Tipo de entidade | Sim | A entidade a obter. Por predefinição `main_accounts`. Uma de `main_accounts`, `currencies`, `customers`, `vendors`, `released_products`, `ledger_journal_headers`. |
-| Modo de sincronização | Sim | Por predefinição `odata`. `odata` chama diretamente o ponto de acesso OData padrão da entidade. `dmf` submete uma tarefa de exportação assíncrona da Data Management Framework e transfere o resultado quando termina — para obtenções demasiado grandes ou lentas com a paginação OData simples. |
-| Filtros | Não | Filtros de intervalo e de igualdade traduzidos para o `$filter` OData do pedido. Cada entidade restringe os filtros aos campos que o D365 F&O consegue de facto avaliar no servidor — um campo não suportado é rejeitado, não descartado em silêncio. |
+| Tipo de entidade | Sim | A entidade a obter. **Plano de contas** está selecionado de início. Consulte a tabela abaixo. |
+| Entre empresas (todas as entidades jurídicas a que a ligação pode aceder) | Não | Lê todas as entidades jurídicas a que a ligação pode aceder. Sem esta opção, o D365 F&O responde apenas por uma empresa: a empresa predefinida do utilizador do D365 F&O ao qual o registo de aplicação está mapeado, e não a empresa da ligação. Para extrair uma única outra empresa, selecione esta opção e filtre por `dataAreaId`. |
+| Exportação em massa (Data Management Framework — para extrações de grande volume) | Não | Executa uma tarefa de exportação no D365 F&O e carrega o ficheiro que esta produz, para uma obtenção demasiado grande ou lenta por OData. Os filtros e a opção entre empresas são ignorados: o projeto de exportação no D365 F&O decide o que o ficheiro contém, para a empresa da ligação. O passo falha se a tarefa não terminar em 30 minutos. |
+| Projeto de exportação (definitionGroupId) | Com uma exportação em massa | Um projeto de exportação que já existe na área de trabalho Data Management do D365 F&O. O passo não cria nenhum. |
+| Filtros (opcional) | Não | Cada linha tem **Campo**, **Operador** e **Valor**, e um registo tem de cumprir todas as linhas. O D365 F&O aplica-os, pelo que só são enviados os registos correspondentes. |
 
 ### Entidades e campos filtráveis
 
-| Tipo de entidade | O que obtém | Campos filtráveis |
+| Tipo de entidade | O que obtém | Campos que um filtro pode utilizar |
 |---|---|---|
-| `main_accounts` | Plano de contas | intervalo de contas, dimensão |
-| `currencies` | Dados mestre de moedas | — |
-| `customers` | Dados mestre de clientes | intervalo de contas |
-| `vendors` | Dados mestre de fornecedores | intervalo de contas |
-| `released_products` | Dados mestre de produtos lançados | — |
-| `ledger_journal_headers` | Cabeçalhos de diário, lançados e não lançados | intervalo de datas, intervalo de contas, dimensão |
+| Plano de contas | Contas principais, com o seu plano de contas | `MainAccountId`, `MainAccountType` |
+| Contas principais | Contas principais, com a sua categoria e a sua conta entre empresas | `MainAccountId` |
+| Moedas | Moedas | `CurrencyCode` |
+| Clientes | Clientes | `CustomerAccount`, `dataAreaId` |
+| Fornecedores | Fornecedores | `VendorAccountNumber`, `dataAreaId` |
+| Produtos lançados | Produtos lançados | `ItemNumber`, `ProductGroupId`, `dataAreaId` |
+| Cabeçalhos de diário do razão geral (não lançados) | Cabeçalhos de todos os diários do razão geral, incluindo os já lançados, sem datas nem dimensões financeiras | `JournalBatchNumber`, `JournalName`, `dataAreaId` |
+| Entidades jurídicas | Entidades jurídicas, com a sua moeda e o seu calendário fiscal | `LegalEntityId` |
+| Períodos do calendário fiscal | Períodos, com as suas datas e o seu estado | `FiscalCalendarId` |
+| Taxas de câmbio | Taxas de câmbio por tipo e data de início | `FromCurrencyCode`, `ToCurrencyCode` |
+| Valores de dimensões financeiras | Valores de cada dimensão financeira | `DimensionAttributeName` |
+| Linhas de faturas de cliente | Linhas de faturas de cliente | `dataAreaId`, `InvoiceDate` (data) |
+| Transações de inventário | Transações de inventário | `dataAreaId`, `DatePhysical` (data) |
+| Inventário disponível | Quantidade e valor disponíveis | `dataAreaId`, `ItemId` |
+| Movimentos do registo de orçamento | Movimentos do registo de orçamento | `dataAreaId`, `AccountingDate` (data) |
 
-<Aside type="note">
-Os filtros de **intervalo** de datas, contas e dimensões (limites do tipo `ge`/`le`) são a principal forma de delimitar uma obtenção de `ledger_journal_headers` — uma obtenção sem limites do histórico de transações pode ser muito grande. Defina pelo menos um limite numa entidade grande antes de executar sobre dados de produção.
-</Aside>
+Um campo de texto só aceita **Igual a (eq)** e **Diferente de (ne)**. Um campo de data aceita todos os operadores, com o valor escrito como `YYYY-MM-DD`. Utilize duas linhas num campo de data para um intervalo: uma com **Maior ou igual a (ge)** e outra com **Menor ou igual a (le)**. Deixe **Intervalo de** e **Intervalo até** vazios: uma linha que os utilize falha.
 
 <Aside type="caution">
-O modo `dmf` (em massa) aguarda uma tarefa de exportação assíncrona e é substancialmente mais lento do que o modo `odata` para a mesma entidade e o mesmo conjunto de filtros. Reserve-o para extrações demasiado grandes para uma obtenção OData direta.
+Uma exportação em massa aguarda uma tarefa no D365 F&O, pelo que demora muito mais do que uma extração OData dos mesmos registos. Reserve-a para extrações demasiado grandes para o OData.
 </Aside>
 
 ## Relacionado
