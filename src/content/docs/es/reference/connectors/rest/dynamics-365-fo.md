@@ -27,7 +27,7 @@ La conexión se autentica como aplicación mediante **credenciales de cliente** 
 
 ## Entidades disponibles para importar
 
-El paso **Import D365 F&O Entity** abarca seis entidades: `main_accounts`, `currencies`, `customers`, `vendors`, `released_products`, `ledger_journal_headers`. Cada extracción se ejecuta en modo de sincronización `odata` (una llamada directa, para extracciones rutinarias) o en modo masivo `dmf` (un trabajo de exportación asíncrono del Data Management Framework, para extracciones grandes), y admite filtros del lado del servidor por entidad, incluidos rangos de fechas, cuentas y dimensiones. Consulte [Import D365 F&O Entity](/es/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity/) (paso) para ver la referencia completa de campos.
+El paso **Import D365 F&O Entity** abarca 15 entidades, desde cuentas principales y clientes hasta líneas de facturas de cliente y transacciones de inventario. Cada extracción llama directamente a OData, con filtros en los campos de su entidad, o ejecuta una exportación masiva mediante el Data Management Framework. Consulte [Import D365 F&O Entity](/es/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity/) (paso) para ver la referencia completa de campos.
 
 ## Contabilización de asientos de diario
 
@@ -37,8 +37,8 @@ El paso **D365 F&O: Post Journal Entry** contabiliza asientos de diario del libr
 
 | Limitación | Qué significa |
 |---|---|
-| El modo de sincronización DMF tiene latencia de extracción | Una extracción `dmf` espera un trabajo de exportación asíncrono, por lo que es mucho más lenta que una extracción `odata` del mismo tamaño. |
-| El filtrado por dimensión depende de la estructura | Una dimensión financiera que no forma parte de su estructura de cuentas no se puede filtrar en el servidor; limítela en su flujo de trabajo después de la extracción. |
+| Una exportación masiva tarda más en empezar | Espera a un trabajo en D365 F&O, por lo que tarda mucho más que una extracción OData del mismo tamaño. |
+| Los registros no se pueden filtrar por sus dimensiones financieras ni por la fecha del diario | Extráigalos y fíltrelos después en su flujo de trabajo. |
 ## Temas relacionados
 
 - [Conectarse a Dynamics 365 Finance & Operations (guía)](/es/guides/connections/dynamics-365-fo/) — paso a paso: crear la conexión, probarla, importar una entidad y contabilizar un diario.

@@ -1,6 +1,6 @@
 ---
 title: "Import D365 F&O Entity 步骤"
-description: 将 Dynamics 365 Finance & Operations 的 OData 实体或批量 DMF 提取数据拉取到项目表中，并支持服务器端的日期、科目和维度范围筛选器。
+description: 通过 OData 或批量导出将 Dynamics 365 Finance & Operations 实体拉取到项目表中，并由 D365 F&O 应用筛选器。
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity.mdx
 ---
 
@@ -8,37 +8,46 @@ import { Aside } from '@astrojs/starlight/components';
 
 ## 说明
 
-通过您的 [D365 F&O 连接](/zh-cn/guides/connections/dynamics-365-fo/)，将一个 Dynamics 365 Finance & Operations 实体导入到项目表中。选择连接、实体类型、同步模式和任何筛选器；步骤会拉取匹配的记录并写入，无需编写 OData 查询。
+通过您的 [D365 F&O 连接](/zh-cn/guides/connections/dynamics-365-fo/)，将一个 Dynamics 365 Finance & Operations 实体导入到项目表中。选择连接、实体类型和任何筛选器；步骤会拉取匹配的记录并写入，无需编写 OData 查询。
 
-这是一个通用的预置步骤 — 一种步骤类型涵盖六个实体，从主数据/参考数据（主科目、货币、客户、供应商、已发布产品）到交易记录（总账日记账标题），既可通过直接的 OData 调用，也可通过异步 DMF 批量提取。
+一种步骤类型涵盖 15 个实体，从主科目和客户等参考数据到客户发票行等记录。它直接调用 OData，或者通过数据管理框架 (DMF) 运行批量导出。
 
 ## 配置
 
 | 字段 | 是否必填 | 备注 |
 |---|---|---|
-| D365 F&O 连接 | 是 | 用于读取的 D365 F&O 连接。 |
+| Dynamics 365 F&O 连接 | 是 | 用于读取的 D365 F&O 连接。 |
 | 目标表 | 是 | 结果写入的项目表。每次运行都会被完全覆盖。 |
-| 实体类型 | 是 | 要拉取的实体。默认为 `main_accounts`。可选 `main_accounts`、`currencies`、`customers`、`vendors`、`released_products`、`ledger_journal_headers` 之一。 |
-| 同步模式 | 是 | 默认为 `odata`。`odata` 直接调用实体的标准 OData 端点。`dmf` 提交异步的数据管理框架（Data Management Framework）导出作业，并在完成后下载结果 — 适用于通过普通 OData 分页拉取时数据量过大或速度过慢的情况。 |
-| 筛选器 | 否 | 范围筛选器和相等筛选器，会转换为请求的 OData `$filter`。每个实体只允许对 D365 F&O 能够在服务器端实际计算的字段设置筛选器 — 不支持的字段会被拒绝，而不是被悄悄忽略。 |
+| 实体类型 | 是 | 要拉取的实体。初始选择为**会计科目表**。请参阅下表。 |
+| 跨公司（连接可访问的所有法人实体） | 否 | 读取连接可访问的所有法人实体，而不是连接的默认公司。 |
+| 批量导出（数据管理框架，适用于大批量拉取） | 否 | 在 D365 F&O 中运行导出作业并加载其生成的文件，适用于通过 OData 拉取时数据量过大或速度过慢的情况。筛选器和跨公司设置会被忽略：文件包含的内容由 D365 F&O 中的导出项目决定。 |
+| 导出项目 (definitionGroupId) | 批量导出时 | D365 F&O 的 Data Management 工作区中已存在的导出项目。步骤不会创建导出项目。 |
+| 筛选器（可选） | 否 | 每一行由**字段**、**运算符**和**值**组成，记录必须匹配所有行。筛选器由 D365 F&O 应用，因此只会发送匹配的记录。 |
 
 ### 实体和可筛选字段
 
-| 实体类型 | 拉取内容 | 可筛选字段 |
+| 实体类型 | 拉取内容 | 筛选器可使用的字段 |
 |---|---|---|
-| `main_accounts` | 会计科目表 | 科目范围、维度 |
-| `currencies` | 货币主数据 | — |
-| `customers` | 客户主数据 | 科目范围 |
-| `vendors` | 供应商主数据 | 科目范围 |
-| `released_products` | 已发布产品主数据 | — |
-| `ledger_journal_headers` | 日记账标题，包括已过账和未过账 | 日期范围、科目范围、维度 |
+| 会计科目表 | 主科目及其会计科目表 | `MainAccountId`, `MainAccountType` |
+| 主科目 | 主科目及其类别和公司间科目 | `MainAccountId` |
+| 币种 | 币种 | `CurrencyCode` |
+| 客户 | 客户 | `CustomerAccount`, `dataAreaId` |
+| 供应商 | 供应商 | `VendorAccountNumber`, `dataAreaId` |
+| 已发布产品 | 已发布产品 | `ItemNumber`, `ProductGroupId`, `dataAreaId` |
+| 总账日记账头（未过账） | 总账日记账的标题 | `JournalBatchNumber`, `JournalName`, `dataAreaId` |
+| 法人实体 | 法人实体及其币种和财务日历 | `LegalEntityId` |
+| 财务日历期间 | 期间及其日期和状态 | `FiscalCalendarId` |
+| 汇率 | 按类型和开始日期列出的汇率 | `FromCurrencyCode`, `ToCurrencyCode` |
+| 财务维度值 | 每个财务维度的值 | `DimensionAttributeName` |
+| 客户发票行 | 客户发票的行 | `dataAreaId`, `InvoiceDate` (日期) |
+| 库存事务 | 库存事务 | `dataAreaId`, `DatePhysical` (日期) |
+| 现有库存 | 现有数量和价值 | `dataAreaId`, `ItemId` |
+| 预算登记分录 | 预算登记分录 | `dataAreaId`, `AccountingDate` (日期) |
 
-<Aside type="note">
-日期、科目和维度的**范围**筛选器（`ge`/`le` 形式的边界）是限定 `ledger_journal_headers` 拉取范围的主要方式 — 不设边界地拉取交易历史可能会非常庞大。针对生产数据运行之前，请至少为大型实体设置一个边界。
-</Aside>
+文本字段仅支持**等于 (eq)**和**不等于 (ne)**。日期字段支持所有运算符，其值写为 `YYYY-MM-DD`。要指定范围，请对日期字段使用两行：一行使用**大于或等于 (ge)**，另一行使用**小于或等于 (le)**。
 
 <Aside type="caution">
-对于相同的实体和筛选器集合，`dmf`（批量）模式需要等待异步导出作业，速度明显慢于 `odata` 模式。请仅在数据量大到无法通过直接 OData 拉取时才使用它。
+批量导出要等待 D365 F&O 中的作业，因此耗时远长于通过 OData 拉取相同的记录。请仅将其用于数据量对 OData 来说过大的拉取。
 </Aside>
 
 ## 相关内容

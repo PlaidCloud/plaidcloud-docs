@@ -27,7 +27,7 @@ D365 F&O의 [OData v4 엔드포인트](https://learn.microsoft.com/en-us/dynamic
 
 ## 가져올 수 있는 엔터티
 
-**Import D365 F&O Entity** 단계는 `main_accounts`, `currencies`, `customers`, `vendors`, `released_products`, `ledger_journal_headers`의 엔터티 6개를 지원합니다. 각 가져오기는 `odata` 동기 모드(일반적인 가져오기를 위한 직접 호출) 또는 `dmf` 대량 모드(대규모 추출을 위한 비동기 데이터 관리 프레임워크 내보내기 작업)로 실행되며, 날짜, 계정, 차원 범위를 포함한 엔터티별 서버 측 필터를 지원합니다. 전체 필드 참조는 [Import D365 F&O Entity 단계](/ko/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity/)를 참조하십시오.
+**Import D365 F&O Entity** 단계는 주 계정과 고객부터 고객 송장 행과 재고 트랜잭션까지 엔터티 15개를 지원합니다. 각 가져오기는 해당 엔터티의 필드에 대한 필터와 함께 OData를 직접 호출하거나, 데이터 관리 프레임워크를 통해 대량 내보내기를 실행합니다. 전체 필드 참조는 [Import D365 F&O Entity 단계](/ko/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity/)를 참조하십시오.
 
 ## 분개 항목 전기
 
@@ -37,9 +37,8 @@ D365 F&O의 [OData v4 엔드포인트](https://learn.microsoft.com/en-us/dynamic
 
 | 제한 사항 | 의미 |
 |---|---|
-| DMF 동기 모드는 추출 지연이 있음 | `dmf` 가져오기는 비동기 내보내기 작업을 기다리므로, 같은 크기의 `odata` 가져오기보다 훨씬 느립니다. |
-| 차원 필터링은 구조에 따라 달라짐 | 계정 구조에 포함되지 않은 재무 차원은 서버 측에서 필터링할 수 없으므로, 가져온 후 워크플로에서 범위를 지정하십시오. |
-
+| 대량 내보내기는 시작이 더 느림 | D365 F&O의 작업을 기다리므로 같은 크기의 OData 가져오기보다 훨씬 오래 걸립니다. |
+| 레코드는 재무 차원이나 분개장 날짜로 필터링할 수 없음 | 레코드를 가져온 후 워크플로에서 필터링하십시오. |
 ## 관련 항목
 
 - [Dynamics 365 Finance & Operations에 연결(가이드)](/ko/guides/connections/dynamics-365-fo/) — 연결을 만들고, 테스트하고, 엔터티를 가져오고, 분개를 전기하는 단계별 안내입니다.

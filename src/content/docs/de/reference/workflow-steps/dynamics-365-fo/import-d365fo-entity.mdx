@@ -1,6 +1,6 @@
 ---
 title: "Import D365 F&O Entity"
-description: Laden Sie eine OData-Entität oder einen DMF-Bulk-Extrakt aus Dynamics 365 Finance & Operations in eine Projekttabelle, mit serverseitigen Filtern für Datums-, Konten- und Dimensionsbereiche.
+description: Laden Sie eine Entität aus Dynamics 365 Finance & Operations über OData oder als Massenexport in eine Projekttabelle, mit Filtern, die D365 F&O anwendet.
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity.mdx
 ---
 
@@ -8,37 +8,46 @@ import { Aside } from '@astrojs/starlight/components';
 
 ## Beschreibung
 
-Importiert eine Dynamics-365-Finance-&-Operations-Entität über Ihre [D365-F&O-Verbindung](/de/guides/connections/dynamics-365-fo/) in eine Projekttabelle. Wählen Sie die Verbindung, den Entitätstyp, den Synchronisierungsmodus und beliebige Filter; der Schritt lädt die passenden Datensätze und schreibt sie, ohne dass Sie eine OData-Abfrage verfassen müssen.
+Importiert eine Dynamics-365-Finance-&-Operations-Entität über Ihre [D365-F&O-Verbindung](/de/guides/connections/dynamics-365-fo/) in eine Projekttabelle. Wählen Sie die Verbindung, den Entitätstyp und beliebige Filter; der Schritt lädt die passenden Datensätze und schreibt sie, ohne dass Sie eine OData-Abfrage verfassen müssen.
 
-Dies ist ein generischer vorgefertigter Schritt – ein Schritttyp deckt sechs Entitäten ab, von Stamm-/Referenzdaten (Hauptkonten, Währungen, Kunden, Lieferanten, freigegebene Produkte) bis zu Bewegungsdaten (Hauptbuch-Journalköpfe), entweder über einen direkten OData-Aufruf oder einen asynchronen DMF-Bulk-Extrakt.
+Ein Schritttyp deckt 15 Entitäten ab, von Referenzdaten wie Hauptkonten und Kunden bis zu Datensätzen wie Kundenrechnungszeilen. Er ruft OData direkt auf oder führt einen Massenexport über das Data Management Framework (DMF) aus.
 
 ## Konfiguration
 
 | Feld | Erforderlich | Hinweise |
 |---|---|---|
-| D365-F&O-Verbindung | Ja | Die D365-F&O-Verbindung, über die gelesen wird. |
+| Dynamics-365-F&O-Verbindung | Ja | Die D365-F&O-Verbindung, über die gelesen wird. |
 | Zieltabelle | Ja | Die Projekttabelle, in die die Ergebnisse geschrieben werden. Sie wird bei jeder Ausführung vollständig überschrieben. |
-| Entitätstyp | Ja | Welche Entität geladen wird. Standard `main_accounts`. Eine von `main_accounts`, `currencies`, `customers`, `vendors`, `released_products`, `ledger_journal_headers`. |
-| Synchronisierungsmodus | Ja | Standard `odata`. `odata` ruft den standardmäßigen OData-Endpunkt der Entität direkt auf. `dmf` übergibt einen asynchronen Data-Management-Framework-Exportauftrag und lädt das Ergebnis herunter, sobald er abgeschlossen ist – für Abrufe, die über reines OData-Paging zu groß oder zu langsam sind. |
-| Filter | Nein | Bereichs- und Gleichheitsfilter, die in den OData-`$filter` der Anfrage übersetzt werden. Jede Entität beschränkt Filter auf die Felder, die D365 F&O serverseitig tatsächlich auswerten kann – ein nicht unterstütztes Feld wird abgelehnt, nicht stillschweigend verworfen. |
+| Entitätstyp | Ja | Welche Entität geladen wird. Zu Beginn ist **Kontenplan** ausgewählt. Siehe die Tabelle unten. |
+| Unternehmensübergreifend (alle juristischen Personen, auf die die Verbindung zugreifen kann) | Nein | Liest jede juristische Person, auf die die Verbindung zugreifen kann, statt nur das Standardunternehmen der Verbindung. |
+| Massenexport (Data Management Framework — für Abrufe mit hohem Volumen) | Nein | Führt einen Exportauftrag in D365 F&O aus und lädt die Datei, die er erzeugt, für einen Abruf, der über OData zu groß oder zu langsam ist. Die Filter und die unternehmensübergreifende Einstellung werden ignoriert: Das Exportprojekt in D365 F&O bestimmt, was die Datei enthält. |
+| Exportprojekt (definitionGroupId) | Bei einem Massenexport | Ein Exportprojekt, das im Arbeitsbereich Data Management von D365 F&O bereits vorhanden ist. Der Schritt erstellt keines. |
+| Filter (optional) | Nein | Jede Zeile besteht aus **Feld**, **Operator** und **Wert**, und ein Datensatz muss jeder Zeile entsprechen. D365 F&O wendet sie an, sodass nur passende Datensätze gesendet werden. |
 
 ### Entitäten und filterbare Felder
 
-| Entitätstyp | Was geladen wird | Filterbare Felder |
+| Entitätstyp | Was geladen wird | Felder, die ein Filter verwenden kann |
 |---|---|---|
-| `main_accounts` | Kontenplan | Kontenbereich, Dimension |
-| `currencies` | Währungsstamm | — |
-| `customers` | Kundenstamm | Kontenbereich |
-| `vendors` | Lieferantenstamm | Kontenbereich |
-| `released_products` | Stamm der freigegebenen Produkte | — |
-| `ledger_journal_headers` | Journalköpfe, gebucht und ungebucht | Datumsbereich, Kontenbereich, Dimension |
+| Kontenplan | Hauptkonten mit ihrem Kontenplan | `MainAccountId`, `MainAccountType` |
+| Hauptkonten | Hauptkonten mit ihrer Kategorie und ihrem Intercompany-Konto | `MainAccountId` |
+| Währungen | Währungen | `CurrencyCode` |
+| Kunden | Kunden | `CustomerAccount`, `dataAreaId` |
+| Lieferanten | Lieferanten | `VendorAccountNumber`, `dataAreaId` |
+| Freigegebene Produkte | Freigegebene Produkte | `ItemNumber`, `ProductGroupId`, `dataAreaId` |
+| Hauptbuch-Journalköpfe (nicht gebucht) | Köpfe von Hauptbuchjournalen | `JournalBatchNumber`, `JournalName`, `dataAreaId` |
+| Rechtseinheiten | Juristische Personen mit ihrer Währung und ihrem Geschäftskalender | `LegalEntityId` |
+| Geschäftskalenderperioden | Perioden mit ihren Daten und ihrem Status | `FiscalCalendarId` |
+| Wechselkurse | Wechselkurse nach Typ und Startdatum | `FromCurrencyCode`, `ToCurrencyCode` |
+| Finanzdimensionswerte | Werte jeder Finanzdimension | `DimensionAttributeName` |
+| Kundenrechnungszeilen | Zeilen von Kundenrechnungen | `dataAreaId`, `InvoiceDate` (Datum) |
+| Lagerbewegungen | Lagerbewegungen | `dataAreaId`, `DatePhysical` (Datum) |
+| Lagerbestand | Menge und Wert des Lagerbestands | `dataAreaId`, `ItemId` |
+| Budgetregisterposten | Budgetregisterposten | `dataAreaId`, `AccountingDate` (Datum) |
 
-<Aside type="note">
-**Bereichsfilter** (Grenzen im Stil von `ge`/`le`) für Datum, Konto und Dimension sind der wichtigste Weg, einen Abruf von `ledger_journal_headers` zu begrenzen – ein unbegrenzter Abruf des Buchungsverlaufs kann sehr groß werden. Setzen Sie bei einer großen Entität mindestens eine Grenze, bevor Sie gegen Produktionsdaten ausführen.
-</Aside>
+Ein Textfeld nimmt nur **Gleich (eq)** und **Ungleich (ne)** an. Ein Datumsfeld nimmt jeden Operator an, mit dem Wert in der Form `YYYY-MM-DD`. Verwenden Sie für einen Bereich zwei Zeilen für ein Datumsfeld: eine mit **Größer oder gleich (ge)** und eine mit **Kleiner oder gleich (le)**.
 
 <Aside type="caution">
-Der Modus `dmf` (Bulk) wartet auf einen asynchronen Exportauftrag und ist für dieselbe Entität und denselben Filtersatz deutlich langsamer als der Modus `odata`. Reservieren Sie ihn für Extrakte, die für einen direkten OData-Abruf zu groß sind.
+Ein Massenexport wartet auf einen Auftrag in D365 F&O und dauert daher viel länger als ein OData-Abruf derselben Datensätze. Verwenden Sie ihn nur für Abrufe, die für OData zu groß sind.
 </Aside>
 
 ## Verwandte Themen

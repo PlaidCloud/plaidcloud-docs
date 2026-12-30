@@ -1,43 +1,52 @@
 ---
 title: "Import D365 F&O Entity"
-description: Pull a Dynamics 365 Finance & Operations OData entity or a bulk DMF extract into a project table, with server-side date, account, and dimension range filters.
+description: Pull a Dynamics 365 Finance & Operations entity into a project table, over OData or as a bulk export, with filters D365 F&O applies.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
 ## Description
 
-Imports one Dynamics 365 Finance & Operations entity over your [D365 F&O connection](/guides/connections/dynamics-365-fo/) into a project table. Pick the connection, the entity type, the sync mode, and any filters; the step pulls matching records and writes them, with no OData query to author.
+Imports one Dynamics 365 Finance & Operations entity over your [D365 F&O connection](/guides/connections/dynamics-365-fo/) into a project table. Pick the connection, the entity type, and any filters; the step pulls matching records and writes them, with no OData query to author.
 
-This is a generic canned step — one step type covers six entities, from master/reference data (main accounts, currencies, customers, vendors, released products) to transactional records (ledger journal headers), in either a direct OData call or an asynchronous DMF bulk extract.
+One step type covers 15 entities, from reference data such as main accounts and customers to records such as customer invoice lines. It calls OData directly, or runs a bulk export through the Data Management Framework (DMF).
 
 ## Configuration
 
 | Field | Required | Notes |
 |---|---|---|
-| D365 F&O Connection | Yes | The D365 F&O connection to read through. |
-| Target Table | Yes | The project table the results are written to. It is overwritten in full on every run. |
-| Entity Type | Yes | Which entity to pull. Default `main_accounts`. One of `main_accounts`, `currencies`, `customers`, `vendors`, `released_products`, `ledger_journal_headers`. |
-| Sync Mode | Yes | Default `odata`. `odata` calls the entity's standard OData endpoint directly. `dmf` submits an asynchronous Data Management Framework export job and downloads the result once it completes — for pulls too large or slow over plain OData paging. |
-| Filters | No | Range and equality filters translated into the request's OData `$filter`. Each entity restricts filters to the fields D365 F&O can actually evaluate server side — an unsupported field is rejected, not silently dropped. |
+| Dynamics 365 F&O Connection | Yes | The D365 F&O connection to read through. |
+| Target table | Yes | The project table the results are written to. It is overwritten in full on every run. |
+| Entity Type | Yes | Which entity to pull. Starts at **Chart of Accounts**. See the table below. |
+| Cross-company (all legal entities the connection can access) | No | Reads every legal entity the connection can access, instead of the connection's default company. |
+| Bulk export (Data Management Framework — for a high-volume pull) | No | Runs an export job in D365 F&O and loads the file it makes, for a pull too large or slow over OData. The filters and the cross-company setting are ignored: the export project in D365 F&O decides what it holds. |
+| Export Project (definitionGroupId) | With a bulk export | An export project that already exists in the Data Management workspace of D365 F&O. The step doesn't create one. |
+| Filters (optional) | No | Each row is a **Field**, an **Operator** and a **Value**, and a record must match every row. D365 F&O applies them, so only matching records are sent. |
 
 ### Entities and Filterable Fields
 
-| Entity Type | What it pulls | Filterable fields |
+| Entity Type | What it pulls | Fields a filter can use |
 |---|---|---|
-| `main_accounts` | Chart of accounts | account range, dimension |
-| `currencies` | Currency master | — |
-| `customers` | Customer master | account range |
-| `vendors` | Vendor master | account range |
-| `released_products` | Released product master | — |
-| `ledger_journal_headers` | Journal headers, posted and unposted | date range, account range, dimension |
+| Chart of Accounts | Main accounts, with their chart of accounts | `MainAccountId`, `MainAccountType` |
+| Main Accounts | Main accounts, with their category and intercompany account | `MainAccountId` |
+| Currencies | Currencies | `CurrencyCode` |
+| Customers | Customers | `CustomerAccount`, `dataAreaId` |
+| Vendors | Vendors | `VendorAccountNumber`, `dataAreaId` |
+| Released Products | Released products | `ItemNumber`, `ProductGroupId`, `dataAreaId` |
+| GL Journal Headers (unposted) | Headers of general ledger journals | `JournalBatchNumber`, `JournalName`, `dataAreaId` |
+| Legal Entities | Legal entities, with their currency and fiscal calendar | `LegalEntityId` |
+| Fiscal Calendar Periods | Periods, with their dates and status | `FiscalCalendarId` |
+| Exchange Rates | Exchange rates by type and start date | `FromCurrencyCode`, `ToCurrencyCode` |
+| Financial Dimension Values | Values of each financial dimension | `DimensionAttributeName` |
+| Customer Invoice Lines | Lines of customer invoices | `dataAreaId`, `InvoiceDate` (date) |
+| Inventory Transactions | Inventory transactions | `dataAreaId`, `DatePhysical` (date) |
+| On-Hand Inventory | Quantity and value on hand | `dataAreaId`, `ItemId` |
+| Budget Register Entries | Budget register entries | `dataAreaId`, `AccountingDate` (date) |
 
-<Aside type="note">
-Date, account, and dimension **range** filters (`ge`/`le` style bounds) are the primary way to bound a `ledger_journal_headers` pull — an unbounded pull of transaction history can be very large. Set at least one bound on a large entity before running against production data.
-</Aside>
+A text field takes **Equal To (eq)** and **Not Equal To (ne)** only. A date field takes every operator, with its value written as `YYYY-MM-DD`. Use two rows on a date field for a range: one with **Greater Than or Equal To (ge)** and one with **Less Than or Equal To (le)**.
 
 <Aside type="caution">
-`dmf` (bulk) mode waits on an asynchronous export job and is materially slower than `odata` mode for the same entity and filter set. Reserve it for extracts too large for a direct OData pull.
+A bulk export waits for a job in D365 F&O, so it takes much longer than an OData pull of the same records. Keep it for pulls too large for OData.
 </Aside>
 
 ## Related

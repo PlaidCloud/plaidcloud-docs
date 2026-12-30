@@ -27,7 +27,7 @@ A ligação autentica-se como uma aplicação através do Entra ID (Azure AD) co
 
 ## Entidades disponíveis para importação
 
-O passo **Import D365 F&O Entity** abrange seis entidades: `main_accounts`, `currencies`, `customers`, `vendors`, `released_products`, `ledger_journal_headers`. Cada extração é executada no modo de sincronização `odata` (uma chamada direta, para extrações de rotina) ou no modo em massa `dmf` (uma tarefa assíncrona de exportação da Data Management Framework, para extrações grandes) e suporta filtros do lado do servidor por entidade, incluindo intervalos de datas, de contas e de dimensões. Consulte [Import D365 F&O Entity](/pt-pt/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity/) para a referência completa dos campos.
+O passo **Import D365 F&O Entity** abrange 15 entidades, desde contas principais e clientes a linhas de faturas de cliente e transações de inventário. Cada extração chama diretamente o OData, com filtros nos campos da sua entidade, ou executa uma exportação em massa através da Data Management Framework. Consulte [Import D365 F&O Entity](/pt-pt/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity/) para a referência completa dos campos.
 
 ## Lançamento de lançamentos de diário
 
@@ -37,8 +37,8 @@ O passo **D365 F&O: Post Journal Entry** lança lançamentos de diário do razã
 
 | Limitação | O que significa |
 |---|---|
-| O modo de sincronização DMF tem latência de extração | Uma extração `dmf` aguarda uma tarefa de exportação assíncrona — substancialmente mais lenta do que uma extração `odata` do mesmo tamanho. |
-| A filtragem por dimensão depende da estrutura | Uma dimensão financeira que não faça parte da estrutura de contas não pode ser filtrada no servidor; delimite-a no seu fluxo de trabalho depois da extração. |
+| Uma exportação em massa demora mais a começar | Aguarda uma tarefa no D365 F&O, pelo que demora muito mais do que uma extração OData do mesmo tamanho. |
+| Não é possível filtrar os registos pelas suas dimensões financeiras nem pela data do diário | Extraia-os e depois filtre-os no seu fluxo de trabalho. |
 ## Relacionado
 
 - [Ligar ao Dynamics 365 Finance & Operations (guia)](/pt-pt/guides/connections/dynamics-365-fo/) — passo a passo: criar a ligação, testá-la, importar uma entidade e lançar um diário.

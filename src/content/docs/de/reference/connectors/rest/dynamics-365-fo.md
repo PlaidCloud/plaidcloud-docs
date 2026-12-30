@@ -27,7 +27,7 @@ Die Verbindung authentifiziert sich als Anwendung über die **Client-Credentials
 
 ## Zum Import verfügbare Entitäten
 
-Der Schritt **Import D365 F&O Entity** deckt sechs Entitäten ab: `main_accounts`, `currencies`, `customers`, `vendors`, `released_products`, `ledger_journal_headers`. Jeder Abruf läuft entweder im Synchronmodus `odata` (ein direkter Aufruf, für routinemäßige Abrufe) oder im Massenmodus `dmf` (ein asynchroner Exportjob des Data Management Framework, für große Extrakte) und unterstützt serverseitige Filter pro Entität, darunter Datums-, Konto- und Dimensionsbereiche. Die vollständige Feldreferenz finden Sie unter [Import D365 F&O Entity](/de/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity/).
+Der Schritt **Import D365 F&O Entity** deckt 15 Entitäten ab, von Hauptkonten und Kunden bis zu Kundenrechnungszeilen und Lagerbewegungen. Jeder Abruf ruft OData direkt auf, mit Filtern für die Felder seiner Entität, oder führt einen Massenexport über das Data Management Framework aus. Die vollständige Feldreferenz finden Sie unter [Import D365 F&O Entity](/de/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity/).
 
 ## Journalbuchungen buchen
 
@@ -37,9 +37,8 @@ Der Schritt **D365 F&O: Post Journal Entry** bucht Hauptbuch-Journalbuchungen ü
 
 | Einschränkung | Bedeutung |
 |---|---|
-| Der DMF-Synchronmodus hat eine Extraktionslatenz | Ein Abruf im Modus `dmf` wartet auf einen asynchronen Exportjob und ist deutlich langsamer als ein `odata`-Abruf derselben Größe. |
-| Die Dimensionsfilterung hängt von der Struktur ab | Eine Finanzdimension, die nicht Teil Ihrer Kontenstruktur ist, lässt sich nicht serverseitig filtern. Grenzen Sie sie in Ihrem Workflow nach dem Abruf ein. |
-
+| Ein Massenexport startet langsamer | Er wartet auf einen Auftrag in D365 F&O und dauert daher viel länger als ein OData-Abruf derselben Größe. |
+| Datensätze lassen sich nicht nach ihren Finanzdimensionen oder nach dem Journaldatum filtern | Rufen Sie sie ab und filtern Sie sie dann in Ihrem Workflow. |
 ## Verwandte Themen
 
 - [Mit Dynamics 365 Finance & Operations verbinden (Anleitung)](/de/guides/connections/dynamics-365-fo/) – Schritt für Schritt: Verbindung erstellen, testen, eine Entität importieren und ein Journal buchen.

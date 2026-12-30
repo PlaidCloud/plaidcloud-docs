@@ -8,7 +8,7 @@ Etapas de fluxo de trabalho que leem e gravam no Dynamics 365 Finance & Operatio
 
 ## Etapas
 
-- [Import D365 F&O Entity](/pt-br/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity/) — dados mestres e cabeçalhos de diário, no modo OData ou DMF em massa, com filtros no servidor.
+- [Import D365 F&O Entity](/pt-br/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity/) — dados de referência, cabeçalhos de diário, linhas de faturas, lançamentos de estoque e de orçamento, por OData ou como exportação em massa.
 - [D365 F&O: Post Journal Entry](/pt-br/reference/workflow-steps/dynamics-365-fo/dynamics-365-fo-post/) — lança lançamentos contábeis do razão geral, com um lançamento de estorno para correções.
 
 ## Relacionados

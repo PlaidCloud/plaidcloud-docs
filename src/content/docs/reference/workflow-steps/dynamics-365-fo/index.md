@@ -7,7 +7,7 @@ Workflow steps that read from and write to Dynamics 365 Finance & Operations (D3
 
 ## Steps
 
-- [Import D365 F&O Entity](/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity/) — master data and journal headers, in OData or DMF bulk mode, with server-side filters.
+- [Import D365 F&O Entity](/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity/) — reference data, journal headers, invoice lines, inventory and budget entries, over OData or as a bulk export.
 - [D365 F&O: Post Journal Entry](/reference/workflow-steps/dynamics-365-fo/dynamics-365-fo-post/) — post general ledger journal entries, with a posted reversing entry for corrections.
 
 ## Related

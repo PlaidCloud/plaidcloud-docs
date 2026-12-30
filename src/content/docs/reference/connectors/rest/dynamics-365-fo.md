@@ -26,7 +26,7 @@ The connection authenticates as an application using Entra ID (Azure AD) **clien
 
 ## Entities Available to Import
 
-The **Import D365 F&O Entity** step covers six entities: `main_accounts`, `currencies`, `customers`, `vendors`, `released_products`, `ledger_journal_headers`. Each pull runs in either `odata` sync mode (a direct call, for routine pulls) or `dmf` bulk mode (an asynchronous Data Management Framework export job, for large extracts), and supports per-entity server-side filters including date, account, and dimension ranges. See [Import D365 F&O Entity](/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity/) for the full field reference.
+The **Import D365 F&O Entity** step covers 15 entities, from main accounts and customers to customer invoice lines and inventory transactions. Each pull calls OData directly, with filters on the fields of its entity, or runs a bulk export through the Data Management Framework. See [Import D365 F&O Entity](/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity/) for the full field reference.
 
 ## Posting Journal Entries
 
@@ -36,8 +36,8 @@ The **D365 F&O: Post Journal Entry** step posts general ledger journal entries t
 
 | Limitation | What it means |
 |---|---|
-| DMF sync mode has extract latency | A `dmf` pull waits on an asynchronous export job — materially slower than an `odata` pull of the same size. |
-| Dimension filtering is structure-dependent | A financial dimension not part of your account structure isn't filterable server-side; scope it in your workflow after the pull. |
+| A bulk export is slower to start | It waits for a job in D365 F&O, so it takes much longer than an OData pull of the same size. |
+| Records can't be filtered by their financial dimensions or by journal date | Pull them, then filter them in your workflow. |
 ## Related
 
 - [Connect to Dynamics 365 Finance & Operations (guide)](/guides/connections/dynamics-365-fo/) — step-by-step: create the connection, test it, import an entity, and post a journal.

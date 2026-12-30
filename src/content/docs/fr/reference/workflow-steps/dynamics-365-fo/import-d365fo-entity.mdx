@@ -1,6 +1,6 @@
 ---
 title: "Étape Import D365 F&O Entity"
-description: Importez une entité OData Dynamics 365 Finance & Operations ou une extraction DMF en bloc dans une table de projet, avec des filtres côté serveur par plage de dates, de comptes et de dimensions.
+description: Importez une entité Dynamics 365 Finance & Operations dans une table de projet, via OData ou par exportation en bloc, avec des filtres appliqués par D365 F&O.
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity.mdx
 ---
 
@@ -8,37 +8,46 @@ import { Aside } from '@astrojs/starlight/components';
 
 ## Description
 
-Importe une entité Dynamics 365 Finance & Operations via votre [connexion D365 F&O](/fr/guides/connections/dynamics-365-fo/) dans une table de projet. Choisissez la connexion, le type d'entité, le mode de synchronisation et les éventuels filtres ; l'étape récupère les enregistrements correspondants et les écrit, sans requête OData à rédiger.
+Importe une entité Dynamics 365 Finance & Operations via votre [connexion D365 F&O](/fr/guides/connections/dynamics-365-fo/) dans une table de projet. Choisissez la connexion, le type d'entité et les éventuels filtres ; l'étape récupère les enregistrements correspondants et les écrit, sans requête OData à rédiger.
 
-Il s'agit d'une étape prédéfinie générique : un seul type d'étape couvre six entités, des données de base et de référence (comptes principaux, devises, clients, fournisseurs, produits diffusés) aux enregistrements transactionnels (en-têtes de journal du grand livre), soit par un appel OData direct, soit par une extraction en bloc DMF asynchrone.
+Un seul type d'étape couvre 15 entités, des données de référence telles que les comptes principaux et les clients aux enregistrements tels que les lignes de factures client. Elle appelle directement OData ou exécute une exportation en bloc via le Data Management Framework (DMF).
 
 ## Configuration
 
 | Champ | Obligatoire | Remarques |
 |---|---|---|
-| Connexion D365 F&O | Oui | La connexion D365 F&O par laquelle lire. |
+| Connexion Dynamics 365 F&O | Oui | La connexion D365 F&O par laquelle lire. |
 | Table cible | Oui | La table de projet dans laquelle les résultats sont écrits. Elle est entièrement écrasée à chaque exécution. |
-| Type d'entité | Oui | L'entité à récupérer. `main_accounts` par défaut. L'une des valeurs `main_accounts`, `currencies`, `customers`, `vendors`, `released_products`, `ledger_journal_headers`. |
-| Mode de synchronisation | Oui | `odata` par défaut. `odata` appelle directement le point de terminaison OData standard de l'entité. `dmf` soumet une tâche d'exportation asynchrone Data Management Framework et télécharge le résultat une fois celle-ci terminée, pour les extractions trop volumineuses ou trop lentes avec la simple pagination OData. |
-| Filtres | Non | Filtres de plage et d'égalité traduits dans le `$filter` OData de la requête. Chaque entité limite les filtres aux champs que D365 F&O peut réellement évaluer côté serveur : un champ non pris en charge est rejeté, pas ignoré en silence. |
+| Type d'entité | Oui | L'entité à récupérer. **Plan comptable** est sélectionné au départ. Voir le tableau ci-dessous. |
+| Multisociété (toutes les entités juridiques accessibles à la connexion) | Non | Lit toutes les entités juridiques accessibles à la connexion, au lieu de la société par défaut de la connexion. |
+| Exportation en bloc (Data Management Framework — pour une extraction à gros volume) | Non | Exécute une tâche d'exportation dans D365 F&O et charge le fichier qu'elle produit, pour une récupération trop volumineuse ou trop lente via OData. Les filtres et le réglage multisociété sont ignorés : c'est le projet d'exportation dans D365 F&O qui détermine son contenu. |
+| Projet d'exportation (definitionGroupId) | Avec une exportation en bloc | Un projet d'exportation qui existe déjà dans l'espace de travail Data Management de D365 F&O. L'étape n'en crée pas. |
+| Filtres (facultatif) | Non | Chaque ligne se compose de **Champ**, **Opérateur** et **Valeur**, et un enregistrement doit satisfaire toutes les lignes. D365 F&O les applique, de sorte que seuls les enregistrements correspondants sont envoyés. |
 
 ### Entités et champs filtrables
 
-| Type d'entité | Ce qu'elle récupère | Champs filtrables |
+| Type d'entité | Ce qu'elle récupère | Champs utilisables dans un filtre |
 |---|---|---|
-| `main_accounts` | Plan comptable | plage de comptes, dimension |
-| `currencies` | Données de base des devises | — |
-| `customers` | Données de base des clients | plage de comptes |
-| `vendors` | Données de base des fournisseurs | plage de comptes |
-| `released_products` | Données de base des produits diffusés | — |
-| `ledger_journal_headers` | En-têtes de journal, comptabilisés ou non | plage de dates, plage de comptes, dimension |
+| Plan comptable | Comptes principaux, avec leur plan comptable | `MainAccountId`, `MainAccountType` |
+| Comptes principaux | Comptes principaux, avec leur catégorie et leur compte intersociétés | `MainAccountId` |
+| Devises | Devises | `CurrencyCode` |
+| Clients | Clients | `CustomerAccount`, `dataAreaId` |
+| Fournisseurs | Fournisseurs | `VendorAccountNumber`, `dataAreaId` |
+| Produits libérés | Produits libérés | `ItemNumber`, `ProductGroupId`, `dataAreaId` |
+| En-têtes de journal du grand livre (non comptabilisés) | En-têtes des journaux du grand livre | `JournalBatchNumber`, `JournalName`, `dataAreaId` |
+| Entités juridiques | Entités juridiques, avec leur devise et leur calendrier fiscal | `LegalEntityId` |
+| Périodes du calendrier fiscal | Périodes, avec leurs dates et leur statut | `FiscalCalendarId` |
+| Taux de change | Taux de change par type et date de début | `FromCurrencyCode`, `ToCurrencyCode` |
+| Valeurs de dimensions financières | Valeurs de chaque dimension financière | `DimensionAttributeName` |
+| Lignes de factures client | Lignes des factures client | `dataAreaId`, `InvoiceDate` (date) |
+| Transactions de stock | Transactions de stock | `dataAreaId`, `DatePhysical` (date) |
+| Stock disponible | Quantité et valeur en stock | `dataAreaId`, `ItemId` |
+| Écritures du registre budgétaire | Écritures du registre budgétaire | `dataAreaId`, `AccountingDate` (date) |
 
-<Aside type="note">
-Les filtres de **plage** de dates, de comptes et de dimensions (bornes de style `ge`/`le`) sont le principal moyen de délimiter une extraction de `ledger_journal_headers` : une extraction non bornée de l'historique des transactions peut être très volumineuse. Définissez au moins une borne sur une grande entité avant d'exécuter l'étape sur des données de production.
-</Aside>
+Un champ de texte n'accepte que **Égal à (eq)** et **Différent de (ne)**. Un champ de date accepte tous les opérateurs, avec sa valeur écrite sous la forme `YYYY-MM-DD`. Utilisez deux lignes sur un champ de date pour une plage : l'une avec **Supérieur ou égal à (ge)** et l'autre avec **Inférieur ou égal à (le)**.
 
 <Aside type="caution">
-Le mode `dmf` (en bloc) attend une tâche d'exportation asynchrone et est nettement plus lent que le mode `odata` pour la même entité et le même ensemble de filtres. Réservez-le aux extractions trop volumineuses pour un appel OData direct.
+Une exportation en bloc attend une tâche dans D365 F&O et prend donc beaucoup plus de temps qu'une récupération OData des mêmes enregistrements. Réservez-la aux récupérations trop volumineuses pour OData.
 </Aside>
 
 ## Voir aussi
