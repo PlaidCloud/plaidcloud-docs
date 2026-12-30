@@ -279,6 +279,21 @@ La clave se establece de inmediato en la tabla del almacén de datos. Una tabla 
 
 Mediante REST, `PUT /rest/v1/analyze/table/cluster-by` recibe `project_id`, `table_id` y `keys`, y una lista `keys` vacía elimina la clave; requiere `analyze.table.write`. Para crear una tabla mediante REST se usa `cluster_by`. Un agente de IA establece la clave con `cluster_by` en `table_upsert`, que crea la tabla con la clave o la cambia en una tabla existente. Una vista se rechaza.
 
+## Optimizar una tabla
+
+En un lakehouse de StarRocks, PlaidCloud escribe cada tabla como Parquet comprimido con zstd, que ocupa menos almacenamiento que los archivos sin comprimir. La compresión se aplica a las escrituras nuevas. Los archivos existentes de una tabla cambian la próxima vez que un flujo de trabajo sobrescribe o reemplaza la tabla, o cuando usted la optimiza.
+
+La acción `optimize` reescribe todos los archivos de datos de una tabla. La lista **Tablas** no tiene un comando para ello; use REST o un agente de IA. Esto no es **Optimización…** en el menú de una tabla publicada; consulte [Elegir la política de optimización de una tabla](/es/guides/data/publish/#elegir-la-política-de-optimización-de-una-tabla).
+
+- `POST /rest/v1/analyze/table/table-action` con `project_id`, `table_id` y `action` establecido en `optimize`. Requiere `analyze.table.write`, y se rechaza a un Explorador del proyecto.
+- `table_optimize` con `action` establecido en `optimize`, para un agente de IA.
+
+PlaidCloud comprueba que el nombre sea una tabla del proyecto; una vista o un nombre que no existe se rechaza con *No se puede optimizar «…»: no es una tabla de este proyecto.* En caso contrario, responde de inmediato con `status` `started` y reescribe los archivos en segundo plano, lo que tarda horas en una tabla grande. Una reescritura que se ejecuta durante más de 4 horas se detiene y falla. Si optimiza la misma tabla de nuevo mientras su reescritura está en curso, responde `running` y no inicia nada más. Las reescrituras esperan su turno, por lo que la reescritura de otra tabla puede hacer que la suya espere.
+
+La respuesta no indica cómo terminó la reescritura: PlaidCloud registra una reescritura fallida, pero no la devuelve. Un flujo de trabajo que sobrescribe o elimina las filas de la tabla mientras se ejecuta la reescritura puede hacer que la reescritura falle, y la tabla conserva sus datos, así que optimice fuera de la ventana de carga de la tabla. Los archivos anteriores permanecen en las versiones anteriores de la tabla hasta que estas caducan, por lo que la tabla almacena ambos hasta entonces: su almacenamiento crece primero y solo se reduce cuando caducan; consulte [Historial y time travel](/es/guides/projects/managing-storage/#historial-y-time-travel).
+
+En un proyecto de Databend, `optimize` compacta la tabla antes de responder, y también están disponibles `find_candidates` y `recluster`. No están disponibles en StarRocks. En cualquier otro almacén, `optimize` se rechaza.
+
 ## Duplicar una tabla
 
 

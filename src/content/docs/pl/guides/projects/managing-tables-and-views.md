@@ -282,6 +282,20 @@ Klucz jest ustawiany na tabeli w hurtowni danych od razu. Tabela, która nie ma 
 
 Przez REST `PUT /rest/v1/analyze/table/cluster-by` przyjmuje `project_id`, `table_id` i `keys`, a pusta lista `keys` usuwa klucz; wymaga uprawnienia `analyze.table.write`. Utworzenie tabeli przez REST przyjmuje `cluster_by`. Agent AI ustawia klucz przez `cluster_by` w `table_upsert`, który tworzy tabelę z kluczem lub zmienia go w istniejącej tabeli. Widok jest odrzucany.
 
+## Optymalizacja tabeli
+
+W lakehouse StarRocks PlaidCloud zapisuje każdą tabelę jako skompresowany algorytmem zstd plik Parquet, który zajmuje mniej miejsca niż pliki nieskompresowane. Kompresja dotyczy nowych zapisów. Istniejące pliki tabeli zmieniają się, gdy przepływ pracy następnym razem nadpisze lub zastąpi tabelę albo gdy ją zoptymalizujesz.
+
+Akcja `optimize` przepisuje wszystkie pliki danych tabeli. Lista **Tabele** nie ma dla niej polecenia; użyj REST lub agenta AI. To nie jest **Optymalizacja…** w menu opublikowanej tabeli; zobacz [Wybór zasad optymalizacji tabeli](/pl/guides/data/publish/#wybór-zasad-optymalizacji-tabeli).
+
+- `POST /rest/v1/analyze/table/table-action` z `project_id`, `table_id` i `action` ustawionym na `optimize`. Wymaga uprawnienia `analyze.table.write`, a Eksplorator projektu jest odrzucany.
+- `table_optimize` z `action` ustawionym na `optimize`, dla agenta AI.
+
+PlaidCloud sprawdza, czy nazwa jest tabelą projektu; widok lub nieistniejąca nazwa jest odrzucana z komunikatem *Nie można zoptymalizować „…”: to nie jest tabela w tym projekcie.* W przeciwnym razie od razu odpowiada `status` `started` i przepisuje pliki w tle, co w przypadku dużej tabeli trwa wiele godzin. Przepisywanie, które trwa dłużej niż 4 godziny, jest zatrzymywane i kończy się niepowodzeniem. Jeśli zoptymalizujesz tę samą tabelę ponownie, gdy jej przepisywanie trwa, odpowiedź brzmi `running` i nic więcej nie jest uruchamiane. Przepisywanie czeka na swoją kolej, więc przepisywanie innej tabeli może sprawić, że Twoje będzie czekać.
+
+Odpowiedź nie mówi, jak zakończyło się przepisywanie: nieudane przepisywanie jest zapisywane w dzienniku przez PlaidCloud, a nie zwracane. Przepływ pracy, który nadpisuje lub usuwa wiersze tabeli w trakcie przepisywania, może spowodować niepowodzenie przepisywania, a tabela zachowa swoje dane, dlatego optymalizuj poza oknem ładowania tabeli. Wcześniejsze pliki pozostają we wcześniejszych wersjach tabeli do czasu ich wygaśnięcia, więc do tego czasu tabela przechowuje oba zestawy: miejsce w magazynie najpierw rośnie, a maleje dopiero po ich wygaśnięciu; zobacz [Historia i time travel](/pl/guides/projects/managing-storage/#historia-i-time-travel).
+
+W projekcie Databend `optimize` kompaktuje tabelę, zanim odpowie, a dostępne są także `find_candidates` i `recluster`. W StarRocks nie są dostępne. W każdym innym magazynie danych `optimize` jest odrzucane.
 
 ## Duplikowanie tabeli
 

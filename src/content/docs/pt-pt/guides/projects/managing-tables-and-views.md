@@ -280,6 +280,21 @@ A chave é definida de imediato na tabela do warehouse. Uma tabela que ainda nã
 
 Através de REST, `PUT /rest/v1/analyze/table/cluster-by` recebe `project_id`, `table_id` e `keys`, e uma lista `keys` vazia remove a chave; requer `analyze.table.write`. Criar uma tabela através de REST aceita `cluster_by`. Um agente de IA define a chave com `cluster_by` em `table_upsert`, que cria a tabela com a chave ou a altera numa tabela existente. Uma vista é recusada.
 
+## Otimizar uma tabela
+
+Num lakehouse StarRocks, o PlaidCloud escreve todas as tabelas como Parquet comprimido com zstd, que ocupa menos armazenamento do que ficheiros não comprimidos. A compressão aplica-se às novas escritas. Os ficheiros existentes de uma tabela mudam quando um fluxo de trabalho volta a substituir a tabela ou quando a otimiza.
+
+A ação `optimize` reescreve todos os ficheiros de dados de uma tabela. A lista **Tabelas** não tem um comando para isso; utilize REST ou um agente de IA. Isto não é **Otimização…** no menu de uma tabela publicada; consulte [Escolher a política de otimização de uma tabela](/pt-pt/guides/data/publish/#escolher-a-política-de-otimização-de-uma-tabela).
+
+- `POST /rest/v1/analyze/table/table-action` com `project_id`, `table_id` e `action` definido como `optimize`. Requer `analyze.table.write`, e um Explorador do projeto é recusado.
+- `table_optimize` com `action` definido como `optimize`, para um agente de IA.
+
+O PlaidCloud verifica se o nome é uma tabela do projeto; uma vista ou um nome que não existe é recusado com *Não é possível otimizar "…": não é uma tabela deste projeto.* Caso contrário, responde de imediato com `status` `started` e reescreve os ficheiros em segundo plano, o que demora horas numa tabela grande. Uma reescrita que demore mais de 4 horas é interrompida e falha. Se otimizar de novo a mesma tabela enquanto a reescrita está em curso, responde `running` e não inicia mais nada. As reescritas aguardam a sua vez, pelo que a reescrita de outra tabela pode fazer a sua esperar.
+
+A resposta não indica como terminou a reescrita: uma reescrita falhada fica registada pelo PlaidCloud, não é devolvida. Um fluxo de trabalho que substitua ou elimine as linhas da tabela enquanto a reescrita decorre pode fazer a reescrita falhar, e a tabela mantém os seus dados, por isso otimize fora da janela de carregamento da tabela. Os ficheiros anteriores permanecem nas versões anteriores da tabela até estas expirarem, pelo que a tabela guarda ambos até lá: o armazenamento cresce primeiro e só diminui quando expiram; consulte [Histórico e time travel](/pt-pt/guides/projects/managing-storage/#histórico-e-time-travel).
+
+Num projeto Databend, `optimize` compacta a tabela antes de responder, e `find_candidates` e `recluster` também estão disponíveis. Não estão disponíveis no StarRocks. Em qualquer outro armazém de dados, `optimize` é recusado.
+
 ## Duplicar uma tabela
 
 
