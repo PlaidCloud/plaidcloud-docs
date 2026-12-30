@@ -23,11 +23,11 @@ La connexion s'authentifie en tant qu'application via les **informations d'ident
 | ID client | Texte | L'ID d'application (client) de l'enregistrement d'application Entra. |
 | Secret client | Texte | Le secret client de l'enregistrement d'application. Stocké chiffré. |
 | ID du locataire | Texte | L'ID de votre locataire Azure AD. |
-| Ressource/portée | Texte | La portée OAuth2 demandée, généralement l'URL de l'environnement suivie de `/.default`. |
+| Entité juridique / société (dataAreaId) | Texte | La société utilisée par la comptabilisation des journaux et les exportations en bloc, par ex. `USMF`. Une récupération OData ne l'utilise pas. |
 
 ## Entités disponibles à l'import
 
-L'étape **Import D365 F&O Entity** couvre six entités : `main_accounts`, `currencies`, `customers`, `vendors`, `released_products`, `ledger_journal_headers`. Chaque extraction s'exécute soit en mode synchrone `odata` (un appel direct, pour les extractions courantes), soit en mode en masse `dmf` (un job d'export asynchrone du Data Management Framework, pour les gros volumes), et prend en charge des filtres côté serveur propres à chaque entité, notamment des plages de dates, de comptes et de dimensions. Consultez [Import D365 F&O Entity](/fr/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity/) pour la référence complète des champs.
+L'étape **Import D365 F&O Entity** couvre 15 entités, des comptes principaux et des clients aux lignes de factures client et aux transactions de stock. Chaque extraction appelle directement OData, avec des filtres sur les champs de son entité, ou exécute une exportation en bloc via le Data Management Framework. Consultez [Import D365 F&O Entity](/fr/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity/) pour la référence complète des champs.
 
 ## Comptabilisation des écritures de journal
 
@@ -37,9 +37,8 @@ L'étape **D365 F&O: Post Journal Entry** comptabilise des écritures de journal
 
 | Limitation | Ce que cela signifie |
 |---|---|
-| Le mode synchrone DMF a une latence d'extraction | Une extraction `dmf` attend un job d'export asynchrone, ce qui est nettement plus lent qu'une extraction `odata` de même taille. |
-| Le filtrage par dimension dépend de la structure | Une dimension financière qui ne fait pas partie de votre structure de comptes ne peut pas être filtrée côté serveur : limitez-la dans votre workflow après l'extraction. |
-
+| Une exportation en bloc est plus lente à démarrer | Elle attend une tâche dans D365 F&O et prend donc beaucoup plus de temps qu'une extraction OData de même taille. |
+| Les en-têtes de journal du grand livre ne peuvent pas être filtrés par date ni par dimension financière | Ils arrivent sans l'une ni l'autre, si bien qu'un workflow ne peut pas non plus les filtrer ensuite. |
 ## Voir aussi
 
 - [Se connecter à Dynamics 365 Finance & Operations (guide)](/fr/guides/connections/dynamics-365-fo/) — pas à pas : créer la connexion, la tester, importer une entité et comptabiliser un journal.

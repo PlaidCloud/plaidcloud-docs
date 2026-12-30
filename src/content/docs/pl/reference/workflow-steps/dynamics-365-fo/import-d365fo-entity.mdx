@@ -1,6 +1,6 @@
 ---
 title: "Import D365 F&O Entity (krok)"
-description: Pobierz jednostkę OData Dynamics 365 Finance & Operations lub zbiorcze wyodrębnienie DMF do tabeli projektu, z filtrami zakresu dat, kont i wymiarów po stronie serwera.
+description: Pobierz jednostkę Dynamics 365 Finance & Operations do tabeli projektu, przez OData lub jako eksport zbiorczy, z filtrami stosowanymi przez D365 F&O.
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity.mdx
 ---
 
@@ -8,37 +8,46 @@ import { Aside } from '@astrojs/starlight/components';
 
 ## Opis
 
-Importuje jedną jednostkę Dynamics 365 Finance & Operations przez [połączenie D365 F&O](/pl/guides/connections/dynamics-365-fo/) do tabeli projektu. Wybierz połączenie, typ jednostki, tryb synchronizacji i dowolne filtry; krok pobiera pasujące rekordy i je zapisuje, bez konieczności tworzenia zapytania OData.
+Importuje jedną jednostkę Dynamics 365 Finance & Operations przez [połączenie D365 F&O](/pl/guides/connections/dynamics-365-fo/) do tabeli projektu. Wybierz połączenie, typ jednostki i dowolne filtry; krok pobiera pasujące rekordy i je zapisuje, bez konieczności tworzenia zapytania OData.
 
-To ogólny gotowy krok — jeden typ kroku obejmuje sześć jednostek, od danych głównych i referencyjnych (konta główne, waluty, klienci, dostawcy, wydane produkty) po rekordy transakcyjne (nagłówki zapisów dziennika księgi), w bezpośrednim wywołaniu OData lub asynchronicznym zbiorczym wyodrębnieniu DMF.
+Jeden typ kroku obejmuje 15 jednostek, od danych referencyjnych, takich jak konta główne i klienci, po rekordy, takie jak wiersze faktur klienta. Wywołuje OData bezpośrednio lub uruchamia eksport zbiorczy przez Data Management Framework (DMF).
 
 ## Konfiguracja
 
 | Pole | Wymagane | Uwagi |
 |---|---|---|
-| D365 F&O Connection | Tak | Połączenie D365 F&O, przez które odbywa się odczyt. |
+| Połączenie Dynamics 365 F&O | Tak | Połączenie D365 F&O, przez które odbywa się odczyt. |
 | Tabela docelowa | Tak | Tabela projektu, do której zapisywane są wyniki. Jest w całości nadpisywana przy każdym uruchomieniu. |
-| Typ jednostki | Tak | Którą jednostkę pobrać. Domyślnie `main_accounts`. Jedna z: `main_accounts`, `currencies`, `customers`, `vendors`, `released_products`, `ledger_journal_headers`. |
-| Tryb synchronizacji | Tak | Domyślnie `odata`. `odata` wywołuje standardowy punkt końcowy OData jednostki bezpośrednio. `dmf` przesyła asynchroniczne zadanie eksportu Data Management Framework i pobiera wynik po jego zakończeniu — dla pobrań zbyt dużych lub zbyt wolnych przy zwykłym stronicowaniu OData. |
-| Filtry | Nie | Filtry zakresu i równości przekładane na `$filter` OData żądania. Każda jednostka ogranicza filtry do pól, które D365 F&O faktycznie potrafi ocenić po stronie serwera — nieobsługiwane pole jest odrzucane, a nie po cichu pomijane. |
+| Typ jednostki | Tak | Którą jednostkę pobrać. Na początku wybrany jest **Plan kont**. Zobacz tabelę poniżej. |
+| Między firmami (wszystkie jednostki prawne dostępne dla połączenia) | Nie | Odczytuje wszystkie jednostki prawne dostępne dla połączenia. Bez tej opcji D365 F&O odpowiada tylko dla jednej firmy: domyślnej firmy użytkownika D365 F&O, do którego przypisana jest rejestracja aplikacji, a nie firmy z połączenia. Aby pobrać jedną inną firmę, zaznacz tę opcję i filtruj według `dataAreaId`. |
+| Eksport zbiorczy (Data Management Framework — dla pobierania dużych wolumenów) | Nie | Uruchamia zadanie eksportu w D365 F&O i ładuje utworzony przez nie plik, dla pobrania zbyt dużego lub zbyt wolnego przez OData. Filtry i ustawienie „między firmami” są ignorowane: o zawartości pliku decyduje projekt eksportu w D365 F&O, dla firmy z połączenia. Krok kończy się błędem, jeśli zadanie nie zakończy się w ciągu 30 minut. |
+| Projekt eksportu (definitionGroupId) | Przy eksporcie zbiorczym | Projekt eksportu, który już istnieje w obszarze roboczym Data Management w D365 F&O. Krok go nie tworzy. |
+| Filtry (opcjonalnie) | Nie | Każdy wiersz zawiera **Pole**, **Operator** i **Wartość**, a rekord musi spełniać warunki wszystkich wierszy. Stosuje je D365 F&O, więc wysyłane są tylko pasujące rekordy. |
 
 ### Jednostki i pola filtrowalne
 
-| Typ jednostki | Co pobiera | Pola filtrowalne |
+| Typ jednostki | Co pobiera | Pola, których może użyć filtr |
 |---|---|---|
-| `main_accounts` | Plan kont | zakres kont, wymiar |
-| `currencies` | Dane główne walut | — |
-| `customers` | Dane główne klientów | zakres kont |
-| `vendors` | Dane główne dostawców | zakres kont |
-| `released_products` | Dane główne wydanych produktów | — |
-| `ledger_journal_headers` | Nagłówki zapisów dziennika, zaksięgowane i niezaksięgowane | zakres dat, zakres kont, wymiar |
+| Plan kont | Konta główne wraz z ich planem kont | `MainAccountId`, `MainAccountType` |
+| Konta główne | Konta główne wraz z ich kategorią i kontem międzyfirmowym | `MainAccountId` |
+| Waluty | Waluty | `CurrencyCode` |
+| Klienci | Klienci | `CustomerAccount`, `dataAreaId` |
+| Dostawcy | Dostawcy | `VendorAccountNumber`, `dataAreaId` |
+| Zwolnione produkty | Zwolnione produkty | `ItemNumber`, `ProductGroupId`, `dataAreaId` |
+| Nagłówki zapisów dziennika GL (niezaksięgowane) | Nagłówki wszystkich dzienników księgi głównej, także zaksięgowanych, bez dat i wymiarów finansowych | `JournalBatchNumber`, `JournalName`, `dataAreaId` |
+| Podmioty prawne | Podmioty prawne wraz z ich walutą i kalendarzem obrachunkowym | `LegalEntityId` |
+| Okresy kalendarza obrachunkowego | Okresy wraz z ich datami i statusem | `FiscalCalendarId` |
+| Kursy wymiany | Kursy wymiany według typu i daty początkowej | `FromCurrencyCode`, `ToCurrencyCode` |
+| Wartości wymiarów finansowych | Wartości każdego wymiaru finansowego | `DimensionAttributeName` |
+| Wiersze faktur klienta | Wiersze faktur klienta | `dataAreaId`, `InvoiceDate` (data) |
+| Transakcje magazynowe | Transakcje magazynowe | `dataAreaId`, `DatePhysical` (data) |
+| Stan magazynowy | Dostępna ilość i wartość | `dataAreaId`, `ItemId` |
+| Pozycje rejestru budżetu | Pozycje rejestru budżetu | `dataAreaId`, `AccountingDate` (data) |
 
-<Aside type="note">
-Filtry **zakresu** dat, kont i wymiarów (granice w stylu `ge`/`le`) są podstawowym sposobem ograniczenia pobrania `ledger_journal_headers` — nieograniczone pobranie historii transakcji może być bardzo duże. Przed uruchomieniem na danych produkcyjnych ustaw co najmniej jedną granicę dla dużej jednostki.
-</Aside>
+Pole tekstowe przyjmuje tylko **Równe (eq)** i **Różne od (ne)**. Pole daty przyjmuje każdy operator, z wartością zapisaną jako `YYYY-MM-DD`. Aby podać zakres, użyj dwóch wierszy dla pola daty: jednego z **Większe lub równe (ge)** i jednego z **Mniejsze lub równe (le)**. Pozostaw **Zakres od** i **Zakres do** puste: wiersz, który ich używa, kończy się błędem.
 
 <Aside type="caution">
-Tryb `dmf` (zbiorczy) czeka na asynchroniczne zadanie eksportu i jest wyraźnie wolniejszy niż tryb `odata` dla tej samej jednostki i tego samego zestawu filtrów. Zarezerwuj go dla wyodrębnień zbyt dużych na bezpośrednie pobranie przez OData.
+Eksport zbiorczy czeka na zadanie w D365 F&O, więc trwa znacznie dłużej niż pobranie tych samych rekordów przez OData. Zarezerwuj go dla pobrań zbyt dużych dla OData.
 </Aside>
 
 ## Powiązane

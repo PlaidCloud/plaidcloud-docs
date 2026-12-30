@@ -23,11 +23,11 @@ D365 F&O 的 [OData v4 端点](https://learn.microsoft.com/en-us/dynamics365/fin
 | 客户端 ID | 文本 | Entra 应用注册的应用程序（客户端）ID。 |
 | 客户端密钥 | 文本 | 应用注册的客户端密钥。加密存储。 |
 | 租户 ID | 文本 | 您的 Azure AD 租户 ID。 |
-| 资源/范围 | 文本 | 请求的 OAuth2 范围，通常为环境 URL 加上 `/.default`。 |
+| 法人实体/公司 (dataAreaId) | 文本 | 日记账过账和批量导出使用的公司，例如 `USMF`。OData 拉取不使用它。 |
 
 ## 可导入的实体
 
-**Import D365 F&O Entity** 步骤涵盖六个实体：`main_accounts`、`currencies`、`customers`、`vendors`、`released_products`、`ledger_journal_headers`。每次拉取以 `odata` 同步模式（直接调用，适用于常规拉取）或 `dmf` 批量模式（异步的数据管理框架导出作业，适用于大规模提取）运行，并支持按实体设置的服务器端筛选器，包括日期、科目和维度范围。完整的字段参考请参阅 [Import D365 F&O Entity](/zh-cn/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity/) 步骤。
+**Import D365 F&O Entity** 步骤涵盖 15 个实体，从主科目和客户到客户发票行和库存事务。每次拉取会直接调用 OData，并可对其实体的字段设置筛选器，或者通过数据管理框架运行批量导出。完整的字段参考请参阅 [Import D365 F&O Entity](/zh-cn/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity/) 步骤。
 
 ## 过账日记账分录
 
@@ -37,9 +37,8 @@ D365 F&O 的 [OData v4 端点](https://learn.microsoft.com/en-us/dynamics365/fin
 
 | 限制 | 含义 |
 |---|---|
-| DMF 同步模式存在提取延迟 | `dmf` 拉取需要等待异步导出作业，在数据量相同的情况下明显慢于 `odata` 拉取。 |
-| 维度筛选取决于结构 | 不属于科目结构的财务维度无法在服务器端筛选；请在拉取之后于工作流中限定其范围。 |
-
+| 批量导出启动较慢 | 它要等待 D365 F&O 中的作业，因此耗时远长于相同规模的 OData 拉取。 |
+| 无法按日期或财务维度筛选总账日记账标题 | 它们到达时不包含这两项，因此之后也无法在工作流中按其筛选。 |
 ## 相关内容
 
 - [连接到 Dynamics 365 Finance & Operations（指南）](/zh-cn/guides/connections/dynamics-365-fo/) — 分步说明：创建连接、测试连接、导入实体并过账日记账。

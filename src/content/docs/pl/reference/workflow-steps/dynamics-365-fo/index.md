@@ -8,7 +8,7 @@ Kroki przepływu pracy, które odczytują dane z Dynamics 365 Finance & Operatio
 
 ## Kroki
 
-- [Import D365 F&O Entity (krok)](/pl/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity/) — dane główne i nagłówki zapisów dziennika, w trybie OData lub zbiorczym DMF, z filtrami po stronie serwera.
+- [Import D365 F&O Entity (krok)](/pl/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity/) — dane referencyjne, nagłówki zapisów dziennika, wiersze faktur, zapisy magazynowe i budżetowe, przez OData lub jako eksport zbiorczy.
 - [D365 F&O: Post Journal Entry (krok)](/pl/reference/workflow-steps/dynamics-365-fo/dynamics-365-fo-post/) — księguj zapisy dziennika księgi głównej, z zaksięgowanym zapisem odwracającym dla korekt.
 
 ## Powiązane

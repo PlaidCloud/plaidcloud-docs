@@ -8,7 +8,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## ステップ
 
-- [Import D365 F&O Entityステップ](/ja/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity/) — マスターデータと仕訳ヘッダーを、ODataまたはDMF一括モードで、サーバー側フィルター付きで取得します。
+- [Import D365 F&O Entityステップ](/ja/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity/) — 参照データ、仕訳ヘッダー、請求書明細行、在庫と予算のエントリを、ODataまたは一括エクスポートで取得します。
 - [D365 F&O: Post Journal Entryステップ](/ja/reference/workflow-steps/dynamics-365-fo/dynamics-365-fo-post/) — 総勘定元帳の仕訳を転記します。訂正には、転記済みの反対仕訳を使用します。
 
 ## 関連項目

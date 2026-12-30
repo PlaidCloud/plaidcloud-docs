@@ -8,7 +8,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## Étapes
 
-- [Import D365 F&O Entity](/fr/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity/) — données de base et en-têtes de journal, en mode OData ou DMF en bloc, avec des filtres côté serveur.
+- [Import D365 F&O Entity](/fr/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity/) — données de référence, en-têtes de journal, lignes de factures, écritures de stock et de budget, via OData ou par exportation en bloc.
 - [D365 F&O: Post Journal Entry](/fr/reference/workflow-steps/dynamics-365-fo/dynamics-365-fo-post/) — comptabilise des écritures de journal du grand livre, avec une écriture d'extourne comptabilisée pour les corrections.
 
 ## Voir aussi

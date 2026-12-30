@@ -21,7 +21,7 @@ Necesita, en Azure AD y D365 F&O:
 - Un **registro de aplicación de Entra ID (Azure AD)** para PlaidCloud con un **secreto de cliente**, al que se haya concedido un permiso de aplicación (o un permiso delegado con consentimiento del administrador) sobre el recurso de D365 F&O.
 - El **ID de inquilino** de Azure AD.
 - La **URL del entorno** de D365 F&O al que debe llamar PlaidCloud (por ejemplo, `https://yourorg.operations.dynamics.com`).
-- Un valor de **recurso o ámbito** (normalmente la propia URL del entorno con `/.default` al final) para el que el registro de aplicación solicita un token.
+- El `dataAreaId` de la **empresa** en la que se contabilizan los diarios (por ejemplo, `USMF`).
 
 <Aside type="note">
 La conexión se autentica como una aplicación, no como un usuario: mediante el flujo de **credenciales de cliente** de Entra ID, el mismo mecanismo de OAuth2 que PlaidCloud usa con otras conexiones REST de Microsoft. No hay inicio de sesión interactivo.
@@ -44,7 +44,7 @@ La conexión se autentica como una aplicación, no como un usuario: mediante el 
    | ID de cliente | El ID de aplicación (cliente) del registro de aplicación de Entra. |
    | Secreto de cliente | El secreto de cliente del registro de aplicación. |
    | ID de inquilino | El ID de inquilino de su Azure AD. |
-   | Recurso/Ámbito | El ámbito de OAuth2 que se solicita, normalmente la URL del entorno más `/.default`. |
+   | Entidad legal / Empresa (dataAreaId) | La empresa que usan la contabilización de diarios y las exportaciones masivas, p. ej., `USMF`. Una extracción OData no la usa. |
 
 4. Haga clic en `Create`.
 
@@ -58,7 +58,7 @@ Las conexiones de Dynamics se guardan como conexiones REST. Haga clic con el bot
 
 1. Agregue un paso **Import D365 F&O Entity** a un flujo de trabajo.
 
-2. Establezca **D365 F&O Connection** con su conexión, **Tipo de entidad** en `main_accounts` y **Tabla de destino** con una tabla de prueba.
+2. Establezca **Conexión de Dynamics 365 F&O** con su conexión y **Tabla de destino** con una tabla de prueba. Deje **Tipo de entidad** en **Plan de cuentas**.
 
 3. Ejecute el paso (consulte [Ejecutar un solo paso en un flujo de trabajo](/es/guides/workflows/running-one-step-in-a-workflow/)).
 
@@ -70,11 +70,11 @@ Una tabla de destino con datos confirma que el inquilino, las credenciales y la 
 
 <Steps>
 
-1. Agregue un paso **Import D365 F&O Entity** y establezca **D365 F&O Connection** y **Tabla de destino**.
+1. Agregue un paso **Import D365 F&O Entity** y establezca **Conexión de Dynamics 365 F&O** y **Tabla de destino**.
 
-2. Establezca **Tipo de entidad** en el registro que desea y **Modo de sincronización** en `odata` para una extracción de tamaño normal o en `dmf` para una extracción masiva de una entidad grande.
+2. Establezca **Tipo de entidad** en los registros que desea. Para una extracción demasiado grande para OData, marque **Exportación masiva (Data Management Framework, para extracciones de gran volumen)** e indique un proyecto de exportación existente en **Proyecto de exportación (definitionGroupId)**.
 
-3. Agregue **Filtros** para acotar la extracción: los rangos de fechas, cuentas y dimensiones se traducen al `$filter` de OData de la solicitud, restringidos en cada entidad a los campos por los que D365 F&O realmente puede filtrar en el servidor.
+3. Agregue filtros para limitar la extracción a los registros que necesita. Cada entidad tiene su propia lista de campos. Una exportación masiva no los usa.
 
 4. Ejecute el paso y revise la tabla de destino.
 
@@ -82,18 +82,7 @@ Una tabla de destino con datos confirma que el inquilino, las credenciales y la 
 
 ### Entidades y filtros
 
-| Tipo de entidad | Qué extrae | Campos filtrables |
-|---|---|---|
-| `main_accounts` | El plan de cuentas | rango de cuentas, dimensión |
-| `currencies` | Datos maestros de monedas | — |
-| `customers` | Datos maestros de clientes | rango de cuentas |
-| `vendors` | Datos maestros de proveedores | rango de cuentas |
-| `released_products` | Datos maestros de productos liberados | — |
-| `ledger_journal_headers` | Encabezados de diario contabilizados y sin contabilizar | rango de fechas, rango de cuentas, dimensión |
-
-<Aside type="note">
-**Modo de sincronización: OData frente a DMF.** `odata` llama directamente a los puntos de conexión de entidades OData estándar de D365 F&O: la ruta más sencilla, adecuada para extracciones rutinarias. `dmf` envía un trabajo de exportación asíncrono del marco de administración de datos y descarga el paquete resultante una vez completado: la ruta para una extracción masiva de una entidad grande (por ejemplo, todo el historial de `ledger_journal_headers`) que sería lenta o quedaría truncada con la paginación OData simple.
-</Aside>
+El paso abarca 15 entidades. Consulte [Entidades y campos filtrables](/es/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity/#entidades-y-campos-filtrables) para ver qué extrae cada una y por qué campos puede filtrar.
 
 ## Contabilizar asientos de diario
 
@@ -105,7 +94,7 @@ El paso **D365 F&O: Post Journal Entry** contabiliza asientos de diario del libr
 
 2. Cree una **tabla de líneas** (una o más filas por `journal_id`) con `account`, `debit`, `credit` y las columnas de dimensión que requiera su libro mayor.
 
-3. Agregue un paso **D365 F&O: Post Journal Entry**, y establezca **D365 F&O Connection**, **Tabla de encabezados**, **Tabla de líneas** y una **Tabla de resultados**.
+3. Agregue un paso **D365 F&O: Post Journal Entry**, y establezca **Conexión de Dynamics 365 F&O**, **Tabla de encabezados del diario general**, **Tabla de líneas del diario general** y una **Tabla de resultados de la contabilización**.
 
 4. Deje marcada la opción **Validate Only** y ejecute el paso: PlaidCloud construye y comprueba cada asiento sin reservar nada en el libro y sin contabilizar nada.
 
@@ -126,8 +115,8 @@ Este paso nunca elimina ni reescribe un asiento contabilizado. Para corregir uno
 ### Límites de capacidad: léalos antes de contabilizar en producción
 
 <Aside type="caution">
-- **El modo de sincronización DMF tiene latencia de extracción.** Una extracción `dmf` espera a un trabajo de exportación asíncrono: cuente con que tarde bastante más que una extracción `odata` del mismo tamaño, y no la use para una lectura pequeña y sensible a la latencia.
-- **El filtrado por dimensión depende de la configuración de dimensiones de su libro mayor.** Una dimensión financiera que no forma parte de su estructura de cuentas no se puede filtrar en el servidor; acótela en su flujo de trabajo después de la extracción.
+- **Una exportación masiva tarda más en empezar.** Espera a un trabajo en D365 F&O, por lo que tarda mucho más que una extracción OData del mismo tamaño. No la use para una extracción pequeña.
+- **Los encabezados de diarios del libro mayor no se pueden filtrar por fecha ni por dimensión financiera.** Llegan sin ninguna de las dos, por lo que tampoco un flujo de trabajo puede filtrarlos después. Los movimientos del registro de presupuesto se pueden filtrar por `AccountingDate` en el paso y llegan con una columna `cost_center` por la que su flujo de trabajo puede filtrar.
 - **Este conector es distinto del [conector REST de Dynamics](/es/reference/connectors/rest/dynamics/) genérico.** Ese conector está dirigido a otras aplicaciones de Dynamics 365 (por ejemplo, Sales/CRM); úselo solo si no se conecta a Finance & Operations.
 </Aside>
 

@@ -8,7 +8,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## 步骤
 
-- [Import D365 F&O Entity 步骤](/zh-cn/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity/) — 主数据和日记账标题，支持 OData 或 DMF 批量模式，带服务器端筛选器。
+- [Import D365 F&O Entity 步骤](/zh-cn/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity/) — 参考数据、日记账标题、发票行、库存和预算分录，通过 OData 或批量导出拉取。
 - [D365 F&O: Post Journal Entry 步骤](/zh-cn/reference/workflow-steps/dynamics-365-fo/dynamics-365-fo-post/) — 过账总账日记账分录，更正时使用已过账的冲销分录。
 
 ## 相关内容

@@ -21,7 +21,7 @@ In Azure AD und D365 F&O benötigen Sie:
 - Eine **Entra-ID-App-Registrierung (Azure AD)** für PlaidCloud mit einem **Client-Secret**, der eine Anwendungsberechtigung (oder eine delegierte, vom Administrator genehmigte Berechtigung) für die D365-F&O-Ressource erteilt wurde.
 - Ihre Azure-AD-**Mandanten-ID**.
 - Die **Umgebungs-URL** der D365-F&O-Umgebung, die PlaidCloud aufrufen soll (zum Beispiel `https://yourorg.operations.dynamics.com`).
-- Einen Wert für **Ressource/Scope** — meist die Umgebungs-URL selbst mit angehängtem `/.default` —, für den die App-Registrierung ein Token anfordert.
+- Die `dataAreaId` des **Unternehmens**, in dem Journale gebucht werden (zum Beispiel `USMF`).
 
 <Aside type="note">
 Die Verbindung authentifiziert sich als Anwendung, nicht als Benutzer — mit dem **Client-Credentials-Ablauf** von Entra ID, demselben OAuth2-Mechanismus, den PlaidCloud für andere Microsoft-REST-Verbindungen verwendet. Es gibt keine interaktive Anmeldung.
@@ -44,7 +44,7 @@ Die Verbindung authentifiziert sich als Anwendung, nicht als Benutzer — mit de
    | Client-ID | Die Anwendungs-ID (Client-ID) der Entra-App-Registrierung. |
    | Client-Secret | Das Client-Secret der App-Registrierung. |
    | Mandanten-ID | Ihre Azure-AD-Mandanten-ID. |
-   | Ressource/Scope | Der anzufordernde OAuth2-Scope, typischerweise die Umgebungs-URL plus `/.default`. |
+   | Rechtseinheit / Unternehmen (dataAreaId) | Das Unternehmen, das Journalbuchungen und Massenexporte verwenden, z. B. `USMF`. Ein OData-Abruf verwendet es nicht. |
 
 4. Klicken Sie auf `Create`.
 
@@ -58,7 +58,7 @@ Dynamics-Verbindungen werden als REST-Verbindungen gespeichert. Klicken Sie mit 
 
 1. Fügen Sie einem Workflow einen **Import D365 F&O Entity**-Schritt hinzu.
 
-2. Legen Sie **D365-F&O-Verbindung** auf Ihre Verbindung, **Entitätstyp** auf `main_accounts` und **Zieltabelle** auf eine Arbeitstabelle fest.
+2. Legen Sie **Dynamics-365-F&O-Verbindung** auf Ihre Verbindung und **Zieltabelle** auf eine Arbeitstabelle fest. Lassen Sie **Entitätstyp** auf **Kontenplan**.
 
 3. Führen Sie den Schritt aus (siehe [Einen einzelnen Schritt in einem Workflow ausführen](/de/guides/workflows/running-one-step-in-a-workflow/)).
 
@@ -70,11 +70,11 @@ Eine befüllte Zieltabelle bestätigt, dass Mandant, Anmeldedaten und Umgebungs-
 
 <Steps>
 
-1. Fügen Sie einen **Import D365 F&O Entity**-Schritt hinzu und legen Sie **D365-F&O-Verbindung** und **Zieltabelle** fest.
+1. Fügen Sie einen **Import D365 F&O Entity**-Schritt hinzu und legen Sie **Dynamics-365-F&O-Verbindung** und **Zieltabelle** fest.
 
-2. Legen Sie **Entitätstyp** auf den gewünschten Datensatz und **Synchronisierungsmodus** auf `odata` für einen Abruf normaler Größe oder auf `dmf` für einen Massenextrakt einer großen Entität fest.
+2. Legen Sie **Entitätstyp** auf die gewünschten Datensätze fest. Aktivieren Sie für einen Abruf, der für OData zu groß ist, **Massenexport (Data Management Framework — für Abrufe mit hohem Volumen)** und geben Sie unter **Exportprojekt (definitionGroupId)** ein vorhandenes Exportprojekt an.
 
-3. Fügen Sie **Filter** hinzu, um den Abruf einzugrenzen — Datums-, Konten- und Dimensionsbereiche werden in den OData-`$filter` der Anfrage übersetzt, je Entität beschränkt auf die Felder, nach denen D365 F&O serverseitig tatsächlich filtern kann.
+3. Fügen Sie Filter hinzu, um den Abruf auf die benötigten Datensätze zu begrenzen. Jede Entität hat ihre eigene Liste von Feldern. Ein Massenexport verwendet die Filter nicht.
 
 4. Führen Sie den Schritt aus und prüfen Sie die Zieltabelle.
 
@@ -82,18 +82,7 @@ Eine befüllte Zieltabelle bestätigt, dass Mandant, Anmeldedaten und Umgebungs-
 
 ### Entitäten und Filter
 
-| Entitätstyp | Was abgerufen wird | Filterbare Felder |
-|---|---|---|
-| `main_accounts` | Der Kontenplan | Kontobereich, Dimension |
-| `currencies` | Währungsstammdaten | — |
-| `customers` | Kundenstamm | Kontobereich |
-| `vendors` | Lieferantenstamm | Kontobereich |
-| `released_products` | Stammdaten freigegebener Produkte | — |
-| `ledger_journal_headers` | Journalköpfe ungebuchter und gebuchter Journale | Datumsbereich, Kontobereich, Dimension |
-
-<Aside type="note">
-**Synchronisierungsmodus: OData vs. DMF.** `odata` ruft die standardmäßigen OData-Entitätsendpunkte von D365 F&O direkt auf — der einfachste Weg, geeignet für routinemäßige Abrufe. `dmf` übermittelt einen asynchronen Export-Job des Data Management Framework und lädt das resultierende Paket herunter, sobald er abgeschlossen ist — der Weg für einen Massenextrakt einer großen Entität (zum Beispiel einen vollständigen Verlauf von `ledger_journal_headers`), der über das einfache OData-Paging langsam oder abgeschnitten wäre.
-</Aside>
+Der Schritt deckt 15 Entitäten ab. Was jede abruft und nach welchen Feldern sie filtern kann, steht unter [Entitäten und filterbare Felder](/de/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity/#entitäten-und-filterbare-felder).
 
 ## Journalbuchungen buchen
 
@@ -105,7 +94,7 @@ Der Schritt **D365 F&O: Post Journal Entry** bucht Hauptbuch-Journalbuchungen ü
 
 2. Erstellen Sie eine **Positionstabelle** — eine oder mehrere Zeilen pro `journal_id` — mit `account`, `debit`, `credit` und allen Dimensionsspalten, die Ihr Hauptbuch verlangt.
 
-3. Fügen Sie einen **D365 F&O: Post Journal Entry**-Schritt hinzu und legen Sie **D365-F&O-Verbindung**, **Kopftabelle**, **Positionstabelle** und eine **Ergebnistabelle** fest.
+3. Fügen Sie einen **D365 F&O: Post Journal Entry**-Schritt hinzu und legen Sie **Dynamics-365-F&O-Verbindung**, **Sachkonto-Journalkopftabelle**, **Sachkonto-Journalzeilentabelle** und eine **Buchungsergebnistabelle** fest.
 
 4. Lassen Sie **Validate Only** aktiviert und führen Sie den Schritt aus — PlaidCloud erstellt und prüft jede Buchung ohne Hauptbuch-Anspruch und ohne etwas zu buchen.
 
@@ -126,8 +115,8 @@ Dieser Schritt löscht oder überschreibt nie eine gebuchte Buchung. Um eine zu 
 ### Funktionsgrenzen — vor dem Live-Buchen lesen
 
 <Aside type="caution">
-- **Der DMF-Synchronisierungsmodus hat Extraktionslatenz.** Ein `dmf`-Abruf wartet auf einen asynchronen Export-Job — rechnen Sie damit, dass er spürbar länger dauert als ein `odata`-Abruf derselben Größe, und verwenden Sie ihn nicht für einen kleinen, latenzempfindlichen Lesezugriff.
-- **Die Dimensionsfilterung hängt von der Dimensionseinrichtung Ihres Hauptbuchs ab.** Eine Finanzdimension, die nicht Teil Ihrer Kontenstruktur ist, ist serverseitig nicht filterbar; grenzen Sie sie stattdessen in Ihrem Workflow nach dem Abruf ein.
+- **Ein Massenexport startet langsamer.** Er wartet auf einen Auftrag in D365 F&O und dauert daher viel länger als ein OData-Abruf derselben Größe. Verwenden Sie ihn nicht für einen kleinen Abruf.
+- **Hauptbuch-Journalköpfe lassen sich nicht nach Datum oder Finanzdimension filtern.** Sie kommen ohne beides an, sodass auch ein Workflow sie danach nicht mehr filtern kann. Budgetregisterposten lassen sich im Schritt nach `AccountingDate` filtern und kommen mit einer Spalte `cost_center` an, nach der Ihr Workflow filtern kann.
 - **Dieser Connector unterscheidet sich vom generischen [Dynamics-REST-Connector](/de/reference/connectors/rest/dynamics/).** Jener Connector richtet sich an andere Dynamics-365-Anwendungen (zum Beispiel Sales/CRM); verwenden Sie ihn nur, wenn Sie sich nicht mit Finance & Operations verbinden.
 </Aside>
 

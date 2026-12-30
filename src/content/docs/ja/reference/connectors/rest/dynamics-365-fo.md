@@ -23,11 +23,11 @@ D365 F&Oの[OData v4エンドポイント](https://learn.microsoft.com/en-us/dyn
 | クライアントID | テキスト | Entraアプリ登録のアプリケーション（クライアント）ID。 |
 | クライアントシークレット | テキスト | アプリ登録のクライアントシークレット。暗号化して保存されます。 |
 | テナントID | テキスト | Azure ADのテナントID。 |
-| リソース/スコープ | テキスト | 要求するOAuth2スコープ。通常は環境URLに`/.default`を付けたものです。 |
+| 法人/会社（dataAreaId） | テキスト | 仕訳帳の転記と一括エクスポートで使用する会社です（例: `USMF`）。ODataによる取得では使用しません。 |
 
 ## インポートできるエンティティ
 
-**Import D365 F&O Entity**ステップは、`main_accounts`、`currencies`、`customers`、`vendors`、`released_products`、`ledger_journal_headers`の6つのエンティティに対応しています。各取得は、`odata`同期モード（通常の取得向けの直接呼び出し）または`dmf`一括モード（大規模な抽出向けの、非同期のData Management Frameworkエクスポートジョブ）のいずれかで実行され、日付、勘定科目、ディメンションの範囲を含む、エンティティごとのサーバー側フィルターを使用できます。フィールドの詳細は[Import D365 F&O Entity](/ja/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity/)ステップを参照してください。
+**Import D365 F&O Entity**ステップは、主勘定や顧客から顧客請求書明細行や在庫トランザクションまで、15のエンティティに対応しています。各取得は、エンティティのフィールドに対するフィルターを使用してODataを直接呼び出すか、Data Management Frameworkを通じて一括エクスポートを実行します。フィールドの詳細は[Import D365 F&O Entity](/ja/reference/workflow-steps/dynamics-365-fo/import-d365fo-entity/)ステップを参照してください。
 
 ## 仕訳の転記
 
@@ -37,8 +37,8 @@ D365 F&Oの[OData v4エンドポイント](https://learn.microsoft.com/en-us/dyn
 
 | 制限事項 | 意味 |
 |---|---|
-| DMF同期モードには抽出の待ち時間がある | `dmf`による取得は非同期のエクスポートジョブを待つため、同じサイズの`odata`による取得よりもかなり遅くなります。 |
-| ディメンションのフィルタリングは構造に依存する | 勘定科目構造に含まれない財務ディメンションは、サーバー側でフィルターできません。取得後にワークフロー内で絞り込んでください。 |
+| 一括エクスポートは開始までに時間がかかる | D365 F&Oのジョブを待つため、同じサイズのODataによる取得よりもはるかに長くかかります。 |
+| 総勘定元帳の仕訳帳ヘッダーは、日付や財務ディメンションでフィルターすることはできない | どちらも含まれずに届くため、後からワークフローでフィルターすることもできません。 |
 ## 関連項目
 
 - [Dynamics 365 Finance & Operationsへの接続（ガイド）](/ja/guides/connections/dynamics-365-fo/) — 接続の作成、テスト、エンティティのインポート、仕訳の転記までの手順。
