@@ -43,6 +43,8 @@ Un fichier que le modèle demande et qui n'est pas dans le dépôt, ou un chemin
 
 Avant le rendu d'un rapport, l'étape supprime le fichier que l'exécution précédente a laissé au même chemin. Un rapport qui échoue, ou qui ne démarre jamais, ne laisse aucun ancien PDF qu'une étape ultérieure livrerait comme celui de cette exécution. Un fichier qui ne peut pas être supprimé est écrasé par le nouveau. [Reports Batch](/fr/reference/workflow-steps/reports/reports-batch/) (étape) fait de même pour chaque ligne.
 
+Une étape sans modèle à rendre supprime aussi l'ancien fichier : aucun modèle n'est choisi, son chemin ne peut pas être résolu avec les variables de cette exécution, ce n'est pas un modèle Typst, ou il n'est pas dans le dépôt. L'étape ne produit rien et se termine par un avertissement. Comme aucun nouveau PDF ne le remplace, un ancien fichier impossible à supprimer fait échouer l'étape.
+
 ## Quand l'exécution s'arrête avant la fin
 
 Lorsque l'exécution de l'étape s'arrête avant la fin et s'arrête de nouveau lors d'une nouvelle tentative, par exemple parce qu'elle a manqué de mémoire, l'erreur en donne la raison, comme pour [Reports Batch](/fr/reference/workflow-steps/reports/reports-batch/#quand-une-ligne-échoue) (étape).

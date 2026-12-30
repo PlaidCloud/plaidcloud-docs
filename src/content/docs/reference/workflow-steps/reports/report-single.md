@@ -43,6 +43,8 @@ A file the template asks for that isn't in the repository, or a path no disk can
 
 Before a report renders, the step removes the file the last run left at the same path. A report that fails, or never starts, leaves no old PDF for a later step to deliver as this run's. A file that can't be removed is overwritten by the new one. [Reports Batch](/reference/workflow-steps/reports/reports-batch/) does the same for each row.
 
+A step with no template to render removes the old file too: none is picked, its path can't be resolved with this run's variables, it isn't a Typst template, or it isn't in the repository. The step draws nothing and finishes with a warning. With no new PDF to overwrite it, an old file that can't be removed fails the step.
+
 ## When the Run Stops Early
 
 When the step's run stops before it finishes and stops again when it's retried, for example because it ran out of memory, the error gives the reason, as for [Reports Batch](/reference/workflow-steps/reports/reports-batch/#when-a-row-fails).

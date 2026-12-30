@@ -44,6 +44,8 @@ Eine Datei, die die Vorlage anfordert und die nicht im Repository liegt, oder ei
 
 Bevor ein Bericht gerendert wird, entfernt der Schritt die Datei, die die letzte Ausführung am selben Pfad hinterlassen hat. Ein Bericht, der fehlschlägt oder gar nicht erst startet, hinterlässt kein altes PDF, das ein späterer Schritt als das dieser Ausführung zustellen könnte. Eine Datei, die sich nicht entfernen lässt, wird von der neuen überschrieben. [Reports Batch](/de/reference/workflow-steps/reports/reports-batch/) verfährt für jede Zeile ebenso.
 
+Auch ein Schritt, der keine Vorlage rendern kann, entfernt die alte Datei: weil keine ausgewählt ist, weil ihr Pfad mit den Variablen dieser Ausführung nicht aufgelöst werden kann, weil sie keine Typst-Vorlage ist oder weil sie nicht im Repository liegt. Der Schritt rendert nichts und endet mit einer Warnung. Da kein neues PDF sie überschreibt, schlägt der Schritt fehl, wenn sich eine alte Datei nicht entfernen lässt.
+
 ## Wenn die Ausführung vorzeitig endet
 
 Endet die Ausführung des Schritts, bevor sie abgeschlossen ist, und endet auch beim erneuten Versuch vorzeitig, etwa weil der Arbeitsspeicher nicht ausreichte, nennt der Fehler den Grund, wie bei [Reports Batch](/de/reference/workflow-steps/reports/reports-batch/#wenn-eine-zeile-fehlschlägt).

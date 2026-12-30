@@ -44,6 +44,8 @@ Um arquivo que o modelo pede e que não está no repositório, ou um caminho que
 
 Antes de um relatório ser renderizado, a etapa remove o arquivo que a última execução deixou no mesmo caminho. Um relatório que falha, ou que nunca começa, não deixa um PDF antigo para uma etapa posterior entregar como se fosse desta execução. Um arquivo que não pode ser removido é sobrescrito pelo novo. [Reports Batch](/pt-br/reference/workflow-steps/reports/reports-batch/) faz o mesmo para cada linha.
 
+Uma etapa sem um modelo para renderizar também remove o arquivo antigo: nenhum foi escolhido, o caminho não pode ser resolvido com as variáveis desta execução, não é um modelo Typst ou não está no repositório. A etapa não renderiza nada e termina com um aviso. Como não há um PDF novo para sobrescrevê-lo, um arquivo antigo que não pode ser removido faz a etapa falhar.
+
 ## Quando a Execução É Interrompida Antes do Fim
 
 Quando a execução da etapa é interrompida antes de terminar e é interrompida de novo quando é repetida, por exemplo porque ficou sem memória, o erro informa o motivo, como em [Reports Batch](/pt-br/reference/workflow-steps/reports/reports-batch/#quando-uma-linha-falha).
