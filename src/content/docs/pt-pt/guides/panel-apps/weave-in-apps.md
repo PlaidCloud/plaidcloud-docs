@@ -1,6 +1,6 @@
 ---
 title: Adicionar o Weave a uma aplicação Panel ou Dash
-description: Permita que quem abre uma aplicação Panel de servidor ou uma aplicação Dash faça perguntas ao Weave sobre os respetivos dados — o autor adiciona um componente, e os editores do projeto da aplicação escolhem o que o Weave pode ler e quanto pode ser usado.
+description: Permita que quem abre uma aplicação Panel de servidor ou uma aplicação Dash faça perguntas ao Weave sobre os respetivos dados — o autor adiciona um componente, ou a estrutura de aplicação já inclui o Weave como painel lateral, e os editores do projeto da aplicação escolhem o que o Weave pode ler e quanto pode ser usado.
 sidebar:
   order: 5
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/panel-apps/weave-in-apps.md
@@ -13,11 +13,28 @@ Uma aplicação Panel de servidor ou uma aplicação Dash pode ter uma caixa de 
 | O autor da aplicação | Adiciona a caixa de chat à aplicação | O código da aplicação |
 | Alguém com acesso de edição ao projeto da aplicação e a função para editar aplicações | Ativa o Weave para a aplicação e escolhe o que pode ler e quanto pode ser usado | A secção **Weave** da janela de edição da aplicação |
 
+Uma aplicação criada sobre a estrutura de aplicação do PlaidCloud não exige trabalho ao respetivo autor: o chat é um painel que já lá está. Consulte [Perguntar ao Weave numa aplicação criada sobre a estrutura de aplicação](#perguntar-ao-weave-numa-aplicação-criada-sobre-a-estrutura-de-aplicação).
+
 O Weave não responde enquanto ambos os passos não estiverem concluídos: com a nova imagem base (Panel 0.11.8 ou posterior, Dash 0.3.10 ou posterior), a caixa de chat fica oculta numa aplicação cuja secção **Weave** está desativada. O Weave numa aplicação destina-se a aplicações Panel de servidor e a aplicações Dash. Uma aplicação WASM, executada apenas no navegador, não tem secção **Weave**, nem uma pré-visualização do Studio, que não mostra chat: o servidor recusa as definições do Weave para uma delas com *A preview is managed by Studio and cannot use Weave.*
+
+## Perguntar ao Weave numa aplicação criada sobre a estrutura de aplicação
+
+Uma aplicação criada sobre a estrutura de aplicação do PlaidCloud, que lhe dá a **Mission Control**, a **Setup** e as páginas próprias da aplicação, tem o Ask Weave em todas as páginas, como um painel à direita. O respetivo autor não adiciona nada e não deve adicionar um segundo chat. O painel precisa da imagem base do Panel 0.12.5 ou posterior.
+
+- **Abrir o painel.** Clique no botão do cabeçalho da aplicação que mostra o logótipo do Weave, chamado **Ask Weave**, ou prima **Ctrl+J** (**Cmd+J** num Mac). O cursor passa para a caixa onde escreve. Prima as mesmas teclas, ou clique no botão, para o fechar. A **Mission Control** não tem cartão **Ask Weave**.
+- **Onde o Weave está desativado.** O botão e o painel não existem, e Ctrl+J ou Cmd+J faz o que o seu navegador faz. Ative o Weave conforme descrito em [Ativar o Weave na aplicação](#ativar-o-weave-na-aplicação).
+- **O tamanho.** O painel tem 400 píxeis de largura. Numa janela com mais de 1100 píxeis de largura, desloca a página para o lado. Entre 769 e 1100 píxeis de largura, cobre a página, e **Esc** ou um clique fora dele fecha-o. Com 768 píxeis ou menos, é uma folha com a largura total da janela.
+- **Onde abre.** O painel começa fechado. Num ecrã com mais de 768 píxeis de largura, reabre como o deixou, o que o PlaidCloud guarda para cada pessoa nessa aplicação. Num telemóvel, começa sempre fechado.
+- **A sua última conversa.** Quando volta a abrir a aplicação, o painel mostra a sua última conversa nessa aplicação, até às últimas 20 mensagens, e uma resposta que ainda estava a ser escrita continua. É apenas a sua própria conversa nessa aplicação, e só depois de ter aceitado o aviso sobre como o Weave usa os seus dados. É lembrada durante 90 dias após a sua última pergunta na aplicação. Se a aplicação entretanto passou para outro projeto, não volta.
+- **Recomeçar.** O botão de ícone **New conversation** no cabeçalho do painel limpa a conversa, e a sua pergunta seguinte inicia uma nova. Uma conversa que limpou não volta quando abre a aplicação novamente. O botão não faz nada enquanto o Weave ainda está a responder à sua última pergunta, e indica-o; também não faz nada enquanto o aviso sobre como o Weave usa os seus dados aguarda aceitação, ou quando o chat não pode ser usado.
+- **Mudar de página.** A conversa pertence ao painel, não a uma página, pelo que se mantém quando vai para outra página. Cada pergunta indica ao Weave em que página está.
+- **Impressão.** O botão e o painel não são impressos.
+
+Os botões e as mensagens do próprio painel estão em alemão ou francês quando o idioma do navegador do visualizador o pede, como em [O que os visualizadores veem](#o-que-os-visualizadores-veem). Uma aplicação Dash não é alterada por nada disto.
 
 ## Adicionar o chat a uma aplicação Panel
 
-A caixa de chat é `WeaveChat`, no módulo `plaidcloud_panel.weave` da imagem base do Panel (versão 0.11.6 ou posterior; o seletor de modelo precisa da versão 0.11.7 ou posterior, a caixa ocultar-se sozinha quando o Weave está desativado precisa da 0.11.8, o ícone de cópia da resposta precisa da 0.11.9, e a seta de envio permanecer desativada após uma resposta enquanto a caixa está vazia, a mensagem a um visualizador sem acesso aos dados e o nome do ícone de cópia em alemão e francês precisam da 0.11.11). Uma aplicação que não importa o módulo não é afetada.
+A caixa de chat é `WeaveChat`, no módulo `plaidcloud_panel.weave` da imagem base do Panel (versão 0.11.6 ou posterior; o seletor de modelo precisa da versão 0.11.7 ou posterior, a caixa ocultar-se sozinha quando o Weave está desativado precisa da 0.11.8, o ícone de cópia da resposta precisa da 0.11.9, e a seta de envio permanecer desativada após uma resposta enquanto a caixa está vazia, a mensagem a um visualizador sem acesso aos dados e o nome do ícone de cópia em alemão e francês precisam da 0.11.11). Uma aplicação que não importa o módulo não é afetada, tal como uma criada sobre a [estrutura de aplicação](#perguntar-ao-weave-numa-aplicação-criada-sobre-a-estrutura-de-aplicação), onde o chat já está no painel.
 
 ```python
 import panel as pn
@@ -37,6 +54,8 @@ pn.Row(region, chat).servable()
 - `widgets` substitui a linha de entrada da caixa. Uma aplicação que transmita os seus próprios `widgets` não tem seletor de modelo, sejam quais forem as definições da aplicação. Consulte [Modelos premium](#modelos-premium).
 
 Crie o chat uma só vez por página, no script da aplicação. Um segundo `WeaveChat` na mesma página é uma segunda caixa de chat numa só aplicação.
+
+Na imagem base 0.12.5 ou posterior, um `WeaveChat` que colocar também mostra a última conversa do visualizador na aplicação quando a página abre, com as mesmas condições do [painel](#perguntar-ao-weave-numa-aplicação-criada-sobre-a-estrutura-de-aplicação). Não tem um botão **New conversation** próprio.
 
 ## Adicionar o chat a uma aplicação Dash
 
@@ -62,7 +81,7 @@ app.layout = html.Div([
 
 ## Passar a usar a nova imagem base
 
-Uma aplicação obtém `WeaveChat` ou `weave_chat` a partir da respetiva imagem base, pelo que uma aplicação compilada numa imagem anterior precisa de ser compilada na nova. Faça push para o ramo da aplicação ou clique no ícone **Recompilar** na respetiva linha. Uma aplicação passa a usar a imagem base atual da plataforma na próxima vez que é compilada ou publicada; uma aplicação em execução não é recompilada por esse motivo. Consulte [Utilizar uma aplicação Panel](/pt-pt/guides/panel-apps/using/#recompilar-uma-aplicação-de-servidor) e [Utilizar uma aplicação Dash](/pt-pt/guides/dash-apps/using/#recompilar-uma-aplicação-dash).
+Uma aplicação obtém `WeaveChat`, `weave_chat` e o painel Ask Weave da estrutura de aplicação a partir da respetiva imagem base, pelo que uma aplicação compilada numa imagem anterior precisa de ser compilada na nova. Faça push para o ramo da aplicação ou clique no ícone **Recompilar** na respetiva linha. Uma aplicação passa a usar a imagem base atual da plataforma na próxima vez que é compilada ou publicada; uma aplicação em execução não é recompilada por esse motivo. Consulte [Utilizar uma aplicação Panel](/pt-pt/guides/panel-apps/using/#recompilar-uma-aplicação-de-servidor) e [Utilizar uma aplicação Dash](/pt-pt/guides/dash-apps/using/#recompilar-uma-aplicação-dash).
 
 ## Indicar ao Weave o que o visualizador vê
 

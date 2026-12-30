@@ -1,6 +1,6 @@
 ---
 title: Weave zu einer Panel- oder Dash-App hinzufügen
-description: Lassen Sie die Personen, die eine Server-Panel-App oder eine Dash-App öffnen, Weave zu deren Daten fragen – der Autor fügt eine Komponente hinzu, und die Projekt-Editoren der App legen fest, was Weave lesen darf und wie stark es genutzt werden darf.
+description: Lassen Sie die Personen, die eine Server-Panel-App oder eine Dash-App öffnen, Weave zu deren Daten fragen – der Autor fügt eine Komponente hinzu, oder die Shell der App hat Weave bereits als Seitenleiste eingebaut, und die Projekt-Editoren der App legen fest, was Weave lesen darf und wie stark es genutzt werden darf.
 sidebar:
   order: 5
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/panel-apps/weave-in-apps.md
@@ -13,11 +13,28 @@ Eine Server-Panel-App oder eine Dash-App kann ein Weave-Chatfeld haben. Ihre Bet
 | Der Autor der App | Fügt der App das Chatfeld hinzu | Im Code der App |
 | Jemand mit Bearbeitungszugriff auf das Projekt der App und der Rolle zum Bearbeiten von Apps | Schaltet Weave für die App ein und legt fest, was es lesen darf und wie stark es genutzt werden darf | Im Abschnitt **Weave** des Bearbeitungsfensters der App |
 
+Eine App, die auf der App-Shell von PlaidCloud aufbaut, braucht vom Autor nichts: Ihr Chat ist eine Seitenleiste, die bereits vorhanden ist. Siehe [Weave fragen in einer App auf Basis der App-Shell](#weave-fragen-in-einer-app-auf-basis-der-app-shell).
+
 Weave antwortet erst, wenn beides erledigt ist: Mit dem neuen Basis-Image (Panel 0.11.8 oder höher, Dash 0.3.10 oder höher) bleibt das Chatfeld in einer App, deren Abschnitt **Weave** ausgeschaltet ist, ausgeblendet. Weave in einer App gibt es für Server-Panel-Apps und Dash-Apps. Eine App, die nur im Browser läuft (WASM), hat keinen Abschnitt **Weave**, und eine Studio-Vorschau auch nicht, die keinen Chat zeigt: Der Server lehnt Weave-Einstellungen für eine solche ab mit *A preview is managed by Studio and cannot use Weave.*
+
+## Weave fragen in einer App auf Basis der App-Shell
+
+Eine App, die auf der App-Shell von PlaidCloud aufbaut, die ihr **Mission Control**, **Einrichtung** und die eigenen Seiten der App gibt, hat auf jeder Seite „Weave fragen“ als Seitenleiste rechts. Ihr Autor fügt nichts hinzu und sollte keinen zweiten Chat hinzufügen. Die Seitenleiste braucht das Panel-Basis-Image 0.12.5 oder höher.
+
+- **Öffnen.** Klicken Sie in der Kopfzeile der App auf die Schaltfläche mit dem Weave-Logo namens **Weave fragen**, oder drücken Sie **Ctrl+J** (**Cmd+J** auf einem Mac). Der Cursor springt in das Feld, in dem Sie tippen. Drücken Sie dieselben Tasten oder klicken Sie auf die Schaltfläche, um sie zu schließen. **Mission Control** hat keine Karte **Weave fragen**.
+- **Wo Weave ausgeschaltet ist.** Die Schaltfläche und die Seitenleiste sind nicht vorhanden, und Ctrl+J oder Cmd+J bewirkt, was Ihr Browser damit tut. Schalten Sie Weave ein, wie unter [Weave für die App einschalten](#weave-für-die-app-einschalten) beschrieben.
+- **Größe.** Die Seitenleiste ist 400 Pixel breit. In einem Fenster, das breiter als 1100 Pixel ist, schiebt sie die Seite zur Seite. Bei einer Breite von 769 bis 1100 Pixeln überdeckt sie die Seite, und **Esc** oder ein Klick außerhalb schließt sie. Bei 768 Pixeln oder weniger ist sie ein Blatt in der vollen Breite des Fensters.
+- **Wo sie sich öffnet.** Die Seitenleiste startet geschlossen. Auf einem Bildschirm, der breiter als 768 Pixel ist, öffnet sie sich wieder so, wie Sie sie verlassen haben, was PlaidCloud für jede Person in dieser App speichert. Auf einem Smartphone startet sie immer geschlossen.
+- **Ihre letzte Unterhaltung.** Wenn Sie die App erneut öffnen, zeigt die Seitenleiste Ihre letzte Unterhaltung in dieser App, bis zu deren letzten 20 Nachrichten, und eine Antwort, die noch geschrieben wurde, wird fortgesetzt. Es ist nur Ihre eigene Unterhaltung in dieser App, und erst nachdem Sie den Hinweis dazu akzeptiert haben, wie Weave Ihre Daten verwendet. Sie wird 90 Tage nach Ihrer letzten Frage in der App gespeichert. Ist die App inzwischen in ein anderes Projekt verschoben worden, kommt sie nicht zurück.
+- **Neu beginnen.** Die Symbolschaltfläche **Neue Unterhaltung** in der Kopfzeile der Seitenleiste leert die Unterhaltung, und Ihre nächste Frage beginnt eine neue. Eine Unterhaltung, die Sie geleert haben, kommt nicht zurück, wenn Sie die App erneut öffnen. Die Schaltfläche tut nichts, solange Weave noch Ihre letzte Frage beantwortet, und sagt das; sie tut auch nichts, solange der Hinweis dazu, wie Weave Ihre Daten verwendet, noch auf seine Annahme wartet, oder wenn der Chat nicht verwendet werden kann.
+- **Seitenwechsel.** Die Unterhaltung gehört zur Seitenleiste, nicht zu einer Seite, und bleibt daher erhalten, wenn Sie zu einer anderen Seite gehen. Jede Frage teilt Weave mit, auf welcher Seite Sie sind.
+- **Drucken.** Die Schaltfläche und die Seitenleiste werden nicht gedruckt.
+
+Die Schaltflächen und Meldungen der Seitenleiste sind auf Deutsch oder Französisch, wenn die Browsersprache des Betrachters es verlangt, wie unter [Was Betrachter sehen](#was-betrachter-sehen). Eine Dash-App wird von alldem nicht verändert.
 
 ## Das Chatfeld zu einer Panel-App hinzufügen
 
-Das Chatfeld heißt `WeaveChat` und befindet sich im Modul `plaidcloud_panel.weave` des Panel-Basis-Images (ab Version 0.11.6; die Modellauswahl braucht 0.11.7 oder höher, dass sich das Feld dort ausblendet, wo Weave ausgeschaltet ist, braucht 0.11.8, das Kopiersymbol der Antwort braucht 0.11.9, und dass der Sendepfeil nach einer Antwort deaktiviert bleibt, solange das Feld leer ist, die Meldung an einen Betrachter ohne Zugriff auf die Daten und der Name des Kopiersymbols auf Deutsch und Französisch brauchen 0.11.11). Eine App, die das Modul nicht importiert, bleibt unverändert.
+Das Chatfeld heißt `WeaveChat` und befindet sich im Modul `plaidcloud_panel.weave` des Panel-Basis-Images (ab Version 0.11.6; die Modellauswahl braucht 0.11.7 oder höher, dass sich das Feld dort ausblendet, wo Weave ausgeschaltet ist, braucht 0.11.8, das Kopiersymbol der Antwort braucht 0.11.9, und dass der Sendepfeil nach einer Antwort deaktiviert bleibt, solange das Feld leer ist, die Meldung an einen Betrachter ohne Zugriff auf die Daten und der Name des Kopiersymbols auf Deutsch und Französisch brauchen 0.11.11). Eine App, die das Modul nicht importiert, bleibt unverändert, ebenso eine, die auf der [App-Shell](#weave-fragen-in-einer-app-auf-basis-der-app-shell) aufbaut, wo der Chat bereits in der Seitenleiste ist.
 
 ```python
 import panel as pn
@@ -37,6 +54,8 @@ pn.Row(region, chat).servable()
 - `widgets` ersetzt die Eingabezeile des Feldes. Eine App, die eigene `widgets` übergibt, erhält keine Modellauswahl, unabhängig davon, was die Einstellungen der App erlauben. Siehe [Premium-Modelle](#premium-modelle).
 
 Erstellen Sie den Chat einmal pro Seite im Skript der App. Ein zweites `WeaveChat` auf derselben Seite ist ein zweites Chatfeld in einer App.
+
+Mit dem Basis-Image 0.12.5 oder höher zeigt ein `WeaveChat`, das Sie selbst platzieren, beim Öffnen der Seite ebenfalls die letzte Unterhaltung des Betrachters in der App, unter denselben Bedingungen wie in der [Seitenleiste](#weave-fragen-in-einer-app-auf-basis-der-app-shell). Es hat keine eigene Schaltfläche **Neue Unterhaltung**.
 
 ## Das Chatfeld zu einer Dash-App hinzufügen
 
@@ -62,7 +81,7 @@ app.layout = html.Div([
 
 ## Das neue Basis-Image übernehmen
 
-Eine App erhält `WeaveChat` oder `weave_chat` aus ihrem Basis-Image, sodass eine App, die auf einem früheren Image aufbaut, einen Build auf dem neuen braucht. Pushen Sie auf den Branch der App oder klicken Sie in ihrer Zeile auf das Symbol **Neu erstellen**. Eine App übernimmt das aktuelle Basis-Image der Plattform beim nächsten Build oder bei der nächsten Veröffentlichung; eine laufende App wird dafür nicht neu erstellt. Siehe [Eine Panel-App verwenden](/de/guides/panel-apps/using/#eine-server-app-neu-erstellen) und [Eine Dash-App verwenden](/de/guides/dash-apps/using/#eine-dash-app-neu-erstellen).
+Eine App erhält `WeaveChat`, `weave_chat` und die Weave-fragen-Seitenleiste der App-Shell aus ihrem Basis-Image, sodass eine App, die auf einem früheren Image aufbaut, einen Build auf dem neuen braucht. Pushen Sie auf den Branch der App oder klicken Sie in ihrer Zeile auf das Symbol **Neu erstellen**. Eine App übernimmt das aktuelle Basis-Image der Plattform beim nächsten Build oder bei der nächsten Veröffentlichung; eine laufende App wird dafür nicht neu erstellt. Siehe [Eine Panel-App verwenden](/de/guides/panel-apps/using/#eine-server-app-neu-erstellen) und [Eine Dash-App verwenden](/de/guides/dash-apps/using/#eine-dash-app-neu-erstellen).
 
 ## Weave mitteilen, was der Betrachter sieht
 

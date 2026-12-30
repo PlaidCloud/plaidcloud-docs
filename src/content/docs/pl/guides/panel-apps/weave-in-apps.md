@@ -1,6 +1,6 @@
 ---
 title: Dodawanie Weave do aplikacji Panel lub Dash
-description: Pozwól osobom, które otwierają serwerową aplikację Panel lub aplikację Dash, pytać Weave o jej dane — autor dodaje jeden komponent, a edytorzy projektu aplikacji wybierają, co Weave może odczytywać i w jakim stopniu może być używany.
+description: Pozwól osobom, które otwierają serwerową aplikację Panel lub aplikację Dash, pytać Weave o jej dane — autor dodaje jeden komponent albo powłoka aplikacji ma już Weave wbudowany jako panel boczny, a edytorzy projektu aplikacji wybierają, co Weave może odczytywać i w jakim stopniu może być używany.
 sidebar:
   order: 5
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/panel-apps/weave-in-apps.md
@@ -13,11 +13,28 @@ Serwerowa aplikacja Panel lub aplikacja Dash może mieć pole czatu Weave. Osoby
 | Autor aplikacji | Dodaje pole czatu do aplikacji | Kod aplikacji |
 | Osoba z dostępem do edycji projektu aplikacji i uprawnieniem do edytowania aplikacji | Włącza Weave dla aplikacji i wybiera, co może odczytywać i w jakim stopniu może być używany | Sekcja **Weave** okna edycji aplikacji |
 
+Aplikacja zbudowana na powłoce aplikacji PlaidCloud nie wymaga pracy od autora: jej czat to panel, który już istnieje. Zobacz [Ask Weave w aplikacji zbudowanej na powłoce aplikacji](#ask-weave-w-aplikacji-zbudowanej-na-powłoce-aplikacji).
+
 Weave nie odpowiada, dopóki obie czynności nie zostaną wykonane: na nowym obrazie bazowym (Panel 0.11.8 lub nowszy, Dash 0.3.10 lub nowszy) pole czatu pozostaje ukryte w aplikacji, której sekcja **Weave** jest wyłączona. Weave w aplikacji jest przeznaczony dla serwerowych aplikacji Panel i aplikacji Dash. Aplikacja działająca wyłącznie w przeglądarce (WASM) nie ma sekcji **Weave**, podobnie jak podgląd Studio, który nie pokazuje czatu: serwer odrzuca ustawienia Weave dla podglądu komunikatem *A preview is managed by Studio and cannot use Weave.*
+
+## Ask Weave w aplikacji zbudowanej na powłoce aplikacji
+
+Aplikacja zbudowana na powłoce aplikacji PlaidCloud, która zapewnia jej **Mission Control**, **Setup** i własne strony, ma Ask Weave na każdej stronie jako panel po prawej stronie. Jej autor niczego nie dodaje i nie powinien dodawać drugiego czatu. Panel wymaga obrazu bazowego Panel 0.12.5 lub nowszego.
+
+- **Otwieranie.** Kliknij przycisk w nagłówku aplikacji z logo Weave, o nazwie **Ask Weave**, albo naciśnij **Ctrl+J** (**Cmd+J** na komputerze Mac). Kursor trafia do pola, w którym piszesz. Naciśnij te same klawisze lub kliknij przycisk, aby zamknąć panel. **Mission Control** nie ma karty **Ask Weave**.
+- **Gdzie Weave jest wyłączony.** Przycisku i panelu nie ma, a Ctrl+J lub Cmd+J robi to, co robi Twoja przeglądarka. Włącz Weave zgodnie z opisem w sekcji [Włączanie Weave dla aplikacji](#włączanie-weave-dla-aplikacji).
+- **Rozmiar.** Panel ma 400 pikseli szerokości. W oknie szerszym niż 1100 pikseli odsuwa stronę na bok. Przy szerokości od 769 do 1100 pikseli zasłania stronę, a **Esc** lub kliknięcie poza nim zamyka go. Przy szerokości 768 pikseli lub mniejszej jest arkuszem na całą szerokość okna.
+- **Gdzie się otwiera.** Panel startuje zamknięty. Na ekranie szerszym niż 768 pikseli otwiera się ponownie tak, jak go zostawiono, co PlaidCloud zapisuje dla każdej osoby w danej aplikacji. Na telefonie zawsze startuje zamknięty.
+- **Ostatnia rozmowa.** Gdy otworzysz aplikację ponownie, panel pokazuje Twoją ostatnią rozmowę w tej aplikacji, do jej 20 ostatnich wiadomości, a odpowiedź, która wciąż była pisana, jest kontynuowana. To tylko Twoja własna rozmowa w tej aplikacji, i to dopiero po zaakceptowaniu informacji o tym, jak Weave wykorzystuje Twoje dane. Jest pamiętana przez 90 dni od Twojego ostatniego pytania w aplikacji. Jeśli aplikacja została w międzyczasie przeniesiona do innego projektu, rozmowa nie wraca.
+- **Zacznij od nowa.** Przycisk z ikoną **New conversation** w nagłówku panelu czyści rozmowę, a Twoje następne pytanie rozpoczyna nową. Wyczyszczona rozmowa nie wraca po ponownym otwarciu aplikacji. Przycisk nic nie robi, gdy Weave wciąż odpowiada na ostatnie pytanie, i informuje o tym; nic nie robi także wtedy, gdy informacja o tym, jak Weave wykorzystuje Twoje dane, czeka na zaakceptowanie, lub gdy czatu nie można używać.
+- **Zmiana strony.** Rozmowa należy do panelu, a nie do strony, więc zostaje po przejściu na inną stronę. Każde pytanie informuje Weave, na której stronie jesteś.
+- **Drukowanie.** Przycisk i panel nie są drukowane.
+
+Własne przyciski i komunikaty panelu są po niemiecku lub francusku, gdy o to poprosi język przeglądarki osoby przeglądającej, tak jak w sekcji [Co widzą osoby przeglądające](#co-widzą-osoby-przeglądające). Aplikacja Dash nie zmienia się w żaden sposób.
 
 ## Dodawanie czatu do aplikacji Panel
 
-Pole czatu to `WeaveChat` w module `plaidcloud_panel.weave` obrazu bazowego Panel (wersja 0.11.6 lub nowsza; selektor modelu wymaga wersji 0.11.7 lub nowszej, samoczynne ukrywanie pola tam, gdzie Weave jest wyłączony, wymaga wersji 0.11.8, ikona kopiowania odpowiedzi wymaga wersji 0.11.9, a pozostawanie strzałki wysyłania wyłączonej po odpowiedzi, gdy pole jest puste, komunikat dla osoby przeglądającej bez dostępu do danych oraz nazwa ikony kopiowania po niemiecku i francusku wymagają wersji 0.11.11). Aplikacja, która nie importuje tego modułu, pozostaje bez zmian.
+Pole czatu to `WeaveChat` w module `plaidcloud_panel.weave` obrazu bazowego Panel (wersja 0.11.6 lub nowsza; selektor modelu wymaga wersji 0.11.7 lub nowszej, samoczynne ukrywanie pola tam, gdzie Weave jest wyłączony, wymaga wersji 0.11.8, ikona kopiowania odpowiedzi wymaga wersji 0.11.9, a pozostawanie strzałki wysyłania wyłączonej po odpowiedzi, gdy pole jest puste, komunikat dla osoby przeglądającej bez dostępu do danych oraz nazwa ikony kopiowania po niemiecku i francusku wymagają wersji 0.11.11). Aplikacja, która nie importuje tego modułu, pozostaje bez zmian, podobnie jak aplikacja zbudowana na [powłoce aplikacji](#ask-weave-w-aplikacji-zbudowanej-na-powłoce-aplikacji), w której czat jest już w panelu.
 
 ```python
 import panel as pn
@@ -37,6 +54,8 @@ pn.Row(region, chat).servable()
 - `widgets` zastępuje wiersz wprowadzania w polu. Aplikacja, która przekazuje własne `widgets`, nie ma selektora modelu, niezależnie od tego, na co pozwalają ustawienia aplikacji. Zobacz [Modele premium](#modele-premium).
 
 Twórz czat raz na stronę, w skrypcie aplikacji. Drugi `WeaveChat` na tej samej stronie to drugie pole czatu w jednej aplikacji.
+
+Na obrazie bazowym 0.12.5 lub nowszym `WeaveChat`, który umieścisz samodzielnie, także pokazuje przy otwarciu strony ostatnią rozmowę osoby przeglądającej w aplikacji, na tych samych warunkach co w [panelu](#ask-weave-w-aplikacji-zbudowanej-na-powłoce-aplikacji). Nie ma własnego przycisku **New conversation**.
 
 ## Dodawanie czatu do aplikacji Dash
 
@@ -62,7 +81,7 @@ app.layout = html.Div([
 
 ## Przejście na nowy obraz bazowy
 
-Aplikacja otrzymuje `WeaveChat` lub `weave_chat` ze swojego obrazu bazowego, więc aplikacja zbudowana na wcześniejszym obrazie wymaga ponownego zbudowania na nowym. Wypchnij zmianę do gałęzi aplikacji lub kliknij ikonę **Zbuduj ponownie** w jej wierszu. Aplikacja przejmuje bieżący obraz bazowy platformy przy następnym zbudowaniu lub opublikowaniu; uruchomiona aplikacja nie jest dla niego budowana ponownie. Zobacz [Korzystanie z aplikacji Panel](/pl/guides/panel-apps/using/#ponowne-budowanie-aplikacji-serwerowej) i [Korzystanie z aplikacji Dash](/pl/guides/dash-apps/using/#ponowne-budowanie-aplikacji-dash).
+Aplikacja otrzymuje `WeaveChat`, `weave_chat` i panel Ask Weave powłoki aplikacji ze swojego obrazu bazowego, więc aplikacja zbudowana na wcześniejszym obrazie wymaga ponownego zbudowania na nowym. Wypchnij zmianę do gałęzi aplikacji lub kliknij ikonę **Zbuduj ponownie** w jej wierszu. Aplikacja przejmuje bieżący obraz bazowy platformy przy następnym zbudowaniu lub opublikowaniu; uruchomiona aplikacja nie jest dla niego budowana ponownie. Zobacz [Korzystanie z aplikacji Panel](/pl/guides/panel-apps/using/#ponowne-budowanie-aplikacji-serwerowej) i [Korzystanie z aplikacji Dash](/pl/guides/dash-apps/using/#ponowne-budowanie-aplikacji-dash).
 
 ## Informowanie Weave, co widzi osoba przeglądająca
 

@@ -1,6 +1,6 @@
 ---
 title: Ajouter Weave à une application Panel ou Dash
-description: Permettez aux personnes qui ouvrent une application Panel serveur ou une application Dash d'interroger Weave sur ses données — l'auteur ajoute un composant, et les éditeurs du projet de l'application choisissent ce que Weave peut lire et dans quelle mesure il peut être utilisé.
+description: Permettez aux personnes qui ouvrent une application Panel serveur ou une application Dash d'interroger Weave sur ses données — l'auteur ajoute un composant, ou le shell de l'application intègre déjà Weave sous forme de panneau latéral, et les éditeurs du projet de l'application choisissent ce que Weave peut lire et dans quelle mesure il peut être utilisé.
 sidebar:
   order: 5
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/panel-apps/weave-in-apps.md
@@ -13,11 +13,28 @@ Une application Panel serveur ou une application Dash peut avoir une zone de cha
 | L'auteur de l'application | Ajoute la zone de chat à l'application | Le code de l'application |
 | Une personne ayant un accès en modification au projet de l'application et le rôle permettant de modifier les applications | Active Weave pour l'application et choisit ce qu'il peut lire et dans quelle mesure il peut être utilisé | La section **Weave** de la fenêtre de modification de l'application |
 
+Une application construite sur le shell d'application de PlaidCloud n'exige rien de son auteur : son chat est un panneau déjà présent. Voir [Demander à Weave dans une application construite sur le shell d'application](#demander-à-weave-dans-une-application-construite-sur-le-shell-dapplication).
+
 Weave ne répond pas tant que les deux étapes ne sont pas faites : avec la nouvelle image de base (Panel 0.11.8 ou ultérieur, Dash 0.3.10 ou ultérieur), la zone de chat reste masquée dans une application dont la section **Weave** est désactivée. Weave dans une application s'adresse aux applications Panel serveur et aux applications Dash. Une application uniquement navigateur (WASM) n'a pas de section **Weave**, et un aperçu Studio non plus, qui n'affiche aucun chat : le serveur refuse les paramètres Weave pour un aperçu avec *A preview is managed by Studio and cannot use Weave.*
+
+## Demander à Weave dans une application construite sur le shell d'application
+
+Une application construite sur le shell d'application de PlaidCloud, qui lui donne **Mission Control**, **Configuration** et les pages propres de l'application, a Demander à Weave sur chaque page, sous forme de panneau à droite. Son auteur n'ajoute rien et ne doit pas ajouter un second chat. Le panneau nécessite l'image de base Panel 0.12.5 ou ultérieure.
+
+- **L'ouvrir.** Cliquez sur le bouton de l'en-tête de l'application qui affiche le logo Weave, nommé **Demander à Weave**, ou appuyez sur **Ctrl+J** (**Cmd+J** sur un Mac). Le curseur se place dans la zone de saisie. Appuyez de nouveau sur les mêmes touches, ou cliquez sur le bouton, pour le fermer. **Mission Control** n'a pas de carte **Demander à Weave**.
+- **Là où Weave est désactivé.** Le bouton et le panneau n'apparaissent pas, et Ctrl+J ou Cmd+J fait ce que fait votre navigateur. Activez Weave comme décrit dans [Activer Weave pour l'application](#activer-weave-pour-lapplication).
+- **Sa taille.** Le panneau fait 400 pixels de large. Dans une fenêtre de plus de 1100 pixels de large, il repousse la page sur le côté. De 769 à 1100 pixels de large, il recouvre la page, et **Esc** ou un clic à l'extérieur le ferme. À 768 pixels ou moins, c'est une feuille de toute la largeur de la fenêtre.
+- **Où il s'ouvre.** Le panneau démarre fermé. Sur un écran de plus de 768 pixels de large, il se rouvre comme vous l'avez laissé, ce que PlaidCloud enregistre pour chaque personne dans cette application. Sur un téléphone, il démarre toujours fermé.
+- **Votre dernière conversation.** Lorsque vous rouvrez l'application, le panneau affiche votre dernière conversation dans cette application, jusqu'à ses 20 derniers messages, et une réponse encore en cours d'écriture se poursuit. Il s'agit uniquement de votre propre conversation dans cette application, et seulement après que vous avez accepté l'avis sur la façon dont Weave utilise vos données. Elle est conservée 90 jours après votre dernière question dans l'application. Si l'application a depuis été déplacée vers un autre projet, elle ne revient pas.
+- **Recommencer.** Le bouton à icône **Nouvelle conversation** de l'en-tête du panneau efface la conversation, et votre question suivante en commence une nouvelle. Une conversation que vous avez effacée ne revient pas lorsque vous rouvrez l'application. Le bouton ne fait rien tant que Weave répond encore à votre dernière question, et le signale ; il ne fait rien non plus tant que l'avis sur la façon dont Weave utilise vos données attend d'être accepté, ni lorsque le chat est inutilisable.
+- **Changer de page.** La conversation appartient au panneau, et non à une page : elle reste lorsque vous allez sur une autre page. Chaque question indique à Weave sur quelle page vous êtes.
+- **Impression.** Le bouton et le panneau ne sont pas imprimés.
+
+Les boutons et les messages du panneau sont en allemand ou en français lorsque la langue du navigateur du lecteur le demande, comme dans [Ce que voient les lecteurs](#ce-que-voient-les-lecteurs). Une application Dash n'est pas modifiée par tout cela.
 
 ## Ajouter le chat à une application Panel
 
-La zone de chat est `WeaveChat`, dans le module `plaidcloud_panel.weave` de l'image de base Panel (version 0.11.6 ou ultérieure ; le sélecteur de modèle nécessite la version 0.11.7 ou ultérieure, le masquage automatique de la zone là où Weave est désactivé la version 0.11.8, l'icône de copie de la réponse la version 0.11.9, et la flèche d'envoi qui reste désactivée après une réponse tant que la zone est vide, le message adressé à un lecteur sans accès aux données et le nom de l'icône de copie en allemand et en français la version 0.11.11). Une application qui n'importe pas le module reste inchangée.
+La zone de chat est `WeaveChat`, dans le module `plaidcloud_panel.weave` de l'image de base Panel (version 0.11.6 ou ultérieure ; le sélecteur de modèle nécessite la version 0.11.7 ou ultérieure, le masquage automatique de la zone là où Weave est désactivé la version 0.11.8, l'icône de copie de la réponse la version 0.11.9, et la flèche d'envoi qui reste désactivée après une réponse tant que la zone est vide, le message adressé à un lecteur sans accès aux données et le nom de l'icône de copie en allemand et en français la version 0.11.11). Une application qui n'importe pas le module reste inchangée, et c'est aussi le cas d'une application construite sur le [shell d'application](#demander-à-weave-dans-une-application-construite-sur-le-shell-dapplication), où le chat est déjà dans le panneau.
 
 ```python
 import panel as pn
@@ -37,6 +54,8 @@ pn.Row(region, chat).servable()
 - `widgets` remplace la ligne de saisie de la zone. Une application qui transmet ses propres `widgets` n'a pas de sélecteur de modèle, quoi que permettent les paramètres de l'application. Voir [Modèles premium](#modèles-premium).
 
 Créez le chat une seule fois par page, dans le script de l'application. Un deuxième `WeaveChat` sur la même page est une deuxième zone de chat sur une même application.
+
+Avec l'image de base 0.12.5 ou ultérieure, un `WeaveChat` que vous placez vous-même affiche aussi la dernière conversation du lecteur dans l'application à l'ouverture de la page, dans les mêmes conditions que dans le [panneau](#demander-à-weave-dans-une-application-construite-sur-le-shell-dapplication). Il n'a pas de bouton **Nouvelle conversation** propre.
 
 ## Ajouter le chat à une application Dash
 
@@ -62,7 +81,7 @@ app.layout = html.Div([
 
 ## Prendre en compte la nouvelle image de base
 
-Une application obtient `WeaveChat` ou `weave_chat` de son image de base ; une application générée sur une image antérieure doit donc être régénérée sur la nouvelle. Effectuez un push sur la branche de l'application ou cliquez sur l'icône **Régénérer** de sa ligne. Une application utilise l'image de base actuelle de la plateforme à sa prochaine génération ou publication ; une application en cours d'exécution n'est pas régénérée pour cela. Voir [Utiliser une application Panel](/fr/guides/panel-apps/using/#régénérer-une-application-serveur) et [Utiliser une application Dash](/fr/guides/dash-apps/using/#régénérer-une-application-dash).
+Une application obtient `WeaveChat`, `weave_chat` et le panneau Demander à Weave du shell d'application de son image de base ; une application générée sur une image antérieure doit donc être régénérée sur la nouvelle. Effectuez un push sur la branche de l'application ou cliquez sur l'icône **Régénérer** de sa ligne. Une application utilise l'image de base actuelle de la plateforme à sa prochaine génération ou publication ; une application en cours d'exécution n'est pas régénérée pour cela. Voir [Utiliser une application Panel](/fr/guides/panel-apps/using/#régénérer-une-application-serveur) et [Utiliser une application Dash](/fr/guides/dash-apps/using/#régénérer-une-application-dash).
 
 ## Indiquer à Weave ce que voit le lecteur
 
