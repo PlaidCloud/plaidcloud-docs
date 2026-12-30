@@ -1,6 +1,6 @@
 ---
 title: Add Weave to a Panel or Dash App
-description: Let the people who open a server Panel app or a Dash app ask Weave about its data — the author adds one component, or the app's shell already has Weave built in as a side panel, and the app's project editors choose what Weave may read and how much it may be used.
+description: Let the people who open a server Panel app or a Dash app ask Weave about its data — the author adds one component, or the app's Mission Control shell already has Weave built in as a side panel, and the app's project editors choose what Weave may read and how much it may be used.
 sidebar:
   order: 5
 ---
@@ -9,31 +9,31 @@ A server Panel app or a Dash app can have a Weave chat box. Its viewers ask ques
 
 | Who | Does what | Where |
 |---|---|---|
-| The app's author | Adds the chat box to the app | The app's code |
+| The app's author | Adds the chat box to the app, unless the app is built on the Mission Control shell, which has it built in | The app's code |
 | Someone with edit access to the app's project and the role to edit apps | Turns Weave on for the app and chooses what it may read and how much it may be used | The **Weave** section of the app's edit window |
 
-An app built on PlaidCloud's app shell needs no work from its author: its chat is a panel that is already there. See [Ask Weave in an App Built on the App Shell](#ask-weave-in-an-app-built-on-the-app-shell).
+An app built on PlaidCloud's Mission Control shell needs no work from its author: its chat is a panel that is already there. See [Ask Weave in an App Built on the Mission Control Shell](#ask-weave-in-an-app-built-on-the-mission-control-shell).
 
-Weave doesn't answer until both are done: on the new base image (Panel 0.11.8 or later, Dash 0.3.10 or later), the chat box stays hidden in an app whose **Weave** section is off. Weave in an app is for server Panel apps and Dash apps. A browser-only (WASM) app has no **Weave** section, and neither has a Studio preview, which shows no chat: the server refuses Weave settings for one with *A preview is managed by Studio and cannot use Weave.*
+Weave doesn't answer until the chat is in the app (added by its author, or built into the shell) and the app's **Weave** section is on. On the new base image (Panel 0.11.8 or later, Dash 0.3.10 or later), the chat box stays hidden in an app whose **Weave** section is off. Weave in an app is for server Panel apps and Dash apps. A browser-only (WASM) app has no **Weave** section, and neither has a Studio preview, which shows no chat: the server refuses Weave settings for one with *A preview is managed by Studio and cannot use Weave.*
 
-## Ask Weave in an App Built on the App Shell
+## Ask Weave in an App Built on the Mission Control Shell
 
-An app built on PlaidCloud's app shell, which gives it **Mission Control**, **Setup** and the app's own pages, has Ask Weave on every page as a panel on the right. Its author adds nothing and shouldn't add a second chat. The panel needs the Panel base image 0.12.5 or later.
+The Mission Control shell is `plaidcloud_panel.shell`, which an app starts with `serve()` in its `app.py` and which Studio copies for a new app. It gives an app **Mission Control**, **Setup** and its own pages, and has Ask Weave on every page as a panel on the right. The app's author adds nothing and shouldn't add a second chat. An app that builds its own layout with `pcp.App` isn't built on the shell and still adds `WeaveChat`. The panel, the restored conversation and **New conversation** need the Panel base image 0.12.4 or later, and the Weave logo on the button needs 0.12.5.
 
-- **Open it.** Click the button in the app's header that shows the Weave logo, named **Ask Weave**, or press **Ctrl+J** (**Cmd+J** on a Mac). The cursor goes to the box where you type. Press the same keys, or click the button, to close it. **Mission Control** has no **Ask Weave** card.
+- **Open it.** Click the Weave logo in the app's header, or press **Ctrl+J** (**Cmd+J** on a Mac), to open the **Ask Weave** panel. The cursor goes to the box where you type. Press the same keys, or click the logo, to close it. **Mission Control** has no **Ask Weave** card.
 - **Where Weave is off.** The button and the panel aren't there, and Ctrl+J or Cmd+J does what your browser does. Turn Weave on as described in [Turn Weave On for the App](#turn-weave-on-for-the-app).
-- **Its size.** The panel is 400 pixels wide. In a window wider than 1100 pixels it moves the page aside. From 769 to 1100 pixels wide it covers the page, and **Esc** or a click outside it closes it. At 768 pixels or narrower it is a sheet the full width of the window.
+- **Its size.** The panel is 400 pixels wide. In a window wider than 1100 pixels it moves the page aside. At 1100 pixels or narrower it covers the page, **Esc** or a click outside it closes it, and you can't use the page or the left menu behind it while it is open. At 768 pixels or narrower it is a sheet the full width of the window, closed the same ways.
 - **Where it opens.** The panel starts closed. On a screen wider than 768 pixels it reopens the way you left it, which PlaidCloud saves for each person in that app. On a phone it always starts closed.
-- **Your last conversation.** When you open the app again, the panel shows your last conversation in that app, up to its last 20 messages, and an answer that was still being written carries on. It is only your own conversation in that app, and only after you have accepted the notice on how Weave uses your data. It is remembered for 90 days after your last question in the app. If the app has since moved to another project, it doesn't come back.
+- **Your last conversation.** When you open the app again, the panel shows your last conversation in that app, up to its last 20 messages, and an answer that was still being written carries on. It is only your own conversation in that app, and only after you have accepted the notice on how Weave uses your data. It is remembered for 90 days after your last question in the app. If the app has since moved to another project, or you deleted the conversation from the Weave chat in PlaidCloud itself, it doesn't come back. Its answers come back as text, without their sources or queries.
 - **Start again.** The **New conversation** icon button in the panel's header clears the conversation, and your next question starts a new one. A conversation you cleared doesn't come back when you open the app again. The button does nothing while Weave is still answering your last question, and says so; it also does nothing while the notice on how Weave uses your data waits to be accepted, or when the chat can't be used.
-- **Changing page.** The conversation belongs to the panel, not to a page, so it stays when you go to another page. Each question tells Weave which page you are on.
+- **Changing page.** The conversation belongs to the panel, not to a page, so it stays when you go to another page, when the app refreshes and when a run finishes. Each question tells Weave which page you are on.
 - **Printing.** The button and the panel aren't printed.
 
 The panel's own buttons and messages are in German or French when the viewer's browser language asks for it, as in [What Viewers See](#what-viewers-see). A Dash app is not changed by any of this.
 
 ## Add the Chat to a Panel App
 
-The chat box is `WeaveChat`, in the `plaidcloud_panel.weave` module of the Panel base image (version 0.11.6 or later; the model picker needs 0.11.7 or later, the box hiding itself where Weave is off needs 0.11.8, the answer's copy icon needs 0.11.9, and the send arrow staying disabled after an answer while the box is empty, the message to a viewer without access to the data and the copy icon's name in German and French need 0.11.11). An app that doesn't import the module is unchanged, and so is one built on the [app shell](#ask-weave-in-an-app-built-on-the-app-shell), where the chat is already in the panel.
+The chat box is `WeaveChat`, in the `plaidcloud_panel.weave` module of the Panel base image (version 0.11.6 or later; the model picker needs 0.11.7 or later, the box hiding itself where Weave is off needs 0.11.8, the answer's copy icon needs 0.11.9, and the send arrow staying disabled after an answer while the box is empty, the message to a viewer without access to the data and the copy icon's name in German and French need 0.11.11). An app that doesn't import the module is unchanged, and so is one built on the [Mission Control shell](#ask-weave-in-an-app-built-on-the-mission-control-shell), where the chat is already in the panel.
 
 ```python
 import panel as pn
@@ -54,7 +54,7 @@ pn.Row(region, chat).servable()
 
 Create the chat once per page, in the app script. A second `WeaveChat` on the same page is a second chat box on one app.
 
-On the base image 0.12.5 or later, a `WeaveChat` you place yourself also shows the viewer's last conversation in the app when the page opens, with the same conditions as in the [panel](#ask-weave-in-an-app-built-on-the-app-shell). It has no **New conversation** button of its own.
+On the base image 0.12.4 or later, a `WeaveChat` you place yourself also shows the viewer's last conversation in the app when the page opens, with the same conditions as in the [panel](#ask-weave-in-an-app-built-on-the-mission-control-shell). It has no **New conversation** button of its own.
 
 ## Add the Chat to a Dash App
 
@@ -80,7 +80,7 @@ app.layout = html.Div([
 
 ## Pick Up the New Base Image
 
-An app gets `WeaveChat`, `weave_chat` and the app shell's Ask Weave panel from its base image, so an app built on an earlier image needs a build on the new one. Push to the app's branch or click the **Rebuild** icon on its row. An app picks up the platform's current base image the next time it is built or published; a running app isn't rebuilt for it. See [Using a Panel App](/guides/panel-apps/using/#rebuilding-a-server-app) and [Using a Dash App](/guides/dash-apps/using/#rebuilding-a-dash-app).
+An app gets `WeaveChat`, `weave_chat` and the Mission Control shell's Ask Weave panel from its base image, so an app built on an earlier image needs a build on the new one. Push to the app's branch or click the **Rebuild** icon on its row. An app picks up the platform's current base image the next time it is built or published; a running app isn't rebuilt for it. See [Using a Panel App](/guides/panel-apps/using/#rebuilding-a-server-app) and [Using a Dash App](/guides/dash-apps/using/#rebuilding-a-dash-app).
 
 ## Tell Weave What the Viewer Sees
 
