@@ -280,6 +280,21 @@ Der Schlüssel wird sofort auf der Tabelle im Warehouse gesetzt. Eine Tabelle, d
 
 Über REST nimmt `PUT /rest/v1/analyze/table/cluster-by` die Werte `project_id`, `table_id` und `keys` entgegen, und eine leere Liste `keys` entfernt den Schlüssel; dafür ist `analyze.table.write` erforderlich. Beim Erstellen einer Tabelle über REST wird `cluster_by` übergeben. Ein KI-Agent setzt den Schlüssel mit `cluster_by` bei `table_upsert`, das die Tabelle mit dem Schlüssel erstellt oder ihn bei einer vorhandenen Tabelle ändert. Eine Ansicht wird abgelehnt.
 
+## Tabelle optimieren
+
+In einem StarRocks-Lakehouse schreibt PlaidCloud jede Tabelle als Parquet mit zstd-Komprimierung, das weniger Speicher belegt als unkomprimierte Dateien. Die Komprimierung gilt für neue Schreibvorgänge. Die vorhandenen Dateien einer Tabelle ändern sich, wenn ein Workflow die Tabelle das nächste Mal überschreibt oder ersetzt oder wenn Sie sie optimieren.
+
+Die Aktion `optimize` schreibt jede Datendatei einer Tabelle neu. Die Liste **Tabellen** hat dafür keinen Befehl; verwenden Sie REST oder einen KI-Agenten. Das ist nicht **Optimierung…** im Menü einer veröffentlichten Tabelle; siehe [Die Optimierungsrichtlinie einer Tabelle wählen](/de/guides/data/publish/#die-optimierungsrichtlinie-einer-tabelle-wählen).
+
+- `POST /rest/v1/analyze/table/table-action` mit `project_id`, `table_id` und `action` auf `optimize` gesetzt. Dafür ist `analyze.table.write` erforderlich, und ein Explorer des Projekts wird abgelehnt.
+- `table_optimize` mit `action` auf `optimize` gesetzt, für einen KI-Agenten.
+
+PlaidCloud prüft, ob der Name eine Tabelle des Projekts ist; eine Ansicht oder ein nicht vorhandener Name wird mit *„…“ kann nicht optimiert werden: Es ist keine Tabelle in diesem Projekt.* abgelehnt. Andernfalls antwortet es sofort mit `status` `started` und schreibt die Dateien im Hintergrund neu, was bei einer großen Tabelle Stunden dauert. Ein Neuschreiben, das länger als 4 Stunden läuft, wird abgebrochen und schlägt fehl. Optimieren Sie dieselbe Tabelle erneut, während ihr Neuschreiben läuft, antwortet es mit `running` und startet nichts weiter. Neuschreibvorgänge warten, bis sie an der Reihe sind, sodass der Neuschreibvorgang einer anderen Tabelle Ihren eigenen warten lassen kann.
+
+Die Antwort sagt nicht, wie das Neuschreiben endete: Ein fehlgeschlagenes Neuschreiben wird von PlaidCloud protokolliert, nicht zurückgegeben. Ein Workflow, der die Zeilen der Tabelle überschreibt oder löscht, während das Neuschreiben läuft, kann das Neuschreiben fehlschlagen lassen, und die Tabelle behält ihre Daten; optimieren Sie daher außerhalb des Ladefensters der Tabelle. Die früheren Dateien bleiben in den früheren Versionen der Tabelle, bis diese ablaufen, sodass die Tabelle bis dahin beides speichert: Ihr Speicherbedarf steigt zunächst und sinkt erst, wenn sie ablaufen; siehe [Verlauf und Time Travel](/de/guides/projects/managing-storage/#verlauf-und-time-travel).
+
+In einem Databend-Projekt verdichtet `optimize` die Tabelle, bevor es antwortet, und `find_candidates` und `recluster` stehen ebenfalls zur Verfügung. Bei StarRocks sind sie nicht verfügbar. Bei jedem anderen Warehouse wird `optimize` abgelehnt.
+
 ## Tabelle duplizieren
 
 

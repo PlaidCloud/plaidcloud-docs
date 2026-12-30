@@ -279,6 +279,21 @@ PlaidCloud 使用基于路径的系统来组织表，就像浏览一系列文件
 
 通过 REST，`PUT /rest/v1/analyze/table/cluster-by` 接受 `project_id`、`table_id` 和 `keys`，`keys` 列表为空则移除该键；它需要 `analyze.table.write`。通过 REST 创建表时可使用 `cluster_by`。AI 代理使用 `table_upsert` 上的 `cluster_by` 设置该键，它既可以创建带键的表，也可以更改现有表的键。视图会被拒绝。
 
+## 优化表
+
+在 StarRocks Lakehouse 上，PlaidCloud 会将每个表写为 zstd 压缩的 Parquet，比未压缩的文件占用更少的存储。压缩适用于新写入的数据。表的现有文件会在工作流下次覆盖或替换该表时，或在您优化该表时发生变化。
+
+`optimize` 操作会重写表的所有数据文件。**表**列表中没有对应的命令；请使用 REST 或 AI 代理。这不是已发布表菜单中的**优化…**；请参阅[选择表的优化策略](/zh-cn/guides/data/publish/#选择表的优化策略)。
+
+- `POST /rest/v1/analyze/table/table-action`，其中 `project_id`、`table_id` 和 `action` 设置为 `optimize`。它需要 `analyze.table.write`，项目的探索者会被拒绝。
+- `table_optimize`，其中 `action` 设置为 `optimize`，供 AI 代理使用。
+
+PlaidCloud 会检查该名称是否为项目中的表；视图或不存在的名称会被拒绝，并显示 *无法优化“…”：它不是此项目中的表。* 否则，它会立即返回 `status` 为 `started` 的响应，并在后台重写文件，大型表可能需要数小时。运行超过 4 小时的重写会停止并失败。在重写进行期间再次优化同一个表，它会返回 `running`，不会再启动新的重写。重写需要排队等待，因此其他表的重写可能会让您的重写等待。
+
+响应不会说明重写如何结束：失败的重写由 PlaidCloud 记录在日志中，不会返回。如果工作流在重写期间覆盖或删除该表的行，可能会导致该重写失败，此时表会保留其数据，因此请在表的加载时段之外进行优化。较早的文件会保留在表的较早版本中，直到这些版本过期，因此在此之前表会同时保存两者：存储会先增加，到那时才会缩小；请参阅[历史记录与时间旅行](/zh-cn/guides/projects/managing-storage/#历史记录与时间旅行)。
+
+在 Databend 项目上，`optimize` 会在返回响应之前压缩表，并且还提供 `find_candidates` 和 `recluster`。它们在 StarRocks 上不可用。在任何其他仓库上，`optimize` 会被拒绝。
+
 ## 复制表
 
 

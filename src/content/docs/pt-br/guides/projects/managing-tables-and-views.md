@@ -280,6 +280,21 @@ A chave é definida na tabela do data warehouse imediatamente. Uma tabela ainda 
 
 Por REST, `PUT /rest/v1/analyze/table/cluster-by` recebe `project_id`, `table_id` e `keys`, e uma lista `keys` vazia remove a chave; é necessário `analyze.table.write`. Criar uma tabela por REST aceita `cluster_by`. Um agente de IA define a chave com `cluster_by` em `table_upsert`, que cria a tabela com a chave ou altera uma tabela existente. Uma visão é recusada.
 
+## Otimizar uma tabela
+
+Em um lakehouse StarRocks, o PlaidCloud grava cada tabela como Parquet compactado com zstd, que ocupa menos armazenamento do que arquivos sem compactação. A compactação vale para as novas gravações. Os arquivos existentes de uma tabela mudam quando um fluxo de trabalho sobrescreve ou substitui a tabela na próxima vez, ou quando você a otimiza.
+
+A ação `optimize` regrava todos os arquivos de dados de uma tabela. A lista **Tabelas** não tem um comando para isso; use REST ou um agente de IA. Isso não é **Otimização…** no menu de uma tabela publicada; consulte [Escolher a política de otimização de uma tabela](/pt-br/guides/data/publish/#escolher-a-política-de-otimização-de-uma-tabela).
+
+- `POST /rest/v1/analyze/table/table-action` com `project_id`, `table_id` e `action` definido como `optimize`. É necessário `analyze.table.write`, e um Explorador do projeto é recusado.
+- `table_optimize` com `action` definido como `optimize`, para um agente de IA.
+
+O PlaidCloud verifica se o nome é de uma tabela do projeto; uma visão ou um nome que não existe é recusado com *Não é possível otimizar "…": não é uma tabela deste projeto.* Caso contrário, ele responde `status` `started` na hora e regrava os arquivos em segundo plano, o que leva horas para uma tabela grande. Uma regravação que dura mais de 4 horas é interrompida e falha. Otimize a mesma tabela de novo enquanto a regravação dela está em andamento, e ele responde `running` e não inicia mais nada. As regravações esperam a sua vez, então a regravação de outra tabela pode fazer a sua esperar.
+
+A resposta não diz como a regravação terminou: uma regravação com falha é registrada em log pelo PlaidCloud, não retornada. Um fluxo de trabalho que sobrescreve ou exclui as linhas da tabela enquanto a regravação é executada pode fazer a regravação falhar, e a tabela mantém os dados, então otimize fora da janela de carga da tabela. Os arquivos anteriores permanecem nas versões anteriores da tabela até que elas expirem, então a tabela guarda ambos até lá: o armazenamento cresce primeiro e só diminui quando elas expiram; consulte [Histórico e time travel](/pt-br/guides/projects/managing-storage/#histórico-e-time-travel).
+
+Em um projeto Databend, `optimize` compacta a tabela antes de responder, e `find_candidates` e `recluster` também estão disponíveis. Eles não estão disponíveis no StarRocks. Em qualquer outro data warehouse, `optimize` é recusado.
+
 ## Duplicar uma tabela
 
 
