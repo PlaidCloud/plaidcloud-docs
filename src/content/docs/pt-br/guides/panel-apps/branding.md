@@ -65,16 +65,16 @@ Um aplicativo publicado com um projeto lê as tabelas desse projeto por padrão,
 ### Para aplicativos existentes
 
 1. Abra **Aplicativos**.
-2. Clique no ícone de lápis e régua (Atribuir ao projeto…) na linha do aplicativo que você quer mover.
-3. Escolha o **Projeto** e clique em **Revisar**.
-4. Leia o resultado. Ele lista os membros do espaço de trabalho que hoje conseguem abrir o aplicativo, mas não são membros do projeto.
+2. Clique no ícone de lápis e régua (Atribuir ao projeto…) na linha do aplicativo que você quer mover ou escolha **Atribuir ao projeto…** no Panel Studio.
+3. Em **Atribuir ao projeto**, **Projeto atual** mostra o projeto do aplicativo, ou **Sem projeto**. Para um aplicativo em um projeto, **Projeto** começa nesse projeto. Escolha o projeto para o qual mover o aplicativo.
+4. Após uma breve pausa, a caixa de diálogo mostra quantas pessoas perdem acesso e quantas ganham, como em *2 perdem o acesso · 5 ganham acesso*. Quando você pode ver os membros do espaço de trabalho, ela também os nomeia, até 25 de cada, depois *e mais N*; caso contrário, mostra apenas as contagens. Quando ninguém é afetado, diz *Ninguém perde nem ganha acesso.*
 5. Clique em **Atribuir**.
 
-Revisar não altera nada. A coluna **Projeto** em **Aplicativos** mostra o projeto de cada aplicativo.
+Escolher o próprio projeto do aplicativo mostra *Sem alterações: … já está em ….* e deixa **Atribuir** desativado. Se o PlaidCloud não consegue verificar quem tem acesso durante a pré-visualização, a caixa de diálogo informa isso e oferece **Tentar novamente**, e **Atribuir** continua desativado. Se a verificação falhar quando você clicar em **Atribuir**, a caixa de diálogo informa isso e você pode clicar em **Atribuir** novamente. Escolher um projeto não altera nada até você clicar em **Atribuir**. A coluna **Projeto** em **Aplicativos** mostra o projeto de cada aplicativo.
 
 ### Acesso
 
-Um aplicativo em um projeto só abre para os membros desse projeto. **Revisar** lista os membros do espaço de trabalho que não estão no projeto, para que você possa adicioná-los antes de atribuir o aplicativo.
+Um aplicativo em um projeto só abre para os membros desse projeto. Um aplicativo em um projeto instalado do Catálogo de aplicativos com funções do aplicativo abre, em vez disso, para quem tem uma das funções do aplicativo dessa instalação; as funções de projeto não concedem nada nele. Veja [Funções do aplicativo](/pt-br/guides/projects/app-catalog/#funções-do-aplicativo). Um aplicativo sem projeto abre para todos os membros do espaço de trabalho. As contagens em **Atribuir ao projeto** vêm da mesma regra que o PlaidCloud usa quando alguém abre o aplicativo, então mostram quem pode abrir o aplicativo hoje e quem poderá depois da mudança.
 
 ## Próximas etapas
 

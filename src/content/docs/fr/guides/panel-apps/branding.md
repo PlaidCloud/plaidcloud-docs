@@ -65,16 +65,16 @@ Une application publiée avec un projet lit par défaut les tables de ce projet 
 ### Pour les applications existantes
 
 1. Ouvrez **Applications**.
-2. Cliquez sur l'icône en forme de crayon et de règle (Affecter à un projet…) sur la ligne de l'application à déplacer.
-3. Choisissez le **Projet** et cliquez sur **À examiner**.
-4. Lisez le résultat. Il énumère les membres de l'espace de travail qui peuvent ouvrir l'application aujourd'hui mais ne sont pas membres du projet.
+2. Cliquez sur l'icône en forme de crayon et de règle (Affecter à un projet…) sur la ligne de l'application à déplacer, ou choisissez **Affecter à un projet…** dans Panel Studio.
+3. Dans **Affecter à un projet**, **Projet actuel** indique le projet de l'application, ou **Aucun projet**. Pour une application d'un projet, **Projet** démarre sur ce projet. Choisissez le projet vers lequel déplacer l'application.
+4. Après une courte pause, la boîte de dialogue indique combien de personnes perdent l'accès et combien le gagnent, par exemple *2 personnes perdent l'accès · 5 personnes obtiennent l'accès*. Lorsque vous pouvez voir les membres de l'espace de travail, elle les nomme aussi, jusqu'à 25 de chaque, puis *et N autres* ; sinon, elle ne donne que les nombres. Lorsque personne n'est concerné, elle indique *Personne ne perd ni ne gagne l'accès.*
 5. Cliquez sur **Affecter**.
 
-L'examen ne modifie rien. La colonne **Projet** de **Applications** indique le projet de chaque application.
+Choisir le projet propre à l'application affiche *Aucun changement : … est déjà dans ….* et laisse **Affecter** désactivé. Si PlaidCloud ne peut pas vérifier qui a accès pendant l'aperçu, la boîte de dialogue l'indique et propose **Réessayer**, et **Affecter** reste désactivé. Si la vérification échoue lorsque vous cliquez sur **Affecter**, la boîte de dialogue l'indique et vous pouvez cliquer de nouveau sur **Affecter**. Choisir un projet ne modifie rien tant que vous n'avez pas cliqué sur **Affecter**. La colonne **Projet** de **Applications** indique le projet de chaque application.
 
 ### Accès
 
-Une application d'un projet ne s'ouvre que pour les membres de ce projet. **À examiner** énumère les membres de l'espace de travail qui ne sont pas dans le projet, afin que vous puissiez les y ajouter avant d'affecter l'application.
+Une application d'un projet ne s'ouvre que pour les membres de ce projet. Une application d'un projet installé depuis le **Catalogue d’applications** avec des rôles d'application s'ouvre à la place pour les personnes qui détiennent l'un des rôles d'application de cette installation ; les rôles de projet n'y accordent rien. Voir [Rôles de l’application](/fr/guides/projects/app-catalog/#rôles-de-lapplication). Une application sans projet s'ouvre pour tous les membres de l'espace de travail. Les nombres de **Affecter à un projet** proviennent de la même règle que celle que PlaidCloud applique lorsque quelqu'un ouvre l'application : ils montrent qui peut ouvrir l'application aujourd'hui et qui le pourra après le déplacement.
 
 ## Étapes suivantes
 

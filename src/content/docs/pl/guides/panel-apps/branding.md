@@ -65,16 +65,16 @@ Aplikacja opublikowana z projektem domyślnie odczytuje tabele tego projektu, wi
 ### Dla istniejących aplikacji
 
 1. Otwórz **Aplikacje**.
-2. Kliknij ikonę linijki i ołówka (Przypisz do projektu…) w wierszu aplikacji, którą chcesz przenieść.
-3. Wybierz **Projekt** i kliknij **Przegląd**.
-4. Przeczytaj wynik. Wymienia on członków obszaru roboczego, którzy mogą dziś otworzyć aplikację, ale nie są członkami projektu.
+2. Kliknij ikonę linijki i ołówka (Przypisz do projektu…) w wierszu aplikacji, którą chcesz przenieść, lub wybierz **Przypisz do projektu…** w Panel Studio.
+3. W oknie **Przypisz do projektu** pole **Bieżący projekt** wskazuje projekt aplikacji lub **Brak projektu**. W przypadku aplikacji należącej do projektu pole **Projekt** zaczyna od tego projektu. Wybierz projekt, do którego chcesz przenieść aplikację.
+4. Po krótkiej chwili okno pokazuje, ile osób traci dostęp, a ile go zyskuje, na przykład *Traci dostęp: 2 · Zyskuje dostęp: 5*. Gdy widzisz członków obszaru roboczego, wymienia też ich z nazwy, do 25 w każdej grupie, a potem *i N więcej*; w przeciwnym razie podaje tylko liczby. Gdy nikogo to nie dotyczy, okno wyświetla *Nikt nie traci ani nie zyskuje dostępu.*
 5. Kliknij **Przypisz**.
 
-Przegląd niczego nie zmienia. Kolumna **Projekt** w **Aplikacje** pokazuje projekt każdej aplikacji.
+Wybranie projektu samej aplikacji pokazuje *Bez zmian: … jest już w projekcie …* i pozostawia **Przypisz** wyłączone. Jeśli PlaidCloud nie może sprawdzić, kto ma dostęp podczas podglądu, okno informuje o tym i oferuje **Spróbuj ponownie**, a **Przypisz** pozostaje wyłączone. Jeśli sprawdzenie nie powiedzie się po kliknięciu **Przypisz**, okno informuje o tym i możesz ponownie kliknąć **Przypisz**. Wybranie projektu niczego nie zmienia, dopóki nie klikniesz **Przypisz**. Kolumna **Projekt** w **Aplikacje** pokazuje projekt każdej aplikacji.
 
 ### Dostęp
 
-Aplikacja w projekcie otwiera się tylko dla członków tego projektu. **Przegląd** wymienia członków obszaru roboczego, którzy nie należą do projektu, abyś mógł ich dodać, zanim przypiszesz aplikację.
+Aplikacja w projekcie otwiera się tylko dla członków tego projektu. Aplikacja w projekcie zainstalowanym z Katalogu aplikacji z rolami aplikacji otwiera się natomiast dla osób posiadających jedną z ról aplikacji tej instalacji; role projektu nie dają w niej żadnych uprawnień. Zobacz [Role aplikacji](/pl/guides/projects/app-catalog/#role-aplikacji). Aplikacja bez projektu otwiera się dla każdego członka obszaru roboczego. Liczby w oknie **Przypisz do projektu** pochodzą z tej samej reguły, której PlaidCloud używa, gdy ktoś otwiera aplikację, więc pokazują, kto może otworzyć aplikację dziś, a kto po przeniesieniu.
 
 ## Następne kroki
 

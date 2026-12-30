@@ -65,16 +65,16 @@ Una aplicación publicada con un proyecto lee las tablas de ese proyecto de form
 ### Para aplicaciones existentes
 
 1. Abra **Aplicaciones**.
-2. Haga clic en el icono de lápiz y regla (Asignar a proyecto…) en la fila de la aplicación que desea mover.
-3. Elija el **Proyecto** y haga clic en **Revisar**.
-4. Lea el resultado. Enumera los miembros del espacio de trabajo que hoy pueden abrir la aplicación pero no son miembros del proyecto.
+2. Haga clic en el icono de lápiz y regla (Asignar a proyecto…) en la fila de la aplicación que desea mover, o elija **Asignar a proyecto…** en Panel Studio.
+3. En **Asignar a proyecto**, **Proyecto actual** indica el proyecto de la aplicación, o **Sin proyecto**. En una aplicación que está en un proyecto, **Proyecto** empieza en ese proyecto. Elija el proyecto al que desea mover la aplicación.
+4. Tras una breve pausa, el cuadro de diálogo muestra cuántas personas pierden el acceso y cuántas lo obtienen, como en *2 pierden el acceso · 5 obtienen acceso*. Cuando puede ver a los miembros del espacio de trabajo, también los nombra, hasta 25 de cada tipo, y después *y N más*; de lo contrario, solo da los recuentos. Cuando nadie se ve afectado, indica *Nadie pierde ni obtiene acceso.*
 5. Haga clic en **Asignar**.
 
-Revisar no cambia nada. La columna **Proyecto** de **Aplicaciones** muestra el proyecto de cada aplicación.
+Si elige el proyecto de la propia aplicación, se muestra *Sin cambios: … ya está en ….* y **Asignar** queda desactivado. Si PlaidCloud no puede comprobar quién tiene acceso durante la vista previa, el cuadro de diálogo lo indica y ofrece **Intentar de nuevo**, y **Asignar** sigue desactivado. Si la comprobación falla al hacer clic en **Asignar**, el cuadro de diálogo lo indica y puede hacer clic en **Asignar** de nuevo. Elegir un proyecto no cambia nada hasta que haga clic en **Asignar**. La columna **Proyecto** de **Aplicaciones** muestra el proyecto de cada aplicación.
 
 ### Acceso
 
-Una aplicación de un proyecto solo se abre para los miembros de ese proyecto. **Revisar** enumera los miembros del espacio de trabajo que no están en el proyecto, para que pueda agregarlos antes de asignar la aplicación.
+Una aplicación de un proyecto solo se abre para los miembros de ese proyecto. Una aplicación de un proyecto instalado desde el **Catálogo de aplicaciones** con roles de aplicación se abre, en cambio, para las personas que tienen uno de los roles de aplicación de esa instalación; los roles de proyecto no otorgan nada en ella. Consulte [Roles de la aplicación](/es/guides/projects/app-catalog/#roles-de-la-aplicación). Una aplicación sin proyecto se abre para todos los miembros del espacio de trabajo. Los recuentos de **Asignar a proyecto** salen de la misma regla que usa PlaidCloud cuando alguien abre la aplicación, por lo que muestran quién puede abrirla hoy y quién podrá después del traslado.
 
 ## Siguientes pasos
 
