@@ -23,7 +23,7 @@ La conexión se autentica como aplicación mediante **credenciales de cliente** 
 | ID de cliente | Texto | El ID de aplicación (cliente) del registro de aplicación de Entra. |
 | Secreto de cliente | Texto | El secreto de cliente del registro de aplicación. Se almacena cifrado. |
 | ID de inquilino | Texto | El ID de su inquilino de Azure AD. |
-| Recurso/Ámbito | Texto | El ámbito de OAuth2 solicitado, normalmente la URL del entorno más `/.default`. |
+| Entidad legal / Empresa (dataAreaId) | Texto | La empresa que usan la contabilización de diarios y las exportaciones masivas, p. ej., `USMF`. Una extracción OData no la usa. |
 
 ## Entidades disponibles para importar
 
@@ -38,7 +38,7 @@ El paso **D365 F&O: Post Journal Entry** contabiliza asientos de diario del libr
 | Limitación | Qué significa |
 |---|---|
 | Una exportación masiva tarda más en empezar | Espera a un trabajo en D365 F&O, por lo que tarda mucho más que una extracción OData del mismo tamaño. |
-| Los registros no se pueden filtrar por sus dimensiones financieras ni por la fecha del diario | Extráigalos y fíltrelos después en su flujo de trabajo. |
+| Los encabezados de diarios del libro mayor no se pueden filtrar por fecha ni por dimensión financiera | Llegan sin ninguna de las dos, por lo que tampoco un flujo de trabajo puede filtrarlos después. |
 ## Temas relacionados
 
 - [Conectarse a Dynamics 365 Finance & Operations (guía)](/es/guides/connections/dynamics-365-fo/) — paso a paso: crear la conexión, probarla, importar una entidad y contabilizar un diario.

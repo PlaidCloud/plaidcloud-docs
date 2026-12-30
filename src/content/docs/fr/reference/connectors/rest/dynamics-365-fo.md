@@ -23,7 +23,7 @@ La connexion s'authentifie en tant qu'application via les **informations d'ident
 | ID client | Texte | L'ID d'application (client) de l'enregistrement d'application Entra. |
 | Secret client | Texte | Le secret client de l'enregistrement d'application. Stocké chiffré. |
 | ID du locataire | Texte | L'ID de votre locataire Azure AD. |
-| Ressource/portée | Texte | La portée OAuth2 demandée, généralement l'URL de l'environnement suivie de `/.default`. |
+| Entité juridique / société (dataAreaId) | Texte | La société utilisée par la comptabilisation des journaux et les exportations en bloc, par ex. `USMF`. Une récupération OData ne l'utilise pas. |
 
 ## Entités disponibles à l'import
 
@@ -38,7 +38,7 @@ L'étape **D365 F&O: Post Journal Entry** comptabilise des écritures de journal
 | Limitation | Ce que cela signifie |
 |---|---|
 | Une exportation en bloc est plus lente à démarrer | Elle attend une tâche dans D365 F&O et prend donc beaucoup plus de temps qu'une extraction OData de même taille. |
-| Les enregistrements ne peuvent pas être filtrés par leurs dimensions financières ni par date de journal | Récupérez-les, puis filtrez-les dans votre workflow. |
+| Les en-têtes de journal du grand livre ne peuvent pas être filtrés par date ni par dimension financière | Ils arrivent sans l'une ni l'autre, si bien qu'un workflow ne peut pas non plus les filtrer ensuite. |
 ## Voir aussi
 
 - [Se connecter à Dynamics 365 Finance & Operations (guide)](/fr/guides/connections/dynamics-365-fo/) — pas à pas : créer la connexion, la tester, importer une entité et comptabiliser un journal.

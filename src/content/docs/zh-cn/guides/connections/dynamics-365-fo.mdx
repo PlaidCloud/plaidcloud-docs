@@ -21,7 +21,7 @@ import { Aside, Steps } from '@astrojs/starlight/components';
 - 为 PlaidCloud 创建的 **Entra ID (Azure AD) 应用注册**，带有**客户端密钥**，并已被授予对 D365 F&O 资源的应用程序权限（或经管理员同意的委派权限）。
 - 您的 Azure AD **租户 ID**。
 - PlaidCloud 应调用的 D365 F&O 环境的**环境 URL**（例如 `https://yourorg.operations.dynamics.com`）。
-- **资源/范围**值：通常是环境 URL 本身再加上 `/.default`，应用注册据此请求令牌。
+- 日记账过账到的**公司**的 `dataAreaId`（例如 `USMF`）。
 
 <Aside type="note">
 该连接以应用程序而不是用户的身份进行身份验证，即 Entra ID **客户端凭据**流程，与 PlaidCloud 用于其他 Microsoft REST 连接的 OAuth2 机制相同。没有交互式登录。
@@ -44,7 +44,7 @@ import { Aside, Steps } from '@astrojs/starlight/components';
    | 客户端 ID | Entra 应用注册的应用程序（客户端）ID。 |
    | 客户端密钥 | 应用注册的客户端密钥。 |
    | 租户 ID | 您的 Azure AD 租户 ID。 |
-   | 资源/范围 | 要请求的 OAuth2 范围，通常是环境 URL 加上 `/.default`。 |
+   | 法人实体/公司 (dataAreaId) | 日记账过账和批量导出使用的公司，例如 `USMF`。OData 拉取不使用它。 |
 
 4. 单击 `Create`。
 
@@ -58,7 +58,7 @@ Dynamics 连接保存为 REST 连接。如需更改其标头、身份验证或�
 
 1. 将 **Import D365 F&O Entity** 步骤添加到工作流。
 
-2. 将 **D365 F&O 连接**设置为您的连接，将**实体类型**设置为 `main_accounts`，将**目标表**设置为一个临时表。
+2. 将 **Dynamics 365 F&O 连接**设置为您的连接，将**目标表**设置为一个临时表。将**实体类型**保留为**会计科目表**。
 
 3. 运行该步骤（请参阅[在工作流中运行单个步骤](/zh-cn/guides/workflows/running-one-step-in-a-workflow/)）。
 
@@ -94,7 +94,7 @@ Dynamics 连接保存为 REST 连接。如需更改其标头、身份验证或�
 
 2. 构建**行表**，每个 `journal_id` 有一行或多行，包含 `account`、`debit`、`credit`，以及您的分类账所需的任何维度列。
 
-3. 添加 **D365 F&O: Post Journal Entry** 步骤，设置 **D365 F&O 连接**、**标题表**、**行表**以及**结果表**。
+3. 添加 **D365 F&O: Post Journal Entry** 步骤，设置 **Dynamics 365 F&O 连接**、**总账日记账标题表**、**总账日记账行表**以及**过账结果表**。
 
 4. 保持勾选 **Validate Only** 并运行该步骤，PlaidCloud 会构建并检查每个分录，既不占用总账声明，也不过账任何内容。
 
@@ -116,7 +116,7 @@ PlaidCloud 将每个日记账分录提交给 D365 F&O 的异步自定义服务�
 
 <Aside type="caution">
 - **批量导出启动较慢。** 它要等待 D365 F&O 中的作业，因此耗时远长于相同规模的 OData 提取。请勿将其用于小规模提取。
-- **无法按财务维度或日记账日期筛选记录。** 请先提取记录，然后在工作流中进行筛选。
+- **无法按日期或财务维度筛选总账日记账标题。** 它们到达时不包含这两项，因此之后也无法在工作流中按其筛选。预算登记分录可以在步骤中按 `AccountingDate` 筛选，并带有 `cost_center` 列，您的工作流可以按该列筛选。
 - **此连接器有别于通用的 [Dynamics REST 连接器](/zh-cn/reference/connectors/rest/dynamics/)。**后者面向其他 Dynamics 365 应用程序（例如销售/CRM），仅当您不是连接到 Finance & Operations 时才使用它。
 </Aside>
 

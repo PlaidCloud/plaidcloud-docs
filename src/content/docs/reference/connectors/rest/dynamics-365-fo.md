@@ -22,7 +22,7 @@ The connection authenticates as an application using Entra ID (Azure AD) **clien
 | Client ID | Text | The Entra app registration's application (client) ID. |
 | Client Secret | Text | The app registration's client secret. Stored encrypted. |
 | Tenant ID | Text | Your Azure AD tenant ID. |
-| Resource/Scope | Text | The OAuth2 scope requested, typically the environment URL plus `/.default`. |
+| Legal Entity / Company (dataAreaId) | Text | The company that journal posts and bulk exports use, e.g. `USMF`. An OData pull doesn't use it. |
 
 ## Entities Available to Import
 
@@ -37,7 +37,7 @@ The **D365 F&O: Post Journal Entry** step posts general ledger journal entries t
 | Limitation | What it means |
 |---|---|
 | A bulk export is slower to start | It waits for a job in D365 F&O, so it takes much longer than an OData pull of the same size. |
-| Records can't be filtered by their financial dimensions or by journal date | Pull them, then filter them in your workflow. |
+| GL journal headers can't be filtered by date or by financial dimension | They arrive without either, so a workflow can't filter on them afterwards. |
 ## Related
 
 - [Connect to Dynamics 365 Finance & Operations (guide)](/guides/connections/dynamics-365-fo/) — step-by-step: create the connection, test it, import an entity, and post a journal.

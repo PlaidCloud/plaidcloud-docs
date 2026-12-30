@@ -23,7 +23,7 @@ Die Verbindung authentifiziert sich als Anwendung über die **Client-Credentials
 | Client-ID | Text | Die Anwendungs-ID (Client-ID) der Entra-App-Registrierung. |
 | Client-Secret | Text | Das Client-Secret der App-Registrierung. Wird verschlüsselt gespeichert. |
 | Mandanten-ID | Text | Ihre Azure-AD-Mandanten-ID. |
-| Ressource/Geltungsbereich | Text | Der angeforderte OAuth2-Geltungsbereich, in der Regel die Umgebungs-URL plus `/.default`. |
+| Rechtseinheit / Unternehmen (dataAreaId) | Text | Das Unternehmen, das Journalbuchungen und Massenexporte verwenden, z. B. `USMF`. Ein OData-Abruf verwendet es nicht. |
 
 ## Zum Import verfügbare Entitäten
 
@@ -38,7 +38,7 @@ Der Schritt **D365 F&O: Post Journal Entry** bucht Hauptbuch-Journalbuchungen ü
 | Einschränkung | Bedeutung |
 |---|---|
 | Ein Massenexport startet langsamer | Er wartet auf einen Auftrag in D365 F&O und dauert daher viel länger als ein OData-Abruf derselben Größe. |
-| Datensätze lassen sich nicht nach ihren Finanzdimensionen oder nach dem Journaldatum filtern | Rufen Sie sie ab und filtern Sie sie dann in Ihrem Workflow. |
+| Hauptbuch-Journalköpfe lassen sich nicht nach Datum oder Finanzdimension filtern | Sie kommen ohne beides an, sodass auch ein Workflow sie danach nicht mehr filtern kann. |
 ## Verwandte Themen
 
 - [Mit Dynamics 365 Finance & Operations verbinden (Anleitung)](/de/guides/connections/dynamics-365-fo/) – Schritt für Schritt: Verbindung erstellen, testen, eine Entität importieren und ein Journal buchen.

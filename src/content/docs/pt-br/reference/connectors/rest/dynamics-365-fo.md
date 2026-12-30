@@ -23,7 +23,7 @@ A conexão se autentica como um aplicativo usando **credenciais de cliente** do 
 | ID do cliente | Texto | O ID do aplicativo (cliente) do registro de aplicativo do Entra. |
 | Segredo do cliente | Texto | O segredo do cliente do registro de aplicativo. Armazenado de forma criptografada. |
 | ID do tenant | Texto | O ID do seu tenant do Azure AD. |
-| Recurso/Escopo | Texto | O escopo OAuth2 solicitado, normalmente a URL do ambiente mais `/.default`. |
+| Entidade legal / Empresa (dataAreaId) | Texto | A empresa usada pelo lançamento de diários e pelas exportações em massa, por exemplo, `USMF`. Uma extração OData não a usa. |
 
 ## Entidades disponíveis para importação
 
@@ -38,7 +38,7 @@ A etapa **D365 F&O: Post Journal Entry** lança lançamentos contábeis do razã
 | Limitação | O que significa |
 |---|---|
 | Uma exportação em massa demora mais para começar | Ela aguarda um trabalho no D365 F&O e, por isso, demora muito mais que uma extração OData do mesmo tamanho. |
-| Não é possível filtrar os registros por suas dimensões financeiras nem pela data do diário | Extraia-os e depois filtre-os no seu fluxo de trabalho. |
+| Não é possível filtrar os cabeçalhos de diário do razão geral por data nem por dimensão financeira | Eles chegam sem nenhuma das duas, por isso um fluxo de trabalho também não pode filtrá-los depois. |
 ## Relacionados
 
 - [Conectar ao Dynamics 365 Finance & Operations (guia)](/pt-br/guides/connections/dynamics-365-fo/) — passo a passo: criar a conexão, testá-la, importar uma entidade e lançar um diário.

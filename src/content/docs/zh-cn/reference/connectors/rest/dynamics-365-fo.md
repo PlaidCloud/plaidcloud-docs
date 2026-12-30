@@ -23,7 +23,7 @@ D365 F&O 的 [OData v4 端点](https://learn.microsoft.com/en-us/dynamics365/fin
 | 客户端 ID | 文本 | Entra 应用注册的应用程序（客户端）ID。 |
 | 客户端密钥 | 文本 | 应用注册的客户端密钥。加密存储。 |
 | 租户 ID | 文本 | 您的 Azure AD 租户 ID。 |
-| 资源/范围 | 文本 | 请求的 OAuth2 范围，通常为环境 URL 加上 `/.default`。 |
+| 法人实体/公司 (dataAreaId) | 文本 | 日记账过账和批量导出使用的公司，例如 `USMF`。OData 拉取不使用它。 |
 
 ## 可导入的实体
 
@@ -38,7 +38,7 @@ D365 F&O 的 [OData v4 端点](https://learn.microsoft.com/en-us/dynamics365/fin
 | 限制 | 含义 |
 |---|---|
 | 批量导出启动较慢 | 它要等待 D365 F&O 中的作业，因此耗时远长于相同规模的 OData 拉取。 |
-| 无法按财务维度或日记账日期筛选记录 | 请先拉取记录，然后在工作流中进行筛选。 |
+| 无法按日期或财务维度筛选总账日记账标题 | 它们到达时不包含这两项，因此之后也无法在工作流中按其筛选。 |
 ## 相关内容
 
 - [连接到 Dynamics 365 Finance & Operations（指南）](/zh-cn/guides/connections/dynamics-365-fo/) — 分步说明：创建连接、测试连接、导入实体并过账日记账。

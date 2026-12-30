@@ -23,7 +23,7 @@ Połączenie uwierzytelnia się jako aplikacja przy użyciu **poświadczeń klie
 | Identyfikator klienta | Tekst | Identyfikator aplikacji (klienta) rejestracji aplikacji Entra. |
 | Klucz tajny klienta | Tekst | Klucz tajny klienta rejestracji aplikacji. Przechowywany w postaci zaszyfrowanej. |
 | ID tenanta | Tekst | Identyfikator Twojego tenanta Azure AD. |
-| Zasób/zakres | Tekst | Żądany zakres OAuth2, zwykle adres URL środowiska z dodanym `/.default`. |
+| Podmiot prawny / firma (dataAreaId) | Tekst | Firma, której używają księgowanie dzienników i eksporty zbiorcze, np. `USMF`. Pobranie OData jej nie używa. |
 
 ## Encje dostępne do importu
 
@@ -38,7 +38,7 @@ Krok **D365 F&O: Post Journal Entry** księguje zapisy dziennika księgi główn
 | Ograniczenie | Co to oznacza |
 |---|---|
 | Eksport zbiorczy wolniej się rozpoczyna | Czeka na zadanie w D365 F&O, więc trwa znacznie dłużej niż pobranie OData o tym samym rozmiarze. |
-| Rekordów nie można filtrować według ich wymiarów finansowych ani według daty dziennika | Pobierz je, a następnie przefiltruj w przepływie pracy. |
+| Nagłówków dziennika księgi głównej nie można filtrować według daty ani wymiaru finansowego | Przychodzą bez obu tych danych, więc przepływ pracy też nie może ich później według nich przefiltrować. |
 ## Powiązane
 
 - [Połączenie z Dynamics 365 Finance & Operations (przewodnik)](/pl/guides/connections/dynamics-365-fo/) — krok po kroku: utwórz połączenie, przetestuj je, zaimportuj encję i zaksięguj dziennik.
