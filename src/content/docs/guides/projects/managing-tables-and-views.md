@@ -294,11 +294,11 @@ The table keeps its history, holds, branches and properties.
 
 If the table changes while it is being rewritten, nothing is rewritten and the outcome is `changed`. Run `optimize` again when the table is quiet.
 
-When an Optimize of the table has ended in the past 7 days, the next answer for that table carries `last_result`: its `status` (`success`, `changed` or `failed`) and `finished_at`, the time it ended. A failed rewrite is also logged by PlaidCloud.
+For 7 days after an Optimize of the table ends, every `optimize` answer for that table carries `last_result`: its `status` (`success`, `changed` or `failed`) and `finished_at`, the time it ended. A failed rewrite is also logged by PlaidCloud. Asking again starts another rewrite unless one is already running.
 
 The earlier files stay in the table's earlier versions, so the table stores both until those versions expire. Its storage grows first and falls only once they expire, and not while a hold keeps them; see [History and Time Travel](/guides/projects/managing-storage/#history-and-time-travel).
 
-On a Databend project, `optimize` compacts the table before it answers, and `find_candidates` and `recluster` are available too. They are not available on StarRocks. On any other warehouse, and on a StarRocks lakehouse that has no Lakekeeper catalog, `optimize` is refused; an AI agent gets a `not_supported_for_dialect` answer.
+On a Databend project, `optimize` compacts the table before it answers, and `find_candidates` and `recluster` are available too. They are not available on StarRocks. On any other warehouse, `optimize` is refused; an AI agent gets a `not_supported_for_dialect` answer.
 
 ## Duplicate a Table
 

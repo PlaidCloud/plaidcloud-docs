@@ -292,15 +292,15 @@ L’action `optimize` réécrit sur place tous les fichiers de données d’une 
 
 PlaidCloud vérifie que le nom est bien celui d’une table du projet. Une vue ou un nom inexistant est refusé avec le message *Impossible d'optimiser « … » : ce n'est pas une table de ce projet.* Sinon, il répond aussitôt `status` `started` et réécrit les fichiers en arrière-plan, ce qui prend des heures pour une grande table. Une réécriture qui dure plus de 4 heures s’arrête et échoue. Si vous optimisez à nouveau la même table pendant que sa réécriture est en cours, il répond `running` et ne lance rien de plus, quel que soit le serveur qui a reçu la requête. Chaque serveur exécute une seule réécriture à la fois, de sorte que la réécriture d’une autre table peut faire attendre la vôtre.
 
-La table conserve son historique, ses blocages, ses branches et ses propriétés.
+La table conserve son historique, ses rétentions, ses branches et ses propriétés.
 
 Si la table change pendant sa réécriture, rien n’est réécrit et le résultat est `changed`. Exécutez à nouveau `optimize` lorsque la table est au repos.
 
-Lorsqu’un Optimize de la table s’est terminé au cours des 7 derniers jours, la réponse suivante pour cette table contient `last_result` : son `status` (`success`, `changed` ou `failed`) et `finished_at`, l’heure de fin. PlaidCloud consigne également une réécriture échouée dans son journal.
+Pendant 7 jours après la fin d’un Optimize de la table, chaque réponse `optimize` pour cette table contient `last_result` : son `status` (`success`, `changed` ou `failed`) et `finished_at`, l’heure de fin. PlaidCloud consigne également une réécriture échouée dans son journal. Une nouvelle demande lance une autre réécriture, sauf si une réécriture est déjà en cours.
 
-Les fichiers précédents restent dans les versions antérieures de la table, de sorte que la table conserve les deux jusqu’à l’expiration de ces versions. Son stockage augmente d’abord et ne diminue qu’une fois celles-ci expirées, et pas tant qu’un blocage les maintient. Consultez [Historique et time travel](/fr/guides/projects/managing-storage/#historique-et-time-travel).
+Les fichiers précédents restent dans les versions antérieures de la table, de sorte que la table conserve les deux jusqu’à l’expiration de ces versions. Son stockage augmente d’abord et ne diminue qu’une fois celles-ci expirées, et pas tant qu’une rétention les maintient. Consultez [Historique et time travel](/fr/guides/projects/managing-storage/#historique-et-time-travel).
 
-Sur un projet Databend, `optimize` compacte la table avant de répondre, et `find_candidates` et `recluster` sont également disponibles. Ils ne le sont pas sur StarRocks. Sur tout autre entrepôt, et sur un lakehouse StarRocks sans catalogue Lakekeeper, `optimize` est refusé ; un agent IA reçoit la réponse `not_supported_for_dialect`.
+Sur un projet Databend, `optimize` compacte la table avant de répondre, et `find_candidates` et `recluster` sont également disponibles. Ils ne le sont pas sur StarRocks. Sur tout autre entrepôt, `optimize` est refusé ; un agent IA reçoit la réponse `not_supported_for_dialect`.
 
 ## Dupliquer une table
 

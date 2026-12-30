@@ -291,15 +291,15 @@ Die Aktion `optimize` schreibt jede Datendatei einer Tabelle direkt in der Tabel
 
 PlaidCloud prüft, ob der Name eine Tabelle des Projekts ist; eine Ansicht oder ein nicht vorhandener Name wird mit *„…“ kann nicht optimiert werden: Es ist keine Tabelle in diesem Projekt.* abgelehnt. Andernfalls antwortet es sofort mit `status` `started` und schreibt die Dateien im Hintergrund neu, was bei einer großen Tabelle Stunden dauert. Ein Neuschreiben, das länger als 4 Stunden läuft, wird abgebrochen und schlägt fehl. Optimieren Sie dieselbe Tabelle erneut, während ihr Neuschreiben läuft, antwortet es mit `running` und startet nichts weiter, unabhängig davon, welcher Server die Anfrage erhalten hat. Jeder Server führt jeweils ein Neuschreiben aus, sodass der Neuschreibvorgang einer anderen Tabelle Ihren eigenen warten lassen kann.
 
-Die Tabelle behält ihren Verlauf, ihre Sperren, Branches und Eigenschaften.
+Die Tabelle behält ihren Verlauf, ihre gehaltenen Snapshots, Branches und Eigenschaften.
 
 Ändert sich die Tabelle, während sie neu geschrieben wird, wird nichts neu geschrieben, und das Ergebnis lautet `changed`. Führen Sie `optimize` erneut aus, wenn die Tabelle ruhig ist.
 
-Wenn eine Optimierung der Tabelle in den vergangenen 7 Tagen beendet wurde, enthält die nächste Antwort für diese Tabelle `last_result`: ihren `status` (`success`, `changed` oder `failed`) und `finished_at`, den Zeitpunkt des Endes. Ein fehlgeschlagenes Neuschreiben wird außerdem von PlaidCloud protokolliert.
+Für 7 Tage nach dem Ende einer Optimierung der Tabelle enthält jede `optimize`-Antwort für diese Tabelle `last_result`: ihren `status` (`success`, `changed` oder `failed`) und `finished_at`, den Zeitpunkt des Endes. Ein fehlgeschlagenes Neuschreiben wird außerdem von PlaidCloud protokolliert. Erneutes Anfragen startet ein weiteres Neuschreiben, sofern nicht bereits eines läuft.
 
-Die früheren Dateien bleiben in den früheren Versionen der Tabelle, sodass die Tabelle beides speichert, bis diese Versionen ablaufen. Ihr Speicherbedarf steigt zunächst und sinkt erst, wenn sie ablaufen, und nicht, solange eine Sperre sie hält; siehe [Verlauf und Time Travel](/de/guides/projects/managing-storage/#verlauf-und-time-travel).
+Die früheren Dateien bleiben in den früheren Versionen der Tabelle, sodass die Tabelle beides speichert, bis diese Versionen ablaufen. Ihr Speicherbedarf steigt zunächst und sinkt erst, wenn sie ablaufen, und nicht, solange ein Halten sie bewahrt; siehe [Verlauf und Time Travel](/de/guides/projects/managing-storage/#verlauf-und-time-travel).
 
-In einem Databend-Projekt verdichtet `optimize` die Tabelle, bevor es antwortet, und `find_candidates` und `recluster` stehen ebenfalls zur Verfügung. Bei StarRocks sind sie nicht verfügbar. Bei jedem anderen Warehouse und bei einem StarRocks-Lakehouse ohne Lakekeeper-Katalog wird `optimize` abgelehnt; ein KI-Agent erhält die Antwort `not_supported_for_dialect`.
+In einem Databend-Projekt verdichtet `optimize` die Tabelle, bevor es antwortet, und `find_candidates` und `recluster` stehen ebenfalls zur Verfügung. Bei StarRocks sind sie nicht verfügbar. Bei jedem anderen Warehouse wird `optimize` abgelehnt; ein KI-Agent erhält die Antwort `not_supported_for_dialect`.
 
 ## Tabelle duplizieren
 

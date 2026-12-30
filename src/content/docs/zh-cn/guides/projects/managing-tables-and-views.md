@@ -290,15 +290,15 @@ PlaidCloud 使用基于路径的系统来组织表，就像浏览一系列文件
 
 PlaidCloud 会检查该名称是否为项目中的表；视图或不存在的名称会被拒绝，并显示 *无法优化“…”：它不是此项目中的表。* 否则，它会立即返回 `status` 为 `started` 的响应，并在后台重写文件，大型表可能需要数小时。运行超过 4 小时的重写会停止并失败。在重写进行期间再次优化同一个表，无论哪台服务器收到请求，它都会返回 `running`，不会再启动新的重写。每台服务器一次只运行一个重写，因此其他表的重写可能会让您的重写等待。
 
-表会保留其历史记录、保留锁定、分支和属性。
+表会保留其历史记录、挂起、分支和属性。
 
 如果表在重写期间发生变化，则不会重写任何内容，结果为 `changed`。请在表处于静止状态时再次运行 `optimize`。
 
-当该表的某次优化在过去 7 天内结束时，该表的下一次响应会携带 `last_result`：其 `status`（`success`、`changed` 或 `failed`）和 `finished_at`（结束时间）。失败的重写也会由 PlaidCloud 记录在日志中。
+在该表的某次优化结束后的 7 天内，该表的每次 `optimize` 响应都会携带 `last_result`：其 `status`（`success`、`changed` 或 `failed`）和 `finished_at`（结束时间）。失败的重写也会由 PlaidCloud 记录在日志中。再次请求会启动另一次重写，除非已有重写在运行。
 
-较早的文件会保留在表的较早版本中，因此在这些版本过期之前，表会同时保存两者。存储会先增加，只有在这些版本过期后才会缩小，而在保留锁定仍保留它们时不会缩小；请参阅[历史记录与时间旅行](/zh-cn/guides/projects/managing-storage/#历史记录与时间旅行)。
+较早的文件会保留在表的较早版本中，因此在这些版本过期之前，表会同时保存两者。存储会先增加，只有在这些版本过期后才会缩小，而在挂起仍保留它们时不会缩小；请参阅[历史记录与时间旅行](/zh-cn/guides/projects/managing-storage/#历史记录与时间旅行)。
 
-在 Databend 项目上，`optimize` 会在返回响应之前压缩表，并且还提供 `find_candidates` 和 `recluster`。它们在 StarRocks 上不可用。在任何其他仓库上，以及在没有 Lakekeeper 目录的 StarRocks Lakehouse 上，`optimize` 会被拒绝；AI 代理会收到 `not_supported_for_dialect` 响应。
+在 Databend 项目上，`optimize` 会在返回响应之前压缩表，并且还提供 `find_candidates` 和 `recluster`。它们在 StarRocks 上不可用。在任何其他仓库上，`optimize` 会被拒绝；AI 代理会收到 `not_supported_for_dialect` 响应。
 
 ## 复制表
 

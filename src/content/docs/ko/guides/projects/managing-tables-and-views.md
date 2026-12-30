@@ -290,15 +290,15 @@ StarRocks Lakehouse에서 PlaidCloud는 모든 테이블을 zstd로 압축한 Pa
 
 PlaidCloud는 해당 이름이 프로젝트의 테이블인지 확인하며, 뷰이거나 존재하지 않는 이름은 *"…"을(를) 최적화할 수 없습니다. 이 프로젝트의 테이블이 아닙니다.*라는 메시지와 함께 거부됩니다. 그렇지 않으면 즉시 `status`를 `started`로 응답하고 백그라운드에서 파일을 다시 기록하며, 큰 테이블은 몇 시간이 걸립니다. 4시간을 넘게 실행되는 다시 기록은 중지되고 실패합니다. 다시 기록이 진행되는 동안 같은 테이블을 다시 최적화하면 어느 서버가 요청을 받았든 `running`으로 응답하고 추가 작업을 시작하지 않습니다. 각 서버는 한 번에 하나의 다시 기록만 실행하므로 다른 테이블의 다시 기록 때문에 사용자의 작업이 대기할 수 있습니다.
 
-테이블은 기록, 보류, 브랜치 및 속성을 그대로 유지합니다.
+테이블은 기록, 보관, 브랜치 및 속성을 그대로 유지합니다.
 
 테이블이 다시 기록되는 동안 변경되면 아무것도 다시 기록되지 않으며 결과는 `changed`입니다. 테이블이 안정된 뒤에 `optimize`를 다시 실행하십시오.
 
-테이블의 Optimize가 최근 7일 이내에 끝난 경우, 해당 테이블에 대한 다음 응답에 `last_result`가 포함됩니다. 여기에는 `status`(`success`, `changed` 또는 `failed`)와 종료된 시각인 `finished_at`이 들어 있습니다. 실패한 다시 기록은 PlaidCloud가 로그에도 기록합니다.
+테이블의 Optimize가 끝난 뒤 7일 동안, 해당 테이블에 대한 모든 `optimize` 응답에 `last_result`가 포함됩니다. 여기에는 `status`(`success`, `changed` 또는 `failed`)와 종료된 시각인 `finished_at`이 들어 있습니다. 실패한 다시 기록은 PlaidCloud가 로그에도 기록합니다. 다시 요청하면 이미 실행 중인 다시 기록이 없는 한 또 다른 다시 기록이 시작됩니다.
 
-이전 파일은 테이블의 이전 버전에 남아 있으므로 해당 버전이 만료될 때까지 테이블은 둘 다 저장합니다. 스토리지는 먼저 늘어나고 버전이 만료된 뒤에야 줄어들며, 보류가 해당 버전을 유지하는 동안에는 줄어들지 않습니다. [기록과 타임 트래블](/ko/guides/projects/managing-storage/#기록과-타임-트래블)을 참조하십시오.
+이전 파일은 테이블의 이전 버전에 남아 있으므로 해당 버전이 만료될 때까지 테이블은 둘 다 저장합니다. 스토리지는 먼저 늘어나고 버전이 만료된 뒤에야 줄어들며, 보관이 해당 버전을 유지하는 동안에는 줄어들지 않습니다. [기록과 타임 트래블](/ko/guides/projects/managing-storage/#기록과-타임-트래블)을 참조하십시오.
 
-Databend 프로젝트에서 `optimize`는 응답하기 전에 테이블을 압축하며, `find_candidates`와 `recluster`도 사용할 수 있습니다. StarRocks에서는 사용할 수 없습니다. 다른 웨어하우스와 Lakekeeper 카탈로그가 없는 StarRocks Lakehouse에서는 `optimize`가 거부되며, AI 에이전트는 `not_supported_for_dialect` 응답을 받습니다.
+Databend 프로젝트에서 `optimize`는 응답하기 전에 테이블을 압축하며, `find_candidates`와 `recluster`도 사용할 수 있습니다. StarRocks에서는 사용할 수 없습니다. 다른 웨어하우스에서는 `optimize`가 거부되며, AI 에이전트는 `not_supported_for_dialect` 응답을 받습니다.
 
 ## 테이블 복제
 

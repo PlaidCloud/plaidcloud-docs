@@ -297,11 +297,11 @@ Tabela zachowuje swoją historię, blokady, gałęzie i właściwości.
 
 Jeśli tabela zmieni się w trakcie przepisywania, nic nie zostanie przepisane, a wynikiem jest `changed`. Uruchom `optimize` ponownie, gdy w tabeli nic się nie dzieje.
 
-Gdy w ciągu ostatnich 7 dni zakończyła się optymalizacja tabeli, następna odpowiedź dla tej tabeli zawiera `last_result`: jego `status` (`success`, `changed` lub `failed`) oraz `finished_at`, czyli czas zakończenia. Nieudane przepisywanie jest także zapisywane w dzienniku przez PlaidCloud.
+Przez 7 dni po zakończeniu optymalizacji tabeli każda odpowiedź `optimize` dla tej tabeli zawiera `last_result`: jego `status` (`success`, `changed` lub `failed`) oraz `finished_at`, czyli czas zakończenia. Nieudane przepisywanie jest także zapisywane w dzienniku przez PlaidCloud. Ponowne zapytanie uruchamia kolejne przepisywanie, chyba że jedno już trwa.
 
 Wcześniejsze pliki pozostają we wcześniejszych wersjach tabeli, więc tabela przechowuje oba zestawy do czasu wygaśnięcia tych wersji. Miejsce w magazynie najpierw rośnie, a maleje dopiero po ich wygaśnięciu, i nie wtedy, gdy zatrzymuje je blokada; zobacz [Historia i time travel](/pl/guides/projects/managing-storage/#historia-i-time-travel).
 
-W projekcie Databend `optimize` kompaktuje tabelę, zanim odpowie, a dostępne są także `find_candidates` i `recluster`. W StarRocks nie są dostępne. W każdym innym magazynie danych oraz w lakehouse StarRocks bez katalogu Lakekeeper `optimize` jest odrzucane; agent AI otrzymuje odpowiedź `not_supported_for_dialect`.
+W projekcie Databend `optimize` kompaktuje tabelę, zanim odpowie, a dostępne są także `find_candidates` i `recluster`. W StarRocks nie są dostępne. W każdym innym magazynie danych `optimize` jest odrzucane; agent AI otrzymuje odpowiedź `not_supported_for_dialect`.
 
 ## Duplikowanie tabeli
 

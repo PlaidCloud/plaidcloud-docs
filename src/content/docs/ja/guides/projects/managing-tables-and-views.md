@@ -293,11 +293,11 @@ PlaidCloud は、その名前がプロジェクトのテーブルであること
 
 書き直しの最中にテーブルが変更されると、何も書き直されず、結果は `changed` になります。テーブルが落ち着いてから、もう一度 `optimize` を実行してください。
 
-過去 7 日以内にそのテーブルの最適化が終了している場合、そのテーブルに対する次の応答には `last_result` が含まれます。これには、`status`（`success`、`changed`、`failed` のいずれか）と、終了した時刻である `finished_at` が含まれます。失敗した書き直しは PlaidCloud のログにも記録されます。
+そのテーブルの最適化が終了してから 7 日間は、そのテーブルに対するすべての `optimize` の応答に `last_result` が含まれます。これには、`status`（`success`、`changed`、`failed` のいずれか）と、終了した時刻である `finished_at` が含まれます。失敗した書き直しは PlaidCloud のログにも記録されます。もう一度実行すると、すでに実行中のものがない限り、別の書き直しが開始されます。
 
 以前のファイルはテーブルの以前のバージョンに残るため、それらのバージョンが期限切れになるまで、テーブルは両方を保持します。ストレージはまず増え、減るのは期限切れになってからで、保留によって保持されている間は減りません。[履歴とタイムトラベル](/ja/guides/projects/managing-storage/#履歴とタイムトラベル)を参照してください。
 
-Databend プロジェクトでは、`optimize` は応答する前にテーブルをコンパクト化し、`find_candidates` と `recluster` も使用できます。これらは StarRocks では使用できません。他のウェアハウスと、Lakekeeper カタログのない StarRocks Lakehouse では、`optimize` は拒否されます。AI エージェントには `not_supported_for_dialect` という応答が返されます。
+Databend プロジェクトでは、`optimize` は応答する前にテーブルをコンパクト化し、`find_candidates` と `recluster` も使用できます。これらは StarRocks では使用できません。他のウェアハウスでは、`optimize` は拒否されます。AI エージェントには `not_supported_for_dialect` という応答が返されます。
 
 ## テーブルを複製する
 

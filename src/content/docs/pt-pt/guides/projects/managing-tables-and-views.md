@@ -295,11 +295,11 @@ A tabela mantém o seu histórico, as retenções, os ramos e as propriedades.
 
 Se a tabela mudar enquanto está a ser reescrita, nada é reescrito e o resultado é `changed`. Execute `optimize` de novo quando a tabela estiver inativa.
 
-Quando uma otimização da tabela terminou nos últimos 7 dias, a resposta seguinte para essa tabela inclui `last_result`: o seu `status` (`success`, `changed` ou `failed`) e `finished_at`, a hora em que terminou. Uma reescrita falhada também fica registada pelo PlaidCloud.
+Durante 7 dias após o fim de uma otimização da tabela, todas as respostas de `optimize` para essa tabela incluem `last_result`: o seu `status` (`success`, `changed` ou `failed`) e `finished_at`, a hora em que terminou. Uma reescrita falhada também fica registada pelo PlaidCloud. Perguntar de novo inicia outra reescrita, a menos que já exista uma em curso.
 
 Os ficheiros anteriores permanecem nas versões anteriores da tabela, pelo que a tabela guarda ambos até essas versões expirarem. O armazenamento cresce primeiro e só diminui quando expiram, e não enquanto uma retenção as mantiver; consulte [Histórico e time travel](/pt-pt/guides/projects/managing-storage/#histórico-e-time-travel).
 
-Num projeto Databend, `optimize` compacta a tabela antes de responder, e `find_candidates` e `recluster` também estão disponíveis. Não estão disponíveis no StarRocks. Em qualquer outro armazém de dados, e num lakehouse StarRocks sem catálogo Lakekeeper, `optimize` é recusado; um agente de IA recebe uma resposta `not_supported_for_dialect`.
+Num projeto Databend, `optimize` compacta a tabela antes de responder, e `find_candidates` e `recluster` também estão disponíveis. Não estão disponíveis no StarRocks. Em qualquer outro armazém de dados, `optimize` é recusado; um agente de IA recebe uma resposta `not_supported_for_dialect`.
 
 ## Duplicar uma tabela
 
