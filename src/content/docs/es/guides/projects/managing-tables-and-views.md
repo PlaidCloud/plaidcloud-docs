@@ -288,7 +288,7 @@ La acción `optimize` reescribe en su lugar todos los archivos de datos de una t
 - `POST /rest/v1/analyze/table/table-action` con `project_id`, `table_id` y `action` establecido en `optimize`. Requiere `analyze.table.write`, y se rechaza a un Explorador del proyecto.
 - `table_optimize` con `action` establecido en `optimize`, para un agente de IA.
 
-PlaidCloud comprueba que el nombre sea una tabla del proyecto; una vista o un nombre que no existe se rechaza con *No se puede optimizar «…»: no es una tabla de este proyecto.* En caso contrario, responde de inmediato con `status` `started` y reescribe los archivos en segundo plano, lo que tarda horas en una tabla grande. Una reescritura que se ejecuta durante más de 4 horas se detiene y falla. Si optimiza la misma tabla de nuevo mientras su reescritura está en curso, responde `running` y no inicia nada más, sin importar qué servidor recibió la solicitud. Cada servidor ejecuta una reescritura a la vez, por lo que la reescritura de otra tabla puede hacer que la suya espere.
+PlaidCloud comprueba que el nombre sea una tabla del proyecto; una vista o un nombre que no existe se rechaza con *No se puede optimizar «…»: no es una tabla de este proyecto.* En caso contrario, responde de inmediato con `status` `started` y reescribe los archivos en segundo plano, lo que tarda horas en una tabla grande. Una reescritura que se ejecuta durante más de 4 horas se detiene y falla. Si optimiza la misma tabla de nuevo mientras su reescritura está en curso, responde `running` y no inicia nada más, sin importar qué servidor recibió la solicitud. Las reescrituras de tablas distintas pueden quedar en cola unas detrás de otras.
 
 La tabla conserva su historial, sus retenciones, sus ramas y sus propiedades.
 

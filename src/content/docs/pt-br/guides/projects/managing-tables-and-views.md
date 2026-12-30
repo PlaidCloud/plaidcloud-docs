@@ -289,7 +289,7 @@ A ação `optimize` regrava no lugar todos os arquivos de dados de uma tabela. A
 - `POST /rest/v1/analyze/table/table-action` com `project_id`, `table_id` e `action` definido como `optimize`. É necessário `analyze.table.write`, e um Explorador do projeto é recusado.
 - `table_optimize` com `action` definido como `optimize`, para um agente de IA.
 
-O PlaidCloud verifica se o nome é de uma tabela do projeto; uma visão ou um nome que não existe é recusado com *Não é possível otimizar "…": não é uma tabela deste projeto.* Caso contrário, ele responde `status` `started` na hora e regrava os arquivos em segundo plano, o que leva horas para uma tabela grande. Uma regravação que dura mais de 4 horas é interrompida e falha. Otimize a mesma tabela de novo enquanto a regravação dela está em andamento, e ele responde `running` e não inicia mais nada, qualquer que seja o servidor que recebeu a solicitação. Cada servidor executa uma regravação por vez, então a regravação de outra tabela pode fazer a sua esperar.
+O PlaidCloud verifica se o nome é de uma tabela do projeto; uma visão ou um nome que não existe é recusado com *Não é possível otimizar "…": não é uma tabela deste projeto.* Caso contrário, ele responde `status` `started` na hora e regrava os arquivos em segundo plano, o que leva horas para uma tabela grande. Uma regravação que dura mais de 4 horas é interrompida e falha. Otimize a mesma tabela de novo enquanto a regravação dela está em andamento, e ele responde `running` e não inicia mais nada, qualquer que seja o servidor que recebeu a solicitação. As regravações de tabelas diferentes podem ficar na fila umas atrás das outras.
 
 A tabela mantém o histórico, as retenções, os branches e as propriedades.
 

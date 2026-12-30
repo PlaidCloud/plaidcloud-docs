@@ -289,7 +289,7 @@ A ação `optimize` reescreve no local todos os ficheiros de dados de uma tabela
 - `POST /rest/v1/analyze/table/table-action` com `project_id`, `table_id` e `action` definido como `optimize`. Requer `analyze.table.write`, e um Explorador do projeto é recusado.
 - `table_optimize` com `action` definido como `optimize`, para um agente de IA.
 
-O PlaidCloud verifica se o nome é uma tabela do projeto; uma vista ou um nome que não existe é recusado com *Não é possível otimizar "…": não é uma tabela deste projeto.* Caso contrário, responde de imediato com `status` `started` e reescreve os ficheiros em segundo plano, o que demora horas numa tabela grande. Uma reescrita que demore mais de 4 horas é interrompida e falha. Se otimizar de novo a mesma tabela enquanto a reescrita está em curso, responde `running` e não inicia mais nada, independentemente do servidor que recebeu o pedido. Cada servidor executa uma reescrita de cada vez, pelo que a reescrita de outra tabela pode fazer a sua esperar.
+O PlaidCloud verifica se o nome é uma tabela do projeto; uma vista ou um nome que não existe é recusado com *Não é possível otimizar "…": não é uma tabela deste projeto.* Caso contrário, responde de imediato com `status` `started` e reescreve os ficheiros em segundo plano, o que demora horas numa tabela grande. Uma reescrita que demore mais de 4 horas é interrompida e falha. Se otimizar de novo a mesma tabela enquanto a reescrita está em curso, responde `running` e não inicia mais nada, independentemente do servidor que recebeu o pedido. As reescritas de tabelas diferentes podem ficar em fila umas atrás das outras.
 
 A tabela mantém o seu histórico, as retenções, os ramos e as propriedades.
 
