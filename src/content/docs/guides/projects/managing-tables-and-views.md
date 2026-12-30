@@ -283,16 +283,22 @@ Over REST, `PUT /rest/v1/analyze/table/cluster-by` takes `project_id`, `table_id
 
 On a StarRocks lakehouse, PlaidCloud writes every table as zstd-compressed Parquet, which takes less storage than uncompressed files. The compression applies to new writes. A table's existing files change when a workflow next overwrites or replaces the table, or when you optimize it.
 
-The `optimize` action rewrites every data file of a table. The **Tables** list has no command for it; use REST or an AI agent. This is not **Optimization…** on a published table's menu; see [Choose a Table's Optimization Policy](/guides/data/publish/#choose-a-tables-optimization-policy).
+The `optimize` action rewrites every data file of a table in place. The **Tables** list has no command for it; use REST or an AI agent. This is not **Optimization…** on a published table's menu; see [Choose a Table's Optimization Policy](/guides/data/publish/#choose-a-tables-optimization-policy).
 
 - `POST /rest/v1/analyze/table/table-action` with `project_id`, `table_id` and `action` set to `optimize`. It needs `analyze.table.write`, and an Explorer of the project is refused.
 - `table_optimize` with `action` set to `optimize`, for an AI agent.
 
-PlaidCloud checks that the name is a table of the project; a view or a name that isn't there is refused with *Cannot optimize "…": it is not a table in this project.* Otherwise it answers `status` `started` at once and rewrites the files in the background, which takes hours for a large table. A rewrite that runs longer than 4 hours stops and fails. Optimize the same table again while its rewrite is in progress, and it answers `running` and starts nothing more. Rewrites wait their turn, so another table's rewrite can make yours wait.
+PlaidCloud checks that the name is a table of the project; a view or a name that isn't there is refused with *Cannot optimize "…": it is not a table in this project.* Otherwise it answers `status` `started` at once and rewrites the files in the background, which takes hours for a large table. A rewrite that runs longer than 4 hours stops and fails. Optimize the same table again while its rewrite is in progress, and it answers `running` and starts nothing more, whichever server received the request. Each server runs one rewrite at a time, so another table's rewrite can make yours wait.
 
-The answer doesn't say how the rewrite ended: a failed rewrite is logged by PlaidCloud, not returned. A workflow that overwrites or deletes the table's rows while the rewrite runs can make the rewrite fail, and the table keeps its data, so optimize outside the table's load window. The earlier files stay in the table's earlier versions until those expire, so the table stores both until then, and its storage grows first and shrinks only after they expire; see [History and Time Travel](/guides/projects/managing-storage/#history-and-time-travel).
+The table keeps its history, holds, branches and properties.
 
-On a Databend project, `optimize` compacts the table before it answers, and `find_candidates` and `recluster` are available too. They are not available on StarRocks. On any other warehouse, `optimize` is refused.
+If the table changes while it is being rewritten, nothing is rewritten and the outcome is `changed`. Run `optimize` again when the table is quiet.
+
+When an Optimize of the table has ended in the past 7 days, the next answer for that table carries `last_result`: its `status` (`success`, `changed` or `failed`) and `finished_at`, the time it ended. A failed rewrite is also logged by PlaidCloud.
+
+The earlier files stay in the table's earlier versions, so the table stores both until those versions expire. Its storage grows first and falls only once they expire, and not while a hold keeps them; see [History and Time Travel](/guides/projects/managing-storage/#history-and-time-travel).
+
+On a Databend project, `optimize` compacts the table before it answers, and `find_candidates` and `recluster` are available too. They are not available on StarRocks. On any other warehouse, and on a StarRocks lakehouse that has no Lakekeeper catalog, `optimize` is refused; an AI agent gets a `not_supported_for_dialect` answer.
 
 ## Duplicate a Table
 

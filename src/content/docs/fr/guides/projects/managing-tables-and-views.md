@@ -285,16 +285,22 @@ Via REST, `PUT /rest/v1/analyze/table/cluster-by` accepte `project_id`, `table_i
 
 Sur un lakehouse StarRocks, PlaidCloud écrit chaque table au format Parquet compressé en zstd, qui occupe moins de stockage que des fichiers non compressés. La compression s’applique aux nouvelles écritures. Les fichiers existants d’une table changent lorsqu’un workflow écrase ou remplace ensuite la table, ou lorsque vous l’optimisez.
 
-L’action `optimize` réécrit tous les fichiers de données d’une table. La liste **Tables** n’a pas de commande pour cela. Utilisez REST ou un agent IA. Ce n’est pas **Optimisation…** dans le menu d’une table publiée ; consultez [Choisir la politique d'optimisation d'une table](/fr/guides/data/publish/#choisir-la-politique-doptimisation-dune-table).
+L’action `optimize` réécrit sur place tous les fichiers de données d’une table. La liste **Tables** n’a pas de commande pour cela. Utilisez REST ou un agent IA. Ce n’est pas **Optimisation…** dans le menu d’une table publiée ; consultez [Choisir la politique d'optimisation d'une table](/fr/guides/data/publish/#choisir-la-politique-doptimisation-dune-table).
 
 - `POST /rest/v1/analyze/table/table-action` avec `project_id`, `table_id` et `action` défini sur `optimize`. Il requiert `analyze.table.write`, et un Explorateur du projet est refusé.
 - `table_optimize` avec `action` défini sur `optimize`, pour un agent IA.
 
-PlaidCloud vérifie que le nom est bien celui d’une table du projet. Une vue ou un nom inexistant est refusé avec le message *Impossible d'optimiser « … » : ce n'est pas une table de ce projet.* Sinon, il répond aussitôt `status` `started` et réécrit les fichiers en arrière-plan, ce qui prend des heures pour une grande table. Une réécriture qui dure plus de 4 heures s’arrête et échoue. Si vous optimisez à nouveau la même table pendant que sa réécriture est en cours, il répond `running` et ne lance rien de plus. Les réécritures attendent leur tour, de sorte que la réécriture d’une autre table peut faire attendre la vôtre.
+PlaidCloud vérifie que le nom est bien celui d’une table du projet. Une vue ou un nom inexistant est refusé avec le message *Impossible d'optimiser « … » : ce n'est pas une table de ce projet.* Sinon, il répond aussitôt `status` `started` et réécrit les fichiers en arrière-plan, ce qui prend des heures pour une grande table. Une réécriture qui dure plus de 4 heures s’arrête et échoue. Si vous optimisez à nouveau la même table pendant que sa réécriture est en cours, il répond `running` et ne lance rien de plus, quel que soit le serveur qui a reçu la requête. Chaque serveur exécute une seule réécriture à la fois, de sorte que la réécriture d’une autre table peut faire attendre la vôtre.
 
-La réponse n’indique pas comment la réécriture s’est terminée : PlaidCloud consigne une réécriture échouée dans son journal et ne la renvoie pas. Un workflow qui écrase ou supprime les lignes de la table pendant la réécriture peut faire échouer la réécriture, et la table conserve ses données ; optimisez donc en dehors de la fenêtre de chargement de la table. Les fichiers précédents restent dans les versions antérieures de la table jusqu’à leur expiration, de sorte que la table conserve les deux jusque-là : son stockage augmente d’abord, puis ne diminue qu’à ce moment-là. Consultez [Historique et time travel](/fr/guides/projects/managing-storage/#historique-et-time-travel).
+La table conserve son historique, ses blocages, ses branches et ses propriétés.
 
-Sur un projet Databend, `optimize` compacte la table avant de répondre, et `find_candidates` et `recluster` sont également disponibles. Ils ne le sont pas sur StarRocks. Sur tout autre entrepôt, `optimize` est refusé.
+Si la table change pendant sa réécriture, rien n’est réécrit et le résultat est `changed`. Exécutez à nouveau `optimize` lorsque la table est au repos.
+
+Lorsqu’un Optimize de la table s’est terminé au cours des 7 derniers jours, la réponse suivante pour cette table contient `last_result` : son `status` (`success`, `changed` ou `failed`) et `finished_at`, l’heure de fin. PlaidCloud consigne également une réécriture échouée dans son journal.
+
+Les fichiers précédents restent dans les versions antérieures de la table, de sorte que la table conserve les deux jusqu’à l’expiration de ces versions. Son stockage augmente d’abord et ne diminue qu’une fois celles-ci expirées, et pas tant qu’un blocage les maintient. Consultez [Historique et time travel](/fr/guides/projects/managing-storage/#historique-et-time-travel).
+
+Sur un projet Databend, `optimize` compacte la table avant de répondre, et `find_candidates` et `recluster` sont également disponibles. Ils ne le sont pas sur StarRocks. Sur tout autre entrepôt, et sur un lakehouse StarRocks sans catalogue Lakekeeper, `optimize` est refusé ; un agent IA reçoit la réponse `not_supported_for_dialect`.
 
 ## Dupliquer une table
 
