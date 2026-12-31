@@ -22,6 +22,8 @@ A file the template reads that isn't there is a warning, not an error: the step 
 
 The template reads each source on the **Source** tab, and each constant under **Report Constants (Fixed Values)**, by its name. New sources are named `new_source`, `new_source_2` and so on, which the template can read as they are; rename them to say what they hold.
 
+A source's filters and column expressions can name a constant in braces too, by the same rules as a batch column. See [Use a Row's Values in Filters and Expressions](/reference/workflow-steps/reports/reports-batch/#use-a-rows-values-in-filters-and-expressions).
+
 
 ## What's Checked When You Save
 

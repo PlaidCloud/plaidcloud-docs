@@ -27,8 +27,8 @@ The template reads each source on the **Columns** tab, and each target column of
 
 A source's filters and column expressions can name a batch column in braces, so that each report reads its own rows, as in `table.customer == "{customer}"`. What a value may be depends on where its placeholder stands:
 
-- **Inside quotes**, it can be any text, with quotation marks and backslashes in it too.
-- **Outside quotes**, it must be one number as Python writes it (`5`, not `05` or `5,000`), `True`, `False` or `None`. A blank value is refused. Put a date or any other text in quotes.
+- **Inside quotes**, it can be any text, with quotation marks and backslashes in it too. A missing (NULL) value goes in as the word `None`.
+- **Outside quotes**, it must be one number as Python writes it (`5`, not `05` or `5,000`), `True`, `False` or `None`. A missing (NULL) value goes in as `None`, and an empty text is refused. Put a date or any other text in quotes.
 - **To choose a column by its name**, write `get_column(table, "{measure}")`, not `table.{measure}`.
 
 A row with a value that can't stand where it is fails with a message that names the source, the column and the value. The other rows still render.
