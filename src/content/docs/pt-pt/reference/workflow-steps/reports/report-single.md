@@ -23,6 +23,8 @@ Um ficheiro que o modelo lê e que não exista é um aviso, não um erro: o pass
 
 O modelo lê cada origem do separador **Origem**, e cada constante em **Constantes do relatório (valores fixos)**, pelo respetivo nome. As novas origens chamam-se `new_source`, `new_source_2` e assim sucessivamente, nomes que o modelo consegue ler tal como estão; mude-lhes o nome para indicar o que contêm.
 
+Os filtros e as expressões de coluna de uma origem também podem indicar uma constante entre chavetas, com as mesmas regras de uma coluna do lote. Consulte [Utilizar os valores de uma linha em filtros e expressões](/pt-pt/reference/workflow-steps/reports/reports-batch/#utilizar-os-valores-de-uma-linha-em-filtros-e-expressões).
+
 
 ## O que é verificado ao guardar
 

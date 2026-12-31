@@ -23,6 +23,8 @@ Brak pliku, który szablon odczytuje, jest ostrzeżeniem, a nie błędem: krok r
 
 Szablon odczytuje według nazwy każde źródło na karcie **Źródło** oraz każdą stałą w sekcji **Stałe raportu (wartości stałe)**. Nowe źródła mają nazwy `new_source`, `new_source_2` itd., które szablon może odczytać bez zmian; zmień je tak, aby mówiły, co zawierają.
 
+Filtry i wyrażenia kolumn źródła mogą też wskazywać stałą w nawiasach klamrowych, według tych samych zasad co kolumnę wsadu. Zobacz [Używanie wartości wiersza w filtrach i wyrażeniach](/pl/reference/workflow-steps/reports/reports-batch/#używanie-wartości-wiersza-w-filtrach-i-wyrażeniach).
+
 
 ## Co jest sprawdzane przy zapisie
 

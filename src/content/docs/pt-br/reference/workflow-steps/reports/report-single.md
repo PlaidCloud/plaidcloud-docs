@@ -23,6 +23,8 @@ Um arquivo que o modelo lê e que não existe é um aviso, não um erro: a etapa
 
 O modelo lê cada fonte da guia **Origem**, e cada constante em **Constantes do relatório (valores fixos)**, pelo respectivo nome. As novas fontes são nomeadas `new_source`, `new_source_2` e assim por diante, e o modelo pode lê-las como estão; renomeie-as para indicar o que contêm.
 
+Os filtros e as expressões de coluna de uma origem também podem nomear uma constante entre chaves, pelas mesmas regras de uma coluna do lote. Consulte [Usar os valores de uma linha em filtros e expressões](/pt-br/reference/workflow-steps/reports/reports-batch/#usar-os-valores-de-uma-linha-em-filtros-e-expressões).
+
 
 ## O Que É Verificado ao Salvar
 

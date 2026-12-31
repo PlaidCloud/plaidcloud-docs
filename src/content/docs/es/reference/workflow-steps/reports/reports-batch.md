@@ -28,8 +28,8 @@ La plantilla lee cada origen de la pestaña **Columnas**, y cada columna de dest
 
 Los filtros y las expresiones de columna de un origen pueden nombrar una columna del lote entre llaves, para que cada informe lea sus propias filas, como en `table.customer == "{customer}"`. Lo que puede ser un valor depende de dónde está su marcador:
 
-- **Entre comillas**, puede ser cualquier texto, también con comillas y barras invertidas.
-- **Fuera de las comillas**, debe ser un solo número tal como lo escribe Python (`5`, no `05` ni `5,000`), `True`, `False` o `None`. Un valor en blanco se rechaza. Ponga entre comillas una fecha o cualquier otro texto.
+- **Entre comillas**, puede ser cualquier texto, también con comillas y barras invertidas. Un valor ausente (NULL) se pone como la palabra `None`.
+- **Fuera de las comillas**, debe ser un solo número tal como lo escribe Python (`5`, no `05` ni `5,000`), `True`, `False` o `None`. Un valor ausente (NULL) se pone como `None`, y un texto vacío se rechaza. Ponga entre comillas una fecha o cualquier otro texto.
 - **Para elegir una columna por su nombre**, escriba `get_column(table, "{measure}")`, no `table.{measure}`.
 
 Una fila con un valor que no puede estar donde está falla con un mensaje que nombra el origen, la columna y el valor. Las demás filas se generan igualmente.

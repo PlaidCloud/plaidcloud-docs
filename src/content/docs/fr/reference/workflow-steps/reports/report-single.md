@@ -23,6 +23,8 @@ Un fichier que le modèle lit et qui est introuvable donne un avertissement, et 
 
 Le modèle lit chaque source de l'onglet **Source**, et chaque constante sous **Constantes du rapport (valeurs fixes)**, par son nom. Les nouvelles sources se nomment `new_source`, `new_source_2`, etc., et le modèle peut les lire telles quelles ; renommez-les pour indiquer ce qu'elles contiennent.
 
+Les filtres et les expressions de colonne d'une source peuvent aussi nommer une constante entre accolades, selon les mêmes règles qu'une colonne du lot. Consultez [Utiliser les valeurs d'une ligne dans les filtres et les expressions](/fr/reference/workflow-steps/reports/reports-batch/#utiliser-les-valeurs-dune-ligne-dans-les-filtres-et-les-expressions).
+
 
 ## Contrôles effectués à l'enregistrement
 
