@@ -29,7 +29,7 @@ Die Vorlage liest jede Quelle auf der Registerkarte **Spalten** und jede Zielspa
 Die Filter und Spaltenausdrücke einer Quelle können eine Batch-Spalte in geschweiften Klammern nennen, damit jeder Bericht seine eigenen Zeilen liest, wie in `table.customer == "{customer}"`. Was ein Wert sein darf, hängt davon ab, wo sein Platzhalter steht:
 
 - **Innerhalb von Anführungszeichen** kann er beliebiger Text sein, auch mit Anführungszeichen und Backslashes darin. Ein fehlender Wert (NULL) wird als das Wort `None` eingesetzt.
-- **Außerhalb von Anführungszeichen** muss er eine einzelne Zahl in Python-Schreibweise sein (`5`, nicht `05` oder `5,000`), `True`, `False` oder `None`. Ein fehlender Wert (NULL) wird als `None` eingesetzt, und ein leerer Text wird abgelehnt. Setzen Sie ein Datum und jeden anderen Text in Anführungszeichen.
+- **Außerhalb von Anführungszeichen** muss er eine einzelne Zahl in Python-Schreibweise sein (`5`, nicht `05` oder `5,000`), `True`, `False`, `None` oder eine Liste aus Texten und Zahlen. Ein fehlender Wert (NULL) wird als `None` eingesetzt, und ein leerer Text wird abgelehnt. Setzen Sie ein Datum und jeden anderen Text in Anführungszeichen.
 - **Um eine Spalte über ihren Namen zu wählen**, schreiben Sie `get_column(table, "{measure}")`, nicht `table.{measure}`.
 
 Eine Zeile mit einem Wert, der an seiner Stelle nicht stehen kann, schlägt mit einer Meldung fehl, die die Quelle, die Spalte und den Wert nennt. Die anderen Zeilen werden trotzdem gerendert.

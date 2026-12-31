@@ -135,7 +135,10 @@ Wynik ponowienia zastępuje listę w oknie.
 ### Przywracanie do nowego projektu
 
 
-Nowy projekt jest prywatny i należy tylko do Ciebie, niezależnie od tego, kto mógł otworzyć projekt, z którego pochodzi archiwum. Udostępnij go, gdy będą go potrzebować inni, jak opisano w sekcji [Zarządzanie dostępem do projektu](/pl/guides/projects/managing-projects/#zarządzanie-dostępem-do-projektu).
+Nowy projekt jest prywatny i należy tylko do Ciebie, niezależnie od tego, kto mógł otworzyć projekt, z którego pochodzi archiwum. Zanim go udostępnisz, jak opisano w sekcji [Zarządzanie dostępem do projektu](/pl/guides/projects/managing-projects/#zarządzanie-dostępem-do-projektu), sprawdź dwie rzeczy:
+
+- **Udostępnienia danych** są przenoszone z archiwum, więc wskazane w nich projekty mają też dostęp do tabel nowego projektu. Usuń te, których nie chcesz, w sekcji **Dostęp i udostępnianie**.
+- **Dostęp do wierszy** nie jest przenoszony. Jeśli projekt, z którego pochodzi archiwum, ograniczał wiersze, najpierw skonfiguruj go ponownie. Zobacz [Zarządzanie dostępem do wierszy](/pl/administration/access/managing-security-groups-and-assignments/#zarządzanie-dostępem-do-wierszy).
 
 
 Projekt przywrócony do nowego projektu zachowuje ustawienia archiwum: domyślne konto dokumentów, domyślny magazyn tabel, liczba dni podróży w czasie i środowisko połączenia są przenoszone, więc kroki, w których selektory plików mają wartość **Ustawienie domyślne projektu**, odczytują konto używane przez projekt źródłowy bez konieczności ponownego ustawiania go przez kogokolwiek. Zobacz [Ustawianie domyślnego konta dokumentów](/pl/guides/projects/managing-projects/#ustawianie-domyślnego-konta-dokumentów).

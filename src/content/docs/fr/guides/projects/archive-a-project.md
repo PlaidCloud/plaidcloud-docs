@@ -117,7 +117,10 @@ Le résultat de la nouvelle tentative remplace la liste dans la fenêtre.
 ### Restaurer dans un nouveau projet
 
 
-Le nouveau projet est privé et n'appartient qu'à vous, quelles que soient les personnes qui pouvaient ouvrir le projet dont provient l'archive. Partagez-le lorsque d'autres en ont besoin, comme décrit dans [Gérer l’accès aux projets](/fr/guides/projects/managing-projects/#gérer-laccès-aux-projets).
+Le nouveau projet est privé et n'appartient qu'à vous, quelles que soient les personnes qui pouvaient ouvrir le projet dont provient l'archive. Avant de le partager, comme décrit dans [Gérer l’accès aux projets](/fr/guides/projects/managing-projects/#gérer-laccès-aux-projets), vérifiez deux choses :
+
+- **Les partages de données** sont repris de l'archive : les projets qu'ils nomment peuvent donc aussi accéder aux tables du nouveau projet. Supprimez ceux dont vous ne voulez pas sous **Accès et partage**.
+- **L'accès aux lignes** n'est pas repris. Si le projet dont provient l'archive restreignait les lignes, configurez-le d'abord de nouveau. Consultez [Gérer l'accès aux lignes](/fr/administration/access/managing-security-groups-and-assignments/#gérer-laccès-aux-lignes).
 
 
 Un projet restauré dans un nouveau projet conserve les paramètres de l'archive : le compte de documents par défaut, le stockage de table par défaut, le nombre de jours de voyage dans le temps et l'environnement de connexion sont tous repris, de sorte que les étapes dont les sélecteurs de fichiers indiquent **Valeur par défaut du projet** lisent le compte qu'utilisait le projet source sans que personne ait à le redéfinir. Voir [Définir un compte de documents par défaut](/fr/guides/projects/managing-projects/#définir-un-compte-de-documents-par-défaut).

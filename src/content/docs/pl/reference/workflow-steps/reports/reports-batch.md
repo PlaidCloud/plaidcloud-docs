@@ -29,7 +29,7 @@ Szablon odczytuje według nazwy każde źródło na karcie **Kolumny** oraz każ
 Filtry i wyrażenia kolumn źródła mogą wskazywać kolumnę wsadu w nawiasach klamrowych, aby każdy raport odczytywał własne wiersze, jak w `table.customer == "{customer}"`. To, czym może być wartość, zależy od miejsca jej symbolu zastępczego:
 
 - **W cudzysłowie** może to być dowolny tekst, także zawierający cudzysłowy i ukośniki odwrotne. Brakująca wartość (NULL) jest wstawiana jako słowo `None`.
-- **Poza cudzysłowem** musi to być jedna liczba zapisana tak, jak zapisuje ją Python (`5`, a nie `05` ani `5,000`), `True`, `False` lub `None`. Brakująca wartość (NULL) jest wstawiana jako `None`, a pusty tekst jest odrzucany. Datę i każdy inny tekst umieść w cudzysłowie.
+- **Poza cudzysłowem** musi to być jedna liczba zapisana tak, jak zapisuje ją Python (`5`, a nie `05` ani `5,000`), `True`, `False`, `None` albo lista tekstów i liczb. Brakująca wartość (NULL) jest wstawiana jako `None`, a pusty tekst jest odrzucany. Datę i każdy inny tekst umieść w cudzysłowie.
 - **Aby wybrać kolumnę po nazwie**, napisz `get_column(table, "{measure}")`, a nie `table.{measure}`.
 
 Wiersz z wartością, która nie może stać w danym miejscu, kończy się błędem z komunikatem podającym źródło, kolumnę i wartość. Pozostałe wiersze i tak są renderowane.

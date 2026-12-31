@@ -29,7 +29,7 @@ O modelo lê cada fonte da guia **Colunas**, e cada coluna de destino do mapeame
 Os filtros e as expressões de coluna de uma origem podem nomear uma coluna do lote entre chaves, para que cada relatório leia as próprias linhas, como em `table.customer == "{customer}"`. O que um valor pode ser depende de onde está o marcador dele:
 
 - **Entre aspas**, pode ser qualquer texto, inclusive com aspas e barras invertidas. Um valor ausente (NULL) entra como a palavra `None`.
-- **Fora das aspas**, precisa ser um único número como o Python o escreve (`5`, não `05` nem `5,000`), `True`, `False` ou `None`. Um valor ausente (NULL) entra como `None`, e um texto vazio é recusado. Coloque entre aspas uma data ou qualquer outro texto.
+- **Fora das aspas**, precisa ser um único número como o Python o escreve (`5`, não `05` nem `5,000`), `True`, `False`, `None` ou uma lista de textos e números. Um valor ausente (NULL) entra como `None`, e um texto vazio é recusado. Coloque entre aspas uma data ou qualquer outro texto.
 - **Para escolher uma coluna pelo nome**, escreva `get_column(table, "{measure}")`, não `table.{measure}`.
 
 Uma linha com um valor que não pode ficar onde está falha com uma mensagem que informa a origem, a coluna e o valor. As outras linhas são geradas mesmo assim.

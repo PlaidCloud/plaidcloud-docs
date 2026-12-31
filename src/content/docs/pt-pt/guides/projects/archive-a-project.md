@@ -135,7 +135,10 @@ O resultado da repetição substitui a lista na janela.
 ### Restaurar para um novo projeto
 
 
-O novo projeto é privado e só seu, independentemente de quem podia abrir o projeto de onde veio o arquivo. Partilhe-o quando outras pessoas precisarem dele, como descrito em [Gerir o acesso ao projeto](/pt-pt/guides/projects/managing-projects/#gerir-o-acesso-ao-projeto).
+O novo projeto é privado e só seu, independentemente de quem podia abrir o projeto de onde veio o arquivo. Antes de o partilhar, como descrito em [Gerir o acesso ao projeto](/pt-pt/guides/projects/managing-projects/#gerir-o-acesso-ao-projeto), verifique duas coisas:
+
+- **As partilhas de dados** vêm do arquivo, pelo que os projetos que indicam também podem aceder às tabelas do novo projeto. Elimine as que não quiser em **Acesso e partilha**.
+- **O acesso a linhas** não vem do arquivo. Se o projeto de onde veio o arquivo restringia linhas, configure-o de novo primeiro. Consulte [Gerir o acesso a linhas](/pt-pt/administration/access/managing-security-groups-and-assignments/#gerir-o-acesso-a-linhas).
 
 
 Um projeto restaurado para um novo projeto mantém as definições do arquivo: a conta de documentos predefinida, o armazenamento de tabelas predefinido, os dias de viagem no tempo e o ambiente de ligação são todos transportados, pelo que os passos cujos seletores de ficheiros indicam **Predefinição do projeto** leem a conta que o projeto de origem utilizava, sem que ninguém tenha de a definir novamente. Consulte [Definir uma conta de documentos predefinida](/pt-pt/guides/projects/managing-projects/#definir-uma-conta-de-documentos-predefinida).
