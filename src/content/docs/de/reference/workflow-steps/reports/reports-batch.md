@@ -24,6 +24,17 @@ Eine Datei, die die Vorlage liest und die nicht vorhanden ist, löst eine Warnun
 Die Vorlage liest jede Quelle auf der Registerkarte **Spalten** und jede Zielspalte der Zuordnung **Datenquelle der Stapeldatensatzwerte** auf der Registerkarte **Quelle** über ihren Namen. Es gibt keinen Abschnitt für Konstanten: Jede Stapelzeile liefert die Werte der Vorlage für ihren Bericht. Neue Quellen heißen `new_source`, `new_source_2` usw.; die Vorlage kann sie unverändert lesen.
 
 
+## Die Werte einer Zeile in Filtern und Ausdrücken verwenden
+
+Die Filter und Spaltenausdrücke einer Quelle können eine Batch-Spalte in geschweiften Klammern nennen, damit jeder Bericht seine eigenen Zeilen liest, wie in `table.customer == "{customer}"`. Was ein Wert sein darf, hängt davon ab, wo sein Platzhalter steht:
+
+- **Innerhalb von Anführungszeichen** kann er beliebiger Text sein, auch mit Anführungszeichen und Backslashes darin.
+- **Außerhalb von Anführungszeichen** muss er eine einzelne Zahl in Python-Schreibweise sein (`5`, nicht `05` oder `5,000`), `True`, `False` oder `None`. Ein leerer Wert wird abgelehnt. Setzen Sie ein Datum und jeden anderen Text in Anführungszeichen.
+- **Um eine Spalte über ihren Namen zu wählen**, schreiben Sie `get_column(table, "{measure}")`, nicht `table.{measure}`.
+
+Eine Zeile mit einem Wert, der an seiner Stelle nicht stehen kann, schlägt mit einer Meldung fehl, die die Quelle, die Spalte und den Wert nennt. Die anderen Zeilen werden trotzdem gerendert.
+
+
 ## Was beim Speichern geprüft wird
 
 Jeder Quell- und Stapelspaltenname muss angegeben, eindeutig und von der Vorlage lesbar sein – dieselben Regeln wie bei [Report Single](/de/reference/workflow-steps/reports/report-single/), mit Stapelspalten anstelle von Konstanten: *Batch column name 'unit id' can't be read by the template: use letters, digits and underscores, starting with a letter or underscore.*

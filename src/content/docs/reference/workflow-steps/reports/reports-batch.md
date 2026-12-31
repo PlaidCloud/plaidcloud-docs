@@ -23,6 +23,17 @@ A file the template reads that isn't there is a warning, not an error: each row 
 The template reads each source on the **Columns** tab, and each target column of the **Batch Record Values Data Source** mapping on the **Source** tab, by its name. There is no constants section: each batch row supplies the template's values for its report. New sources are named `new_source`, `new_source_2` and so on, which the template can read as they are.
 
 
+## Use a Row's Values in Filters and Expressions
+
+A source's filters and column expressions can name a batch column in braces, so that each report reads its own rows, as in `table.customer == "{customer}"`. What a value may be depends on where its placeholder stands:
+
+- **Inside quotes**, it can be any text, with quotation marks and backslashes in it too.
+- **Outside quotes**, it must be one number as Python writes it (`5`, not `05` or `5,000`), `True`, `False` or `None`. A blank value is refused. Put a date or any other text in quotes.
+- **To choose a column by its name**, write `get_column(table, "{measure}")`, not `table.{measure}`.
+
+A row with a value that can't stand where it is fails with a message that names the source, the column and the value. The other rows still render.
+
+
 ## What's Checked When You Save
 
 Every source and batch column name must be given, its own, and readable by the template — the same rules as [Report Single](/reference/workflow-steps/reports/report-single/), with batch columns in place of constants: *Batch column name 'unit id' can't be read by the template: use letters, digits and underscores, starting with a letter or underscore.*

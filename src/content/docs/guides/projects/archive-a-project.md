@@ -134,6 +134,9 @@ The result of the retry replaces the list in the window.
 ### Restoring Into a New Project
 
 
+The new project is private to you, whoever could open the project the archive came from. Share it when others need it, as described in [Managing Project Access](/guides/projects/managing-projects/#managing-project-access).
+
+
 A project restored into a new project keeps the archive's settings: the default document account, default table storage, time travel days and connection environment all come across, so steps whose file selectors say **Project Default** read the account the source project used without anyone setting it again. See [Setting a Default Document Account](/guides/projects/managing-projects/#setting-a-default-document-account).
 
 

@@ -24,6 +24,17 @@ Um ficheiro que o modelo lê e que não exista é um aviso, não um erro: cada l
 O modelo lê cada origem do separador **Colunas**, e cada coluna de destino do mapeamento **Origem de dados dos valores de registos do lote** no separador **Origem**, pelo respetivo nome. Não existe uma secção de constantes: cada linha do lote fornece os valores do modelo para o seu relatório. As novas origens chamam-se `new_source`, `new_source_2` e assim sucessivamente, nomes que o modelo consegue ler tal como estão.
 
 
+## Utilizar os valores de uma linha em filtros e expressões
+
+Os filtros e as expressões de coluna de uma origem podem indicar uma coluna do lote entre chavetas, para que cada relatório leia as suas próprias linhas, como em `table.customer == "{customer}"`. O que um valor pode ser depende de onde está o seu marcador:
+
+- **Entre aspas**, pode ser qualquer texto, incluindo com aspas e barras invertidas.
+- **Fora das aspas**, tem de ser um único número tal como o Python o escreve (`5`, não `05` nem `5,000`), `True`, `False` ou `None`. Um valor em branco é recusado. Coloque entre aspas uma data ou qualquer outro texto.
+- **Para escolher uma coluna pelo nome**, escreva `get_column(table, "{measure}")`, não `table.{measure}`.
+
+Uma linha com um valor que não pode ficar onde está falha com uma mensagem que indica a origem, a coluna e o valor. As outras linhas são geradas na mesma.
+
+
 ## O que é verificado ao guardar
 
 Todos os nomes de origens e de colunas do lote têm de ser indicados, próprios e legíveis pelo modelo — as mesmas regras de [Report Single](/pt-pt/reference/workflow-steps/reports/report-single/), com colunas do lote no lugar das constantes: *Batch column name 'unit id' can't be read by the template: use letters, digits and underscores, starting with a letter or underscore.*

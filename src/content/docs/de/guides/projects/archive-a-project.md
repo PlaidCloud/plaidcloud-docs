@@ -135,6 +135,9 @@ Das Ergebnis der Wiederholung ersetzt die Liste im Fenster.
 ### In ein neues Projekt wiederherstellen
 
 
+Das neue Projekt ist privat und gehört nur Ihnen, unabhängig davon, wer das Projekt öffnen konnte, aus dem das Archiv stammt. Geben Sie es frei, wenn andere es benötigen, wie unter [Projektzugriff verwalten](/de/guides/projects/managing-projects/#projektzugriff-verwalten) beschrieben.
+
+
 Ein Projekt, das in ein neues Projekt wiederhergestellt wird, behält die Einstellungen des Archivs: Standard-Dokumentkonto, Standardspeicher für Tabellen, Tage für Time Travel und Umgebung der Datenverbindung werden alle übernommen, sodass Schritte, deren Dateiauswahl **Projektstandard** lautet, das Konto lesen, das das Quellprojekt verwendet hat, ohne dass es jemand erneut festlegen muss. Siehe [Ein Standard-Dokumentkonto festlegen](/de/guides/projects/managing-projects/#standard-dokumentenkonto-festlegen).
 
 

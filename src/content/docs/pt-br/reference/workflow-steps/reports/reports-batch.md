@@ -24,6 +24,17 @@ Um arquivo que o modelo lê e que não existe é um aviso, não um erro: cada li
 O modelo lê cada fonte da guia **Colunas**, e cada coluna de destino do mapeamento **Fonte de dados dos valores de registro do lote** na guia **Origem**, pelo respectivo nome. Não há seção de constantes: cada linha do lote fornece os valores do modelo para o seu relatório. As novas fontes são nomeadas `new_source`, `new_source_2` e assim por diante, e o modelo pode lê-las como estão.
 
 
+## Usar os valores de uma linha em filtros e expressões
+
+Os filtros e as expressões de coluna de uma origem podem nomear uma coluna do lote entre chaves, para que cada relatório leia as próprias linhas, como em `table.customer == "{customer}"`. O que um valor pode ser depende de onde está o marcador dele:
+
+- **Entre aspas**, pode ser qualquer texto, inclusive com aspas e barras invertidas.
+- **Fora das aspas**, precisa ser um único número como o Python o escreve (`5`, não `05` nem `5,000`), `True`, `False` ou `None`. Um valor em branco é recusado. Coloque entre aspas uma data ou qualquer outro texto.
+- **Para escolher uma coluna pelo nome**, escreva `get_column(table, "{measure}")`, não `table.{measure}`.
+
+Uma linha com um valor que não pode ficar onde está falha com uma mensagem que informa a origem, a coluna e o valor. As outras linhas são geradas mesmo assim.
+
+
 ## O Que É Verificado ao Salvar
 
 Todo nome de fonte e de coluna do lote deve ser informado, exclusivo e legível pelo modelo — as mesmas regras de [Report Single](/pt-br/reference/workflow-steps/reports/report-single/), com colunas do lote no lugar de constantes: *Batch column name 'unit id' can't be read by the template: use letters, digits and underscores, starting with a letter or underscore.*

@@ -116,6 +116,10 @@ Le résultat de la nouvelle tentative remplace la liste dans la fenêtre.
 
 ### Restaurer dans un nouveau projet
 
+
+Le nouveau projet est privé et n'appartient qu'à vous, quelles que soient les personnes qui pouvaient ouvrir le projet dont provient l'archive. Partagez-le lorsque d'autres en ont besoin, comme décrit dans [Gérer l’accès aux projets](/fr/guides/projects/managing-projects/#gérer-laccès-aux-projets).
+
+
 Un projet restauré dans un nouveau projet conserve les paramètres de l'archive : le compte de documents par défaut, le stockage de table par défaut, le nombre de jours de voyage dans le temps et l'environnement de connexion sont tous repris, de sorte que les étapes dont les sélecteurs de fichiers indiquent **Valeur par défaut du projet** lisent le compte qu'utilisait le projet source sans que personne ait à le redéfinir. Voir [Définir un compte de documents par défaut](/fr/guides/projects/managing-projects/#définir-un-compte-de-documents-par-défaut).
 
 Lorsqu'un paramètre de l'archive ne peut pas être utilisé ici — un compte de documents ou un environnement de connexion que cet espace de travail n'a pas, ou une valeur de stockage de table ou de voyage dans le temps qui n'est pas valide —, le projet prend la valeur par défaut habituelle (aucun compte de documents, l'environnement de connexion **Default**, le stockage de table **Standard**, un jour de voyage dans le temps), et le résultat de l'importation liste ce paramètre sous **Avertissements** pour que vous sachiez qu'il faut en choisir un.

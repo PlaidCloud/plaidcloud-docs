@@ -24,6 +24,17 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 템플릿은 **열** 탭의 각 소스와 **소스** 탭의 **배치 레코드 값 데이터 소스** 매핑의 각 대상 열을 이름으로 읽습니다. 상수 섹션은 없으며, 각 배치 행이 해당 보고서에 대한 템플릿의 값을 제공합니다. 새 소스의 이름은 `new_source`, `new_source_2` 등으로 지정되며 템플릿이 그대로 읽을 수 있습니다.
 
 
+## 필터와 식에서 행의 값 사용하기
+
+소스의 필터와 열 식에서는 `table.customer == "{customer}"`처럼 배치 열을 중괄호로 묶어 지정할 수 있으며, 그러면 각 보고서가 자기 행을 읽습니다. 사용할 수 있는 값은 자리 표시자의 위치에 따라 다릅니다.
+
+- **따옴표 안**에서는 따옴표와 백슬래시가 들어 있는 텍스트를 포함해 어떤 텍스트든 사용할 수 있습니다.
+- **따옴표 밖**에서는 Python이 쓰는 방식의 숫자 하나(`5`이며, `05`나 `5,000`은 안 됨), `True`, `False` 또는 `None`이어야 합니다. 빈 값은 거부됩니다. 날짜나 그 밖의 텍스트는 따옴표로 묶으십시오.
+- **이름으로 열을 선택하려면** `table.{measure}`가 아니라 `get_column(table, "{measure}")`로 쓰십시오.
+
+그 자리에 올 수 없는 값이 있는 행은 소스, 열, 값을 알려 주는 메시지와 함께 실패합니다. 다른 행은 그대로 렌더링됩니다.
+
+
 ## 저장할 때 검사하는 항목
 
 모든 소스 및 배치 열 이름은 지정되어 있고, 고유하며, 템플릿이 읽을 수 있어야 합니다. 이는 [Report Single](/ko/reference/workflow-steps/reports/report-single/) 단계와 같은 규칙이며, 상수 대신 배치 열에 적용됩니다. *Batch column name 'unit id' can't be read by the template: use letters, digits and underscores, starting with a letter or underscore.*

@@ -135,6 +135,9 @@ El resultado del reintento reemplaza la lista de la ventana.
 ### Restauración en un proyecto nuevo
 
 
+El proyecto nuevo es privado y solo suyo, sin importar quién podía abrir el proyecto del que procede el archivo. Compártalo cuando otros lo necesiten, como se describe en [Administración del acceso a los proyectos](/es/guides/projects/managing-projects/#administración-del-acceso-a-los-proyectos).
+
+
 Un proyecto restaurado en un proyecto nuevo conserva la configuración del archivo: la cuenta de documentos predeterminada, el almacenamiento de tablas predeterminado, los días de viaje en el tiempo y el entorno de conexión se trasladan, de modo que los pasos cuyos selectores de archivos indican **Predeterminado del proyecto** leen la cuenta que usaba el proyecto de origen sin que nadie tenga que establecerla de nuevo. Consulte [Establecer una cuenta de documentos predeterminada](/es/guides/projects/managing-projects/#configuración-de-una-cuenta-de-documentos-predeterminada).
 
 
