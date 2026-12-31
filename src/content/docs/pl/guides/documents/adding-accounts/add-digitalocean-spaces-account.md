@@ -1,6 +1,6 @@
 ---
 title: Dodawanie konta DigitalOcean Spaces
-description: Dodaj konto magazynu DigitalOcean Spaces do PlaidCloud, aby importować i eksportować pliki danych przy użyciu zgodnego z S3 magazynu obiektów DigitalOcean.
+description: Dodaj konto magazynu DigitalOcean Spaces do PlaidCloud, aby eksportować pliki danych przy użyciu zgodnego z S3 magazynu obiektów DigitalOcean.
 sidebar:
   order: 10
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/documents/adding-accounts/add-digitalocean-spaces-account.md
@@ -36,3 +36,11 @@ Masz teraz wszystko, czego potrzebujesz, aby dodać konto DigitalOcean Spaces do
 10. Wklej wartość **Key** w polu ID klucza dostępu w sekcji Dane uwierzytelniające
 11. Wklej wartość **Secret** w polu Tajny klucz dostępu w sekcji Dane uwierzytelniające
 12. Wybierz przycisk Zapisz — nowe konto dokumentów jest aktywne
+
+## Co działa z tym kontem
+
+Kroki eksportu mogą zapisywać pliki na koncie. Poniższe jeszcze z nim nie działa:
+
+- importowanie z niego plików
+- większość eksportów Excel, ponieważ eksport najpierw szuka istniejącego skoroszytu, aby zachować jego pozostałe arkusze
+- eksport CSV, który dołącza do pliku, jest podzielony na kilka plików lub ma kończyć się niepowodzeniem, gdy plik istnieje

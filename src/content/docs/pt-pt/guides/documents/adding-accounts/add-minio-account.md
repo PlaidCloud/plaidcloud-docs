@@ -1,6 +1,6 @@
 ---
 title: Adicionar conta MinIO
-description: Adicione uma conta de armazenamento MinIO ao PlaidCloud para importar e exportar ficheiros de dados através de armazenamento de objetos autoalojado e compatível com S3.
+description: Adicione uma conta de armazenamento MinIO ao PlaidCloud para exportar ficheiros de dados através de armazenamento de objetos autoalojado e compatível com S3.
 sidebar:
   order: 7
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/documents/adding-accounts/add-minio-account.md
@@ -34,3 +34,11 @@ Já deverá ter tudo o que é necessário para adicionar a sua conta MinIO ao Pl
 10. Cole a **Access Key** no campo ID da chave de acesso, em Credenciais de autenticação
 11. Cole a **Secret Key** no campo Chave de acesso secreta, em Credenciais de autenticação
 12. Selecione o botão Guardar e a sua nova conta de documentos fica ativa
+
+## O que funciona com a conta
+
+Os passos de exportação podem escrever ficheiros na conta. Isto ainda não funciona com ela:
+
+- importar ficheiros dela
+- a maioria das exportações do Excel, porque uma exportação procura primeiro um livro existente para manter as outras folhas
+- uma exportação CSV que acrescenta a um ficheiro, é dividida em vários ficheiros ou está definida para falhar quando o ficheiro existe

@@ -1,6 +1,6 @@
 ---
 title: Agregar una cuenta de Cloudflare R2
-description: Agregue una cuenta de almacenamiento de Cloudflare R2 a PlaidCloud para importar y exportar archivos de datos mediante el almacenamiento de objetos de Cloudflare sin tarifas de salida de datos.
+description: Agregue una cuenta de almacenamiento de Cloudflare R2 a PlaidCloud para exportar archivos de datos mediante el almacenamiento de objetos de Cloudflare sin tarifas de salida de datos.
 sidebar:
   order: 9
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/documents/adding-accounts/add-cloudflare-r2-account.md
@@ -37,3 +37,11 @@ Ahora debería tener todo lo necesario para agregar su cuenta de Cloudflare R2 a
 10. Pegue el **Access Key ID** en el campo ID de clave de acceso, en Credenciales de autenticación
 11. Pegue la **Secret Access Key** en el campo Clave de acceso secreta, en Credenciales de autenticación
 12. Seleccione el botón Guardar y su nueva cuenta de documentos estará activa
+
+## Qué funciona con la cuenta
+
+Los pasos de exportación pueden escribir archivos en la cuenta. Todavía no funciona con ella lo siguiente:
+
+- importar archivos desde ella
+- la mayoría de las exportaciones de Excel, porque una exportación busca primero un libro existente para conservar sus otras hojas
+- una exportación CSV que anexa a un archivo, se divide en varios archivos o está configurada para fallar cuando el archivo existe

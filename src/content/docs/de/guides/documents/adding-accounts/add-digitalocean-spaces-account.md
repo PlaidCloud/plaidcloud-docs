@@ -1,6 +1,6 @@
 ---
 title: DigitalOcean-Spaces-Konto hinzufügen
-description: Fügen Sie PlaidCloud ein DigitalOcean-Spaces-Speicherkonto hinzu, um Datendateien mit dem S3-kompatiblen Objektspeicher von DigitalOcean zu importieren und zu exportieren.
+description: Fügen Sie PlaidCloud ein DigitalOcean-Spaces-Speicherkonto hinzu, um Datendateien mit dem S3-kompatiblen Objektspeicher von DigitalOcean zu exportieren.
 sidebar:
   order: 10
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/documents/adding-accounts/add-digitalocean-spaces-account.md
@@ -36,3 +36,11 @@ Damit haben Sie nun alles, was Sie brauchen, um Ihr DigitalOcean-Spaces-Konto zu
 10. Fügen Sie den **Key** unter Authentifizierungsdaten in das Feld Zugriffsschlüssel-ID ein
 11. Fügen Sie das **Secret** unter Authentifizierungsdaten in das Feld Geheimer Zugriffsschlüssel ein
 12. Klicken Sie auf die Schaltfläche „Speichern“, und Ihr neues Dokumentenkonto ist aktiv
+
+## Was mit dem Konto funktioniert
+
+Exportschritte können Dateien in das Konto schreiben. Folgendes funktioniert damit noch nicht:
+
+- Dateien daraus importieren
+- die meisten Excel-Exporte, weil ein Export zuerst nach einer vorhandenen Arbeitsmappe sucht, um deren andere Blätter zu behalten
+- ein CSV-Export, der an eine Datei anfügt, in mehrere Dateien aufgeteilt ist oder fehlschlagen soll, wenn die Datei vorhanden ist

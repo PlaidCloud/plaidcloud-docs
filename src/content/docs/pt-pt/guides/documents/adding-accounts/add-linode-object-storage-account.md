@@ -1,6 +1,6 @@
 ---
 title: Adicionar uma conta Linode Object Storage
-description: Adicione uma conta Linode (Akamai) Object Storage ao PlaidCloud para importar e exportar ficheiros de dados através do armazenamento na nuvem compatível com S3 da Linode.
+description: Adicione uma conta Linode (Akamai) Object Storage ao PlaidCloud para exportar ficheiros de dados através do armazenamento na nuvem compatível com S3 da Linode.
 sidebar:
   order: 11
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/documents/adding-accounts/add-linode-object-storage-account.md
@@ -37,3 +37,11 @@ Neste momento, deverá ter tudo o que precisa para adicionar a sua conta Linode 
 10. Cole a **Access Key** no campo ID da chave de acesso, em Credenciais de autenticação
 11. Cole a **Secret Key** no campo Chave de acesso secreta, em Credenciais de autenticação
 12. Selecione o botão Guardar e a sua nova conta de documentos fica ativa
+
+## O que funciona com a conta
+
+Os passos de exportação podem escrever ficheiros na conta. Isto ainda não funciona com ela:
+
+- importar ficheiros dela
+- a maioria das exportações do Excel, porque uma exportação procura primeiro um livro existente para manter as outras folhas
+- uma exportação CSV que acrescenta a um ficheiro, é dividida em vários ficheiros ou está definida para falhar quando o ficheiro existe

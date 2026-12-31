@@ -1,6 +1,6 @@
 ---
 title: MinIO-Konto hinzufügen
-description: Fügen Sie PlaidCloud ein MinIO-Speicherkonto hinzu, um Datendateien über selbst gehosteten, S3-kompatiblen Objektspeicher zu importieren und zu exportieren.
+description: Fügen Sie PlaidCloud ein MinIO-Speicherkonto hinzu, um Datendateien über selbst gehosteten, S3-kompatiblen Objektspeicher zu exportieren.
 sidebar:
   order: 7
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/documents/adding-accounts/add-minio-account.md
@@ -34,3 +34,11 @@ Sie haben nun alles, was Sie benötigen, um Ihr MinIO-Konto zu PlaidCloud Docume
 10. Fügen Sie den **Access Key** unter Authentifizierungsdaten in das Feld Zugriffsschlüssel-ID ein.
 11. Fügen Sie den **Secret Key** unter Authentifizierungsdaten in das Feld Geheimer Zugriffsschlüssel ein.
 12. Wählen Sie die Schaltfläche „Speichern“, und Ihr neues Dokumentenkonto ist aktiv.
+
+## Was mit dem Konto funktioniert
+
+Exportschritte können Dateien in das Konto schreiben. Folgendes funktioniert damit noch nicht:
+
+- Dateien daraus importieren
+- die meisten Excel-Exporte, weil ein Export zuerst nach einer vorhandenen Arbeitsmappe sucht, um deren andere Blätter zu behalten
+- ein CSV-Export, der an eine Datei anfügt, in mehrere Dateien aufgeteilt ist oder fehlschlagen soll, wenn die Datei vorhanden ist

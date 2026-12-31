@@ -1,6 +1,6 @@
 ---
 title: Backblaze-B2-Konto hinzufügen
-description: Fügen Sie PlaidCloud ein Backblaze-B2-Speicherkonto hinzu, um Datendateien mit kostengünstigem Cloud-Objektspeicher zu importieren und zu exportieren.
+description: Fügen Sie PlaidCloud ein Backblaze-B2-Speicherkonto hinzu, um Datendateien mit kostengünstigem Cloud-Objektspeicher zu exportieren.
 sidebar:
   order: 8
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/documents/adding-accounts/add-backblaze-b2-account.md
@@ -36,3 +36,11 @@ Damit haben Sie nun alles, was Sie brauchen, um Ihr Backblaze-B2-Konto zu PlaidC
 10. Fügen Sie die **keyID** unter Authentifizierungsdaten in das Feld Zugriffsschlüssel-ID ein
 11. Fügen Sie den **applicationKey** unter Authentifizierungsdaten in das Feld Geheimer Zugriffsschlüssel ein
 12. Klicken Sie auf die Schaltfläche „Speichern“, und Ihr neues Dokumentenkonto ist aktiv
+
+## Was mit dem Konto funktioniert
+
+Exportschritte können Dateien in das Konto schreiben. Folgendes funktioniert damit noch nicht:
+
+- Dateien daraus importieren
+- die meisten Excel-Exporte, weil ein Export zuerst nach einer vorhandenen Arbeitsmappe sucht, um deren andere Blätter zu behalten
+- ein CSV-Export, der an eine Datei anfügt, in mehrere Dateien aufgeteilt ist oder fehlschlagen soll, wenn die Datei vorhanden ist

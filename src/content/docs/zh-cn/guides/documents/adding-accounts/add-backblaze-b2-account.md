@@ -1,6 +1,6 @@
 ---
 title: 添加 Backblaze B2 账户
-description: 将 Backblaze B2 存储账户添加到 PlaidCloud，以便使用经济实惠的云对象存储导入和导出数据文件。
+description: 将 Backblaze B2 存储账户添加到 PlaidCloud，以便使用经济实惠的云对象存储导出数据文件。
 sidebar:
   order: 8
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/documents/adding-accounts/add-backblaze-b2-account.md
@@ -36,3 +36,11 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 10. 将 **keyID** 粘贴到“身份验证凭据”下的“访问密钥 ID”字段中
 11. 将 **applicationKey** 粘贴到“身份验证凭据”下的“机密访问密钥”字段中
 12. 选择“保存”按钮，新的文档账户即可投入使用
+
+## 此账户可用于哪些操作
+
+导出步骤可以将文件写入此账户。以下操作目前尚不可用：
+
+- 从此账户导入文件
+- 大多数 Excel 导出，因为导出会先查找现有工作簿，以保留其中的其他工作表
+- 追加到文件、拆分为多个文件，或设置为在文件已存在时失败的 CSV 导出

@@ -1,6 +1,6 @@
 ---
 title: Add Cloudflare R2 Account
-description: Add a Cloudflare R2 storage account to PlaidCloud for importing and exporting data files using Cloudflare's zero-egress-fee object storage.
+description: Add a Cloudflare R2 storage account to PlaidCloud for exporting data files using Cloudflare's zero-egress-fee object storage.
 sidebar:
   order: 9
 ---
@@ -36,3 +36,11 @@ You should now have everything you need to add your Cloudflare R2 account to Pla
 10. Paste the **Access Key ID** into the Access Key ID field under Auth Credentials
 11. Paste the **Secret Access Key** into the Secret Access Key field under Auth Credentials
 12. Select the Save button and your new Document account is live
+
+## What Works With the Account
+
+Export steps can write files to the account. These don't work with it yet:
+
+- importing files from it
+- most Excel exports, because an export first looks for an existing workbook, to keep its other sheets
+- a CSV export that appends to a file, is split into several files, or is set to fail when the file exists

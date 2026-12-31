@@ -1,6 +1,6 @@
 ---
 title: Adicionar conta do Backblaze B2
-description: Adicione uma conta de armazenamento do Backblaze B2 ao PlaidCloud para importar e exportar arquivos de dados usando armazenamento de objetos em nuvem de baixo custo.
+description: Adicione uma conta de armazenamento do Backblaze B2 ao PlaidCloud para exportar arquivos de dados usando armazenamento de objetos em nuvem de baixo custo.
 sidebar:
   order: 8
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/documents/adding-accounts/add-backblaze-b2-account.md
@@ -36,3 +36,11 @@ Agora você deve ter tudo o que precisa para adicionar sua conta do Backblaze B2
 10. Cole o **keyID** no campo ID da chave de acesso, em Credenciais de autenticação
 11. Cole a **applicationKey** no campo Chave de acesso secreta, em Credenciais de autenticação
 12. Clique no botão Salvar e sua nova conta de documentos estará ativa
+
+## O que funciona com a conta
+
+As etapas de exportação podem gravar arquivos na conta. Isto ainda não funciona com ela:
+
+- importar arquivos dela
+- a maioria das exportações do Excel, porque uma exportação procura primeiro uma pasta de trabalho existente para manter as outras planilhas
+- uma exportação CSV que anexa a um arquivo, é dividida em vários arquivos ou está definida para falhar quando o arquivo existe

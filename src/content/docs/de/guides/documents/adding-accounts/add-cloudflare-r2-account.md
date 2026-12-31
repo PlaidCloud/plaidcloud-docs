@@ -1,6 +1,6 @@
 ---
 title: Cloudflare-R2-Konto hinzufügen
-description: Fügen Sie PlaidCloud ein Cloudflare-R2-Speicherkonto hinzu, um Datendateien mit dem Objektspeicher von Cloudflare ohne Egress-Gebühren zu importieren und zu exportieren.
+description: Fügen Sie PlaidCloud ein Cloudflare-R2-Speicherkonto hinzu, um Datendateien mit dem Objektspeicher von Cloudflare ohne Egress-Gebühren zu exportieren.
 sidebar:
   order: 9
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/documents/adding-accounts/add-cloudflare-r2-account.md
@@ -37,3 +37,11 @@ Damit haben Sie nun alles, was Sie brauchen, um Ihr Cloudflare-R2-Konto zu Plaid
 10. Fügen Sie die **Access Key ID** unter Authentifizierungsdaten in das Feld Zugriffsschlüssel-ID ein
 11. Fügen Sie den **Secret Access Key** unter Authentifizierungsdaten in das Feld Geheimer Zugriffsschlüssel ein
 12. Klicken Sie auf die Schaltfläche „Speichern“, und Ihr neues Dokumentenkonto ist aktiv
+
+## Was mit dem Konto funktioniert
+
+Exportschritte können Dateien in das Konto schreiben. Folgendes funktioniert damit noch nicht:
+
+- Dateien daraus importieren
+- die meisten Excel-Exporte, weil ein Export zuerst nach einer vorhandenen Arbeitsmappe sucht, um deren andere Blätter zu behalten
+- ein CSV-Export, der an eine Datei anfügt, in mehrere Dateien aufgeteilt ist oder fehlschlagen soll, wenn die Datei vorhanden ist

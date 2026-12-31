@@ -1,6 +1,6 @@
 ---
 title: Backblaze B2 계정 추가
-description: 저렴한 클라우드 객체 스토리지를 사용해 데이터 파일을 가져오고 내보낼 수 있도록 PlaidCloud에 Backblaze B2 스토리지 계정을 추가합니다.
+description: 저렴한 클라우드 객체 스토리지를 사용해 데이터 파일을 내보낼 수 있도록 PlaidCloud에 Backblaze B2 스토리지 계정을 추가합니다.
 sidebar:
   order: 8
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/documents/adding-accounts/add-backblaze-b2-account.md
@@ -36,3 +36,11 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 10. **keyID**를 인증 자격 증명 아래의 액세스 키 ID 필드에 붙여넣습니다
 11. **applicationKey**를 인증 자격 증명 아래의 비밀 액세스 키 필드에 붙여넣습니다
 12. 저장 버튼을 선택하면 새 문서 계정이 활성화됩니다
+
+## 이 계정으로 할 수 있는 작업
+
+내보내기 단계는 이 계정에 파일을 기록할 수 있습니다. 다음은 아직 작동하지 않습니다.
+
+- 이 계정에서 파일 가져오기
+- 대부분의 Excel 내보내기(다른 시트를 유지하기 위해 먼저 기존 통합 문서를 찾기 때문)
+- 파일에 추가하거나, 여러 파일로 분할되거나, 파일이 있으면 실패하도록 설정된 CSV 내보내기

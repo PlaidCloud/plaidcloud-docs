@@ -1,6 +1,6 @@
 ---
 title: 添加 Linode Object Storage 账户
-description: 将 Linode（Akamai）Object Storage 账户添加到 PlaidCloud，以使用 Linode 的 S3 兼容云存储导入和导出数据文件。
+description: 将 Linode（Akamai）Object Storage 账户添加到 PlaidCloud，以使用 Linode 的 S3 兼容云存储导出数据文件。
 sidebar:
   order: 11
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/documents/adding-accounts/add-linode-object-storage-account.md
@@ -37,3 +37,11 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 10. 在身份验证凭据下，将 **Access Key** 粘贴到访问密钥 ID 字段
 11. 在身份验证凭据下，将 **Secret Key** 粘贴到机密访问密钥字段
 12. 选择“保存”按钮，新的文档账户即可使用
+
+## 此账户可用于哪些操作
+
+导出步骤可以将文件写入此账户。以下操作目前尚不可用：
+
+- 从此账户导入文件
+- 大多数 Excel 导出，因为导出会先查找现有工作簿，以保留其中的其他工作表
+- 追加到文件、拆分为多个文件，或设置为在文件已存在时失败的 CSV 导出

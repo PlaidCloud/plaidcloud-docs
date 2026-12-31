@@ -1,6 +1,6 @@
 ---
 title: DigitalOcean Spaces アカウントの追加
-description: DigitalOcean の S3 互換オブジェクトストレージを使ってデータファイルをインポートおよびエクスポートするために、DigitalOcean Spaces ストレージアカウントを PlaidCloud に追加します。
+description: DigitalOcean の S3 互換オブジェクトストレージを使ってデータファイルをエクスポートするために、DigitalOcean Spaces ストレージアカウントを PlaidCloud に追加します。
 sidebar:
   order: 10
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/documents/adding-accounts/add-digitalocean-spaces-account.md
@@ -36,3 +36,11 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 10. **Key** を、認証情報の下のアクセスキーIDフィールドに貼り付けます
 11. **Secret** を、認証情報の下のシークレットアクセスキーフィールドに貼り付けます
 12. 保存ボタンを選択すると、新しいドキュメントアカウントが利用可能になります
+
+## このアカウントで使えるもの
+
+エクスポートステップは、このアカウントにファイルを書き込めます。次のものはまだ使えません。
+
+- このアカウントからのファイルのインポート
+- ほとんどの Excel エクスポート（ほかのシートを残すために、最初に既存のブックを探すため）
+- ファイルに追加する、複数のファイルに分割する、またはファイルが存在する場合に失敗するように設定した CSV エクスポート

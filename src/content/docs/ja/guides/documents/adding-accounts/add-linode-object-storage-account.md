@@ -1,6 +1,6 @@
 ---
 title: Linode Object Storage アカウントの追加
-description: Linode の S3 互換クラウドストレージを使ってデータファイルをインポートおよびエクスポートするために、Linode（Akamai）Object Storage アカウントを PlaidCloud に追加します。
+description: Linode の S3 互換クラウドストレージを使ってデータファイルをエクスポートするために、Linode（Akamai）Object Storage アカウントを PlaidCloud に追加します。
 sidebar:
   order: 11
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/documents/adding-accounts/add-linode-object-storage-account.md
@@ -37,3 +37,11 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 10. **Access Key** を、認証情報の下のアクセスキーIDフィールドに貼り付けます
 11. **Secret Key** を、認証情報の下のシークレットアクセスキーフィールドに貼り付けます
 12. 保存ボタンを選択すると、新しいドキュメントアカウントが利用可能になります
+
+## このアカウントで使えるもの
+
+エクスポートステップは、このアカウントにファイルを書き込めます。次のものはまだ使えません。
+
+- このアカウントからのファイルのインポート
+- ほとんどの Excel エクスポート（ほかのシートを残すために、最初に既存のブックを探すため）
+- ファイルに追加する、複数のファイルに分割する、またはファイルが存在する場合に失敗するように設定した CSV エクスポート
