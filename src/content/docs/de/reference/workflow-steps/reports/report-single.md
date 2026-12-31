@@ -23,6 +23,8 @@ Eine Datei, die die Vorlage liest und die nicht vorhanden ist, löst eine Warnun
 
 Die Vorlage liest jede Quelle auf der Registerkarte **Quelle** und jede Konstante unter **Berichtskonstanten (feste Werte)** über ihren Namen. Neue Quellen heißen `new_source`, `new_source_2` usw.; die Vorlage kann sie unverändert lesen. Benennen Sie sie um, damit der Name ihren Inhalt beschreibt.
 
+Die Filter und Spaltenausdrücke einer Quelle können auch eine Konstante in geschweiften Klammern nennen, nach denselben Regeln wie eine Batch-Spalte. Siehe [Die Werte einer Zeile in Filtern und Ausdrücken verwenden](/de/reference/workflow-steps/reports/reports-batch/#die-werte-einer-zeile-in-filtern-und-ausdrücken-verwenden).
+
 
 ## Was beim Speichern geprüft wird
 

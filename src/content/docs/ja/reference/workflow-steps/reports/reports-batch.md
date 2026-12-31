@@ -24,6 +24,17 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 テンプレートは、**列**タブの各ソースと、**ソース**タブの**バッチレコード値データソース**マッピングの各ターゲット列を、それぞれの名前で読み取ります。定数のセクションはありません。各バッチ行が、そのレポートに対するテンプレートの値を提供します。新しいソースには `new_source`、`new_source_2` のような名前が付き、テンプレートはそのまま読み取れます。
 
 
+## フィルターと式で行の値を使用する
+
+ソースのフィルターと列の式では、`table.customer == "{customer}"`のようにバッチの列を波かっこで囲んで指定でき、各レポートが自分の行を読み取ります。使用できる値は、プレースホルダーの位置によって異なります。
+
+- **引用符の中**では、引用符やバックスラッシュを含むものも含め、任意のテキストを使用できます。値がない（NULL）場合は、`None`という語が入ります。
+- **引用符の外**では、Pythonの書き方による1つの数値（`5`。`05`や`5,000`は不可）、`True`、`False`、`None`、またはテキストと数値のリストのいずれかでなければなりません。値がない（NULL）場合は`None`が入り、空のテキストは拒否されます。日付やその他のテキストは引用符で囲んでください。
+- **名前で列を選択するには**、`table.{measure}`ではなく`get_column(table, "{measure}")`と書きます。
+
+その位置に置けない値を持つ行は、ソース、列、値を示すメッセージとともに失敗します。他の行は引き続きレンダリングされます。
+
+
 ## 保存時にチェックされる内容
 
 すべてのソース名とバッチ列名は、指定されていて、重複しておらず、テンプレートが読み取れる必要があります。ルールは [Report Singleステップ](/ja/reference/workflow-steps/reports/report-single/)と同じで、定数の代わりにバッチ列が対象になります。*Batch column name 'unit id' can't be read by the template: use letters, digits and underscores, starting with a letter or underscore.*

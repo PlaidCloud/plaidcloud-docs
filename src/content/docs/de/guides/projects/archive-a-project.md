@@ -135,6 +135,12 @@ Das Ergebnis der Wiederholung ersetzt die Liste im Fenster.
 ### In ein neues Projekt wiederherstellen
 
 
+Das neue Projekt ist privat und gehört nur Ihnen, unabhängig davon, wer das Projekt öffnen konnte, aus dem das Archiv stammt. Bevor Sie es freigeben, wie unter [Projektzugriff verwalten](/de/guides/projects/managing-projects/#projektzugriff-verwalten) beschrieben, prüfen Sie zwei Dinge:
+
+- **Datenfreigaben** werden aus dem Archiv übernommen, sodass die darin genannten Projekte auch auf die Tabellen des neuen Projekts zugreifen können. Löschen Sie unter **Zugriff & Freigabe** diejenigen, die Sie nicht möchten.
+- **Der Zeilenzugriff** wird nicht übernommen. Wenn das Projekt, aus dem das Archiv stammt, Zeilen einschränkte, richten Sie ihn zuerst wieder ein. Siehe [Zeilenzugriff verwalten](/de/administration/access/managing-security-groups-and-assignments/#zeilenzugriff-verwalten).
+
+
 Ein Projekt, das in ein neues Projekt wiederhergestellt wird, behält die Einstellungen des Archivs: Standard-Dokumentkonto, Standardspeicher für Tabellen, Tage für Time Travel und Umgebung der Datenverbindung werden alle übernommen, sodass Schritte, deren Dateiauswahl **Projektstandard** lautet, das Konto lesen, das das Quellprojekt verwendet hat, ohne dass es jemand erneut festlegen muss. Siehe [Ein Standard-Dokumentkonto festlegen](/de/guides/projects/managing-projects/#standard-dokumentenkonto-festlegen).
 
 
