@@ -39,6 +39,7 @@ Agora você tem tudo de que precisa para adicionar sua conta MinIO ao PlaidCloud
 
 As etapas de exportação podem gravar arquivos na conta. Isto ainda não funciona com ela:
 
-- importar arquivos dela
+- importar arquivos dela ou navegar por eles
 - a maioria das exportações do Excel, porque uma exportação procura primeiro uma pasta de trabalho existente para manter as outras planilhas
-- uma exportação CSV que anexa a um arquivo, é dividida em vários arquivos ou está definida para falhar quando o arquivo existe
+- uma exportação CSV que anexa a um arquivo ou é dividida em vários arquivos
+- qualquer exportação definida para falhar quando o arquivo existe

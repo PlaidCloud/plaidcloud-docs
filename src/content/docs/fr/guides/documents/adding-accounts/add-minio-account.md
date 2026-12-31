@@ -39,6 +39,7 @@ Vous disposez maintenant de tout le nécessaire pour ajouter votre compte MinIO 
 
 Les étapes d'export peuvent écrire des fichiers dans le compte. Ce qui suit ne fonctionne pas encore avec lui :
 
-- importer des fichiers depuis ce compte
+- importer des fichiers depuis ce compte ou les parcourir
 - la plupart des exports Excel, car un export recherche d'abord un classeur existant pour en conserver les autres feuilles
-- un export CSV qui ajoute à un fichier, qui est divisé en plusieurs fichiers ou qui doit échouer lorsque le fichier existe
+- un export CSV qui ajoute à un fichier ou qui est divisé en plusieurs fichiers
+- tout export qui doit échouer lorsque le fichier existe

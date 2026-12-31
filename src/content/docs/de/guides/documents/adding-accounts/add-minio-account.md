@@ -39,6 +39,7 @@ Sie haben nun alles, was Sie benötigen, um Ihr MinIO-Konto zu PlaidCloud Docume
 
 Exportschritte können Dateien in das Konto schreiben. Folgendes funktioniert damit noch nicht:
 
-- Dateien daraus importieren
+- Dateien daraus importieren oder durchsuchen
 - die meisten Excel-Exporte, weil ein Export zuerst nach einer vorhandenen Arbeitsmappe sucht, um deren andere Blätter zu behalten
-- ein CSV-Export, der an eine Datei anfügt, in mehrere Dateien aufgeteilt ist oder fehlschlagen soll, wenn die Datei vorhanden ist
+- ein CSV-Export, der an eine Datei anfügt oder in mehrere Dateien aufgeteilt ist
+- jeder Export, der fehlschlagen soll, wenn die Datei vorhanden ist

@@ -38,6 +38,7 @@ You should now have everything you need to add your MinIO account to PlaidCloud 
 
 Export steps can write files to the account. These don't work with it yet:
 
-- importing files from it
+- importing files from it, or browsing them
 - most Excel exports, because an export first looks for an existing workbook, to keep its other sheets
-- a CSV export that appends to a file, is split into several files, or is set to fail when the file exists
+- a CSV export that appends to a file or is split into several files
+- any export that is set to fail when the file exists

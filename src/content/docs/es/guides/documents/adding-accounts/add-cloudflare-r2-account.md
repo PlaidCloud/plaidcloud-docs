@@ -42,6 +42,7 @@ Ahora debería tener todo lo necesario para agregar su cuenta de Cloudflare R2 a
 
 Los pasos de exportación pueden escribir archivos en la cuenta. Todavía no funciona con ella lo siguiente:
 
-- importar archivos desde ella
+- importar archivos desde ella o explorarlos
 - la mayoría de las exportaciones de Excel, porque una exportación busca primero un libro existente para conservar sus otras hojas
-- una exportación CSV que anexa a un archivo, se divide en varios archivos o está configurada para fallar cuando el archivo existe
+- una exportación CSV que anexa a un archivo o se divide en varios archivos
+- cualquier exportación configurada para fallar cuando el archivo existe

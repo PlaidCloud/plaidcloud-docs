@@ -42,6 +42,7 @@ Neste momento, deverá ter tudo o que precisa para adicionar a sua conta Linode 
 
 Os passos de exportação podem escrever ficheiros na conta. Isto ainda não funciona com ela:
 
-- importar ficheiros dela
+- importar ficheiros dela ou navegar por eles
 - a maioria das exportações do Excel, porque uma exportação procura primeiro um livro existente para manter as outras folhas
-- uma exportação CSV que acrescenta a um ficheiro, é dividida em vários ficheiros ou está definida para falhar quando o ficheiro existe
+- uma exportação CSV que acrescenta a um ficheiro ou é dividida em vários ficheiros
+- qualquer exportação definida para falhar quando o ficheiro existe

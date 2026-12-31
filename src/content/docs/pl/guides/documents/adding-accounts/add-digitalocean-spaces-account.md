@@ -41,6 +41,7 @@ Masz teraz wszystko, czego potrzebujesz, aby dodać konto DigitalOcean Spaces do
 
 Kroki eksportu mogą zapisywać pliki na koncie. Poniższe jeszcze z nim nie działa:
 
-- importowanie z niego plików
+- importowanie z niego plików ani ich przeglądanie
 - większość eksportów Excel, ponieważ eksport najpierw szuka istniejącego skoroszytu, aby zachować jego pozostałe arkusze
-- eksport CSV, który dołącza do pliku, jest podzielony na kilka plików lub ma kończyć się niepowodzeniem, gdy plik istnieje
+- eksport CSV, który dołącza do pliku lub jest podzielony na kilka plików
+- każdy eksport, który ma kończyć się niepowodzeniem, gdy plik istnieje
