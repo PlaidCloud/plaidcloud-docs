@@ -38,7 +38,7 @@ This provides the ability to restrict specific teams to lower levels of the tree
 ## Start Path Format
 
 
-The path always begins with the bucket name followed by the sub-directories.
+On Amazon S3, Wasabi, Google Cloud Storage, and Azure Blob Storage accounts, the path begins with the bucket or container name, followed by the sub-directories. On others it begins with an address or a folder. The guide for each account, under [Adding New Document Accounts](/guides/documents/adding-accounts/), gives its format.
 
 
 

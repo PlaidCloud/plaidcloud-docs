@@ -39,7 +39,7 @@ Isso permite restringir equipes específicas a níveis mais baixos da árvore, e
 ## Formato do caminho inicial
 
 
-O caminho sempre começa com o nome do bucket, seguido dos subdiretórios.
+Em contas Amazon S3, Wasabi, Google Cloud Storage e Azure Blob Storage, o caminho começa com o nome do bucket ou do contêiner, seguido dos subdiretórios. Em outras, começa com um endereço ou uma pasta. O guia de cada conta, em [Adicionar novas contas de documentos](/pt-br/guides/documents/adding-accounts/), informa o formato.
 
 
 

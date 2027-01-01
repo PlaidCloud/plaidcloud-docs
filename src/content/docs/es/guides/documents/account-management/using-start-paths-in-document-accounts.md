@@ -39,7 +39,7 @@ Esto permite restringir a equipos específicos a los niveles inferiores del árb
 ## Formato de la ruta de inicio
 
 
-La ruta siempre comienza con el nombre del bucket seguido de los subdirectorios.
+En las cuentas de Amazon S3, Wasabi, Google Cloud Storage y Azure Blob Storage, la ruta empieza con el nombre del bucket o del contenedor, seguido de los subdirectorios. En otras empieza con una dirección o una carpeta. La guía de cada cuenta, en [Agregar nuevas cuentas de documentos](/es/guides/documents/adding-accounts/), indica su formato.
 
 
 

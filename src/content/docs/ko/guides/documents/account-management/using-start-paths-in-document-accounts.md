@@ -39,7 +39,7 @@ Team 2도 Team 1의 영역으로 이동할 수 없다는 비슷한 제한을 받
 ## 시작 경로 형식
 
 
-경로는 항상 버킷 이름으로 시작하고 그 뒤에 하위 디렉터리가 이어집니다.
+Amazon S3, Wasabi, Google Cloud Storage, Azure Blob Storage 계정에서는 경로가 버킷 또는 컨테이너 이름으로 시작하고 그 뒤에 하위 디렉터리가 이어집니다. 다른 계정에서는 주소나 폴더로 시작합니다. 형식은 [새 문서 계정 추가](/ko/guides/documents/adding-accounts/) 아래의 각 계정 가이드에 나와 있습니다.
 
 
 
