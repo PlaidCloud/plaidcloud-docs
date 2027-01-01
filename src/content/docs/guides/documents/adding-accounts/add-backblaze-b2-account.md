@@ -35,3 +35,7 @@ You should now have everything you need to add your Backblaze B2 account to Plai
 10. Paste the **keyID** into the Access Key ID field under Auth Credentials
 11. Paste the **applicationKey** into the Secret Access Key field under Auth Credentials
 12. Select the Save button and your new Document account is live
+
+## What Works With the Account
+
+Import, export, and document steps read and write the account's files. You can't upload files from your computer to it in **Browse** yet.

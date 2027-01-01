@@ -37,3 +37,7 @@ Masz teraz wszystko, czego potrzebujesz, aby dodać konto Linode Object Storage 
 10. Wklej wartość **Access Key** w polu ID klucza dostępu w sekcji Dane uwierzytelniające
 11. Wklej wartość **Secret Key** w polu Tajny klucz dostępu w sekcji Dane uwierzytelniające
 12. Wybierz przycisk Zapisz — nowe konto dokumentów jest aktywne
+
+## Co działa z kontem
+
+Kroki importu, eksportu i dokumentów odczytują i zapisują pliki konta. W widoku **Przeglądaj** nie można jeszcze przesyłać na to konto plików z komputera.

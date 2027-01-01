@@ -36,3 +36,7 @@ Damit haben Sie nun alles, was Sie brauchen, um Ihr Backblaze-B2-Konto zu PlaidC
 10. Fügen Sie die **keyID** unter Authentifizierungsdaten in das Feld Zugriffsschlüssel-ID ein
 11. Fügen Sie den **applicationKey** unter Authentifizierungsdaten in das Feld Geheimer Zugriffsschlüssel ein
 12. Klicken Sie auf die Schaltfläche „Speichern“, und Ihr neues Dokumentenkonto ist aktiv
+
+## Was mit dem Konto funktioniert
+
+Import-, Export- und Dokumentschritte lesen und schreiben die Dateien des Kontos. Dateien von Ihrem Computer können Sie unter **Durchsuchen** noch nicht in das Konto hochladen.

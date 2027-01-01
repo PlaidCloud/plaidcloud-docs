@@ -37,3 +37,7 @@ Ahora debería tener todo lo necesario para agregar su cuenta de Linode Object S
 10. Pegue la **Access Key** en el campo ID de clave de acceso, en Credenciales de autenticación
 11. Pegue la **Secret Key** en el campo Clave de acceso secreta, en Credenciales de autenticación
 12. Seleccione el botón Guardar y su nueva cuenta de documentos estará activa
+
+## Qué funciona con la cuenta
+
+Los pasos de importación, exportación y documentos leen y escriben los archivos de la cuenta. Todavía no puede cargar en ella archivos de su equipo desde **Examinar**.

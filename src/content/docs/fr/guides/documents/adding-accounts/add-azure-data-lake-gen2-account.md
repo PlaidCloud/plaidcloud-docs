@@ -32,3 +32,7 @@ Vous disposez maintenant de tout le nécessaire pour ajouter votre compte Azure 
 9. Collez le **Storage account name** dans le champ Nom du compte, sous Identifiants d'authentification
 10. Collez la **Clé** dans le champ Clé du compte, sous Identifiants d'authentification
 11. Sélectionnez le bouton Enregistrer : votre nouveau compte de documents est opérationnel
+
+## Ce qui fonctionne avec le compte
+
+Les étapes d'importation, d'exportation et de documents lisent et écrivent les fichiers du compte. Vous ne pouvez pas encore y charger des fichiers de votre ordinateur depuis **Parcourir**.

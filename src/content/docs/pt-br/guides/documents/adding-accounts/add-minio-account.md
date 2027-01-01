@@ -34,3 +34,7 @@ Agora você tem tudo de que precisa para adicionar sua conta MinIO ao PlaidCloud
 10. Cole a **Access Key** no campo ID da chave de acesso em Credenciais de autenticação
 11. Cole a **Secret Key** no campo Chave de acesso secreta em Credenciais de autenticação
 12. Selecione o botão Salvar e sua nova conta de documentos estará ativa
+
+## O que funciona com a conta
+
+As etapas de importação, exportação e documentos leem e gravam os arquivos da conta. Ainda não é possível carregar nela arquivos do seu computador em **Procurar**.

@@ -31,3 +31,7 @@ You should now have everything you need to add your Azure Data Lake Gen2 account
 9. Paste the **Storage account name** into the Account Name field under Auth Credentials
 10. Paste the **Key** into the Account Key field under Auth Credentials
 11. Select the Save button and your new Document account is live
+
+## What Works With the Account
+
+Import, export, and document steps read and write the account's files. You can't upload files from your computer to it in **Browse** yet.
