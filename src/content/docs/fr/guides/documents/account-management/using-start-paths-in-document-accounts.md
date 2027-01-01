@@ -39,7 +39,7 @@ Il est ainsi possible de limiter certaines équipes aux niveaux inférieurs de l
 ## Format du chemin de départ
 
 
-Sur les comptes Amazon S3, Wasabi, Google Cloud Storage et Azure Blob Storage, le chemin commence par le nom du bucket ou du conteneur, suivi des sous-répertoires. Sur les autres, il commence par une adresse ou un dossier. Le guide de chaque compte, sous [Ajouter de nouveaux comptes de documents](/fr/guides/documents/adding-accounts/), indique son format.
+Sur les comptes Amazon S3, Wasabi, Google Cloud Storage, Azure Blob Storage, Azure Data Lake et PlaidCloud Managed Bucket, le chemin commence par le nom du bucket, du conteneur ou du système de fichiers, suivi des sous-répertoires. Sur les comptes OneDrive, il commence par un ID de lecteur. Sur les autres, il commence par une adresse ou un dossier. Le guide de chaque compte, sous [Ajouter de nouveaux comptes de documents](/fr/guides/documents/adding-accounts/), indique son format.
 
 
 

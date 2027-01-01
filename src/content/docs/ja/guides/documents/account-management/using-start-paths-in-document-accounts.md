@@ -39,7 +39,7 @@ Team 2 にも同様の制限があり、Team 1 の領域には移動できませ
 ## 開始パスの形式
 
 
-Amazon S3、Wasabi、Google Cloud Storage、Azure Blob Storage のアカウントでは、パスはバケット名またはコンテナー名で始まり、その後にサブディレクトリが続きます。その他のアカウントでは、アドレスまたはフォルダーで始まります。形式は、[新しいドキュメントアカウントの追加](/ja/guides/documents/adding-accounts/)の下にある各アカウントのガイドに記載しています。
+Amazon S3、Wasabi、Google Cloud Storage、Azure Blob Storage、Azure Data Lake、PlaidCloud Managed Bucket のアカウントでは、パスはバケット、コンテナー、またはファイルシステムの名前で始まり、その後にサブディレクトリが続きます。OneDrive のアカウントでは、ドライブ ID で始まります。その他のアカウントでは、アドレスまたはフォルダーで始まります。形式は、[新しいドキュメントアカウントの追加](/ja/guides/documents/adding-accounts/)の下にある各アカウントのガイドに記載しています。
 
 
 
