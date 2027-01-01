@@ -1,9 +1,11 @@
 ---
 title: The Lakehouse Window
-description: Watch and profile queries, check load, browse catalogs and tables with their snapshots, copy a time-travel query, manage warehouses (workspace administrators), and manage database users and compute from the Lakehouse window.
+description: Watch and profile queries, check load, browse catalogs and tables with their snapshots, copy a time-travel query, manage warehouses and delete namespaces no project uses (workspace administrators), and manage database users and compute from the Lakehouse window.
 sidebar:
   order: 6
 ---
+
+import { Steps } from '@astrojs/starlight/components';
 
 The **Lakehouse** window shows what is running on your lakehouse and how it is set up. In the Analyze app, click **Lakehouse** to open it; it is there for members who can read the lakehouse. A rail down its left side lists its pages.
 
@@ -14,7 +16,7 @@ The **Lakehouse** window shows what is running on your lakehouse and how it is s
 | **Load** | How busy the lakehouse is. |
 | **Catalog** | The namespaces and tables of a lakehouse catalog, with each table's detail. |
 
-Under **Administration**, the rail lists **Lakehouse catalogs**, **Warehouses**, **Database users** and **Compute**. **Warehouses** shows only to workspace administrators who can also open **Lakehouse**, which needs the `analyze.lakehouse.read` scope; see [Manage Warehouses](/guides/connections/external-lakehouse/#manage-warehouses). **Database users** and **Compute** show only to members who hold the Lakehouse admin role or the Lakehouse cluster role, so without the role the page isn't listed.
+Under **Administration**, the rail lists **Lakehouse catalogs**, **Warehouses**, **Unowned namespaces**, **Database users** and **Compute**. **Warehouses** and **Unowned namespaces** show only to workspace administrators who can also open **Lakehouse**, which needs the `analyze.lakehouse.read` scope; see [Manage Warehouses](/guides/connections/external-lakehouse/#manage-warehouses) and [Unowned Namespaces](#unowned-namespaces). **Database users** and **Compute** show only to members who hold the Lakehouse admin role or the Lakehouse cluster role, so without the role the page isn't listed.
 
 ## Queries
 
@@ -75,3 +77,51 @@ In **History**, use a snapshot row's **Copy query as of this snapshot** action, 
 **Database users** lists the database users who can connect to the lakehouse and lets you add, change and remove them. **Compute** shows the health of the lakehouse compute nodes and offers **Restart compute**, a rolling restart for when queries are stuck. It replaces compute nodes one at a time, so queries running on a node being replaced fail while the other nodes keep serving new queries. A cooldown applies between restarts.
 
 ![The Compute page with each part of the cluster ready and the rolling restart card](/images/lakehouse/lakehouse-compute.png)
+
+## Unowned Namespaces
+
+A namespace holds a project's tables on the lakehouse. When no project owns a namespace any more, it keeps its storage. **Unowned namespaces** lists them, so a workspace administrator can check each one and delete it.
+
+The page covers the PlaidCloud lakehouses that have a catalog. A lakehouse you connected yourself, such as a Snowflake or Databricks warehouse, isn't checked. A namespace counts as owned when any project has it, a project in the trash included, and the namespaces PlaidCloud keeps for its own use are never listed.
+
+**Refresh** reads the list again. If PlaidCloud couldn't read a lakehouse's namespaces, a warning above the list names it, and the list is incomplete.
+
+| Column | What it shows |
+|---|---|
+| **Lakehouse** | The lakehouse that holds the namespace. |
+| **Namespace** | The namespace's name. |
+| **Status** | **No project** when no project has it, or **Migration leftover** when a [lakehouse migration](/guides/data/migrate-project-lakehouse/) copied data into it. |
+| **Project** | The project it belongs to, when PlaidCloud can tell which. |
+| **Tables** and **Size** | How many tables it holds and how much space they take, from the latest storage figures. A dash means PlaidCloud has no figures for the namespace: it holds no tables, it was made after the last nightly measure, or another lakehouse has a namespace of the same name. |
+| **Why it can't be deleted** | Empty when you can delete the namespace. |
+
+### When a Namespace Can't Be Deleted Yet
+
+A row with a reason in **Why it can't be deleted** has no delete icon, and **Delete** is greyed out in its menus. The reason is one of these:
+
+| Reason | What to do |
+|---|---|
+| A migration record says a project uses the namespace. | Leave it while the project exists; the project reads its data from it. If the project has been deleted, contact support. |
+| A migration run is active. | Stop the run first, from its progress dialog: **Abort** on a running migration, or **Cancel Scheduled Migration** on a scheduled one. Open the run from the list in **Migrate Project to Lakehouse v2…** on the **Tools** menu. A run that is switching over can't be stopped; wait for it to finish. |
+| A switch-over of the project didn't finish. | Contact support. |
+| A project's id is in the namespace's name, but the project may be bound to another lakehouse, or the project list missed it. | Check that project before you delete anything. |
+| PlaidCloud first found the namespace without an owner less than 20 hours ago. | Try again later. The wait keeps a project that is still being created from losing its namespace. |
+| The project list looks incomplete: more project-named namespaces have no owner than there are projects. | Contact support, who remove these. |
+
+### Delete a Namespace
+
+Deleting needs write access to the lakehouse, the `analyze.lakehouse.write` scope. Without it, **Delete** is greyed out and no row shows the delete icon.
+
+<Steps>
+
+1. Select the delete icon at the start of the row, or right-click the row and choose **Delete**.
+
+2. In **Delete namespace**, read the tables and size that will go, and type the namespace's name. For a migration leftover whose project still exists, the dialog also says that project's migration can no longer be resumed.
+
+3. Confirm with **Delete**.
+
+</Steps>
+
+The tables and files in the namespace are removed and can't be restored. PlaidCloud checks again when you confirm, and refuses with the reason if the namespace has since gained an owner or is no longer deletable. If the lakehouse doesn't confirm that the namespace is gone, a warning says it may still exist; refresh the list to check.
+
+PlaidCloud never deletes a namespace on this page on its own. The exception is a **Migration leftover**: when its project is deleted, including the automatic delete of a project that has been in the trash for 90 days, its tables are removed with it. The namespace is removed too, but only when nothing else is in it and it has the project's own name. See [Deleting a Project After a Migration](/guides/data/migrate-project-lakehouse/#deleting-a-project-after-a-migration).
