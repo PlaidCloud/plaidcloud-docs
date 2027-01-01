@@ -1,6 +1,6 @@
 ---
 title: Add Backblaze B2 Account
-description: Add a Backblaze B2 storage account to PlaidCloud for exporting data files using affordable cloud object storage.
+description: Add a Backblaze B2 storage account to PlaidCloud for importing and exporting data files using affordable cloud object storage.
 sidebar:
   order: 8
 ---
@@ -38,9 +38,4 @@ You should now have everything you need to add your Backblaze B2 account to Plai
 
 ## What Works With the Account
 
-Export steps can write files to the account. These don't work with it yet:
-
-- importing files from it, or browsing them
-- most Excel exports, because an export first looks for an existing workbook, to keep its other sheets
-- a CSV export that appends to a file or is split into several files
-- any export that is set to fail when the file exists
+Import, export, and document steps read and write the account's files. You can't upload files from your computer to it in **Browse** yet.

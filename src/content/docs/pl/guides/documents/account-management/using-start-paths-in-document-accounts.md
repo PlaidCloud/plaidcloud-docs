@@ -39,7 +39,7 @@ Pozwala to ograniczyć określone zespoły do niższych poziomów drzewa, a jedn
 ## Format ścieżki początkowej
 
 
-Ścieżka zawsze zaczyna się od nazwy zasobnika, po której następują podkatalogi.
+Na kontach Amazon S3, Wasabi, Google Cloud Storage, Azure Blob Storage, Azure Data Lake i PlaidCloud Managed Bucket ścieżka zaczyna się od nazwy zasobnika, kontenera lub systemu plików, po której następują podkatalogi. Na kontach OneDrive zaczyna się od identyfikatora dysku. Na innych zaczyna się od adresu lub folderu. Przewodnik dla każdego konta, w sekcji [Dodawanie nowych kont dokumentów](/pl/guides/documents/adding-accounts/), podaje jej format.
 
 
 

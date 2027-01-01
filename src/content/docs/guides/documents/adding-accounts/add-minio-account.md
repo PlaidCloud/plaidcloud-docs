@@ -1,6 +1,6 @@
 ---
 title: Add MinIO Account
-description: Add a MinIO storage account to PlaidCloud for exporting data files using self-hosted S3-compatible object storage.
+description: Add a MinIO storage account to PlaidCloud for importing and exporting data files using self-hosted S3-compatible object storage.
 sidebar:
   order: 7
 ---
@@ -36,9 +36,4 @@ You should now have everything you need to add your MinIO account to PlaidCloud 
 
 ## What Works With the Account
 
-Export steps can write files to the account. These don't work with it yet:
-
-- importing files from it, or browsing them
-- most Excel exports, because an export first looks for an existing workbook, to keep its other sheets
-- a CSV export that appends to a file or is split into several files
-- any export that is set to fail when the file exists
+Import, export, and document steps read and write the account's files. You can't upload files from your computer to it in **Browse** yet.

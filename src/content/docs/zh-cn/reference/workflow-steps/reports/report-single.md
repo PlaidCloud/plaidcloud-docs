@@ -23,6 +23,8 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 模板通过名称读取**源**选项卡上的每个源，以及**报表常量（固定值）** 下的每个常量。新源会命名为 `new_source`、`new_source_2` 等，模板可以直接读取这些名称；请将其重命名为能说明其内容的名称。
 
+数据源的筛选器和列表达式也可以用花括号指明常量，规则与批处理列相同。请参阅[在筛选器和表达式中使用行的值](/zh-cn/reference/workflow-steps/reports/reports-batch/#在筛选器和表达式中使用行的值)。
+
 
 ## 保存时的检查
 

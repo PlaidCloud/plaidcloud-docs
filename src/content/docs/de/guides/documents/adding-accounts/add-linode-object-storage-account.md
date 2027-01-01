@@ -1,6 +1,6 @@
 ---
 title: Linode-Object-Storage-Konto hinzufügen
-description: Fügen Sie PlaidCloud ein Linode-(Akamai-)Object-Storage-Konto hinzu, um Datendateien mit dem S3-kompatiblen Cloud-Speicher von Linode zu exportieren.
+description: Fügen Sie PlaidCloud ein Linode-(Akamai-)Object-Storage-Konto hinzu, um Datendateien mit dem S3-kompatiblen Cloud-Speicher von Linode zu importieren und zu exportieren.
 sidebar:
   order: 11
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/documents/adding-accounts/add-linode-object-storage-account.md
@@ -40,9 +40,4 @@ Damit haben Sie nun alles, was Sie brauchen, um Ihr Linode-Object-Storage-Konto 
 
 ## Was mit dem Konto funktioniert
 
-Exportschritte können Dateien in das Konto schreiben. Folgendes funktioniert damit noch nicht:
-
-- Dateien daraus importieren oder durchsuchen
-- die meisten Excel-Exporte, weil ein Export zuerst nach einer vorhandenen Arbeitsmappe sucht, um deren andere Blätter zu behalten
-- ein CSV-Export, der an eine Datei anfügt oder in mehrere Dateien aufgeteilt ist
-- jeder Export, der fehlschlagen soll, wenn die Datei vorhanden ist
+Import-, Export- und Dokumentschritte lesen und schreiben die Dateien des Kontos. Dateien von Ihrem Computer können Sie unter **Durchsuchen** noch nicht in das Konto hochladen.

@@ -24,6 +24,17 @@ Un fichier que le modèle lit et qui est introuvable donne un avertissement, et 
 Le modèle lit chaque source de l'onglet **Colonnes**, et chaque colonne cible du mappage **Source de données des valeurs d'enregistrement du lot** de l'onglet **Source**, par son nom. Il n'y a pas de section de constantes : chaque ligne du lot fournit au modèle les valeurs de son rapport. Les nouvelles sources se nomment `new_source`, `new_source_2`, etc., et le modèle peut les lire telles quelles.
 
 
+## Utiliser les valeurs d'une ligne dans les filtres et les expressions
+
+Les filtres et les expressions de colonne d'une source peuvent nommer une colonne du lot entre accolades, afin que chaque rapport lise ses propres lignes, comme dans `table.customer == "{customer}"`. Ce que peut être une valeur dépend de l'endroit où se trouve son espace réservé :
+
+- **Entre guillemets**, elle peut être n'importe quel texte, y compris avec des guillemets et des barres obliques inverses. Une valeur manquante (NULL) est placée sous la forme du mot `None`.
+- **Hors des guillemets**, elle doit être un seul nombre tel que Python l'écrit (`5`, et non `05` ou `5,000`), `True`, `False`, `None` ou une liste de textes et de nombres. Une valeur manquante (NULL) est placée sous la forme `None`, et un texte vide est refusé. Mettez une date ou tout autre texte entre guillemets.
+- **Pour choisir une colonne par son nom**, écrivez `get_column(table, "{measure}")`, et non `table.{measure}`.
+
+Une ligne dont une valeur ne peut pas se trouver à cet endroit échoue avec un message qui nomme la source, la colonne et la valeur. Les autres lignes sont tout de même générées.
+
+
 ## Contrôles effectués à l'enregistrement
 
 Le nom de chaque source et de chaque colonne du lot doit être renseigné, unique et lisible par le modèle, selon les mêmes règles que pour [Report Single](/fr/reference/workflow-steps/reports/report-single/) (étape), les colonnes du lot remplaçant les constantes : *Batch column name 'unit id' can't be read by the template: use letters, digits and underscores, starting with a letter or underscore.*

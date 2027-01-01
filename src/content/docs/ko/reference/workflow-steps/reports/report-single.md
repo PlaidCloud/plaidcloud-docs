@@ -23,6 +23,8 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 템플릿은 **소스** 탭의 각 소스와 **보고서 상수(고정 값)** 아래의 각 상수를 이름으로 읽습니다. 새 소스의 이름은 `new_source`, `new_source_2` 등으로 지정되며 템플릿이 그대로 읽을 수 있습니다. 담고 있는 내용을 알 수 있도록 이름을 바꾸십시오.
 
+소스의 필터와 열 식에서는 배치 열과 같은 규칙으로 상수도 중괄호로 묶어 지정할 수 있습니다. [필터와 식에서 행의 값 사용하기](/ko/reference/workflow-steps/reports/reports-batch/#필터와-식에서-행의-값-사용하기)를 참조하십시오.
+
 
 ## 저장할 때 검사하는 항목
 

@@ -32,3 +32,7 @@ Neste momento, deverá ter tudo o que precisa para adicionar a sua conta Azure D
 9. Cole o **Storage account name** no campo Nome da conta, em Credenciais de autenticação
 10. Cole a **Key** no campo Chave da conta, em Credenciais de autenticação
 11. Selecione o botão Guardar e a sua nova conta de documentos fica ativa
+
+## O que funciona com a conta
+
+Os passos de importação, exportação e documentos leem e escrevem os ficheiros da conta. Ainda não é possível carregar para ela ficheiros do seu computador em **Procurar**.

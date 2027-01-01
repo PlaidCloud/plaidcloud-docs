@@ -1,6 +1,6 @@
 ---
 title: Dodawanie konta Backblaze B2
-description: Dodaj konto magazynu Backblaze B2 do PlaidCloud, aby eksportować pliki danych przy użyciu niedrogiego magazynu obiektów w chmurze.
+description: Dodaj konto magazynu Backblaze B2 do PlaidCloud, aby importować i eksportować pliki danych przy użyciu niedrogiego magazynu obiektów w chmurze.
 sidebar:
   order: 8
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/documents/adding-accounts/add-backblaze-b2-account.md
@@ -37,11 +37,6 @@ Masz teraz wszystko, czego potrzebujesz, aby dodać konto Backblaze B2 do moduł
 11. Wklej wartość **applicationKey** w polu Tajny klucz dostępu w sekcji Dane uwierzytelniające
 12. Wybierz przycisk Zapisz — nowe konto dokumentów jest aktywne
 
-## Co działa z tym kontem
+## Co działa z kontem
 
-Kroki eksportu mogą zapisywać pliki na koncie. Poniższe jeszcze z nim nie działa:
-
-- importowanie z niego plików ani ich przeglądanie
-- większość eksportów Excel, ponieważ eksport najpierw szuka istniejącego skoroszytu, aby zachować jego pozostałe arkusze
-- eksport CSV, który dołącza do pliku lub jest podzielony na kilka plików
-- każdy eksport, który ma kończyć się niepowodzeniem, gdy plik istnieje
+Kroki importu, eksportu i dokumentów odczytują i zapisują pliki konta. W widoku **Przeglądaj** nie można jeszcze przesyłać na to konto plików z komputera.

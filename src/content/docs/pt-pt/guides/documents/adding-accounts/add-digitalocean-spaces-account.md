@@ -1,6 +1,6 @@
 ---
 title: Adicionar uma conta DigitalOcean Spaces
-description: Adicione uma conta de armazenamento DigitalOcean Spaces ao PlaidCloud para exportar ficheiros de dados através do armazenamento de objetos compatível com S3 da DigitalOcean.
+description: Adicione uma conta de armazenamento DigitalOcean Spaces ao PlaidCloud para importar e exportar ficheiros de dados através do armazenamento de objetos compatível com S3 da DigitalOcean.
 sidebar:
   order: 10
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/documents/adding-accounts/add-digitalocean-spaces-account.md
@@ -39,9 +39,4 @@ Neste momento, deverá ter tudo o que precisa para adicionar a sua conta Digital
 
 ## O que funciona com a conta
 
-Os passos de exportação podem escrever ficheiros na conta. Isto ainda não funciona com ela:
-
-- importar ficheiros dela ou navegar por eles
-- a maioria das exportações do Excel, porque uma exportação procura primeiro um livro existente para manter as outras folhas
-- uma exportação CSV que acrescenta a um ficheiro ou é dividida em vários ficheiros
-- qualquer exportação definida para falhar quando o ficheiro existe
+Os passos de importação, exportação e documentos leem e escrevem os ficheiros da conta. Ainda não é possível carregar para ela ficheiros do seu computador em **Procurar**.

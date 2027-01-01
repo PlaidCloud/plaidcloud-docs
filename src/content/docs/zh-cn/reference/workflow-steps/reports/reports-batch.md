@@ -24,6 +24,17 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 模板通过名称读取**列**选项卡上的每个源，以及**源**选项卡上**批处理记录值数据源**映射中的每个目标列。没有常量部分：每个批处理行为其报表提供模板所需的值。新源会命名为 `new_source`、`new_source_2` 等，模板可以直接读取这些名称。
 
 
+## 在筛选器和表达式中使用行的值
+
+数据源的筛选器和列表达式可以用花括号指明批处理列，使每份报表读取自己的行，例如 `table.customer == "{customer}"`。值可以是什么取决于其占位符所在的位置：
+
+- **在引号内**，可以是任意文本，包括含有引号和反斜杠的文本。缺失的值（NULL）会以单词 `None` 的形式放入。
+- **在引号外**，必须是按 Python 写法书写的单个数字（`5`，而不是 `05` 或 `5,000`）、`True`、`False`、`None`，或由文本和数字组成的列表。缺失的值（NULL）会以 `None` 的形式放入，空文本会被拒绝。请将日期或任何其他文本放在引号内。
+- **要按名称选择列**，请写 `get_column(table, "{measure}")`，而不是 `table.{measure}`。
+
+如果某行的值不能放在其所在位置，该行会失败，并显示指明数据源、列和值的消息。其他行仍会照常渲染。
+
+
 ## 保存时的检查
 
 每个源名称和批处理列名称必须已填写、唯一，并且模板可读取，规则与 [Report Single 步骤](/zh-cn/reference/workflow-steps/reports/report-single/)相同，只是用批处理列代替常量：*Batch column name 'unit id' can't be read by the template: use letters, digits and underscores, starting with a letter or underscore.*

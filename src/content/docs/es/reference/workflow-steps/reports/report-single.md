@@ -23,6 +23,8 @@ Un archivo que la plantilla lee y que no existe es una advertencia, no un error:
 
 La plantilla lee cada origen de la pestaña **Origen**, y cada constante de **Constantes del informe (valores fijos)**, por su nombre. Los orígenes nuevos se llaman `new_source`, `new_source_2` y así sucesivamente, y la plantilla puede leerlos tal cual; cámbieles el nombre para indicar qué contienen.
 
+Los filtros y las expresiones de columna de un origen también pueden nombrar una constante entre llaves, con las mismas reglas que una columna del lote. Consulte [Uso de los valores de una fila en filtros y expresiones](/es/reference/workflow-steps/reports/reports-batch/#uso-de-los-valores-de-una-fila-en-filtros-y-expresiones).
+
 
 ## Qué se comprueba al guardar
 

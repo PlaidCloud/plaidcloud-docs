@@ -1,6 +1,6 @@
 ---
 title: Cloudflare R2 アカウントの追加
-description: Cloudflare のエグレス料金ゼロのオブジェクトストレージを使ってデータファイルをエクスポートするために、Cloudflare R2 ストレージアカウントを PlaidCloud に追加します。
+description: Cloudflare のエグレス料金ゼロのオブジェクトストレージを使ってデータファイルをインポートおよびエクスポートするために、Cloudflare R2 ストレージアカウントを PlaidCloud に追加します。
 sidebar:
   order: 9
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/documents/adding-accounts/add-cloudflare-r2-account.md
@@ -38,11 +38,6 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 11. **シークレットアクセスキー**を、認証情報の下のシークレットアクセスキーフィールドに貼り付けます
 12. 保存ボタンを選択すると、新しいドキュメントアカウントが利用可能になります
 
-## このアカウントで使えるもの
+## このアカウントでできること
 
-エクスポートステップは、このアカウントにファイルを書き込めます。次のものはまだ使えません。
-
-- このアカウントからのファイルのインポートと、ファイルの参照
-- ほとんどの Excel エクスポート（ほかのシートを残すために、最初に既存のブックを探すため）
-- ファイルに追加する、または複数のファイルに分割する CSV エクスポート
-- ファイルが存在する場合に失敗するように設定したすべてのエクスポート
+インポート、エクスポート、ドキュメントの各ステップで、アカウントのファイルを読み書きできます。お使いのコンピューターのファイルを**参照**からこのアカウントにアップロードすることは、まだできません。

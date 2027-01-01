@@ -1,6 +1,6 @@
 ---
 title: Add Linode Object Storage Account
-description: Add a Linode (Akamai) Object Storage account to PlaidCloud for exporting data files using Linode's S3-compatible cloud storage.
+description: Add a Linode (Akamai) Object Storage account to PlaidCloud for importing and exporting data files using Linode's S3-compatible cloud storage.
 sidebar:
   order: 11
 ---
@@ -39,9 +39,4 @@ You should now have everything you need to add your Linode Object Storage accoun
 
 ## What Works With the Account
 
-Export steps can write files to the account. These don't work with it yet:
-
-- importing files from it, or browsing them
-- most Excel exports, because an export first looks for an existing workbook, to keep its other sheets
-- a CSV export that appends to a file or is split into several files
-- any export that is set to fail when the file exists
+Import, export, and document steps read and write the account's files. You can't upload files from your computer to it in **Browse** yet.

@@ -24,6 +24,17 @@ Un archivo que la plantilla lee y que no existe es una advertencia, no un error:
 La plantilla lee cada origen de la pestaña **Columnas**, y cada columna de destino de la asignación de **Origen de datos de valores de registro por lotes** de la pestaña **Origen**, por su nombre. No hay sección de constantes: cada fila del lote aporta a la plantilla los valores de su informe. Los orígenes nuevos se llaman `new_source`, `new_source_2` y así sucesivamente, y la plantilla puede leerlos tal cual.
 
 
+## Uso de los valores de una fila en filtros y expresiones
+
+Los filtros y las expresiones de columna de un origen pueden nombrar una columna del lote entre llaves, para que cada informe lea sus propias filas, como en `table.customer == "{customer}"`. Lo que puede ser un valor depende de dónde está su marcador:
+
+- **Entre comillas**, puede ser cualquier texto, también con comillas y barras invertidas. Un valor ausente (NULL) se pone como la palabra `None`.
+- **Fuera de las comillas**, debe ser un solo número tal como lo escribe Python (`5`, no `05` ni `5,000`), `True`, `False`, `None` o una lista de textos y números. Un valor ausente (NULL) se pone como `None`, y un texto vacío se rechaza. Ponga entre comillas una fecha o cualquier otro texto.
+- **Para elegir una columna por su nombre**, escriba `get_column(table, "{measure}")`, no `table.{measure}`.
+
+Una fila con un valor que no puede estar donde está falla con un mensaje que nombra el origen, la columna y el valor. Las demás filas se generan igualmente.
+
+
 ## Qué se comprueba al guardar
 
 Cada nombre de origen y de columna del lote debe estar indicado, ser propio y ser legible por la plantilla, con las mismas reglas que [Report Single](/es/reference/workflow-steps/reports/report-single/), con columnas de lote en lugar de constantes: *Batch column name 'unit id' can't be read by the template: use letters, digits and underscores, starting with a letter or underscore.*

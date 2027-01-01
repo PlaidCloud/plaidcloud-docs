@@ -1,6 +1,6 @@
 ---
 title: Ajouter un compte DigitalOcean Spaces
-description: Ajoutez un compte de stockage DigitalOcean Spaces à PlaidCloud pour exporter des fichiers de données à l'aide du stockage d'objets compatible S3 de DigitalOcean.
+description: Ajoutez un compte de stockage DigitalOcean Spaces à PlaidCloud pour importer et exporter des fichiers de données à l'aide du stockage d'objets compatible S3 de DigitalOcean.
 sidebar:
   order: 10
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/documents/adding-accounts/add-digitalocean-spaces-account.md
@@ -39,9 +39,4 @@ Vous disposez maintenant de tout le nécessaire pour ajouter votre compte Digita
 
 ## Ce qui fonctionne avec le compte
 
-Les étapes d'export peuvent écrire des fichiers dans le compte. Ce qui suit ne fonctionne pas encore avec lui :
-
-- importer des fichiers depuis ce compte ou les parcourir
-- la plupart des exports Excel, car un export recherche d'abord un classeur existant pour en conserver les autres feuilles
-- un export CSV qui ajoute à un fichier ou qui est divisé en plusieurs fichiers
-- tout export qui doit échouer lorsque le fichier existe
+Les étapes d'importation, d'exportation et de documents lisent et écrivent les fichiers du compte. Vous ne pouvez pas encore y charger des fichiers de votre ordinateur depuis **Parcourir**.

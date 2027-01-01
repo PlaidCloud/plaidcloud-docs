@@ -39,7 +39,7 @@ Team 2 也有类似的限制，无法导航到 Team 1 的区域。
 ## 起始路径格式
 
 
-路径始终以存储桶名称开头，后跟子目录。
+在 Amazon S3、Wasabi、Google Cloud Storage、Azure Blob Storage、Azure Data Lake 和 PlaidCloud Managed Bucket 账户上，路径以存储桶、容器或文件系统的名称开头，后跟子目录。在 OneDrive 账户上，路径以驱动器 ID 开头。在其他账户上，路径以地址或文件夹开头。[添加新的文档账户](/zh-cn/guides/documents/adding-accounts/)下每种账户的指南说明了其格式。
 
 
 

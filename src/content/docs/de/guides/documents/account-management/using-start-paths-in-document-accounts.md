@@ -39,7 +39,7 @@ So lassen sich bestimmte Teams auf tiefere Ebenen des Baums beschränken, währe
 ## Format des Startpfads
 
 
-Der Pfad beginnt immer mit dem Bucket-Namen, gefolgt von den Unterverzeichnissen.
+Bei Konten von Amazon S3, Wasabi, Google Cloud Storage, Azure Blob Storage, Azure Data Lake und PlaidCloud Managed Bucket beginnt der Pfad mit dem Namen des Buckets, Containers oder Dateisystems, gefolgt von den Unterverzeichnissen. Bei OneDrive-Konten beginnt er mit einer Laufwerks-ID. Bei anderen beginnt er mit einer Adresse oder einem Ordner. Die Anleitung zu jedem Konto unter [Neue Dokumentenkonten hinzufügen](/de/guides/documents/adding-accounts/) nennt das Format.
 
 
 

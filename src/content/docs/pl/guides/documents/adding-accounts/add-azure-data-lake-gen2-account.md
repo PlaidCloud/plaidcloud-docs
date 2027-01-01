@@ -32,3 +32,7 @@ Masz teraz wszystko, czego potrzebujesz, aby dodać konto Azure Data Lake Gen2 d
 9. Wklej wartość **Storage account name** w polu Nazwa konta w sekcji Dane uwierzytelniające
 10. Wklej wartość **Key** w polu Klucz konta w sekcji Dane uwierzytelniające
 11. Wybierz przycisk Zapisz — nowe konto dokumentów jest aktywne
+
+## Co działa z kontem
+
+Kroki importu, eksportu i dokumentów odczytują i zapisują pliki konta. W widoku **Przeglądaj** nie można jeszcze przesyłać na to konto plików z komputera.

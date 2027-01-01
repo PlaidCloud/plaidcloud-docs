@@ -1,6 +1,6 @@
 ---
 title: 添加 DigitalOcean Spaces 账户
-description: 将 DigitalOcean Spaces 存储账户添加到 PlaidCloud，以便使用 DigitalOcean 的 S3 兼容对象存储导出数据文件。
+description: 将 DigitalOcean Spaces 存储账户添加到 PlaidCloud，以便使用 DigitalOcean 的 S3 兼容对象存储导入和导出数据文件。
 sidebar:
   order: 10
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/documents/adding-accounts/add-digitalocean-spaces-account.md
@@ -37,11 +37,6 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 11. 将 **Secret** 粘贴到“身份验证凭据”下的“机密访问密钥”字段中
 12. 选择“保存”按钮，新的文档账户即可投入使用
 
-## 此账户可用于哪些操作
+## 该账户支持的操作
 
-导出步骤可以将文件写入此账户。以下操作目前尚不可用：
-
-- 从此账户导入文件或浏览文件
-- 大多数 Excel 导出，因为导出会先查找现有工作簿，以保留其中的其他工作表
-- 追加到文件或拆分为多个文件的 CSV 导出
-- 设置为在文件已存在时失败的任何导出
+导入、导出和文档步骤可以读取和写入该账户中的文件。目前还不能在**浏览**中将计算机上的文件上传到该账户。

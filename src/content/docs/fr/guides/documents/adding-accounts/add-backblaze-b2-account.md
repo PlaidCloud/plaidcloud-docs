@@ -1,6 +1,6 @@
 ---
 title: Ajouter un compte Backblaze B2
-description: Ajoutez un compte de stockage Backblaze B2 à PlaidCloud pour exporter des fichiers de données à l'aide d'un stockage d'objets cloud économique.
+description: Ajoutez un compte de stockage Backblaze B2 à PlaidCloud pour importer et exporter des fichiers de données à l'aide d'un stockage d'objets cloud économique.
 sidebar:
   order: 8
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/documents/adding-accounts/add-backblaze-b2-account.md
@@ -39,9 +39,4 @@ Vous disposez maintenant de tout le nécessaire pour ajouter votre compte Backbl
 
 ## Ce qui fonctionne avec le compte
 
-Les étapes d'export peuvent écrire des fichiers dans le compte. Ce qui suit ne fonctionne pas encore avec lui :
-
-- importer des fichiers depuis ce compte ou les parcourir
-- la plupart des exports Excel, car un export recherche d'abord un classeur existant pour en conserver les autres feuilles
-- un export CSV qui ajoute à un fichier ou qui est divisé en plusieurs fichiers
-- tout export qui doit échouer lorsque le fichier existe
+Les étapes d'importation, d'exportation et de documents lisent et écrivent les fichiers du compte. Vous ne pouvez pas encore y charger des fichiers de votre ordinateur depuis **Parcourir**.

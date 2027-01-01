@@ -1,6 +1,6 @@
 ---
 title: MinIOアカウントの追加
-description: セルフホストのS3互換オブジェクトストレージを使用して、データファイルのエクスポートを行うために、MinIOストレージアカウントをPlaidCloudに追加します。
+description: セルフホストのS3互換オブジェクトストレージを使用して、データファイルのインポートとエクスポートを行うために、MinIOストレージアカウントをPlaidCloudに追加します。
 sidebar:
   order: 7
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/documents/adding-accounts/add-minio-account.md
@@ -35,11 +35,6 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 11. **Secret Key** を、認証情報の下にあるシークレットアクセスキーフィールドに貼り付けます
 12. 保存ボタンを選択すると、新しいドキュメントアカウントが有効になります
 
-## このアカウントで使えるもの
+## このアカウントでできること
 
-エクスポートステップは、このアカウントにファイルを書き込めます。次のものはまだ使えません。
-
-- このアカウントからのファイルのインポートと、ファイルの参照
-- ほとんどの Excel エクスポート（ほかのシートを残すために、最初に既存のブックを探すため）
-- ファイルに追加する、または複数のファイルに分割する CSV エクスポート
-- ファイルが存在する場合に失敗するように設定したすべてのエクスポート
+インポート、エクスポート、ドキュメントの各ステップで、アカウントのファイルを読み書きできます。お使いのコンピューターのファイルを**参照**からこのアカウントにアップロードすることは、まだできません。

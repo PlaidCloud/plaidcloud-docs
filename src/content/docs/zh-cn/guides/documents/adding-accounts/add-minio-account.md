@@ -1,6 +1,6 @@
 ---
 title: 添加 MinIO 账户
-description: 将 MinIO 存储账户添加到 PlaidCloud，以使用自托管的 S3 兼容对象存储导出数据文件。
+description: 将 MinIO 存储账户添加到 PlaidCloud，以使用自托管的 S3 兼容对象存储导入和导出数据文件。
 sidebar:
   order: 7
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/documents/adding-accounts/add-minio-account.md
@@ -35,11 +35,6 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 11. 在身份验证凭据下，将 **Secret Key** 粘贴到机密访问密钥字段
 12. 选择“保存”按钮，新的文档账户即可使用
 
-## 此账户可用于哪些操作
+## 该账户支持的操作
 
-导出步骤可以将文件写入此账户。以下操作目前尚不可用：
-
-- 从此账户导入文件或浏览文件
-- 大多数 Excel 导出，因为导出会先查找现有工作簿，以保留其中的其他工作表
-- 追加到文件或拆分为多个文件的 CSV 导出
-- 设置为在文件已存在时失败的任何导出
+导入、导出和文档步骤可以读取和写入该账户中的文件。目前还不能在**浏览**中将计算机上的文件上传到该账户。
