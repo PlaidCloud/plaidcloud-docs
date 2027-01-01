@@ -46,7 +46,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 
 
-接着，从**工作流**下拉菜单中选择要运行的具体工作流。
+接着，从**模型**下拉菜单中选择要运行的具体工作流。
 
 ## 迭代失败时
 

@@ -10,7 +10,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 Uruchamia inny przepływ pracy w ramach wykonywania bieżącego przepływu pracy. Użyj tego kroku do łączenia przepływów pracy w łańcuch, gdy jeden proces logicznie zależy od innego — na przykład przepływ pracy „zamknięcie miesiąca” wywołuje przepływ pracy „załaduj dane rzeczywiste”, następnie przepływ pracy „uruchom alokacje”, a potem przepływ pracy „opublikuj pulpity”.
 
-Wywołany przepływ pracy może znajdować się w tym samym projekcie lub w innym. Krok czeka na zakończenie wywołanego przepływu pracy, zanim wywołujący przepływ pracy będzie kontynuowany.
+Wywołany przepływ pracy może znajdować się w tym samym projekcie lub w innym. Krok czeka na zakończenie wywołanego przepływu pracy, więc kolejne kroki uruchamiają się dopiero po jego zakończeniu.
 
 Wywołany przepływ pracy może używać wartości, z którymi rozpoczęto uruchomienie wywołującego, takich jak odpowiedzi podane w App Runner, dla każdej zmiennej, której nie definiuje ani on sam, ani jego projekt. Pierwszeństwo mają jego własne zmienne przepływu pracy i projektu.
 
@@ -25,11 +25,13 @@ Najpierw wybierz projekt zawierający przepływ pracy, który ma zostać uruchom
 
 Następnie wybierz przepływ pracy do uruchomienia z menu rozwijanego **Model**.
 
+
+
 ## Zwracane zmienne
 
 **Zwracane zmienne** przekazują zmienne wywoływanego przepływu pracy z powrotem do wywołującego przepływu pracy, dla kroków po tym kroku. Dodaj wiersz w **Zmienne** dla każdej z nich: zmienną wywoływanego przepływu pracy w polu **Zmienna**, a zmienną wywołującego przepływu pracy w polu **Do zmiennej**. Pozostaw **Do zmiennej** puste, aby użyć tej samej nazwy.
 
-Wartością jest ta, którą zmienna ma w chwili zakończenia wywoływanego przepływu pracy. Jest ustawiana, gdy ten przepływ pracy kończy się wynikiem done lub ostrzeżeniem; przepływ pracy, który kończy się niepowodzeniem lub zostaje zatrzymany, niczego nie zwraca. Zmienna wywołującego przepływu pracy jest ustawiana tak, jak ustawiłby ją tam krok Variable, a w wywołaniu [makra](/pl/guides/workflows/create-a-macro/) jest ustawiana tylko dla tego uruchomienia.
+Wartością jest ta, którą zmienna ma w chwili zakończenia wywoływanego przepływu pracy. Jest ustawiana, gdy ten przepływ pracy kończy się wynikiem done lub ostrzeżeniem; przepływ pracy, który kończy się niepowodzeniem lub zostaje zatrzymany, niczego nie zwraca. Zmienna wywołującego przepływu pracy jest ustawiana tak, jak ustawiłby ją tam krok [Set Workflow Variable](/pl/reference/workflow-steps/workflow-control/set-workflow-variable/), a w wywołaniu [makra](/pl/guides/workflows/create-a-macro/) jest ustawiana tylko dla tego uruchomienia.
 
 - **Zmienna**, której wywoływany przepływ pracy nie definiuje, jest pomijana, a krok wyświetla ostrzeżenie.
 - Zapisana zmienna nie jest nadpisywana pustą wartością: gdy zmienna wywoływanego przepływu pracy jej nie ma, zmienna wywołującego przepływu pracy pozostaje taka, jaka była, a krok wyświetla ostrzeżenie.

@@ -46,7 +46,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 
 
-다음으로 **워크플로** 드롭다운 메뉴에서 실행할 워크플로를 선택합니다.
+다음으로 **모델** 드롭다운 메뉴에서 실행할 워크플로를 선택합니다.
 
 ## 반복이 실패하는 경우
 

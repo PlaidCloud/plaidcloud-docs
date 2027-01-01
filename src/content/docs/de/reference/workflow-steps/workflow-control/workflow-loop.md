@@ -46,7 +46,7 @@ Wählen Sie zunächst im Dropdown-Menü **Projekt** das Projekt aus, das den Wor
 
 
 
-Wählen Sie anschließend im Dropdown-Menü **Workflow** den Workflow aus, der ausgeführt werden soll.
+Wählen Sie anschließend im Dropdown-Menü **Modell** den Workflow aus, der ausgeführt werden soll.
 
 ## Wenn eine Iteration fehlschlägt
 

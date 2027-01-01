@@ -45,7 +45,7 @@ First, select the Project which contains the workflow that will be run on each l
 
 
 
-Next, select the particular workflow for running from the **Workflow** dropdown menu.
+Next, select the particular workflow for running from the **Model** dropdown menu.
 
 ## If an Iteration Fails
 

@@ -46,7 +46,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 
 
-次に、**ワークフロー**ドロップダウンメニューから、実行する特定のワークフローを選択します。
+次に、**モデル**ドロップダウンメニューから、実行する特定のワークフローを選択します。
 
 ## 反復が失敗した場合
 

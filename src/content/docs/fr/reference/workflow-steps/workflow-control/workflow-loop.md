@@ -46,7 +46,7 @@ Sélectionnez d'abord le projet qui contient le workflow qui sera exécuté à c
 
 
 
-Sélectionnez ensuite le workflow à exécuter dans la liste déroulante **Workflow**.
+Sélectionnez ensuite le workflow à exécuter dans la liste déroulante **Modèle**.
 
 ## Si une itération échoue
 

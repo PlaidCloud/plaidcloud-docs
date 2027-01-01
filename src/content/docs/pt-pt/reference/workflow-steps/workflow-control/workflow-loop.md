@@ -46,7 +46,7 @@ Em primeiro lugar, selecione o projeto que contém o fluxo de trabalho que será
 
 
 
-Em seguida, selecione o fluxo de trabalho a executar no menu pendente **Fluxo de trabalho**.
+Em seguida, selecione o fluxo de trabalho a executar no menu pendente **Modelo**.
 
 ## Se uma iteração falhar
 

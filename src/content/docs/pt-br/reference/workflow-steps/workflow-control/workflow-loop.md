@@ -46,7 +46,7 @@ Primeiro, selecione o projeto que contém o fluxo de trabalho que será executad
 
 
 
-Em seguida, selecione o fluxo de trabalho específico a executar no menu suspenso **Fluxo de trabalho**.
+Em seguida, selecione o fluxo de trabalho específico a executar no menu suspenso **Modelo**.
 
 ## Se uma iteração falhar
 

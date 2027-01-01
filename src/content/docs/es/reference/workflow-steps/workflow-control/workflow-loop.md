@@ -46,7 +46,7 @@ Primero, seleccione el proyecto que contiene el flujo de trabajo que se ejecutar
 
 
 
-A continuación, seleccione el flujo de trabajo concreto que se ejecutará en el menú desplegable **Flujo de trabajo**.
+A continuación, seleccione el flujo de trabajo concreto que se ejecutará en el menú desplegable **Modelo**.
 
 ## Si falla una iteración
 

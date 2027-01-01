@@ -46,7 +46,7 @@ Najpierw wybierz projekt zawierający przepływ pracy, który zostanie uruchomio
 
 
 
-Następnie wybierz konkretny przepływ pracy do uruchomienia z menu rozwijanego **Przepływ pracy**.
+Następnie wybierz konkretny przepływ pracy do uruchomienia z menu rozwijanego **Model**.
 
 ## Jeśli iteracja zakończy się niepowodzeniem
 
