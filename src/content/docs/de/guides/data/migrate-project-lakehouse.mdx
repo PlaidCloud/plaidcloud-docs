@@ -1,6 +1,6 @@
 ---
 title: Ein Projekt zu Lakehouse v2 migrieren
-description: Verschieben Sie ein einzelnes Projekt über das Menü „Werkzeuge“ von Lakehouse v1 zu Lakehouse v2 – einschließlich dessen, was die Bereitschaftsprüfung ablehnt, was sich an Ihren Ergebnissen ändert und wie lange Sie zum Abbrechen Zeit haben.
+description: Prüfen Sie, welche Projekte für Lakehouse v2 bereit sind, und verschieben Sie dann ein einzelnes Projekt über das Menü „Werkzeuge“ von Lakehouse v1 zu Lakehouse v2 – einschließlich dessen, was die Bereitschaftsprüfung ablehnt, was sich an Ihren Ergebnissen ändert und wie lange Sie zum Abbrechen Zeit haben.
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/data/migrate-project-lakehouse.mdx
 ---
 
@@ -11,7 +11,7 @@ Sie können jeweils ein Projekt von Lakehouse v1 zu Lakehouse v2 verschieben. An
 Die Migration verschiebt die Tabellen des Projekts und alles, was darauf aufbaut: Abfragen, Ausdrücke, Ansichten, Superset-Datasets, berechnete Spalten, Kennzahlen und Zeilenzugriffsregeln.
 
 <Aside type="caution" title="Änderungen während einer Migration gehen verloren">
-Eine Migration kopiert Ihre Daten in dem Zustand, den sie beim Start der Ausführung haben. Alles, was danach in das Projekt geschrieben wird – eine Workflow-Ausführung, eine importierte Datei, eine bearbeitete Tabelle –, wird **nicht** übernommen und lässt sich **nicht** aus der migrierten Kopie wiederherstellen. Die Zeitpläne der Workflows des Projekts werden während der Migration pausiert und danach wiederhergestellt, aber eine manuelle Ausführung oder ein Import wird nicht verhindert. Ein Workflow, der während einer Migration gestartet wird, zeigt eine Warnung an. Weisen Sie die Projektmitglieder an, dem Projekt fernzubleiben, bis die Migration abgeschlossen ist.
+Eine Migration kopiert Ihre Daten in dem Zustand, den sie beim Start der Ausführung haben. Eine bereits vorhandene Tabelle, in die nach der Prüfung ihrer Kopie geschrieben wurde, wird kurz vor dem Umschalten erneut kopiert. Eine Tabelle, die nach dem Start der Ausführung angelegt wird, wird **nicht** kopiert, und alles, was nach dieser letzten Prüfung in das Projekt geschrieben wird – eine Workflow-Ausführung, eine importierte Datei, eine bearbeitete Tabelle –, wird ebenfalls nicht übernommen. Nicht kopierte Daten lassen sich **nicht** aus der migrierten Kopie wiederherstellen. Die Zeitpläne der Workflows des Projekts werden während der Migration pausiert und danach wiederhergestellt, aber eine manuelle Ausführung oder ein Import wird nicht verhindert. Ein Workflow, der während einer Migration gestartet wird, zeigt eine Warnung an. Weisen Sie die Projektmitglieder an, dem Projekt fernzubleiben, bis die Migration abgeschlossen ist.
 </Aside>
 
 <Aside type="caution" title="Die Migration ist eine Einbahnstraße">
@@ -24,7 +24,7 @@ Es gibt keine Rückmigration. Sie können eine Migration innerhalb des Rückgän
 - Sie benötigen Architect-Zugriff auf das Projekt, und das Projekt muss entsperrt sein.
 - Ihr Tarif benötigt Platz für die Kopie. Siehe [Speicherprüfung](#speicherprüfung).
 - Jeder, der ein Projekt öffnen kann, kann die Bereitschaftsprüfung ausführen.
-- Führen Sie zuerst die Bereitschaftsprüfung aus und beheben Sie alles, was sie ablehnt. Eine Migration, die für ein Projekt startet, das sie nicht übersetzen kann, bricht mittendrin ab.
+- Führen Sie zuerst die Bereitschaftsprüfung aus und beheben Sie alles, was sie ablehnt. Eine Migration, die für ein Projekt startet, das sie nicht übersetzen kann, bricht mittendrin ab. Wie Sie in einem Durchgang alle Projekte prüfen, für die Sie Architect sind, steht unter [Alle Projekte auf einmal prüfen](#alle-projekte-auf-einmal-prüfen).
 - Planen Sie ein, dass das Projekt für die Dauer der Ausführung nicht verfügbar ist, weil Schreibvorgänge während der Ausführung verloren gehen.
 - Wenn andere Projekte die Tabellen dieses Projekts über eine Datenfreigabe lesen, migrieren Sie zuerst jene Projekte oder entfernen Sie die Freigabe. Ein Projekt, das andere über eine Datenfreigabe lesen, wird nach diesen migriert.
 
@@ -57,13 +57,70 @@ Die Bereiche sind Tabellen, Ansichten, Schritte, Dashboards, Datenfreigaben und 
 
 ### Was die Bereitschaftsprüfung ablehnt
 
+Keine dieser Ablehnungen kann bestätigt werden.
+
 | Ablehnung | Grund |
 | --- | --- |
-| Eine Spalte, deren Typ in Lakehouse v2 keine Entsprechung hat | Die Migration lehnt dies ab, statt die Spalte stillschweigend in Text umzuwandeln. Ändern Sie den Typ der Spalte im Projekt und führen Sie die Prüfung erneut aus. |
+| Eine Spalte, deren Typ in Lakehouse v2 keine Entsprechung hat, etwa eine Dauer (Interval), eine Bitmap, ein Decimal mit mehr als 38 Stellen oder ein vorzeichenloser 32- oder 64-Bit-Integer innerhalb eines Arrays, einer Map oder eines Tupels, oder ein Tupel innerhalb eines Arrays, einer Map oder eines Tupels | Die Migration lehnt dies ab, statt die Spalte stillschweigend in Text umzuwandeln. Ändern Sie den Typ der Spalte im Projekt und führen Sie die Prüfung erneut aus. |
+| Eine Spalte vom Typ Geometry | Lakehouse v2 hat keinen Geometry-Typ. Wandeln Sie die Spalte in Text um, etwa WKT, oder entfernen Sie sie. |
+| Zwei Spalten in einer Tabelle, deren Namen sich nur in der Groß- und Kleinschreibung unterscheiden | Lakehouse v2 vergleicht Spaltennamen ohne Beachtung der Groß- und Kleinschreibung, daher kann die Tabelle nicht angelegt werden. Benennen Sie eine der Spalten um. |
+| Eine Ansicht, die auf Lakehouse v2 nicht neu erstellt werden kann | Die Ansicht würde nach dem Umschalten fehlen. Korrigieren Sie ihre Abfrage oder löschen Sie sie und führen Sie die Prüfung erneut aus. |
+| Ein anderes Projekt liest die Tabellen dieses Projekts über eine Datenfreigabe | Die Schritte jenes Projekts würden brechen, wenn dieses umschaltet. Migrieren Sie zuerst jenes Projekt oder entfernen Sie die Freigabe. |
+| Die Lakehouse-v2-Engine ist zu alt, oder ihre Version kann nicht gelesen werden | PlaidCloud richtet die Engine ein und aktualisiert sie. Wenden Sie sich an den Support. |
 | Das Ziel-Warehouse von Lakehouse v2 kann nicht aufgelöst werden | Das v2-Lakehouse des Workspace ist für den Dienst, der die Migration ausführt, nicht sichtbar. Dies ist ein administratives Problem, das sich nicht im Projekt beheben lässt. |
 | Der Löschschutz für den Storage-Bucket kann nicht bestätigt werden | Das Rückgängig-Zeitfenster hängt davon ab, daher startet die Migration ohne ihn nicht. |
 
-JSON-Spalten werden migriert. Frühere Versionen haben sie abgelehnt; inzwischen werden sie unterstützt.
+JSON-Spalten werden migriert, außer JSON innerhalb eines Arrays, einer Map oder eines Tupels. Frühere Versionen haben sie abgelehnt; inzwischen werden sie unterstützt.
+
+Ein Projekt ohne Tabellen kann migriert werden. Die Prüfung vermerkt, dass keine Daten zu verschieben sind, und das Projekt wird so, wie es ist, umgeschaltet.
+
+Wenn dieses Projekt die Tabellen eines anderen Projekts liest und jenes Projekt noch auf Lakehouse v1 läuft, warnt Sie die Prüfung. Die Schritte des Projekts schlagen nach dem Umschalten fehl, bis jenes Projekt verschoben oder die Schritte geändert werden.
+
+## Alle Projekte auf einmal prüfen
+
+Die Workspace-Prüfung scannt jedes Projekt, für das Sie Architect sind und das noch auf Lakehouse v1 läuft. So finden und beheben Sie Probleme im gesamten Workspace, bevor eines davon migriert wird. Sie ändert nichts.
+
+<Steps>
+
+1. Öffnen Sie das Menü **Werkzeuge**.
+
+2. Wählen Sie **Migrationsbereitschaft aller Projekte prüfen…**. Das Fenster **Vorabprüfung der Workspace-Migration** wird geöffnet.
+
+3. Wählen Sie **Vorabprüfung ausführen**. Der Scan läuft im Hintergrund, ein Projekt nach dem anderen, und das Fenster zeigt, wie viele Projekte fertig sind.
+
+4. Wählen Sie ein Projekt in der Liste aus, um zu sehen, was zu beheben ist.
+
+</Steps>
+
+Die Liste zeigt für jedes Projekt den **Zustand** (**Bereit**, **Nicht bereit** oder **Nicht geprüft**), die Anzahl der **Blocker** und **Warnungen**, wann es **Zuletzt gescannt** wurde und ob der **Scannen**-Stand **Aktuell** oder **Veraltet** ist. Ein Scan ist veraltet, sobald das Projekt nach ihm bearbeitet wurde oder ein Projekt, das es über eine Datenfreigabe liest. Ein Projekt im Papierkorb, das noch auf Lakehouse v1 läuft, wird ebenfalls aufgeführt und mit **(im Papierkorb)** gekennzeichnet. Es blockiert, bis Sie es wiederherstellen oder endgültig löschen.
+
+Die Details eines Projekts zeigen diese Abschnitte, sofern sie etwas enthalten:
+
+| Abschnitt | Was er aufführt |
+| --- | --- |
+| **Blocker** | Was die Migration des Projekts verhindert, jeweils mit **So beheben Sie es**. |
+| **Warnungen** | Was sich ändert oder geprüft werden muss, die Migration aber nicht verhindert, jeweils mit **So beheben Sie es**. |
+| **Notizen** | Dinge, die der Scan bemerkt hat und die von Ihnen nichts erfordern. |
+| **Plattformänderungen, für Sie ist nichts zu tun** | Punkte, um die sich PlaidCloud kümmert, etwa Plan-Speicher, der nicht gelesen oder gemessen werden konnte, die Einstellung für das vorläufige Löschen und die Version der Lakehouse-v2-Engine. Sie zählen nicht gegen die Bereitschaft eines Projekts. |
+| **Seit dem vorherigen Scan behoben** | Blocker, die der letzte Scan gefunden hatte und die nicht mehr bestehen. |
+| **Neu seit dem vorherigen Scan** | Blocker, die neu sind. |
+| **Was dieser Scan nicht prüfen kann** | Die Grenzen des Scans, zum Beispiel dass er Spalten nicht sieht, die von laufenden Workflows geändert werden – scannen Sie daher nach deren Ausführung erneut. |
+
+Wählen Sie **Bericht herunterladen**, um eine CSV-Datei mit den Blockern, Warnungen und Notizen jedes Projekts, den seit dem vorherigen Scan behobenen Blockern und den nicht gescannten Projekten zu speichern. Die Punkte unter **Plattformänderungen, für Sie ist nichts zu tun** und **Was dieser Scan nicht prüfen kann** enthält sie nicht.
+
+In einem Workspace läuft jeweils nur ein Scan, und er umfasst die Projekte des Mitglieds, das ihn gestartet hat. Wenn der Scan eines anderen Mitglieds läuft oder der letzte war, weist das Fenster darauf hin und blendet die Summen aus; Ihre Projekte zeigen weiterhin ihre letzten Ergebnisse. Führen Sie Ihren eigenen Scan aus, sobald dieser beendet ist, um sie zu aktualisieren. Nach Abschluss eines Scans lautet die Schaltfläche **Erneut scannen**; nach einem unterbrochenen Scan lautet sie **Vorabprüfung neu starten**.
+
+### Die Spalte „Bereitschaft“
+
+Die Projektliste hat eine Spalte **Lakehouse-v2-Bereitschaft**, solange ein Projekt, das Sie öffnen können, noch auf Lakehouse v1 läuft. Sie zeigt für jedes Projekt, das noch auf Lakehouse v1 läuft, außer einem Projekt im Papierkorb, eine Pille:
+
+| Pille | Bedeutung |
+| --- | --- |
+| **Bereit · 4. März** | Der letzte Scan an diesem Tag hat keine Blocker gefunden. Warnungen zählen nicht. |
+| **Nicht bereit (3) · 4. März** | Der letzte Scan hat so viele Blocker gefunden. |
+| **Nicht geprüft** | Das Projekt wurde nie gescannt, oder sein letzter Scan ist fehlgeschlagen. Es hat kein Datum. |
+
+Eine Pille für ein Projekt, das sich nach seinem Scan geändert hat, erscheint in einer Warnfarbe, und ihr Tooltip weist darauf hin. Wenn Sie Architect für das Projekt sind, wählen Sie dessen Pille, um seinen Bericht im Fenster **Vorabprüfung der Workspace-Migration** zu öffnen. Die Pillen werden nach Abschluss eines Scans neu gelesen, solange dieses Fenster geöffnet ist, andernfalls, wenn die Projektliste aktualisiert wird, höchstens alle zehn Minuten.
 
 ## Speicherprüfung
 
@@ -90,7 +147,7 @@ Bevor eine Ausführung startet, prüft PlaidCloud, ob Ihr Tarif Platz für die K
 
 5. Wählen Sie **Migration starten**, oder aktivieren Sie **Zu einem geplanten Zeitpunkt starten**, legen Sie die Zeit fest und wählen Sie **Migration planen**. Eine geplante Migration zeigt ein Banner am Projekt, und Sie können sie vor dem Start abbrechen. Wenn sie startet, prüft PlaidCloud Bereitschaft, Kompatibilität, Kapazität und Ihre Berechtigungen erneut.
 
-6. Starten Sie die Ausführung. Der Fortschrittsdialog zeigt jede Tabelle, während sie kopiert und geprüft wird. Die aktivierten Workflow-Zeitpläne des Projekts werden für die Ausführung pausiert. Sie können den Dialog schließen und aus der Liste der Ausführungen erneut öffnen; die Ausführung läuft in jedem Fall weiter.
+6. Starten Sie die Ausführung. Der Fortschrittsdialog zeigt jede Tabelle, während sie kopiert und geprüft wird. Mehrere Tabellen werden gleichzeitig kopiert. Die aktivierten Workflow-Zeitpläne des Projekts werden für die Ausführung pausiert. Sie können den Dialog schließen und aus der Liste der Ausführungen erneut öffnen; die Ausführung läuft in jedem Fall weiter.
 
 </Steps>
 
@@ -125,13 +182,9 @@ Ihre Daten werden migriert. Manches, was auf der alten Engine aufbaut, und einig
 | Längenbegrenzungen von `VARCHAR(n)` | Die Längenbegrenzung entfällt. Textspalten werden zu unbegrenztem Text; vorhandene Werte bleiben unverändert. |
 | Schmale Integer-Breiten | Kleine Integer-Typen werden zu 32-Bit-Integern. Die Werte bleiben unverändert. |
 | Sekundenbruchteil-Genauigkeit bei Zeitstempeln | Eine deklarierte Genauigkeit entfällt. |
-| Spatial-, Geometry- und Bitmap-Spalten | Werden migriert, aber vom automatischen Wertevergleich ausgenommen – prüfen Sie sie selbst. |
-| Binary-, Array- und Map-Spalten | Werden migriert, aber vom automatischen Wertevergleich ausgenommen – prüfen Sie sie selbst. |
+| Boolean-, Gleitkomma-, Array-, Map- und Tupel-Spalten | Werden migriert, nach dem Kopieren aber nur anhand der Anzahl ihrer Werte ungleich NULL verglichen – prüfen Sie die Werte selbst. |
+| Vorzeichenlose 64-Bit-Integer-Spalten | Werden als 20-stellige ganzzahlige Decimals migriert, sodass Werte über 9.223.372.036.854.775.807 ihren Wert behalten. |
 | JSON-Spalten | Werden unter Beibehaltung ihrer Typen migriert. Eine Zahl in JSON, die für exakte Speicherung zu groß ist, wird mit doppelter Genauigkeit gespeichert und gemeldet. |
-
-<Aside type="caution" title="Sehr große vorzeichenlose Integer">
-Eine vorzeichenlose 64-Bit-Integer-Spalte mit Werten über 9.223.372.036.854.775.807 lässt sich auf Lakehouse v2 nicht darstellen, und diese Werte werden nicht als Ablehnung gemeldet. Wenn ein Projekt vorzeichenlose Integer nahe dieser Grenze speichert, prüfen Sie sie vor und nach der Migration.
-</Aside>
 
 ## Eine Migration rückgängig machen
 
