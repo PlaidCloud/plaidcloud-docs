@@ -72,7 +72,7 @@ En la pestaña **Salida**, **Variables devueltas** funciona como en [Ejecutar ma
 
 ## Cuando falla una invocación secundaria
 
-Las demás invocaciones secundarias siguen ejecutándose, y el paso falla al final indicando las que fallaron. Desde el primer error, el paso se muestra como una advertencia, con un mensaje como *Completed 1 of 3 loops*, y el lienzo lo sigue mostrando en ejecución hasta que termina la última invocación. **Reanudar** vuelve a ejecutar un paso interrumpido en ese estado.
+Las demás invocaciones secundarias siguen ejecutándose, y el paso falla al final indicando las que fallaron. Desde el primer error, el paso se muestra como una advertencia, con un mensaje como *Completed 1 of 3 loops*, y el lienzo lo sigue mostrando en ejecución hasta que termina la última invocación. **Reanudar** vuelve a ejecutar un paso interrumpido en ese estado, y vuelve a ejecutar todas las invocaciones, incluso las que habían terminado correctamente.
 
 ## Cuando una invocación secundaria deja de responder
 

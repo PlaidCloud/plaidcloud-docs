@@ -72,7 +72,7 @@ Na guia **Saída**, **Variáveis retornadas** funciona como em [Executar macro](
 
 ## Quando uma invocação filha falha
 
-As demais invocações filhas continuam em execução, e a etapa falha no final, citando as que falharam. A partir da primeira falha, a etapa aparece como um aviso, com uma mensagem como *Concluído 1 de 3 loops*, e a tela continua a mostrá-la como em execução até o fim da última invocação. **Retomar** executa novamente uma etapa interrompida nesse estado.
+As demais invocações filhas continuam em execução, e a etapa falha no final, citando as que falharam. A partir da primeira falha, a etapa aparece como um aviso, com uma mensagem como *Completed 1 of 3 loops*, e a tela continua a mostrá-la como em execução até o fim da última invocação. **Retomar** executa novamente uma etapa interrompida nesse estado, e executa novamente todas as invocações, inclusive as que tinham sido bem-sucedidas.
 
 ## Quando uma invocação filha para de responder
 

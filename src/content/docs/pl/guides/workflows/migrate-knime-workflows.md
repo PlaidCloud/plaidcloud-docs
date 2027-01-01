@@ -19,7 +19,7 @@ Konwersja to czynność jednorazowa. Ponowna konwersja tego samego archiwum twor
 - Adnotacje na najwyższym poziomie przepływu pracy stają się notatkami na kanwie.
 - Przepływ pracy otwiera się już uporządkowany, z zachowanymi grupami i notatkami ze źródła. Zobacz [Układ kanwy](/pl/guides/workflows/advanced-workflows/#układ-kanwy), aby dowiedzieć się, jak i kiedy uporządkowany układ jest zapisywany.
 - Zmienne przepływu oraz węzły Configuration i Widget stają się zmiennymi projektu z wartościami domyślnymi. Przełączniki i pętle, których wartości są znane w chwili konwersji, są przycinane i rozwijane do kroków, które uruchamiają.
-- Węzeł Call Workflow, który wywołuje przepływ pracy z tego samego archiwum, przekazuje krokom po wywołaniu zmienne przepływu, które docierają do wyjścia wywoływanego przepływu pracy, w tym te, które pobiera ze swoich danych. Zmienne przepływu pracy, który sam jest wywoływany przez wywoływany przepływ pracy, nie są przekazywane.
+- Węzeł Call Workflow, który wywołuje przepływ pracy z tego samego archiwum, przekazuje krokom po wywołaniu zmienne przepływu, które docierają do wyjścia wywoływanego przepływu pracy, w tym te, które pobiera ze swoich danych. Zmienne, które przepływ pracy wywoływany przez wywoływany przepływ pracy pobiera ze swoich danych, nie są przekazywane.
 - Języki wyrażeń KNIME — Expression, String Manipulation, Math Formula, Column Expressions i Rule Engine — konwertują się na wyrażenia PlaidCloud.
 - Pliki danych dostarczone w archiwum są przesyłane do folderu `knime/` w domyślnym koncie dokumentów projektu, po jednym folderze na przepływ pracy, a skonwertowane czytniki importują je stamtąd.
 - Widoki, wykresy i menedżery kolorów nie wpływają na dane. Są pomijane i wymienione w raporcie z konwersji.

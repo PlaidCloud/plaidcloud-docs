@@ -72,7 +72,7 @@ No separador **Saída**, **Variáveis devolvidas** funciona como em [Executar ma
 
 ## Quando uma invocação filha falha
 
-As restantes invocações filhas continuam a ser executadas e o passo falha no final, indicando as que falharam. A partir da primeira falha, o passo apresenta-se como aviso, com uma mensagem como *Completed 1 of 3 loops*, e a área de desenho continua a mostrá-lo em execução até a última invocação terminar. **Retomar** executa novamente um passo interrompido nesse estado.
+As restantes invocações filhas continuam a ser executadas e o passo falha no final, indicando as que falharam. A partir da primeira falha, o passo apresenta-se como aviso, com uma mensagem como *Completed 1 of 3 loops*, e a área de desenho continua a mostrá-lo em execução até a última invocação terminar. **Retomar** executa novamente um passo interrompido nesse estado, e executa novamente todas as invocações, incluindo as que tinham sido bem-sucedidas.
 
 ## Quando uma invocação filha deixa de responder
 

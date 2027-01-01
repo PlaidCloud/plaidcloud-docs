@@ -52,7 +52,7 @@ A continuación, seleccione el flujo de trabajo concreto que se ejecutará en el
 
 De forma predeterminada, el bucle se detiene en la primera iteración cuyo flujo de trabajo falla, y el paso falla. En **Gestión de errores**, seleccione **Continuar tras una iteración fallida** para ejecutar todas las iteraciones aunque una falle. Cada error se conserva en **Estado de ejecución del bucle**, junto con el resultado de cada iteración, y el paso termina con una advertencia que indica cuántas iteraciones fallaron. Si la opción está desactivada, el bucle se detiene en el primer error.
 
-Desde la primera iteración fallida, el paso se muestra como una advertencia, con un mensaje como *Completed 1 of 3 loops*, mientras el bucle continúa; el lienzo lo sigue mostrando en ejecución hasta que termina la última iteración. **Reanudar** vuelve a ejecutar un paso interrumpido en ese estado, y las iteraciones que ya terminaron no se repiten.
+Desde la primera iteración fallida, el paso se muestra como una advertencia, con un mensaje como *Completed 1 of 3 loops*, mientras el bucle continúa; el lienzo lo sigue mostrando en ejecución hasta que termina la última iteración. **Reanudar** vuelve a ejecutar un paso interrumpido en ese estado, y las iteraciones que ya se completaron con éxito (terminadas o con advertencia) no se repiten; las fallidas se ejecutan de nuevo.
 
 ## Ejemplos
 

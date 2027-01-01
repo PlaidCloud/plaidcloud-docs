@@ -72,7 +72,7 @@ Auf der Registerkarte **Ausgabe** funktioniert **Zurückgegebene Variablen** wie
 
 ## Wenn ein untergeordneter Aufruf fehlschlägt
 
-Die anderen untergeordneten Aufrufe laufen weiter, und der Schritt schlägt am Ende fehl und nennt die fehlgeschlagenen Aufrufe. Ab dem ersten Fehler wird der Schritt als Warnung angezeigt, mit einer Meldung wie *1 von 3 Schleifen abgeschlossen*, und die Arbeitsfläche zeigt ihn weiterhin als laufend an, bis der letzte Aufruf endet. **Fortsetzen** führt einen Schritt, der in diesem Zustand abgebrochen wurde, erneut aus.
+Die anderen untergeordneten Aufrufe laufen weiter, und der Schritt schlägt am Ende fehl und nennt die fehlgeschlagenen Aufrufe. Ab dem ersten Fehler wird der Schritt als Warnung angezeigt, mit einer Meldung wie *Completed 1 of 3 loops*, und die Arbeitsfläche zeigt ihn weiterhin als laufend an, bis der letzte Aufruf endet. **Fortsetzen** führt einen Schritt, der in diesem Zustand abgebrochen wurde, erneut aus und führt dabei jeden Aufruf erneut aus, auch die, die erfolgreich waren.
 
 ## Wenn ein untergeordneter Aufruf nicht mehr antwortet
 

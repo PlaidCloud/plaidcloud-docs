@@ -72,7 +72,7 @@ Na karcie **Dane wyjściowe** opcja **Zwracane zmienne** działa tak jak w kroku
 
 ## Gdy wywołanie podrzędne kończy się niepowodzeniem
 
-Pozostałe wywołania podrzędne działają dalej, a krok kończy się niepowodzeniem na końcu, wskazując te, które się nie powiodły. Od pierwszego niepowodzenia krok jest wyświetlany jako ostrzeżenie, z komunikatem takim jak *Completed 1 of 3 loops*, a kanwa nadal pokazuje go jako uruchomiony, dopóki nie zakończy się ostatnie wywołanie. **Wznów** ponownie uruchamia krok przerwany w tym stanie.
+Pozostałe wywołania podrzędne działają dalej, a krok kończy się niepowodzeniem na końcu, wskazując te, które się nie powiodły. Od pierwszego niepowodzenia krok jest wyświetlany jako ostrzeżenie, z komunikatem takim jak *Completed 1 of 3 loops*, a kanwa nadal pokazuje go jako uruchomiony, dopóki nie zakończy się ostatnie wywołanie. **Wznów** ponownie uruchamia krok przerwany w tym stanie i ponownie uruchamia wszystkie wywołania, także te, które się powiodły.
 
 ## Gdy wywołanie podrzędne przestaje odpowiadać
 

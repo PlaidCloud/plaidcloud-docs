@@ -71,7 +71,7 @@ On the **Output** tab, **Variables Returned** works as on [Run Macro](/reference
 
 ## When a Child Invocation Fails
 
-The other child invocations keep running, and the step fails at the end naming the ones that failed. From the first failure the step reads as a warning, with a message such as *Completed 1 of 3 loops*, and the canvas still shows it as running until the last invocation ends. **Resume** runs a step cut off in that state again.
+The other child invocations keep running, and the step fails at the end naming the ones that failed. From the first failure the step reads as a warning, with a message such as *Completed 1 of 3 loops*, and the canvas still shows it as running until the last invocation ends. **Resume** runs a step cut off in that state again, and runs every invocation again, including those that had succeeded.
 
 ## When a Child Invocation Stops Responding
 

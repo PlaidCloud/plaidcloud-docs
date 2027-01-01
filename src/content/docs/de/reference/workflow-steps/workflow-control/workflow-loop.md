@@ -52,7 +52,7 @@ Wählen Sie anschließend im Dropdown-Menü **Modell** den Workflow aus, der aus
 
 Standardmäßig hält die Schleife bei der ersten Iteration an, deren Workflow fehlschlägt, und der Schritt schlägt fehl. Wählen Sie unter **Fehlerbehandlung** die Option **Nach fehlgeschlagener Iteration fortfahren**, um jede Iteration auszuführen, auch wenn eine fehlschlägt. Jeder Fehler wird zusammen mit dem Ergebnis jeder Iteration in **Schleifenausführungsstatus** festgehalten, und der Schritt endet mit einer Warnung, die angibt, wie viele Iterationen fehlgeschlagen sind. Ist die Option deaktiviert, hält die Schleife beim ersten Fehler an.
 
-Ab der ersten fehlgeschlagenen Iteration wird der Schritt als Warnung angezeigt, mit einer Meldung wie *1 von 3 Schleifen abgeschlossen*, während die Schleife weiterläuft; die Arbeitsfläche zeigt ihn weiterhin als laufend an, bis die letzte Iteration endet. **Fortsetzen** führt einen Schritt, der in diesem Zustand abgebrochen wurde, erneut aus, und bereits abgeschlossene Iterationen werden nicht wiederholt.
+Ab der ersten fehlgeschlagenen Iteration wird der Schritt als Warnung angezeigt, mit einer Meldung wie *Completed 1 of 3 loops*, während die Schleife weiterläuft; die Arbeitsfläche zeigt ihn weiterhin als laufend an, bis die letzte Iteration endet. **Fortsetzen** führt einen Schritt, der in diesem Zustand abgebrochen wurde, erneut aus, und Iterationen, die bereits erfolgreich waren (abgeschlossen oder mit Warnung), werden nicht wiederholt; fehlgeschlagene laufen erneut.
 
 ## Beispiele
 
