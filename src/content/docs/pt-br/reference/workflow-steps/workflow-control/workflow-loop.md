@@ -52,6 +52,8 @@ Em seguida, selecione o fluxo de trabalho específico a executar no menu suspens
 
 Por padrão, o loop para na primeira iteração cujo fluxo de trabalho falha, e a etapa falha. Em **Tratamento de erros**, selecione **Continuar após uma iteração com falha** para executar todas as iterações mesmo quando uma falhar. Cada falha é mantida em **Status da execução do loop**, junto com o resultado de cada iteração, e a etapa termina com um aviso que informa quantas iterações falharam. Desmarcada, o loop para na primeira falha.
 
+A partir da primeira iteração com falha, a etapa aparece como um aviso, com uma mensagem como *Concluído 1 de 3 loops*, enquanto o loop continua; a tela continua a mostrá-la como em execução até o fim da última iteração. **Retomar** executa novamente uma etapa interrompida nesse estado, e as iterações que já terminaram não são repetidas.
+
 ## Exemplos
 
 Exemplos em breve

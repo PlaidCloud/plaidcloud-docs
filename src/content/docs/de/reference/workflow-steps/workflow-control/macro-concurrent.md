@@ -66,6 +66,10 @@ Jede Treiberzeile muss auf eine andere Zieltabelle führen. Nehmen Sie daher ein
 
 Das Herauskopieren wird für einen beendeten untergeordneten Aufruf übersprungen, damit keine Teilergebnisse in dauerhafte Tabellen des Aufrufers geschrieben werden.
 
+## Wenn ein untergeordneter Aufruf fehlschlägt
+
+Die anderen untergeordneten Aufrufe laufen weiter, und der Schritt schlägt am Ende fehl und nennt die fehlgeschlagenen Aufrufe. Ab dem ersten Fehler wird der Schritt als Warnung angezeigt, mit einer Meldung wie *1 von 3 Schleifen abgeschlossen*, und die Arbeitsfläche zeigt ihn weiterhin als laufend an, bis der letzte Aufruf endet. **Fortsetzen** führt einen Schritt, der in diesem Zustand abgebrochen wurde, erneut aus.
+
 ## Wenn ein untergeordneter Aufruf nicht mehr antwortet
 
 Ein untergeordneter Aufruf meldet sein Ergebnis selbst, wenn er endet. Ein Aufruf, dessen Rechner unvermittelt ausfällt, meldet daher gar nichts mehr. Statt unbegrenzt zu warten, prüft der Schritt, ob jeder untergeordnete Aufruf, auf den er noch wartet, aktiv ist.

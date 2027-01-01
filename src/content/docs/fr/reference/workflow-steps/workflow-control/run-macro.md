@@ -48,6 +48,10 @@ Pour chaque port de sortie déclaré sur la macro, ajoutez une liaison qui point
 - Est **ignorée** si la macro est arrêtée manuellement en cours d'exécution (état `stop`) — des sorties partielles atterriraient sinon silencieusement dans le schéma durable de l'appelant.
 - Applique la même projection facultative des **colonnes** que pour les liaisons d'entrée.
 
+## Variables renvoyées
+
+Dans l'onglet **Sortie**, **Variables renvoyées** renvoie à l'appelant les variables avec lesquelles la macro s'est terminée, pour les étapes qui suivent cette étape. Le fonctionnement est celui de [Exécuter le workflow](/fr/reference/workflow-steps/workflow-control/run-workflow/#variables-renvoyées) : une ligne par variable, avec **Variable** dans la macro et **Dans la variable** chez l'appelant. Les valeurs sont définies après la copie des tables de sortie et la suppression du schéma temporaire, et seulement lorsque la macro se termine avec `done` ou `warn`.
+
 ## Comportement en cas d'échec
 
 | Résultat de la macro    | Effet côté appelant                                                   |

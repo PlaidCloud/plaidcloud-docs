@@ -48,6 +48,10 @@ Para cada porta de saída declarada na macro, adicione uma associação que apon
 - É **ignorada** se a macro for parada manualmente a meio (estado `stop`) — caso contrário, as saídas parciais acabariam silenciosamente no esquema duradouro do chamador.
 - A projeção opcional de **colunas** funciona da mesma forma que nas associações de entrada.
 
+## Variáveis devolvidas
+
+No separador **Saída**, **Variáveis devolvidas** devolve ao chamador as variáveis com que a macro terminou, para os passos seguintes a este. Funciona como em [Executar fluxo de trabalho](/pt-pt/reference/workflow-steps/workflow-control/run-workflow/#variáveis-devolvidas): uma linha por variável, com **Variável** na macro e **Na variável** no chamador. Os valores são definidos depois de as tabelas de saída serem copiadas e de o esquema temporário ser eliminado, e apenas quando a macro termina com `done` ou `warn`.
+
 ## Comportamento em caso de falha
 
 | Resultado da macro      | Efeito no lado do chamador                                                    |

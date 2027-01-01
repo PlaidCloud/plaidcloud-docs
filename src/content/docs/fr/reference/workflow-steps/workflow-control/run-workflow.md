@@ -35,6 +35,17 @@ Il existe en outre une option **Attendre la fin du traitement avant de continuer
 
 
 
+## Variables renvoyées
+
+**Variables renvoyées** renvoie au workflow appelant des variables du workflow appelé, pour les étapes qui suivent cette étape. Ajoutez une ligne dans **Variables** pour chacune : la variable du workflow appelé sous **Variable**, et la variable du workflow appelant sous **Dans la variable**. Laissez **Dans la variable** vide pour utiliser le même nom.
+
+La valeur est celle que la variable a à la fin du workflow appelé. Elle est définie une fois que ce workflow se termine avec un résultat terminé ou avec avertissement ; un workflow qui échoue ou qui est arrêté ne renvoie rien. La variable du workflow appelant est définie comme le ferait une étape Variable de ce workflow et, dans une invocation de [macro](/fr/guides/workflows/create-a-macro/), elle n'est définie que pour cette exécution.
+
+- Une **Variable** que le workflow appelé ne définit pas est ignorée, et l'étape émet un avertissement.
+- Une variable enregistrée n'est pas écrasée par une valeur vide : lorsque la variable du workflow appelé n'en a aucune, la variable du workflow appelant reste telle qu'elle était, et l'étape émet un avertissement.
+- Une variable pour laquelle l'exécution a été démarrée avec sa propre valeur, comme une réponse donnée dans l'App Runner, conserve cette valeur pour les étapes qui suivent cette étape, et l'étape émet un avertissement.
+- Une ligne sans **Variable** arrête l'étape avant l'exécution du workflow appelé : *Every Returned Variables entry needs a variable.*
+
 ## Exemples
 
 Pas encore d'exemples…

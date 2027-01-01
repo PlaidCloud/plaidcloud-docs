@@ -66,6 +66,10 @@ Cada linha de direcionador deve resolver para uma tabela de destino diferente, p
 
 A cópia de saída é ignorada para uma invocação filha interrompida, de modo que resultados parciais não sejam gravados em tabelas duráveis do chamador.
 
+## Quando uma invocação filha falha
+
+As demais invocações filhas continuam em execução, e a etapa falha no final, citando as que falharam. A partir da primeira falha, a etapa aparece como um aviso, com uma mensagem como *Concluído 1 de 3 loops*, e a tela continua a mostrá-la como em execução até o fim da última invocação. **Retomar** executa novamente uma etapa interrompida nesse estado.
+
 ## Quando uma invocação filha para de responder
 
 Uma invocação filha informa seu próprio resultado ao terminar; portanto, uma invocação filha cuja máquina para sem aviso nunca informa nada. Em vez de esperar indefinidamente por ela, a etapa verifica se cada invocação filha que ainda aguarda está ativa.

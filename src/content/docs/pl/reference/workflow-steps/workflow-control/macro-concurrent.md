@@ -66,6 +66,10 @@ Każdy wiersz tabeli sterującej musi wskazywać inną tabelę docelową, dlateg
 
 Kopiowanie wyjściowe jest pomijane dla zatrzymanego wywołania podrzędnego, aby częściowe wyniki nie trafiły do trwałych tabel wywołującego.
 
+## Gdy wywołanie podrzędne kończy się niepowodzeniem
+
+Pozostałe wywołania podrzędne działają dalej, a krok kończy się niepowodzeniem na końcu, wskazując te, które się nie powiodły. Od pierwszego niepowodzenia krok jest wyświetlany jako ostrzeżenie, z komunikatem takim jak *Completed 1 of 3 loops*, a kanwa nadal pokazuje go jako uruchomiony, dopóki nie zakończy się ostatnie wywołanie. **Wznów** ponownie uruchamia krok przerwany w tym stanie.
+
 ## Gdy wywołanie podrzędne przestaje odpowiadać
 
 Wywołanie podrzędne zgłasza własny wynik po zakończeniu, więc wywołanie, którego maszyna zatrzyma się bez ostrzeżenia, nie zgłosi w ogóle niczego. Zamiast czekać na nie w nieskończoność, krok sprawdza, czy każde wywołanie podrzędne, na które nadal czeka, jest aktywne.

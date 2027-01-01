@@ -35,6 +35,17 @@ Zusätzlich gibt es die Option **Wait until processing completes before continui
 
 
 
+## Zurückgegebene Variablen
+
+**Zurückgegebene Variablen** gibt Variablen des aufgerufenen Workflows für die Schritte nach diesem Schritt an den aufrufenden Workflow zurück. Fügen Sie unter **Variablen** für jede eine Zeile hinzu: die Variable des aufgerufenen Workflows unter **Variable** und die Variable des aufrufenden Workflows unter **In Variable**. Lassen Sie **In Variable** leer, um denselben Namen zu verwenden.
+
+Der Wert ist der, den die Variable hat, wenn der aufgerufene Workflow endet. Er wird gesetzt, sobald dieser Workflow mit dem Ergebnis „erledigt“ oder „Warnung“ abgeschlossen ist; ein Workflow, der fehlschlägt oder beendet wird, gibt nichts zurück. Die Variable des aufrufenden Workflows wird so gesetzt, wie es ein Variablenschritt dort täte, und innerhalb eines [Makro](/de/guides/workflows/create-a-macro/)-Aufrufs gilt sie nur für diese Ausführung.
+
+- Eine **Variable**, die der aufgerufene Workflow nicht definiert, wird übersprungen, und der Schritt warnt.
+- Eine gespeicherte Variable wird nicht mit einem leeren Wert überschrieben: Hat die Variable des aufgerufenen Workflows keinen, bleibt die Variable des aufrufenden Workflows unverändert, und der Schritt warnt.
+- Eine Variable, für die die Ausführung mit einem eigenen Wert gestartet wurde, etwa eine Antwort im App Runner, behält diesen Wert für die Schritte nach diesem Schritt, und der Schritt warnt.
+- Eine Zeile ohne **Variable** hält den Schritt an, bevor der aufgerufene Workflow läuft: *Jeder Eintrag unter „Zurückgegebene Variablen“ braucht eine Variable.*
+
 ## Beispiele
 
 Noch keine Beispiele ...

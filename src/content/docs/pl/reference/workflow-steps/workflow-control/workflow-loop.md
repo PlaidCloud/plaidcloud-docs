@@ -52,6 +52,8 @@ Następnie wybierz konkretny przepływ pracy do uruchomienia z menu rozwijanego 
 
 Domyślnie pętla zatrzymuje się na pierwszej iteracji, której przepływ pracy zakończy się niepowodzeniem, a krok kończy się niepowodzeniem. W sekcji **Obsługa błędów** wybierz **Kontynuuj po nieudanej iteracji**, aby uruchomić każdą iterację, nawet gdy któraś zakończy się niepowodzeniem. Każde niepowodzenie jest zachowywane w **Stan uruchomienia pętli** razem z wynikiem każdej iteracji, a krok kończy się ostrzeżeniem informującym, ile iteracji zakończyło się niepowodzeniem. Po wyczyszczeniu tej opcji pętla zatrzymuje się na pierwszym niepowodzeniu.
 
+Od pierwszej nieudanej iteracji krok jest wyświetlany jako ostrzeżenie, z komunikatem takim jak *Completed 1 of 3 loops*, podczas gdy pętla działa dalej; kanwa nadal pokazuje go jako uruchomiony, dopóki nie zakończy się ostatnia iteracja. **Wznów** ponownie uruchamia krok przerwany w tym stanie, a iteracje, które już się zakończyły, nie są powtarzane.
+
 ## Przykłady
 
 Przykłady pojawią się wkrótce

@@ -12,6 +12,8 @@ A maioria das importações que substituem as linhas da sua tabela carrega prime
 
 Um ficheiro de origem em falta não é um erro. A importação emite um aviso com o caminho e deixa a tabela de destino vazia com as colunas declaradas, pelo que os passos seguintes leem zero linhas. Isto aplica-se às importações de CSV, Excel, JSON, largura fixa, YXDB, dBASE, ORC, Avro, Parquet, XML e extração Db2. Uma importação de XML com etiquetas cria uma tabela vazia apenas para cada etiqueta que declare campos. As importações de arquivo e de Access também emitem um aviso, mas não declaram colunas, pelo que não criam nenhuma tabela. Uma importação de arquivo que encontra os seus ficheiros através de uma pesquisa de documentos não emite aviso de ficheiro em falta.
 
+Uma importação de ficheiros que lê o ficheiro mas não carrega registos termina com um aviso que indica o caminho do ficheiro.
+
 O mesmo acontece antes de um passo ser executado. **Preencher** no mapeamento de uma importação de ficheiros, e a leitura das colunas de um ficheiro através da API REST ou de um assistente de IA, respondem *Nada para preencher* (uma lista de colunas vazia através da API) com um aviso que indica o caminho quando o ficheiro está em falta ou vazio, em vez de um erro. Importar um ficheiro em falta para uma nova tabela ou passo a partir de Documentos não cria nada, marca o ficheiro como **ignorado** e mostra um aviso que indica o caminho.
 
 ## Passos

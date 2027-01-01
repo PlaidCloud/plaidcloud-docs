@@ -52,6 +52,8 @@ Sélectionnez ensuite le workflow à exécuter dans la liste déroulante **Workf
 
 Par défaut, la boucle s'arrête à la première itération dont le workflow échoue, et l'étape échoue. Sous **Gestion des erreurs**, sélectionnez **Continuer après une itération en échec** pour exécuter chaque itération même si l'une d'elles échoue. Chaque échec est conservé dans le **Statut d'exécution de la boucle**, avec le résultat de chaque itération, et l'étape se termine par un avertissement qui indique combien d'itérations ont échoué. Si l'option est désactivée, la boucle s'arrête au premier échec.
 
+Dès la première itération en échec, l'étape se lit comme un avertissement, avec un message tel que *Completed 1 of 3 loops*, pendant que la boucle continue ; le canevas l'affiche toujours comme en cours d'exécution jusqu'à la fin de la dernière itération. **Reprendre** exécute de nouveau une étape interrompue dans cet état, et les itérations déjà terminées ne sont pas répétées.
+
 ## Exemples
 
 Exemples à venir

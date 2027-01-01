@@ -35,6 +35,17 @@ Dostępna jest również opcja **Wait until processing completes before continui
 
 
 
+## Zwracane zmienne
+
+**Zwracane zmienne** przekazują zmienne wywoływanego przepływu pracy z powrotem do wywołującego przepływu pracy, dla kroków po tym kroku. Dodaj wiersz w **Zmienne** dla każdej z nich: zmienną wywoływanego przepływu pracy w polu **Zmienna**, a zmienną wywołującego przepływu pracy w polu **Do zmiennej**. Pozostaw **Do zmiennej** puste, aby użyć tej samej nazwy.
+
+Wartością jest ta, którą zmienna ma w chwili zakończenia wywoływanego przepływu pracy. Jest ustawiana, gdy ten przepływ pracy kończy się wynikiem done lub ostrzeżeniem; przepływ pracy, który kończy się niepowodzeniem lub zostaje zatrzymany, niczego nie zwraca. Zmienna wywołującego przepływu pracy jest ustawiana tak, jak ustawiłby ją tam krok Variable, a w wywołaniu [makra](/pl/guides/workflows/create-a-macro/) jest ustawiana tylko dla tego uruchomienia.
+
+- **Zmienna**, której wywoływany przepływ pracy nie definiuje, jest pomijana, a krok wyświetla ostrzeżenie.
+- Zapisana zmienna nie jest nadpisywana pustą wartością: gdy zmienna wywoływanego przepływu pracy jej nie ma, zmienna wywołującego przepływu pracy pozostaje taka, jaka była, a krok wyświetla ostrzeżenie.
+- Zmienna, dla której uruchomienie zostało rozpoczęte z własną wartością, na przykład odpowiedzią podaną w App Runner, zachowuje tę wartość dla kroków po tym kroku, a krok wyświetla ostrzeżenie.
+- Wiersz bez pola **Zmienna** zatrzymuje krok, zanim wywoływany przepływ pracy zostanie uruchomiony: *Every Returned Variables entry needs a variable.*
+
 ## Przykłady
 
 Brak przykładów...

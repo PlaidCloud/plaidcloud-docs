@@ -12,6 +12,8 @@ Większość importów, które zastępują wiersze swojej tabeli, najpierw ładu
 
 Brakujący plik źródłowy nie jest błędem. Import wyświetla ostrzeżenie ze ścieżką i pozostawia tabelę docelową pustą, z zadeklarowanymi kolumnami, dzięki czemu kolejne kroki odczytują zero wierszy. Dotyczy to importów CSV, Excel, JSON, plików o stałej szerokości, YXDB, dBASE, ORC, Avro, Parquet, XML oraz wyodrębnień Db2. Import XML ze znacznikami tworzy pustą tabelę tylko dla każdego znacznika, który deklaruje pola. Importy archiwów i Access również wyświetlają ostrzeżenie, ale nie deklarują kolumn, więc nie tworzą tabeli. Import archiwum, który znajduje pliki przez wyszukiwanie dokumentów, nie wyświetla ostrzeżenia o brakującym pliku.
 
+Import pliku, który odczytuje swój plik, ale nie ładuje żadnych rekordów, kończy się ostrzeżeniem wskazującym ścieżkę pliku.
+
 To samo dotyczy czasu przed uruchomieniem kroku. **Wypełnij** w mapowaniu importu pliku oraz odczyt kolumn pliku przez REST API lub asystenta AI odpowiadają *Brak danych do wypełnienia* (pusta lista kolumn w API) z ostrzeżeniem wskazującym ścieżkę, gdy plik nie istnieje lub jest pusty, zamiast błędu. Import brakującego pliku do nowej tabeli lub kroku z Dokumentów niczego nie tworzy, oznacza plik jako **pominięto** i wyświetla ostrzeżenie wskazujące ścieżkę.
 
 ## Kroki

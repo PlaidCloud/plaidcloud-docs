@@ -35,6 +35,17 @@ Existe ainda a opção **Wait until processing completes before continuing.** Ao
 
 
 
+## Variáveis devolvidas
+
+**Variáveis devolvidas** devolve variáveis do fluxo de trabalho chamado ao fluxo de trabalho chamador, para os passos seguintes a este. Adicione uma linha a **Variáveis** por cada uma: a variável do fluxo de trabalho chamado em **Variável** e a variável do fluxo de trabalho chamador em **Na variável**. Deixe **Na variável** vazio para usar o mesmo nome.
+
+O valor é o que a variável tem quando o fluxo de trabalho chamado termina. É definido quando esse fluxo de trabalho termina com um resultado de concluído ou de aviso; um fluxo de trabalho que falha ou é parado não devolve nada. A variável do fluxo de trabalho chamador é definida como a definiria um passo Variable nesse fluxo de trabalho e, dentro de uma invocação de [macro](/pt-pt/guides/workflows/create-a-macro/), é definida apenas para essa execução.
+
+- Uma **Variável** que o fluxo de trabalho chamado não define é ignorada e o passo emite um aviso.
+- Uma variável guardada não é substituída por um valor vazio: quando a variável do fluxo de trabalho chamado não tem nenhum, a variável do fluxo de trabalho chamador fica como estava e o passo emite um aviso.
+- Uma variável para a qual a execução foi iniciada com um valor próprio, como uma resposta dada no App Runner, mantém esse valor nos passos seguintes a este, e o passo emite um aviso.
+- Uma linha sem **Variável** pára o passo antes de o fluxo de trabalho chamado ser executado: *Every Returned Variables entry needs a variable.*
+
 ## Exemplos
 
 Ainda não existem exemplos...
