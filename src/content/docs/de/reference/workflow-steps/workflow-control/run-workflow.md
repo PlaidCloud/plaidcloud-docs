@@ -10,7 +10,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 Startet im Rahmen der Ausführung des aktuellen Workflows einen anderen Workflow. Verwenden Sie dies, um Workflows zu verketten, wenn ein Prozess logisch von einem anderen abhängt – zum Beispiel ein Workflow „Monatsabschluss“, der einen Workflow „Istwerte laden“, dann einen Workflow „Umlagen ausführen“ und schließlich einen Workflow „Dashboards veröffentlichen“ aufruft.
 
-Der aufgerufene Workflow läuft unabhängig – er kann im selben oder in einem anderen Projekt liegen. Standardmäßig fährt der aufrufende Workflow fort, ohne zu warten. Aktivieren Sie die Option **Wait until processing completes**, wenn die nächsten Schritte im Aufrufer davon abhängen, dass der aufgerufene Workflow zuerst abgeschlossen ist.
+Der aufgerufene Workflow kann im selben oder in einem anderen Projekt liegen. Der Schritt wartet, bis der aufgerufene Workflow endet, bevor der aufrufende Workflow fortfährt.
 
 Der aufgerufene Workflow kann die Werte verwenden, mit denen die Ausführung des Aufrufers gestartet wurde, etwa die im App Runner gegebenen Antworten, und zwar für jede Variable, die weder er noch sein Projekt definiert. Seine eigenen Workflow- und Projektvariablen haben Vorrang.
 
@@ -23,18 +23,7 @@ Wählen Sie zunächst im Dropdown-Menü **Projekt** das Projekt aus, das den aus
 
 
 
-Wählen Sie anschließend im Dropdown-Menü **Workflow** den Workflow aus, der ausgeführt werden soll.
-
-
-
-Zusätzlich gibt es die Option **Wait until processing completes before continuing.** Wenn Sie dieses Kontrollkästchen aktivieren, wird die Ausführung des aktuellen Workflows zurückgestellt, bis der aufgerufene Workflow seine Ausführung abgeschlossen hat. Standardmäßig ist diese Option deaktiviert. Das bedeutet, dass der aktuelle Workflow, in dem sich diese Transformation befindet, parallel zum aufgerufenen Workflow weiterverarbeitet wird.
-
-
-
-
-
-
-
+Wählen Sie anschließend im Dropdown-Menü **Modell** den Workflow aus, der ausgeführt werden soll.
 ## Zurückgegebene Variablen
 
 **Zurückgegebene Variablen** gibt Variablen des aufgerufenen Workflows für die Schritte nach diesem Schritt an den aufrufenden Workflow zurück. Fügen Sie unter **Variablen** für jede eine Zeile hinzu: die Variable des aufgerufenen Workflows unter **Variable** und die Variable des aufrufenden Workflows unter **In Variable**. Lassen Sie **In Variable** leer, um denselben Namen zu verwenden.

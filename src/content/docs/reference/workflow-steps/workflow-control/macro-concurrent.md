@@ -65,6 +65,10 @@ Every driver row must resolve to a different destination table, so include a dri
 
 Copy-out is skipped for a stopped child invocation so partial results are not written into durable caller tables.
 
+## Variables Returned
+
+On the **Output** tab, **Variables Returned** works as on [Run Macro](/reference/workflow-steps/workflow-control/run-macro/#variables-returned). The values come from the last driver row's invocation in run order. They are set once, after every invocation ends, and only if none failed.
+
 ## When a Child Invocation Fails
 
 The other child invocations keep running, and the step fails at the end naming the ones that failed. From the first failure the step reads as a warning, with a message such as *Completed 1 of 3 loops*, and the canvas still shows it as running until the last invocation ends. **Resume** runs a step cut off in that state again.

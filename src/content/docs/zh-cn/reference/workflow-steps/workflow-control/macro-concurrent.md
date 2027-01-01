@@ -66,6 +66,10 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 已停止的子调用会跳过复制出，因此不完整的结果不会写入持久的调用方表。
 
+## 返回的变量
+
+在**输出**选项卡上，**返回的变量**的工作方式与[运行宏](/zh-cn/reference/workflow-steps/workflow-control/run-macro/#返回的变量)相同。这些值来自最后一个驱动因素行的调用（按运行顺序）。它们在所有调用结束后一次性设置，且仅当没有调用失败时才设置。
+
 ## 子调用失败时
 
 其他子调用会继续运行，步骤在最后失败，并指明失败的那些调用。从第一次失败起，步骤即显示为警告，附带诸如 *Completed 1 of 3 loops* 的消息，而画布上仍显示其正在运行，直到最后一个调用结束。**恢复**会重新运行在该状态下被中断的步骤。
