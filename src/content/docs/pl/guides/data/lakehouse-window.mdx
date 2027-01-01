@@ -1,10 +1,12 @@
 ---
 title: Okno Lakehouse
-description: Obserwuj i profiluj zapytania, sprawdzaj obciążenie, przeglądaj katalogi i tabele wraz z ich migawkami, kopiuj zapytanie z podróżą w czasie, zarządzaj hurtowniami danych (administratorzy obszaru roboczego) oraz zarządzaj użytkownikami bazy danych i zasobami obliczeniowymi w oknie Lakehouse.
+description: Obserwuj i profiluj zapytania, sprawdzaj obciążenie, przeglądaj katalogi i tabele wraz z ich migawkami, kopiuj zapytanie z podróżą w czasie, zarządzaj hurtowniami danych i usuwaj przestrzenie nazw, których nie używa żaden projekt (administratorzy obszaru roboczego), oraz zarządzaj użytkownikami bazy danych i zasobami obliczeniowymi w oknie Lakehouse.
 sidebar:
   order: 6
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/data/lakehouse-window.mdx
 ---
+
+import { Steps } from '@astrojs/starlight/components';
 
 Okno **Lakehouse** pokazuje, co działa w Twoim lakehouse i jak jest on skonfigurowany. W aplikacji Analyze kliknij **Lakehouse**, aby je otworzyć; jest dostępne dla członków, którzy mogą odczytywać lakehouse. Pasek po lewej stronie okna zawiera listę jego stron.
 
@@ -15,7 +17,7 @@ Okno **Lakehouse** pokazuje, co działa w Twoim lakehouse i jak jest on skonfigu
 | **Załaduj** | Jak bardzo obciążony jest lakehouse. |
 | **Katalog** | Przestrzenie nazw i tabele katalogu lakehouse wraz ze szczegółami każdej tabeli. |
 
-W sekcji **Administracja** pasek zawiera strony **Katalogi Lakehouse**, **Magazyny**, **Użytkownicy bazy danych** i **Obliczenia**. Strona **Magazyny** jest widoczna tylko dla administratorów obszaru roboczego, którzy mogą też otworzyć **Lakehouse**, co wymaga zakresu `analyze.lakehouse.read`; zobacz [Zarządzanie hurtowniami danych](/pl/guides/connections/external-lakehouse/#zarządzanie-hurtowniami-danych). Strony **Użytkownicy bazy danych** i **Obliczenia** są widoczne tylko dla członków, którzy mają rolę administratora Lakehouse lub rolę klastra Lakehouse, więc bez tej roli strona nie pojawia się na liście.
+W sekcji **Administracja** pasek zawiera strony **Katalogi Lakehouse**, **Magazyny**, **Przestrzenie nazw bez właściciela**, **Użytkownicy bazy danych** i **Obliczenia**. Strony **Magazyny** i **Przestrzenie nazw bez właściciela** są widoczne tylko dla administratorów obszaru roboczego, którzy mogą też otworzyć **Lakehouse**, co wymaga zakresu `analyze.lakehouse.read`; zobacz [Zarządzanie hurtowniami danych](/pl/guides/connections/external-lakehouse/#zarządzanie-hurtowniami-danych) i [Przestrzenie nazw bez właściciela](#przestrzenie-nazw-bez-właściciela). Strony **Użytkownicy bazy danych** i **Obliczenia** są widoczne tylko dla członków, którzy mają rolę administratora Lakehouse lub rolę klastra Lakehouse, więc bez tej roli strona nie pojawia się na liście.
 
 ## Zapytania
 
@@ -76,3 +78,51 @@ Na karcie **Historia** użyj akcji **Copy query as of this snapshot** w wierszu 
 **Database users** zawiera listę użytkowników bazy danych, którzy mogą łączyć się z lakehouse, i pozwala ich dodawać, zmieniać i usuwać. **Compute** pokazuje stan węzłów obliczeniowych lakehouse i udostępnia opcję **Uruchom ponownie obliczenia** — ponowne uruchamianie kroczące na wypadek, gdy zapytania utknęły. Węzły obliczeniowe są zastępowane pojedynczo, więc zapytania działające na zastępowanym węźle kończą się niepowodzeniem, a pozostałe węzły nadal obsługują nowe zapytania. Między kolejnymi ponownymi uruchomieniami obowiązuje okres karencji.
 
 ![Strona Compute z każdą częścią klastra w stanie gotowości i kartą ponownego uruchamiania kroczącego](/images/lakehouse/lakehouse-compute.png)
+
+## Przestrzenie nazw bez właściciela
+
+Przestrzeń nazw przechowuje tabele projektu w lakehouse. Gdy żaden projekt nie jest już właścicielem przestrzeni nazw, nadal zajmuje ona miejsce w magazynie. Strona **Przestrzenie nazw bez właściciela** wyświetla je, aby administrator obszaru roboczego mógł sprawdzić każdą z nich i ją usunąć.
+
+Strona obejmuje lakehouse PlaidCloud, które mają katalog. Lakehouse połączony samodzielnie, na przykład hurtownia danych Snowflake lub Databricks, nie jest sprawdzany. Przestrzeń nazw jest uznawana za posiadaną, gdy ma ją jakikolwiek projekt, także projekt w koszu, a przestrzenie nazw, które PlaidCloud przechowuje na własny użytek, nigdy nie są wyświetlane.
+
+**Odśwież** odczytuje listę ponownie. Jeśli PlaidCloud nie mógł odczytać przestrzeni nazw jakiegoś lakehouse, ostrzeżenie nad listą podaje jego nazwę, a lista jest niepełna.
+
+| Kolumna | Co pokazuje |
+|---|---|
+| **Lakehouse** | Lakehouse, w którym znajduje się przestrzeń nazw. |
+| **Przestrzeń nazw** | Nazwa przestrzeni nazw. |
+| **Stan** | **Brak projektu**, gdy żaden projekt jej nie ma, lub **Pozostałość po migracji**, gdy do przestrzeni skopiowano dane podczas [migracji lakehouse](/pl/guides/data/migrate-project-lakehouse/). |
+| **Projekt** | Projekt, do którego należy, gdy PlaidCloud potrafi to ustalić. |
+| **Tabele** i **Rozmiar** | Ile tabel zawiera i ile miejsca zajmują, według najnowszych danych o magazynie. Myślnik oznacza, że PlaidCloud nie ma danych dla tej przestrzeni nazw: nie zawiera tabel, została utworzona po ostatnim nocnym pomiarze albo inny lakehouse ma przestrzeń nazw o tej samej nazwie. |
+| **Dlaczego nie można usunąć** | Puste, gdy można usunąć przestrzeń nazw. |
+
+### Kiedy nie można jeszcze usunąć przestrzeni nazw
+
+Wiersz z przyczyną w kolumnie **Dlaczego nie można usunąć** nie ma ikony usuwania, a **Usuń** jest wyszarzone w jego menu. Przyczyna jest jedną z poniższych:
+
+| Przyczyna | Co zrobić |
+|---|---|
+| Zapis migracji informuje, że projekt używa tej przestrzeni nazw. | Zostaw ją, dopóki projekt istnieje; projekt odczytuje z niej swoje dane. Jeśli projekt został usunięty, skontaktuj się z pomocą techniczną. |
+| Uruchomienie migracji jest aktywne. | Najpierw zatrzymaj uruchomienie w jego oknie postępu: **Przerwij** dla migracji w toku albo **Anuluj zaplanowaną migrację** dla zaplanowanej. Otwórz uruchomienie z listy w **Migruj projekt do Lakehouse v2…** w menu **Narzędzia**. Uruchomienia, które jest w trakcie przełączania, nie można zatrzymać; poczekaj, aż się zakończy. |
+| Przełączenie projektu nie zostało ukończone. | Skontaktuj się z pomocą techniczną. |
+| Identyfikator projektu występuje w nazwie przestrzeni nazw, ale projekt może być powiązany z innym lakehouse albo lista projektów go pominęła. | Sprawdź ten projekt, zanim cokolwiek usuniesz. |
+| PlaidCloud po raz pierwszy znalazł tę przestrzeń nazw bez właściciela mniej niż 20 godzin temu. | Spróbuj ponownie później. Czekanie chroni projekt, który jest jeszcze tworzony, przed utratą przestrzeni nazw. |
+| Lista projektów wygląda na niepełną: więcej przestrzeni nazw nazwanych od projektów nie ma właściciela, niż jest projektów. | Skontaktuj się z pomocą techniczną, która je usuwa. |
+
+### Usuwanie przestrzeni nazw
+
+Usuwanie wymaga dostępu do zapisu w lakehouse, czyli zakresu `analyze.lakehouse.write`. Bez niego **Usuń** jest wyszarzone i żaden wiersz nie pokazuje ikony usuwania.
+
+<Steps>
+
+1. Wybierz ikonę usuwania na początku wiersza albo kliknij wiersz prawym przyciskiem myszy i wybierz **Usuń**.
+
+2. W oknie **Usuń przestrzeń nazw** sprawdź, jakie tabele i ile miejsca zostanie usunięte, i wpisz nazwę przestrzeni nazw. W przypadku pozostałości po migracji, której projekt nadal istnieje, okno informuje też, że migracji tego projektu nie można już wznowić.
+
+3. Potwierdź przyciskiem **Usuń**.
+
+</Steps>
+
+Tabele i pliki w przestrzeni nazw są usuwane i nie można ich przywrócić. PlaidCloud sprawdza ponownie po potwierdzeniu i odmawia wraz z przyczyną, jeśli przestrzeń nazw w międzyczasie zyskała właściciela lub nie można jej już usunąć. Jeśli lakehouse nie potwierdzi, że przestrzeń nazw zniknęła, ostrzeżenie informuje, że może ona nadal istnieć; odśwież listę, aby to sprawdzić.
+
+PlaidCloud nigdy sam nie usuwa przestrzeni nazw na tej stronie. Wyjątkiem jest **Pozostałość po migracji**: gdy jej projekt zostaje usunięty, także automatycznie po 90 dniach w koszu, jego tabele są usuwane razem z nim. Przestrzeń nazw jest usuwana także, ale tylko wtedy, gdy nie ma w niej nic innego i nosi nazwę samego projektu. Zobacz [Usuwanie projektu po migracji](/pl/guides/data/migrate-project-lakehouse/#usuwanie-projektu-po-migracji).

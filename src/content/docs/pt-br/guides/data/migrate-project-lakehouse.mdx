@@ -1,6 +1,6 @@
 ---
 title: Migrar um projeto para o Lakehouse v2
-description: Mova um único projeto do Lakehouse v1 para o Lakehouse v2 a partir do menu Ferramentas, incluindo o que a verificação de prontidão recusa, o que muda nos seus resultados e quanto tempo você tem para abortar.
+description: Verifique quais projetos estão prontos para o Lakehouse v2 e, em seguida, mova um único projeto do Lakehouse v1 para o Lakehouse v2 a partir do menu Ferramentas, incluindo o que a verificação de prontidão recusa, o que muda nos seus resultados e quanto tempo você tem para abortar.
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/data/migrate-project-lakehouse.mdx
 ---
 
@@ -11,7 +11,7 @@ Você pode mover um projeto por vez do Lakehouse v1 para o Lakehouse v2. Os outr
 A migração move as tabelas do projeto e tudo o que é construído sobre elas: consultas, expressões, visões, conjuntos de dados do Superset, colunas calculadas, métricas e regras de acesso a linhas.
 
 <Aside type="caution" title="Alterações feitas durante uma migração são perdidas">
-Uma migração copia seus dados como estão quando a execução começa. Tudo o que for gravado no projeto depois disso — uma execução de fluxo de trabalho, um arquivo importado, uma tabela editada — **não** é levado para a cópia migrada e **não** pode ser recuperado dela. Os agendamentos de fluxo de trabalho do próprio projeto são pausados enquanto a migração é executada e restaurados depois, mas nada impede uma execução manual ou uma importação. Um fluxo de trabalho iniciado durante uma migração exibe um aviso. Peça aos membros do projeto que não usem o projeto até que a migração termine.
+Uma migração copia seus dados como estão quando a execução começa. Uma tabela que já existia e foi gravada depois que sua cópia foi verificada é copiada novamente logo antes da troca. Uma tabela criada depois que a execução começa **não** é copiada, e tudo o que for gravado depois dessa última verificação — uma execução de fluxo de trabalho, um arquivo importado, uma tabela editada — também não. O que não é copiado **não** pode ser recuperado da cópia migrada. Os agendamentos de fluxo de trabalho do próprio projeto são pausados enquanto a migração é executada e restaurados depois, mas nada impede uma execução manual ou uma importação. Um fluxo de trabalho iniciado durante uma migração exibe um aviso. Peça aos membros do projeto que não usem o projeto até que a migração termine.
 </Aside>
 
 <Aside type="caution" title="A migração é de mão única">
@@ -24,7 +24,7 @@ Não existe migração de volta. Você pode desfazer uma migração e devolver o
 - Você precisa de acesso de Arquiteto ao projeto, e o projeto deve estar desbloqueado.
 - Seu plano precisa ter espaço para a cópia. Consulte [Verificação de armazenamento](#verificação-de-armazenamento).
 - Qualquer pessoa que consiga abrir um projeto pode executar a verificação de prontidão.
-- Execute primeiro a verificação de prontidão e resolva tudo o que ela recusar. Uma migração iniciada em um projeto que ela não consegue traduzir é interrompida no meio.
+- Execute primeiro a verificação de prontidão e resolva tudo o que ela recusar. Uma migração iniciada em um projeto que ela não consegue traduzir é interrompida no meio. Para verificar de uma só vez todos os projetos em que você é Arquiteto, consulte [Verificar todos os projetos de uma vez](#verificar-todos-os-projetos-de-uma-vez).
 - Planeje a indisponibilidade do projeto durante toda a execução, porque as gravações feitas durante a execução são perdidas.
 - Se outros projetos leem as tabelas deste projeto por meio de um compartilhamento de dados, migre esses projetos primeiro ou remova o compartilhamento. Um projeto que outros leem por meio de um compartilhamento de dados é migrado depois deles.
 
@@ -57,13 +57,70 @@ As áreas são tabelas, visões, etapas, painéis, compartilhamentos de dados e 
 
 ### O que a verificação de prontidão recusa
 
+Nenhuma dessas recusas pode ser reconhecida.
+
 | Recusa | Motivo |
 | --- | --- |
-| Uma coluna cujo tipo não tem equivalente no Lakehouse v2 | A migração recusa em vez de transformar a coluna silenciosamente em texto. Altere o tipo da coluna no projeto e execute a verificação novamente. |
+| Uma coluna cujo tipo não tem equivalente no Lakehouse v2, como uma duração (Interval), um bitmap, um decimal com mais de 38 dígitos ou um inteiro sem sinal de 32 ou 64 bits dentro de um array, mapa ou tupla, ou uma tupla dentro de um array, mapa ou tupla | A migração recusa em vez de transformar a coluna silenciosamente em texto. Altere o tipo da coluna no projeto e execute a verificação novamente. |
+| Uma coluna do tipo Geometry | O Lakehouse v2 não tem tipo de geometria. Converta a coluna em texto, como WKT, ou remova-a. |
+| Duas colunas de uma mesma tabela cujos nomes diferem apenas por maiúsculas e minúsculas | O Lakehouse v2 compara os nomes de coluna sem distinguir maiúsculas de minúsculas, portanto a tabela não pode ser criada. Renomeie uma delas. |
+| Uma visão que não pode ser recriada no Lakehouse v2 | A visão estaria ausente depois da troca. Corrija a consulta dela ou exclua-a e execute a verificação novamente. |
+| Outro projeto lê as tabelas deste projeto por meio de um compartilhamento de dados | As etapas desse projeto deixariam de funcionar quando este projeto fosse trocado. Migre esse projeto primeiro ou remova o compartilhamento. |
+| O mecanismo do Lakehouse v2 é antigo demais ou sua versão não pode ser lida | O PlaidCloud configura e atualiza o mecanismo. Entre em contato com o suporte. |
 | O warehouse de destino do Lakehouse v2 não pode ser resolvido | O lakehouse v2 do espaço de trabalho não está visível para o serviço que executa a migração. Este é um problema administrativo, que não pode ser resolvido no projeto. |
 | A proteção contra exclusão do bucket de armazenamento não pode ser confirmada | A janela de desfazer depende dela, portanto a migração não será iniciada sem ela. |
 
-As colunas JSON são migradas. As versões anteriores as recusavam; agora elas são compatíveis.
+As colunas JSON são migradas, exceto JSON dentro de um array, mapa ou tupla. As versões anteriores as recusavam; agora elas são compatíveis.
+
+Um projeto sem tabelas pode ser migrado. A verificação informa que não há dados a mover, e o projeto é trocado como está.
+
+Se este projeto lê as tabelas de outro projeto e esse projeto ainda está no Lakehouse v1, a verificação exibe um aviso. As etapas do projeto falham depois da troca até que esse projeto seja movido ou as etapas sejam alteradas.
+
+## Verificar todos os projetos de uma vez
+
+A verificação do espaço de trabalho analisa todos os projetos em que você é Arquiteto e que ainda estão no Lakehouse v1, para que você encontre e corrija problemas em todo o espaço de trabalho antes de migrar qualquer um deles. Ela não altera nada.
+
+<Steps>
+
+1. Abra o menu **Ferramentas**.
+
+2. Selecione **Verificar a prontidão de migração de todos os projetos…**. A janela **Verificação prévia da migração do workspace** é aberta.
+
+3. Selecione **Executar verificação prévia**. A análise é executada em segundo plano, um projeto por vez, e a janela mostra quantos projetos já foram concluídos.
+
+4. Selecione um projeto na lista para ver o que corrigir.
+
+</Steps>
+
+A lista mostra o **Estado** de cada projeto (**Pronto**, **Não pronto** ou **Não verificado**), seu número de **Bloqueios** e **Avisos**, quando foi a **Última análise** e se a coluna **Analisar** mostra **Atual** ou **Desatualizado**. Uma análise fica desatualizada quando o projeto é editado depois dela ou quando um projeto que o lê por meio de um compartilhamento de dados é editado. Um projeto na lixeira que ainda está no Lakehouse v1 também é listado, marcado como **(na lixeira)**. Ele bloqueia até que você o restaure ou o exclua permanentemente.
+
+Os detalhes de um projeto mostram estas seções, quando há algo nelas:
+
+| Seção | O que ela lista |
+| --- | --- |
+| **Bloqueios** | O que impede a migração do projeto, com **Como corrigir** para cada item. |
+| **Avisos** | O que muda ou precisa ser conferido, mas não impede a migração, com **Como corrigir** para cada item. |
+| **Notas** | Coisas que a análise notou e que não exigem nada de você. |
+| **Mudanças da plataforma, nada a fazer da sua parte** | Itens que o PlaidCloud trata, como o armazenamento do plano que não pôde ser lido ou medido, a configuração de exclusão reversível e a versão do mecanismo do Lakehouse v2. Eles não contam contra a prontidão de um projeto. |
+| **Corrigido desde a verificação anterior** | Bloqueios que a última análise encontrou e que não existem mais. |
+| **Novo desde a verificação anterior** | Bloqueios que são novos. |
+| **O que esta análise não consegue verificar** | Os limites da análise, por exemplo, que ela não enxerga colunas alteradas por fluxos de trabalho em execução, portanto analise novamente depois que eles forem executados. |
+
+Selecione **Baixar relatório** para salvar como arquivo CSV os bloqueios, avisos e notas de cada projeto, os bloqueios corrigidos desde a verificação anterior e os projetos não analisados. O arquivo não inclui os itens de **Mudanças da plataforma, nada a fazer da sua parte** nem de **O que esta análise não consegue verificar**.
+
+Somente uma análise é executada por vez em um espaço de trabalho, e ela cobre os projetos do membro que a iniciou. Se a análise de outro membro está em execução, ou foi a última, a janela informa isso e oculta os totais; os seus projetos continuam mostrando os últimos resultados. Execute a sua própria análise quando aquela terminar para atualizá-los. Depois que uma análise termina, o botão passa a exibir **Analisar novamente**; depois que uma foi interrompida, ele exibe **Reiniciar verificação prévia**.
+
+### A coluna de prontidão
+
+A lista de projetos tem uma coluna **Prontidão para o Lakehouse v2** enquanto algum projeto que você pode abrir ainda está no Lakehouse v1. Ela mostra uma etiqueta para cada projeto que ainda está no Lakehouse v1, exceto um projeto na lixeira:
+
+| Etiqueta | Significado |
+| --- | --- |
+| **Pronto · 4 de mar.** | A última análise, nesse dia, não encontrou bloqueios. Os avisos não contam. |
+| **Não pronto (3) · 4 de mar.** | A última análise encontrou essa quantidade de bloqueios. |
+| **Não verificado** | O projeto nunca foi analisado ou sua última análise falhou. Não tem data. |
+
+Uma etiqueta de um projeto que mudou depois da análise usa uma cor de aviso, e sua dica informa isso. Se você é Arquiteto do projeto, selecione a etiqueta dele para abrir o relatório na janela **Verificação prévia da migração do workspace**. As etiquetas são lidas novamente quando uma análise termina enquanto essa janela está aberta e, caso contrário, quando a lista de projetos é atualizada, no máximo a cada dez minutos.
 
 ## Verificação de armazenamento
 
@@ -90,7 +147,7 @@ Antes de uma execução começar, o PlaidCloud verifica se o seu plano tem espa�
 
 5. Selecione **Iniciar migração** ou marque **Iniciar em um horário agendado**, defina o horário e selecione **Agendar migração**. Uma migração agendada exibe um banner no projeto, e você pode cancelá-la antes que ela comece. Quando ela começa, o PlaidCloud verifica novamente a prontidão, a compatibilidade, a capacidade e as suas permissões.
 
-6. Inicie a execução. A caixa de diálogo de progresso mostra cada tabela à medida que ela é copiada e verificada. Os agendamentos de fluxo de trabalho habilitados do projeto são pausados durante a execução. Você pode fechar a caixa de diálogo e reabri-la a partir da lista de execuções; a execução continua de qualquer forma.
+6. Inicie a execução. A caixa de diálogo de progresso mostra cada tabela à medida que ela é copiada e verificada. Várias tabelas são copiadas ao mesmo tempo. Os agendamentos de fluxo de trabalho habilitados do projeto são pausados durante a execução. Você pode fechar a caixa de diálogo e reabri-la a partir da lista de execuções; a execução continua de qualquer forma.
 
 </Steps>
 
@@ -125,13 +182,9 @@ Seus dados são migrados. Algumas coisas construídas sobre o mecanismo antigo, 
 | Limites de comprimento `VARCHAR(n)` | O limite de comprimento é descartado. As colunas de texto passam a ser texto sem restrição; os valores existentes não são afetados. |
 | Larguras estreitas de inteiros | Os tipos de inteiros pequenos passam a ser inteiros de 32 bits. Os valores não são afetados. |
 | Precisão de fração de segundo em timestamps | Uma precisão declarada é descartada. |
-| Colunas espaciais, de geometria e de bitmap | Migradas, mas excluídas da comparação automática de valores — confira-as você mesmo. |
-| Colunas binárias, de array e de mapa | Migradas, mas excluídas da comparação automática de valores — confira-as você mesmo. |
+| Colunas booleanas, de ponto flutuante, de array, de mapa e de tupla | Migradas, mas comparadas depois da cópia apenas pela contagem de valores não nulos — confira os valores você mesmo. |
+| Colunas de inteiros sem sinal de 64 bits | Migradas como decimais inteiros de 20 dígitos, portanto valores acima de 9.223.372.036.854.775.807 mantêm seu valor. |
 | Colunas JSON | Migradas com seus tipos mantidos. Um número dentro de um JSON grande demais para armazenamento exato é armazenado com precisão dupla e informado. |
-
-<Aside type="caution" title="Inteiros sem sinal muito grandes">
-Uma coluna de inteiros sem sinal de 64 bits com valores acima de 9.223.372.036.854.775.807 não pode ser representada no Lakehouse v2, e esses valores não são informados como uma recusa. Se um projeto armazena inteiros sem sinal próximos desse limite, confira-os antes e depois da migração.
-</Aside>
 
 ## Desfazer uma migração
 
@@ -143,6 +196,14 @@ Use-o se os resultados parecerem errados depois da migração — exceto os valo
 
 Depois da janela de desfazer, os dados originais são excluídos e a migração se torna definitiva.
 
+## Excluir um projeto após uma migração
+
+Excluir um projeto também remove os dados que suas migrações copiaram para um lakehouse do PlaidCloud que o projeto não está usando. Isso inclui a cópia que uma migração com falha deixa para trás. Um projeto na lixeira mantém seus dados até ser excluído, e um projeto que ficou na lixeira por 90 dias é excluído automaticamente.
+
+- As tabelas copiadas são removidas. O namespace em que estavam também é removido, mas somente quando não há mais nada nele e o nome dele é o do próprio projeto. Caso contrário, ele permanece, e um administrador do espaço de trabalho pode excluí-lo em [Namespaces sem proprietário](/pt-br/guides/data/lakehouse-window/#namespaces-sem-proprietário).
+- Um lakehouse que você mesmo conectou não é alterado.
+- A exclusão é recusada enquanto uma migração do projeto está em execução ou agendada e ainda não venceu. Interrompa-a primeiro, na caixa de diálogo de progresso dela: **Abortar** em uma migração em execução ou **Cancelar migração agendada** em uma agendada. Uma execução que está fazendo a troca não pode ser interrompida; aguarde a conclusão. Se a limpeza falhar, o projeto é mantido com seus dados, e você pode excluí-lo novamente.
+
 ## Depois da migração
 
 As sessões que já estavam abertas continuam lendo a cópia com a qual começaram até serem encerradas. Uma sessão de aplicativo Panel de longa duração, em particular, continua servindo os dados antigos até ser reiniciada. Reinicie as sessões de longa duração depois de uma migração para que elas passem a usar o Lakehouse v2.
@@ -150,5 +211,6 @@ As sessões que já estavam abertas continuam lendo a cópia com a qual começar
 ## Relacionados
 
 - [Gerenciamento do Lakehouse](/pt-br/reference/expressions/lakehouse-v2/lakehouse-management/)
+- [A janela Lakehouse](/pt-br/guides/data/lakehouse-window/#namespaces-sem-proprietário)
 - [Vincular um projeto a um Lakehouse externo](/pt-br/guides/connections/external-lakehouse/)
 - [Tipo de dados Vector](/pt-br/guides/data/vector-data-type/)

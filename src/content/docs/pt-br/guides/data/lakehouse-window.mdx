@@ -1,10 +1,12 @@
 ---
 title: A janela Lakehouse
-description: Acompanhe e analise o perfil de consultas, verifique a carga, navegue por catálogos e tabelas com seus instantâneos, copie uma consulta de viagem no tempo, gerencie data warehouses (administradores do espaço de trabalho) e gerencie usuários de banco de dados e a computação na janela Lakehouse.
+description: Acompanhe e analise o perfil de consultas, verifique a carga, navegue por catálogos e tabelas com seus instantâneos, copie uma consulta de viagem no tempo, gerencie data warehouses e exclua namespaces que nenhum projeto usa (administradores do espaço de trabalho) e gerencie usuários de banco de dados e a computação na janela Lakehouse.
 sidebar:
   order: 6
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/data/lakehouse-window.mdx
 ---
+
+import { Steps } from '@astrojs/starlight/components';
 
 A janela **Lakehouse** mostra o que está em execução no seu lakehouse e como ele está configurado. No aplicativo Analyze, clique em **Lakehouse** para abri-la; ela está disponível para membros que podem ler o lakehouse. Uma barra no lado esquerdo lista as páginas da janela.
 
@@ -15,7 +17,7 @@ A janela **Lakehouse** mostra o que está em execução no seu lakehouse e como 
 | **Carga** | O quanto o lakehouse está ocupado. |
 | **Catálogo** | Os namespaces e as tabelas de um catálogo do lakehouse, com os detalhes de cada tabela. |
 
-Em **Administração**, a barra lista **Catálogos Lakehouse**, **Armazéns**, **Usuários do banco de dados** e **Computação**. **Armazéns** é exibida apenas para administradores do espaço de trabalho que também possam abrir o **Lakehouse**, o que exige o escopo `analyze.lakehouse.read`; consulte [Gerenciar data warehouses](/pt-br/guides/connections/external-lakehouse/#gerenciar-data-warehouses). **Usuários do banco de dados** e **Computação** são exibidas apenas para membros que têm a função de administrador do Lakehouse ou a função de cluster do Lakehouse; sem a função, a página não é listada.
+Em **Administração**, a barra lista **Catálogos Lakehouse**, **Armazéns**, **Namespaces sem proprietário**, **Usuários do banco de dados** e **Computação**. **Armazéns** e **Namespaces sem proprietário** são exibidas apenas para administradores do espaço de trabalho que também possam abrir o **Lakehouse**, o que exige o escopo `analyze.lakehouse.read`; consulte [Gerenciar data warehouses](/pt-br/guides/connections/external-lakehouse/#gerenciar-data-warehouses) e [Namespaces sem proprietário](#namespaces-sem-proprietário). **Usuários do banco de dados** e **Computação** são exibidas apenas para membros que têm a função de administrador do Lakehouse ou a função de cluster do Lakehouse; sem a função, a página não é listada.
 
 ## Consultas
 
@@ -76,3 +78,51 @@ Em **Histórico**, use a ação **Copy query as of this snapshot** de uma linha 
 **Database users** lista os usuários de banco de dados que podem se conectar ao lakehouse e permite adicioná-los, alterá-los e removê-los. **Compute** mostra a integridade dos nós de computação do lakehouse e oferece **Reiniciar computação**, uma reinicialização gradual para quando as consultas estiverem travadas. Ela substitui os nós de computação um de cada vez; assim, as consultas em execução em um nó que está sendo substituído falham, enquanto os outros nós continuam atendendo novas consultas. Há um intervalo de espera entre as reinicializações.
 
 ![A página Compute com cada parte do cluster pronta e o cartão de reinicialização gradual](/images/lakehouse/lakehouse-compute.png)
+
+## Namespaces sem proprietário
+
+Um namespace guarda as tabelas de um projeto no lakehouse. Quando nenhum projeto é mais dono de um namespace, ele mantém seu armazenamento. **Namespaces sem proprietário** os lista, para que um administrador do espaço de trabalho verifique cada um e o exclua.
+
+A página abrange os lakehouses do PlaidCloud que têm um catálogo. Um lakehouse que você mesmo conectou, como um data warehouse Snowflake ou Databricks, não é verificado. Um namespace conta como tendo proprietário quando algum projeto o possui, inclusive um projeto na lixeira, e os namespaces que o PlaidCloud mantém para uso próprio nunca são listados.
+
+**Atualizar** lê a lista novamente. Se o PlaidCloud não conseguir ler os namespaces de um lakehouse, um aviso acima da lista o identifica, e a lista fica incompleta.
+
+| Coluna | O que mostra |
+|---|---|
+| **Lakehouse** | O lakehouse que contém o namespace. |
+| **Namespace** | O nome do namespace. |
+| **Status** | **Sem projeto** quando nenhum projeto o possui, ou **Resto de uma migração** quando uma [migração de lakehouse](/pt-br/guides/data/migrate-project-lakehouse/) copiou dados para ele. |
+| **Projeto** | O projeto ao qual ele pertence, quando o PlaidCloud consegue identificá-lo. |
+| **Tabelas** e **Tamanho** | Quantas tabelas ele contém e quanto espaço elas ocupam, de acordo com os números de armazenamento mais recentes. Um traço significa que o PlaidCloud não tem números para o namespace: ele não contém tabelas, foi criado depois da última medição noturna, ou outro lakehouse tem um namespace com o mesmo nome. |
+| **Por que não pode ser excluído** | Vazio quando você pode excluir o namespace. |
+
+### Quando um namespace ainda não pode ser excluído
+
+Uma linha com um motivo em **Por que não pode ser excluído** não tem o ícone de exclusão, e **Excluir** aparece esmaecido nos menus dela. O motivo é um destes:
+
+| Motivo | O que fazer |
+|---|---|
+| Um registro de migração diz que um projeto usa o namespace. | Deixe-o como está enquanto o projeto existir; o projeto lê seus dados dele. Se o projeto foi excluído, entre em contato com o suporte. |
+| Uma execução de migração está ativa. | Interrompa a execução primeiro, na caixa de diálogo de progresso dela: **Abortar** em uma migração em execução ou **Cancelar migração agendada** em uma agendada. Abra a execução pela lista em **Migrar projeto para o Lakehouse v2…**, no menu **Ferramentas**. Uma execução que está fazendo a troca não pode ser interrompida; aguarde a conclusão. |
+| Uma troca do projeto não foi concluída. | Entre em contato com o suporte. |
+| O ID de um projeto está no nome do namespace, mas o projeto pode estar vinculado a outro lakehouse, ou a lista de projetos não o incluiu. | Verifique esse projeto antes de excluir qualquer coisa. |
+| O PlaidCloud encontrou o namespace sem proprietário pela primeira vez há menos de 20 horas. | Tente novamente mais tarde. A espera evita que um projeto que ainda está sendo criado perca seu namespace. |
+| A lista de projetos parece incompleta: há mais namespaces com nome de projeto sem proprietário do que projetos. | Entre em contato com o suporte, que remove esses namespaces. |
+
+### Excluir um namespace
+
+Excluir exige acesso de gravação ao lakehouse, o escopo `analyze.lakehouse.write`. Sem ele, **Excluir** aparece esmaecido e nenhuma linha mostra o ícone de exclusão.
+
+<Steps>
+
+1. Selecione o ícone de exclusão no início da linha ou clique com o botão direito na linha e escolha **Excluir**.
+
+2. Em **Excluir namespace**, leia quais tabelas e quanto espaço serão removidos e digite o nome do namespace. No caso de um resto de migração cujo projeto ainda existe, a caixa de diálogo também informa que a migração desse projeto não poderá mais ser retomada.
+
+3. Confirme com **Excluir**.
+
+</Steps>
+
+As tabelas e os arquivos do namespace são removidos e não podem ser restaurados. O PlaidCloud verifica novamente quando você confirma e recusa a exclusão, informando o motivo, se o namespace passou a ter um proprietário ou deixou de poder ser excluído. Se o lakehouse não confirmar que o namespace foi removido, um aviso informa que ele ainda pode existir; atualize a lista para verificar.
+
+O PlaidCloud nunca exclui um namespace desta página por conta própria. A exceção é um **Resto de uma migração**: quando o projeto dele é excluído, inclusive pela exclusão automática de um projeto que ficou na lixeira por 90 dias, as tabelas dele são removidas junto. O namespace também é removido, mas somente quando não há mais nada nele e ele tem o nome do próprio projeto. Consulte [Excluir um projeto após uma migração](/pt-br/guides/data/migrate-project-lakehouse/#excluir-um-projeto-após-uma-migração).

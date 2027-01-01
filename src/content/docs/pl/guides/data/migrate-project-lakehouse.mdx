@@ -1,6 +1,6 @@
 ---
 title: Migracja projektu do Lakehouse v2
-description: Przenieś pojedynczy projekt z Lakehouse v1 do Lakehouse v2 z menu Narzędzia — co odrzuca sprawdzenie gotowości, co zmienia się w wynikach i ile czasu masz na przerwanie.
+description: Sprawdź, które projekty są gotowe do Lakehouse v2, a następnie przenieś pojedynczy projekt z Lakehouse v1 do Lakehouse v2 z menu Narzędzia — co odrzuca sprawdzenie gotowości, co zmienia się w wynikach i ile czasu masz na przerwanie.
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/data/migrate-project-lakehouse.mdx
 ---
 
@@ -11,7 +11,7 @@ Projekty możesz przenosić z Lakehouse v1 do Lakehouse v2 pojedynczo. Pozostał
 Migracja obejmuje tabele projektu i wszystko, co na nich zbudowano: zapytania, wyrażenia, widoki, zbiory danych Superset, kolumny obliczane, metryki i reguły dostępu do wierszy.
 
 <Aside type="caution" title="Zmiany wprowadzone podczas migracji zostaną utracone">
-Migracja kopiuje dane w stanie z chwili rozpoczęcia uruchomienia. Wszystko, co zostanie zapisane w projekcie później — uruchomienie przepływu pracy, zaimportowany plik, edytowana tabela — **nie** jest przenoszone i **nie** da się tego odzyskać ze zmigrowanej kopii. Harmonogramy przepływów pracy projektu są wstrzymywane na czas migracji i przywracane po jej zakończeniu, ale nic nie blokuje ręcznego uruchomienia ani importu. Przepływ pracy uruchomiony podczas migracji wyświetla ostrzeżenie. Poproś członków projektu, aby nie korzystali z projektu do czasu zakończenia migracji.
+Migracja kopiuje dane w stanie z chwili rozpoczęcia uruchomienia. Istniejąca już tabela zapisana po sprawdzeniu jej kopii jest kopiowana ponownie tuż przed przełączeniem. Tabela utworzona po rozpoczęciu uruchomienia **nie** jest kopiowana, podobnie jak wszystko, co zostanie zapisane po ostatnim sprawdzeniu — uruchomienie przepływu pracy, zaimportowany plik, edytowana tabela. Tego, co nie zostało skopiowane, **nie** da się odzyskać ze zmigrowanej kopii. Harmonogramy przepływów pracy projektu są wstrzymywane na czas migracji i przywracane po jej zakończeniu, ale nic nie blokuje ręcznego uruchomienia ani importu. Przepływ pracy uruchomiony podczas migracji wyświetla ostrzeżenie. Poproś członków projektu, aby nie korzystali z projektu do czasu zakończenia migracji.
 </Aside>
 
 <Aside type="caution" title="Migracja jest jednokierunkowa">
@@ -24,7 +24,7 @@ Nie ma migracji powrotnej. Możesz cofnąć migrację i przywrócić projekt do 
 - Potrzebujesz dostępu Architekta do projektu, a projekt musi być odblokowany.
 - Twój plan musi mieć miejsce na kopię. Zobacz [Sprawdzenie miejsca w magazynie](#sprawdzenie-miejsca-w-magazynie).
 - Sprawdzenie gotowości może uruchomić każdy, kto może otworzyć projekt.
-- Najpierw uruchom sprawdzenie gotowości i rozwiąż wszystko, co zostanie odrzucone. Migracja rozpoczęta w projekcie, którego nie potrafi przekształcić, zatrzymuje się w połowie.
+- Najpierw uruchom sprawdzenie gotowości i rozwiąż wszystko, co zostanie odrzucone. Migracja rozpoczęta w projekcie, którego nie potrafi przekształcić, zatrzymuje się w połowie. Aby sprawdzić w jednym przebiegu wszystkie projekty, w których jesteś Architektem, zobacz [Sprawdź wszystkie projekty naraz](#sprawdź-wszystkie-projekty-naraz).
 - Zaplanuj niedostępność projektu na czas trwania uruchomienia, ponieważ zapisy wykonane w trakcie uruchomienia są tracone.
 - Jeśli inne projekty odczytują tabele tego projektu przez udostępnienie danych, najpierw zmigruj te projekty albo usuń udostępnienie. Projekt, który inni odczytują przez udostępnienie danych, jest migrowany po nich.
 
@@ -57,13 +57,70 @@ Obszary to tabele, widoki, kroki, pulpity, udostępnienia danych i pojemność. 
 
 ### Co odrzuca sprawdzenie gotowości
 
+Żadnego z tych odrzuceń nie można potwierdzić.
+
 | Odrzucenie | Powód |
 | --- | --- |
-| Kolumna typu, który nie ma odpowiednika w Lakehouse v2 | Migracja odrzuca ją, zamiast po cichu zamieniać kolumnę w tekst. Zmień typ kolumny w projekcie, a następnie uruchom sprawdzenie ponownie. |
+| Kolumna typu, który nie ma odpowiednika w Lakehouse v2, na przykład czas trwania (Interval), mapa bitowa, liczba dziesiętna z więcej niż 38 cyframi albo 32- lub 64-bitowa liczba całkowita bez znaku wewnątrz tablicy, mapy lub krotki, albo krotka wewnątrz tablicy, mapy lub krotki | Migracja odrzuca ją, zamiast po cichu zamieniać kolumnę w tekst. Zmień typ kolumny w projekcie, a następnie uruchom sprawdzenie ponownie. |
+| Kolumna typu Geometry | Lakehouse v2 nie ma typu geometrycznego. Przekształć kolumnę w tekst, na przykład WKT, albo ją usuń. |
+| Dwie kolumny w jednej tabeli, których nazwy różnią się tylko wielkością liter | Lakehouse v2 porównuje nazwy kolumn bez względu na wielkość liter, więc nie można utworzyć tabeli. Zmień nazwę jednej z nich. |
+| Widok, którego nie można ponownie utworzyć w Lakehouse v2 | Po przełączeniu widoku by brakowało. Popraw jego zapytanie albo go usuń, a następnie uruchom sprawdzenie ponownie. |
+| Inny projekt odczytuje tabele tego projektu przez udostępnienie danych | Kroki tego projektu przestałyby działać po przełączeniu tego projektu. Najpierw zmigruj tamten projekt albo usuń udostępnienie. |
+| Silnik Lakehouse v2 jest zbyt stary albo nie można odczytać jego wersji | PlaidCloud konfiguruje i uaktualnia silnik. Skontaktuj się z pomocą techniczną. |
 | Nie można ustalić docelowej hurtowni Lakehouse v2 | Lakehouse v2 obszaru roboczego nie jest widoczny dla usługi wykonującej migrację. To problem administracyjny, którego nie rozwiążesz w projekcie. |
 | Nie można potwierdzić ochrony przed usunięciem w zasobniku magazynu | Od niej zależy okres umożliwiający cofnięcie, więc bez niej migracja się nie rozpocznie. |
 
-Kolumny JSON są migrowane. Wcześniejsze wydania je odrzucały; teraz są obsługiwane.
+Kolumny JSON są migrowane, z wyjątkiem JSON wewnątrz tablicy, mapy lub krotki. Wcześniejsze wydania je odrzucały; teraz są obsługiwane.
+
+Projekt bez tabel można zmigrować. Sprawdzenie zaznacza, że nie ma danych do przeniesienia, a projekt zostaje przełączony w obecnym stanie.
+
+Jeśli ten projekt odczytuje tabele innego projektu, który nadal jest w Lakehouse v1, sprawdzenie wyświetla ostrzeżenie. Kroki projektu kończą się niepowodzeniem po przełączeniu, dopóki tamten projekt nie zostanie przeniesiony albo kroki nie zostaną zmienione.
+
+## Sprawdź wszystkie projekty naraz
+
+Sprawdzenie obszaru roboczego skanuje każdy projekt, w którym jesteś Architektem i który nadal jest w Lakehouse v1, dzięki czemu możesz znaleźć i naprawić problemy w całym obszarze roboczym, zanim którykolwiek projekt zostanie zmigrowany. Niczego nie zmienia.
+
+<Steps>
+
+1. Otwórz menu **Narzędzia**.
+
+2. Wybierz **Sprawdzenie gotowości migracji wszystkich projektów…**. Otwiera się okno **Kontrola wstępna migracji obszaru roboczego**.
+
+3. Wybierz **Uruchom kontrolę wstępną**. Skanowanie działa w tle, projekt po projekcie, a okno pokazuje, ile projektów jest gotowych.
+
+4. Wybierz projekt na liście, aby zobaczyć, co naprawić.
+
+</Steps>
+
+Lista pokazuje **Stan** każdego projektu (**Gotowe**, **Niegotowy** lub **Nie sprawdzono**), liczbę jego **Blokady** i **Ostrzeżenia**, czas, kiedy był **Ostatnie skanowanie**, oraz to, czy **Skanuj** jest **Bieżące**, czy **Nieaktualne**. Skanowanie jest nieaktualne, gdy projekt został edytowany po nim albo gdy edytowano projekt, który odczytuje go przez udostępnienie danych. Projekt w koszu, który nadal jest w Lakehouse v1, również jest wymieniony i oznaczony **(w koszu)**. Blokuje, dopóki go nie przywrócisz albo nie usuniesz trwale.
+
+Szczegóły projektu pokazują poniższe sekcje, jeśli coś w nich jest:
+
+| Sekcja | Co zawiera |
+| --- | --- |
+| **Blokady** | Co uniemożliwia migrację projektu, wraz z **Sposób naprawy** dla każdej pozycji. |
+| **Ostrzeżenia** | Co się zmienia lub wymaga sprawdzenia, ale nie zatrzymuje migracji, wraz z **Sposób naprawy** dla każdej pozycji. |
+| **Notatki** | Rzeczy, które zauważyło skanowanie i które nie wymagają od Ciebie działania. |
+| **Zmiany platformy, żadne działanie nie jest wymagane** | Pozycje obsługiwane przez PlaidCloud, takie jak pamięć planów, której nie udało się odczytać ani zmierzyć, ustawienie miękkiego usuwania i wersja silnika Lakehouse v2. Nie wliczają się do gotowości projektu. |
+| **Naprawiono od poprzedniego skanowania** | Blokady znalezione w poprzednim skanowaniu, których już nie ma. |
+| **Nowe od poprzedniego skanowania** | Blokady, które są nowe. |
+| **Czego to skanowanie nie może sprawdzić** | Ograniczenia skanowania, na przykład to, że nie widzi kolumn zmienianych przez uruchomione przepływy pracy, więc po ich uruchomieniu przeskanuj ponownie. |
+
+Wybierz **Pobierz raport**, aby zapisać jako plik CSV blokady, ostrzeżenia i notatki każdego projektu, blokady naprawione od poprzedniego skanowania oraz projekty, które nie zostały przeskanowane. Plik nie zawiera pozycji z **Zmiany platformy, żadne działanie nie jest wymagane** ani z **Czego to skanowanie nie może sprawdzić**.
+
+Jednocześnie w obszarze roboczym działa tylko jedno skanowanie i obejmuje ono projekty członka, który je uruchomił. Jeśli działa skanowanie innego członka albo było ostatnie, okno informuje o tym i ukrywa sumy; Twoje projekty nadal pokazują ostatnie wyniki. Uruchom własne skanowanie po zakończeniu tamtego, aby je odświeżyć. Po zakończeniu skanowania przycisk ma etykietę **Skanuj ponownie**; po przerwanym skanowaniu ma etykietę **Uruchom kontrolę wstępną ponownie**.
+
+### Kolumna gotowości
+
+Lista projektów ma kolumnę **Gotowość do Lakehouse v2**, dopóki którykolwiek projekt, który możesz otworzyć, jest nadal w Lakehouse v1. Pokazuje znacznik dla każdego projektu, który nadal jest w Lakehouse v1, z wyjątkiem projektu w koszu:
+
+| Znacznik | Znaczenie |
+| --- | --- |
+| **Gotowe · 4 mar** | Ostatnie skanowanie, z tego dnia, nie znalazło blokad. Ostrzeżenia się nie liczą. |
+| **Niegotowy (3) · 4 mar** | Ostatnie skanowanie znalazło tyle blokad. |
+| **Nie sprawdzono** | Projekt nigdy nie był skanowany albo jego ostatnie skanowanie się nie powiodło. Nie ma daty. |
+
+Znacznik projektu, który zmienił się po skanowaniu, ma kolor ostrzegawczy, a jego podpowiedź o tym informuje. Jeśli jesteś Architektem w projekcie, wybierz jego znacznik, aby otworzyć jego raport w oknie **Kontrola wstępna migracji obszaru roboczego**. Znaczniki są odczytywane ponownie po zakończeniu skanowania, gdy to okno jest otwarte, a w przeciwnym razie przy odświeżeniu listy projektów, co najwyżej co dziesięć minut.
 
 ## Sprawdzenie miejsca w magazynie
 
@@ -90,7 +147,7 @@ Przed rozpoczęciem uruchomienia PlaidCloud sprawdza, czy Twój plan ma miejsce 
 
 5. Wybierz **Rozpocznij migrację** albo zaznacz **Rozpocznij o zaplanowanej godzinie**, ustaw godzinę i wybierz **Zaplanuj migrację**. Zaplanowana migracja wyświetla w projekcie baner i możesz ją anulować przed rozpoczęciem. Gdy się rozpocznie, PlaidCloud ponownie sprawdza gotowość, zgodność, pojemność i Twoje uprawnienia.
 
-6. Rozpocznij uruchomienie. Okno postępu pokazuje każdą tabelę w trakcie kopiowania i sprawdzania. Włączone harmonogramy przepływów pracy projektu są wstrzymywane na czas uruchomienia. Możesz zamknąć okno i ponownie otworzyć je z listy uruchomień; uruchomienie trwa w obu przypadkach.
+6. Rozpocznij uruchomienie. Okno postępu pokazuje każdą tabelę w trakcie kopiowania i sprawdzania. Kilka tabel jest kopiowanych jednocześnie. Włączone harmonogramy przepływów pracy projektu są wstrzymywane na czas uruchomienia. Możesz zamknąć okno i ponownie otworzyć je z listy uruchomień; uruchomienie trwa w obu przypadkach.
 
 </Steps>
 
@@ -125,13 +182,9 @@ Twoje dane są migrowane. Niektóre elementy zbudowane na starym silniku oraz ni
 | Ograniczenia długości `VARCHAR(n)` | Ograniczenie długości jest usuwane. Kolumny tekstowe stają się tekstem bez ograniczeń; istniejące wartości pozostają bez zmian. |
 | Wąskie szerokości liczb całkowitych | Małe typy całkowite stają się 32-bitowymi liczbami całkowitymi. Wartości pozostają bez zmian. |
 | Precyzja ułamków sekund w znacznikach czasu | Zadeklarowana precyzja jest usuwana. |
-| Kolumny przestrzenne, geometryczne i bitmapowe | Są migrowane, ale wyłączone z automatycznego porównywania wartości — sprawdź je samodzielnie. |
-| Kolumny binarne, tablicowe i mapowe | Są migrowane, ale wyłączone z automatycznego porównywania wartości — sprawdź je samodzielnie. |
+| Kolumny logiczne, zmiennoprzecinkowe, tablicowe, mapowe i krotkowe | Są migrowane, ale po skopiowaniu porównywane tylko według liczby wartości innych niż null — sprawdź wartości samodzielnie. |
+| Kolumny 64-bitowych liczb całkowitych bez znaku | Są migrowane jako 20-cyfrowe liczby dziesiętne całkowite, więc wartości powyżej 9 223 372 036 854 775 807 zachowują swoją wartość. |
 | Kolumny JSON | Są migrowane z zachowaniem typów. Liczba wewnątrz JSON zbyt duża do dokładnego zapisu jest przechowywana z podwójną precyzją i zgłaszana. |
-
-<Aside type="caution" title="Bardzo duże liczby całkowite bez znaku">
-Kolumny 64-bitowych liczb całkowitych bez znaku z wartościami powyżej 9 223 372 036 854 775 807 nie mogą być reprezentowane w Lakehouse v2, a takie wartości nie są zgłaszane jako odrzucenie. Jeśli projekt przechowuje liczby całkowite bez znaku bliskie tej granicy, sprawdź je przed migracją i po niej.
-</Aside>
 
 ## Cofanie migracji
 
@@ -143,6 +196,14 @@ Użyj go, jeśli wyniki po migracji wyglądają nieprawidłowo — z wyjątkiem 
 
 Po upływie okresu umożliwiającego cofnięcie oryginalne dane są usuwane, a migracja jest ostateczna.
 
+## Usuwanie projektu po migracji
+
+Usunięcie projektu usuwa także dane, które jego migracje skopiowały do lakehouse PlaidCloud, którego projekt nie używa. Dotyczy to kopii pozostawionej przez nieudaną migrację. Projekt w koszu zachowuje swoje dane do czasu usunięcia, a projekt, który pozostał w koszu przez 90 dni, jest usuwany automatycznie.
+
+- Skopiowane tabele są usuwane. Przestrzeń nazw, w której się znajdowały, również jest usuwana, ale tylko wtedy, gdy nie ma w niej nic innego i jej nazwa pochodzi od samego projektu. W przeciwnym razie pozostaje, a administrator obszaru roboczego może ją usunąć na stronie [Przestrzenie nazw bez właściciela](/pl/guides/data/lakehouse-window/#przestrzenie-nazw-bez-właściciela).
+- Lakehouse połączony samodzielnie nie jest ruszany.
+- Usunięcie jest odrzucane, gdy migracja projektu jest uruchomiona lub zaplanowana i jeszcze nie nadszedł jej termin. Najpierw ją zatrzymaj w jej oknie postępu: **Przerwij** dla migracji w toku albo **Anuluj zaplanowaną migrację** dla zaplanowanej. Uruchomienia, które jest w trakcie przełączania, nie można zatrzymać; poczekaj, aż się zakończy. Jeśli czyszczenie się nie powiedzie, projekt zostaje wraz ze swoimi danymi i możesz go usunąć ponownie.
+
 ## Po migracji
 
 Sesje, które były już otwarte, nadal odczytują kopię, z którą zaczęły, do czasu zakończenia. Zwłaszcza długotrwała sesja aplikacji Panel nadal obsługuje stare dane, dopóki nie zostanie uruchomiona ponownie. Po migracji uruchom ponownie długotrwałe sesje, aby korzystały z Lakehouse v2.
@@ -150,5 +211,6 @@ Sesje, które były już otwarte, nadal odczytują kopię, z którą zaczęły, 
 ## Powiązane
 
 - [Zarządzanie Lakehouse](/pl/reference/expressions/lakehouse-v2/lakehouse-management/)
+- [Okno Lakehouse](/pl/guides/data/lakehouse-window/#przestrzenie-nazw-bez-właściciela)
 - [Powiązanie projektu z zewnętrznym Lakehouse](/pl/guides/connections/external-lakehouse/)
 - [Typ danych Vector](/pl/guides/data/vector-data-type/)

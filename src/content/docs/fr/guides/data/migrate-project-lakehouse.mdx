@@ -1,6 +1,6 @@
 ---
 title: Migrer un projet vers Lakehouse v2
-description: Faites passer un projet de Lakehouse v1 à Lakehouse v2 depuis le menu Outils, avec ce que la vérification de préparation refuse, ce qui change dans vos résultats et le délai dont vous disposez pour annuler.
+description: Vérifiez quels projets sont prêts pour Lakehouse v2, puis faites passer un projet de Lakehouse v1 à Lakehouse v2 depuis le menu Outils, avec ce que la vérification de préparation refuse, ce qui change dans vos résultats et le délai dont vous disposez pour annuler.
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/data/migrate-project-lakehouse.mdx
 ---
 
@@ -11,7 +11,7 @@ Vous pouvez faire passer un projet à la fois de Lakehouse v1 à Lakehouse v2. L
 La migration déplace les tables du projet et tout ce qui repose sur elles : requêtes, expressions, vues, jeux de données Superset, colonnes calculées, métriques et règles d'accès aux lignes.
 
 <Aside type="caution" title="Les modifications effectuées pendant une migration sont perdues">
-Une migration copie vos données dans l'état où elles se trouvent au démarrage de l'exécution. Tout ce qui est écrit dans le projet après ce moment (exécution d'un workflow, fichier importé, table modifiée) n'est **pas** reporté et **n'est pas** récupérable à partir de la copie migrée. Les planifications de workflow du projet sont suspendues pendant la migration et rétablies ensuite, mais rien n'empêche une exécution manuelle ou une importation. Un workflow lancé pendant une migration affiche un avertissement. Demandez aux membres du projet de ne pas y toucher tant que la migration n'est pas terminée.
+Une migration copie vos données dans l'état où elles se trouvent au démarrage de l'exécution. Une table qui existait déjà et qui est écrite après la vérification de sa copie est copiée de nouveau juste avant le basculement. Une table créée après le démarrage de l'exécution n'est **pas** copiée, pas plus que tout ce qui est écrit après cette dernière vérification (exécution d'un workflow, fichier importé, table modifiée). Ce qui n'est pas copié **n'est pas** récupérable à partir de la copie migrée. Les planifications de workflow du projet sont suspendues pendant la migration et rétablies ensuite, mais rien n'empêche une exécution manuelle ou une importation. Un workflow lancé pendant une migration affiche un avertissement. Demandez aux membres du projet de ne pas y toucher tant que la migration n'est pas terminée.
 </Aside>
 
 <Aside type="caution" title="La migration est à sens unique">
@@ -24,7 +24,7 @@ Il n'existe aucune migration inverse. Vous pouvez annuler une migration et ramen
 - Vous avez besoin d'un accès Architecte au projet, et le projet doit être déverrouillé.
 - Votre offre doit disposer de l'espace nécessaire pour la copie. Voir [Contrôle du stockage](#contrôle-du-stockage).
 - Toute personne qui peut ouvrir un projet peut exécuter la vérification de préparation.
-- Exécutez d'abord la vérification de préparation et résolvez tout ce qu'elle refuse. Une migration lancée sur un projet qu'elle ne peut pas traduire s'arrête en cours de route.
+- Exécutez d'abord la vérification de préparation et résolvez tout ce qu'elle refuse. Une migration lancée sur un projet qu'elle ne peut pas traduire s'arrête en cours de route. Pour vérifier en une seule fois tous les projets dont vous êtes Architecte, consultez [Vérifier tous les projets en une fois](#vérifier-tous-les-projets-en-une-fois).
 - Prévoyez que le projet soit indisponible pendant toute la durée de l'exécution, car les écritures effectuées pendant l'exécution sont perdues.
 - Si d'autres projets lisent les tables de ce projet via un partage de données, migrez d'abord ces projets, ou supprimez le partage. Un projet que d'autres lisent via un partage de données est migré après eux.
 
@@ -57,13 +57,70 @@ Les domaines sont les tables, les vues, les étapes, les tableaux de bord, les p
 
 ### Ce que la vérification de préparation refuse
 
+Aucun de ces refus ne peut être accepté.
+
 | Refus | Pourquoi |
 | --- | --- |
-| Une colonne dont le type n'a pas d'équivalent dans Lakehouse v2 | La migration refuse plutôt que de transformer discrètement la colonne en texte. Modifiez le type de la colonne dans le projet, puis relancez la vérification. |
+| Une colonne dont le type n'a pas d'équivalent dans Lakehouse v2, comme une durée (Interval), un bitmap, un décimal de plus de 38 chiffres, ou un entier non signé 32 bits ou 64 bits dans un tableau, un mappage ou un tuple, ou un tuple dans un tableau, un mappage ou un tuple | La migration refuse plutôt que de transformer discrètement la colonne en texte. Modifiez le type de la colonne dans le projet, puis relancez la vérification. |
+| Une colonne de type Geometry | Lakehouse v2 n'a pas de type géométrique. Convertissez la colonne en texte, par exemple en WKT, ou supprimez-la. |
+| Deux colonnes d'une même table dont les noms ne diffèrent que par la casse | Lakehouse v2 compare les noms de colonnes sans tenir compte de la casse ; la table ne peut donc pas être créée. Renommez l'une des colonnes. |
+| Une vue qui ne peut pas être recréée sur Lakehouse v2 | La vue serait absente après le basculement. Corrigez sa requête ou supprimez-la, puis relancez la vérification. |
+| Un autre projet lit les tables de ce projet via un partage de données | Les étapes de cet autre projet cesseraient de fonctionner quand celui-ci bascule. Migrez d'abord cet autre projet, ou supprimez le partage. |
+| Le moteur Lakehouse v2 est trop ancien, ou sa version ne peut pas être lue | PlaidCloud installe et met à niveau le moteur. Contactez le support. |
 | L'entrepôt Lakehouse v2 cible ne peut pas être résolu | Le lakehouse v2 de l'espace de travail n'est pas visible du service qui exécute la migration. Il s'agit d'un problème d'administration, que vous ne pouvez pas résoudre depuis le projet. |
 | La protection contre la suppression du bucket de stockage ne peut pas être confirmée | Le délai d'annulation en dépend ; la migration ne démarrera donc pas sans elle. |
 
-Les colonnes JSON sont migrées. Les versions précédentes les refusaient ; elles sont désormais prises en charge.
+Les colonnes JSON sont migrées, sauf un JSON dans un tableau, un mappage ou un tuple. Les versions précédentes les refusaient ; elles sont désormais prises en charge.
+
+Un projet sans table peut être migré. La vérification signale qu'il n'y a aucune donnée à déplacer, et le projet bascule tel quel.
+
+Si ce projet lit les tables d'un autre projet qui est encore sur Lakehouse v1, la vérification vous avertit. Les étapes du projet échouent après le basculement tant que cet autre projet n'a pas migré ou que les étapes n'ont pas été modifiées.
+
+## Vérifier tous les projets en une fois
+
+La vérification de l'espace de travail analyse chaque projet dont vous êtes Architecte et qui est encore sur Lakehouse v1, afin que vous puissiez trouver et corriger les problèmes dans tout l'espace de travail avant d'en migrer un seul. Elle ne modifie rien.
+
+<Steps>
+
+1. Ouvrez le menu **Outils**.
+
+2. Sélectionnez **Vérifier la préparation à la migration de tous les projets…**. La fenêtre **Vérification préalable de la migration de l'espace de travail** s'ouvre.
+
+3. Sélectionnez **Lancer la vérification préalable**. L'analyse s'exécute en arrière-plan, projet par projet, et la fenêtre indique combien de projets sont terminés.
+
+4. Sélectionnez un projet dans la liste pour voir ce qu'il faut corriger.
+
+</Steps>
+
+La liste indique pour chaque projet son **État** (**Prêt**, **Pas prêt** ou **Non vérifié**), son nombre de **Blocages** et d'**Avertissements**, la date de sa **Dernière analyse**, et si la colonne **Analyser** indique **Actuel** ou **Obsolète**. Une analyse est obsolète dès que le projet a été modifié après elle, ou qu'un projet qui le lit via un partage de données l'a été. Un projet de la corbeille qui est encore sur Lakehouse v1 figure aussi dans la liste, marqué **(dans la corbeille)**. Il bloque tant que vous ne l'avez pas restauré ou supprimé définitivement.
+
+Le détail d'un projet affiche ces sections, lorsqu'elles contiennent quelque chose :
+
+| Section | Ce qu'elle répertorie |
+| --- | --- |
+| **Blocages** | Ce qui empêche le projet de migrer, avec **Comment corriger** pour chacun. |
+| **Avertissements** | Ce qui change ou doit être vérifié, mais n'empêche pas la migration, avec **Comment corriger** pour chacun. |
+| **Notes** | Ce que l'analyse a remarqué et qui n'exige rien de votre part. |
+| **Modifications de la plateforme, aucune action de votre part** | Les éléments que PlaidCloud gère, comme le stockage des plans qui n'a pas pu être lu ou mesuré, le paramètre de suppression réversible et la version du moteur Lakehouse v2. Ils ne comptent pas dans la préparation d'un projet. |
+| **Corrigé depuis l'analyse précédente** | Les blocages trouvés par la dernière analyse et qui ont disparu. |
+| **Nouveau depuis l'analyse précédente** | Les nouveaux blocages. |
+| **Ce que cette analyse ne peut pas vérifier** | Les limites de l'analyse, par exemple qu'elle ne voit pas les colonnes modifiées par l'exécution de workflows ; relancez donc l'analyse après ces exécutions. |
+
+Sélectionnez **Télécharger le rapport** pour enregistrer dans un fichier CSV les blocages, avertissements et notes de chaque projet, les blocages corrigés depuis l'analyse précédente et les projets non analysés. Le fichier ne contient pas les éléments de **Modifications de la plateforme, aucune action de votre part** ni de **Ce que cette analyse ne peut pas vérifier**.
+
+Une seule analyse s'exécute à la fois dans un espace de travail, et elle porte sur les projets du membre qui l'a lancée. Si l'analyse d'un autre membre est en cours, ou était la dernière, la fenêtre l'indique et masque les totaux ; vos projets affichent toujours leurs derniers résultats. Lancez votre propre analyse une fois celle-ci terminée pour les actualiser. Une fois l'analyse terminée, le bouton affiche **Réanalyser** ; après une analyse interrompue, il affiche **Relancer la vérification préalable**.
+
+### La colonne de préparation
+
+La liste des projets comporte une colonne **Préparation à Lakehouse v2** tant qu'un projet que vous pouvez ouvrir est encore sur Lakehouse v1. Elle affiche une pastille pour chaque projet qui est encore sur Lakehouse v1, sauf un projet dans la corbeille :
+
+| Pastille | Signification |
+| --- | --- |
+| **Prêt · 4 mars** | La dernière analyse, à cette date, n'a trouvé aucun blocage. Les avertissements ne comptent pas. |
+| **Non prêt (3) · 4 mars** | La dernière analyse a trouvé ce nombre de blocages. |
+| **Non vérifié** | Le projet n'a jamais été analysé, ou sa dernière analyse a échoué. Il n'a pas de date. |
+
+La pastille d'un projet modifié après son analyse utilise une couleur d'avertissement, et son infobulle l'indique. Si vous êtes Architecte du projet, sélectionnez sa pastille pour ouvrir son rapport dans la fenêtre **Vérification préalable de la migration de l'espace de travail**. Les pastilles sont relues à la fin d'une analyse lorsque cette fenêtre est ouverte, et sinon lorsque la liste des projets est actualisée, au plus toutes les dix minutes.
 
 ## Contrôle du stockage
 
@@ -90,7 +147,7 @@ Avant le démarrage d'une exécution, PlaidCloud vérifie que votre offre dispos
 
 5. Sélectionnez **Démarrer la migration**, ou cochez **Démarrer à une heure planifiée**, définissez l'heure et sélectionnez **Planifier la migration**. Une migration planifiée affiche une bannière sur le projet, et vous pouvez l'annuler avant son démarrage. Au démarrage, PlaidCloud revérifie la préparation, la compatibilité, la capacité et vos autorisations.
 
-6. Lancez l'exécution. La boîte de dialogue de progression affiche chaque table au fur et à mesure de sa copie et de sa vérification. Les planifications de workflow activées du projet sont suspendues pendant l'exécution. Vous pouvez fermer la boîte de dialogue et la rouvrir depuis la liste des exécutions ; l'exécution se poursuit dans les deux cas.
+6. Lancez l'exécution. La boîte de dialogue de progression affiche chaque table au fur et à mesure de sa copie et de sa vérification. Plusieurs tables sont copiées en même temps. Les planifications de workflow activées du projet sont suspendues pendant l'exécution. Vous pouvez fermer la boîte de dialogue et la rouvrir depuis la liste des exécutions ; l'exécution se poursuit dans les deux cas.
 
 </Steps>
 
@@ -125,13 +182,9 @@ Vos données sont migrées. Certains éléments construits au-dessus de l'ancien
 | Limites de longueur `VARCHAR(n)` | La limite de longueur est abandonnée. Les colonnes de texte deviennent du texte sans contrainte ; les valeurs existantes ne sont pas affectées. |
 | Largeurs d'entiers étroites | Les petits types entiers deviennent des entiers 32 bits. Les valeurs ne sont pas affectées. |
 | Précision des fractions de seconde des horodatages | Une précision déclarée est abandonnée. |
-| Colonnes spatiales, de géométrie et bitmap | Migrées, mais exclues de la comparaison automatique des valeurs : vérifiez-les vous-même. |
-| Colonnes binaires, de tableau et de mappage | Migrées, mais exclues de la comparaison automatique des valeurs : vérifiez-les vous-même. |
+| Colonnes booléennes, à virgule flottante, de tableau, de mappage et de tuple | Migrées, mais comparées après la copie uniquement par leur nombre de valeurs non nulles : vérifiez les valeurs vous-même. |
+| Colonnes d'entiers non signés 64 bits | Migrées sous forme de décimaux entiers à 20 chiffres ; les valeurs supérieures à 9 223 372 036 854 775 807 conservent donc leur valeur. |
 | Colonnes JSON | Migrées avec leurs types conservés. Un nombre contenu dans un JSON et trop grand pour un stockage exact est stocké en double précision et signalé. |
-
-<Aside type="caution" title="Très grands entiers non signés">
-Une colonne d'entiers non signés 64 bits contenant des valeurs supérieures à 9 223 372 036 854 775 807 ne peut pas être représentée sur Lakehouse v2, et ces valeurs ne sont pas signalées par un refus. Si un projet stocke des entiers non signés proches de cette limite, vérifiez-les avant et après la migration.
-</Aside>
 
 ## Annuler une migration
 
@@ -143,6 +196,14 @@ Utilisez-la si les résultats semblent erronés après la migration (hors chiffr
 
 Après le délai d'annulation, les données d'origine sont supprimées et la migration est définitive.
 
+## Supprimer un projet après une migration
+
+La suppression d'un projet supprime aussi les données que ses migrations ont copiées vers un lakehouse PlaidCloud que le projet n'utilise pas. Cela inclut la copie qu'une migration échouée laisse derrière elle. Un projet placé dans la corbeille conserve ses données jusqu'à ce qu'il soit supprimé, et un projet resté dans la corbeille pendant 90 jours est supprimé automatiquement.
+
+- Les tables copiées sont supprimées. L'espace de noms qui les contenait l'est aussi, mais uniquement lorsque rien d'autre ne s'y trouve et que son nom est celui du projet. Sinon, il reste, et un administrateur de l'espace de travail peut le supprimer depuis [Espaces de noms orphelins](/fr/guides/data/lakehouse-window/#espaces-de-noms-orphelins).
+- Un lakehouse que vous avez connecté vous-même n'est pas touché.
+- La suppression est refusée tant qu'une migration du projet est en cours ou planifiée et pas encore échue. Arrêtez-la d'abord, depuis sa boîte de dialogue de progression : **Abandonner** sur une migration en cours, ou **Annuler la migration planifiée** sur une migration planifiée. Une exécution en cours de basculement ne peut pas être arrêtée ; attendez qu'elle se termine. Si le nettoyage échoue, le projet est conservé avec ses données, et vous pouvez le supprimer de nouveau.
+
 ## Après la migration
 
 Les sessions déjà ouvertes continuent de lire la copie avec laquelle elles ont démarré jusqu'à leur fin. En particulier, une session d'application Panel de longue durée continue de servir les anciennes données jusqu'à son redémarrage. Redémarrez les sessions de longue durée après une migration pour qu'elles utilisent Lakehouse v2.
@@ -150,5 +211,6 @@ Les sessions déjà ouvertes continuent de lire la copie avec laquelle elles ont
 ## Voir aussi
 
 - [Gestion de Lakehouse](/fr/reference/expressions/lakehouse-v2/lakehouse-management/)
+- [La fenêtre Lakehouse](/fr/guides/data/lakehouse-window/#espaces-de-noms-orphelins)
 - [Lier un projet à un lakehouse externe](/fr/guides/connections/external-lakehouse/)
 - [Type de données Vector](/fr/guides/data/vector-data-type/)
