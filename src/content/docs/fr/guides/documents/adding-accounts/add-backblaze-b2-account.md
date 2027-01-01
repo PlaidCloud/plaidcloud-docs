@@ -36,3 +36,7 @@ Vous disposez maintenant de tout le nécessaire pour ajouter votre compte Backbl
 10. Collez le **keyID** dans le champ ID de clé d'accès, sous Identifiants d'authentification
 11. Collez l'**applicationKey** dans le champ Clé d'accès secrète, sous Identifiants d'authentification
 12. Sélectionnez le bouton Enregistrer : votre nouveau compte de documents est opérationnel
+
+## Ce qui fonctionne avec le compte
+
+Les étapes d'importation, d'exportation et de documents lisent et écrivent les fichiers du compte. Vous ne pouvez pas encore y charger des fichiers de votre ordinateur depuis **Parcourir**.

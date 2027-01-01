@@ -36,3 +36,7 @@ You should now have everything you need to add your Cloudflare R2 account to Pla
 10. Paste the **Access Key ID** into the Access Key ID field under Auth Credentials
 11. Paste the **Secret Access Key** into the Secret Access Key field under Auth Credentials
 12. Select the Save button and your new Document account is live
+
+## What Works With the Account
+
+Import, export, and document steps read and write the account's files. You can't upload files from your computer to it in **Browse** yet.

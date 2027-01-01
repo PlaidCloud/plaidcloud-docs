@@ -36,3 +36,7 @@ Neste momento, deverá ter tudo o que precisa para adicionar a sua conta Digital
 10. Cole a **Key** no campo ID da chave de acesso, em Credenciais de autenticação
 11. Cole o **Secret** no campo Chave de acesso secreta, em Credenciais de autenticação
 12. Selecione o botão Guardar e a sua nova conta de documentos fica ativa
+
+## O que funciona com a conta
+
+Os passos de importação, exportação e documentos leem e escrevem os ficheiros da conta. Ainda não é possível carregar para ela ficheiros do seu computador em **Procurar**.

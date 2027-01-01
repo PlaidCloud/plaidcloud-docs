@@ -38,7 +38,7 @@ This provides the ability to restrict specific teams to lower levels of the tree
 ## Start Path Format
 
 
-The path always begins with the bucket name followed by the sub-directories.
+On Amazon S3, Wasabi, Google Cloud Storage, Azure Blob Storage, Azure Data Lake, and PlaidCloud Managed Bucket accounts, the path begins with the name of the bucket, container, or filesystem, followed by the sub-directories. On OneDrive accounts it begins with a drive ID. On others it begins with an address or a folder. The guide for each account, under [Adding New Document Accounts](/guides/documents/adding-accounts/), gives its format.
 
 
 

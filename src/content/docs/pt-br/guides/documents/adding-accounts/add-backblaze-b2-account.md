@@ -36,3 +36,7 @@ Agora você deve ter tudo o que precisa para adicionar sua conta do Backblaze B2
 10. Cole o **keyID** no campo ID da chave de acesso, em Credenciais de autenticação
 11. Cole a **applicationKey** no campo Chave de acesso secreta, em Credenciais de autenticação
 12. Clique no botão Salvar e sua nova conta de documentos estará ativa
+
+## O que funciona com a conta
+
+As etapas de importação, exportação e documentos leem e gravam os arquivos da conta. Ainda não é possível carregar nela arquivos do seu computador em **Procurar**.

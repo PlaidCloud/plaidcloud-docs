@@ -34,3 +34,7 @@ Já deverá ter tudo o que é necessário para adicionar a sua conta MinIO ao Pl
 10. Cole a **Access Key** no campo ID da chave de acesso, em Credenciais de autenticação
 11. Cole a **Secret Key** no campo Chave de acesso secreta, em Credenciais de autenticação
 12. Selecione o botão Guardar e a sua nova conta de documentos fica ativa
+
+## O que funciona com a conta
+
+Os passos de importação, exportação e documentos leem e escrevem os ficheiros da conta. Ainda não é possível carregar para ela ficheiros do seu computador em **Procurar**.
