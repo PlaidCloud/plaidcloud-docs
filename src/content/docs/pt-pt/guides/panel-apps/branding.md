@@ -72,6 +72,8 @@ Uma aplicação publicada com um projeto lê por predefinição as tabelas desse
 
 Se escolher o próprio projeto da aplicação, é mostrado *Sem alterações: … já está em ….* e **Atribuir** fica desativado. Se o PlaidCloud não conseguir verificar quem tem acesso durante a pré-visualização, a caixa de diálogo indica-o e oferece **Tentar novamente**, e **Atribuir** continua desativado. Se a verificação falhar ao clicar em **Atribuir**, a caixa de diálogo indica-o e pode clicar em **Atribuir** novamente. Escolher um projeto não altera nada até clicar em **Atribuir**. A coluna **Projeto** em **Aplicações** mostra o projeto de cada aplicação.
 
+Uma aplicação Panel ou Dash não pode ser movida para dentro ou para fora do projeto de uma aplicação instalada com funções da aplicação. Assim que escolhe um projeto desses em **Atribuir a projeto**, a janela mostra *Uma app não pode ser movida para dentro ou para fora do projeto de uma app instalada. Atualize ou reinstale a app em vez disso.* A ação `assign_project` de `panel_deployment_manage` através de MCP recusa a mudança da mesma forma.
+
 ### Acesso
 
 Uma aplicação num projeto só abre para os membros desse projeto. Uma aplicação num projeto instalado a partir do Catálogo de aplicações com funções da aplicação abre, em vez disso, para as pessoas que tenham uma das funções da aplicação dessa instalação; as funções de projeto não concedem nada nela. Consulte [Funções da aplicação](/pt-pt/guides/projects/app-catalog/#funções-da-aplicação). Uma aplicação sem projeto abre para todos os membros da área de trabalho. As contagens em **Atribuir a projeto** resultam da mesma regra que o PlaidCloud usa quando alguém abre a aplicação, pelo que mostram quem pode abrir a aplicação hoje e quem a pode abrir depois da mudança.

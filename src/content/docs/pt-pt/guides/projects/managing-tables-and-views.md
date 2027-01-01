@@ -282,14 +282,14 @@ Através de REST, `PUT /rest/v1/analyze/table/cluster-by` recebe `project_id`, `
 
 ## Otimizar uma tabela
 
-Num lakehouse StarRocks, o PlaidCloud escreve todas as tabelas como Parquet comprimido com zstd, que ocupa menos armazenamento do que ficheiros não comprimidos. A compressão aplica-se às novas escritas. Os ficheiros existentes de uma tabela mudam quando um fluxo de trabalho volta a substituir a tabela ou quando a otimiza.
+Num lakehouse StarRocks, o PlaidCloud escreve todas as tabelas como Parquet comprimido com zstd, que ocupa menos armazenamento do que ficheiros não comprimidos. A compressão aplica-se às novas escritas. Os ficheiros existentes de uma tabela mudam quando um fluxo de trabalho sobrescreve ou substitui de novo a tabela ou quando a otimiza.
 
 A ação `optimize` reescreve no local todos os ficheiros de dados de uma tabela. A lista **Tabelas** não tem um comando para isso; utilize REST ou um agente de IA. Isto não é **Otimização…** no menu de uma tabela publicada; consulte [Escolher a política de otimização de uma tabela](/pt-pt/guides/data/publish/#escolher-a-política-de-otimização-de-uma-tabela).
 
 - `POST /rest/v1/analyze/table/table-action` com `project_id`, `table_id` e `action` definido como `optimize`. Requer `analyze.table.write`, e um Explorador do projeto é recusado.
 - `table_optimize` com `action` definido como `optimize`, para um agente de IA.
 
-O PlaidCloud verifica se o nome é uma tabela do projeto; uma vista ou um nome que não existe é recusado com *Não é possível otimizar "…": não é uma tabela deste projeto.* Caso contrário, responde de imediato com `status` `started` e reescreve os ficheiros em segundo plano, o que demora horas numa tabela grande. Uma reescrita que demore mais de 4 horas é interrompida e falha. Se otimizar de novo a mesma tabela enquanto a reescrita está em curso, responde `running` e não inicia mais nada, independentemente do servidor que recebeu o pedido. As reescritas de tabelas diferentes podem ficar em fila umas atrás das outras.
+O PlaidCloud verifica se o nome é uma tabela do projeto; uma vista ou um nome que não existe é recusado com *Não é possível otimizar "…": não é uma tabela deste projeto.* Caso contrário, responde `started` assim que a reescrita fica em fila, e reescreve os ficheiros em segundo plano, o que demora horas numa tabela grande. Uma reescrita que demore mais de 4 horas é interrompida e falha. Se otimizar de novo a mesma tabela enquanto a reescrita está em curso ou em espera, responde `running` e não inicia mais nada, independentemente do servidor que recebeu o pedido. As reescritas de tabelas diferentes podem ficar em fila umas atrás das outras.
 
 A tabela mantém o seu histórico, as retenções, os ramos e as propriedades.
 

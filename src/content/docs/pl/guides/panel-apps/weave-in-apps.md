@@ -101,7 +101,7 @@ Jeśli funkcja zwracająca widok zgłosi błąd, pytanie jest wysyłane bez wido
 
 Weave jest dla aplikacji wyłączony, dopóki osoba z dostępem do edycji jej projektu i uprawnieniem do edytowania aplikacji go nie włączy. Ustawienia należą do istniejącej już aplikacji, więc najpierw opublikuj aplikację i przypisz ją do projektu. Aplikacja, która nie należy do żadnego projektu, nie może korzystać z Weave.
 
-Aplikacja zainstalowana z [Katalogu aplikacji](/pl/guides/projects/app-catalog/#co-robi-instalacja) trafia do Ciebie z włączonym Weave, jeśli wydawca miał go włączony, wraz z ustawieniami wydawcy, z wyjątkiem limitów. Weave pozostaje wyłączony, gdy żadnego z tych ustawień nie udało się dopasować w nowym projekcie, lub gdy instalacja ostrzega, że nie mogła włączyć Weave. Poniższe kroki je zmieniają.
+Aplikacja zainstalowana z [Katalogu aplikacji](/pl/guides/projects/app-catalog/#co-robi-instalacja) trafia do Ciebie z włączonym Weave, jeśli jej pakiet zawiera ustawienia Weave wydawcy, z wyjątkiem limitów. Wersja opublikowana, zanim pakiety je zawierały, jest instalowana z wyłączonym Weave. Weave pozostaje też wyłączony, gdy po dopasowaniu tych ustawień do elementów nowego projektu nic z nich nie zostaje, lub gdy instalacja ostrzega, że nie mogła włączyć Weave. Poniższe kroki je zmieniają.
 
 1. Otwórz **Aplikacje** i kliknij ikonę **ołówka** w wierszu aplikacji.
 2. W sekcji **Weave** zaznacz **Zezwalaj widzom na zadawanie pytań Weave o tę aplikację**.
