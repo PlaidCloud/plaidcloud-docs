@@ -1,6 +1,6 @@
 ---
 title: Migrate a Project to Lakehouse v2
-description: Move a single project from Lakehouse v1 to Lakehouse v2 from the Tools menu, including what the readiness check refuses, what changes in your results, and how long you have to abort.
+description: Check which projects are ready for Lakehouse v2, then move a single project from Lakehouse v1 to Lakehouse v2 from the Tools menu, including what the readiness check refuses, what changes in your results, and how long you have to abort.
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
@@ -10,7 +10,7 @@ You can move one project at a time from Lakehouse v1 to Lakehouse v2. Other proj
 Migration moves the project's tables and everything built on them: queries, expressions, views, Superset datasets, calculated columns, metrics, and row access rules.
 
 <Aside type="caution" title="Changes Made During a Migration Are Lost">
-A migration copies your data as it stands when the run starts. Anything written to the project after that — a workflow run, an imported file, an edited table — is **not** carried across and is **not** recoverable from the migrated copy. The project's own workflow schedules pause while the migration runs and are restored afterwards, but nothing stops a manual run or an import. A workflow started during a migration shows a warning. Tell project members to stay out of the project until it finishes.
+A migration copies your data as it stands when the run starts. A table written after its copy was checked is copied again just before the switch, but anything written after that last check — a workflow run, an imported file, an edited table — is **not** carried across and is **not** recoverable from the migrated copy. The project's own workflow schedules pause while the migration runs and are restored afterwards, but nothing stops a manual run or an import. A workflow started during a migration shows a warning. Tell project members to stay out of the project until it finishes.
 </Aside>
 
 <Aside type="caution" title="Migration Is One Way">
@@ -23,7 +23,7 @@ There is no migrate-back. You can undo a migration and return the project to Lak
 - You need Architect access to the project, and the project must be unlocked.
 - Your plan needs room for the copy. See [Storage Check](#storage-check).
 - Anyone who can open a project can run the readiness check.
-- Run the readiness check first and resolve anything it refuses. A migration that starts on a project it cannot translate stops partway.
+- Run the readiness check first and resolve anything it refuses. A migration that starts on a project it cannot translate stops partway. To check every project you are an Architect on in one pass, see [Check Every Project at Once](#check-every-project-at-once).
 - Plan for the project to be unavailable for the length of the run, because writes during the run are lost.
 - If other projects read this project's tables through a data share, migrate those projects first, or remove the share. A project that others read through a data share is migrated after them.
 
@@ -56,13 +56,70 @@ The areas are tables, views, steps, dashboards, data shares and capacity. Every 
 
 ### What the Readiness Check Refuses
 
+None of these refusals can be acknowledged.
+
 | Refusal | Why |
 | --- | --- |
-| A column whose type has no Lakehouse v2 equivalent | The migration refuses rather than quietly turning the column into text. Change the column's type in the project, then re-run the check. |
+| A column whose type has no Lakehouse v2 equivalent, such as a duration (Interval), a bitmap, a decimal with more than 38 digits, or an unsigned 32-bit or 64-bit integer inside an array, map, or tuple, or a tuple inside an array, map, or tuple | The migration refuses rather than quietly turning the column into text. Change the column's type in the project, then re-run the check. |
+| A column of type Geometry | Lakehouse v2 has no geometry type. Convert the column to text, such as WKT, or drop it. |
+| Two columns in one table whose names differ only by letter case | Lakehouse v2 compares column names without regard to case, so the table can't be created. Rename one of them. |
+| A view that can't be re-created on Lakehouse v2 | The view would be missing after the switch. Fix its query or delete it, then re-run the check. |
+| Another project reads this project's tables through a data share | That project's steps would break when this one switches over. Migrate that project first, or remove the share. |
+| The Lakehouse v2 engine is too old, or its version can't be read | PlaidCloud sets up and upgrades the engine. Contact support. |
 | The target Lakehouse v2 warehouse cannot be resolved | The workspace's v2 lakehouse is not visible to the service running the migration. This is an administrative problem, not something you can resolve in the project. |
 | Deletion protection on the storage bucket cannot be confirmed | The undo window depends on it, so the migration will not start without it. |
 
-JSON columns migrate. Earlier releases refused them; they are supported now.
+JSON columns migrate, except JSON inside an array or map. Earlier releases refused them; they are supported now.
+
+A project with no tables can be migrated. The check notes that there is no data to move, and the project switches over as it is.
+
+If this project reads another project's tables and that project is still on Lakehouse v1, the check warns you. The project's steps fail after the switch until that project moves or the steps change.
+
+## Check Every Project at Once
+
+The workspace check scans every project you are an Architect on that is still on Lakehouse v1, so you can find and fix problems across the workspace before any of them is migrated. It changes nothing.
+
+<Steps>
+
+1. Open the **Tools** menu.
+
+2. Select **Check All Projects' Migration Readiness…**. The **Workspace migration pre-flight** window opens.
+
+3. Select **Run pre-flight check**. The scan runs in the background, one project at a time, and the window shows how many projects are done.
+
+4. Select a project in the list to see what to fix.
+
+</Steps>
+
+The list shows each project's **State** (**Ready**, **Not ready**, or **Not checked**), its number of **Blockers** and **Warnings**, when it was **Last scanned**, and whether the **Scan** is **Current** or **Out of date**. A scan is out of date once the project was edited after it, or once a project that reads it through a data share was. A project in the trash that is still on Lakehouse v1 is listed too, marked **(in trash)**. It blocks until you restore it or delete it permanently.
+
+A project's detail shows these sections, when they have anything in them:
+
+| Section | What it lists |
+| --- | --- |
+| **Blockers** | What stops the project from migrating, with **How to fix** for each. |
+| **Warnings** | What changes or needs checking, but doesn't stop the migration, with **How to fix** for each. |
+| **Notes** | Things the scan noticed that need nothing from you. |
+| **Platform changes, nothing for you to do** | Items PlaidCloud handles, such as plan storage that couldn't be read or measured, the soft-delete setting, and the version of the Lakehouse v2 engine. They don't count against a project's readiness. |
+| **Fixed since the previous scan** | Blockers the last scan found that are gone. |
+| **New since the previous scan** | Blockers that are new. |
+| **What this scan cannot check** | The limits of the scan, for example that it can't see columns changed by running workflows, so scan again after those run. |
+
+Select **Download report** to save every project's results as a CSV file.
+
+Only one scan runs in a workspace at a time, and it covers the projects of the member who started it. If another member's scan is running, or was the last, the window says so and hides the totals; your projects still show their last results. Run your own scan once it finishes to refresh them. After a scan finishes, the button reads **Re-scan**; after one was interrupted, it reads **Restart pre-flight check**.
+
+### The Readiness Column
+
+The project list has a **Lakehouse v2 readiness** column while any project you can open is still on Lakehouse v1. It shows a pill for each project that is still on Lakehouse v1:
+
+| Pill | Meaning |
+| --- | --- |
+| **Ready · Mar 4** | The last scan, on that day, found no blockers. Warnings don't count. |
+| **Not ready (3) · Mar 4** | The last scan found that many blockers. |
+| **Not checked** | The project was never scanned, or its last scan failed. It has no date. |
+
+A pill for a project that changed after its scan uses a warning color, and its tooltip says so. If you are an Architect on the project, select its pill to open its report in the **Workspace migration pre-flight** window. The pills are read again when a scan finishes while that window is open, and otherwise when the project list refreshes, at most every ten minutes.
 
 ## Storage Check
 
@@ -89,7 +146,7 @@ Before a run starts, PlaidCloud checks that your plan has room for the copy.
 
 5. Select **Start Migration**, or tick **Start at a scheduled time**, set the time and select **Schedule Migration**. A scheduled migration shows a banner on the project, and you can cancel it before it starts. When it starts, PlaidCloud checks readiness, compatibility, capacity and your permissions again.
 
-6. Start the run. The progress dialog shows each table as it is copied and checked. The project's enabled workflow schedules pause for the run. You can close the dialog and reopen it from the run list; the run continues either way.
+6. Start the run. The progress dialog shows each table as it is copied and checked. Several tables are copied at the same time. The project's enabled workflow schedules pause for the run. You can close the dialog and reopen it from the run list; the run continues either way.
 
 </Steps>
 
@@ -124,13 +181,9 @@ Your data migrates. Some things built on top of the old engine, and some details
 | `VARCHAR(n)` length limits | The length limit is dropped. Text columns become unconstrained text; existing values are unaffected. |
 | Narrow integer widths | Small integer types become 32-bit integers. Values are unaffected. |
 | Fractional-second precision on timestamps | A declared precision is dropped. |
-| Spatial, geometry, and bitmap columns | Migrated, but excluded from the automatic value comparison — check them yourself. |
-| Binary, array, and map columns | Migrated, but excluded from the automatic value comparison — check them yourself. |
+| Boolean, floating-point, array, map, and tuple columns | Migrated, but compared after the copy by their count of non-null values only — check the values yourself. |
+| Unsigned 64-bit integer columns | Migrated as 20-digit whole-number decimals, so values above 9,223,372,036,854,775,807 keep their value. |
 | JSON columns | Migrated with their types kept. A number inside JSON too large for exact storage is stored with double precision and reported. |
-
-<Aside type="caution" title="Very Large Unsigned Integers">
-An unsigned 64-bit integer column holding values above 9,223,372,036,854,775,807 cannot be represented on Lakehouse v2, and those values are not reported as a refusal. If a project stores unsigned integers near that limit, check them before and after migrating.
-</Aside>
 
 ## Undo a Migration
 
