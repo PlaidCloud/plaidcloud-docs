@@ -1,10 +1,12 @@
 ---
 title: A janela Lakehouse
-description: Acompanhe e analise o perfil de consultas, verifique a carga, percorra catálogos e tabelas com os respetivos instantâneos, copie uma consulta de viagem no tempo, faça a gestão de warehouses (administradores da área de trabalho) e faça a gestão de utilizadores de base de dados e da computação a partir da janela Lakehouse.
+description: Acompanhe e analise o perfil de consultas, verifique a carga, percorra catálogos e tabelas com os respetivos instantâneos, copie uma consulta de viagem no tempo, faça a gestão de warehouses e elimine espaços de nomes que nenhum projeto utiliza (administradores da área de trabalho) e faça a gestão de utilizadores de base de dados e da computação a partir da janela Lakehouse.
 sidebar:
   order: 6
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/data/lakehouse-window.mdx
 ---
+
+import { Steps } from '@astrojs/starlight/components';
 
 A janela **Lakehouse** mostra o que está em execução no seu Lakehouse e como está configurado. Na aplicação Analyze, clique em **Lakehouse** para a abrir; está disponível para os membros que podem ler o Lakehouse. Uma barra lateral no lado esquerdo lista as suas páginas.
 
@@ -15,7 +17,7 @@ A janela **Lakehouse** mostra o que está em execução no seu Lakehouse e como 
 | **Carga** | O nível de ocupação do Lakehouse. |
 | **Catálogo** | Os espaços de nomes e as tabelas de um catálogo do Lakehouse, com o detalhe de cada tabela. |
 
-Em **Administração**, a barra lateral lista **Catálogos lakehouse**, **Armazéns**, **Utilizadores da base de dados** e **Computação**. **Armazéns** só é apresentado aos administradores da área de trabalho que também possam abrir o **Lakehouse**, o que requer o âmbito `analyze.lakehouse.read`; consulte [Gerir data warehouses](/pt-pt/guides/connections/external-lakehouse/#gerir-data-warehouses). **Utilizadores da base de dados** e **Computação** só são apresentados aos membros que têm a função de administrador do Lakehouse ou a função de cluster do Lakehouse, pelo que, sem essa função, a página não é listada.
+Em **Administração**, a barra lateral lista **Catálogos lakehouse**, **Armazéns**, **Espaços de nomes sem proprietário**, **Utilizadores da base de dados** e **Computação**. **Armazéns** e **Espaços de nomes sem proprietário** só são apresentados aos administradores da área de trabalho que também possam abrir o **Lakehouse**, o que requer o âmbito `analyze.lakehouse.read`; consulte [Gerir data warehouses](/pt-pt/guides/connections/external-lakehouse/#gerir-data-warehouses) e [Espaços de nomes sem proprietário](#espaços-de-nomes-sem-proprietário). **Utilizadores da base de dados** e **Computação** só são apresentados aos membros que têm a função de administrador do Lakehouse ou a função de cluster do Lakehouse, pelo que, sem essa função, a página não é listada.
 
 ## Consultas
 
@@ -76,3 +78,51 @@ Em **Histórico**, utilize a ação **Copy query as of this snapshot** da linha 
 **Database users** lista os utilizadores de base de dados que se podem ligar ao Lakehouse e permite adicioná-los, alterá-los e removê-los. **Compute** mostra o estado dos nós de computação do Lakehouse e oferece **Reiniciar computação**, um reinício faseado para quando as consultas estão bloqueadas. Substitui os nós de computação um de cada vez, pelo que as consultas em execução num nó que está a ser substituído falham, enquanto os outros nós continuam a servir novas consultas. Aplica-se um período de espera entre reinícios.
 
 ![A página Compute com cada parte do cluster pronta e o cartão de reinício faseado](/images/lakehouse/lakehouse-compute.png)
+
+## Espaços de nomes sem proprietário
+
+Um espaço de nomes contém as tabelas de um projeto no lakehouse. Quando nenhum projeto é proprietário de um espaço de nomes, este mantém o seu armazenamento. **Espaços de nomes sem proprietário** lista-os, para que um administrador da área de trabalho possa verificar cada um e eliminá-lo.
+
+A página abrange os lakehouses do PlaidCloud que têm um catálogo. Um lakehouse que ligou por si, como um warehouse Snowflake ou Databricks, não é verificado. Um espaço de nomes conta como tendo proprietário quando qualquer projeto o tem, incluindo um projeto no lixo, e os espaços de nomes que o PlaidCloud mantém para uso próprio nunca são listados.
+
+**Atualizar** lê a lista de novo. Se o PlaidCloud não conseguiu ler os espaços de nomes de um lakehouse, um aviso acima da lista indica qual, e a lista está incompleta.
+
+| Coluna | O que mostra |
+|---|---|
+| **Lakehouse** | O lakehouse que contém o espaço de nomes. |
+| **Espaço de nomes** | O nome do espaço de nomes. |
+| **Estado** | **Sem projeto** quando nenhum projeto o tem, ou **Resto de uma migração** quando uma [migração de lakehouse](/pt-pt/guides/data/migrate-project-lakehouse/) copiou dados para ele. |
+| **Projeto** | O projeto a que pertence, quando o PlaidCloud consegue determinar qual. |
+| **Tabelas** e **Tamanho** | Quantas tabelas contém e quanto espaço ocupam, a partir dos valores de armazenamento mais recentes. Um traço significa que ainda não são conhecidos. |
+| **Porque não pode ser eliminado** | Vazia quando pode eliminar o espaço de nomes. |
+
+### Quando um espaço de nomes ainda não pode ser eliminado
+
+Uma linha com um motivo em **Porque não pode ser eliminado** não tem ação de eliminação. O motivo é um destes:
+
+| Motivo | O que fazer |
+|---|---|
+| Um registo de migração indica que um projeto utiliza o espaço de nomes. | Deixe-o. O projeto lê os seus dados a partir dele. |
+| Está ativa uma execução de migração. | Pare primeiro a execução. |
+| Uma mudança do projeto não terminou. | Contacte o suporte. |
+| O id de um projeto está no nome do espaço de nomes, mas o projeto pode estar associado a outro lakehouse, ou a lista de projetos pode não o ter incluído. | Verifique esse projeto antes de eliminar o que quer que seja. |
+| O PlaidCloud encontrou o espaço de nomes sem proprietário pela primeira vez há menos de 20 horas. | Tente novamente mais tarde. A espera impede que um projeto que ainda está a ser criado perca o seu espaço de nomes. |
+| A lista de projetos parece incompleta: há mais espaços de nomes com nome de projeto sem proprietário do que projetos. | Contacte o suporte, que os remove. |
+
+### Eliminar um espaço de nomes
+
+Eliminar requer acesso de escrita ao lakehouse, o âmbito `analyze.lakehouse.write`. Sem ele, nenhuma linha oferece **Eliminar**.
+
+<Steps>
+
+1. Selecione o ícone de eliminar no início da linha, ou clique com o botão direito na linha e escolha **Eliminar**.
+
+2. Em **Eliminar espaço de nomes**, leia as tabelas e o tamanho que serão removidos e escreva o nome do espaço de nomes. Para um resto de uma migração cujo projeto ainda existe, a janela indica também que a migração desse projeto já não pode ser retomada.
+
+3. Confirme com **Eliminar**.
+
+</Steps>
+
+As tabelas e os ficheiros do espaço de nomes são removidos e não podem ser restaurados. O PlaidCloud verifica de novo quando confirma e recusa, indicando o motivo, se o espaço de nomes entretanto passou a ter proprietário ou já não pode ser eliminado. Se o lakehouse não confirmar que o espaço de nomes desapareceu, um aviso indica que ainda pode existir; atualize a lista para verificar.
+
+O PlaidCloud nunca elimina por si só um espaço de nomes sem proprietário.

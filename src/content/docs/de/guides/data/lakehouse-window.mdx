@@ -1,10 +1,12 @@
 ---
 title: Das Lakehouse-Fenster
-description: Beobachten und profilieren Sie Abfragen, prüfen Sie die Auslastung, durchsuchen Sie Kataloge und Tabellen mit ihren Snapshots, kopieren Sie eine Time-Travel-Abfrage, verwalten Sie Warehouses (Workspace-Administratoren) und verwalten Sie Datenbankbenutzer und Compute im Lakehouse-Fenster.
+description: Beobachten und profilieren Sie Abfragen, prüfen Sie die Auslastung, durchsuchen Sie Kataloge und Tabellen mit ihren Snapshots, kopieren Sie eine Time-Travel-Abfrage, verwalten Sie Warehouses und löschen Sie Namespaces, die kein Projekt verwendet (Workspace-Administratoren), und verwalten Sie Datenbankbenutzer und Compute im Lakehouse-Fenster.
 sidebar:
   order: 6
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/data/lakehouse-window.mdx
 ---
+
+import { Steps } from '@astrojs/starlight/components';
 
 Das Fenster **Lakehouse** zeigt, was auf Ihrem Lakehouse läuft und wie es eingerichtet ist. Klicken Sie in der App Analyze auf **Lakehouse**, um es zu öffnen; es steht Mitgliedern zur Verfügung, die das Lakehouse lesen dürfen. Eine Leiste am linken Rand listet seine Seiten auf.
 
@@ -15,7 +17,7 @@ Das Fenster **Lakehouse** zeigt, was auf Ihrem Lakehouse läuft und wie es einge
 | **Laden** | Wie stark das Lakehouse ausgelastet ist. |
 | **Katalog** | Die Namespaces und Tabellen eines Lakehouse-Katalogs mit den Details jeder Tabelle. |
 
-Unter **Verwaltung** listet die Leiste **Lakehouse-Kataloge**, **Warehouses**, **Datenbankbenutzer** und **Compute** auf. **Warehouses** wird nur Workspace-Administratoren angezeigt, die auch **Lakehouse** öffnen können, wofür der Scope `analyze.lakehouse.read` nötig ist; siehe [Warehouses verwalten](/de/guides/connections/external-lakehouse/#warehouses-verwalten). **Datenbankbenutzer** und **Compute** werden nur Mitgliedern angezeigt, die die Rolle Lakehouse-Administrator oder die Rolle Lakehouse-Cluster haben; ohne die Rolle wird die Seite nicht aufgeführt.
+Unter **Verwaltung** listet die Leiste **Lakehouse-Kataloge**, **Warehouses**, **Namespaces ohne Projekt**, **Datenbankbenutzer** und **Compute** auf. **Warehouses** und **Namespaces ohne Projekt** werden nur Workspace-Administratoren angezeigt, die auch **Lakehouse** öffnen können, wofür der Scope `analyze.lakehouse.read` nötig ist; siehe [Warehouses verwalten](/de/guides/connections/external-lakehouse/#warehouses-verwalten) und [Namespaces ohne Projekt](#namespaces-ohne-projekt). **Datenbankbenutzer** und **Compute** werden nur Mitgliedern angezeigt, die die Rolle Lakehouse-Administrator oder die Rolle Lakehouse-Cluster haben; ohne die Rolle wird die Seite nicht aufgeführt.
 
 ## Abfragen
 
@@ -76,3 +78,51 @@ Verwenden Sie unter **Verlauf** die Aktion **Copy query as of this snapshot** ei
 **Database users** listet die Datenbankbenutzer auf, die sich mit dem Lakehouse verbinden können, und ermöglicht es Ihnen, sie hinzuzufügen, zu ändern und zu entfernen. **Compute** zeigt den Zustand der Compute-Knoten des Lakehouse und bietet **Compute neu starten** an, einen rollierenden Neustart für den Fall, dass Abfragen hängen. Dabei werden die Compute-Knoten nacheinander ersetzt, sodass Abfragen, die auf einem gerade ersetzten Knoten laufen, fehlschlagen, während die anderen Knoten weiterhin neue Abfragen bedienen. Zwischen Neustarts gilt eine Wartezeit.
 
 ![Die Seite Compute mit jedem einsatzbereiten Teil des Clusters und der Karte für den rollierenden Neustart](/images/lakehouse/lakehouse-compute.png)
+
+## Namespaces ohne Projekt
+
+Ein Namespace enthält die Tabellen eines Projekts im Lakehouse. Wenn kein Projekt einen Namespace mehr besitzt, behält er seinen Speicher. **Namespaces ohne Projekt** listet sie auf, sodass ein Workspace-Administrator jeden einzelnen prüfen und löschen kann.
+
+Die Seite umfasst die PlaidCloud Lakehouses, die einen Katalog haben. Ein Lakehouse, das Sie selbst verbunden haben, etwa ein Snowflake- oder Databricks-Warehouse, wird nicht geprüft. Ein Namespace gilt als zugeordnet, wenn ein Projekt ihn hat, auch ein Projekt im Papierkorb, und die Namespaces, die PlaidCloud für den eigenen Gebrauch behält, werden nie aufgeführt.
+
+**Aktualisieren** liest die Liste erneut. Wenn PlaidCloud die Namespaces eines Lakehouse nicht lesen konnte, nennt eine Warnung über der Liste dieses Lakehouse, und die Liste ist unvollständig.
+
+| Spalte | Was sie zeigt |
+|---|---|
+| **Lakehouse** | Das Lakehouse, das den Namespace enthält. |
+| **Namespace** | Der Name des Namespace. |
+| **Status** | **Kein Projekt**, wenn kein Projekt ihn hat, oder **Überrest einer Migration**, wenn eine [Lakehouse-Migration](/de/guides/data/migrate-project-lakehouse/) Daten in ihn kopiert hat. |
+| **Projekt** | Das Projekt, zu dem er gehört, sofern PlaidCloud das feststellen kann. |
+| **Tabellen** und **Größe** | Wie viele Tabellen er enthält und wie viel Speicherplatz sie belegen, laut den neuesten Speicherwerten. Ein Strich bedeutet, dass sie noch nicht bekannt sind. |
+| **Warum es sich nicht löschen lässt** | Leer, wenn Sie den Namespace löschen können. |
+
+### Wenn sich ein Namespace noch nicht löschen lässt
+
+Eine Zeile mit einem Grund unter **Warum es sich nicht löschen lässt** hat keine Löschaktion. Der Grund ist einer der folgenden:
+
+| Grund | Was zu tun ist |
+|---|---|
+| Ein Migrationsdatensatz besagt, dass ein Projekt den Namespace verwendet. | Lassen Sie ihn bestehen. Das Projekt liest seine Daten daraus. |
+| Eine Migrationsausführung ist aktiv. | Beenden Sie zuerst die Ausführung. |
+| Eine Umschaltung des Projekts wurde nicht abgeschlossen. | Wenden Sie sich an den Support. |
+| Die ID eines Projekts steht im Namen des Namespace, aber das Projekt ist möglicherweise an ein anderes Lakehouse gebunden, oder die Projektliste hat es übersehen. | Prüfen Sie dieses Projekt, bevor Sie etwas löschen. |
+| PlaidCloud hat den Namespace ohne Besitzer vor weniger als 20 Stunden zum ersten Mal gefunden. | Versuchen Sie es später erneut. Die Wartezeit verhindert, dass ein Projekt, das gerade erstellt wird, seinen Namespace verliert. |
+| Die Projektliste wirkt unvollständig: Mehr nach Projekten benannte Namespaces haben keinen Besitzer, als es Projekte gibt. | Wenden Sie sich an den Support, der diese entfernt. |
+
+### Einen Namespace löschen
+
+Zum Löschen ist Schreibzugriff auf das Lakehouse erforderlich, der Scope `analyze.lakehouse.write`. Ohne ihn bietet keine Zeile **Löschen** an.
+
+<Steps>
+
+1. Wählen Sie das Löschsymbol am Anfang der Zeile aus, oder klicken Sie mit der rechten Maustaste auf die Zeile und wählen Sie **Löschen**.
+
+2. Lesen Sie in **Namespace löschen**, welche Tabellen und wie viel Speicher entfernt werden, und geben Sie den Namen des Namespace ein. Bei einem Überrest einer Migration, dessen Projekt noch existiert, weist der Dialog außerdem darauf hin, dass die Migration dieses Projekts nicht mehr fortgesetzt werden kann.
+
+3. Bestätigen Sie mit **Löschen**.
+
+</Steps>
+
+Die Tabellen und Dateien im Namespace werden entfernt und lassen sich nicht wiederherstellen. PlaidCloud prüft beim Bestätigen erneut und lehnt mit der Begründung ab, wenn der Namespace inzwischen einen Besitzer hat oder nicht mehr löschbar ist. Wenn das Lakehouse nicht bestätigt, dass der Namespace entfernt ist, weist eine Warnung darauf hin, dass er möglicherweise noch existiert; aktualisieren Sie die Liste, um das zu prüfen.
+
+PlaidCloud löscht einen Namespace ohne Projekt nie von selbst.
