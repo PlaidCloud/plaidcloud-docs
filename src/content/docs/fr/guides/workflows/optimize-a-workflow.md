@@ -12,8 +12,8 @@ Optimiser fonctionne sur les workflows avancés (DAG). Pour un workflow standard
 
 ## Optimiser un workflow
 
-1. Ouvrez le canevas du workflow et choisissez **Optimiser** dans la barre d'outils, ou choisissez **Optimiser…** pour le workflow dans la liste **Workflows**. Lorsque des modifications sont cochées par défaut, le bouton de la barre d'outils indique leur nombre et le temps qu'elles font gagner, par exemple **Optimiser (4, économise 11 s)**.
-2. Le panneau **Optimiser** s'ouvre à côté du canevas, avec la **Chronologie d’exécution** en dessous. Le titre du panneau indique le résultat des modifications cochées, par exemple *12 s → 7,2 s par exécution*, et la ligne qui suit indique le nombre d'étapes, par exemple *34 étapes → 30 étapes · jusqu’à 6 simultanément (avant : 3)*.
+1. Ouvrez le canevas du workflow et choisissez **Optimiser** dans la barre d'outils, ou choisissez **Optimiser…** pour le workflow dans la liste **Workflows**. Lorsque des modifications sont cochées par défaut, le bouton de la barre d'outils indique leur nombre et le temps qu'elles font gagner, par exemple **Optimiser (4, économise 11s)**.
+2. Le panneau **Optimiser** s'ouvre à côté du canevas, avec la **Chronologie d’exécution** en dessous. Le titre du panneau indique le résultat des modifications cochées, par exemple *12s → 7,2s par exécution*, et la ligne qui suit indique le nombre d'étapes, par exemple *34 étapes → 30 étapes · jusqu’à 6 simultanément (avant : 3)*.
 3. Passez en revue les modifications, décrites dans [Passer en revue les suggestions](#passer-en-revue-les-suggestions).
 4. Choisissez **Appliquer N modifications**, ou **Annuler** pour quitter sans rien changer.
 
@@ -21,7 +21,7 @@ Si le workflow n'a plus rien à améliorer, le panneau indique *Ce workflow est 
 
 ## Passer en revue les suggestions
 
-Les modifications sont regroupées par type. Chacune comporte une case à cocher, un titre, la raison pour laquelle elle est suggérée et ce qu'elle implique pour le workflow, ainsi que le temps ou le nombre d'étapes qu'elle fait gagner, par exemple *−3,0 s* ou *−2 étapes*. Pointez une modification pour mettre en évidence ses étapes sur le canevas.
+Les modifications sont regroupées par type. Chacune comporte une case à cocher, un titre, la raison pour laquelle elle est suggérée et ce qu'elle implique pour le workflow, ainsi que le temps ou le nombre d'étapes qu'elle fait gagner, par exemple *−3,0s* ou *−2 étapes*. Pointez une modification pour mettre en évidence ses étapes sur le canevas.
 
 - **Actuel** et **Optimisé** font basculer le canevas entre le workflow tel qu'il est et le workflow avec les modifications cochées. Dans **Optimisé**, les étapes qu'une modification altère affichent **Modifié**, celles qu'elle désactive affichent **Désactivé**, et une étape qu'elle supprime est entourée à son emplacement d'origine. Dans les deux vues, les étapes du chemin critique actuel du workflow, qui déterminent la durée d'une exécution, sont mises en évidence.
 - La **Chronologie d’exécution** dessine le début et la fin de chaque étape avec les modifications cochées, et le total comparé à la durée précédente. Les durées sont estimées à partir de la moyenne de chaque étape lors des exécutions récentes. Lorsque toutes les étapes n'ont pas encore d'historique d'exécution, le panneau et la chronologie indiquent *Toutes les étapes n’ont pas encore d’historique d’exécution, les durées ne sont donc pas affichées.*

@@ -13,7 +13,7 @@ A otimização funciona em fluxos de trabalho avançados (DAG). Para um fluxo de
 ## Otimizar um fluxo de trabalho
 
 1. Abra a área de desenho do fluxo de trabalho e escolha **Otimizar** na barra de ferramentas, ou escolha **Otimizar…** para o fluxo de trabalho na lista **Fluxos de trabalho**. Quando há alterações assinaladas por predefinição, o botão da barra de ferramentas mostra quantas e o tempo que poupam, como **Otimizar (4, poupa 11s)**.
-2. O painel **Otimizar** abre-se junto à área de desenho, com a **Cronologia da execução** por baixo. O resumo do painel mostra o resultado das alterações que estão assinaladas, como *12s → 7.2s por execução*, e a linha por baixo mostra o número de passos, como *34 passos → 30 passos · até 6 em simultâneo (era 3)*.
+2. O painel **Otimizar** abre-se junto à área de desenho, com a **Cronologia da execução** por baixo. O resumo do painel mostra o resultado das alterações que estão assinaladas, como *12s → 7,2s por execução*, e a linha por baixo mostra o número de passos, como *34 passos → 30 passos · até 6 em simultâneo (era 3)*.
 3. Reveja as alterações, descritas em [Rever as sugestões](#rever-as-sugestões).
 4. Escolha **Aplicar N alterações**, ou **Cancelar** para sair sem alterar nada.
 
@@ -21,7 +21,7 @@ Se o fluxo de trabalho já não tiver nada a melhorar, o painel diz *Este fluxo 
 
 ## Rever as sugestões
 
-As alterações estão agrupadas por tipo. Cada uma tem uma caixa de seleção, um título, o motivo da sugestão e o que significa para o fluxo de trabalho, e o tempo ou o número de passos que poupa, como *−3,0 s* ou *−2 passos*. Aponte para uma alteração para realçar os respetivos passos na área de desenho.
+As alterações estão agrupadas por tipo. Cada uma tem uma caixa de seleção, um título, o motivo da sugestão e o que significa para o fluxo de trabalho, e o tempo ou o número de passos que poupa, como *−3,0s* ou *−2 passos*. Aponte para uma alteração para realçar os respetivos passos na área de desenho.
 
 - **Atual** e **Otimizada** alternam a área de desenho entre o fluxo de trabalho como está e o fluxo de trabalho com as alterações assinaladas. Em **Otimizada**, os passos que uma alteração altera mostram **Alterado**, os que desativa mostram **Desativado** e um passo que remove fica contornado onde estava. Em ambas as vistas, os passos do caminho crítico atual do fluxo de trabalho, que determinam quanto tempo demora uma execução, são realçados.
 - A **Cronologia da execução** desenha quando cada passo começa e termina com as alterações assinaladas, e o total comparado com o tempo anterior. Os tempos são estimados a partir da média de cada passo nas execuções recentes. Quando nem todos os passos têm ainda histórico de execuções, o painel e a cronologia dizem *Nem todos os passos têm ainda histórico de execuções, por isso os tempos não são apresentados.*

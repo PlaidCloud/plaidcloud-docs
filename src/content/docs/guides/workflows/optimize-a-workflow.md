@@ -49,7 +49,7 @@ At the bottom of the list, **N steps keep their place, and why** names each step
 
 ## Check and Apply
 
-Choose **Apply N changes**. A restore point is saved first. The changes that merge, fold, remove or move steps are checked on your current data before they are applied: Optimize runs the original steps and the new step on scratch copies of the tables and compares the results row for row. A change whose results differ is not applied and shows **Results differed**, and a change that can't be checked, for example because its source table has no rows, is not applied either. Your workflow and its tables aren't touched during the check, and the scratch copies are removed afterwards. A change on a table that row-level security governs isn't offered.
+Choose **Apply N changes**. A restore point is saved first. The changes that merge, fold, remove or move steps are checked on your current data before they are applied: Optimize runs the original steps and the new step on scratch copies of the tables and compares the results row for row. A change whose results differ, or that can't be checked because the steps write no rows on your current data, is not applied and shows **Results differed**. Your workflow and its tables aren't touched during the check, and the scratch copies are removed afterwards. A change on a table that row-level security governs isn't offered.
 
 The panel shows each change's progress, and a line such as *Verifying (3 of 6 runs)…*, *Comparing results…* or *Applying…*. A change waits as **Waiting to be checked**, then shows **Checking on current data**, **Checked** and **Applied**.
 

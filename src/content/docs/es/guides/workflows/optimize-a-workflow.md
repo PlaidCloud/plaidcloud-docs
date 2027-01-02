@@ -12,8 +12,8 @@ Optimizar funciona con flujos de trabajo avanzados (DAG). Para un flujo de traba
 
 ## Optimizar un flujo de trabajo
 
-1. Abra el lienzo del flujo de trabajo y elija **Optimizar** en la barra de herramientas, o elija **Optimizar…** para el flujo de trabajo en la lista **Flujos de trabajo**. Cuando hay cambios marcados de forma predeterminada, el botón de la barra de herramientas muestra cuántos y el tiempo que ahorran, como **Optimizar (4, ahorra 11 s)**.
-2. El panel **Optimizar** se abre junto al lienzo, con la **Cronología de ejecución** debajo. El titular del panel muestra el resultado de los cambios marcados, como *12 s → 7,2 s por ejecución*, y la línea que hay debajo muestra el número de pasos, como *34 pasos → 30 pasos · hasta 6 a la vez (antes 3)*.
+1. Abra el lienzo del flujo de trabajo y elija **Optimizar** en la barra de herramientas, o elija **Optimizar…** para el flujo de trabajo en la lista **Flujos de trabajo**. Cuando hay cambios marcados de forma predeterminada, el botón de la barra de herramientas muestra cuántos y el tiempo que ahorran, como **Optimizar (4, ahorra 11s)**.
+2. El panel **Optimizar** se abre junto al lienzo, con la **Cronología de ejecución** debajo. El titular del panel muestra el resultado de los cambios marcados, como *12s → 7,2s por ejecución*, y la línea que hay debajo muestra el número de pasos, como *34 pasos → 30 pasos · hasta 6 a la vez (antes 3)*.
 3. Revise los cambios, descritos en [Revisar las sugerencias](#revisar-las-sugerencias).
 4. Elija **Aplicar N cambios**, o **Cancelar** para salir sin cambiar nada.
 
@@ -21,7 +21,7 @@ Si el flujo de trabajo ya no tiene nada que mejorar, el panel indica *Este flujo
 
 ## Revisar las sugerencias
 
-Los cambios se agrupan por tipo. Cada uno tiene una casilla, un titular, el motivo por el que se sugiere y lo que significa para el flujo de trabajo, y el tiempo o el número de pasos que ahorra, como *−3,0 s* o *−2 pasos*. Señale un cambio para resaltar sus pasos en el lienzo.
+Los cambios se agrupan por tipo. Cada uno tiene una casilla, un titular, el motivo por el que se sugiere y lo que significa para el flujo de trabajo, y el tiempo o el número de pasos que ahorra, como *−3,0s* o *−2 pasos*. Señale un cambio para resaltar sus pasos en el lienzo.
 
 - **Actual** y **Optimizada** cambian el lienzo entre el flujo de trabajo tal como está y el flujo de trabajo con los cambios marcados. En **Optimizada**, los pasos que altera un cambio muestran **Modificado**, los que desactiva muestran **Desactivado**, y un paso que quita aparece delineado donde estaba. En ambas vistas, los pasos de la ruta crítica actual del flujo de trabajo, que determinan cuánto dura una ejecución, aparecen resaltados.
 - La **Cronología de ejecución** dibuja cuándo empieza y termina cada paso con los cambios marcados, y el total frente al tiempo anterior. Los tiempos se estiman a partir del promedio de cada paso en ejecuciones recientes. Cuando no todos los pasos tienen todavía historial de ejecuciones, el panel y la cronología indican *Aún no todos los pasos tienen historial de ejecuciones, por lo que no se muestran los tiempos.*

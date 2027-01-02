@@ -13,7 +13,7 @@ Optymalizacja działa na zaawansowanych przepływach pracy (DAG). W przypadku st
 ## Optymalizacja przepływu pracy
 
 1. Otwórz kanwę przepływu pracy i wybierz **Optymalizacja** na pasku narzędzi albo wybierz **Optymalizuj…** dla przepływu pracy na liście **Przepływy pracy**. Gdy zmiany są domyślnie zaznaczone, przycisk na pasku narzędzi pokazuje ich liczbę i oszczędzany czas, na przykład **Optymalizacja (4, oszczędność 11s)**.
-2. Panel **Optymalizacja** otwiera się obok kanwy, a pod nim znajduje się **Oś czasu uruchomienia**. Nagłówek panelu pokazuje wynik zaznaczonych zmian, na przykład *12s → 7.2s na uruchomienie*, a wiersz pod nim pokazuje liczbę kroków, na przykład *Kroki: 34 → Kroki: 30 · do 6 jednocześnie (było 3)*.
+2. Panel **Optymalizacja** otwiera się obok kanwy, a pod nim znajduje się **Oś czasu uruchomienia**. Nagłówek panelu pokazuje wynik zaznaczonych zmian, na przykład *12s → 7,2s na uruchomienie*, a wiersz pod nim pokazuje liczbę kroków, na przykład *Kroki: 34 → Kroki: 30 · do 6 jednocześnie (było 3)*.
 3. Przejrzyj zmiany, opisane w sekcji [Przegląd sugestii](#przegląd-sugestii).
 4. Wybierz **Zastosuj zmiany (N)** albo **Anuluj**, aby wyjść bez wprowadzania zmian.
 
@@ -21,7 +21,7 @@ Jeśli w przepływie pracy nie ma już nic do poprawy, panel informuje: *Ten prz
 
 ## Przegląd sugestii
 
-Zmiany są pogrupowane według rodzaju. Każda ma pole wyboru, nagłówek, powód sugestii i znaczenie dla przepływu pracy oraz czas lub liczbę kroków, które oszczędza, na przykład *−3.0s* lub *−2 kroki*. Wskaż zmianę, aby wyróżnić jej kroki na kanwie.
+Zmiany są pogrupowane według rodzaju. Każda ma pole wyboru, nagłówek, powód sugestii i znaczenie dla przepływu pracy oraz czas lub liczbę kroków, które oszczędza, na przykład *−3,0s* lub *−2 kroki*. Wskaż zmianę, aby wyróżnić jej kroki na kanwie.
 
 - **Bieżące** i **Zoptymalizowano** przełączają kanwę między przepływem pracy w obecnym stanie a przepływem pracy z zaznaczonymi zmianami. W widoku **Zoptymalizowano** kroki, które zmiana zmienia, są oznaczone jako **Zmieniono**, kroki, które wyłącza, jako **Wyłączono**, a krok, który usuwa, jest zarysowany w dawnym miejscu. W obu widokach wyróżnione są kroki na bieżącej ścieżce krytycznej przepływu pracy, które decydują o czasie uruchomienia.
 - **Oś czasu uruchomienia** pokazuje, kiedy każdy krok się rozpoczyna i kończy po zastosowaniu zaznaczonych zmian, oraz łączny czas w porównaniu z czasem sprzed zmian. Czasy są szacowane na podstawie średniej każdego kroku z ostatnich uruchomień. Gdy nie każdy krok ma już historię uruchomień, panel i oś czasu informują: *Nie wszystkie kroki mają już historię uruchomień, więc czasy nie są wyświetlane.*
@@ -35,7 +35,7 @@ Zmiany są pogrupowane według rodzaju. Każda ma pole wyboru, nagłówek, powó
 | **Uruchamianie jednocześnie** | Usuwa połączenia, których nic nie wymaga, dzięki czemu kroki używające różnych tabel są uruchamiane równolegle. Krok nie czeka już na niepowiązane kroki, także te, które kończą się niepowodzeniem, a częściowe uruchomienie według zakresu kroków podąża za nowymi połączeniami. Serwer nadal ogranicza, ile kroków jest uruchamianych jednocześnie. |
 | **Poprawienie kolejności** | Dodaje połączenie tam, gdzie jeden krok wypełnia tabelę lub plik używany przez inny krok, ale nic nie każe czytającemu czekać. Domyślnie zaznaczone. |
 | **Równoległe importy i eksporty** | To samo dla kroków plikowych, które używają różnych plików. |
-| **Scalanie kroków ekstrakcji** | Łączy łańcuch kroków Extract Data w jeden krok. |
+| **Scalanie kroków ekstrakcji** | Łączy łańcuch kroków **Extract Data** w jeden krok. |
 | **Scalanie sum** | Łączy zestawione sumy w jedną. |
 | **Włączenie ekstrakcji do kroku odczytu** | Przenosi filtr i wybór kolumn kroku wyodrębniania do złączenia, sumy lub wyszukiwania, które go czyta, dzięki czemu tabela pośrednia nie jest już zapisywana. |
 | **Usunięcie zduplikowanych kroków** | Usuwa krok, który dokładnie powtarza inny; kroki czytające jego tabelę czytają zamiast niej tabelę drugiego kroku. |
