@@ -36,4 +36,4 @@ You should now have everything you need to add your MinIO account to PlaidCloud 
 
 ## What Works With the Account
 
-Import, export, and document steps read and write the account's files. You can't upload files from your computer to it in **Browse** yet.
+Import, export, and document steps read and write the account's files, and you can upload files to it from your computer in **Browse**.

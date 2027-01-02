@@ -35,4 +35,4 @@ Neste momento, deverá ter tudo o que precisa para adicionar a sua conta Azure D
 
 ## O que funciona com a conta
 
-Os passos de importação, exportação e documentos leem e escrevem os ficheiros da conta. Ainda não é possível carregar para ela ficheiros do seu computador em **Procurar**.
+Os passos de importação, exportação e documentos leem e escrevem os ficheiros da conta, e pode carregar para ela ficheiros do seu computador em **Procurar**.
