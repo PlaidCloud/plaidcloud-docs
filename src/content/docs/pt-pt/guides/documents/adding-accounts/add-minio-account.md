@@ -37,4 +37,4 @@ Já deverá ter tudo o que é necessário para adicionar a sua conta MinIO ao Pl
 
 ## O que funciona com a conta
 
-Os passos de importação, exportação e documentos leem e escrevem os ficheiros da conta. Ainda não é possível carregar para ela ficheiros do seu computador em **Procurar**.
+Os passos de importação, exportação e documentos leem e escrevem os ficheiros da conta, e pode carregar para ela ficheiros do seu computador em **Procurar**.

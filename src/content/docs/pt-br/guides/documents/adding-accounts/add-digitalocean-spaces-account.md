@@ -39,4 +39,4 @@ Agora você deve ter tudo o que precisa para adicionar sua conta do DigitalOcean
 
 ## O que funciona com a conta
 
-As etapas de importação, exportação e documentos leem e gravam os arquivos da conta. Ainda não é possível carregar nela arquivos do seu computador em **Procurar**.
+As etapas de importação, exportação e documentos leem e gravam os arquivos da conta, e você pode carregar nela arquivos do seu computador em **Procurar**.
