@@ -35,4 +35,4 @@ Vous disposez maintenant de tout le nécessaire pour ajouter votre compte Azure 
 
 ## Ce qui fonctionne avec le compte
 
-Les étapes d'importation, d'exportation et de documents lisent et écrivent les fichiers du compte. Vous ne pouvez pas encore y charger des fichiers de votre ordinateur depuis **Parcourir**.
+Les étapes d'importation, d'exportation et de documents lisent et écrivent les fichiers du compte, et vous pouvez y charger des fichiers de votre ordinateur depuis **Parcourir**.

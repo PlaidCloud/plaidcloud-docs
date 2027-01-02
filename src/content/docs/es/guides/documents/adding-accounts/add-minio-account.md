@@ -37,4 +37,4 @@ Ahora debería tener todo lo necesario para agregar su cuenta de MinIO a PlaidCl
 
 ## Qué funciona con la cuenta
 
-Los pasos de importación, exportación y documentos leen y escriben los archivos de la cuenta. Todavía no puede cargar en ella archivos de su equipo desde **Examinar**.
+Los pasos de importación, exportación y documentos leen y escriben los archivos de la cuenta, y puede cargar en ella archivos de su equipo desde **Examinar**.
