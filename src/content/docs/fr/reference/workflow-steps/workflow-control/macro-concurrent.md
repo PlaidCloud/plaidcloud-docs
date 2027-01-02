@@ -66,6 +66,14 @@ Chaque ligne d'inducteur doit aboutir à une table de destination différente :
 
 La copie en sortie est ignorée pour une invocation enfant arrêtée, afin que des résultats partiels ne soient pas écrits dans les tables durables de l'appelant.
 
+## Variables renvoyées
+
+Dans l'onglet **Sortie**, **Variables renvoyées** fonctionne comme pour [Exécuter la macro](/fr/reference/workflow-steps/workflow-control/run-macro/#variables-renvoyées). Les valeurs proviennent de l'invocation de la dernière ligne d'inducteur dans l'ordre d'exécution. Elles sont définies une seule fois, après la fin de toutes les invocations, et seulement si aucune n'a échoué.
+
+## Lorsqu'une invocation enfant échoue
+
+Les autres invocations enfants continuent de s'exécuter, et l'étape échoue à la fin en nommant celles qui ont échoué. Dès le premier échec, l'étape se lit comme un avertissement, avec un message tel que *Completed 1 of 3 loops*, et le canevas l'affiche toujours comme en cours d'exécution jusqu'à la fin de la dernière invocation. **Reprendre** exécute de nouveau une étape interrompue dans cet état, et exécute de nouveau toutes les invocations, y compris celles qui avaient réussi.
+
 ## Lorsqu'une invocation enfant ne répond plus
 
 Une invocation enfant signale son propre résultat lorsqu'elle se termine ; un enfant dont la machine s'arrête sans avertissement ne signale donc jamais rien. Plutôt que de l'attendre indéfiniment, l'étape vérifie que chaque enfant qu'elle attend encore est en vie.

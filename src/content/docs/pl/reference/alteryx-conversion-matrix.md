@@ -101,7 +101,7 @@ e-mail, Hadoop, Spark i podobne) są **podłączane, a nie konwertowane** — zo
 | Multi-Row Formula | Pełny | Transformacja formuły okienkowej / uwzględniającej wiersze | Konwertuje logikę względną wobec wierszy na zachowanie okienkowe, z podziałem na partycje według ustawienia Grupuj według. |
 | Named Entity Recognition (NER) | Pełny | [Text: NLP AI](/pl/reference/workflow-steps/text-documents/nlp-ai/) (zadanie ner) | Wyodrębnia jednostki (osoby, organizacje, lokalizacje, daty, ilości lub własną listę typów) z kolumny tekstowej za pomocą kroku NLP AI opartego na LLM. |
 | Numeric Up Down | Pełny | Kontrolowana zmienna liczbowa | Konwertuje liczbowe dane wejściowe aplikacji na zmienną o określonym typie. |
-| Output Data | Pełny | Wyjście do dokumentu / tabeli | Zapisuje wyjście do dokumentów lub tabel PlaidCloud, w tym plików Parquet i Avro; wyjścia `.yxdb`, `.hyper` i `.dbf` są zapisywane jako Parquet. |
+| Output Data | Pełny | Wyjście do dokumentu / tabeli | Zapisuje wyjście do dokumentów lub tabel PlaidCloud, w tym plików Parquet i Avro; wyjścia `.yxdb`, `.hyper`, `.dbf` i Microsoft Access (`.mdb`, `.accdb`) są zapisywane jako Parquet. |
 | Overlay | Pełny | [Przetwarzanie przestrzenne](/pl/reference/workflow-steps/spatial/spatial-process/) | Część wspólna, suma lub wycięcie dwóch kolumn geometrii. |
 | PDF Input | Pełny | Wykonawca ekstrakcji z PDF | Wyodrębnia tekst lub tabele z plików PDF. |
 | Point To Line | Pełny | Operacja wykonawcy Point To Line | Nawleka punkty każdej grupy na jedną linię `SequenceLine` na grupę, uporządkowaną według pola sekwencji. |

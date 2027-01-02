@@ -45,6 +45,8 @@ Wenn SAP den Funktionsbaustein beschreibt, wird jeder Parameter in den erwartete
 Wählen Sie den **Zu verwendender Agent** aus. Wählen Sie in der Dropdown-Liste das **Zielverzeichnis** aus und navigieren Sie darunter zum passenden untergeordneten Ordner für die Datei. Vergeben Sie anschließend einen passenden Namen für den 
 „Target File Name“. Geben Sie unter „Function Call Information“ die Funktion und den **Rückgabewert-Parameter** ein und wählen Sie die Parameter aus.
 
+Ein Schritt, der eine Datei schreibt und keinen Zielordner hat, stoppt mit *Missing required configuration arguments: target_path (the folder the file is written to).* Das Speichern eines Schritts, dessen Agent kein Agent dieses Workspace ist, wird mit *Der Agent "…" existiert in diesem Arbeitsbereich nicht.* abgelehnt, es sei denn, der Agent wird durch eine Variable benannt.
+
 Im Abschnitt „Parameters“ können Sie **Zeile einfügen** oder **Zeile anhängen** wählen sowie die Parameter benennen und mit Werten versehen. Legen Sie die Anzahl für **Max. gleichzeitige Anfragen** fest 
 und wählen Sie „Wait for RFC to Complete“. Speichern und führen Sie den Schritt aus.
 

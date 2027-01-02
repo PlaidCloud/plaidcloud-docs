@@ -12,6 +12,8 @@ Die meisten Importe, die die Zeilen ihrer Tabelle ersetzen, laden zuerst die neu
 
 Eine fehlende Quelldatei ist kein Fehler. Der Import warnt mit dem Pfad und lässt die Zieltabelle mit ihren deklarierten Spalten leer, sodass spätere Schritte null Zeilen lesen. Das gilt für Importe von CSV, Excel, JSON, fester Breite, YXDB, dBASE, ORC, Avro, Parquet, XML und Db2-Extrakten. Ein XML-Import mit Tags erstellt nur für jedes Tag, das Felder deklariert, eine leere Tabelle. Archiv- und Access-Importe warnen ebenfalls, deklarieren aber keine Spalten und erstellen daher keine Tabelle. Ein Archivimport, der seine Dateien über eine Dokumentensuche findet, gibt keine Warnung zu fehlenden Dateien aus.
 
+Ein Dateiimport, der seine Datei liest, aber keine Datensätze lädt, endet mit einer Warnung, die den Pfad der Datei nennt.
+
 Dasselbe gilt, bevor ein Schritt läuft. **Übernehmen** bei der Zuordnung eines Dateiimports sowie das Lesen der Spalten einer Datei über die REST-API oder einen KI-Assistenten antworten mit *Nichts zu befüllen* (über die API mit einer leeren Spaltenliste) und einer Warnung, die den Pfad nennt, wenn die Datei fehlt oder leer ist, statt mit einem Fehler. Der Import einer fehlenden Datei aus Documents in eine neue Tabelle oder einen neuen Schritt erstellt nichts, markiert die Datei als **übersprungen** und zeigt eine Warnung, die den Pfad nennt.
 
 ## Schritte

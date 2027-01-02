@@ -100,7 +100,7 @@ PlaidCloudは、Alteryxのワークフロー、アプリ、マクロをネイテ
 | Multi-Row Formula | 完全 | ウィンドウ / 行認識の計算式変換 | 行相対のロジックを、グループ化で分割されたウィンドウの動作に変換します。 |
 | Named Entity Recognition (NER) | 完全 | [Text: NLP AI](/ja/reference/workflow-steps/text-documents/nlp-ai/)ステップ（nerタスク） | LLMを使ったNLP AIステップを通じて、テキスト列からエンティティ（人物、組織、場所、日付、数量、またはカスタムの種類のリスト）を抽出します。 |
 | Numeric Up Down | 完全 | 制御された数値変数 | アプリの数値入力を、型付きの変数に変換します。 |
-| Output Data | 完全 | ドキュメント / テーブルの出力 | ParquetやAvroのファイルを含め、ドキュメントまたはPlaidCloudのテーブルに出力を書き込みます。`.yxdb`、`.hyper`、`.dbf` の出力はParquetとして書き込まれます。 |
+| Output Data | 完全 | ドキュメント / テーブルの出力 | ParquetやAvroのファイルを含め、ドキュメントまたはPlaidCloudのテーブルに出力を書き込みます。`.yxdb`、`.hyper`、`.dbf`、Microsoft Access（`.mdb`、`.accdb`）の出力はParquetとして書き込まれます。 |
 | Overlay | 完全 | [空間処理](/ja/reference/workflow-steps/spatial/spatial-process/) | 2つのジオメトリ列の交差、結合、切り取りを行います。 |
 | PDF Input | 完全 | PDF抽出エグゼキューター | PDFからテキストまたはテーブルを抽出します。 |
 | Point To Line | 完全 | Point To Lineエグゼキューター操作 | 各グループのポイントを、シーケンスフィールドの順に並べて、グループごとに1つの `SequenceLine` にまとめます。 |

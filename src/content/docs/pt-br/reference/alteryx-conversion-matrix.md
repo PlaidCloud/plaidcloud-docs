@@ -101,7 +101,7 @@ e-mail, Hadoop, Spark e similares) são **conectados, não convertidos**. Consul
 | Multi-Row Formula | Completo | Transformação de fórmula de janela / com reconhecimento de linha | Converte a lógica relativa a linhas em comportamento de janela, particionada por Agrupar por. |
 | Named Entity Recognition (NER) | Completo | [Text: NLP AI](/pt-br/reference/workflow-steps/text-documents/nlp-ai/) (tarefa ner) | Extrai entidades (pessoas, organizações, locais, datas, quantidades ou uma lista de tipos personalizada) de uma coluna de texto por meio da etapa NLP AI baseada em LLM. |
 | Numeric Up Down | Completo | Variável numérica controlada | Converte a entrada numérica do aplicativo em uma variável tipada. |
-| Output Data | Completo | Saída em Document / tabela | Grava a saída em Document ou em tabelas do PlaidCloud, incluindo arquivos Parquet e Avro; as saídas `.yxdb`, `.hyper` e `.dbf` são gravadas como Parquet. |
+| Output Data | Completo | Saída em Document / tabela | Grava a saída em Document ou em tabelas do PlaidCloud, incluindo arquivos Parquet e Avro; as saídas `.yxdb`, `.hyper`, `.dbf` e Microsoft Access (`.mdb`, `.accdb`) são gravadas como Parquet. |
 | Overlay | Completo | [Processo espacial](/pt-br/reference/workflow-steps/spatial/spatial-process/) | Interseção, união ou recorte de duas colunas de geometria. |
 | PDF Input | Completo | Executor de extração de PDF | Extrai texto ou tabelas de PDFs. |
 | Point To Line | Completo | Operação Point To Line do executor | Encadeia os pontos de cada grupo em uma `SequenceLine` por grupo, ordenada pelo campo de sequência. |

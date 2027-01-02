@@ -66,6 +66,14 @@ Cada fila del inductor debe resolverse en una tabla de destino distinta, así qu
 
 La copia de salida se omite en una invocación secundaria detenida para que no se escriban resultados parciales en tablas duraderas del llamador.
 
+## Variables devueltas
+
+En la pestaña **Salida**, **Variables devueltas** funciona como en [Ejecutar macro](/es/reference/workflow-steps/workflow-control/run-macro/#variables-devueltas). Los valores provienen de la invocación de la última fila del inductor en el orden de ejecución. Se establecen una sola vez, después de que terminan todas las invocaciones, y solo si ninguna falló.
+
+## Cuando falla una invocación secundaria
+
+Las demás invocaciones secundarias siguen ejecutándose, y el paso falla al final indicando las que fallaron. Desde el primer error, el paso se muestra como una advertencia, con un mensaje como *Completed 1 of 3 loops*, y el lienzo lo sigue mostrando en ejecución hasta que termina la última invocación. **Reanudar** vuelve a ejecutar un paso interrumpido en ese estado, y vuelve a ejecutar todas las invocaciones, incluso las que habían terminado correctamente.
+
 ## Cuando una invocación secundaria deja de responder
 
 Una invocación secundaria informa de su propio resultado cuando termina, por lo que una invocación cuya máquina se detiene sin aviso nunca informa de nada. En lugar de esperarla indefinidamente, el paso comprueba que cada invocación secundaria que sigue esperando esté activa.

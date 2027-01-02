@@ -44,6 +44,8 @@ Lorsque SAP décrit la fonction, chaque paramètre est converti dans le type att
 
 Sélectionnez l'agent dans Agent à utiliser. Sélectionnez le Répertoire cible dans la liste déroulante, puis parcourez l'arborescence ci-dessous pour trouver le sous-dossier de destination du fichier. Nommez ensuite correctement le « Target File Name ». Sous « Function Call Information », saisissez la fonction et le Paramètre de valeur de retour, puis sélectionnez les paramètres.
 
+Une étape qui écrit un fichier et n'a pas de dossier cible s'arrête avec le message *Missing required configuration arguments: target_path (the folder the file is written to).* L'enregistrement d'une étape dont l'agent n'est pas un agent de cet espace de travail est refusé avec le message *L’agent « … » n’existe pas dans cet espace de travail.*, sauf si l'agent est désigné par une variable.
+
 Vous pouvez choisir Insérer une ligne ou Ajouter une ligne dans la section Paramètres, nommer les paramètres et leur attribuer des valeurs. Choisissez le Nombre max. de requêtes simultanées, puis sélectionnez Wait for RFC to Complete. Enregistrez et exécutez l'étape (Enregistrer et exécuter).
 
 

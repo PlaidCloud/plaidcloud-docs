@@ -18,6 +18,7 @@ Conversion is a one-time step. Converting the same archive again creates new wor
 - Annotations on the top level of the workflow become notes on the canvas.
 - The workflow opens already tidied, with the source's groups and notes kept. See [Arrange the Canvas](/guides/workflows/advanced-workflows/#arrange-the-canvas) for how and when the tidied layout is saved.
 - Flow variables, and Configuration and Widget nodes, become project variables holding their defaults. Switches and loops whose values are known when you convert are pruned and expanded into the steps they run.
+- A Call Workflow node that calls a workflow in the same archive passes back to the steps after the call the flow variables that reach the called workflow's output, including ones it takes from its data. Variables that a workflow called by the called workflow takes from data aren't passed back.
 - The KNIME expression languages — Expression, String Manipulation, Math Formula, Column Expressions, and Rule Engine — convert to PlaidCloud expressions.
 - Data files that ship inside the archive are uploaded to a `knime/` folder in the project's default Document account, one folder per workflow, and the converted readers import them from there.
 - Views, charts, and color managers have no data effect. They are dropped and listed in the conversion report.

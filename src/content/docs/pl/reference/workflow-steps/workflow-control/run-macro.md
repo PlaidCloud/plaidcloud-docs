@@ -48,6 +48,10 @@ Dla każdego portu wyjściowego zadeklarowanego w makrze dodaj powiązanie wskaz
 - Jest **pomijane**, jeśli makro zostanie zatrzymane ręcznie w trakcie działania (stan `stop`) — w przeciwnym razie częściowe wyniki trafiłyby po cichu do trwałego schematu wywołującego.
 - Opcjonalna projekcja **kolumn** działa tak samo jak w powiązaniach wejściowych.
 
+## Zwracane zmienne
+
+Na karcie **Dane wyjściowe** opcja **Zwracane zmienne** przekazuje zmienne, z którymi zakończyło się makro, z powrotem do wywołującego, dla kroków po tym kroku. Działa tak jak w kroku [Uruchom przepływ pracy](/pl/reference/workflow-steps/workflow-control/run-workflow/#zwracane-zmienne): jeden wiersz na zmienną, z **Zmienna** w makrze i **Do zmiennej** u wywołującego. Wartości są ustawiane po skopiowaniu tabel wyjściowych i usunięciu schematu roboczego, i tylko wtedy, gdy makro kończy się stanem `done` lub `warn`.
+
 ## Zachowanie w razie niepowodzenia
 
 | Wynik makra             | Skutek po stronie wywołującego                                                    |

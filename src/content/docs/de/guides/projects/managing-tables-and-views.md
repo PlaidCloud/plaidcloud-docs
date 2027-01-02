@@ -289,7 +289,7 @@ Die Aktion `optimize` schreibt jede Datendatei einer Tabelle direkt in der Tabel
 - `POST /rest/v1/analyze/table/table-action` mit `project_id`, `table_id` und `action` auf `optimize` gesetzt. Dafür ist `analyze.table.write` erforderlich, und ein Explorer des Projekts wird abgelehnt.
 - `table_optimize` mit `action` auf `optimize` gesetzt, für einen KI-Agenten.
 
-PlaidCloud prüft, ob der Name eine Tabelle des Projekts ist; eine Ansicht oder ein nicht vorhandener Name wird mit *„…“ kann nicht optimiert werden: Es ist keine Tabelle in diesem Projekt.* abgelehnt. Andernfalls antwortet es sofort mit `status` `started` und schreibt die Dateien im Hintergrund neu, was bei einer großen Tabelle Stunden dauert. Ein Neuschreiben, das länger als 4 Stunden läuft, wird abgebrochen und schlägt fehl. Optimieren Sie dieselbe Tabelle erneut, während ihr Neuschreiben läuft, antwortet es mit `running` und startet nichts weiter, unabhängig davon, welcher Server die Anfrage erhalten hat. Neuschreibvorgänge verschiedener Tabellen können sich hintereinander in die Warteschlange einreihen.
+PlaidCloud prüft, ob der Name eine Tabelle des Projekts ist; eine Ansicht oder ein nicht vorhandener Name wird mit *„…“ kann nicht optimiert werden: Es ist keine Tabelle in diesem Projekt.* abgelehnt. Andernfalls antwortet es mit `started`, sobald das Neuschreiben in die Warteschlange gestellt ist, und schreibt die Dateien im Hintergrund neu, was bei einer großen Tabelle Stunden dauert. Ein Neuschreiben, das länger als 4 Stunden läuft, wird abgebrochen und schlägt fehl. Optimieren Sie dieselbe Tabelle erneut, während ihr Neuschreiben läuft oder wartet, antwortet es mit `running` und startet nichts weiter, unabhängig davon, welcher Server die Anfrage erhalten hat. Neuschreibvorgänge verschiedener Tabellen können sich hintereinander in die Warteschlange einreihen.
 
 Die Tabelle behält ihren Verlauf, ihre gehaltenen Snapshots, Branches und Eigenschaften.
 
@@ -297,7 +297,7 @@ Die Tabelle behält ihren Verlauf, ihre gehaltenen Snapshots, Branches und Eigen
 
 Für 7 Tage nach dem Ende einer Optimierung der Tabelle enthält jede `optimize`-Antwort für diese Tabelle `last_result`: ihren `status` (`success`, `changed` oder `failed`) und `finished_at`, den Zeitpunkt des Endes. Ein fehlgeschlagenes Neuschreiben wird außerdem von PlaidCloud protokolliert. Erneutes Anfragen startet ein weiteres Neuschreiben, sofern nicht bereits eines läuft.
 
-Die früheren Dateien bleiben in den früheren Versionen der Tabelle, sodass die Tabelle beides speichert, bis diese Versionen ablaufen. Ihr Speicherbedarf steigt zunächst und sinkt erst, wenn sie ablaufen, und nicht, solange ein Halten sie bewahrt; siehe [Verlauf und Time Travel](/de/guides/projects/managing-storage/#verlauf-und-time-travel).
+Die früheren Dateien bleiben in den früheren Versionen der Tabelle, sodass die Tabelle beides speichert, bis diese Versionen ablaufen. Ihr Speicherbedarf steigt zunächst und sinkt erst, wenn sie ablaufen, und nicht, solange ein Halt sie aufbewahrt; siehe [Verlauf und Time Travel](/de/guides/projects/managing-storage/#verlauf-und-time-travel).
 
 In einem Databend-Projekt verdichtet `optimize` die Tabelle, bevor es antwortet, und `find_candidates` und `recluster` stehen ebenfalls zur Verfügung. Bei StarRocks sind sie nicht verfügbar. Bei jedem anderen Warehouse wird `optimize` abgelehnt; ein KI-Agent erhält die Antwort `not_supported_for_dialect`.
 

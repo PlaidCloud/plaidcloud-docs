@@ -19,6 +19,7 @@ La conversion est une opération ponctuelle. Convertir de nouveau la même archi
 - Les annotations situées au premier niveau du workflow deviennent des notes sur le canevas.
 - Le workflow s'ouvre déjà réorganisé, avec les groupes et les notes de la source conservés. Consultez [Organiser le canevas](/fr/guides/workflows/advanced-workflows/#organiser-le-canevas) pour savoir comment et quand la disposition réorganisée est enregistrée.
 - Les variables de flux, ainsi que les nœuds Configuration et Widget, deviennent des variables de projet qui contiennent leurs valeurs par défaut. Les commutateurs et les boucles dont les valeurs sont connues au moment de la conversion sont élagués et développés en étapes qui s'exécutent.
+- Un nœud Call Workflow qui appelle un workflow de la même archive renvoie aux étapes qui suivent l'appel les variables de flux qui atteignent la sortie du workflow appelé, y compris celles que ce dernier tire de ses données. Les variables qu'un workflow appelé par le workflow appelé tire de ses données ne sont pas renvoyées.
 - Les langages d'expression de KNIME (Expression, String Manipulation, Math Formula, Column Expressions et Rule Engine) sont convertis en expressions PlaidCloud.
 - Les fichiers de données fournis dans l'archive sont téléversés dans un dossier `knime/` du compte de documents par défaut du projet, un dossier par workflow, et les lecteurs convertis les y importent.
 - Les vues, les graphiques et les gestionnaires de couleurs n'ont aucun effet sur les données. Ils sont ignorés et répertoriés dans le rapport de conversion.

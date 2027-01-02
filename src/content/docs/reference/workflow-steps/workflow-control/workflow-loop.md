@@ -45,11 +45,13 @@ First, select the Project which contains the workflow that will be run on each l
 
 
 
-Next, select the particular workflow for running from the **Workflow** dropdown menu.
+Next, select the particular workflow for running from the **Model** dropdown menu.
 
 ## If an Iteration Fails
 
 By default, the loop stops at the first iteration whose workflow fails, and the step fails. Under **Error Handling**, select **Continue Past a Failed Iteration** to run every iteration even when one fails. Each failure is kept in **Loop Run Status**, along with each iteration's outcome, and the step finishes with a warning that says how many iterations failed. Cleared, the loop stops at the first failure.
+
+From the first failed iteration, the step reads as a warning, with a message such as *Completed 1 of 3 loops*, while the loop keeps going; the canvas still shows it as running until the last iteration ends. **Resume** runs a step cut off in that state again, and iterations that already succeeded (done or warning) aren't repeated; failed ones run again.
 
 ## Examples
 
