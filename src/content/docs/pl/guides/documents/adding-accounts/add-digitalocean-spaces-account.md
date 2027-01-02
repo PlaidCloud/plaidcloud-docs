@@ -39,4 +39,4 @@ Masz teraz wszystko, czego potrzebujesz, aby dodać konto DigitalOcean Spaces do
 
 ## Co działa z kontem
 
-Kroki importu, eksportu i dokumentów odczytują i zapisują pliki konta. W widoku **Przeglądaj** nie można jeszcze przesyłać na to konto plików z komputera.
+Kroki importu, eksportu i dokumentów odczytują i zapisują pliki konta, a w widoku **Przeglądaj** można przesyłać na to konto pliki z komputera.

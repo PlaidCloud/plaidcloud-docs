@@ -65,7 +65,7 @@ Qué significa cada estado, y qué hacer en cada caso, está en el [Registro de 
 
 Agregue un paso **Contabilizar documentos** a un flujo de trabajo: está en **Sistemas externos** en el menú de pasos, y en la carpeta **Sistemas externos** de la paleta de pasos. Su formulario tiene tres secciones, y después un enlace **Más ▸** para la configuración del paso.
 
-1. **1 · La tabla**: elija la **Tabla** de documentos, una fila por línea. Una vez construido el primer documento, la sección muestra cuántas líneas y documentos leyó de la tabla.
+1. **1 · La tabla**: elija la **Tabla** de documentos, una fila por línea o por [registro de retención adicional](#registros-de-retención-adicionales). Una vez construido el primer documento, la sección muestra cuántas líneas y documentos leyó de las primeras 500 filas de la tabla; cada fila cuenta como una línea.
 2. **2 · Coincidencias de columnas**: lo que el paso reconoció en cada columna de su tabla. Una columna cuyo nombre es un campo de contabilización **Coincide por nombre**; una cuyo nombre es una alternativa conocida **Coincide por un nombre alternativo**. Una columna que el paso no puede reconocer recibe una lista: elija el campo que contiene en **¿Qué es esta columna?**, y aparece como **Lo eligió usted**. Solo se guardan con el paso las columnas para las que usted elige. Dos columnas nunca toman el mismo campo: la primera lo conserva.
 3. **3 · El primer documento, tal como lo recibirá su sistema**: el primer documento de la tabla, dirigido y puesto en el formato de su sistema, con sus líneas y con cualquier valor fijo que su sistema dé a una columna que la tabla no tiene (consulte [Configuración del sistema](/es/guides/connections/erp-systems/#configuración-del-sistema)). Cuando todavía no se puede construir, la sección dice por qué, con las mismas palabras que un motivo de No contabilizado.
 
@@ -73,7 +73,7 @@ El paso necesita una **Tabla**. Si marca un importe de retención, el importe de
 
 ## La tabla
 
-La tabla usa los nombres de columna de Data Foundation. Un diario con la forma de Data Foundation se contabiliza sin nada que hacer coincidir; una tabla de líneas de venta facturadas se contabiliza en cuanto agrega `account` y `document_type`. Una fila es una línea; las filas con la misma `entity` y `doc_number` son un documento.
+La tabla usa los nombres de columna de Data Foundation. Un diario con la forma de Data Foundation se contabiliza sin nada que hacer coincidir; una tabla de líneas de venta facturadas se contabiliza en cuanto agrega `account` y `document_type`. Una fila es una línea o un [registro de retención adicional](#registros-de-retención-adicionales) de una línea; las filas con la misma `entity` y `doc_number` son un documento.
 
 | Columna | Qué contiene |
 |---|---|
@@ -84,7 +84,7 @@ La tabla usa los nombres de columna de Data Foundation. Un diario con la forma d
 | `amount_txn` y `currency_txn` | El importe de la línea y su moneda. Una tabla solo en moneda local puede usar `amount_local` y `currency_local` en su lugar, y se aceptan `debit` y `credit` en lugar de un importe. |
 | `description`, `line_number`, `quantity`, `unit` | Texto, orden y cantidad de la línea. |
 | `department`, `profit_center`, `product`, `customer`, `supplier`, `project`, `site`, `trading_partner`, `segment_1` a `segment_10` | Las dimensiones de la línea. |
-| `tax_code`, `tax_amount_local`, `withholding_code`, `withholding_amount_local` | Impuestos y retenciones. |
+| `tax_code`, `tax_amount_txn`, `tax_amount_local`, `withholding_type`, `withholding_code`, `withholding_amount_txn`, `withholding_amount_local` | Impuestos y retenciones. |
 | `due_date`, `payment_terms`, `supplier_invoice_number`, `purchase_order_number`, `invoice_no` | Detalles de la factura. |
 | `document_type` | `journal` (cuando se deja en blanco), `customer_invoice`, `supplier_invoice`, `credit_memo`, `debit_memo` o `payment`. Lo que admite cada sistema está en [Sistemas ERP](/es/guides/connections/erp-systems/). |
 | `set` | El nombre de un lote: los documentos que comparten uno se contabilizan juntos o no se contabilizan. Consulte [Lotes](#lotes). |
@@ -95,6 +95,26 @@ También se reconocen estos nombres alternativos, sin distinguir mayúsculas de 
 Algunas columnas son propias de la contabilización y todavía no están disponibles: una fila cuya `action` sea distinta de `post`, o una que establezca `reverse_on`, queda No contabilizada. La página de la ejecución dice “Esto todavía no está disponible.”; la tabla de resultados y la respuesta REST llevan el mensaje “por ahora solo está disponible contabilizar” o “por ahora no está disponible una fecha de reversión”. Para revertir, abonar o corregir una contabilización, use el [Registro de asientos](/es/guides/connections/posting-register/).
 
 Un documento se identifica por su tipo, su entidad y su referencia, no por su mes, así que un documento movido a otro mes sigue siendo el mismo documento.
+
+### Registros de retención adicionales
+
+Una fila contiene un registro de retención. Cuando una línea que se contabiliza en SAP local tiene más de uno, agregue una fila por cada registro adicional:
+
+- Dé a la línea un `line_number` y repítalo en la fila. Repita también las columnas propias del documento, como `entity`, `doc_number` y `posting_date`.
+- Rellene `withholding_type`, `withholding_code` y los importes de retención propios del registro.
+- Deje los demás importes y `quantity` en blanco o en 0. Deje todas las demás columnas que se nombran en esta página en blanco, o igual que en la línea.
+
+En una columna propia, depende de adónde la envíe la correspondencia de campos de la función:
+
+- A la cabecera del documento: repita el valor de la línea.
+- A las líneas o a sus impuestos: déjela en blanco o en 0. Si la columna no está en la tabla y recibe un [valor fijo](/es/guides/connections/erp-systems/#configuración-del-sistema), agréguela a la tabla; de lo contrario, SAP recibe la fila como otra línea.
+- A los registros de retención: indique el valor propio del registro, como su importe base. Un número de posición debe coincidir ahí con el de la línea.
+
+Si una de sus columnas va a más de uno de estos destinos, use una columna distinta para cada uno.
+
+SAP recibe esa fila solo como registro de retención cuando la función admite la retención por separado de sus líneas. Cuando la función admite ambas en una misma estructura, la fila entra como otra línea sin importe. Cuando no admite retención, el registro no se envía. Una fila con un importe propio es una línea, y también lo es una con cualquier otro valor que la función admita y que su línea no tenga. Para ver qué recibe su función, consulte **3 · El primer documento, tal como lo recibirá su sistema** en el formulario del paso, que muestra el primer documento de la tabla.
+
+No agregue estas filas a documentos de ningún otro sistema. Ninguno admite la retención, y algunos rechazan el documento entero.
 
 ### Lotes
 

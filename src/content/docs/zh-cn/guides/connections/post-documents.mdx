@@ -65,7 +65,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 向工作流添加**过账凭证**步骤：它位于步骤菜单的**外部系统**下，以及步骤面板的**外部系统**文件夹中。其表单有三个部分，之后是用于步骤设置的**更多 ▸** 链接。
 
-1. **1 · 数据表**：选择凭证所在的**表**，每行一条明细。第一张凭证构建完成后，该部分会显示从表中读取了多少行明细和多少张凭证。
+1. **1 · 数据表**：选择凭证所在的**表**，每行一条明细或一条[附加预扣税记录](#附加预扣税记录)。第一张凭证构建完成后，该部分会显示从表的前 500 行中读取了多少行明细和多少张凭证，每行计为一条明细。
 2. **2 · 列匹配**：步骤在您表的每一列中识别出的内容。名称就是某个过账字段的列显示为**按名称匹配**；名称是已知别名的列显示为**按别名匹配**。步骤无法识别的列会提供一个列表：从**这一列是什么？** 中选择它所含的字段，它随后显示为**这是您选择的**。只有您为其做出选择的列才会随步骤保存。两列绝不会使用同一个字段：第一列保留它。
 3. **3 · 第一张凭证（系统接收到的样子）**：表中的第一张凭证，已路由并转换为其系统的格式，带有其明细，以及其系统为表中所缺的列提供的任何固定值（请参阅[系统设置](/zh-cn/guides/connections/erp-systems/#系统设置)）。当它暂时无法构建时，该部分会用与“未过账”原因相同的措辞说明原因。
 
@@ -73,7 +73,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## 表
 
-该表使用 Data Foundation 的列名。符合 Data Foundation 结构的日记账无需匹配即可过账；已开票的销售明细表在您添加 `account` 和 `document_type` 后即可过账。一行是一条明细；具有相同 `entity` 和 `doc_number` 的行是一张凭证。
+该表使用 Data Foundation 的列名。符合 Data Foundation 结构的日记账无需匹配即可过账；已开票的销售明细表在您添加 `account` 和 `document_type` 后即可过账。一行是一条明细，或明细的一条[附加预扣税记录](#附加预扣税记录)；具有相同 `entity` 和 `doc_number` 的行是一张凭证。
 
 | 列 | 内容 |
 |---|---|
@@ -84,7 +84,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 | `amount_txn` 和 `currency_txn` | 明细的金额及其货币。仅使用本币的表可以改用 `amount_local` 和 `currency_local`，也可以用 `debit` 和 `credit` 代替金额。 |
 | `description`、`line_number`、`quantity`、`unit` | 明细的文本、顺序和数量。 |
 | `department`、`profit_center`、`product`、`customer`、`supplier`、`project`、`site`、`trading_partner`、`segment_1` 至 `segment_10` | 明细的维度。 |
-| `tax_code`、`tax_amount_local`、`withholding_code`、`withholding_amount_local` | 税和预扣税。 |
+| `tax_code`、`tax_amount_txn`、`tax_amount_local`、`withholding_type`、`withholding_code`、`withholding_amount_txn`、`withholding_amount_local` | 税和预扣税。 |
 | `due_date`、`payment_terms`、`supplier_invoice_number`、`purchase_order_number`、`invoice_no` | 发票详情。 |
 | `document_type` | `journal`（留空时）、`customer_invoice`、`supplier_invoice`、`credit_memo`、`debit_memo` 或 `payment`。各系统可处理的类型见 [ERP 系统](/zh-cn/guides/connections/erp-systems/)。 |
 | `set` | 批次名称：共用同一批次的凭证要么一起过账，要么都不过账。请参阅[批次](#批次)。 |
@@ -95,6 +95,26 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 有少数列属于过账自身，目前尚不可用：`action` 不是 `post` 的行，或设置了 `reverse_on` 的行，为“未过账”。运行页面显示“目前尚不可用。”；结果表和 REST 响应带有消息“only posting is available yet”或“a date to reverse on is not available yet”。若要冲销、贷记或更正过账，请使用[过账登记簿](/zh-cn/guides/connections/posting-register/)。
 
 凭证由其类型、实体和引用识别，而不是由其月份识别，因此移到另一个月的凭证仍是同一张凭证。
+
+### 附加预扣税记录
+
+一行包含一条预扣税记录。如果过账到本地部署的 SAP 的明细有多条预扣税记录，请为每条附加记录添加一行：
+
+- 为该明细指定 `line_number`，并在添加的行中重复该值。同时重复凭证自身的列，例如 `entity`、`doc_number` 和 `posting_date`。
+- 填写该记录自身的 `withholding_type`、`withholding_code` 和预扣税金额。
+- 将其他金额和 `quantity` 留空或设为 0。本页提到的所有其他列留空，或与明细保持一致。
+
+对于您自己添加的列，取决于函数的字段匹配将其发送到何处：
+
+- 凭证抬头：重复明细的值。
+- 明细或其税额：留空或设为 0。如果表中没有该列，而它会获得[固定值](/zh-cn/guides/connections/erp-systems/#系统设置)，请将该列添加到表中，否则 SAP 会将此行作为另一条明细接收。
+- 预扣税记录：填写该记录自身的值，例如其计税基数。其中的项目编号必须与明细的项目编号一致。
+
+如果您的某一列要发送到其中不止一处，请为每一处使用单独的列。
+
+如果函数将预扣税与其明细分开接收，SAP 只会将这样的行作为预扣税记录接收。如果函数在同一个结构中接收两者，该行会作为另一条没有金额的明细传入。如果函数不接收预扣税，则不会发送该记录。带有自身金额的行是一条明细；如果某行含有函数接收而其明细没有的任何其他值，该行也是一条明细。要查看您的函数接收到的内容，请查看步骤表单中的**3 · 第一张凭证（系统接收到的样子）**，其中显示表中的第一张凭证。
+
+请勿在发往任何其他系统的凭证中添加此类行。其他系统都不接收预扣税，有些系统还会拒绝整张凭证。
 
 ### 批次
 
