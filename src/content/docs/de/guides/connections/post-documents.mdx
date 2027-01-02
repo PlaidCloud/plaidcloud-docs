@@ -65,7 +65,7 @@ Was jeder Status bedeutet und was jeweils zu tun ist, steht im [Buchungsregister
 
 Fügen Sie einem Workflow einen Schritt **Belege buchen** hinzu: Er steht im Schrittmenü unter **Externe Systeme** und in der Schrittpalette im Ordner **Externe Systeme**. Sein Formular hat drei Abschnitte, dann einen Link **Mehr ▸** für die Einstellungen des Schritts.
 
-1. **1 · Die Tabelle** — wählen Sie die **Tabelle** mit den Belegen, eine Zeile pro Position. Sobald der erste Beleg aufgebaut ist, zeigt der Abschnitt, wie viele Positionen und Belege er aus der Tabelle gelesen hat.
+1. **1 · Die Tabelle** — wählen Sie die **Tabelle** mit den Belegen, eine Zeile pro Position oder pro [weiterem Quellensteuereintrag](#weitere-quellensteuereinträge). Sobald der erste Beleg aufgebaut ist, zeigt der Abschnitt, wie viele Positionen und Belege er aus der Tabelle gelesen hat.
 2. **2 · Spaltenzuordnung** — was der Schritt in jeder Spalte Ihrer Tabelle erkannt hat. Eine Spalte, deren Name ein Buchungsfeld ist, ist **Über den Namen zugeordnet**; eine, deren Name eine bekannte Alternative ist, ist **Über einen alternativen Namen zugeordnet**. Für eine Spalte, die der Schritt nicht erkennt, gibt es eine Liste: Wählen Sie unter **Was ist diese Spalte?** das Feld, das sie enthält, und sie erscheint als **Von Ihnen gewählt**. Nur die Spalten, für die Sie eine Auswahl treffen, werden mit dem Schritt gespeichert. Zwei Spalten nehmen nie dasselbe Feld: Die erste behält es.
 3. **3 · Der erste Beleg, so wie ihn sein System erhält** — der erste Beleg der Tabelle, zugeordnet und in das Format seines Systems gebracht, mit seinen Positionen und mit jedem festen Wert, den sein System einer Spalte gibt, die der Tabelle fehlt (siehe [Systemeinstellungen](/de/guides/connections/erp-systems/#systemeinstellungen)). Kann er noch nicht aufgebaut werden, nennt der Abschnitt den Grund, mit denselben Worten wie ein Grund für Nicht gebucht.
 
@@ -73,7 +73,7 @@ Der Schritt benötigt eine **Tabelle**. Wenn Sie einen Haltebetrag ankreuzen, mu
 
 ## Die Tabelle
 
-Die Tabelle verwendet die Spaltennamen der Data Foundation. Ein Journal in der Form der Data Foundation bucht ohne Zuordnung; eine Tabelle mit fakturierten Verkaufspositionen bucht, sobald Sie `account` und `document_type` hinzufügen. Eine Zeile ist eine Position; Zeilen mit derselben `entity` und `doc_number` bilden einen Beleg.
+Die Tabelle verwendet die Spaltennamen der Data Foundation. Ein Journal in der Form der Data Foundation bucht ohne Zuordnung; eine Tabelle mit fakturierten Verkaufspositionen bucht, sobald Sie `account` und `document_type` hinzufügen. Eine Zeile ist eine Position oder ein [weiterer Quellensteuereintrag](#weitere-quellensteuereinträge) einer Position; Zeilen mit derselben `entity` und `doc_number` bilden einen Beleg.
 
 | Spalte | Was sie enthält |
 |---|---|
@@ -84,7 +84,7 @@ Die Tabelle verwendet die Spaltennamen der Data Foundation. Ein Journal in der F
 | `amount_txn` und `currency_txn` | Der Betrag der Position und seine Währung. Eine Tabelle nur in lokaler Währung kann stattdessen `amount_local` und `currency_local` verwenden, und `debit` und `credit` werden anstelle eines Betrags akzeptiert. |
 | `description`, `line_number`, `quantity`, `unit` | Positionstext, Reihenfolge und Menge. |
 | `department`, `profit_center`, `product`, `customer`, `supplier`, `project`, `site`, `trading_partner`, `segment_1` bis `segment_10` | Die Dimensionen der Position. |
-| `tax_code`, `tax_amount_local`, `withholding_code`, `withholding_amount_local` | Steuer und Quellensteuer. |
+| `tax_code`, `tax_amount_txn`, `tax_amount_local`, `withholding_type`, `withholding_code`, `withholding_amount_txn`, `withholding_amount_local` | Steuer und Quellensteuer. |
 | `due_date`, `payment_terms`, `supplier_invoice_number`, `purchase_order_number`, `invoice_no` | Rechnungsangaben. |
 | `document_type` | `journal` (wenn leer), `customer_invoice`, `supplier_invoice`, `credit_memo`, `debit_memo` oder `payment`. Was jedes System aufnimmt, steht unter [ERP-Systeme](/de/guides/connections/erp-systems/). |
 | `set` | Ein Gruppenname: Belege, die einen teilen, werden zusammen oder gar nicht gebucht. Siehe [Gruppen](#gruppen). |
@@ -95,6 +95,16 @@ Diese alternativen Namen werden ebenfalls zugeordnet, ohne Beachtung der Groß-/
 Einige Spalten gehören zum Buchen selbst und sind noch nicht verfügbar: Eine Zeile, deren `action` etwas anderes als `post` ist, oder eine, die `reverse_on` setzt, ist Nicht gebucht. Die Seite der Ausführung meldet „Das ist noch nicht verfügbar.“; die Ergebnistabelle und die REST-Antwort tragen die Meldung „only posting is available yet“ oder „a date to reverse on is not available yet“. Um eine Buchung zu stornieren, gutzuschreiben oder zu korrigieren, verwenden Sie das [Buchungsregister](/de/guides/connections/posting-register/).
 
 Ein Beleg wird an seiner Art, Entität und Referenz erkannt, nicht an seinem Monat, sodass ein in einen anderen Monat verschobener Beleg derselbe Beleg bleibt.
+
+### Weitere Quellensteuereinträge
+
+Eine Zeile enthält einen Quellensteuereintrag. Hat eine nach SAP gebuchte Position mehr als einen, fügen Sie für jeden weiteren Eintrag eine Zeile hinzu:
+
+- Geben Sie der Position eine `line_number`, und wiederholen Sie sie in der Zeile. Wiederholen Sie auch die eigenen Spalten des Belegs, etwa `entity`, `doc_number` und `posting_date`.
+- Füllen Sie `withholding_type`, `withholding_code` und die Quellensteuerbeträge des Eintrags selbst aus.
+- Lassen Sie die anderen Beträge, `quantity` und alle eigenen Spalten leer oder auf 0. Lassen Sie alles Übrige leer oder so wie bei der Position.
+
+SAP erhält eine solche Zeile nur als Quellensteuereintrag, wenn die Funktion die Quellensteuer getrennt von ihren Positionen aufnimmt. Nimmt die Funktion beides in einer Struktur auf, geht die Zeile als weitere Position ohne Betrag ein. Nimmt sie keine Quellensteuer auf, wird der Eintrag nicht gesendet. Eine Zeile mit einem eigenen Betrag ist eine Position, ebenso eine mit einem anderen Wert, den die Funktion aufnimmt und den ihre Position nicht hat. Nur SAP nimmt Quellensteuer auf: Jedes andere System erhält eine solche Zeile als Position mit dem Betrag null. Eine Ausführung in [Simulieren](#simulieren-und-live) zeigt, was gebucht würde.
 
 ### Gruppen
 

@@ -65,7 +65,7 @@ La signification de chaque état, et ce qu'il faut faire pour chacun, figure dan
 
 Ajoutez une étape **Comptabiliser des documents** à un workflow : elle se trouve sous **Systèmes externes** dans le menu des étapes, et dans le dossier **Systèmes externes** de la palette d'étapes. Son formulaire comporte trois sections, puis un lien **Plus ▸** pour les paramètres de l'étape.
 
-1. **1 · La table** : choisissez la **Table** des documents, une ligne par ligne de document. Dès que le premier document est construit, la section indique combien de lignes et de documents elle a lus dans la table.
+1. **1 · La table** : choisissez la **Table** des documents, une ligne par ligne de document ou par [enregistrement de retenue supplémentaire](#enregistrements-de-retenue-supplémentaires). Dès que le premier document est construit, la section indique combien de lignes et de documents elle a lus dans la table.
 2. **2 · Correspondance des colonnes** : ce que l'étape a reconnu dans chaque colonne de votre table. Une colonne dont le nom est un champ de comptabilisation est **Reconnue par son nom** ; une colonne dont le nom est une variante connue est **Reconnue par un autre nom**. Une colonne que l'étape ne reconnaît pas reçoit une liste : choisissez le champ qu'elle contient dans **Que représente cette colonne ?**, et elle s'affiche comme **Vous l'avez choisie**. Seules les colonnes pour lesquelles vous faites un choix sont enregistrées avec l'étape. Deux colonnes ne reçoivent jamais le même champ : la première le conserve.
 3. **3 · Le premier document, tel que son système le recevra** : le premier document de la table, acheminé et mis au format de son système, avec ses lignes, et avec toute valeur fixe que son système donne à une colonne que la table n'a pas (consultez [Paramètres d'un système](/fr/guides/connections/erp-systems/#paramètres-dun-système)). Lorsqu'il ne peut pas encore être construit, la section en donne la raison, dans les mêmes termes qu'une raison Non comptabilisé.
 
@@ -73,7 +73,7 @@ L'étape a besoin d'une **Table**. Si vous cochez un montant de blocage, ce mont
 
 ## La table
 
-La table utilise les noms de colonnes de Data Foundation. Un journal dans la forme de Data Foundation se comptabilise sans rien à faire correspondre ; une table de lignes de vente facturées se comptabilise une fois que vous ajoutez `account` et `document_type`. Une ligne correspond à une ligne de document ; les lignes ayant les mêmes `entity` et `doc_number` forment un seul document.
+La table utilise les noms de colonnes de Data Foundation. Un journal dans la forme de Data Foundation se comptabilise sans rien à faire correspondre ; une table de lignes de vente facturées se comptabilise une fois que vous ajoutez `account` et `document_type`. Une ligne correspond à une ligne de document, ou à un [enregistrement de retenue supplémentaire](#enregistrements-de-retenue-supplémentaires) d'une ligne de document ; les lignes ayant les mêmes `entity` et `doc_number` forment un seul document.
 
 | Colonne | Ce qu'elle contient |
 |---|---|
@@ -84,7 +84,7 @@ La table utilise les noms de colonnes de Data Foundation. Un journal dans la for
 | `amount_txn` et `currency_txn` | Le montant de la ligne et sa devise. Une table en devise locale uniquement peut utiliser `amount_local` et `currency_local` à la place, et `debit` et `credit` sont acceptés à la place d'un montant. |
 | `description`, `line_number`, `quantity`, `unit` | Texte, ordre et quantité de la ligne. |
 | `department`, `profit_center`, `product`, `customer`, `supplier`, `project`, `site`, `trading_partner`, `segment_1` à `segment_10` | Les dimensions de la ligne. |
-| `tax_code`, `tax_amount_local`, `withholding_code`, `withholding_amount_local` | Taxe et retenue à la source. |
+| `tax_code`, `tax_amount_txn`, `tax_amount_local`, `withholding_type`, `withholding_code`, `withholding_amount_txn`, `withholding_amount_local` | Taxe et retenue à la source. |
 | `due_date`, `payment_terms`, `supplier_invoice_number`, `purchase_order_number`, `invoice_no` | Détails de la facture. |
 | `document_type` | `journal` (lorsqu'elle est laissée vide), `customer_invoice`, `supplier_invoice`, `credit_memo`, `debit_memo` ou `payment`. Ce que chaque système accepte figure dans [Systèmes ERP](/fr/guides/connections/erp-systems/). |
 | `set` | Un nom de lot : les documents qui en partagent un sont comptabilisés ensemble ou pas du tout. Consultez [Lots](#lots). |
@@ -95,6 +95,16 @@ Ces autres noms sont également reconnus, sans tenir compte de la casse : `invo
 Quelques colonnes sont propres à la comptabilisation et ne sont pas encore disponibles : une ligne dont `action` n'est pas `post`, ou qui définit `reverse_on`, est Non comptabilisée. La page de l'exécution indique « Cette fonction n'est pas encore disponible. » ; la table de résultat et la réponse REST portent le message « seule la comptabilisation est disponible pour l'instant » ou « une date d'extourne n'est pas encore disponible ». Pour extourner, créditer ou corriger une écriture, utilisez le [Registre des écritures](/fr/guides/connections/posting-register/).
 
 Un document est identifié par son type, son entité et sa référence, et non par son mois : un document déplacé vers un autre mois reste donc le même document.
+
+### Enregistrements de retenue supplémentaires
+
+Une ligne contient un seul enregistrement de retenue à la source. Lorsqu'une ligne de document comptabilisée dans SAP en a plusieurs, ajoutez une ligne pour chaque enregistrement supplémentaire :
+
+- Donnez un `line_number` à la ligne de document, et répétez-le sur la ligne ajoutée. Répétez aussi les colonnes propres au document, comme `entity`, `doc_number` et `posting_date`.
+- Renseignez `withholding_type`, `withholding_code` et les montants de retenue propres à l'enregistrement.
+- Laissez les autres montants, `quantity` et toutes vos propres colonnes vides ou à 0. Laissez tout le reste vide, ou identique à la ligne de document.
+
+SAP reçoit une telle ligne uniquement comme enregistrement de retenue lorsque la fonction prend la retenue séparément de ses lignes. Lorsque la fonction prend les deux dans une même structure, la ligne est transmise comme une autre ligne de document, sans montant. Lorsqu'elle ne prend pas de retenue, l'enregistrement n'est pas envoyé. Une ligne qui a son propre montant est une ligne de document, tout comme une ligne qui a une autre valeur que la fonction prend et que sa ligne de document n'a pas. Seul SAP prend la retenue : tout autre système reçoit une telle ligne comme une ligne de document à zéro. Une exécution en mode [Simuler](#simuler-et-réel) montre ce qui serait comptabilisé.
 
 ### Lots
 

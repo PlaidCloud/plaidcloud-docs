@@ -65,7 +65,7 @@ O que significa cada estado, e o que fazer em cada um, encontra-se no [Registo d
 
 Adicione um passo **Contabilizar documentos** a um fluxo de trabalho: encontra-se em **Sistemas externos** no menu de passos, e na pasta **Sistemas externos** da paleta de passos. O seu formulário tem três secções e depois uma ligação **Mais ▸** para as definições do passo.
 
-1. **1 · A tabela** — escolha a **Tabela** de documentos, uma linha por linha de documento. Depois de construído o primeiro documento, a secção mostra quantas linhas e documentos leu da tabela.
+1. **1 · A tabela** — escolha a **Tabela** de documentos, uma linha por linha de documento ou por [registo de retenção adicional](#registos-de-retenção-adicionais). Depois de construído o primeiro documento, a secção mostra quantas linhas e documentos leu da tabela.
 2. **2 · Correspondência das colunas** — o que o passo reconheceu em cada coluna da sua tabela. Uma coluna cujo nome é um campo de lançamento é **Correspondida pelo nome**; uma cujo nome é uma alternativa conhecida é **Correspondida por um nome alternativo**. Uma coluna que o passo não consegue reconhecer recebe uma lista: escolha o campo que contém em **O que é esta coluna?**, e passa a aparecer como **Escolheu esta**. Só as colunas que escolher são guardadas com o passo. Duas colunas nunca ficam com o mesmo campo: a primeira mantém-no.
 3. **3 · O primeiro documento, tal como o seu sistema o receberá** — o primeiro documento da tabela, encaminhado e colocado no formato do seu sistema, com as suas linhas, e com qualquer valor fixo que o seu sistema atribua a uma coluna que a tabela não tem (consulte [Definições do sistema](/pt-pt/guides/connections/erp-systems/#definições-do-sistema)). Quando ainda não pode ser construído, a secção indica porquê, com as mesmas palavras de um motivo de Não lançado.
 
@@ -73,7 +73,7 @@ O passo precisa de uma **Tabela**. Se marcar um montante de retenção, o montan
 
 ## A tabela
 
-A tabela utiliza os nomes de colunas do Data Foundation, Um diário com a forma do Data Foundation é lançado sem nada a corresponder; uma tabela de linhas de vendas faturadas é lançada depois de lhe adicionar `account` e `document_type`. Uma linha é uma linha de documento; as linhas com a mesma `entity` e `doc_number` são um documento.
+A tabela utiliza os nomes de colunas do Data Foundation. Um diário com a forma do Data Foundation é lançado sem nada a corresponder; uma tabela de linhas de vendas faturadas é lançada depois de lhe adicionar `account` e `document_type`. Uma linha é uma linha de documento ou um [registo de retenção adicional](#registos-de-retenção-adicionais) de uma linha de documento; as linhas com a mesma `entity` e `doc_number` são um documento.
 
 | Coluna | O que contém |
 |---|---|
@@ -84,7 +84,7 @@ A tabela utiliza os nomes de colunas do Data Foundation, Um diário com a forma 
 | `amount_txn` e `currency_txn` | O montante da linha e a sua moeda. Uma tabela apenas em moeda local pode utilizar `amount_local` e `currency_local`, e `debit` e `credit` são aceites em vez de um montante. |
 | `description`, `line_number`, `quantity`, `unit` | Texto, ordem e quantidade da linha. |
 | `department`, `profit_center`, `product`, `customer`, `supplier`, `project`, `site`, `trading_partner`, `segment_1` a `segment_10` | As dimensões da linha. |
-| `tax_code`, `tax_amount_local`, `withholding_code`, `withholding_amount_local` | Imposto e retenção na fonte. |
+| `tax_code`, `tax_amount_txn`, `tax_amount_local`, `withholding_type`, `withholding_code`, `withholding_amount_txn`, `withholding_amount_local` | Imposto e retenção na fonte. |
 | `due_date`, `payment_terms`, `supplier_invoice_number`, `purchase_order_number`, `invoice_no` | Dados da fatura. |
 | `document_type` | `journal` (quando em branco), `customer_invoice`, `supplier_invoice`, `credit_memo`, `debit_memo` ou `payment`. O que cada sistema aceita encontra-se em [Sistemas ERP](/pt-pt/guides/connections/erp-systems/). |
 | `set` | Um nome de conjunto: os documentos que partilham um são lançados em conjunto ou de todo não são lançados. Consulte [Conjuntos](#conjuntos). |
@@ -95,6 +95,16 @@ Também são reconhecidos estes nomes alternativos, sem distinção de maiúscul
 Algumas colunas são próprias do lançamento e ainda não estão disponíveis: uma linha cuja `action` seja diferente de `post`, ou que defina `reverse_on`, fica Não lançada. A página de execução indica "Isto ainda não está disponível."; a tabela de resultados e a resposta REST trazem a mensagem "only posting is available yet" ou "a date to reverse on is not available yet". Para estornar, creditar ou corrigir um lançamento, utilize o [Registo de lançamentos](/pt-pt/guides/connections/posting-register/).
 
 Um documento é identificado pelo seu tipo, entidade e referência, não pelo seu mês, pelo que um documento movido para outro mês continua a ser o mesmo documento.
+
+### Registos de retenção adicionais
+
+Uma linha contém um registo de retenção na fonte. Quando uma linha de documento lançada no SAP tem mais do que um, adicione uma linha por cada registo adicional:
+
+- Dê à linha de documento um `line_number` e repita-o na linha. Repita também as colunas do próprio documento, como `entity`, `doc_number` e `posting_date`.
+- Preencha `withholding_type`, `withholding_code` e os valores de retenção do próprio registo.
+- Deixe os outros valores, `quantity` e quaisquer colunas suas em branco ou com 0. Deixe tudo o resto em branco, ou igual ao da linha de documento.
+
+O SAP recebe essa linha apenas como registo de retenção quando a função aceita a retenção em separado das suas linhas. Quando a função aceita ambas numa só estrutura, a linha entra como outra linha de documento, sem valor. Quando não aceita retenção, o registo não é enviado. Uma linha com um valor próprio é uma linha de documento, tal como uma com qualquer outro conteúdo que a função aceite e que a sua linha de documento não tenha. Só o SAP aceita a retenção: qualquer outro sistema recebe essa linha como uma linha de documento de valor zero. Uma execução em [Simular](#simular-e-real) mostra o que seria lançado.
 
 ### Conjuntos
 

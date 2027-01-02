@@ -64,7 +64,7 @@ What each state means, and what to do about each one, is on the [Posting Registe
 
 Add a **Post Documents** step to a workflow: it is under **External Systems** in the step menu, and in the **External Systems** folder of the step palette. Its form has three sections, then a **More ▸** link for the step's settings.
 
-1. **1 · The table** — choose the **Table** of documents, one row per line. Once the first document is built, the section shows how many lines and documents it read from the table.
+1. **1 · The table** — choose the **Table** of documents, one row per line or [further withholding record](#further-withholding-records). Once the first document is built, the section shows how many lines and documents it read from the table.
 2. **2 · Column matches** — what the step recognized in each column of your table. A column whose name is a posting field is **Matched by name**; one whose name is a known alternative is **Matched by an alternative name**. A column the step cannot recognize gets a list: pick the field it holds from **What is this column?**, and it shows as **You chose this**. Only the columns you choose for are saved with the step. Two columns never take the same field: the first one keeps it.
 3. **3 · The first document, as its system will receive it** — the table's first document, routed and put in its system's format, with its lines, and with any fixed value its system gives a column the table lacks (see [System Settings](/guides/connections/erp-systems/#system-settings)). When it cannot be built yet, the section says why, in the same words as a Not posted reason.
 
@@ -72,7 +72,7 @@ The step needs a **Table**. If you tick a hold amount, the amount must be a numb
 
 ## The Table
 
-The table uses the Data Foundation's column names. A journal in the Data Foundation's shape posts with nothing to match; an invoiced sales-line table posts once you add `account` and `document_type`. One row is one line; rows with the same `entity` and `doc_number` are one document.
+The table uses the Data Foundation's column names. A journal in the Data Foundation's shape posts with nothing to match; an invoiced sales-line table posts once you add `account` and `document_type`. One row is one line, or one [further withholding record](#further-withholding-records) of a line; rows with the same `entity` and `doc_number` are one document.
 
 | Column | What it holds |
 |---|---|
@@ -83,7 +83,7 @@ The table uses the Data Foundation's column names. A journal in the Data Foundat
 | `amount_txn` and `currency_txn` | The line's amount and its currency. A table in local currency only can use `amount_local` and `currency_local` instead, and `debit` and `credit` are accepted in place of an amount. |
 | `description`, `line_number`, `quantity`, `unit` | Line text, order and quantity. |
 | `department`, `profit_center`, `product`, `customer`, `supplier`, `project`, `site`, `trading_partner`, `segment_1` to `segment_10` | The line's dimensions. |
-| `tax_code`, `tax_amount_local`, `withholding_code`, `withholding_amount_local` | Tax and withholding. |
+| `tax_code`, `tax_amount_txn`, `tax_amount_local`, `withholding_type`, `withholding_code`, `withholding_amount_txn`, `withholding_amount_local` | Tax and withholding. |
 | `due_date`, `payment_terms`, `supplier_invoice_number`, `purchase_order_number`, `invoice_no` | Invoice details. |
 | `document_type` | `journal` (when left blank), `customer_invoice`, `supplier_invoice`, `credit_memo`, `debit_memo` or `payment`. What each system takes is on [ERP Systems](/guides/connections/erp-systems/). |
 | `set` | A set name: documents that share one post together or not at all. See [Sets](#sets). |
@@ -94,6 +94,16 @@ These alternative names are matched too, with case ignored: `invoice_number` and
 A few columns are posting's own and are not available yet: a row whose `action` is anything but `post`, or one that sets `reverse_on`, is Not posted. The run page reads "This is not available yet."; the result table and the REST answer carry the message "only posting is available yet" or "a date to reverse on is not available yet". To reverse, credit or correct a posting, use the [Posting Register](/guides/connections/posting-register/).
 
 A document is known by its type, entity and reference, not its month, so a document moved to another month is still the same document.
+
+### Further Withholding Records
+
+One row holds one withholding record. When a line posted to SAP has more than one, add a row for each further record:
+
+- Give the line a `line_number`, and repeat it on the row. Repeat the document's own columns too, such as `entity`, `doc_number`, and `posting_date`.
+- Fill in the record's own `withholding_type`, `withholding_code`, and withholding amounts.
+- Leave the other amounts, `quantity`, and any columns of your own blank or 0. Leave everything else blank, or the same as on the line.
+
+SAP gets such a row only as a withholding record, when the function takes withholding separately from its lines. When the function takes both in one structure, the row goes in as another line with no amount. When it takes no withholding, the record isn't sent. A row with an amount of its own is a line, and so is one with any other value that the function takes and its line doesn't have. Only SAP takes withholding: any other system gets such a row as a line of zero. A run in [Simulate](#simulate-and-live) shows what would post.
 
 ### Sets
 

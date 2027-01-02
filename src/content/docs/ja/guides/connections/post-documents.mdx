@@ -65,7 +65,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ワークフローに **伝票を転記** ステップを追加します。ステップメニューの **外部システム**、およびステップパレットの **外部システム** フォルダーにあります。フォームには3つのセクションがあり、その後にステップの設定用の **詳細 ▸** リンクがあります。
 
-1. **1 · テーブル** — ドキュメントの **テーブル** を選択します。1行が1明細です。最初のドキュメントが作成されると、このセクションには、テーブルから読み取った明細数とドキュメント数が表示されます。
+1. **1 · テーブル** — ドキュメントの **テーブル** を選択します。1行が1明細、または1件の[追加の源泉徴収レコード](#追加の源泉徴収レコード)です。最初のドキュメントが作成されると、このセクションには、テーブルから読み取った明細数とドキュメント数が表示されます。
 2. **2 · 列の対応付け** — テーブルの各列についてステップが認識した内容です。名前が転記フィールドである列は **名前で一致** になり、名前が既知の別名である列は **別名で一致** になります。ステップが認識できない列にはリストが表示されます。**この列は何ですか?** から、その列が保持するフィールドを選択すると、**これを選択しました** と表示されます。ステップとともに保存されるのは、選択した列のみです。2つの列が同じフィールドを取ることはなく、最初の列がそのフィールドを保持します。
 3. **3 · 最初の伝票(システムが受け取る形式)** — テーブルの最初のドキュメントを、振り分けてシステムの形式に変換し、明細とともに表示します。テーブルにない列にシステムが固定値を指定している場合は、その固定値も表示されます（[システム設定](/ja/guides/connections/erp-systems/#システム設定)を参照）。まだ作成できない場合は、未転記の理由と同じ文言で理由が表示されます。
 
@@ -73,7 +73,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## テーブル
 
-テーブルはData Foundationの列名を使用します。Data Foundationの形式の仕訳は対応付けなしで転記され、請求済みの販売明細のテーブルは `account` と `document_type` を追加すると転記されます。1行が1明細で、`entity` と `doc_number` が同じ行は1つのドキュメントです。
+テーブルはData Foundationの列名を使用します。Data Foundationの形式の仕訳は対応付けなしで転記され、請求済みの販売明細のテーブルは `account` と `document_type` を追加すると転記されます。1行が1明細、または明細の[追加の源泉徴収レコード](#追加の源泉徴収レコード)1件で、`entity` と `doc_number` が同じ行は1つのドキュメントです。
 
 | 列 | 保持する内容 |
 |---|---|
@@ -84,7 +84,7 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 | `amount_txn` と `currency_txn` | 明細の金額とその通貨。現地通貨のみのテーブルでは、代わりに `amount_local` と `currency_local` を使用でき、金額の代わりに `debit` と `credit` も使用できます。 |
 | `description`, `line_number`, `quantity`, `unit` | 明細のテキスト、順序、数量。 |
 | `department`, `profit_center`, `product`, `customer`, `supplier`, `project`, `site`, `trading_partner`, `segment_1` から `segment_10` | 明細のディメンション。 |
-| `tax_code`, `tax_amount_local`, `withholding_code`, `withholding_amount_local` | 税と源泉徴収。 |
+| `tax_code`, `tax_amount_txn`, `tax_amount_local`, `withholding_type`, `withholding_code`, `withholding_amount_txn`, `withholding_amount_local` | 税と源泉徴収。 |
 | `due_date`, `payment_terms`, `supplier_invoice_number`, `purchase_order_number`, `invoice_no` | 請求書の詳細。 |
 | `document_type` | `journal`（空白の場合）、`customer_invoice`、`supplier_invoice`、`credit_memo`、`debit_memo`、または `payment`。各システムが受け付けるものについては、[ERPシステム](/ja/guides/connections/erp-systems/)を参照してください。 |
 | `set` | セット名。同じセット名を共有するドキュメントは、まとめて転記されるか、まったく転記されません。[セット](#セット)を参照してください。 |
@@ -95,6 +95,16 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 一部の列は転記専用で、まだ利用できません。`action` が `post` 以外の行、または `reverse_on` を設定している行は、未転記になります。実行ページには「これはまだ利用できません。」と表示され、結果テーブルとRESTの応答には「only posting is available yet」または「a date to reverse on is not available yet」というメッセージが含まれます。転記を取消、クレジット、または訂正するには、[転記レジスター](/ja/guides/connections/posting-register/)を使用してください。
 
 ドキュメントは、月ではなく、種類、エンティティ、参照で識別されるため、別の月に移動したドキュメントも同じドキュメントのままです。
+
+### 追加の源泉徴収レコード
+
+1行には源泉徴収レコードを1件だけ入れます。SAPに転記する明細に複数のレコードがある場合は、追加のレコードごとに行を追加します。
+
+- 明細に `line_number` を設定し、追加する行にも同じ値を入れます。`entity`、`doc_number`、`posting_date` など、ドキュメント自体の列も同じ値にします。
+- そのレコード自体の `withholding_type`、`withholding_code`、源泉徴収の金額を入力します。
+- その他の金額、`quantity`、独自の列は、空白または0にします。それ以外は、空白にするか、明細と同じ値にします。
+
+関数が源泉徴収を明細とは別に受け取る場合、SAPはこのような行を源泉徴収レコードとしてのみ受け取ります。関数が両方を1つの構造で受け取る場合、行は金額のない別の明細として入ります。関数が源泉徴収を受け取らない場合、レコードは送信されません。独自の金額がある行は明細です。関数が受け取るその他の値で、元の明細にない値がある行も明細です。源泉徴収を受け取るのはSAPだけで、その他のシステムは、このような行を金額ゼロの明細として受け取ります。[シミュレート](#シミュレートと本番)の実行で、転記される内容を確認できます。
 
 ### セット
 

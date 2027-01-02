@@ -35,4 +35,4 @@ Damit haben Sie nun alles, was Sie brauchen, um Ihr Azure-Data-Lake-Gen2-Konto z
 
 ## Was mit dem Konto funktioniert
 
-Import-, Export- und Dokumentschritte lesen und schreiben die Dateien des Kontos. Dateien von Ihrem Computer können Sie unter **Durchsuchen** noch nicht in das Konto hochladen.
+Import-, Export- und Dokumentschritte lesen und schreiben die Dateien des Kontos, und unter **Durchsuchen** können Sie Dateien von Ihrem Computer in das Konto hochladen.

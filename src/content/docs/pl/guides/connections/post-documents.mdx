@@ -65,7 +65,7 @@ Co oznacza każdy stan i co z każdym zrobić, opisano w [Rejestrze księgowań]
 
 Dodaj do przepływu pracy krok **Księgowanie dokumentów**: znajduje się w sekcji **Systemy zewnętrzne** w menu kroków oraz w folderze **Systemy zewnętrzne** na palecie kroków. Jego formularz ma trzy sekcje, a następnie link **Więcej ▸** do ustawień kroku.
 
-1. **1 · Tabela** — wybierz **Tabelę** z dokumentami, jeden wiersz na pozycję. Po zbudowaniu pierwszego dokumentu sekcja pokazuje, ile pozycji i dokumentów odczytano z tabeli.
+1. **1 · Tabela** — wybierz **Tabelę** z dokumentami, jeden wiersz na pozycję lub na [dodatkowy wpis podatku u źródła](#dodatkowe-wpisy-podatku-u-źródła). Po zbudowaniu pierwszego dokumentu sekcja pokazuje, ile pozycji i dokumentów odczytano z tabeli.
 2. **2 · Dopasowanie kolumn** — co krok rozpoznał w każdej kolumnie Twojej tabeli. Kolumna, której nazwa jest polem księgowania, jest **Dopasowano według nazwy**; ta, której nazwa jest znaną nazwą alternatywną, jest **Dopasowano według nazwy alternatywnej**. Dla kolumny, której krok nie rozpoznaje, wyświetlana jest lista: wybierz pole, które zawiera, z **Czym jest ta kolumna?**, a zostanie oznaczone jako **Wybrano to**. Z krokiem zapisywane są tylko kolumny, dla których dokonasz wyboru. Dwie kolumny nigdy nie przyjmują tego samego pola: zachowuje je pierwsza.
 3. **3 · Pierwszy dokument w postaci, w jakiej otrzyma go system** — pierwszy dokument tabeli, skierowany do systemu i przekształcony do jego formatu, wraz z pozycjami oraz z każdą wartością stałą, którą jego system nadaje kolumnie, której brakuje w tabeli (zobacz [Ustawienia systemu](/pl/guides/connections/erp-systems/#ustawienia-systemu)). Gdy nie można go jeszcze zbudować, sekcja podaje powód, tymi samymi słowami co powód Niezaksięgowany.
 
@@ -73,7 +73,7 @@ Krok wymaga **Tabeli**. Jeśli zaznaczysz kwotę wstrzymania, musi ona być licz
 
 ## Tabela
 
-Tabela używa nazw kolumn Data Foundation. Zapis dziennika w kształcie Data Foundation jest księgowany bez żadnego dopasowywania; tabela zafakturowanych pozycji sprzedaży jest księgowana po dodaniu `account` i `document_type`. Jeden wiersz to jedna pozycja; wiersze o tym samym `entity` i `doc_number` tworzą jeden dokument.
+Tabela używa nazw kolumn Data Foundation. Zapis dziennika w kształcie Data Foundation jest księgowany bez żadnego dopasowywania; tabela zafakturowanych pozycji sprzedaży jest księgowana po dodaniu `account` i `document_type`. Jeden wiersz to jedna pozycja lub jeden [dodatkowy wpis podatku u źródła](#dodatkowe-wpisy-podatku-u-źródła) pozycji; wiersze o tym samym `entity` i `doc_number` tworzą jeden dokument.
 
 | Kolumna | Co zawiera |
 |---|---|
@@ -84,7 +84,7 @@ Tabela używa nazw kolumn Data Foundation. Zapis dziennika w kształcie Data Fou
 | `amount_txn` i `currency_txn` | Kwota pozycji i jej waluta. Tabela tylko w walucie lokalnej może zamiast tego używać `amount_local` i `currency_local`, a `debit` i `credit` są akceptowane zamiast kwoty. |
 | `description`, `line_number`, `quantity`, `unit` | Tekst pozycji, kolejność i ilość. |
 | `department`, `profit_center`, `product`, `customer`, `supplier`, `project`, `site`, `trading_partner`, `segment_1` do `segment_10` | Wymiary pozycji. |
-| `tax_code`, `tax_amount_local`, `withholding_code`, `withholding_amount_local` | Podatek i podatek u źródła. |
+| `tax_code`, `tax_amount_txn`, `tax_amount_local`, `withholding_type`, `withholding_code`, `withholding_amount_txn`, `withholding_amount_local` | Podatek i podatek u źródła. |
 | `due_date`, `payment_terms`, `supplier_invoice_number`, `purchase_order_number`, `invoice_no` | Szczegóły faktury. |
 | `document_type` | `journal` (gdy puste), `customer_invoice`, `supplier_invoice`, `credit_memo`, `debit_memo` lub `payment`. To, co przyjmuje każdy system, opisano w [Systemy ERP](/pl/guides/connections/erp-systems/). |
 | `set` | Nazwa zestawu: dokumenty, które ją współdzielą, są księgowane razem albo wcale. Zobacz [Zestawy](#zestawy). |
@@ -95,6 +95,16 @@ Dopasowywane są także te nazwy alternatywne, bez rozróżniania wielkości lit
 Kilka kolumn należy do samego księgowania i nie jest jeszcze dostępnych: wiersz, w którym `action` ma wartość inną niż `post`, lub taki, który ustawia `reverse_on`, jest Niezaksięgowany. Strona uruchomienia wyświetla „To nie jest jeszcze dostępne.”; tabela wyników i odpowiedź REST zawierają komunikat „only posting is available yet” lub „a date to reverse on is not available yet”. Aby odwrócić, uznać lub skorygować księgowanie, użyj [Rejestru księgowań](/pl/guides/connections/posting-register/).
 
 Dokument jest rozpoznawany po swoim typie, jednostce i odniesieniu, a nie po miesiącu, więc dokument przeniesiony do innego miesiąca jest nadal tym samym dokumentem.
+
+### Dodatkowe wpisy podatku u źródła
+
+Jeden wiersz zawiera jeden wpis podatku u źródła. Gdy pozycja księgowana w SAP ma ich więcej, dodaj wiersz dla każdego dodatkowego wpisu:
+
+- Nadaj pozycji `line_number` i powtórz go w wierszu. Powtórz także własne kolumny dokumentu, takie jak `entity`, `doc_number` i `posting_date`.
+- Wypełnij `withholding_type`, `withholding_code` i kwoty podatku u źródła samego wpisu.
+- Pozostałe kwoty, `quantity` i wszystkie własne kolumny pozostaw puste lub z wartością 0. Całą resztę pozostaw pustą albo taką samą jak w pozycji.
+
+SAP otrzymuje taki wiersz wyłącznie jako wpis podatku u źródła, gdy funkcja przyjmuje podatek u źródła oddzielnie od swoich pozycji. Gdy funkcja przyjmuje jedno i drugie w jednej strukturze, wiersz trafia tam jako kolejna pozycja bez kwoty. Gdy nie przyjmuje podatku u źródła, wpis nie jest wysyłany. Wiersz z własną kwotą jest pozycją, podobnie jak wiersz z dowolną inną wartością, którą funkcja przyjmuje, a której jego pozycja nie ma. Tylko SAP przyjmuje podatek u źródła: każdy inny system otrzymuje taki wiersz jako pozycję o kwocie zero. Uruchomienie w trybie [Simulate](#simulate-i-live) pokazuje, co zostałoby zaksięgowane.
 
 ### Zestawy
 
