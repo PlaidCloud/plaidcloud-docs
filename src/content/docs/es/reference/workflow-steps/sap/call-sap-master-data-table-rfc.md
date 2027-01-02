@@ -18,6 +18,8 @@ Llama a una función remota (RFC) de SAP ECC / S/4HANA diseñada para acceder a 
 
 Seleccione Agente que usar. Seleccione Directorio de destino en la lista desplegable y busque más abajo la carpeta secundaria de destino correcta para el archivo. A continuación, asigne un nombre adecuado a “Target File Name”. En “Function Call Information”, introduzca la función, el Parámetro de valor devuelto y seleccione los parámetros.
 
+Un paso que escribe un archivo y no tiene carpeta de destino se detiene con *Missing required configuration arguments: target_path (the folder the file is written to).*
+
 
 
 Puede elegir Insertar fila o Anexar fila en la sección Parámetros, así como nombrar los parámetros y asignarles valores. Elija el número de Máx. de solicitudes simultáneas y seleccione Wait for RFC to Complete. Haga clic en Guardar y ejecutar.

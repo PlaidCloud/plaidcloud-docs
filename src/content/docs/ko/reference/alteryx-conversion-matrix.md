@@ -97,7 +97,7 @@ PlaidCloud는 Alteryx 워크플로, 앱, 매크로를 네이티브 고급 워크
 | Multi-Row Formula | 전체 | 윈도 / 행 인식 수식 변환 | 행 상대 로직을 Group By로 파티션된 윈도 동작으로 변환합니다. |
 | Named Entity Recognition (NER) | 전체 | [Text: NLP AI](/ko/reference/workflow-steps/text-documents/nlp-ai/) 단계(ner 작업) | LLM 기반 NLP AI 단계를 통해 텍스트 열에서 엔터티(사람, 조직, 위치, 날짜, 수량 또는 사용자 지정 유형 목록)를 추출합니다. |
 | Numeric Up Down | 전체 | 제어 숫자 변수 | 앱 숫자 입력을 형식이 지정된 변수로 변환합니다. |
-| Output Data | 전체 | 문서 / 테이블 출력 | Parquet 및 Avro 파일을 포함하여 출력을 문서나 PlaidCloud 테이블에 씁니다. `.yxdb`, `.hyper`, `.dbf` 출력은 Parquet로 기록됩니다. |
+| Output Data | 전체 | 문서 / 테이블 출력 | Parquet 및 Avro 파일을 포함하여 출력을 문서나 PlaidCloud 테이블에 씁니다. `.yxdb`, `.hyper`, `.dbf`, Microsoft Access(`.mdb`, `.accdb`) 출력은 Parquet로 기록됩니다. |
 | Overlay | 전체 | [Spatial Process](/ko/reference/workflow-steps/spatial/spatial-process/) 단계 | 두 지오메트리 열의 교차, 합집합 또는 잘라내기를 수행합니다. |
 | PDF Input | 전체 | PDF 추출 실행기 | PDF에서 텍스트나 표를 추출합니다. |
 | Point To Line | 전체 | Point To Line 실행기 작업 | 시퀀스 필드 순서에 따라 각 그룹의 점을 그룹당 하나의 `SequenceLine`으로 연결합니다. |

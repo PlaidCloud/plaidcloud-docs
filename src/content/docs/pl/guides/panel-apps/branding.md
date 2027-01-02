@@ -72,6 +72,8 @@ Aplikacja opublikowana z projektem domyślnie odczytuje tabele tego projektu, wi
 
 Wybranie projektu samej aplikacji pokazuje *Bez zmian: … jest już w projekcie …* i pozostawia **Przypisz** wyłączone. Jeśli PlaidCloud nie może sprawdzić, kto ma dostęp podczas podglądu, okno informuje o tym i oferuje **Spróbuj ponownie**, a **Przypisz** pozostaje wyłączone. Jeśli sprawdzenie nie powiedzie się po kliknięciu **Przypisz**, okno informuje o tym i możesz ponownie kliknąć **Przypisz**. Wybranie projektu niczego nie zmienia, dopóki nie klikniesz **Przypisz**. Kolumna **Projekt** w **Aplikacje** pokazuje projekt każdej aplikacji.
 
+Aplikacji Panel lub Dash nie można przenieść do projektu zainstalowanej aplikacji z rolami aplikacji ani z niego. Gdy tylko wybierzesz taki projekt w oknie **Przypisz do projektu**, okno pokazuje *Aplikacji nie można przenieść do projektu zainstalowanej aplikacji ani z niego. Zamiast tego zaktualizuj lub zainstaluj ponownie aplikację.* Akcja `assign_project` narzędzia `panel_deployment_manage` przez MCP odrzuca przeniesienie w ten sam sposób.
+
 ### Dostęp
 
 Aplikacja w projekcie otwiera się tylko dla członków tego projektu. Aplikacja w projekcie zainstalowanym z Katalogu aplikacji z rolami aplikacji otwiera się natomiast dla osób posiadających jedną z ról aplikacji tej instalacji; role projektu nie dają w niej żadnych uprawnień. Zobacz [Role aplikacji](/pl/guides/projects/app-catalog/#role-aplikacji). Aplikacja bez projektu otwiera się dla każdego członka obszaru roboczego. Liczby w oknie **Przypisz do projektu** pochodzą z tej samej reguły, której PlaidCloud używa, gdy ktoś otwiera aplikację, więc pokazują, kto może otworzyć aplikację dziś, a kto po przeniesieniu.

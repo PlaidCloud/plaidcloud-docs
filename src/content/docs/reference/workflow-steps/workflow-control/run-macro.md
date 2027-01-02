@@ -47,6 +47,10 @@ For each output port declared on the Macro, add a binding pointing at a caller-s
 - Is **skipped** if the Macro is stopped manually mid-flight (`stop` state) — partial outputs would otherwise silently land in the caller's durable schema.
 - Optional **columns** projection works the same way as on input bindings.
 
+## Variables Returned
+
+On the **Output** tab, **Variables Returned** hands variables the Macro ended with back to the caller, for the steps after this step. It works as it does on [Run Workflow](/reference/workflow-steps/workflow-control/run-workflow/#variables-returned): a row per variable, **Variable** in the Macro and **Into Variable** in the caller. The values are set after the output tables are copied out and the scratch schema is dropped, and only when the Macro finishes with `done` or `warn`.
+
 ## Behavior on Failure
 
 | Macro outcome           | Caller-side effect                                                    |

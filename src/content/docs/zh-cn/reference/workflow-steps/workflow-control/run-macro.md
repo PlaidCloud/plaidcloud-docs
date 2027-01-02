@@ -48,6 +48,10 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 - 如果宏在运行中被手动停止（`stop` 状态），则**跳过**——否则不完整的输出会悄无声息地进入调用方的持久架构。
 - 可选的**列**投影与输入绑定的用法相同。
 
+## 返回的变量
+
+在**输出**选项卡上，**返回的变量**会将宏结束时的变量交回调用方，供此步骤之后的步骤使用。它的工作方式与[运行工作流](/zh-cn/reference/workflow-steps/workflow-control/run-workflow/#返回的变量)相同：每个变量一行，**变量**为宏中的变量，**存入变量**为调用方中的变量。这些值在输出表复制出并删除临时架构之后设置，且仅当宏以 `done` 或 `warn` 结束时才设置。
+
 ## 失败时的行为
 
 | 宏的结果                | 对调用方的影响                                                        |

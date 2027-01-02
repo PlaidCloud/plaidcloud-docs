@@ -66,6 +66,14 @@ Jede Treiberzeile muss auf eine andere Zieltabelle führen. Nehmen Sie daher ein
 
 Das Herauskopieren wird für einen beendeten untergeordneten Aufruf übersprungen, damit keine Teilergebnisse in dauerhafte Tabellen des Aufrufers geschrieben werden.
 
+## Zurückgegebene Variablen
+
+Auf der Registerkarte **Ausgabe** funktioniert **Zurückgegebene Variablen** wie bei [Makro ausführen](/de/reference/workflow-steps/workflow-control/run-macro/#zurückgegebene-variablen). Die Werte stammen aus dem Aufruf der letzten Treiberzeile in der Ausführungsreihenfolge. Sie werden einmal gesetzt, nachdem alle Aufrufe geendet haben, und nur, wenn keiner fehlgeschlagen ist.
+
+## Wenn ein untergeordneter Aufruf fehlschlägt
+
+Die anderen untergeordneten Aufrufe laufen weiter, und der Schritt schlägt am Ende fehl und nennt die fehlgeschlagenen Aufrufe. Ab dem ersten Fehler wird der Schritt als Warnung angezeigt, mit einer Meldung wie *Completed 1 of 3 loops*, und die Arbeitsfläche zeigt ihn weiterhin als laufend an, bis der letzte Aufruf endet. **Fortsetzen** führt einen Schritt, der in diesem Zustand abgebrochen wurde, erneut aus und führt dabei jeden Aufruf erneut aus, auch die, die erfolgreich waren.
+
 ## Wenn ein untergeordneter Aufruf nicht mehr antwortet
 
 Ein untergeordneter Aufruf meldet sein Ergebnis selbst, wenn er endet. Ein Aufruf, dessen Rechner unvermittelt ausfällt, meldet daher gar nichts mehr. Statt unbegrenzt zu warten, prüft der Schritt, ob jeder untergeordnete Aufruf, auf den er noch wartet, aktiv ist.

@@ -48,6 +48,10 @@ Fügen Sie für jeden im Makro deklarierten Ausgabeport eine Bindung hinzu, die 
 - Wird **übersprungen**, wenn das Makro während der Ausführung manuell beendet wird (Status `stop`) – andernfalls würden Teilausgaben unbemerkt im dauerhaften Schema des Aufrufers landen.
 - Die optionale Projektion der **Spalten** funktioniert genauso wie bei Eingabebindungen.
 
+## Zurückgegebene Variablen
+
+Auf der Registerkarte **Ausgabe** gibt **Zurückgegebene Variablen** Variablen, mit denen das Makro geendet hat, für die Schritte nach diesem Schritt an den Aufrufer zurück. Es funktioniert wie bei [Workflow ausführen](/de/reference/workflow-steps/workflow-control/run-workflow/#zurückgegebene-variablen): eine Zeile pro Variable, **Variable** im Makro und **In Variable** im Aufrufer. Die Werte werden gesetzt, nachdem die Ausgabetabellen herauskopiert und das Scratch-Schema gelöscht wurde, und nur, wenn das Makro mit `done` oder `warn` endet.
+
 ## Verhalten bei Fehlern
 
 | Ergebnis des Makros     | Auswirkung beim Aufrufer                                                          |

@@ -93,7 +93,7 @@ PlaidCloud 将 Alteryx 工作流、应用和宏转换为原生高级工作流。
 | Multi-Row Formula | 完整 | 窗口 / 行感知公式转换 | 将相对行的逻辑转换为窗口行为，按分组依据分区。 |
 | Named Entity Recognition (NER) | 完整 | [Text: NLP AI](/zh-cn/reference/workflow-steps/text-documents/nlp-ai/)（ner 任务） | 通过基于 LLM 的 NLP AI 步骤从文本列中提取实体（人员、组织、地点、日期、数量，或自定义类型列表）。 |
 | Numeric Up Down | 完整 | 受控数值变量 | 将应用的数值输入转换为带类型的变量。 |
-| Output Data | 完整 | 文档 / 表输出 | 将输出写入文档或 PlaidCloud 表，包括 Parquet 和 Avro 文件；`.yxdb`、`.hyper` 和 `.dbf` 输出会写为 Parquet。 |
+| Output Data | 完整 | 文档 / 表输出 | 将输出写入文档或 PlaidCloud 表，包括 Parquet 和 Avro 文件；`.yxdb`、`.hyper`、`.dbf` 以及 Microsoft Access（`.mdb`、`.accdb`）输出会写为 Parquet。 |
 | Overlay | 完整 | [空间处理](/zh-cn/reference/workflow-steps/spatial/spatial-process/) | 对两个几何列求交集、并集或切割。 |
 | PDF Input | 完整 | PDF 提取执行器 | 从 PDF 中提取文本或表。 |
 | Point To Line | 完整 | Point To Line 执行器操作 | 将每组的点串联为每组一条 `SequenceLine`，按序列字段排序。 |

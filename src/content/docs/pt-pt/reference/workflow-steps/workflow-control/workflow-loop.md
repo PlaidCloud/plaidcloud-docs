@@ -46,11 +46,13 @@ Em primeiro lugar, selecione o projeto que contém o fluxo de trabalho que será
 
 
 
-Em seguida, selecione o fluxo de trabalho a executar no menu pendente **Fluxo de trabalho**.
+Em seguida, selecione o fluxo de trabalho a executar no menu pendente **Modelo**.
 
 ## Se uma iteração falhar
 
 Por predefinição, o ciclo pára na primeira iteração cujo fluxo de trabalho falha, e o passo falha. Em **Tratamento de erros**, selecione **Continuar após uma iteração com falha** para executar todas as iterações mesmo quando uma falha. Cada falha é mantida em **Estado da execução do ciclo**, juntamente com o resultado de cada iteração, e o passo termina com um aviso que indica quantas iterações falharam. Com a opção desmarcada, o ciclo pára na primeira falha.
+
+A partir da primeira iteração com falha, o passo apresenta-se como aviso, com uma mensagem como *Completed 1 of 3 loops*, enquanto o ciclo continua; a área de desenho continua a mostrá-lo em execução até a última iteração terminar. **Retomar** executa novamente um passo interrompido nesse estado, e as iterações que já foram bem-sucedidas (concluídas ou com aviso) não são repetidas; as com falha são executadas novamente.
 
 ## Exemplos
 

@@ -12,6 +12,8 @@ La mayoría de las importaciones que reemplazan las filas de su tabla cargan pri
 
 Un archivo de origen ausente no es un error. La importación emite una advertencia con la ruta y deja la tabla de destino vacía con sus columnas declaradas, de modo que los pasos posteriores leen cero filas. Esto se aplica a las importaciones de CSV, Excel, JSON, ancho fijo, YXDB, dBASE, ORC, Avro, Parquet, XML y extractos de Db2. Una importación XML con etiquetas crea una tabla vacía solo para cada etiqueta que declara campos. Las importaciones de archivos comprimidos y de Access también emiten una advertencia, pero no declaran columnas, por lo que no crean ninguna tabla. Una importación de archivo comprimido que encuentra sus archivos mediante una búsqueda de documentos no emite ninguna advertencia de archivo ausente.
 
+Una importación de archivo que lee su archivo pero no carga ningún registro termina con una advertencia que indica la ruta del archivo.
+
 Lo mismo ocurre antes de que se ejecute un paso. **Rellenar** en la asignación de una importación de archivo, y la lectura de las columnas de un archivo a través de la API REST o de un asistente de IA, responden *Nada que rellenar* (una lista de columnas vacía a través de la API) con una advertencia que indica la ruta cuando el archivo no existe o está vacío, en lugar de un error. Importar un archivo ausente a una tabla o un paso nuevos desde Documentos no crea nada, marca el archivo como **omitido** y muestra una advertencia que indica la ruta.
 
 ## Pasos
