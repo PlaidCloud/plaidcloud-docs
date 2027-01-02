@@ -21,3 +21,5 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 
 Parameters 섹션에서 행 삽입 또는 행 추가를 선택할 수 있으며, 매개변수의 이름과 값을 지정할 수도 있습니다. 최대 동시 요청 수를 선택하고 Wait for RFC to Complete를 선택합니다. 저장 및 실행을 클릭합니다.
+
+파일을 기록하는데 대상 폴더가 없는 단계는 *Missing required configuration arguments: target_path (the folder the file is written to).* 메시지와 함께 중지됩니다.

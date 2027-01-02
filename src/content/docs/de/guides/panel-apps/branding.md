@@ -72,6 +72,8 @@ Eine App, die mit einem Projekt veröffentlicht wurde, liest standardmäßig die
 
 Wenn Sie das eigene Projekt der App wählen, erscheint *Keine Änderung: … ist bereits in ….*, und **Zuweisen** bleibt ausgeschaltet. Kann PlaidCloud in der Vorschau nicht prüfen, wer Zugriff hat, sagt der Dialog das und bietet **Erneut versuchen** an, und **Zuweisen** bleibt ausgeschaltet. Schlägt die Prüfung beim Klicken auf **Zuweisen** fehl, sagt der Dialog das, und Sie können erneut auf **Zuweisen** klicken. Die Auswahl eines Projekts ändert nichts, bis Sie auf **Zuweisen** klicken. Die Spalte **Projekt** in **Apps** zeigt das Projekt jeder App.
 
+Eine Panel- oder Dash-App kann weder in das Projekt einer installierten App mit App-Rollen noch aus diesem heraus verschoben werden. Sobald Sie in **Projekt zuweisen** ein solches Projekt wählen, zeigt der Dialog *Eine App kann nicht in das Projekt einer installierten App oder aus ihm heraus verschoben werden. Aktualisieren Sie die App stattdessen oder installieren Sie sie neu.* Die Aktion `assign_project` von `panel_deployment_manage` lehnt das Verschieben über MCP genauso ab.
+
 ### Zugriff
 
 Eine App in einem Projekt öffnet sich nur für Mitglieder dieses Projekts. Eine App in einem aus dem App-Katalog installierten Projekt mit App-Rollen öffnet sich stattdessen für Personen, die eine der App-Rollen dieser Installation innehaben; Projektrollen gewähren darin nichts. Siehe [App-Rollen](/de/guides/projects/app-catalog/#app-rollen). Eine App ohne Projekt öffnet sich für jedes Workspace-Mitglied. Die Zahlen in **Projekt zuweisen** folgen derselben Regel, die PlaidCloud anwendet, wenn jemand die App öffnet; sie zeigen also, wer die App heute öffnen kann und wer nach dem Verschieben.
