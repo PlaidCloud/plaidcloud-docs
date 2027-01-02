@@ -37,4 +37,4 @@ Sie haben nun alles, was Sie benötigen, um Ihr MinIO-Konto zu PlaidCloud Docume
 
 ## Was mit dem Konto funktioniert
 
-Import-, Export- und Dokumentschritte lesen und schreiben die Dateien des Kontos. Dateien von Ihrem Computer können Sie unter **Durchsuchen** noch nicht in das Konto hochladen.
+Import-, Export- und Dokumentschritte lesen und schreiben die Dateien des Kontos, und unter **Durchsuchen** können Sie Dateien von Ihrem Computer in das Konto hochladen.

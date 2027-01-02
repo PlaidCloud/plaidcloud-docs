@@ -40,4 +40,4 @@ editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/doc
 
 ## 该账户支持的操作
 
-导入、导出和文档步骤可以读取和写入该账户中的文件。目前还不能在**浏览**中将计算机上的文件上传到该账户。
+导入、导出和文档步骤可以读取和写入该账户中的文件，您也可以在**浏览**中将计算机上的文件上传到该账户。
