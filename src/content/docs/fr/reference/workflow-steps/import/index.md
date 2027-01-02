@@ -12,6 +12,8 @@ La plupart des importations qui remplacent les lignes de leur table chargent d'a
 
 Un fichier source manquant n'est pas une erreur. L'importation avertit en indiquant le chemin et laisse la table cible vide avec ses colonnes déclarées, de sorte que les étapes suivantes lisent zéro ligne. Cela s'applique aux importations CSV, Excel, JSON, largeur fixe, YXDB, dBASE, ORC, Avro, Parquet, XML et extraction Db2. Une importation XML avec balises ne crée une table vide que pour chaque balise qui déclare des champs. Les importations d'archive et Access avertissent aussi, mais elles ne déclarent aucune colonne et ne créent donc aucune table. Une importation d'archive qui trouve ses fichiers par une recherche de documents n'émet aucun avertissement de fichier manquant.
 
+Une importation de fichier qui lit son fichier mais ne charge aucun enregistrement se termine par un avertissement qui nomme le chemin du fichier.
+
 Il en va de même avant l'exécution d'une étape. **Renseigner** sur le mappage d'une importation de fichier, ainsi que la lecture des colonnes d'un fichier via l'API REST ou un assistant IA, répondent *Rien à remplir* (une liste de colonnes vide via l'API) avec un avertissement qui nomme le chemin lorsque le fichier est absent ou vide, au lieu d'une erreur. Importer un fichier manquant dans une nouvelle table ou une nouvelle étape depuis Documents ne crée rien, marque le fichier comme **ignoré** et affiche un avertissement qui nomme le chemin.
 
 ## Étapes

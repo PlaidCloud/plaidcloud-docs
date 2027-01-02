@@ -19,6 +19,7 @@ PlaidCloud 是 KNIME 的直接替代方案。98.5% 的 KNIME 节点配置可完�
 - 工作流顶层的注释会变为画布上的备注。
 - 工作流打开时已经整理好，源中的分组和备注得以保留。请参阅[排列画布](/zh-cn/guides/workflows/advanced-workflows/#排列画布)了解整理后的布局如何以及何时保存。
 - 流变量以及 Configuration 和 Widget 节点会变为保存其默认值的项目变量。转换时值已知的开关和循环会被裁剪，并展开为它们所运行的步骤。
+- 调用同一存档中某个工作流的 Call Workflow 节点，会将到达被调用工作流输出的流变量（包括其从数据中获取的变量）传回调用之后的步骤。被调用工作流所调用的工作流从数据中获取的变量不会传回。
 - KNIME 表达式语言（Expression、String Manipulation、Math Formula、Column Expressions 和 Rule Engine）会转换为 PlaidCloud 表达式。
 - 存档内附带的数据文件会上传到项目默认文档账户中的 `knime/` 文件夹，每个工作流一个文件夹，转换后的读取器从该处导入它们。
 - 视图、图表和颜色管理器不影响数据。它们会被丢弃，并列在转换报告中。

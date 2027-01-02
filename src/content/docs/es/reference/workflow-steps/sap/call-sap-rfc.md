@@ -44,6 +44,8 @@ Cuando SAP describe la función, cada parámetro se convierte al tipo que espera
 
 Seleccione Agente que usar. Seleccione Directorio de destino en la lista desplegable y busque más abajo la carpeta secundaria de destino correcta para el archivo. A continuación, asigne un nombre adecuado a “Target File Name”. En “Function Call Information”, introduzca la función, el Parámetro de valor devuelto y seleccione los parámetros.
 
+Un paso que escribe un archivo y no tiene carpeta de destino se detiene con *Missing required configuration arguments: target_path (the folder the file is written to).* Se rechaza guardar un paso cuyo agente no es un agente de este espacio de trabajo, con *El agente "…" no existe en este espacio de trabajo.*, salvo que el agente se nombre con una variable.
+
 Puede elegir Insertar fila o Anexar fila en la sección Parámetros, así como nombrar los parámetros y asignarles valores. Elija el número de Máx. de solicitudes simultáneas y seleccione Wait for RFC to Complete. Haga clic en Guardar y ejecutar.
 
 

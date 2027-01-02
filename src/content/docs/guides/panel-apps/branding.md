@@ -71,6 +71,8 @@ An app published with a project reads that project's tables by default, so `tabl
 
 Choosing the app's own project shows *No change: … is already in …* and leaves **Assign** off. If PlaidCloud can't check who has access while previewing, the dialog says so and offers **Try again**, and **Assign** stays off. If the check fails when you click **Assign**, the dialog says so and you can click **Assign** again. Choosing a project changes nothing until you click **Assign**. The **Project** column in **Apps** shows each app's project.
 
+A Panel or Dash app can't be moved into or out of the project of an installed app with app roles. As soon as you choose such a project in **Assign to Project**, the dialog shows *An app cannot be moved into or out of an installed app's project. Upgrade or reinstall the app instead.* The `assign_project` action of `panel_deployment_manage` over MCP refuses the move the same way.
+
 ### Access
 
 An app in a project opens only for members of that project. An app in a project installed from the App Catalog with app roles opens for the people who hold one of the app roles of that install instead; project roles grant nothing in it. See [App Roles](/guides/projects/app-catalog/#app-roles). An app with no project opens for every workspace member. The counts in **Assign to Project** come from the same rule PlaidCloud uses when someone opens the app, so they show who can open the app today and who can after the move.

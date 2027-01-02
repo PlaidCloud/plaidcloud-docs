@@ -48,6 +48,10 @@ Para cada puerto de salida declarado en la macro, agregue una vinculación que a
 - Se **omite** si la macro se detiene manualmente durante la ejecución (estado `stop`); de lo contrario, las salidas parciales terminarían en silencio en el esquema duradero del llamador.
 - La proyección opcional de **columnas** funciona igual que en las vinculaciones de entrada.
 
+## Variables devueltas
+
+En la pestaña **Salida**, **Variables devueltas** devuelve al llamador variables con las que terminó la macro, para los pasos posteriores a este paso. Funciona como en [Ejecutar flujo de trabajo](/es/reference/workflow-steps/workflow-control/run-workflow/#variables-devueltas): una fila por variable, con **Variable** en la macro y **En la variable** en el llamador. Los valores se establecen después de copiar las tablas de salida y de eliminar el esquema temporal, y solo cuando la macro termina con `done` o `warn`.
+
 ## Comportamiento ante errores
 
 | Resultado de la macro   | Efecto en el llamador                                                 |

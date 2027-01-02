@@ -288,7 +288,7 @@ The `optimize` action rewrites every data file of a table in place. The **Tables
 - `POST /rest/v1/analyze/table/table-action` with `project_id`, `table_id` and `action` set to `optimize`. It needs `analyze.table.write`, and an Explorer of the project is refused.
 - `table_optimize` with `action` set to `optimize`, for an AI agent.
 
-PlaidCloud checks that the name is a table of the project; a view or a name that isn't there is refused with *Cannot optimize "…": it is not a table in this project.* Otherwise it answers `status` `started` at once and rewrites the files in the background, which takes hours for a large table. A rewrite that runs longer than 4 hours stops and fails. Optimize the same table again while its rewrite is in progress, and it answers `running` and starts nothing more, whichever server received the request. Rewrites of different tables can queue behind each other.
+PlaidCloud checks that the name is a table of the project; a view or a name that isn't there is refused with *Cannot optimize "…": it is not a table in this project.* Otherwise it answers `started` once the rewrite is queued, and rewrites the files in the background, which takes hours for a large table. A rewrite that runs longer than 4 hours stops and fails. Optimize the same table again while its rewrite is in progress or waiting, and it answers `running` and starts nothing more, whichever server received the request. Rewrites of different tables can queue behind each other.
 
 The table keeps its history, holds, branches and properties.
 

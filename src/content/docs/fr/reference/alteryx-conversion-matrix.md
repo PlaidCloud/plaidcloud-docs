@@ -101,7 +101,7 @@ e-mail, Hadoop, Spark, etc.) sont **connectés, et non convertis** ; voir
 | Multi-Row Formula | Complet | Transformation de formule de fenêtre / sensible aux lignes | Convertit la logique relative aux lignes en comportement de fenêtre, partitionné par Group By. |
 | Named Entity Recognition (NER) | Complet | [Text: NLP AI](/fr/reference/workflow-steps/text-documents/nlp-ai/) (tâche ner) | Extrait des entités (personnes, organisations, lieux, dates, quantités ou liste de types personnalisée) d'une colonne de texte via l'étape NLP AI reposant sur un LLM. |
 | Numeric Up Down | Complet | Variable numérique contrôlée | Convertit la saisie numérique de l'application en variable typée. |
-| Output Data | Complet | Sortie vers documents / table | Écrit la sortie dans des documents ou des tables PlaidCloud, y compris des fichiers Parquet et Avro ; les sorties `.yxdb`, `.hyper` et `.dbf` sont écrites au format Parquet. |
+| Output Data | Complet | Sortie vers documents / table | Écrit la sortie dans des documents ou des tables PlaidCloud, y compris des fichiers Parquet et Avro ; les sorties `.yxdb`, `.hyper`, `.dbf` et Microsoft Access (`.mdb`, `.accdb`) sont écrites au format Parquet. |
 | Overlay | Complet | [Traitement spatial](/fr/reference/workflow-steps/spatial/spatial-process/) | Intersecte, réunit ou découpe deux colonnes de géométrie. |
 | PDF Input | Complet | Exécuteur d'extraction PDF | Extrait le texte ou les tables des PDF. |
 | Point To Line | Complet | Opération d'exécuteur Point To Line | Relie les points de chaque groupe en une `SequenceLine` par groupe, ordonnée selon le champ de séquence. |

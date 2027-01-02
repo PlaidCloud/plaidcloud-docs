@@ -48,6 +48,10 @@ Para cada porta de saída declarada na Macro, adicione um vínculo que aponte pa
 - É **ignorada** se a Macro for interrompida manualmente durante a execução (estado `stop`) — caso contrário, saídas parciais cairiam silenciosamente no esquema durável do chamador.
 - A projeção opcional de **colunas** funciona da mesma forma que nos vínculos de entrada.
 
+## Variáveis retornadas
+
+Na guia **Saída**, **Variáveis retornadas** devolve ao chamador variáveis com que a Macro terminou, para as etapas posteriores a esta. Funciona como em [Executar fluxo de trabalho](/pt-br/reference/workflow-steps/workflow-control/run-workflow/#variáveis-retornadas): uma linha por variável, com **Variável** na Macro e **Na variável** no chamador. Os valores são definidos depois que as tabelas de saída são copiadas e o esquema temporário é descartado, e somente quando a Macro termina com `done` ou `warn`.
+
 ## Comportamento em caso de falha
 
 | Resultado da Macro | Efeito no lado do chamador |

@@ -66,6 +66,14 @@ Cada linha de direcionador deve resolver para uma tabela de destino diferente, p
 
 A cópia de saída é ignorada para uma invocação filha interrompida, de modo que resultados parciais não sejam gravados em tabelas duráveis do chamador.
 
+## Variáveis retornadas
+
+Na guia **Saída**, **Variáveis retornadas** funciona como em [Executar macro](/pt-br/reference/workflow-steps/workflow-control/run-macro/#variáveis-retornadas). Os valores vêm da invocação da última linha do direcionador na ordem de execução. Eles são definidos uma única vez, depois que todas as invocações terminam, e somente se nenhuma falhou.
+
+## Quando uma invocação filha falha
+
+As demais invocações filhas continuam em execução, e a etapa falha no final, citando as que falharam. A partir da primeira falha, a etapa aparece como um aviso, com uma mensagem como *Completed 1 of 3 loops*, e a tela continua a mostrá-la como em execução até o fim da última invocação. **Retomar** executa novamente uma etapa interrompida nesse estado, e executa novamente todas as invocações, inclusive as que tinham sido bem-sucedidas.
+
 ## Quando uma invocação filha para de responder
 
 Uma invocação filha informa seu próprio resultado ao terminar; portanto, uma invocação filha cuja máquina para sem aviso nunca informa nada. Em vez de esperar indefinidamente por ela, a etapa verifica se cada invocação filha que ainda aguarda está ativa.

@@ -66,6 +66,14 @@ Cada linha do indutor tem de resolver para uma tabela de destino diferente, pelo
 
 A cópia de saída é ignorada numa invocação filha parada, para que os resultados parciais não sejam escritos em tabelas duradouras do chamador.
 
+## Variáveis devolvidas
+
+No separador **Saída**, **Variáveis devolvidas** funciona como em [Executar macro](/pt-pt/reference/workflow-steps/workflow-control/run-macro/#variáveis-devolvidas). Os valores provêm da invocação da última linha do indutor, por ordem de execução. São definidos uma só vez, depois de todas as invocações terminarem, e apenas se nenhuma tiver falhado.
+
+## Quando uma invocação filha falha
+
+As restantes invocações filhas continuam a ser executadas e o passo falha no final, indicando as que falharam. A partir da primeira falha, o passo apresenta-se como aviso, com uma mensagem como *Completed 1 of 3 loops*, e a área de desenho continua a mostrá-lo em execução até a última invocação terminar. **Retomar** executa novamente um passo interrompido nesse estado, e executa novamente todas as invocações, incluindo as que tinham sido bem-sucedidas.
+
 ## Quando uma invocação filha deixa de responder
 
 Uma invocação filha comunica o seu próprio resultado quando termina, pelo que uma invocação filha cuja máquina pare sem aviso nunca comunica nada. Em vez de esperar indefinidamente por ela, o passo verifica se cada invocação filha por que ainda aguarda está ativa.

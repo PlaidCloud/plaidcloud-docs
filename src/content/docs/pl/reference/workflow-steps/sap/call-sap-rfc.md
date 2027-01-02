@@ -45,6 +45,8 @@ Gdy SAP opisuje funkcję, każdy parametr jest konwertowany na oczekiwany typ: d
 Wybierz opcję Agent do użycia. Wybierz Katalog docelowy z listy rozwijanej i poniżej przejdź do właściwego folderu podrzędnego dla pliku. Następnie nadaj odpowiednią 
 nazwę w polu „Target File Name”. W sekcji „Function Call Information” wprowadź funkcję i Parametr wartości zwracanej oraz wybierz parametry.
 
+Krok, który zapisuje plik i nie ma folderu docelowego, zatrzymuje się z komunikatem *Missing required configuration arguments: target_path (the folder the file is written to).* Zapis kroku, którego agent nie jest agentem tego obszaru roboczego, jest odrzucany z komunikatem *Agent "…" nie istnieje w tym obszarze roboczym.*, chyba że agent jest wskazany przez zmienną.
+
 W sekcji parametrów możesz wybrać Wstaw wiersz lub Dołącz wiersz, a także nazwać parametry i nadać im wartości. Wybierz liczbę w polu Maks. liczba równoległych żądań 
 i zaznacz opcję Wait for RFC to Complete. Kliknij „Zapisz i uruchom”.
 
