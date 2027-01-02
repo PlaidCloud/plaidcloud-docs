@@ -1,85 +1,82 @@
 ---
 title: Otimizar um fluxo de trabalho
-description: Faça com que um fluxo de trabalho avançado seja executado mais depressa, reconstruindo as suas dependências a partir da linhagem de dados e fundindo cadeias de passos de extração, com cada fusão verificada nos seus dados antes de ser aplicada.
+description: Reveja as alterações sugeridas para um fluxo de trabalho avançado na sua área de desenho, pré-visualize o resultado e a respetiva cronologia de execução, aplique as que pretende depois de verificadas nos seus dados e anule-as mais tarde.
 sidebar:
   order: 19.6
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/workflows/optimize-a-workflow.md
 ---
 
-A opção **Otimizar** analisa um fluxo de trabalho avançado e propõe alterações que o fazem executar mais depressa. Vê cada alteração antes de acontecer seja o que for, escolhe as que pretende e pode anular o resultado mais tarde.
+A opção **Otimizar** analisa um fluxo de trabalho avançado e sugere alterações que o fazem executar mais depressa. Revê cada alteração na área de desenho do fluxo de trabalho antes de acontecer seja o que for, escolhe as que pretende e pode anular o resultado mais tarde.
 
-A otimização funciona em fluxos de trabalho avançados (DAG). Para um fluxo de trabalho padrão, escolha primeiro **Converter para avançado...**; consulte [Fluxos de trabalho avançados](/pt-pt/guides/workflows/advanced-workflows/#escolher-o-tipo-de-fluxo-de-trabalho).
+A otimização funciona em fluxos de trabalho avançados (DAG). Para um fluxo de trabalho padrão, a otimização propõe convertê-lo primeiro; consulte [Otimizar um fluxo de trabalho padrão](#otimizar-um-fluxo-de-trabalho-padrão).
 
 ## Otimizar um fluxo de trabalho
 
-1. Na lista **Fluxos de trabalho**, clique com o botão direito do rato num fluxo de trabalho avançado e escolha **Otimizar...**. O fluxo de trabalho não pode estar em execução nem em pausa, e é necessário ter acesso de escrita.
-2. A janela **Otimizar fluxo de trabalho** mostra um resumo como *34 passos → 30 passos · 12 passos podem ser executados em paralelo*. Quando o fluxo de trabalho tem histórico de execuções, acrescenta *~11 s mais rápido por execução*.
-3. Por baixo do resumo há uma linha por alteração, cada uma com uma caixa de seleção, os passos que afeta, o que significa para o fluxo de trabalho e o tempo que poupa, medido como a variação do tempo real de execução. Todas estão assinaladas; desmarque as que não pretende.
-4. Uma lista **Não é possível otimizar** indica os passos que a otimização deixou intactos e o motivo específico de cada um; consulte [Porque é que um passo não pode ser otimizado](#porque-é-que-um-passo-não-pode-ser-otimizado).
-5. Escolha **Aplicar N alterações**.
+1. Abra a área de desenho do fluxo de trabalho e escolha **Otimizar** na barra de ferramentas, ou escolha **Otimizar…** para o fluxo de trabalho na lista **Fluxos de trabalho**. Quando há alterações disponíveis, o botão da barra de ferramentas mostra quantas e o tempo que poupam, como **Otimizar (4, poupa 11 s)**.
+2. O painel **Otimizar** abre-se junto à área de desenho, com a **Cronologia da execução** por baixo. O resumo do painel mostra o resultado das alterações que estão assinaladas, como *12 s → 7,2 s por execução*, e a linha por baixo mostra o número de passos, como *34 passos → 30 passos · até 6 em simultâneo (eram 3)*.
+3. Reveja as alterações, descritas em [Rever as sugestões](#rever-as-sugestões).
+4. Escolha **Aplicar N alterações**, ou **Cancelar** para sair sem alterar nada.
 
-Se o fluxo de trabalho já não tiver nada a melhorar, a janela indica-o.
+Se o fluxo de trabalho já não tiver nada a melhorar, o painel diz *Este fluxo de trabalho já é tão rápido quanto o otimizador consegue torná-lo.* Se o fluxo de trabalho estiver bloqueado ou em execução, o painel indica-o e oferece apenas **Fechar**. Um fluxo de trabalho também não pode ser otimizado quando a sua área de trabalho não tem pontos de restauro, porque cada otimização é primeiro guardada como um.
 
-## Os dois tipos de alteração
+## Rever as sugestões
 
-### Reconstruir as dependências a partir da linhagem de dados
+As alterações estão agrupadas por tipo. Cada uma tem uma caixa de seleção, um título, o motivo da sugestão e o que significa para o fluxo de trabalho, e o tempo ou o número de passos que poupa, como *−3 s* ou *−2 passos*. Aponte para uma alteração para realçar os respetivos passos na área de desenho.
 
-A otimização lê as tabelas que cada passo lê e escreve, e redesenha as ligações para que um passo aguarde apenas pelos passos cujas tabelas utiliza. Os passos que não partilham tabelas são executados em paralelo.
+- **Atual** e **Otimizada** alternam a área de desenho entre o fluxo de trabalho como está e o fluxo de trabalho com as alterações assinaladas. Em **Otimizada**, os passos que uma alteração acrescenta mostram **Novo**, os que altera mostram **Alterado**, os que desativa mostram **Desativado** e um passo que remove fica contornado onde estava. Os passos do caminho crítico, que determinam quanto tempo demora uma execução, são realçados.
+- A **Cronologia da execução** desenha quando cada passo começa e termina com as alterações assinaladas, e o total comparado com o tempo anterior. Os tempos são estimados a partir da média de cada passo nas execuções recentes. Quando nem todos os passos têm ainda histórico de execuções, o painel e a cronologia dizem *Nem todos os passos têm ainda histórico de execuções, pelo que os tempos não são apresentados.*
+- **Selecionar tudo** e **Limpar** assinalam ou desassinalam todas as alterações. Sem nada assinalado, o resumo diz *Nada está selecionado, pelo que o fluxo de trabalho fica como está.*
+- Quando uma alteração precisa de outra, assinalá-la assinala também a que ela precisa, e desassinalar uma alteração desassinala também as que dependem dela.
 
-- Um passo deixa de aguardar por passos não relacionados, pelo que deixa de parar quando um passo não relacionado falha. Uma falha propaga-se ao longo das novas dependências.
-- Uma execução parcial por intervalo de passos, como **Executar a partir daqui**, segue as novas dependências.
-- O servidor continua a limitar quantos passos são executados em simultâneo.
-- Os passos que indicam as suas tabelas por nome ou caminho são interpretados da mesma forma que os passos que utilizam ids de tabela. Um nome tem de corresponder exatamente a uma tabela do projeto; um nome que corresponda a várias tabelas, uma referência que utilize uma variável e uma tabela de outro projeto não podem ser rastreados.
-- Um passo desativado nunca impõe uma ordem e não conta para os passos que podem ser executados em paralelo.
-- A otimização deixa esta alteração de fora enquanto um agendamento ou outro fluxo de trabalho executa um intervalo de passos deste fluxo de trabalho.
+### Tipos de alteração
 
-### Fundir uma cadeia de passos de extração num só
-
-Uma cadeia de passos Extract Data, em que cada um lê a tabela escrita pelo anterior, passa a ser um único passo que lê a primeira origem e escreve o último resultado.
-
-Cada fusão é verificada antes de ser aplicada. A otimização executa os passos originais e o passo fundido sobre os seus dados atuais em tabelas temporárias de trabalho e compara os dois resultados linha a linha. Só aplica a fusão quando são idênticos. O seu fluxo de trabalho e as suas tabelas não são tocados durante a verificação.
-
-- Uma mudança de nome seguida de um filtro, como um passo Select seguido de um filtro, pode fundir-se num só passo.
-- Quando uma cadeia inteira não pode ser fundida, a otimização propõe a maior parte dela que o pode ser.
-- As tabelas a meio de uma cadeia fundida deixam de ser escritas pelo fluxo de trabalho. São mantidas, não eliminadas, e a alteração indica-as.
-- Uma fusão cujos resultados difiram, ou que não possa ser verificada, não é aplicada, e os resultados explicam porquê. As fusões requerem uma tabela de origem com dados.
-
-## Porque é que um passo não pode ser otimizado
-
-Cada linha em **Não é possível otimizar** indica a sua própria causa:
-
-| Causa | O que significa |
+| Grupo | O que faz |
 |---|---|
-| Agrega | O passo resume linhas, pelo que não pode ser integrado num vizinho. |
-| Dois filtros | Uma cadeia com dois filtros não pode tornar-se num só passo. |
-| Filtro sobre um valor de vírgula flutuante que pode ser arredondado | A fusão poderia alterar as linhas que passam, pelo que o filtro fica onde está. |
-| Um passo que executa código do utilizador | As expressões, os scripts e passos semelhantes não podem ser verificados como equivalentes. |
-| Uma tabela lida por mais de um passo | A tabela a meio da cadeia é necessária noutro local. |
-| Passo desativado | Um passo desativado não é fundido e não impõe uma ordem. |
-| Membro de um contentor de execução | Os passos de um contentor de execução são executados como uma unidade. |
-| Contagem de linhas indisponível | A contagem de linhas da tabela de origem não pode ser lida, nem sequer em direto, pelo que a fusão não pode ser dimensionada para verificação. |
-| Não é possível identificar a tabela | O nome da tabela do passo não corresponde a nenhuma tabela ou corresponde a mais de uma, utiliza uma variável ou aponta para outro projeto. |
-| Segurança ao nível da linha ou demasiado grande | A tabela é regida por segurança ao nível da linha ou é demasiado grande para ser verificada automaticamente. |
+| **Executar em simultâneo** | Remove as ligações que nada exige, para que os passos que utilizam tabelas diferentes sejam executados em paralelo. Um passo deixa de aguardar por passos não relacionados, incluindo os que falham, e uma execução parcial por intervalo de passos segue as novas ligações. O servidor continua a limitar quantos passos são executados em simultâneo. |
+| **Corrigir a ordem** | Acrescenta uma ligação quando um passo preenche uma tabela ou um ficheiro que outro passo utiliza, mas nada faz o leitor aguardar. Assinalada por predefinição. |
+| **Importações e exportações em paralelo** | O mesmo para passos de ficheiros que utilizam ficheiros diferentes. |
+| **Unir passos de extração** | Combina uma cadeia de passos **Extract Data** num só passo. |
+| **Unir uniões** | Combina uniões empilhadas numa só. |
+| **Incorporar uma extração no respetivo leitor** | Move o filtro e a seleção de colunas de um passo de extração para a junção, união ou pesquisa que o lê, pelo que a tabela intermédia deixa de ser escrita. |
+| **Remover passos duplicados** | Remove um passo que repete exatamente outro; os passos que leem a sua tabela passam a ler a tabela do outro passo. |
+| **Filtrar mais cedo** | Aplica o filtro de um passo a uma entrada da junção que se segue, para que sejam juntas menos linhas. |
+| **Desativar passos não utilizados** | Desliga um passo quando nada no projeto lê a tabela que ele escreve. O passo é desativado, não eliminado, e **Anular otimização** volta a ativá-lo. Não assinalada por predefinição. |
 
-Os contentores visuais, que apenas agrupam passos na área de desenho, não impedem uma fusão. Quando uma fusão remove passos de um deles, o passo fundido ocupa o seu lugar e um contentor que fique vazio é descartado. Anular restaura exatamente a disposição.
+Uma alteração que poupa trabalho mas faria a execução demorar mais não é assinalada por predefinição e indica em quanto prolonga a execução.
 
-## Acompanhar o progresso
+## Passos que mantêm o lugar
 
-Depois de aplicar, **A otimizar fluxo de trabalho** mostra a fase: *A verificar (3 de 6 execuções)...*, *A comparar resultados...* e *A aplicar...*. Quando termina, os resultados listam o que foi **Aplicado**, incluindo em quantas linhas cada fusão foi verificada, e o que ficou **Não aplicado**, com um motivo para cada caso.
+No fim da lista, **N passos mantêm o seu lugar, e porquê** indica cada passo em que nenhuma alteração toca e o motivo, por exemplo que o passo só é executado quando as suas condições são cumpridas, está desativado, tem um ponto de interrupção, lê uma vista ou pertence a um contentor de execução. **Mostrar passos** seleciona o passo na área de desenho.
 
-Se o fluxo de trabalho tiver mudado enquanto a otimização estava a verificar, as alterações afetadas são ignoradas e a janela indica quantas. Se uma aplicação falhar, o fluxo de trabalho é restaurado para o estado anterior.
+## Verificar e aplicar
 
-Uma execução que comece enquanto as alterações estão a ser confirmadas é adiada por momentos, não descartada.
+Escolha **Aplicar N alterações**. Um ponto de restauro é guardado primeiro. As alterações que unem, incorporam, removem ou movem passos são verificadas nos seus dados atuais antes de serem aplicadas: a otimização executa os passos originais e o novo passo sobre cópias de trabalho das tabelas e compara os resultados linha a linha. Uma alteração cujos resultados difiram não é aplicada e mostra **Os resultados diferiram**. O seu fluxo de trabalho e as suas tabelas não são tocados durante a verificação, e as cópias de trabalho são removidas depois. Uma alteração numa tabela regida por segurança ao nível da linha não é oferecida.
+
+O painel mostra o progresso de cada alteração e uma linha como *A verificar (3 de 6 execuções)…*, *A comparar resultados…* ou *A aplicar…*. Uma alteração aguarda como **A aguardar verificação**, depois mostra **A verificar com os dados atuais**, **Verificado** e **Aplicado**.
+
+Quando termina, o painel mostra **Otimização concluída**, com as alterações que foram **Aplicado** e em quantas linhas cada uma foi verificada, e as alterações que ficaram **Não aplicado**. As alterações que foram aplicadas apenas porque outra precisa delas também são listadas. Uma alteração não aplicada porque uma alteração de que precisa falhou a verificação é contada à parte. Se a aplicação falhar, o fluxo de trabalho é restaurado para o estado anterior.
+
+Da próxima vez que abrir a revisão depois de o fluxo de trabalho ter sido executado, um cartão mostra **Primeira execução otimizada** e quanto mais rápida foi do que a média anterior.
+
+## Se o fluxo de trabalho mudar durante uma revisão
+
+Enquanto o painel oferece alterações, a área de desenho e os formulários de passos abertos do fluxo de trabalho ficam só de leitura, para que o que aplica seja o que reviu. Tudo o que editaria o fluxo de trabalho ou executaria um passo, como editar, duplicar, eliminar, desativar, colar ou executar um passo, fica esbatido ou é recusado com *Saia da revisão de otimização para editar o fluxo de trabalho.* Os controlos de execução do fluxo de trabalho também ficam desativados. Um formulário de passo aberto a partir de outra lista mostra a mesma mensagem e não pode ser guardado até fechar a revisão. Feche o painel com **Cancelar** ou **Fechar** para voltar a editar.
+
+Se o fluxo de trabalho ou um dos seus passos for alterado de outra forma enquanto a revisão está aberta, por exemplo por outra pessoa, **Aplicar** é recusado, as sugestões são verificadas de novo e vê *O fluxo de trabalho mudou, pelo que as sugestões foram verificadas de novo.* As alterações que já não são sugeridas são listadas, as suas seleções mantêm-se, e uma alteração nova é marcada como **Nova sugestão** e não é assinalada.
+
+Se o fluxo de trabalho começar a ser executado, o painel aguarda que a execução termine e depois verifica as sugestões de novo.
 
 ## Anular uma otimização
 
-Clique com o botão direito do rato no fluxo de trabalho e escolha **Anular otimização...**, ou utilize **Anular otimização** nos resultados. Confirme, e os passos, as definições e a disposição do fluxo de trabalho regressam ao estado anterior à otimização. As alterações que fez ao fluxo de trabalho desde então perdem-se.
+Escolha **Anular otimização** nos resultados do painel, na barra de ferramentas da área de desenho, ou na lista **Fluxos de trabalho** como **Anular otimização…**. Confirme, e os passos, as definições e a disposição do fluxo de trabalho regressam ao estado anterior à otimização. As alterações que fez ao fluxo de trabalho desde então perdem-se. **Anular otimização** fica desativado enquanto uma revisão está aberta.
 
-Anular requer pontos de restauro, que não estão disponíveis em todos os tenants. Um tenant sem eles não pode aplicar uma otimização.
+## Otimizar um fluxo de trabalho padrão
+
+Para um fluxo de trabalho padrão, **Otimizar…** pede-lhe que o converta primeiro: **Converter para avançado e otimizar…**. Os seus passos e a sua estrutura são mantidos, e a revisão abre-se depois de convertido. **Anular otimização** não o transforma de novo num fluxo de trabalho padrão.
 
 ## Otimizar através da API e dos assistentes de IA
 
-A otimização também está disponível através da API REST e da ferramenta `workflow_optimize` para assistentes de IA, com os mesmos passos de pré-visualização, aplicação e anulação.
+A otimização também está disponível através da API REST e da ferramenta `workflow_optimize` para assistentes de IA, com os mesmos passos de pré-visualização, aplicação, estado e anulação.
 
 ## Passos seguintes
 

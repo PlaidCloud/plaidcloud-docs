@@ -1,85 +1,82 @@
 ---
 title: Optimiser un workflow
-description: Accélérez l'exécution d'un workflow avancé en reconstruisant ses dépendances à partir de la lignée des données et en fusionnant les chaînes d'étapes d'extraction, chaque fusion étant vérifiée sur vos données avant d'être appliquée.
+description: Passez en revue les modifications suggérées pour un workflow avancé sur son canevas, prévisualisez le résultat et sa chronologie d'exécution, appliquez celles que vous voulez une fois vérifiées sur vos données, et annulez-les plus tard.
 sidebar:
   order: 19.6
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/workflows/optimize-a-workflow.md
 ---
 
-**Optimiser** examine un workflow avancé et propose des modifications qui accélèrent son exécution. Vous voyez chaque modification avant que quoi que ce soit ne se produise, vous choisissez celles que vous voulez et vous pouvez annuler le résultat plus tard.
+**Optimiser** examine un workflow avancé et suggère des modifications qui accélèrent son exécution. Vous passez en revue chaque modification sur le canevas du workflow avant que quoi que ce soit ne se produise, vous choisissez celles que vous voulez et vous pouvez annuler le résultat plus tard.
 
-Optimiser fonctionne sur les workflows avancés (DAG). Pour un workflow standard, choisissez d'abord **Convertir en avancé...** ; voir [Workflows avancés](/fr/guides/workflows/advanced-workflows/#choisir-le-type-de-workflow).
+Optimiser fonctionne sur les workflows avancés (DAG). Pour un workflow standard, Optimiser propose d'abord de le convertir ; voir [Optimiser un workflow standard](#optimiser-un-workflow-standard).
 
 ## Optimiser un workflow
 
-1. Dans la liste **Workflows**, faites un clic droit sur un workflow avancé et choisissez **Optimiser…**. Le workflow ne doit être ni en cours d'exécution ni en pause, et vous devez disposer d'un accès en écriture.
-2. La fenêtre **Optimiser le workflow** affiche un titre tel que *34 étapes → 30 étapes · 12 étapes peuvent s'exécuter en parallèle*. Lorsque le workflow a un historique d'exécution, elle ajoute *~11 s plus rapide par exécution*.
-3. Sous le titre figure une ligne par modification, chacune avec une case à cocher, les étapes concernées, ce qu'elle implique pour le workflow et le temps qu'elle fait gagner, mesuré comme la variation du temps d'exécution réel. Toutes sont cochées ; décochez celles dont vous ne voulez pas.
-4. Une liste **Optimisation impossible** nomme les étapes qu'Optimiser a laissées de côté et la raison précise pour chacune ; voir [Pourquoi une étape ne peut pas être optimisée](#pourquoi-une-étape-ne-peut-pas-être-optimisée).
-5. Choisissez **Appliquer N modifications**.
+1. Ouvrez le canevas du workflow et choisissez **Optimiser** dans la barre d'outils, ou choisissez **Optimiser…** pour le workflow dans la liste **Workflows**. Lorsque des modifications sont proposées, le bouton de la barre d'outils indique leur nombre et le temps qu'elles font gagner, par exemple **Optimiser (4, économise 11 s)**.
+2. Le panneau **Optimiser** s'ouvre à côté du canevas, avec la **Chronologie d’exécution** en dessous. Le titre du panneau indique le résultat des modifications cochées, par exemple *12 s → 7,2 s par exécution*, et la ligne qui suit indique le nombre d'étapes, par exemple *34 étapes → 30 étapes · jusqu'à 6 à la fois (contre 3)*.
+3. Passez en revue les modifications, décrites dans [Passer en revue les suggestions](#passer-en-revue-les-suggestions).
+4. Choisissez **Appliquer N modifications**, ou **Annuler** pour quitter sans rien changer.
 
-Si le workflow n'a plus rien à améliorer, la fenêtre l'indique.
+Si le workflow n'a plus rien à améliorer, le panneau indique *Ce workflow est déjà aussi rapide que l'optimiseur peut le rendre.* Si le workflow est verrouillé ou en cours d'exécution, le panneau l'indique et propose seulement **Fermer**. Un workflow ne peut pas non plus être optimisé lorsque votre espace de travail n'a aucun point de restauration, car chaque optimisation est d'abord enregistrée comme tel.
 
-## Les deux types de modification
+## Passer en revue les suggestions
 
-### Reconstruire les dépendances à partir de la lignée des données
+Les modifications sont regroupées par type. Chacune comporte une case à cocher, un titre, la raison pour laquelle elle est suggérée et ce qu'elle implique pour le workflow, ainsi que le temps ou le nombre d'étapes qu'elle fait gagner, par exemple *−3 s* ou *−2 étapes*. Pointez une modification pour mettre en évidence ses étapes sur le canevas.
 
-Optimiser lit les tables que chaque étape lit et écrit, puis redessine les connexions de sorte qu'une étape n'attende que les étapes dont elle utilise les tables. Les étapes qui ne partagent aucune table s'exécutent en parallèle.
+- **Actuel** et **Optimisé** font basculer le canevas entre le workflow tel qu'il est et le workflow avec les modifications cochées. Dans **Optimisé**, les étapes qu'une modification ajoute affichent **Nouveau**, celles qu'elle altère affichent **Modifié**, celles qu'elle désactive affichent **Désactivé**, et une étape qu'elle supprime est entourée à son emplacement d'origine. Les étapes du chemin critique, qui déterminent la durée d'une exécution, sont mises en évidence.
+- La **Chronologie d’exécution** dessine le début et la fin de chaque étape avec les modifications cochées, et le total comparé à la durée précédente. Les durées sont estimées à partir de la moyenne de chaque étape lors des exécutions récentes. Lorsque toutes les étapes n'ont pas encore d'historique d'exécution, le panneau et la chronologie indiquent *Toutes les étapes n'ont pas encore d'historique d'exécution ; les durées ne sont donc pas affichées.*
+- **Tout sélectionner** et **Effacer** cochent ou décochent toutes les modifications. Lorsque rien n'est coché, le titre indique *Rien n'est sélectionné ; le workflow reste donc tel quel.*
+- Lorsqu'une modification en nécessite une autre, la cocher coche aussi celle dont elle a besoin, et décocher une modification décoche aussi celles qui en dépendent.
 
-- Une étape n'attend plus les étapes sans rapport avec elle ; elle ne s'arrête donc plus lorsqu'une étape sans rapport échoue. Un échec se propage le long des nouvelles dépendances.
-- Une exécution partielle par plage d'étapes, comme **Exécuter à partir d'ici**, suit les nouvelles dépendances.
-- Le serveur limite toujours le nombre d'étapes exécutées simultanément.
-- Les étapes qui désignent leurs tables par nom ou par chemin sont comprises de la même façon que celles qui utilisent des identifiants de table. Un nom doit correspondre à exactement une table du projet ; un nom qui correspond à plusieurs tables, une référence qui utilise une variable et une table d'un autre projet ne peuvent pas être tracés.
-- Une étape désactivée ne porte jamais d'ordre et n'est pas comptée parmi les étapes pouvant s'exécuter en parallèle.
-- Optimiser écarte cette modification tant qu'une planification ou un autre workflow exécute une plage des étapes de ce workflow.
+### Les types de modification
 
-### Fusionner une chaîne d'étapes d'extraction en une seule
-
-Une chaîne d'étapes Extract Data, chacune lisant la table écrite par la précédente, devient une seule étape qui lit la première source et écrit le dernier résultat.
-
-Chaque fusion est vérifiée avant d'être appliquée. Optimiser exécute les étapes d'origine et l'étape fusionnée sur vos données actuelles dans des tables temporaires, et compare les deux résultats ligne à ligne. Il n'applique la fusion que si elles sont identiques. Votre workflow et ses tables ne sont pas touchés pendant la vérification.
-
-- Un renommage suivi d'un filtre, par exemple une étape Select suivie d'un filtre, peut fusionner en une seule étape.
-- Lorsqu'une chaîne entière ne peut pas fusionner, Optimiser propose la plus longue partie qui le peut.
-- Les tables situées au milieu d'une chaîne fusionnée ne sont plus écrites par le workflow. Elles sont conservées, non supprimées, et la modification les nomme.
-- Une fusion dont les résultats diffèrent, ou qui ne peut pas être vérifiée, n'est pas appliquée, et les résultats en indiquent la raison. Les fusions nécessitent une table source contenant des données.
-
-## Pourquoi une étape ne peut pas être optimisée
-
-Chaque ligne de **Optimisation impossible** nomme sa propre cause :
-
-| Cause | Signification |
+| Groupe | Ce qu’elle fait |
 |---|---|
-| Agrégations | L'étape résume des lignes ; elle ne peut donc pas se fondre dans une étape voisine. |
-| Deux filtres | Une chaîne comportant deux filtres ne peut pas devenir une seule étape. |
-| Filtre sur un nombre flottant susceptible d'être arrondi | La fusion pourrait changer les lignes retenues ; le filtre reste donc où il est. |
-| Étape qui exécute du code utilisateur | Les expressions, scripts et étapes similaires ne peuvent pas être vérifiés comme équivalents. |
-| Table lue par plusieurs étapes | La table située au milieu de la chaîne est nécessaire ailleurs. |
-| Étape désactivée | Une étape désactivée n'est pas fusionnée et ne porte pas d'ordre. |
-| Membre d'un conteneur d'exécution | Les étapes d'un conteneur d'exécution s'exécutent comme un tout. |
-| Nombre de lignes indisponible | Le nombre de lignes de la table source ne peut pas être lu, même en direct ; la fusion ne peut donc pas être dimensionnée pour la vérification. |
-| Table non identifiable | Le nom de table de l'étape ne correspond à aucune table ou à plusieurs, utilise une variable ou pointe vers un autre projet. |
-| Sécurité au niveau des lignes ou table trop grande | La table est régie par la sécurité au niveau des lignes, ou est trop grande pour être vérifiée automatiquement. |
+| **Exécuter en même temps** | Supprime les connexions dont rien n'a besoin, de sorte que les étapes qui utilisent des tables différentes s'exécutent en parallèle. Une étape n'attend plus les étapes sans rapport avec elle, y compris celles qui échouent, et une exécution partielle par plage d'étapes suit les nouvelles connexions. Le serveur limite toujours le nombre d'étapes exécutées simultanément. |
+| **Corriger l'ordre** | Ajoute une connexion lorsqu'une étape remplit une table ou un fichier qu'une autre étape utilise, sans que rien ne fasse attendre la seconde. Cochée par défaut. |
+| **Imports et exports en parallèle** | La même chose pour les étapes de fichiers qui utilisent des fichiers différents. |
+| **Fusionner les étapes d'extraction** | Combine une chaîne d'étapes **Extract Data** en une seule étape. |
+| **Fusionner les unions** | Combine des unions empilées en une seule. |
+| **Intégrer une extraction à l'étape qui la lit** | Déplace le filtre et la sélection de colonnes d'une étape d'extraction dans la jointure, l'union ou la recherche qui la lit, de sorte que la table intermédiaire n'est plus écrite. |
+| **Supprimer les étapes en double** | Supprime une étape qui en répète exactement une autre ; les étapes qui lisent sa table lisent à la place la table de l'autre étape. |
+| **Filtrer plus tôt** | Applique le filtre d'une étape à une entrée de la jointure qui suit, de sorte que moins de lignes sont jointes. |
+| **Désactiver les étapes inutilisées** | Désactive une étape lorsque rien dans le projet ne lit la table qu'elle écrit. L'étape est désactivée, non supprimée, et **Annuler l'optimisation** la réactive. Non cochée par défaut. |
 
-Les conteneurs visuels, qui ne font que regrouper des étapes sur le canevas, n'empêchent pas une fusion. Lorsqu'une fusion retire des étapes de l'un d'eux, l'étape fusionnée prend leur place et un conteneur laissé vide est supprimé. Annuler restaure exactement la disposition.
+Une modification qui économise du travail mais allongerait l'exécution n'est pas cochée par défaut, et indique de combien elle allonge l'exécution.
 
-## Suivre la progression
+## Étapes qui restent en place
 
-Après l'application, **Optimisation du workflow** affiche la phase : *Vérification (3 exécutions sur 6)...*, *Comparaison des résultats...* et *Application...*. Une fois terminé, les résultats listent ce qui est **Appliqué**, y compris le nombre de lignes sur lesquelles chaque fusion a été vérifiée, et ce qui est **Non appliqué**, avec une raison pour chaque élément.
+Au bas de la liste, **N steps keep their place, and why** nomme chaque étape qu'aucune modification ne touche, avec la raison, par exemple que l'étape ne s'exécute que si ses conditions sont remplies, qu'elle est désactivée, qu'elle a un point d'arrêt, qu'elle lit une vue ou qu'elle appartient à un conteneur d'exécution. **Afficher les étapes** sélectionne l'étape sur le canevas.
 
-Si le workflow a changé pendant la vérification par Optimiser, les modifications concernées sont ignorées et la fenêtre indique leur nombre. Si une application échoue, le workflow est restauré dans l'état où il se trouvait avant.
+## Vérifier et appliquer
 
-Une exécution qui démarre pendant la validation des modifications est retardée un instant, et non abandonnée.
+Choisissez **Appliquer N modifications**. Un point de restauration est d'abord enregistré. Les modifications qui fusionnent, intègrent, suppriment ou déplacent des étapes sont vérifiées sur vos données actuelles avant d'être appliquées : Optimiser exécute les étapes d'origine et la nouvelle étape sur des copies temporaires des tables et compare les résultats ligne à ligne. Une modification dont les résultats diffèrent n'est pas appliquée et affiche **Les résultats diffèrent**. Votre workflow et ses tables ne sont pas touchés pendant la vérification, et les copies temporaires sont supprimées ensuite. Une modification portant sur une table régie par la sécurité au niveau des lignes n'est pas proposée.
+
+Le panneau affiche la progression de chaque modification, et une ligne telle que *Vérification (3 exécutions sur 6)…*, *Comparaison des résultats…* ou *Application…*. Une modification attend sous la mention **En attente de vérification**, puis affiche **Vérification sur les données actuelles**, **Vérifié** et **Appliqué**.
+
+Une fois terminé, le panneau affiche **Optimisation terminée**, avec les modifications **Appliqué** et le nombre de lignes sur lesquelles chacune a été vérifiée, ainsi que les modifications **Non appliqué**. Les modifications appliquées uniquement parce qu'une autre en a besoin sont aussi listées. Une modification non appliquée parce qu'une modification dont elle dépend a échoué à sa vérification est comptée à part. Si l'application échoue, le workflow est restauré dans l'état où il se trouvait avant.
+
+La prochaine fois que vous ouvrez la revue après l'exécution du workflow, une carte affiche **First optimized run** et de combien cette exécution a été plus rapide que la moyenne précédente.
+
+## Si le workflow change pendant une revue
+
+Tant que le panneau propose des modifications, le canevas et les formulaires d'étape ouverts du workflow sont en lecture seule, de sorte que ce que vous appliquez est ce que vous avez passé en revue. Tout ce qui modifierait le workflow ou exécuterait une étape, comme modifier, dupliquer, supprimer, désactiver, coller ou exécuter une étape, est grisé ou refusé avec *Quittez la revue d'optimisation pour modifier le workflow.* Les contrôles d'exécution du workflow sont aussi désactivés. Un formulaire d'étape ouvert depuis une autre liste affiche le même message et ne peut pas être enregistré tant que vous n'avez pas fermé la revue. Fermez le panneau avec **Annuler** ou **Fermer** pour modifier à nouveau.
+
+Si le workflow ou l'une de ses étapes est modifié d'une autre façon pendant que la revue est ouverte, par exemple par une autre personne, **Appliquer** est refusé, les suggestions sont vérifiées à nouveau, et vous voyez *Le workflow a changé ; les suggestions ont donc été vérifiées à nouveau.* Les modifications qui ne sont plus suggérées sont listées, vos cases cochées restent, et une modification nouvelle est marquée **Nouvelle suggestion** et n'est pas cochée.
+
+Si le workflow démarre une exécution, le panneau attend la fin de l'exécution, puis vérifie à nouveau les suggestions.
 
 ## Annuler une optimisation
 
-Faites un clic droit sur le workflow et choisissez **Annuler l'optimisation…**, ou utilisez **Annuler l'optimisation** dans les résultats. Confirmez, et les étapes, les paramètres et la disposition du workflow reviennent à leur état d'avant l'optimisation. Les modifications que vous avez apportées au workflow depuis sont perdues.
+Choisissez **Annuler l'optimisation** dans les résultats du panneau, dans la barre d'outils du canevas, ou dans la liste **Workflows** sous la forme **Annuler l'optimisation…**. Confirmez, et les étapes, les paramètres et la disposition du workflow reviennent à leur état d'avant l'optimisation. Les modifications que vous avez apportées au workflow depuis sont perdues. **Annuler l'optimisation** est désactivé tant qu'une revue est ouverte.
 
-L'annulation nécessite des points de restauration, qui ne sont pas disponibles sur tous les tenants. Un tenant qui en est dépourvu ne peut pas appliquer d'optimisation.
+## Optimiser un workflow standard
+
+Pour un workflow standard, **Optimiser…** vous demande d'abord de le convertir : **Convertir en avancé et optimiser…**. Vos étapes et votre structure sont conservées, et la revue s'ouvre une fois la conversion terminée. **Annuler l'optimisation** ne le reconvertit pas en workflow standard.
 
 ## Optimiser via l'API et les assistants IA
 
-Optimiser est également disponible via l'API REST et via l'outil `workflow_optimize` pour les assistants IA, avec les mêmes étapes d'aperçu, d'application et d'annulation.
+Optimiser est également disponible via l'API REST et via l'outil `workflow_optimize` pour les assistants IA, avec les mêmes étapes d'aperçu, d'application, d'état et d'annulation.
 
 ## Étapes suivantes
 

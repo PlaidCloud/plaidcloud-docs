@@ -1,85 +1,82 @@
 ---
 title: Einen Workflow optimieren
-description: Beschleunigen Sie einen erweiterten Workflow, indem Sie seine Abhängigkeiten aus der Datenherkunft neu aufbauen und Ketten von Extraktionsschritten zusammenführen – jede Zusammenführung wird vor der Anwendung an Ihren Daten verifiziert.
+description: Prüfen Sie vorgeschlagene Änderungen an einem erweiterten Workflow auf seiner Arbeitsfläche, sehen Sie sich das Ergebnis und seine Zeitachse der Ausführung in der Vorschau an, übernehmen Sie die gewünschten Änderungen, nachdem sie an Ihren Daten geprüft wurden, und machen Sie sie später rückgängig.
 sidebar:
   order: 19.6
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/workflows/optimize-a-workflow.md
 ---
 
-**Optimieren** prüft einen erweiterten Workflow und schlägt Änderungen vor, die ihn schneller ausführen. Sie sehen jede Änderung, bevor etwas geschieht, wählen die gewünschten aus und können das Ergebnis später rückgängig machen.
+**Optimieren** prüft einen erweiterten Workflow und schlägt Änderungen vor, die ihn schneller ausführen. Sie prüfen jede Änderung auf der Arbeitsfläche des Workflows, bevor etwas geschieht, wählen die gewünschten aus und können das Ergebnis später rückgängig machen.
 
-Die Optimierung funktioniert bei erweiterten (DAG-)Workflows. Wählen Sie bei einem Standard-Workflow zuerst **In Erweitert konvertieren...**; siehe [Erweiterte Workflows](/de/guides/workflows/advanced-workflows/#workflow-typ-wählen).
+Die Optimierung funktioniert bei erweiterten (DAG-)Workflows. Bei einem Standard-Workflow bietet Optimieren an, ihn zuerst zu konvertieren; siehe [Einen Standard-Workflow optimieren](#einen-standard-workflow-optimieren).
 
 ## Einen Workflow optimieren
 
-1. Klicken Sie in der Liste **Workflows** mit der rechten Maustaste auf einen erweiterten Workflow und wählen Sie **Optimieren...**. Der Workflow darf nicht ausgeführt oder angehalten werden, und Sie benötigen Schreibzugriff darauf.
-2. Das Fenster **Workflow optimieren** zeigt eine Kopfzeile wie *34 Schritte → 30 Schritte · 12 Schritte können parallel ausgeführt werden*. Hat der Workflow einen Ausführungsverlauf, kommt *~11 s schneller pro Ausführung* hinzu.
-3. Unter der Kopfzeile steht pro Änderung eine Zeile, jeweils mit einem Kontrollkästchen, den betroffenen Schritten, ihrer Bedeutung für den Workflow und der eingesparten Zeit, gemessen als Änderung der Laufzeit (Wanduhrzeit). Alle sind angehakt; entfernen Sie den Haken bei denen, die Sie nicht möchten.
-4. Eine Liste **Optimierung nicht möglich** nennt die Schritte, die die Optimierung unverändert gelassen hat, und den jeweiligen Grund; siehe [Warum ein Schritt nicht optimiert werden kann](#warum-ein-schritt-nicht-optimiert-werden-kann).
-5. Wählen Sie **N Änderungen anwenden**.
+1. Öffnen Sie die Arbeitsfläche des Workflows und wählen Sie in der Symbolleiste **Optimieren**, oder wählen Sie für den Workflow in der Liste **Workflows** **Optimieren…**. Stehen Änderungen zur Auswahl, zeigt die Schaltfläche in der Symbolleiste ihre Anzahl und die eingesparte Zeit, etwa **Optimieren (4, spart 11s)**.
+2. Neben der Arbeitsfläche öffnet sich das Fenster **Optimieren** mit der **Zeitachse der Ausführung** darunter. Die Kopfzeile des Fensters zeigt das Ergebnis der angehakten Änderungen, etwa *12 s → 7,2 s pro Ausführung*, und die Zeile darunter die Anzahl der Schritte, etwa *34 Schritte → 30 Schritte · bis zu 6 gleichzeitig (vorher 3)*.
+3. Prüfen Sie die Änderungen, die unter [Die Vorschläge prüfen](#die-vorschläge-prüfen) beschrieben sind.
+4. Wählen Sie **N Änderungen übernehmen**, oder **Abbrechen**, um das Fenster zu verlassen, ohne etwas zu ändern.
 
-Gibt es im Workflow nichts mehr zu verbessern, sagt das Fenster dies.
+Gibt es im Workflow nichts mehr zu verbessern, steht im Fenster *Dieser Workflow ist bereits so schnell, wie die Optimierung ihn machen kann.* Ist der Workflow gesperrt oder wird er ausgeführt, sagt das Fenster dies und bietet nur **Schließen** an. Ein Workflow kann auch nicht optimiert werden, wenn Ihr Workspace keine Wiederherstellungspunkte hat, weil jede Optimierung zuerst als einer gespeichert wird.
 
-## Die zwei Arten von Änderungen
+## Die Vorschläge prüfen
 
-### Abhängigkeiten aus der Datenherkunft neu aufbauen
+Die Änderungen sind nach Art gruppiert. Jede hat ein Kontrollkästchen, eine Überschrift, den Grund für den Vorschlag und ihre Bedeutung für den Workflow sowie die Zeit oder die Anzahl der Schritte, die sie spart, etwa *−3 s* oder *−2 Schritte*. Zeigen Sie auf eine Änderung, um ihre Schritte auf der Arbeitsfläche hervorzuheben.
 
-Die Optimierung liest, welche Tabellen jeder Schritt liest und schreibt, und zeichnet die Verbindungen neu, sodass ein Schritt nur auf die Schritte wartet, deren Tabellen er verwendet. Schritte, die keine Tabellen gemeinsam nutzen, werden parallel ausgeführt.
+- **Aktuell** und **Optimiert** schalten die Arbeitsfläche zwischen dem Workflow, wie er ist, und dem Workflow mit den angehakten Änderungen um. Unter **Optimiert** zeigen Schritte, die eine Änderung hinzufügt, **Neu**, Schritte, die sie ändert, **Geändert**, Schritte, die sie ausschaltet, **Deaktiviert**, und ein Schritt, den sie entfernt, ist dort umrandet, wo er war. Die Schritte auf dem kritischen Pfad, die bestimmen, wie lange eine Ausführung dauert, sind hervorgehoben.
+- Die **Zeitachse der Ausführung** zeichnet mit den angehakten Änderungen, wann jeder Schritt beginnt und endet, und die Gesamtzeit im Vergleich zu vorher. Die Zeiten werden aus dem Durchschnitt jedes Schritts in den letzten Ausführungen geschätzt. Hat noch nicht jeder Schritt einen Ausführungsverlauf, steht im Fenster und in der Zeitachse *Nicht für jeden Schritt liegt schon ein Ausführungsverlauf vor, daher werden keine Zeiten angezeigt.*
+- **Alle auswählen** und **Leeren** haken alle Änderungen an oder ab. Ist nichts angehakt, steht in der Kopfzeile *Nichts ist ausgewählt, daher bleibt der Workflow unverändert.*
+- Benötigt eine Änderung eine andere, wird beim Anhaken auch die benötigte angehakt, und beim Abhaken einer Änderung werden auch die Änderungen abgehakt, die sie benötigen.
 
-- Ein Schritt wartet nicht mehr auf nicht verwandte Schritte und hält daher nicht mehr an, wenn ein nicht verwandter Schritt fehlschlägt. Ein Fehler setzt sich entlang der neuen Abhängigkeiten fort.
-- Eine Teilausführung nach Schrittbereich, etwa mit **Ab hier ausführen**, folgt den neuen Abhängigkeiten.
-- Der Server begrenzt weiterhin, wie viele Schritte gleichzeitig laufen.
-- Schritte, die ihre Tabellen über Namen oder Pfad angeben, werden genauso verstanden wie Schritte, die Tabellen-IDs verwenden. Ein Name muss genau einer Tabelle im Projekt entsprechen; ein Name, der mehreren Tabellen entspricht, ein Verweis mit einer Variable und eine Tabelle in einem anderen Projekt können nicht nachverfolgt werden.
-- Ein deaktivierter Schritt trägt nie eine Reihenfolge und zählt nicht zu den Schritten, die parallel ausgeführt werden können.
-- Die Optimierung lässt diese Änderung aus, solange ein Zeitplan oder ein anderer Workflow einen Bereich der Schritte dieses Workflows ausführt.
+### Die Arten von Änderungen
 
-### Eine Kette von Extraktionsschritten zu einem zusammenführen
-
-Eine Kette von Schritten vom Typ Extract Data, von denen jeder die Tabelle liest, die der vorige geschrieben hat, wird zu einem einzigen Schritt, der die erste Quelle liest und das letzte Ergebnis schreibt.
-
-Jede Zusammenführung wird vor der Anwendung verifiziert. Die Optimierung führt die ursprünglichen Schritte und den zusammengeführten Schritt mit Ihren aktuellen Daten in temporäre Zwischentabellen aus und vergleicht die beiden Ergebnisse Zeile für Zeile. Die Zusammenführung wird nur angewendet, wenn sie identisch sind. Ihr Workflow und seine Tabellen werden während der Verifizierung nicht angetastet.
-
-- Eine Umbenennung gefolgt von einem Filter, etwa ein Select-Schritt gefolgt von einem Filter, kann zu einem Schritt zusammengeführt werden.
-- Lässt sich eine ganze Kette nicht zusammenführen, bietet die Optimierung den längsten Teil an, der sich zusammenführen lässt.
-- Die Tabellen in der Mitte einer zusammengeführten Kette werden vom Workflow nicht mehr geschrieben. Sie bleiben erhalten und werden nicht gelöscht, und die Änderung nennt sie.
-- Eine Zusammenführung, deren Ergebnisse abweichen oder die sich nicht verifizieren lässt, wird nicht angewendet, und die Ergebnisse nennen den Grund. Zusammenführungen benötigen eine Quelltabelle mit Daten.
-
-## Warum ein Schritt nicht optimiert werden kann
-
-Jede Zeile unter **Optimierung nicht möglich** nennt ihre eigene Ursache:
-
-| Ursache | Bedeutung |
+| Gruppe | Was sie bewirkt |
 |---|---|
-| Aggregiert | Der Schritt fasst Zeilen zusammen und kann daher nicht in einen Nachbarn aufgehen. |
-| Zwei Filter | Eine Kette mit zwei Filtern kann nicht zu einem Schritt werden. |
-| Filter auf einen Float, der runden kann | Eine Zusammenführung könnte ändern, welche Zeilen den Filter passieren, daher bleibt der Filter, wo er ist. |
-| Ein Schritt, der Benutzercode ausführt | Ausdrücke, Skripte und ähnliche Schritte lassen sich nicht als gleichwertig verifizieren. |
-| Eine Tabelle, die von mehr als einem Schritt gelesen wird | Die Tabelle in der Mitte der Kette wird anderswo benötigt. |
-| Deaktivierter Schritt | Ein deaktivierter Schritt wird nicht zusammengeführt und trägt keine Reihenfolge. |
-| Mitglied eines Ausführungscontainers | Schritte in einem Ausführungscontainer laufen als Einheit. |
-| Keine Zeilenanzahl verfügbar | Die Zeilenanzahl der Quelltabelle lässt sich auch live nicht lesen, sodass die Zusammenführung für die Verifizierung nicht dimensioniert werden kann. |
-| Tabelle nicht identifizierbar | Der Tabellenname des Schritts entspricht keiner oder mehr als einer Tabelle, verwendet eine Variable oder verweist auf ein anderes Projekt. |
-| Sicherheit auf Zeilenebene oder zu groß | Die Tabelle unterliegt der Sicherheit auf Zeilenebene oder ist zu groß für eine automatische Verifizierung. |
+| **Gleichzeitig ausführen** | Entfernt Verbindungen, die nichts erfordert, sodass Schritte, die unterschiedliche Tabellen verwenden, parallel ausgeführt werden. Ein Schritt wartet nicht mehr auf nicht verwandte Schritte, auch nicht auf solche, die fehlschlagen, und eine Teilausführung nach Schrittbereich folgt den neuen Verbindungen. Der Server begrenzt weiterhin, wie viele Schritte gleichzeitig laufen. |
+| **Reihenfolge korrigieren** | Fügt eine Verbindung hinzu, wo ein Schritt eine Tabelle oder Datei füllt, die ein anderer Schritt verwendet, aber nichts den Leser warten lässt. Standardmäßig angehakt. |
+| **Parallele Importe und Exporte** | Dasselbe für Dateischritte, die unterschiedliche Dateien verwenden. |
+| **Extraktionsschritte zusammenführen** | Führt eine Kette von Schritten vom Typ **Extract Data** zu einem Schritt zusammen. |
+| **Vereinigungen zusammenführen** | Führt gestapelte Vereinigungen zu einer zusammen. |
+| **Extraktion in den lesenden Schritt integrieren** | Verlagert den Filter und die Spaltenauswahl eines Extraktionsschritts in den Join, die Vereinigung oder das Lookup, die ihn lesen, sodass die Tabelle dazwischen nicht mehr geschrieben wird. |
+| **Doppelte Schritte entfernen** | Entfernt einen Schritt, der einen anderen exakt wiederholt; die Schritte, die seine Tabelle lesen, lesen stattdessen die Tabelle des anderen Schritts. |
+| **Filter früher anwenden** | Wendet den Filter eines Schritts auf eine Eingabe des folgenden Joins an, sodass weniger Zeilen verbunden werden. |
+| **Ungenutzte Schritte deaktivieren** | Schaltet einen Schritt aus, wenn nichts im Projekt die Tabelle liest, die er schreibt. Der Schritt wird deaktiviert, nicht gelöscht, und **Optimierung rückgängig machen** schaltet ihn wieder ein. Standardmäßig nicht angehakt. |
 
-Visuelle Container, die Schritte nur auf der Arbeitsfläche gruppieren, verhindern keine Zusammenführung. Entfernt eine Zusammenführung Schritte aus einem solchen Container, nimmt der zusammengeführte Schritt ihren Platz ein, und ein leer gewordener Container wird verworfen. Rückgängig machen stellt das Layout exakt wieder her.
+Eine Änderung, die Arbeit spart, die Ausführung aber verlängern würde, ist standardmäßig nicht angehakt und nennt, um wie viel sie die Ausführung verlängert.
 
-## Den Fortschritt verfolgen
+## Schritte, die ihren Platz behalten
 
-Nach dem Anwenden zeigt **Workflow wird optimiert** die Phase: *Verifizierung (3 von 6 Ausführungen)...*, *Ergebnisse werden verglichen...* und *Anwendung...*. Nach Abschluss listen die Ergebnisse auf, was **Angewendet** wurde, einschließlich der Zeilenanzahl, an der jede Zusammenführung verifiziert wurde, und was **Nicht angewendet** wurde, jeweils mit einem Grund.
+Am Ende der Liste nennt **N steps keep their place, and why** jeden Schritt, den keine Änderung berührt, samt Grund, etwa dass der Schritt nur ausgeführt wird, wenn seine Bedingungen erfüllt sind, deaktiviert ist, einen Haltepunkt hat, eine Ansicht liest oder zu einem Ausführungscontainer gehört. **Schritte anzeigen** wählt den Schritt auf der Arbeitsfläche aus.
 
-Hat sich der Workflow geändert, während die Optimierung verifizierte, werden die betroffenen Änderungen übersprungen, und das Fenster nennt die Anzahl. Schlägt eine Anwendung fehl, wird der Workflow in den Zustand vor der Anwendung zurückversetzt.
+## Prüfen und übernehmen
 
-Eine Ausführung, die startet, während die Änderungen übernommen werden, wird kurz verzögert, nicht verworfen.
+Wählen Sie **N Änderungen übernehmen**. Zuerst wird ein Wiederherstellungspunkt gespeichert. Die Änderungen, die Schritte zusammenführen, integrieren, entfernen oder verschieben, werden vor der Übernahme an Ihren aktuellen Daten geprüft: Die Optimierung führt die ursprünglichen Schritte und den neuen Schritt mit Zwischenkopien der Tabellen aus und vergleicht die Ergebnisse Zeile für Zeile. Eine Änderung, deren Ergebnisse abweichen, wird nicht übernommen und zeigt **Ergebnisse wichen ab**. Ihr Workflow und seine Tabellen werden während der Prüfung nicht angetastet, und die Zwischenkopien werden danach entfernt. Eine Änderung an einer Tabelle, die der Sicherheit auf Zeilenebene unterliegt, wird nicht angeboten.
+
+Das Fenster zeigt den Fortschritt jeder Änderung und eine Zeile wie *Verifizierung (3 von 6 Ausführungen)…*, *Ergebnisse werden verglichen…* oder *Anwendung…*. Eine Änderung wartet als **Wartet auf Prüfung**, zeigt dann **Prüfung anhand aktueller Daten**, **Geprüft** und **Angewendet**.
+
+Nach Abschluss zeigt das Fenster **Optimierung abgeschlossen** mit den Änderungen, die **Angewendet** wurden, und der Zeilenanzahl, an der jede verifiziert wurde, sowie den Änderungen, die **Nicht angewendet** wurden. Änderungen, die nur angewendet wurden, weil eine andere sie benötigt, werden ebenfalls aufgelistet. Eine Änderung, die nicht angewendet wurde, weil eine von ihr benötigte Änderung ihre Prüfung nicht bestanden hat, wird gesondert gezählt. Schlägt die Anwendung fehl, wird der Workflow in den Zustand davor zurückversetzt.
+
+Wenn Sie die Prüfung öffnen, nachdem der Workflow ausgeführt wurde, zeigt eine Karte **First optimized run** und wie viel schneller er als der Durchschnitt davor war.
+
+## Wenn sich der Workflow während einer Prüfung ändert
+
+Solange das Fenster Änderungen anbietet, sind die Arbeitsfläche und die geöffneten Schrittformulare des Workflows schreibgeschützt, sodass Sie übernehmen, was Sie geprüft haben. Alles, was den Workflow bearbeiten oder einen Schritt ausführen würde, etwa das Bearbeiten, Duplizieren, Löschen, Deaktivieren, Einfügen oder Ausführen eines Schritts, ist ausgegraut oder wird mit *Verlassen Sie die Optimierungsprüfung, um den Workflow zu bearbeiten.* abgelehnt. Auch die Steuerelemente zum Ausführen des Workflows sind deaktiviert. Ein Schrittformular, das aus einer anderen Liste geöffnet wurde, zeigt dieselbe Meldung und lässt sich nicht speichern, bis Sie die Prüfung schließen. Schließen Sie das Fenster mit **Abbrechen** oder **Schließen**, um wieder zu bearbeiten.
+
+Wird der Workflow oder einer seiner Schritte auf andere Weise geändert, während die Prüfung offen ist, etwa von jemand anderem, wird **Übernehmen** abgelehnt, die Vorschläge werden erneut geprüft, und Sie sehen *Der Workflow wurde geändert, daher wurden die Vorschläge erneut geprüft.* Änderungen, die nicht mehr vorgeschlagen werden, werden aufgelistet, Ihre Haken bleiben, und eine neue Änderung ist mit **Neu vorgeschlagen** gekennzeichnet und nicht angehakt.
+
+Beginnt die Ausführung des Workflows, wartet das Fenster das Ende der Ausführung ab und prüft die Vorschläge dann erneut.
 
 ## Eine Optimierung rückgängig machen
 
-Klicken Sie mit der rechten Maustaste auf den Workflow und wählen Sie **Optimierung rückgängig machen...**, oder verwenden Sie **Optimierung rückgängig machen** in den Ergebnissen. Bestätigen Sie, und die Schritte, Einstellungen und das Layout des Workflows kehren in den Zustand vor der Optimierung zurück. Änderungen, die Sie seitdem am Workflow vorgenommen haben, gehen verloren.
+Wählen Sie **Optimierung rückgängig machen** in den Ergebnissen des Fensters, in der Symbolleiste der Arbeitsfläche oder in der Liste **Workflows** als **Optimierung rückgängig machen…**. Bestätigen Sie, und die Schritte, Einstellungen und das Layout des Workflows kehren in den Zustand vor der Optimierung zurück. Änderungen, die Sie seitdem am Workflow vorgenommen haben, gehen verloren. **Optimierung rückgängig machen** ist deaktiviert, solange eine Prüfung offen ist.
 
-Rückgängig machen benötigt Wiederherstellungspunkte, die nicht auf jedem Tenant verfügbar sind. Ein Tenant ohne sie kann keine Optimierung anwenden.
+## Einen Standard-Workflow optimieren
+
+Bei einem Standard-Workflow bittet **Optimieren…** Sie, ihn zuerst zu konvertieren: **In Erweitert konvertieren und optimieren…**. Ihre Schritte und Ihre Struktur bleiben erhalten, und die Prüfung öffnet sich, sobald er konvertiert ist. **Optimierung rückgängig machen** macht daraus keinen Standard-Workflow mehr.
 
 ## Optimieren über die API und KI-Assistenten
 
-Die Optimierung ist auch über die REST-API und über das Tool `workflow_optimize` für KI-Assistenten verfügbar, mit denselben Schritten für Vorschau, Anwenden und Rückgängigmachen.
+Die Optimierung ist auch über die REST-API und über das Tool `workflow_optimize` für KI-Assistenten verfügbar, mit denselben Schritten für Vorschau, Anwenden, Status und Rückgängigmachen.
 
 ## Nächste Schritte
 

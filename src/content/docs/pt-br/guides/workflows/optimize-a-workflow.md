@@ -1,85 +1,82 @@
 ---
 title: Otimizar um fluxo de trabalho
-description: Faça um fluxo de trabalho avançado ser executado mais rápido reconstruindo suas dependências a partir da linhagem de dados e mesclando cadeias de etapas de extração, com cada mesclagem verificada nos seus dados antes de ser aplicada.
+description: Revise as alterações sugeridas para um fluxo de trabalho avançado na tela, visualize o resultado e a linha do tempo da execução, aplique as que você quiser depois de verificadas nos seus dados e desfaça-as depois.
 sidebar:
   order: 19.6
 editUrl: https://github.com/PlaidCloud/plaidcloud-docs/edit/main/src/content/docs/guides/workflows/optimize-a-workflow.md
 ---
 
-**Otimizar** analisa um fluxo de trabalho avançado e propõe alterações que o fazem ser executado mais rápido. Você vê cada alteração antes que qualquer coisa aconteça, escolhe as que deseja e pode desfazer o resultado depois.
+**Otimizar** analisa um fluxo de trabalho avançado e sugere alterações que o fazem ser executado mais rápido. Você revisa cada alteração na tela do fluxo de trabalho antes que qualquer coisa aconteça, escolhe as que deseja e pode desfazer o resultado depois.
 
-A otimização funciona em fluxos de trabalho avançados (DAG). Para um fluxo de trabalho padrão, escolha primeiro **Converter em avançado...**; consulte [Fluxos de trabalho avançados](/pt-br/guides/workflows/advanced-workflows/#escolher-o-tipo-de-fluxo-de-trabalho).
+A otimização funciona em fluxos de trabalho avançados (DAG). Para um fluxo de trabalho padrão, a otimização oferece convertê-lo primeiro; consulte [Otimizar um fluxo de trabalho padrão](#otimizar-um-fluxo-de-trabalho-padrão).
 
 ## Otimizar um fluxo de trabalho
 
-1. Na lista **Fluxos de trabalho**, clique com o botão direito em um fluxo de trabalho avançado e escolha **Otimizar...**. O fluxo de trabalho não pode estar em execução nem pausado, e você precisa de acesso de gravação a ele.
-2. A janela **Otimizar fluxo de trabalho** mostra um resumo como *34 etapas → 30 etapas · 12 etapas podem ser executadas em paralelo*. Quando o fluxo de trabalho tem histórico de execuções, ela acrescenta *~11 s mais rápido por execução*.
-3. Abaixo do resumo há uma linha por alteração, cada uma com uma caixa de seleção, as etapas que ela afeta, o que ela significa para o fluxo de trabalho e o tempo que economiza, medido como a variação no tempo real de execução. Todas vêm marcadas; desmarque as que você não quiser.
-4. Uma lista **Não é possível otimizar** nomeia as etapas que a otimização deixou de lado e o motivo específico de cada uma; consulte [Por que uma etapa não pode ser otimizada](#por-que-uma-etapa-não-pode-ser-otimizada).
-5. Escolha **Aplicar N alterações**.
+1. Abra a tela do fluxo de trabalho e escolha **Otimizar** na barra de ferramentas, ou escolha **Otimizar…** para o fluxo de trabalho na lista **Fluxos de trabalho**. Quando há alterações disponíveis, o botão da barra de ferramentas mostra quantas e o tempo que elas economizam, como **Otimizar (4, economiza 11s)**.
+2. O painel **Otimizar** abre ao lado da tela, com a **Linha do tempo da execução** abaixo dele. O resumo do painel mostra o resultado das alterações marcadas, como *12s → 7,2s por execução*, e a linha abaixo dele mostra o número de etapas, como *34 etapas → 30 etapas · até 6 ao mesmo tempo (eram 3)*.
+3. Revise as alterações, descritas em [Revisar as sugestões](#revisar-as-sugestões).
+4. Escolha **Aplicar N alterações**, ou **Cancelar** para sair sem alterar nada.
 
-Se o fluxo de trabalho não tiver mais nada a melhorar, a janela informa isso.
+Se o fluxo de trabalho não tiver mais nada a melhorar, o painel diz *Este fluxo de trabalho já está tão rápido quanto o otimizador consegue deixá-lo.* Se o fluxo de trabalho estiver bloqueado ou em execução, o painel informa isso e oferece apenas **Fechar**. Um fluxo de trabalho também não pode ser otimizado quando seu espaço de trabalho não tem pontos de restauração, porque toda otimização é salva como um antes de ser aplicada.
 
-## Os dois tipos de alteração
+## Revisar as sugestões
 
-### Reconstruir dependências a partir da linhagem de dados
+As alterações são agrupadas por tipo. Cada uma tem uma caixa de seleção, um resumo, o motivo da sugestão e o que ela significa para o fluxo de trabalho, e o tempo ou o número de etapas que economiza, como *−3s* ou *−2 etapas*. Aponte para uma alteração para destacar as etapas dela na tela.
 
-A otimização lê quais tabelas cada etapa lê e grava e redesenha as conexões para que uma etapa espere apenas pelas etapas cujas tabelas ela usa. Etapas que não compartilham tabelas são executadas em paralelo.
+- **Atual** e **Otimizada** alternam a tela entre o fluxo de trabalho como ele está e o fluxo de trabalho com as alterações marcadas. Em **Otimizada**, as etapas que uma alteração adiciona mostram **Novo**, as que ela modifica mostram **Alterado**, as que ela desativa mostram **Desativado**, e uma etapa que ela remove aparece contornada onde estava. As etapas do caminho crítico, que definem quanto tempo uma execução leva, ficam destacadas.
+- A **Linha do tempo da execução** desenha quando cada etapa começa e termina com as alterações marcadas, e o total em comparação com o tempo anterior. Os tempos são estimados a partir da média de cada etapa nas execuções recentes. Quando nem todas as etapas têm histórico de execuções ainda, o painel e a linha do tempo dizem *Nem todas as etapas têm histórico de execuções ainda, então os tempos não são mostrados.*
+- **Selecionar tudo** e **Limpar** marcam ou desmarcam todas as alterações. Com nada marcado, o resumo diz *Nada está selecionado, então o fluxo de trabalho permanece como está.*
+- Quando uma alteração depende de outra, marcá-la também marca a de que ela depende, e desmarcar uma alteração também desmarca as alterações que dependem dela.
 
-- Uma etapa deixa de esperar por etapas não relacionadas e, portanto, não para mais quando uma etapa não relacionada falha. Uma falha se propaga ao longo das novas dependências.
-- Uma execução parcial por intervalo de etapas, como **Executar a partir daqui**, segue as novas dependências.
-- O servidor continua limitando quantas etapas são executadas ao mesmo tempo.
-- Etapas que indicam suas tabelas por nome ou caminho são entendidas da mesma forma que etapas que usam IDs de tabela. Um nome deve corresponder a exatamente uma tabela no projeto; um nome que corresponde a várias tabelas, uma referência que usa uma variável e uma tabela de outro projeto não podem ser rastreados.
-- Uma etapa desabilitada nunca carrega uma ordenação e não conta para as etapas que podem ser executadas em paralelo.
-- A otimização deixa de fora essa alteração enquanto um agendamento ou outro fluxo de trabalho executa um intervalo das etapas deste fluxo de trabalho.
+### Os tipos de alteração
 
-### Mesclar uma cadeia de etapas de extração em uma só
-
-Uma cadeia de etapas de extração de dados, cada uma lendo a tabela gravada pela anterior, torna-se uma única etapa que lê a primeira origem e grava o último resultado.
-
-Cada mesclagem é verificada antes de ser aplicada. A otimização executa as etapas originais e a etapa mesclada nos seus dados atuais em tabelas temporárias e compara os dois resultados linha por linha. Ela aplica a mesclagem somente quando são idênticos. Seu fluxo de trabalho e suas tabelas não são tocados durante a verificação.
-
-- Uma renomeação seguida de um filtro, como uma etapa de seleção seguida de um filtro, pode ser mesclada em uma única etapa.
-- Quando uma cadeia inteira não pode ser mesclada, a otimização oferece a maior parte dela que pode.
-- As tabelas no meio de uma cadeia mesclada deixam de ser gravadas pelo fluxo de trabalho. Elas são mantidas, não excluídas, e a alteração as nomeia.
-- Uma mesclagem cujos resultados diferem, ou que não pode ser verificada, não é aplicada, e os resultados informam o motivo. As mesclagens exigem uma tabela de origem com dados.
-
-## Por que uma etapa não pode ser otimizada
-
-Cada linha em **Não é possível otimizar** nomeia sua própria causa:
-
-| Causa | O que significa |
+| Grupo | O que ele faz |
 |---|---|
-| Agregações | A etapa resume linhas, então não pode ser incorporada a uma vizinha. |
-| Dois filtros | Uma cadeia com dois filtros não pode se tornar uma única etapa. |
-| Filtro em um float que pode arredondar | A mesclagem poderia mudar quais linhas passam, então o filtro permanece onde está. |
-| Uma etapa que executa código do usuário | Expressões, scripts e etapas semelhantes não podem ter sua equivalência verificada. |
-| Uma tabela lida por mais de uma etapa | A tabela no meio da cadeia é necessária em outro lugar. |
-| Etapa desabilitada | Uma etapa desabilitada não é mesclada e não carrega uma ordenação. |
-| Membro de um contêiner de execução | As etapas em um contêiner de execução são executadas como uma unidade. |
-| Contagem de linhas indisponível | A contagem de linhas da tabela de origem não pode ser lida, nem mesmo ao vivo, então a mesclagem não pode ser dimensionada para verificação. |
-| A tabela não pode ser identificada | O nome da tabela da etapa não corresponde a nenhuma tabela ou corresponde a mais de uma, usa uma variável ou aponta para outro projeto. |
-| Segurança em nível de linha ou grande demais | A tabela é regida por segurança em nível de linha ou é grande demais para ser verificada automaticamente. |
+| **Executar ao mesmo tempo** | Remove conexões que nada exige, de modo que etapas que usam tabelas diferentes sejam executadas em paralelo. Uma etapa deixa de esperar por etapas não relacionadas, inclusive as que falham, e uma execução parcial por intervalo de etapas segue as novas conexões. O servidor continua limitando quantas etapas são executadas ao mesmo tempo. |
+| **Corrigir a ordem** | Adiciona uma conexão quando uma etapa preenche uma tabela ou um arquivo que outra etapa usa, mas nada faz a etapa leitora esperar. Marcada por padrão. |
+| **Importações e exportações em paralelo** | O mesmo para etapas de arquivo que usam arquivos diferentes. |
+| **Mesclar etapas de extração** | Combina uma cadeia de etapas **Extract Data** em uma só etapa. |
+| **Mesclar uniões** | Combina uniões empilhadas em uma só. |
+| **Incorporar uma extração ao seu leitor** | Move o filtro e a seleção de colunas de uma etapa de extração para a junção, união ou consulta que a lê, de modo que a tabela intermediária deixe de ser gravada. |
+| **Remover etapas duplicadas** | Remove uma etapa que repete exatamente outra; as etapas que liam a tabela dela passam a ler a tabela da outra etapa. |
+| **Filtrar mais cedo** | Aplica o filtro de uma etapa a uma entrada da junção que vem depois, de modo que menos linhas sejam unidas. |
+| **Desativar etapas não utilizadas** | Desativa uma etapa quando nada no projeto lê a tabela que ela grava. A etapa é desativada, não excluída, e **Desfazer otimização** a reativa. Não marcada por padrão. |
 
-Contêineres visuais, que apenas agrupam etapas na tela, não impedem uma mesclagem. Quando uma mesclagem remove etapas de um deles, a etapa mesclada toma o lugar delas, e um contêiner que fica vazio é descartado. Desfazer restaura o layout exatamente.
+Uma alteração que economiza trabalho, mas faria a execução demorar mais, não vem marcada por padrão e informa quanto ela alonga a execução.
 
-## Acompanhar o progresso
+## Etapas que mantêm seu lugar
 
-Depois de aplicar, **Otimizando fluxo de trabalho** mostra a fase: *Verificando (3 de 6 execuções)...*, *Comparando resultados...* e *Aplicando...*. Ao terminar, os resultados listam o que foi **Aplicado**, incluindo em quantas linhas cada mesclagem foi verificada, e o que **Não aplicado**, com um motivo para cada item.
+No fim da lista, **N steps keep their place, and why** nomeia cada etapa que nenhuma alteração toca e o motivo, por exemplo que a etapa é executada somente quando suas condições são atendidas, está desabilitada, tem um ponto de interrupção, lê uma visão ou pertence a um contêiner de execução. **Mostrar etapas** seleciona a etapa na tela.
 
-Se o fluxo de trabalho mudou enquanto a otimização estava verificando, as alterações afetadas são ignoradas e a janela informa quantas. Se uma aplicação falhar, o fluxo de trabalho é restaurado ao estado em que estava antes.
+## Verificar e aplicar
 
-Uma execução que começa enquanto as alterações estão sendo confirmadas é adiada por um instante, não descartada.
+Escolha **Aplicar N alterações**. Um ponto de restauração é salvo primeiro. As alterações que mesclam, incorporam, removem ou movem etapas são verificadas com os seus dados atuais antes de serem aplicadas: a otimização executa as etapas originais e a nova etapa em cópias temporárias das tabelas e compara os resultados linha por linha. Uma alteração cujos resultados diferem não é aplicada e mostra **Os resultados diferiram**. Seu fluxo de trabalho e suas tabelas não são tocados durante a verificação, e as cópias temporárias são removidas depois. Uma alteração em uma tabela regida por segurança em nível de linha não é oferecida.
+
+O painel mostra o progresso de cada alteração e uma linha como *Verificando (3 de 6 execuções)…*, *Comparando resultados…* ou *Aplicando…*. Uma alteração espera como **Aguardando verificação**, depois mostra **Verificando com os dados atuais**, **Verificado** e **Aplicado**.
+
+Ao terminar, o painel mostra **Otimização concluída**, com as alterações que foram **Aplicado** e em quantas linhas cada uma foi verificada, e as alterações **Não aplicado**. As alterações aplicadas somente porque outra depende delas também são listadas. Uma alteração não aplicada porque uma alteração de que ela depende falhou na verificação é contada à parte. Se a aplicação falhar, o fluxo de trabalho é restaurado ao estado em que estava antes.
+
+Na próxima vez que você abrir a revisão depois que o fluxo de trabalho for executado, um cartão mostra **First optimized run** e quanto mais rápida ela foi que a média anterior.
+
+## Se o fluxo de trabalho mudar durante uma revisão
+
+Enquanto o painel oferece alterações, a tela e os formulários de etapa abertos do fluxo de trabalho ficam somente leitura, de modo que o que você aplica é o que você revisou. Tudo o que editaria o fluxo de trabalho ou executaria uma etapa, como editar, duplicar, excluir, desabilitar, colar ou executar uma etapa, fica esmaecido ou é recusado com *Saia da revisão de otimização para editar o fluxo de trabalho.* Os controles de execução do fluxo de trabalho também ficam desabilitados. Um formulário de etapa aberto a partir de outra lista mostra a mesma mensagem e não pode ser salvo até que você feche a revisão. Feche o painel com **Cancelar** ou **Fechar** para voltar a editar.
+
+Se o fluxo de trabalho ou uma de suas etapas for alterado de outra forma enquanto a revisão está aberta, por exemplo por outra pessoa, **Aplicar** é recusado, as sugestões são verificadas de novo e você vê *O fluxo de trabalho mudou, então as sugestões foram verificadas de novo.* As alterações que não são mais sugeridas são listadas, suas marcações permanecem, e uma alteração nova é marcada como **Sugestão nova** e não vem marcada.
+
+Se o fluxo de trabalho começar a ser executado, o painel espera o fim da execução e depois verifica as sugestões de novo.
 
 ## Desfazer uma otimização
 
-Clique com o botão direito no fluxo de trabalho e escolha **Desfazer otimização...**, ou use **Desfazer otimização** nos resultados. Confirme, e as etapas, as configurações e o layout do fluxo de trabalho voltam ao estado anterior à otimização. As alterações feitas no fluxo de trabalho desde então são perdidas.
+Escolha **Desfazer otimização** nos resultados do painel, na barra de ferramentas da tela ou na lista **Fluxos de trabalho** como **Desfazer otimização…**. Confirme, e as etapas, as configurações e o layout do fluxo de trabalho voltam ao estado anterior à otimização. As alterações feitas no fluxo de trabalho desde então são perdidas. **Desfazer otimização** fica desabilitado enquanto uma revisão está aberta.
 
-Desfazer exige pontos de restauração, que não estão disponíveis em todos os tenants. Um tenant sem eles não pode aplicar uma otimização.
+## Otimizar um fluxo de trabalho padrão
+
+Para um fluxo de trabalho padrão, **Otimizar…** pede que você o converta primeiro: **Converter em avançado e otimizar…**. Suas etapas e sua estrutura são mantidas, e a revisão abre depois da conversão. **Desfazer otimização** não o transforma de volta em um fluxo de trabalho padrão.
 
 ## Otimizar pela API e por assistentes de IA
 
-A otimização também está disponível pela API REST e pela ferramenta `workflow_optimize` para assistentes de IA, com as mesmas etapas de pré-visualização, aplicação e desfazer.
+A otimização também está disponível pela API REST e pela ferramenta `workflow_optimize` para assistentes de IA, com as mesmas etapas de pré-visualização, aplicação, status e desfazer.
 
 ## Próximos passos
 
